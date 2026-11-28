@@ -32,13 +32,30 @@ export type SyncChange =
 
 export type SyncDeletion = { tbl: string; key: Row; deleted_at: string };
 
+/**
+ * What a phone has seen: `version`, the account's change counter, and per table (and for
+ * `deletions`) the newest time it read. Null means from the start.
+ */
+export type SyncSince = Record<string, string | number | null>;
+
+/** One answer to a pull: nothing new since `version`, or up to `page_size` rows per list. */
+export type SyncPage =
+  | { version: number; unchanged: true }
+  | {
+      version: number;
+      unchanged?: false;
+      /** Each row with its `synced_at`, oldest first. */
+      tables: Record<string, Row[]>;
+      deletions: SyncDeletion[];
+      page_size: number;
+    };
+
 /** The account's side (`supabase/migrations/20261129000000_phone_first_sync.sql`). */
 export interface SyncServer {
   /** The changes it refused, by index, with why. */
   push(changes: SyncChange[]): Promise<{ index: number; error: string }[]>;
-  /** Rows written since `since` (every row when null), each with its `synced_at`. */
-  changedSince(table: SyncTable, since: string | null): Promise<Row[]>;
-  deletedSince(since: string | null): Promise<SyncDeletion[]>;
+  /** Everything changed since `since`, in one request. */
+  pull(since: SyncSince): Promise<SyncPage>;
 }
 
 export class SyncLimits {
@@ -53,6 +70,7 @@ export class SyncLimits {
 }
 
 const DELETIONS = 'deletions';
+const VERSION = 'version';
 const cursorKey = (name: string) => `sync_cursor:${name}`;
 
 /** The key as the outbox triggers write it (`json_object`, in key order), so the two compare. */
@@ -60,6 +78,35 @@ const keyText = (spec: SyncTable, row: Row) =>
   JSON.stringify(Object.fromEntries(spec.key.map((k) => [k, row[k]])));
 
 const spec = (table: string) => SYNC_TABLES.find((t) => t.table === table);
+
+/** JSON with its keys in order, since Postgres's jsonb reorders them. */
+function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value).sort(([a], [b]) =>
+      a.localeCompare(b),
+    );
+    return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+/** Whether a stored value and an incoming one (as `toColumn` makes it) are the same. */
+function sameValue(
+  s: SyncTable,
+  column: string,
+  stored: unknown,
+  next: SqlValue,
+) {
+  if (
+    s.json?.includes(column) &&
+    typeof stored === 'string' &&
+    typeof next === 'string'
+  ) {
+    return canonical(JSON.parse(stored)) === canonical(JSON.parse(next));
+  }
+  return stored === next;
+}
 
 /** Postgres and the phone write times differently ("+00:00", microseconds), so compare as times. */
 const later = (a: string | null, b: string) =>
@@ -165,20 +212,46 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     return new Set(rows.map((r) => `${r.tbl}|${r.key}`));
   }
 
-  async function writeRow(s: SyncTable, row: Row) {
+  /** Writes the account's row here; false when the phone already had it as it is. */
+  async function writeIfChanged(s: SyncTable, row: Row): Promise<boolean> {
+    const values = s.columns.map((c) => toColumn(s, c, row[c]));
+    const [stored] = await db.all<Row>(
+      `SELECT ${s.columns.join(', ')} FROM ${s.table} WHERE ${whereKey(s)}`,
+      keyParams(s, row),
+    );
+    if (
+      stored &&
+      s.columns.every((c, i) => sameValue(s, c, stored[c], values[i]))
+    ) {
+      return false;
+    }
     const columns = [...Object.keys(s.fixed ?? {}), ...s.columns];
-    const values = [
-      ...Object.values(s.fixed ?? {}),
-      ...s.columns.map((c) => toColumn(s, c, row[c])),
-    ];
     await db.run(
       `INSERT OR REPLACE INTO ${s.table} (${columns.join(', ')})
        VALUES (${columns.map(() => '?').join(', ')})`,
-      values,
+      [...Object.values(s.fixed ?? {}), ...values],
     );
+    return true;
   }
 
-  /** Brings in what changed in the account; rows edited here and not yet sent stay as they are. */
+  /** False when the phone didn't have the row. */
+  async function deleteIfHere(s: SyncTable, key: Row): Promise<boolean> {
+    const found = await db.all(
+      `SELECT 1 FROM ${s.table} WHERE ${whereKey(s)}`,
+      keyParams(s, key),
+    );
+    if (found.length === 0) return false;
+    await db.run(
+      `DELETE FROM ${s.table} WHERE ${whereKey(s)}`,
+      keyParams(s, key),
+    );
+    return true;
+  }
+
+  /**
+   * Brings in what changed in the account, a page at a time. Rows edited here and not yet
+   * sent stay as they are, and a row the phone already has as it is doesn't count as changed.
+   */
   async function pull(): Promise<Set<string>> {
     const changed = new Set<string>();
     const deletionsCursor = await getLocalMeta(db, cursorKey(DELETIONS));
@@ -189,40 +262,59 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     // Deletions this old are forgotten, so start over from everything the account has.
     if (stale) await forgetPulled();
 
-    const waiting = await waitingKeys();
-    for (const s of SYNC_TABLES) {
-      const cursor = await getLocalMeta(db, cursorKey(s.table));
-      const rows = await server.changedSince(s, lookBack(cursor));
-      if (rows.length === 0) continue;
-      let newest = cursor;
-      await quietly(async () => {
-        for (const row of rows) {
-          newest = later(newest, String(row.synced_at));
-          if (waiting.has(`${s.table}|${keyText(s, row)}`)) continue;
-          await writeRow(s, row);
-          changed.add(s.table);
-        }
-        await setLocalMeta(db, cursorKey(s.table), newest);
-      });
+    const names = [...SYNC_TABLES.map((t) => t.table), DELETIONS];
+    const cursors: Record<string, string | null> = {};
+    for (const name of names) {
+      cursors[name] = await getLocalMeta(db, cursorKey(name));
     }
+    const seen = await getLocalMeta(db, cursorKey(VERSION));
+    const waiting = await waitingKeys();
 
-    const cursor = await getLocalMeta(db, cursorKey(DELETIONS));
-    const deletions = await server.deletedSince(lookBack(cursor));
-    // Even with nothing deleted, note the time so a quiet account isn't read again in full.
-    let newest: string = cursor ?? new Date().toISOString();
-    await quietly(async () => {
-      for (const d of deletions) {
-        newest = later(newest, d.deleted_at)!;
-        const s = spec(d.tbl);
-        if (!s || waiting.has(`${d.tbl}|${keyText(s, d.key)}`)) continue;
-        await db.run(
-          `DELETE FROM ${s.table} WHERE ${whereKey(s)}`,
-          keyParams(s, d.key),
-        );
-        changed.add(s.table);
+    // The first page looks back for writes that were in flight; later ones carry on exactly.
+    let since: SyncSince = {
+      [VERSION]: seen === null ? null : Number(seen),
+      ...Object.fromEntries(names.map((n) => [n, lookBack(cursors[n])])),
+    };
+    for (;;) {
+      const page = await server.pull(since);
+      if (page.unchanged) {
+        // Nothing changed, so nothing was deleted either: the deletions read is up to date.
+        await setLocalMeta(db, cursorKey(DELETIONS), new Date().toISOString());
+        break;
       }
-      await setLocalMeta(db, cursorKey(DELETIONS), newest);
-    });
+      let full = page.deletions.length >= page.page_size;
+      await quietly(async () => {
+        for (const s of SYNC_TABLES) {
+          const rows = page.tables[s.table] ?? [];
+          if (rows.length >= page.page_size) full = true;
+          for (const row of rows) {
+            cursors[s.table] = later(cursors[s.table], String(row.synced_at));
+            if (waiting.has(`${s.table}|${keyText(s, row)}`)) continue;
+            if (await writeIfChanged(s, row)) changed.add(s.table);
+          }
+        }
+        for (const d of page.deletions) {
+          cursors[DELETIONS] = later(cursors[DELETIONS], d.deleted_at);
+          const s = spec(d.tbl);
+          if (!s || waiting.has(`${d.tbl}|${keyText(s, d.key)}`)) continue;
+          if (await deleteIfHere(s, d.key)) changed.add(s.table);
+        }
+        // Even with nothing deleted, note the time so a quiet account isn't read again in full.
+        cursors[DELETIONS] ??= new Date().toISOString();
+        for (const name of names) {
+          await setLocalMeta(db, cursorKey(name), cursors[name]);
+        }
+        // Only once every page is in: a phone that stops halfway asks again next time.
+        if (!full) {
+          await setLocalMeta(db, cursorKey(VERSION), String(page.version));
+        }
+      });
+      if (!full) break;
+      const next: SyncSince = { [VERSION]: null, ...cursors };
+      // A page full of rows written in the same instant can't move on; the next sync will.
+      if (JSON.stringify(next) === JSON.stringify(since)) break;
+      since = next;
+    }
     return changed;
   }
 
@@ -233,6 +325,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
         await setLocalMeta(db, cursorKey(s.table), null);
       }
       await setLocalMeta(db, cursorKey(DELETIONS), null);
+      await setLocalMeta(db, cursorKey(VERSION), null);
     });
   }
 
@@ -305,5 +398,6 @@ export async function stopSyncing(db: LocalDb): Promise<void> {
       await setLocalMeta(db, cursorKey(s.table), null);
     }
     await setLocalMeta(db, cursorKey(DELETIONS), null);
+    await setLocalMeta(db, cursorKey(VERSION), null);
   });
 }

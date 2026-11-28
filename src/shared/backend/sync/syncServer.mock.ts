@@ -12,6 +12,7 @@ const where = (s: SyncTable) =>
  * deletions aren't passed on, which is all the gate's tests need.
  */
 export function createLocalDbSyncServer(db: LocalDb): SyncServer {
+  let version = 0;
   return {
     async push(changes) {
       for (const c of changes) {
@@ -37,12 +38,17 @@ export function createLocalDbSyncServer(db: LocalDb): SyncServer {
       }
       return [];
     },
-    async changedSince(s) {
+    // Everything, every time: a new version so it's never "unchanged", in one page.
+    async pull() {
       const at = new Date().toISOString();
-      return (
-        await db.all<Record<string, unknown>>(`SELECT * FROM ${s.table}`)
-      ).map((row) => ({ ...fromColumns(s, row), synced_at: at }));
+      const tables: Record<string, Record<string, unknown>[]> = {};
+      for (const s of SYNC_TABLES) {
+        tables[s.table] = (
+          await db.all<Record<string, unknown>>(`SELECT * FROM ${s.table}`)
+        ).map((row) => ({ ...fromColumns(s, row), synced_at: at }));
+      }
+      version += 1;
+      return { version, tables, deletions: [], page_size: Infinity };
     },
-    deletedSince: async () => [],
   };
 }

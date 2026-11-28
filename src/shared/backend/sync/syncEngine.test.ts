@@ -7,7 +7,7 @@ import {
   type SyncChange,
   type SyncDeletion,
   type SyncServer,
-  type SyncTable,
+  type SyncSince,
 } from './syncEngine';
 
 type Row = Record<string, unknown>;
@@ -17,8 +17,8 @@ const keyOf = (table: string, row: Row) => {
   return JSON.stringify(Object.fromEntries(s.key.map((k) => [k, row[k]])));
 };
 
-/** The account, as sync_push and the synced_at / sync_deletions reads behave. */
-function createFakeServer() {
+/** The account, as sync_push and sync_pull behave. */
+function createFakeServer(pageSize = 1000) {
   const tables = new Map<string, Map<string, Row>>();
   let deletions: SyncDeletion[] = [];
   let clock = Date.now();
@@ -29,6 +29,10 @@ function createFakeServer() {
   };
   let failNext = 0;
   let pushes = 0;
+  let pulls = 0;
+  let version = 0;
+  const after = (since: string | number | null | undefined, at: string) =>
+    since === null || since === undefined || at >= String(since);
 
   const server: SyncServer = {
     async push(changes: SyncChange[]) {
@@ -54,24 +58,51 @@ function createFakeServer() {
           );
         }
       }
+      if (changes.length) version += 1;
       return [];
     },
-    async changedSince(table: SyncTable, since: string | null) {
-      return [...rowsOf(table.table).values()]
-        .filter((r) => since === null || String(r.synced_at) >= since)
-        .sort((a, b) => String(a.synced_at).localeCompare(String(b.synced_at)));
-    },
-    async deletedSince(since: string | null) {
-      return deletions.filter((d) => since === null || d.deleted_at >= since);
+    async pull(since: SyncSince) {
+      pulls += 1;
+      if (since.version === version) return { version, unchanged: true };
+      const tables: Record<string, Row[]> = {};
+      for (const t of SYNC_TABLES) {
+        tables[t.table] = [...rowsOf(t.table).values()]
+          .filter((r) => after(since[t.table], String(r.synced_at)))
+          .sort((a, b) =>
+            String(a.synced_at).localeCompare(String(b.synced_at)),
+          )
+          .slice(0, pageSize);
+      }
+      return {
+        version,
+        tables,
+        deletions: deletions
+          .filter((d) => after(since.deletions, d.deleted_at))
+          .slice(0, pageSize),
+        page_size: pageSize,
+      };
     },
   };
+  const answers: string[] = [];
+  const pull = server.pull;
+  server.pull = async (since) => {
+    const page = await pull(since);
+    answers.push(page.unchanged ? 'unchanged' : 'rows');
+    return page;
+  };
   return {
+    answers,
     server,
     rows: (table: string) => [...rowsOf(table).values()],
+    table: rowsOf,
+    bump: () => {
+      version += 1;
+    },
     failPushes: (n: number) => {
       failNext = n;
     },
     pushes: () => pushes,
+    pulls: () => pulls,
   };
 }
 
@@ -271,5 +302,65 @@ describe('sync engine', () => {
     await a.engine.sync();
     expect(await moodOn(a.db, '2026-11-01')).toBeUndefined();
     expect(await moodOn(a.db, '2026-11-28')).toBe(3);
+  });
+
+  it('counts neither its own sent rows nor rows it already has as changed', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    await mood(a.db, '2026-11-28', 3);
+    // Its own row comes back, as it is: nothing for the app to reload.
+    expect(await a.engine.sync()).toEqual(new Set());
+    expect(await a.engine.sync()).toEqual(new Set());
+  });
+
+  it('reads JSON whose keys the account put in another order as unchanged', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    await a.db.run(
+      'INSERT OR REPLACE INTO settings (id, data, updated_at) VALUES (1, \'{"stepGoal":9000,"aim":"maintain"}\', \'2026-11-28T10:00:00.000Z\')',
+    );
+    await a.engine.sync();
+    const [key] = [...account.table('settings').keys()];
+    const row = account.table('settings').get(key)!;
+    account
+      .table('settings')
+      .set(key, { ...row, data: { aim: 'maintain', stepGoal: 9000 } });
+    account.bump();
+    expect(await a.engine.sync()).toEqual(new Set());
+  });
+
+  it('answers a poll with nothing new from the change counter alone', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    await mood(a.db, '2026-11-28', 3);
+    await a.engine.sync();
+    account.answers.length = 0;
+    await a.engine.sync();
+    await a.engine.sync();
+    expect(account.answers).toEqual(['unchanged', 'unchanged']);
+  });
+
+  it('reads a large account a page at a time', async () => {
+    const account = createFakeServer(50);
+    const a = await phone(account.server);
+    for (let i = 0; i < 120; i++) {
+      await a.db.run(
+        'INSERT INTO water_entries (id, oz, logged_on, logged_at) VALUES (?, 8, ?, ?)',
+        [`w${i}`, '2026-11-28', '2026-11-28T08:00:00.000Z'],
+      );
+    }
+    await a.engine.sync();
+    const b = await phone(account.server);
+    account.answers.length = 0;
+    await b.engine.sync();
+    const [{ n }] = await b.db.all<{ n: number }>(
+      'SELECT COUNT(*) AS n FROM water_entries',
+    );
+    expect(n).toBe(120);
+    // 50 + 50 + 20, then nothing new.
+    expect(account.answers).toEqual(['rows', 'rows', 'rows']);
+    account.answers.length = 0;
+    await b.engine.sync();
+    expect(account.answers).toEqual(['unchanged']);
   });
 });

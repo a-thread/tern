@@ -1,6 +1,7 @@
 -- Phone-first sync. An account's log lives on each of its phones and is kept in step here:
 -- a phone pushes its changes with sync_push and pulls everything changed since it last
--- looked (synced_at), plus what was deleted (sync_deletions). The newest write to a row wins.
+-- looked with sync_pull (synced_at, plus sync_deletions). The newest write to a row wins.
+-- An account's change counter (sync_state) lets a poll with nothing new cost one row read.
 -- Older app versions keep reading and writing these tables directly; nothing here changes
 -- what they see.
 
@@ -107,6 +108,37 @@ begin
 end;
 $$;
 
+-- How many times an account's synced data has changed, bumped once per statement. A phone
+-- that saw this number has seen everything, so sync_pull answers it without reading tables.
+create table tern.sync_state (
+  user_id  uuid primary key references auth.users (id) on delete cascade,
+  version  bigint not null default 0
+);
+
+alter table tern.sync_state enable row level security;
+create policy "read own" on tern.sync_state for select to authenticated
+  using (user_id = (select auth.uid()));
+grant select on tern.sync_state to authenticated;
+
+-- Statement level, so a batch of 200 rows bumps the counter once. A row lock on the counter
+-- orders the bumps the way they commit, so a phone can't see a number before its rows.
+create function tern.note_sync_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if current_setting('tern.erasing', true) = 'on' then
+    return null;
+  end if;
+  insert into tern.sync_state (user_id, version)
+  select distinct user_id, 1 from changed_rows
+  on conflict (user_id) do update set version = tern.sync_state.version + 1;
+  return null;
+end;
+$$;
+
 do $$
 declare
   t text;
@@ -124,6 +156,16 @@ begin
     execute format(
       'create trigger %I after insert on tern.%I for each row execute function tern.clear_deletion()',
       t || '_clear_deletion', t);
+    -- Transition tables allow one event per trigger, so three.
+    execute format(
+      'create trigger %I after insert on tern.%I referencing new table as changed_rows for each statement execute function tern.note_sync_change()',
+      t || '_count_insert', t);
+    execute format(
+      'create trigger %I after update on tern.%I referencing new table as changed_rows for each statement execute function tern.note_sync_change()',
+      t || '_count_update', t);
+    execute format(
+      'create trigger %I after delete on tern.%I referencing old table as changed_rows for each statement execute function tern.note_sync_change()',
+      t || '_count_delete', t);
   end loop;
 end;
 $$;
@@ -145,8 +187,50 @@ begin
 end;
 $$;
 
--- `changes` is a list of {table, row} (an upsert) or {table, key, deleted: true}. Each is
--- applied on its own, so one bad row doesn't hold back the rest; returns the indexes that
+-- The columns of `tbl` present in `r`; synced_at is the server's.
+create function tern.sync_columns(tbl text, r jsonb)
+returns text[]
+language sql
+stable
+set search_path = ''
+as $$
+  select array_agg(a.attname::text order by a.attnum)
+  from pg_attribute a
+  where a.attrelid = format('tern.%I', tbl)::regclass
+    and a.attnum > 0 and not a.attisdropped
+    and a.attname <> 'synced_at'
+    and r ? a.attname;
+$$;
+
+-- Upserts `rows` (one or many, all with the same columns) into one synced table, sending
+-- only the columns the phone sent, so the rest keep their defaults (ids, created_at).
+create function tern.sync_upsert(t tern.sync_tables, rows jsonb)
+returns void
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  cols text[] := tern.sync_columns(t.name, rows -> 0);
+  col_list text;
+  updates text;
+begin
+  select string_agg(format('%I', x), ', ') into col_list from unnest(cols) x;
+  select string_agg(format('%I = excluded.%I', x, x), ', ') into updates
+  from unnest(cols) x
+  where x <> all (t.conflict_columns) and x <> 'user_id';
+  execute format(
+    'insert into tern.%I (%s) select %s from jsonb_populate_recordset(null::tern.%I, $1) on conflict (%s) do %s',
+    t.name, col_list, col_list, t.name,
+    (select string_agg(format('%I', x), ', ') from unnest(t.conflict_columns) x),
+    case when updates is null then 'nothing' else 'update set ' || updates end)
+  using rows;
+end;
+$$;
+
+-- `changes` is a list of {table, row} (an upsert) or {table, key, deleted: true}. Each table's
+-- upserts go in as one statement, and its deletions as another; if one fails, its changes
+-- are tried one by one, so a bad row doesn't hold back the rest. Returns the indexes that
 -- failed, with why. Invoker, so row level security and the Plus check apply as usual. Past
 -- days are accepted, as import_my_data accepts them, since a phone may sync days later.
 create or replace function tern.sync_push(changes jsonb)
@@ -157,13 +241,9 @@ set search_path = ''
 as $$
 declare
   me uuid := auth.uid();
-  c jsonb;
-  i integer := -1;
+  g record;
   t tern.sync_tables;
-  r jsonb;
-  cols text[];
-  col_list text;
-  updates text;
+  item record;
   failed jsonb := '[]'::jsonb;
 begin
   if me is null then
@@ -174,36 +254,55 @@ begin
   end if;
   perform set_config('tern.importing', 'on', true);
 
-  for c in select * from jsonb_array_elements(coalesce(changes, '[]')) loop
-    i := i + 1;
+  for g in
+    select c ->> 'table' as tbl,
+           coalesce((c ->> 'deleted')::boolean, false) as deleted,
+           jsonb_agg(c order by n) as items,
+           jsonb_agg(n - 1 order by n) as indexes,
+           count(distinct (
+             select string_agg(k, ',' order by k)
+             from jsonb_object_keys(coalesce(c -> 'row', '{}'::jsonb)) k
+           )) as shapes
+    from jsonb_array_elements(coalesce(changes, '[]'::jsonb)) with ordinality as e(c, n)
+    group by 1, 2
+  loop
     begin
-      select * into strict t from tern.sync_tables where name = c ->> 'table';
-      if coalesce((c ->> 'deleted')::boolean, false) then
+      select * into strict t from tern.sync_tables where name = g.tbl;
+      if g.shapes > 1 then
+        raise exception 'rows with different columns';
+      end if;
+      if g.deleted then
         execute format(
-          'delete from tern.%I x where x.user_id = $1 and to_jsonb(x) @> $2', t.name)
-        using me, coalesce(c -> 'key', '{}'::jsonb);
+          'delete from tern.%I x using jsonb_array_elements($2) k
+           where x.user_id = $1 and to_jsonb(x) @> coalesce(k.value -> ''key'', ''{}''::jsonb)',
+          t.name)
+        using me, g.items;
       else
-        r := (c -> 'row') || jsonb_build_object('user_id', me);
-        -- Only the columns the phone sent, so the rest keep their defaults (ids, created_at).
-        select array_agg(a.attname::text order by a.attnum) into cols
-        from pg_attribute a
-        where a.attrelid = format('tern.%I', t.name)::regclass
-          and a.attnum > 0 and not a.attisdropped
-          and a.attname <> 'synced_at'
-          and r ? a.attname;
-        select string_agg(format('%I', x), ', ') into col_list from unnest(cols) x;
-        select string_agg(format('%I = excluded.%I', x, x), ', ') into updates
-        from unnest(cols) x
-        where x <> all (t.conflict_columns) and x <> 'user_id';
-        execute format(
-          'insert into tern.%I (%s) select %s from jsonb_populate_record(null::tern.%I, $1) on conflict (%s) do %s',
-          t.name, col_list, col_list, t.name,
-          (select string_agg(format('%I', x), ', ') from unnest(t.conflict_columns) x),
-          case when updates is null then 'nothing' else 'update set ' || updates end)
-        using r;
+        perform tern.sync_upsert(
+          t,
+          (select jsonb_agg((i -> 'row') || jsonb_build_object('user_id', me))
+           from jsonb_array_elements(g.items) i));
       end if;
     exception when others then
-      failed := failed || jsonb_build_object('index', i, 'error', sqlerrm);
+      -- One at a time, so only the rows at fault are refused.
+      for item in
+        select i.value as c, (g.indexes ->> (i.ordinality::int - 1))::int as index
+        from jsonb_array_elements(g.items) with ordinality i
+      loop
+        begin
+          select * into strict t from tern.sync_tables where name = item.c ->> 'table';
+          if g.deleted then
+            execute format(
+              'delete from tern.%I x where x.user_id = $1 and to_jsonb(x) @> $2', t.name)
+            using me, coalesce(item.c -> 'key', '{}'::jsonb);
+          else
+            perform tern.sync_upsert(
+              t, jsonb_build_array((item.c -> 'row') || jsonb_build_object('user_id', me)));
+          end if;
+        exception when others then
+          failed := failed || jsonb_build_object('index', item.index, 'error', sqlerrm);
+        end;
+      end loop;
     end;
   end loop;
 
@@ -213,7 +312,75 @@ begin
 end;
 $$;
 
+-- Everything changed since a phone last looked, in one request. `since.version` is the change
+-- counter it last saw: when nothing has changed since, the answer is that alone. Otherwise
+-- `since` holds a time per table and one for `deletions` (missing or null for everything),
+-- and each list holds at most `page_size` rows, oldest first; a full one means ask again
+-- from its newest row.
+create or replace function tern.sync_pull(since jsonb, page_size integer default 1000)
+returns jsonb
+language plpgsql
+stable
+security invoker
+set search_path = ''
+as $$
+declare
+  me uuid := auth.uid();
+  current_version bigint;
+  t text;
+  cutoff timestamptz;
+  found jsonb;
+  tables jsonb := '{}'::jsonb;
+  deletions jsonb;
+begin
+  if me is null then
+    raise exception 'Not signed in';
+  end if;
+  select coalesce(max(version), 0) into current_version
+  from tern.sync_state where user_id = me;
+  if (since ->> 'version')::bigint = current_version then
+    return jsonb_build_object('version', current_version, 'unchanged', true);
+  end if;
+
+  for t in select name from tern.sync_tables loop
+    cutoff := (since ->> t)::timestamptz;
+    execute format(
+      'select coalesce(jsonb_agg(to_jsonb(x) - ''user_id'' order by x.synced_at), ''[]''::jsonb)
+       from (select * from tern.%I where user_id = $1 and ($2::timestamptz is null or synced_at >= $2)
+             order by synced_at limit $3) x', t)
+    into found
+    using me, cutoff, page_size;
+    tables := tables || jsonb_build_object(t, found);
+  end loop;
+
+  cutoff := (since ->> 'deletions')::timestamptz;
+  select coalesce(
+    jsonb_agg(jsonb_build_object('tbl', d.tbl, 'key', d.key, 'deleted_at', d.deleted_at)
+              order by d.deleted_at),
+    '[]'::jsonb)
+  into deletions
+  from (
+    select * from tern.sync_deletions
+    where user_id = me and (cutoff is null or deleted_at >= cutoff)
+    order by deleted_at
+    limit page_size
+  ) d;
+
+  return jsonb_build_object(
+    'version', current_version,
+    'tables', tables,
+    'deletions', deletions,
+    'page_size', page_size);
+end;
+$$;
+
+revoke all on function tern.sync_pull(jsonb, integer) from public, anon;
+grant execute on function tern.sync_pull(jsonb, integer) to authenticated;
 revoke all on function tern.sync_push(jsonb) from public, anon;
 grant execute on function tern.sync_push(jsonb) to authenticated;
+revoke all on function tern.sync_upsert(tern.sync_tables, jsonb) from public, anon;
+grant execute on function tern.sync_upsert(tern.sync_tables, jsonb) to authenticated;
+revoke all on function tern.sync_columns(text, jsonb) from public, anon;
+grant execute on function tern.sync_columns(text, jsonb) to authenticated;
 revoke all on function tern.row_key(text, jsonb) from public, anon;
 grant execute on function tern.row_key(text, jsonb) to authenticated;

@@ -117,12 +117,19 @@ works offline and launch reads only the phone:
 - While the phone syncs (`meta.sync_user`), SQLite triggers note every insert, update and
   delete in `sync_outbox` (local schema step 7). Repositories don't know.
 - **Push** sends each waiting row's current state, or its deletion, through `sync_push` in
-  batches of 200. A batch leaves the outbox once it's in.
-- **Pull** reads every row changed since the last one seen (`synced_at`, set by the server)
-  and every deletion (`sync_deletions`), skipping rows with edits not yet sent.
+  batches of 200. Each table's rows go in as one statement, falling back to one at a time
+  only if that fails, so a bad row is refused on its own. A batch leaves the outbox once
+  it's in.
+- **Pull** is one `sync_pull` request. The account keeps a change counter (`sync_state`,
+  bumped once per statement), and a phone that has seen the current number gets "unchanged"
+  from that one row. Otherwise it gets every row changed since the last one seen
+  (`synced_at`) and every deletion (`sync_deletions`), up to 1,000 per table a page. Rows
+  with edits not yet sent are skipped, and rows the phone already has as they are don't
+  count as changed.
 - The newest write to a row wins. Settings are one row, so the newer settings win whole.
-- It runs on launch, on returning to the app, two seconds after a write and every minute.
-  `SyncRefresh` reloads the Contexts whose tables a pull changed.
+- It runs on launch, on returning to the app and two seconds after a write. While open it
+  looks every minute, doubling the wait up to ten minutes while nothing changes.
+  `SyncRefresh` reloads only the Contexts whose tables a pull changed.
 - Joining an account (`joinAccount`) queues the phone's own log to move in; another
   account's copy is cleared first. Logging out takes a fully synced copy off the phone, and
   keeps one with changes still waiting.

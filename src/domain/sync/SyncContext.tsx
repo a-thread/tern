@@ -21,9 +21,18 @@ export class SyncTiming {
   /** After a write, wait this long for more before sending, so a burst goes as one. */
   static readonly AFTER_WRITE_MS = 2000;
 
-  /** While the app is open, look for other phones' changes this often. */
-  static readonly EVERY_MS = 60_000;
+  /** While the app is open, look for other phones' changes this often at first. */
+  static readonly QUICKEST_POLL_MS = 60_000;
+
+  /** Each look that finds nothing doubles the wait, up to this. */
+  static readonly SLOWEST_POLL_MS = 10 * 60_000;
 }
+
+/** The wait before the next look: back to the quickest after a change, else twice as long. */
+export const nextPollMs = (lastMs: number, changed: boolean) =>
+  changed
+    ? SyncTiming.QUICKEST_POLL_MS
+    : Math.min(lastMs * 2, SyncTiming.SLOWEST_POLL_MS);
 
 type SyncContextValue = {
   /** The tables the last sync changed on this phone, newest first; consumers reload those. */
@@ -61,43 +70,58 @@ function Syncing({
   const [changed, setChanged] = useState<SyncContextValue['changed']>(null);
   const live = useRef(true);
 
-  const syncNow = useCallback(async () => {
+  /** True when it brought in changes; null when the account couldn't be reached. */
+  const run = useCallback(async (): Promise<boolean | null> => {
     try {
       const tables = await engine.sync();
       if (live.current && tables.size > 0) {
         setChanged({ tables, at: Date.now() });
       }
-      return true;
+      return tables.size > 0;
     } catch (e) {
       // Offline or refused: what's waiting stays waiting, and the next try sends it.
       console.warn('Could not sync with the account', e);
-      return false;
+      return null;
     }
   }, [engine]);
 
+  const syncNow = useCallback(async () => (await run()) !== null, [run]);
+
   useEffect(() => {
     live.current = true;
-    syncNow();
-    let timer = setInterval(syncNow, SyncTiming.EVERY_MS);
+    // Looks back off while nothing changes, so an idle app costs the account little.
+    let wait = SyncTiming.QUICKEST_POLL_MS;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const look = () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        const brought = await run();
+        wait = nextPollMs(wait, brought === true);
+        if (live.current) look();
+      }, wait);
+    };
+    const now = () => {
+      wait = SyncTiming.QUICKEST_POLL_MS;
+      run().finally(() => live.current && look());
+    };
+    now();
     const appState = AppState.addEventListener('change', (state) => {
-      clearInterval(timer);
-      if (state !== 'active') return;
-      syncNow();
-      timer = setInterval(syncNow, SyncTiming.EVERY_MS);
+      clearTimeout(timer);
+      if (state === 'active') now();
     });
     let soon: ReturnType<typeof setTimeout> | undefined;
     const stopWatching = onLocalWrite(() => {
       clearTimeout(soon);
-      soon = setTimeout(syncNow, SyncTiming.AFTER_WRITE_MS);
+      soon = setTimeout(now, SyncTiming.AFTER_WRITE_MS);
     });
     return () => {
       live.current = false;
-      clearInterval(timer);
+      clearTimeout(timer);
       clearTimeout(soon);
       appState.remove();
       stopWatching();
     };
-  }, [syncNow, onLocalWrite]);
+  }, [run, onLocalWrite]);
 
   const value = useMemo<SyncContextValue>(
     () => ({ changed, syncNow, pending: engine.pending }),
