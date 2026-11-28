@@ -1,42 +1,15 @@
+import { DataTables, type DataList } from '@shared/backend/dataTables';
+
 /** Everything Tern holds about one person, as stored (weights are in pounds). */
 export type TernExport = {
   exportedAt: string;
   weightUnit: 'lb';
   settings: unknown;
-  food: unknown[];
-  weight: unknown[];
-  waypoints: unknown[];
-  restDays: unknown[];
-  savedMeals: unknown[];
-  medicationDoses: unknown[];
-  waterEntries: unknown[];
-  moodCheckins: unknown[];
-  mealCheckins: unknown[];
-  skippedMeals: unknown[];
-  skippedWeighIns: unknown[];
-  movementEntries: unknown[];
-  dayNotes: unknown[];
-  barcodeFoods: unknown[];
-};
+} & Record<DataList, unknown[]>;
 
 /** The lists in an export, each one table's rows. */
 export class TernExportLists {
-  static readonly ALL = [
-    'food',
-    'weight',
-    'waypoints',
-    'restDays',
-    'savedMeals',
-    'medicationDoses',
-    'waterEntries',
-    'moodCheckins',
-    'mealCheckins',
-    'skippedMeals',
-    'skippedWeighIns',
-    'movementEntries',
-    'dayNotes',
-    'barcodeFoods',
-  ] as const satisfies readonly (keyof TernExport)[];
+  static readonly ALL: readonly DataList[] = DataTables.ALL.map((t) => t.list);
 }
 
 export type ParsedExport =
@@ -75,7 +48,7 @@ export function parseTernExport(text: string): ParsedExport {
       exportedAt: r.exportedAt,
       weightUnit: 'lb',
       settings: r.settings ?? null,
-      ...(lists as Pick<TernExport, (typeof TernExportLists.ALL)[number]>),
+      ...(lists as Record<DataList, unknown[]>),
     },
   };
 }
