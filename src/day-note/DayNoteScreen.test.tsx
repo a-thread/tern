@@ -76,9 +76,7 @@ beforeEach(() => jest.mocked(confirm).mockClear());
 describe('DayNoteScreen', () => {
   it('saves the note and closes', async () => {
     const { ui, repo, goBack } = await show();
-    const field = await waitFor(() =>
-      ui.getByLabelText('Note about your day'),
-    );
+    const field = await waitFor(() => ui.getByLabelText('Note about your day'));
     fireEvent.changeText(field, 'Low energy, took ibuprofen');
     fireEvent.press(ui.getByText('Save'));
     expect(goBack).toHaveBeenCalled();
@@ -93,9 +91,7 @@ describe('DayNoteScreen', () => {
     const { ui, repo, goBack } = await show({
       notes: [{ day: today, text: 'Joint pain' }],
     });
-    const field = await waitFor(() =>
-      ui.getByDisplayValue('Joint pain'),
-    );
+    const field = await waitFor(() => ui.getByDisplayValue('Joint pain'));
     fireEvent.changeText(field, '   ');
     fireEvent.press(ui.getByText('Save'));
     expect(confirm).toHaveBeenCalledWith(

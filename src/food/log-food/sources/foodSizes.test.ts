@@ -40,7 +40,9 @@ describe('foodSizes', () => {
     expect(
       needsSizes(food({ portions: [{ label: 'packet', grams: 35 }] })),
     ).toBe(false);
-    expect(needsSizes(food({ last: { unit: null, quantity: 80 } }))).toBe(false);
+    expect(needsSizes(food({ last: { unit: null, quantity: 80 } }))).toBe(
+      false,
+    );
     expect(needsSizes(food({ source: FoodSource.Common }))).toBe(false);
     expect(needsSizes(food({ source: undefined }))).toBe(false);
   });
@@ -73,7 +75,9 @@ describe('foodSizes', () => {
     expect(sizesKnown(offline)).toBe(false);
     // The list stops waiting on it; a later look asks again.
     expect(sizesSettled(offline)).toBe(true);
-    fetchProduct.mockResolvedValueOnce({ portions: [{ label: 'bar', grams: 40 }] });
+    fetchProduct.mockResolvedValueOnce({
+      portions: [{ label: 'bar', grams: 40 }],
+    });
     await loadSizes(offline);
     expect(sizesKnown(offline)).toBe(true);
   });

@@ -106,7 +106,9 @@ describe('a homemade batch', () => {
     type(ui, 'How many servings it makes', '8');
     type(ui, 'Calories', '2400');
     type(ui, 'Protein', '160');
-    expect(ui.getByText('Nutrition for the whole batch (optional)')).toBeTruthy();
+    expect(
+      ui.getByText('Nutrition for the whole batch (optional)'),
+    ).toBeTruthy();
     expect(ui.getByText(/One serving: 300 cal · 20g protein/)).toBeTruthy();
     fireEvent.press(ui.getByText('Save recipe and log 1 serving'));
     expect(mockSaveRecipe).toHaveBeenCalledWith(
@@ -141,7 +143,9 @@ describe('a homemade batch', () => {
     const ui = open();
     type(ui, 'How many servings it makes', '8');
     fireEvent.press(ui.getByText('Save recipe and log 1 serving'));
-    expect(ui.getByText('You already have a meal called “Chili”.')).toBeTruthy();
+    expect(
+      ui.getByText('You already have a meal called “Chili”.'),
+    ).toBeTruthy();
     expect(mockAdd).not.toHaveBeenCalled();
   });
 

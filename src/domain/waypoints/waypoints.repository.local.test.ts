@@ -10,7 +10,10 @@ import {
 describe.each<[string, () => Promise<WaypointsRepository>]>([
   // No seeded history, so both start from an empty ledger.
   ['memory', async () => createMemoryWaypointsRepository(0, [])],
-  ['local', async () => createLocalWaypointsRepository(await createMigratedSqlJsDb())],
+  [
+    'local',
+    async () => createLocalWaypointsRepository(await createMigratedSqlJsDb()),
+  ],
 ])('%s waypoints repository', (_name, create) => {
   it('starts with an empty ledger', async () => {
     expect(await (await create()).load('2026-10-18')).toEqual({
@@ -41,7 +44,10 @@ describe.each<[string, () => Promise<WaypointsRepository>]>([
     await repo.load('2026-10-18');
     await repo.award(WaypointSource.Water, 10, '2026-10-18');
     await repo.revoke(WaypointSource.Water, '2026-10-18');
-    expect(await repo.load('2026-10-18')).toEqual({ total: 0, todaySources: [] });
+    expect(await repo.load('2026-10-18')).toEqual({
+      total: 0,
+      todaySources: [],
+    });
     expect(await repo.history()).toEqual([]);
   });
 });

@@ -51,7 +51,10 @@ export function createSupabaseWeightRepository(
         skipped
           ? db
               .from('skipped_weigh_ins')
-              .upsert({ day }, { onConflict: 'user_id,day', ignoreDuplicates: true })
+              .upsert(
+                { day },
+                { onConflict: 'user_id,day', ignoreDuplicates: true },
+              )
           : db.from('skipped_weigh_ins').delete().eq('day', day),
       );
     },

@@ -115,7 +115,9 @@ describe('Journey on a wide screen', () => {
     open();
     await screen.findByText('Stops');
     expect(screen.getByTestId('journey-map')).toBeTruthy();
-    expect(StyleSheet.flatten(screen.getByTestId('journey').props.style)).toMatchObject({
+    expect(
+      StyleSheet.flatten(screen.getByTestId('journey').props.style),
+    ).toMatchObject({
       flexDirection: 'row',
     });
   });
@@ -130,7 +132,11 @@ describe('Journey on a wide screen', () => {
     });
     // The flat map is 340 wide for every 200 tall.
     const fitted = screen.getByTestId('journey-map-room').children[0];
-    expect(typeof fitted === 'string' ? null : StyleSheet.flatten(fitted.props.style)).toEqual({
+    expect(
+      typeof fitted === 'string'
+        ? null
+        : StyleSheet.flatten(fitted.props.style),
+    ).toEqual({
       width: 170,
     });
   });
@@ -139,7 +145,8 @@ describe('Journey on a wide screen', () => {
     open();
     await screen.findByText('Stops');
     expect(
-      StyleSheet.flatten(screen.getByTestId('journey').props.style).flexDirection,
+      StyleSheet.flatten(screen.getByTestId('journey').props.style)
+        .flexDirection,
     ).toBeUndefined();
   });
 });

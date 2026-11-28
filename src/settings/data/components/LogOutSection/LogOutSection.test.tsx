@@ -1,5 +1,10 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react-native';
 
 import { ToastProvider } from '@shared/state/ToastContext';
 import { LogOutSection } from './LogOutSection';
@@ -8,7 +13,9 @@ let mockSignedIn = true;
 const mockSignOut = jest.fn();
 jest.mock('@/domain/auth/AuthContext', () => ({
   useAuth: () => ({
-    session: mockSignedIn ? { user: { id: 'me', email: 'me@example.com' } } : null,
+    session: mockSignedIn
+      ? { user: { id: 'me', email: 'me@example.com' } }
+      : null,
     signOut: mockSignOut,
   }),
 }));
@@ -40,7 +47,9 @@ describe('LogOutSection', () => {
     mockSignOut.mockRejectedValue(new Error('offline'));
     show();
     fireEvent.press(screen.getByText('Log out'));
-    expect(await screen.findByText("Couldn't log out — please try again.")).toBeTruthy();
+    expect(
+      await screen.findByText("Couldn't log out — please try again."),
+    ).toBeTruthy();
   });
 
   it('is hidden when signed out', () => {

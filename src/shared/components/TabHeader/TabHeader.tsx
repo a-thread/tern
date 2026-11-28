@@ -1,5 +1,12 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View, ViewStyle, type HostInstance } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+  type HostInstance,
+} from 'react-native';
 
 import { colors, space, typography } from '../../theme';
 import { Icon } from '../ui';

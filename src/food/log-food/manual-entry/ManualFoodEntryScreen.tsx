@@ -107,11 +107,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
   const eachLine = [
     tracksCalories ? `${each.calories} cal` : null,
     ...(showMacros
-      ? [
-          `${each.protein}g protein`,
-          `${each.carbs}g carbs`,
-          `${each.fat}g fat`,
-        ]
+      ? [`${each.protein}g protein`, `${each.carbs}g carbs`, `${each.fat}g fat`]
       : []),
   ]
     .filter(Boolean)
@@ -324,10 +320,10 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
             {needsTier && name.trim()
               ? 'Choose a food type to save'
               : batch
-              ? asRecipe
-                ? 'Save recipe and log 1 serving'
-                : 'Log 1 serving'
-              : 'Save and log'}
+                ? asRecipe
+                  ? 'Save recipe and log 1 serving'
+                  : 'Log 1 serving'
+                : 'Save and log'}
           </Text>
         </Pressable>
       </ScrollView>

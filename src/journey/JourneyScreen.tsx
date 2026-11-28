@@ -1,5 +1,12 @@
 import React, { useMemo, useRef } from 'react';
-import { Animated, Pressable, View, Text, StyleSheet, type HostInstance } from 'react-native';
+import {
+  Animated,
+  Pressable,
+  View,
+  Text,
+  StyleSheet,
+  type HostInstance,
+} from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 

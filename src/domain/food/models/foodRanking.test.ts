@@ -144,8 +144,16 @@ describe('stableMerge', () => {
 
 describe('dishes', () => {
   it('puts the food itself above a dish it is only part of', () => {
-    const rice = scoreResult('white rice', food('Rice, white, cooked'), FoodSource.Usda);
-    const dish = scoreResult('white rice', food('Beans and white rice'), FoodSource.Usda);
+    const rice = scoreResult(
+      'white rice',
+      food('Rice, white, cooked'),
+      FoodSource.Usda,
+    );
+    const dish = scoreResult(
+      'white rice',
+      food('Beans and white rice'),
+      FoodSource.Usda,
+    );
     expect(rice).toBeGreaterThan(dish);
   });
 

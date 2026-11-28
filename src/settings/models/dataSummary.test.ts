@@ -15,6 +15,8 @@ describe('dataSummary', () => {
   });
 
   it('just says what the page does for sample data', () => {
-    expect(dataSummary({ home: null, canImport: false })).toBe('Export or delete');
+    expect(dataSummary({ home: null, canImport: false })).toBe(
+      'Export or delete',
+    );
   });
 });
