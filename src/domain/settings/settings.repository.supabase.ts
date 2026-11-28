@@ -2,24 +2,7 @@ import type { TernClient } from '@shared/backend/supabase';
 import { ok, rows } from '@shared/backend/query';
 import type { AppSettings } from './models/appSettings';
 import type { SettingsRepository } from './settings.repository';
-
-/** The tables anything logged lands in; a row in any of them means the account is in use. */
-const LOGGED_TABLES = [
-  'food_entries',
-  'skipped_meals',
-  'saved_meals',
-  'weight_entries',
-  'skipped_weigh_ins',
-  'waypoint_events',
-  'rest_days',
-  'medication_doses',
-  'water_entries',
-  'mood_checkins',
-  'meal_checkins',
-  'movement_entries',
-  'day_notes',
-  'barcode_foods',
-] as const;
+import { DataTables } from '@shared/backend/dataTables';
 
 export function createSupabaseSettingsRepository(
   db: TernClient,
@@ -46,7 +29,8 @@ export function createSupabaseSettingsRepository(
     },
     async hasLoggedAnything() {
       const found = await Promise.all(
-        LOGGED_TABLES.map((table) =>
+        // A row in any table of logged data means the account is in use.
+        DataTables.ALL.map(({ table }) =>
           rows(db.from(table).select('user_id').limit(1)),
         ),
       );
