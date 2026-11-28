@@ -23,6 +23,9 @@ grant select, insert, update, delete on tern.skipped_meals to authenticated;
 -- These keep the ledger to that even if a request is made by hand. There's no
 -- leaderboard, so this is about the journey staying honest, not about security.
 
+-- The inline `points > 0` check from the first schema already has this name on a fresh
+-- database, so it goes first; this one is stricter.
+alter table tern.waypoint_events drop constraint if exists waypoint_events_points_check;
 alter table tern.waypoint_events
   add constraint waypoint_events_points_check check (
     (source = 'steps' and points = 40)
