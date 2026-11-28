@@ -6,7 +6,13 @@ export type LogFoodStackParamList = {
   Search: { meal: FoodEntry['meal']; pick?: boolean };
   BarcodeScan: { meal: FoodEntry['meal']; pick?: boolean };
   FoodDetail: { meal: FoodEntry['meal']; result: SearchResult; pick?: boolean };
-  ManualFoodEntry: { meal: FoodEntry['meal']; name?: string; pick?: boolean };
+  /** `barcode` is a scan that wasn't found; the food made here is remembered for it. */
+  ManualFoodEntry: {
+    meal: FoodEntry['meal'];
+    name?: string;
+    pick?: boolean;
+    barcode?: string;
+  };
   SavedMeal: { meal: FoodEntry['meal']; mealId: string };
   /** `recentId` is a RecentMeal id: the day and meal it was logged as. */
   RecentMeal: { meal: FoodEntry['meal']; recentId: string };

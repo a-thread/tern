@@ -9,5 +9,5 @@ export enum ScanPhaseKind {
 export type ScanPhase =
   | { kind: ScanPhaseKind.Scanning }
   | { kind: ScanPhaseKind.Looking }
-  | { kind: ScanPhaseKind.Miss; name?: string }
+  | { kind: ScanPhaseKind.Miss; barcode: string; name?: string }
   | { kind: ScanPhaseKind.Error };
