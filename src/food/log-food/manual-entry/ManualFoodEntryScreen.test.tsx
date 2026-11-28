@@ -17,6 +17,10 @@ jest.mock('@/domain/saved-meals/SavedMealsContext', () => ({
     saveRecipe: mockSaveRecipe,
   }),
 }));
+const mockRemember = jest.fn();
+jest.mock('@/domain/barcode-foods/BarcodeFoodsContext', () => ({
+  useBarcodeFoods: () => ({ remember: mockRemember }),
+}));
 let mockUnits = 'imperial';
 jest.mock('@/domain/settings/hooks/useUnits', () => ({
   useUnits: () => ({ units: mockUnits }),
@@ -31,10 +35,10 @@ const metrics = {
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
-function open() {
+function open(params: object = {}) {
   const props = {
     navigation: { goBack: jest.fn(), getParent: () => null },
-    route: { params: { meal: Meal.Lunch, name: 'Chili' } },
+    route: { params: { meal: Meal.Lunch, name: 'Chili', ...params } },
   } as unknown as React.ComponentProps<typeof ManualFoodEntryScreen>;
   return render(
     <SafeAreaProvider initialMetrics={metrics}>
@@ -54,6 +58,7 @@ const display = (over: object) => ({
 
 beforeEach(() => {
   mockAdd.mockClear();
+  mockRemember.mockClear();
   mockSaveRecipe.mockReset();
   mockSaveRecipe.mockReturnValue({ ok: true });
   mockUnits = Units.Imperial;
@@ -206,5 +211,26 @@ describe('ManualFoodEntryScreen', () => {
     expect(mockAdd).toHaveBeenCalledWith(
       expect.objectContaining({ name: 'Chili', meal: Meal.Lunch }),
     );
+  });
+});
+
+describe('a barcode that was not found', () => {
+  it('remembers the food for the barcode, so the next scan finds it', () => {
+    mockDisplay = display({});
+    const ui = open({ barcode: '2999999999995' });
+    type(ui, 'Calories', '210');
+    fireEvent.press(ui.getByText('Save and log'));
+    expect(mockRemember).toHaveBeenCalledWith({
+      barcode: '2999999999995',
+      item: expect.objectContaining({ name: 'Chili', calories: 210 }),
+    });
+    expect(mockAdd).toHaveBeenCalled();
+  });
+
+  it('remembers nothing for a food made without a scan', () => {
+    mockDisplay = display({});
+    const ui = open();
+    fireEvent.press(ui.getByText('Save and log'));
+    expect(mockRemember).not.toHaveBeenCalled();
   });
 });

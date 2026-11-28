@@ -2,7 +2,7 @@ import { round1, toFiniteNumber } from '@shared/utils/number';
 import type { Tier } from '@/domain/food/models/foodEntry';
 import { servingPortion } from '@/domain/food/models/servingText';
 import { isVolumeAmount } from '@/domain/food/models/volume';
-import { getJson } from '@/domain/food/sources/http';
+import { FoodApiError, getJson } from '@/domain/food/sources/http';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { FoodSource } from '@/domain/food/models/foodSource';
 import {
@@ -157,14 +157,19 @@ export async function getProductByBarcode(
 ): Promise<BarcodeLookup> {
   const clean = code.trim();
   if (!isValidBarcode(clean)) return { status: 'not-found' };
-  const json = (await getJson(
-    `${PRODUCT_URL}/${clean}.json?fields=${FIELDS}`,
-    signal,
-    { 'User-Agent': USER_AGENT },
-  )) as {
-    status?: number;
-    product?: OffProduct;
-  };
+  let json: { status?: number; product?: OffProduct };
+  try {
+    json = (await getJson(
+      `${PRODUCT_URL}/${clean}.json?fields=${FIELDS}`,
+      signal,
+      { 'User-Agent': USER_AGENT },
+    )) as typeof json;
+  } catch (e) {
+    // OFF answers some unknown barcodes with a 404 rather than status 0.
+    if (e instanceof FoodApiError && e.status === 404)
+      return { status: 'not-found' };
+    throw e;
+  }
   logFoodApi(
     `Open Food Facts barcode ${clean}`,
     !isFoodApiLogOn()

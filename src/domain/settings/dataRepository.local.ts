@@ -117,6 +117,13 @@ const IMPORTS: Record<(typeof TernExportLists.ALL)[number], TableImport> = {
     times: ['updated_at'],
     defaults: { updated_at: now },
   },
+  barcodeFoods: {
+    table: 'barcode_foods',
+    columns: ['barcode', 'item', 'updated_at'],
+    times: ['updated_at'],
+    json: ['item'],
+    defaults: { updated_at: now },
+  },
 };
 
 /** One value from a file as the column stores it; null for anything that doesn't fit. */
@@ -210,6 +217,10 @@ export function createLocalDataRepository(db: LocalDb): DataRepository {
         skippedWeighIns: await all('skipped_weigh_ins'),
         movementEntries: await all('movement_entries'),
         dayNotes: await all('day_notes'),
+        barcodeFoods: (await all('barcode_foods')).map((r) => ({
+          ...r,
+          item: JSON.parse(r.item as string),
+        })),
       };
     },
 

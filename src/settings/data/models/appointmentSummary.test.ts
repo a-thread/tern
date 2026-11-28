@@ -52,6 +52,7 @@ const data = (over: Partial<TernExport> = {}): TernExport => ({
   skippedWeighIns: [],
   movementEntries: [{ day: '2026-11-07', activity: 'walk', minutes: 30 }],
   dayNotes: [{ day: '2026-11-08', text: 'a private note' }],
+  barcodeFoods: [],
   ...over,
 });
 

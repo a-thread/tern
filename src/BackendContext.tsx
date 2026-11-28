@@ -74,6 +74,12 @@ import {
 } from './domain/day-notes/dayNotes.repository';
 import { createSupabaseDayNotesRepository } from './domain/day-notes/dayNotes.repository.supabase';
 import { createLocalDayNotesRepository } from './domain/day-notes/dayNotes.repository.local';
+import {
+  createMemoryBarcodeFoodsRepository,
+  type BarcodeFoodsRepository,
+} from './domain/barcode-foods/barcodeFoods.repository';
+import { createSupabaseBarcodeFoodsRepository } from './domain/barcode-foods/barcodeFoods.repository.supabase';
+import { createLocalBarcodeFoodsRepository } from './domain/barcode-foods/barcodeFoods.repository.local';
 import type { WorkoutsSource } from './domain/movement/movement.healthconnect';
 import { createHealthWorkouts } from './domain/movement/movement.health';
 import type { DataRepository } from './domain/settings/dataRepository';
@@ -129,6 +135,7 @@ export type Backend = {
   mealCheckIns: MealCheckInsRepository;
   movement: MovementRepository;
   dayNotes: DayNotesRepository;
+  barcodeFoods: BarcodeFoodsRepository;
   workouts: WorkoutsSource | null;
   commonFoods: CommonFoodsRepository;
   /** Account only: syncs the server's Plus record before writing. */
@@ -160,6 +167,7 @@ export function createMemoryBackend(): Backend {
     commonFoods: createMemoryCommonFoodsRepository(),
     movement: createMemoryMovementRepository(),
     dayNotes: createMemoryDayNotesRepository(),
+    barcodeFoods: createMemoryBarcodeFoodsRepository(),
     workouts: null,
     // Without Supabase, ternaries are tried in memory: join with the sample's code.
     ternary: createMemoryTernaryRepository(),
@@ -203,6 +211,7 @@ export function createLocalBackend(db: LocalDb): Backend {
     commonFoods: createMemoryCommonFoodsRepository(),
     movement: createLocalMovementRepository(db),
     dayNotes: createLocalDayNotesRepository(db),
+    barcodeFoods: createLocalBarcodeFoodsRepository(db),
     workouts: createHealthWorkouts(),
     data: createLocalDataRepository(db),
     settingsDefaults: phoneSettings,
@@ -260,6 +269,7 @@ export function createRemoteBackend(): Backend {
     commonFoods: createSupabaseCommonFoodsRepository(supabase),
     movement: createSupabaseMovementRepository(supabase),
     dayNotes: createSupabaseDayNotesRepository(supabase),
+    barcodeFoods: createSupabaseBarcodeFoodsRepository(supabase),
     workouts: createHealthWorkouts(),
     data: createSupabaseDataRepository(supabase),
     syncPlus: createSupabasePlusSync(supabase),

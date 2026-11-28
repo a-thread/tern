@@ -17,6 +17,7 @@ const TABLES = {
   skippedWeighIns: 'skipped_weigh_ins',
   movementEntries: 'movement_entries',
   dayNotes: 'day_notes',
+  barcodeFoods: 'barcode_foods',
 } as const;
 
 /** Each table's key, so paging through it in that order skips and repeats nothing. */
@@ -34,6 +35,7 @@ const KEYS: Record<(typeof TABLES)[keyof typeof TABLES], string[]> = {
   skipped_weigh_ins: ['day'],
   movement_entries: ['id'],
   day_notes: ['day'],
+  barcode_foods: ['barcode'],
 };
 
 // The server caps rows per request, so read pages until one comes back empty.
@@ -70,6 +72,7 @@ export function createSupabaseDataRepository(db: TernClient): DataRepository {
         skippedWeighIns,
         movementEntries,
         dayNotes,
+        barcodeFoods,
       ] = await Promise.all([
         db.from('settings').select('data').maybeSingle(),
         all(TABLES.food),
@@ -85,6 +88,7 @@ export function createSupabaseDataRepository(db: TernClient): DataRepository {
         all(TABLES.skippedWeighIns),
         all(TABLES.movementEntries),
         all(TABLES.dayNotes),
+        all(TABLES.barcodeFoods),
       ]);
       if (settings.error) throw settings.error;
       return {
@@ -104,6 +108,7 @@ export function createSupabaseDataRepository(db: TernClient): DataRepository {
         skippedWeighIns,
         movementEntries,
         dayNotes,
+        barcodeFoods,
       };
     },
 

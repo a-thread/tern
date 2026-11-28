@@ -18,6 +18,7 @@ const LOGGED_TABLES = [
   'meal_checkins',
   'movement_entries',
   'day_notes',
+  'barcode_foods',
 ] as const;
 
 export function createSupabaseSettingsRepository(

@@ -16,6 +16,7 @@ export type TernExport = {
   skippedWeighIns: unknown[];
   movementEntries: unknown[];
   dayNotes: unknown[];
+  barcodeFoods: unknown[];
 };
 
 /** The lists in an export, each one table's rows. */
@@ -34,6 +35,7 @@ export class TernExportLists {
     'skippedWeighIns',
     'movementEntries',
     'dayNotes',
+    'barcodeFoods',
   ] as const satisfies readonly (keyof TernExport)[];
 }
 

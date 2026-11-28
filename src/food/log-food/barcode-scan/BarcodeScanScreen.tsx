@@ -37,8 +37,8 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
     navigation.navigate('FoodDetail', { meal, result, pick }),
   );
 
-  const addByHand = (name?: string) =>
-    navigation.navigate('ManualFoodEntry', { meal, name, pick });
+  const addByHand = (found?: { barcode: string; name?: string }) =>
+    navigation.navigate('ManualFoodEntry', { meal, pick, ...found });
 
   const granted = permission?.granted === true;
 
@@ -128,7 +128,12 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
               in a few taps.
             </Text>
             <View style={s.cardActions}>
-              <Pressable onPress={() => addByHand(phase.name)} hitSlop={8}>
+              <Pressable
+                onPress={() =>
+                  addByHand({ barcode: phase.barcode, name: phase.name })
+                }
+                hitSlop={8}
+              >
                 <Text style={s.action}>Add it yourself</Text>
               </Pressable>
               <Pressable onPress={scanAgain} hitSlop={8}>

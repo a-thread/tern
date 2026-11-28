@@ -38,6 +38,7 @@ import {
 import type { Tier } from '@/domain/food/models/foodEntry';
 import { useFood } from '@/domain/food/FoodContext';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
+import { useBarcodeFoods } from '@/domain/barcode-foods/BarcodeFoodsContext';
 import { TierPicker } from '../../components/TierPicker/TierPicker';
 import { FoodTypeLabel } from '../../components/FoodTypeLabel/FoodTypeLabel';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
@@ -46,10 +47,11 @@ import type { LogFoodStackParamList } from '../navigation';
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'ManualFoodEntry'>;
 
 export default function ManualFoodEntryScreen({ navigation, route }: Props) {
-  const { meal, name: initialName, pick } = route.params;
+  const { meal, name: initialName, pick, barcode } = route.params;
   const insets = useSafeAreaInsets();
   const { addFoodEntry } = useFood();
   const { addDraftItem, saveRecipe } = useSavedMeals();
+  const barcodeFoods = useBarcodeFoods();
   const { showTiers, showTierNumber, tracksCalories, showMacros } =
     useFoodDisplay();
   // Calories or macros are asked for; without them, the screen is just a name and a serving.
@@ -118,6 +120,8 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
 
   const save = () => {
     if (!canSave) return;
+    if (barcode)
+      barcodeFoods.remember({ barcode, item: homemadeItem(homemade) });
     if (pick) {
       // Building a saved meal: add to the meal being edited, not today's log.
       addDraftItem(homemadeItem(homemade));

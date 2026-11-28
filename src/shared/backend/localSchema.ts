@@ -123,6 +123,13 @@ export class LocalSchema {
 
     // 5: a walk logged as steps instead of minutes
     `ALTER TABLE movement_entries ADD COLUMN steps INTEGER`,
+
+    // 6: a food added by hand for a barcode Open Food Facts didn't have
+    `CREATE TABLE barcode_foods (
+       barcode TEXT PRIMARY KEY NOT NULL,
+       item TEXT NOT NULL,
+       updated_at TEXT NOT NULL
+     )`,
   ];
 
   /** Every table holding the person's data, for export and "delete my data". */
@@ -141,5 +148,6 @@ export class LocalSchema {
     'meal_checkins',
     'movement_entries',
     'day_notes',
+    'barcode_foods',
   ] as const;
 }
