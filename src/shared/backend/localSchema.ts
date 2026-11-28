@@ -1,3 +1,5 @@
+import { DataTables } from './dataTables';
+
 /**
  * Mirrors `supabase/migrations/` minus `user_id`. Append only: never edit a shipped migration,
  * since phones that ran it won't run it again.
@@ -133,21 +135,8 @@ export class LocalSchema {
   ];
 
   /** Every table holding the person's data, for export and "delete my data". */
-  static readonly DATA_TABLES = [
+  static readonly DATA_TABLES: readonly string[] = [
     'settings',
-    'food_entries',
-    'skipped_meals',
-    'saved_meals',
-    'weight_entries',
-    'skipped_weigh_ins',
-    'waypoint_events',
-    'rest_days',
-    'medication_doses',
-    'water_entries',
-    'mood_checkins',
-    'meal_checkins',
-    'movement_entries',
-    'day_notes',
-    'barcode_foods',
-  ] as const;
+    ...DataTables.ALL.map((t) => t.table),
+  ];
 }
