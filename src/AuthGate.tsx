@@ -10,15 +10,19 @@ import {
   setLocalMeta,
 } from '@shared/backend/localMeta';
 import { useToast } from '@shared/state/ToastContext';
+import { stopSyncing } from '@shared/backend/sync/syncEngine';
 import {
+  type Account,
   type Backend,
   BackendProvider,
+  createAccount,
+  createAccountSyncEngine,
   createBlankMemoryBackend,
   createLocalBackend,
   createMemoryBackend,
-  createRemoteBackend,
   createServerPlusGrant,
   createSubscriptionRepository,
+  createSyncedBackend,
 } from './BackendContext';
 import { AuthProvider, useAuth } from './domain/auth/AuthContext';
 import type { DataRepository } from './domain/settings/dataRepository';
@@ -39,11 +43,17 @@ import {
   readRememberedConsent,
   rememberedConsent,
 } from './domain/consent/models/healthConsent';
-import { copyToPhone, lapsedData, moveToAccount } from './accountMoves';
+import {
+  copyToPhone,
+  joinAccount,
+  lapsedData,
+  syncedData,
+} from './accountMoves';
 
 /**
- * Signed out: the phone. Signed in with Plus: the account (the phone moves in first). Plus
- * ended: the phone, with the account's log copied down. No Supabase keys: sample data.
+ * Signed out: the phone. Signed in with Plus: the account's log, on the phone and synced (the
+ * phone's own log moves in first). Plus ended: the phone, with the account's log copied down.
+ * No Supabase keys: sample data.
  */
 export default function AuthGate({ children }: { children: React.ReactNode }) {
   if (!isBackendConfigured) {
@@ -101,10 +111,7 @@ function ChooseBackend({ children }: { children: React.ReactNode }) {
   const auth = useAuth()!;
   const plus = useSubscription();
   const userId = auth.session?.user.id ?? null;
-  const remote = useMemo(
-    () => (userId ? createRemoteBackend() : null),
-    [userId],
-  );
+  const remote = useMemo(() => (userId ? createAccount() : null), [userId]);
   // The store has answered for this account (not still the phone, from before signing in).
   const settled = plus.checkedFor === userId;
   const lapsed = isPlusLapsed(userId, plus);
@@ -138,7 +145,7 @@ function ChooseBackend({ children }: { children: React.ReactNode }) {
         onClose={auth.closeSignIn}
         screens={<PaywallScreen onBack={auth.closeSignIn} />}
       >
-        <PhoneBackend lapsed={{ userId, account: remote.data! }}>
+        <PhoneBackend lapsed={{ userId, account: remote.data }}>
           {children}
         </PhoneBackend>
       </SignInOver>
@@ -182,7 +189,7 @@ function ConsentGate({
   children,
 }: {
   userId: string;
-  backend: Backend;
+  backend: Account;
   moveIn: boolean;
   children: React.ReactNode;
 }) {
@@ -254,8 +261,10 @@ function ConsentGate({
   }, []);
 
   const withdraw = useCallback(async () => {
-    const account = backend.data!;
+    const account = backend.data;
     const db = await openLocalDb();
+    // Nothing more goes to the account; the phone already holds everything synced.
+    await stopSyncing(db);
     // A stale copy of this account is refreshed; another account's is left for copyToPhone to
     // clear, so the two logs never mix.
     if ((await getLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT)) === userId) {
@@ -292,7 +301,7 @@ function ConsentGate({
         <PhoneBackend
           lapsed={{
             userId,
-            account: backend.data!,
+            account: backend.data,
             notice: phoneNotice,
             always: true,
             failedNotice: DECLINED_COPY_FAILED,
@@ -362,87 +371,128 @@ const s = StyleSheet.create({ fill: { flex: 1 } });
 const NOT_SYNCED_NOTICE =
   "Your account can't sync yet, so Tern is saving to this phone for now. It moves into your account once Tern Plus is confirmed.";
 
+enum Fallback {
+  /** The server doesn't count Plus: the phone, with the account's log copied down. */
+  Refused = 'refused',
+  /** Plus isn't confirmed and the phone has its own log, which stays as it is. */
+  Unconfirmed = 'unconfirmed',
+}
+
 /**
  * Syncs the server's Plus record first, since it gates writes. If the server says no, falls
- * back to the phone; otherwise `moveIn` uploads the phone's log.
+ * back to the phone; otherwise the phone's database becomes the account's log and syncs, with
+ * `moveIn` sending the phone's own log up.
  */
 function AccountBackend({
   userId,
-  backend,
+  backend: account,
   moveIn,
   children,
 }: {
   userId: string;
-  backend: Backend;
+  backend: Account;
   moveIn: boolean;
   children: React.ReactNode;
 }) {
   const toast = useToast();
-  const [ready, setReady] = useState(false);
-  const [refused, setRefused] = useState(false);
+  const [backend, setBackend] = useState<Backend | null>(null);
+  const [fallback, setFallback] = useState<Fallback | null>(null);
 
   useEffect(() => {
     let live = true;
-    // null when offline: benefit of the doubt, since no save would reach it anyway.
-    const sync = async () => {
+    // null when offline: benefit of the doubt, since nothing reaches it until it's back anyway.
+    const plusSynced = async () => {
       try {
-        return (await backend.syncPlus?.()) ?? true;
+        return (await account.syncPlus?.()) ?? true;
       } catch (e) {
         console.warn('Could not bring the server up to date with Tern Plus', e);
         return null;
       }
     };
-    sync()
-      .then(async (synced) => {
-        // The account would refuse every row: stay on the phone, and leave its log there.
-        if (synced === false) {
-          console.warn(
-            "The server doesn't count Tern Plus yet; using the phone",
-          );
-          if (live) setRefused(true);
-          return 0;
+    const open = async (): Promise<Backend | Fallback> => {
+      // The account would refuse every row: stay on the phone, and leave its log there.
+      if ((await plusSynced()) === false) {
+        console.warn("The server doesn't count Tern Plus yet; using the phone");
+        return Fallback.Refused;
+      }
+      const db = await openLocalDb();
+      const engine = createAccountSyncEngine(db, account);
+      const phone = createLocalBackend(db).data!;
+      const queued = await joinAccount(
+        engine,
+        phone,
+        account.data,
+        db,
+        userId,
+        moveIn,
+      );
+      if (queued === null) return Fallback.Unconfirmed;
+      const synced = createSyncedBackend(
+        db,
+        account,
+        engine,
+        syncedData(phone, account.data, db, userId),
+      );
+      // The first time, wait for the account's log, so setup or empty days don't show first.
+      const first = !(await engine.hasPulled());
+      if (first || queued > 0) {
+        try {
+          await engine.sync();
+          if (queued > 0) {
+            toast.show(
+              `Moved ${queued} ${queued === 1 ? 'entry' : 'entries'} from this phone into your account.`,
+            );
+          }
+        } catch (e) {
+          // Kept on the phone and queued, so it's sent once the account can be reached.
+          console.warn('Could not sync with the account', e);
+          if (queued > 0) {
+            toast.show(
+              "Couldn't move this phone's data into your account yet. It's safe on the phone, and Tern will try again.",
+            );
+          }
         }
-        // Nothing is moved on a Plus the store didn't confirm, or the server couldn't.
-        if (synced === null || !moveIn) return 0;
-        const db = await openLocalDb();
-        return moveToAccount(
-          createLocalBackend(db).data!,
-          backend.data!,
-          db,
-          userId,
-        );
-      })
-      .then((added) => {
-        if (added) {
-          toast.show(
-            `Moved ${added} ${added === 1 ? 'entry' : 'entries'} from this phone into your account.`,
-          );
-        }
+      }
+      return synced;
+    };
+    open()
+      .then((next) => {
+        if (!live) return;
+        if (typeof next === 'object') setBackend(next);
+        else setFallback(next);
       })
       .catch((e) => {
         // Nothing on the phone was cleared, so it's tried again next time.
-        console.warn("Could not move the phone's log into the account", e);
+        console.warn("Could not set up the account's log on this phone", e);
         toast.show(
           "Couldn't move this phone's data into your account yet. It's safe on the phone, and Tern will try again.",
         );
-      })
-      .finally(() => live && setReady(true));
+        if (live) setFallback(Fallback.Unconfirmed);
+      });
     return () => {
       live = false;
     };
-  }, [backend, moveIn, toast, userId]);
+  }, [account, moveIn, toast, userId]);
 
-  if (!ready) return <LoadingScreen />;
-  if (refused) {
+  if (fallback === Fallback.Refused) {
     return (
       <PhoneBackend
-        lapsed={{ userId, account: backend.data!, notice: NOT_SYNCED_NOTICE }}
+        lapsed={{ userId, account: account.data, notice: NOT_SYNCED_NOTICE }}
       >
         {children}
       </PhoneBackend>
     );
   }
-  return <BackendProvider backend={backend}>{children}</BackendProvider>;
+  // The phone's own log, untouched: the account's isn't mixed into it.
+  if (fallback === Fallback.Unconfirmed) {
+    return <PhoneBackend>{children}</PhoneBackend>;
+  }
+  if (!backend) return <LoadingScreen />;
+  return (
+    <BackendProvider key={`account-${userId}`} backend={backend}>
+      {children}
+    </BackendProvider>
+  );
 }
 
 /** Opened once and kept across sign-ins; `lapsed` copies the account's log down first. */
@@ -479,6 +529,17 @@ function PhoneBackend({
     const open = async (): Promise<Backend> => {
       const db = await openLocalDb();
       const local = createLocalBackend(db);
+      // Signed out of an account whose log is here and all synced: it stays with the account.
+      // With changes not yet sent it stays, for that account to send on signing back in.
+      if (!lapsedFor && (await getLocalMeta(db, LocalMetaKey.SYNC_USER))) {
+        const [{ waiting }] = await db.all<{ waiting: number }>(
+          'SELECT COUNT(*) AS waiting FROM sync_outbox',
+        );
+        if (waiting === 0) {
+          await stopSyncing(db);
+          await local.data!.deleteAll();
+        }
+      }
       if (lapsedFor && account) {
         try {
           const copied = await copyToPhone(account, local.data!, db, lapsedFor);

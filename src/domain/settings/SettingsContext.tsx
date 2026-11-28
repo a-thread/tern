@@ -30,6 +30,8 @@ type SettingsContextValue = {
   settings: AppSettings;
   ready: boolean;
   updateSettings: (patch: Partial<AppSettings>) => void;
+  /** Reads the saved settings again (another phone changed them). */
+  reload: () => void;
 };
 
 const [SettingsContext, useSettings] =
@@ -52,6 +54,8 @@ export function SettingsProvider({
   const toast = useToast();
   const [settings, setSettings] = useState<AppSettings>(defaults);
   const [ready, setReady] = useState(false);
+  const [loads, setLoads] = useState(0);
+  const reload = useCallback(() => setLoads((n) => n + 1), []);
   const latest = useRef(settings);
   latest.current = settings;
   // Sign-up keeps the name in auth metadata until confirmation; the first load copies it.
@@ -167,7 +171,7 @@ export function SettingsProvider({
     return () => {
       cancelled = true;
     };
-  }, [repo, defaults]);
+  }, [repo, defaults, loads]);
 
   const updateSettings = useCallback(
     (patch: Partial<AppSettings>) => {
@@ -194,8 +198,8 @@ export function SettingsProvider({
   );
 
   const value = useMemo<SettingsContextValue>(
-    () => ({ settings, ready, updateSettings }),
-    [settings, ready, updateSettings],
+    () => ({ settings, ready, updateSettings, reload }),
+    [settings, ready, updateSettings, reload],
   );
 
   return (

@@ -1,6 +1,14 @@
 import type { LocalDb } from '@shared/backend/localDb';
-import { rowToMood } from './mood.repository.supabase';
 import type { MoodRepository } from './mood.repository';
+import type { MoodEntry } from './models/moodEntry';
+
+type MoodRow = { day: string; mood: number; stress: number };
+
+export const rowToMood = (row: MoodRow): MoodEntry => ({
+  day: row.day,
+  mood: Number(row.mood),
+  stress: Number(row.stress),
+});
 
 export function createLocalMoodRepository(db: LocalDb): MoodRepository {
   return {

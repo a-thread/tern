@@ -1,7 +1,62 @@
 import type { LocalDb, SqlValue } from '@shared/backend/localDb';
-import type { FoodEntry } from './models/foodEntry';
-import { patchToRow, rowToFood } from './food.repository.supabase';
 import type { FoodRepository } from './food.repository';
+import type { FoodEntry, NewFoodEntry, Tier } from './models/foodEntry';
+import { MeasureShape, parseMeasure } from './models/measure';
+
+export type FoodRow = {
+  id: string;
+  logged_on: string;
+  meal: FoodEntry['meal'];
+  name: string;
+  brand: string | null;
+  servings: number | string;
+  serving_label: string;
+  calories: number | string;
+  protein: number | string;
+  carbs: number | string;
+  fat: number | string;
+  tier: number;
+  tier_overridden: boolean;
+  measure?: unknown;
+};
+
+export function rowToFood(row: FoodRow): FoodEntry {
+  return {
+    id: row.id,
+    name: row.name,
+    brand: row.brand ?? undefined,
+    meal: row.meal,
+    servings: Number(row.servings),
+    servingLabel: row.serving_label,
+    calories: Number(row.calories),
+    protein: Number(row.protein),
+    carbs: Number(row.carbs),
+    fat: Number(row.fat),
+    tier: row.tier as Tier,
+    tierOverridden: row.tier_overridden || undefined,
+    measure: parseMeasure(row.measure),
+  };
+}
+
+/** Maps only the fields present in `patch`, so a partial update never clobbers the rest. */
+export function patchToRow(patch: Partial<NewFoodEntry>) {
+  const row: Record<string, unknown> = {};
+  if (patch.name !== undefined) row.name = patch.name;
+  if (patch.brand !== undefined) row.brand = patch.brand;
+  if (patch.meal !== undefined) row.meal = patch.meal;
+  if (patch.servings !== undefined) row.servings = patch.servings;
+  if (patch.servingLabel !== undefined) row.serving_label = patch.servingLabel;
+  if (patch.calories !== undefined) row.calories = patch.calories;
+  if (patch.protein !== undefined) row.protein = patch.protein;
+  if (patch.carbs !== undefined) row.carbs = patch.carbs;
+  if (patch.fat !== undefined) row.fat = patch.fat;
+  if (patch.tier !== undefined) row.tier = patch.tier;
+  if (patch.tierOverridden !== undefined)
+    row.tier_overridden = patch.tierOverridden;
+  if (patch.measure !== undefined)
+    row.measure = patch.measure && MeasureShape.stamp(patch.measure);
+  return row;
+}
 
 type LocalFoodRow = Omit<
   Parameters<typeof rowToFood>[0],

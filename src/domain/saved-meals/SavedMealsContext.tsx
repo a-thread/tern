@@ -41,6 +41,8 @@ type SavedMealsContextValue = {
   /** Sorted by name. */
   meals: SavedMeal[];
   ready: boolean;
+  /** Reads the list again from storage. */
+  reload: () => Promise<unknown>;
   /**
    * `servings` > 1 makes a recipe. Replaces a same-named meal (ignoring case), keeping its id,
    * so confirm first; a recipe is only replaced by a recipe.
@@ -341,6 +343,7 @@ export function SavedMealsProvider({
     () => ({
       meals,
       ready,
+      reload,
       saveMeal,
       saveRecipe,
       saveSharedMeal,
@@ -359,6 +362,7 @@ export function SavedMealsProvider({
     [
       meals,
       ready,
+      reload,
       saveMeal,
       saveRecipe,
       saveSharedMeal,

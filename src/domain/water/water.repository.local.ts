@@ -1,6 +1,20 @@
 import type { LocalDb } from '@shared/backend/localDb';
-import { rowToWater } from './water.repository.supabase';
 import type { WaterRepository } from './water.repository';
+import type { WaterEntry } from './models/waterEntry';
+
+type WaterRow = {
+  id: string;
+  oz: number;
+  logged_on: string;
+  logged_at: string;
+};
+
+export const rowToWater = (row: WaterRow): WaterEntry => ({
+  id: row.id,
+  oz: Number(row.oz),
+  loggedOn: row.logged_on,
+  loggedAt: row.logged_at,
+});
 
 export function createLocalWaterRepository(db: LocalDb): WaterRepository {
   return {

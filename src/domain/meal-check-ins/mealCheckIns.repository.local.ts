@@ -1,7 +1,23 @@
 import type { LocalDb } from '@shared/backend/localDb';
 import { Meal } from '../food/models/foodEntry';
-import { rowToMealCheckIn } from './mealCheckIns.repository.supabase';
 import type { MealCheckInsRepository } from './mealCheckIns.repository';
+import type { MealCheckIn } from './models/mealCheckIn';
+
+type MealCheckInRow = {
+  day: string;
+  meal: string;
+  fullness: number;
+  feeling: number;
+  note: string | null;
+};
+
+export const rowToMealCheckIn = (row: MealCheckInRow): MealCheckIn => ({
+  day: row.day,
+  meal: row.meal as Meal,
+  fullness: Number(row.fullness),
+  feeling: Number(row.feeling),
+  ...(row.note ? { note: row.note } : {}),
+});
 
 const MEALS: readonly string[] = Object.values(Meal);
 

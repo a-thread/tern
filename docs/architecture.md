@@ -43,8 +43,8 @@ tab's folder. If two tabs need something it moves to `domain/` (data and rules) 
 ### Domain
 
 `domain/` holds one folder per kind of data, each with the same parts: `<Name>Context.tsx`,
-`<name>.repository.ts` (interface plus in-memory version), `<name>.repository.supabase.ts`,
-sometimes `<name>.mock.ts`, and its `models/`. The domains are `food`, `saved-meals`,
+`<name>.repository.ts` (interface plus in-memory version), `<name>.repository.local.ts`
+(the phone), sometimes `<name>.mock.ts`, and its `models/`. The domains are `food`, `saved-meals`,
 `common-foods`, `weight`, `water`, `mood`, `meal-check-ins`, `medication`, `movement`, `activity` (steps and rest
 days), `waypoints`, `settings`, `auth` and `health` (the HealthKit wrapper both step and workout adapters use). Third-party read APIs (USDA, Open Food Facts) sit in
 `domain/food/sources/`.
@@ -101,12 +101,34 @@ Every context loads its data and saves edits the same way, so that part is share
 
 ## Storage
 
-One repository per domain, in three versions: Supabase for a signed-in account, SQLite on
-the phone for everyone else, and in memory for development without keys and for every
-test. [`src/BackendContext.tsx`](../src/BackendContext.tsx) builds each set and
-[`src/AuthGate.tsx`](../src/AuthGate.tsx) picks one: signed in gets Supabase, otherwise the
-phone's database (signing in is offered from Settings, never required). `AppProviders`
-passes each repository to its provider, so nothing else knows which it got.
+One repository per domain, in two versions: SQLite on the phone, and in memory for
+development without keys and for every test. Everyone reads and writes the phone's
+database, a Tern Plus account included. [`src/BackendContext.tsx`](../src/BackendContext.tsx)
+builds each set and [`src/AuthGate.tsx`](../src/AuthGate.tsx) picks one (signing in is
+offered from Settings, never required). `AppProviders` passes each repository to its
+provider, so nothing else knows which it got.
+
+### Sync
+
+An account's log lives on each of its phones and is kept in step with Supabase by
+[`shared/backend/sync/syncEngine.ts`](../src/shared/backend/sync/syncEngine.ts), so logging
+works offline and launch reads only the phone:
+
+- While the phone syncs (`meta.sync_user`), SQLite triggers note every insert, update and
+  delete in `sync_outbox` (local schema step 7). Repositories don't know.
+- **Push** sends each waiting row's current state, or its deletion, through `sync_push` in
+  batches of 200. A batch leaves the outbox once it's in.
+- **Pull** reads every row changed since the last one seen (`synced_at`, set by the server)
+  and every deletion (`sync_deletions`), skipping rows with edits not yet sent.
+- The newest write to a row wins. Settings are one row, so the newer settings win whole.
+- It runs on launch, on returning to the app, two seconds after a write and every minute.
+  `SyncRefresh` reloads the Contexts whose tables a pull changed.
+- Joining an account (`joinAccount`) queues the phone's own log to move in; another
+  account's copy is cleared first. Logging out takes a fully synced copy off the phone, and
+  keeps one with changes still waiting.
+- The server keeps deletions 90 days; a phone away longer reads everything again.
+- Ternaries, health data consent and the Plus check stay on Supabase directly, as do the
+  shared common foods.
 
 On the phone, common foods are the bundled seed, since the shared table needs a sign-in,
 and "Delete my data" or a restore remounts every provider so nothing shows stale data.

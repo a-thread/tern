@@ -4,9 +4,13 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import type { LocalDb } from '@shared/backend/localDb';
-import { LocalMetaKey, setLocalMeta } from '@shared/backend/localMeta';
+import {
+  getLocalMeta,
+  LocalMetaKey,
+  setLocalMeta,
+} from '@shared/backend/localMeta';
 import { ToastProvider } from '@shared/state/ToastContext';
-import { type Backend, useBackend } from './BackendContext';
+import { type Account, useBackend } from './BackendContext';
 import type { SubscriptionRepository } from './domain/subscription/subscription.repository';
 import AuthGate from './AuthGate';
 import { useHealthConsent } from './domain/consent/HealthConsentContext';
@@ -40,11 +44,12 @@ jest.mock('./domain/movement/movement.health', () => ({
 }));
 
 // The account is played by a second database, and Tern Plus by a repository each test sets.
-let mockAccount: Backend;
+let mockAccount: Account;
+let mockAccountDb: LocalDb;
 let mockPlus: SubscriptionRepository;
 jest.mock('./BackendContext', () => ({
   ...jest.requireActual('./BackendContext'),
-  createRemoteBackend: () => mockAccount,
+  createAccount: () => mockAccount,
   createSubscriptionRepository: () => mockPlus,
 }));
 
@@ -74,6 +79,18 @@ const { createMigratedSqlJsDb } = jest.requireActual(
 );
 const { createMemorySubscriptionRepository } = jest.requireActual(
   './domain/subscription/subscription.repository',
+);
+const { createLocalDataRepository } = jest.requireActual(
+  './domain/settings/dataRepository.local',
+);
+const { createLocalRestDaysRepository } = jest.requireActual(
+  './domain/activity/restDays.repository.local',
+);
+const { createLocalDbSyncServer } = jest.requireActual(
+  '@shared/backend/sync/syncServer.mock',
+);
+const { createMemoryCommonFoodsRepository } = jest.requireActual(
+  './domain/common-foods/commonFoods.repository',
 );
 
 const PLUS = { active: true, renews: true, expiresAt: null };
@@ -138,15 +155,24 @@ const app = () => (
 
 const phoneRestDays = () =>
   createLocalBackend(mockPhoneDb).restDays.load('2026-01-01', '2026-12-31');
+const accountRest = () => createLocalRestDaysRepository(mockAccountDb);
 const accountRestDays = () =>
-  mockAccount.restDays.load('2026-01-01', '2026-12-31');
+  accountRest()
+    .load('2026-01-01', '2026-12-31')
+    .then((d: string[]) => d.sort());
+const syncsWith = () => getLocalMeta(mockPhoneDb, LocalMetaKey.SYNC_USER);
 
 beforeEach(async () => {
   mounts = 0;
   mockAuth.signingIn = false;
   mockAuth.session = null;
   mockPhoneDb = await createMigratedSqlJsDb();
-  mockAccount = createLocalBackend(await createMigratedSqlJsDb());
+  mockAccountDb = await createMigratedSqlJsDb();
+  mockAccount = {
+    data: createLocalDataRepository(mockAccountDb),
+    syncServer: createLocalDbSyncServer(mockAccountDb),
+    commonFoods: createMemoryCommonFoodsRepository(),
+  };
   mockPlus = createMemorySubscriptionRepository();
 });
 
@@ -214,13 +240,18 @@ describe('AuthGate signed in', () => {
     mockAuth.session = { user: { id: 'me', email: 'me@example.com' } };
   });
 
-  it("with Plus, moves the phone's log into the account and shows the account", async () => {
+  it("with Plus, moves the phone's log into the account and keeps the account's log on the phone, synced", async () => {
     mockPlus = createMemorySubscriptionRepository(PLUS);
     await createLocalBackend(mockPhoneDb).restDays.add('2026-10-17');
-    await mockAccount.restDays.add('2026-10-18');
+    await accountRest().add('2026-10-18');
     render(app());
     expect(await screen.findByText('2 rest days')).toBeTruthy();
-    expect(await phoneRestDays()).toEqual([]);
+    expect(await accountRestDays()).toEqual(['2026-10-17', '2026-10-18']);
+    expect((await phoneRestDays()).sort()).toEqual([
+      '2026-10-17',
+      '2026-10-18',
+    ]);
+    expect(await syncsWith()).toBe('me');
     expect(
       await screen.findByText(
         'Moved 1 entry from this phone into your account.',
@@ -232,18 +263,18 @@ describe('AuthGate signed in', () => {
     mockPlus = createMemorySubscriptionRepository(PLUS);
     await createLocalBackend(mockPhoneDb).restDays.add('2026-10-17');
     const order: string[] = [];
-    const importAll = mockAccount.data!.importAll!;
+    const push = mockAccount.syncServer.push;
     mockAccount = {
       ...mockAccount,
       syncPlus: async () => {
         order.push('sync');
         return true;
       },
-      data: {
-        ...mockAccount.data!,
-        importAll: async (copy) => {
+      syncServer: {
+        ...mockAccount.syncServer,
+        push: async (changes) => {
           order.push('move');
-          return importAll(copy);
+          return push(changes);
         },
       },
     };
@@ -268,7 +299,7 @@ describe('AuthGate signed in', () => {
 
   it('saves to the phone when the server says the account has no Plus, since the account would refuse every save', async () => {
     mockPlus = createMemorySubscriptionRepository(PLUS);
-    await mockAccount.restDays.add('2026-10-17');
+    await accountRest().add('2026-10-17');
     mockAccount = { ...mockAccount, syncPlus: async () => false };
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     render(app());
@@ -283,12 +314,12 @@ describe('AuthGate signed in', () => {
 
   it("once Plus has ended, copies the account's log onto the phone and carries on there", async () => {
     mockPlus = createMemorySubscriptionRepository(NO_PLUS);
-    await mockAccount.restDays.add('2026-10-18');
+    await accountRest().add('2026-10-18');
     render(app());
     expect(await screen.findByText('1 rest days')).toBeTruthy();
     expect(await phoneRestDays()).toEqual(['2026-10-18']);
     // The phone's copy stands on its own: the account changing doesn't touch it.
-    await mockAccount.restDays.remove('2026-10-18');
+    await accountRest().remove('2026-10-18');
     expect(await phoneRestDays()).toEqual(['2026-10-18']);
     expect(await accountRestDays()).toEqual([]);
   });
@@ -300,17 +331,19 @@ describe('AuthGate signed in', () => {
     expect(await screen.findByText('Tern Plus')).toBeTruthy();
   });
 
-  it('when the store cannot be reached, shows the account and moves nothing', async () => {
+  it("when the store cannot be reached, keeps the phone's own log as it is and moves nothing", async () => {
     mockPlus = createMemorySubscriptionRepository(NO_PLUS);
     mockPlus.identify = async () => {
       throw new Error('offline');
     };
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     await createLocalBackend(mockPhoneDb).restDays.add('2026-10-17');
-    await mockAccount.restDays.add('2026-10-18');
+    await accountRest().add('2026-10-18');
     render(app());
     expect(await screen.findByText('1 rest days')).toBeTruthy();
     expect(await phoneRestDays()).toEqual(['2026-10-17']);
+    expect(await accountRestDays()).toEqual(['2026-10-18']);
+    expect(await syncsWith()).toBeNull();
     warn.mockRestore();
   });
 
@@ -319,7 +352,7 @@ describe('AuthGate signed in', () => {
     mockPlus.identify = async () => {
       throw new Error('offline');
     };
-    await mockAccount.restDays.add('2026-10-17');
+    await accountRest().add('2026-10-17');
     mockAccount = { ...mockAccount, syncPlus: async () => false };
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     render(app());
@@ -329,6 +362,39 @@ describe('AuthGate signed in', () => {
     expect(await phoneRestDays()).toEqual(['2026-10-17', '2026-10-18']);
     expect(await accountRestDays()).toEqual(['2026-10-17']);
     warn.mockRestore();
+  });
+});
+
+describe('AuthGate logging out of a synced account', () => {
+  beforeEach(() => {
+    mockAuth.session = { user: { id: 'me', email: 'me@example.com' } };
+    mockPlus = createMemorySubscriptionRepository(PLUS);
+  });
+
+  it("takes the account's log off the phone once everything is in the account", async () => {
+    await accountRest().add('2026-10-18');
+    const ui = render(app());
+    expect(await screen.findByText('1 rest days')).toBeTruthy();
+
+    mockAuth.session = null;
+    await act(async () => ui.rerender(app()));
+    expect(await screen.findByText('0 rest days')).toBeTruthy();
+    expect(await phoneRestDays()).toEqual([]);
+    expect(await syncsWith()).toBeNull();
+    expect(await accountRestDays()).toEqual(['2026-10-18']);
+  });
+
+  it('keeps it, and what is waiting to send, when not everything has reached the account', async () => {
+    await accountRest().add('2026-10-17');
+    const ui = render(app());
+    await screen.findByText('1 rest days');
+    // Logged and not yet sent (nothing here sends it).
+    await act(async () => fireEvent.press(screen.getByText('Rest')));
+
+    mockAuth.session = null;
+    await act(async () => ui.rerender(app()));
+    expect(await screen.findByText('2 rest days')).toBeTruthy();
+    expect(await syncsWith()).toBe('me');
   });
 });
 
@@ -364,7 +430,7 @@ describe('AuthGate health data consent', () => {
       HealthConsent.POLICY_VERSION,
     );
     expect(await accountRestDays()).toEqual(['2026-10-17']);
-    expect(await phoneRestDays()).toEqual([]);
+    expect(await phoneRestDays()).toEqual(['2026-10-17']);
   });
 
   it('asks again when the policy has moved on since consent was given', async () => {
@@ -375,14 +441,14 @@ describe('AuthGate health data consent', () => {
 
   it('goes straight to the account once consent to this policy is given', async () => {
     await consent.give(HealthConsent.POLICY_VERSION);
-    await mockAccount.restDays.add('2026-10-18');
+    await accountRest().add('2026-10-18');
     render(app());
     expect(await screen.findByText('1 rest days')).toBeTruthy();
     expect(screen.queryByText(CONSENT_TITLE)).toBeNull();
   });
 
   it('"Not now" keeps everything on the phone, with the account\'s log copied down', async () => {
-    await mockAccount.restDays.add('2026-10-17');
+    await accountRest().add('2026-10-17');
     render(app());
     await screen.findByText(CONSENT_TITLE);
     await act(async () => fireEvent.press(screen.getByText('Not now')));
@@ -425,7 +491,7 @@ describe('AuthGate health data consent', () => {
     mockAccount = {
       ...mockAccount,
       data: {
-        ...mockAccount.data!,
+        ...mockAccount.data,
         exportAll: async () => {
           throw new Error('offline');
         },
@@ -495,7 +561,7 @@ describe('AuthGate health data consent', () => {
     // The phone still holds another account's copy from when its Plus ended.
     await createLocalBackend(mockPhoneDb).restDays.add('2026-10-01');
     await setLocalMeta(mockPhoneDb, LocalMetaKey.COPIED_FROM_ACCOUNT, 'other');
-    await mockAccount.restDays.add('2026-10-18');
+    await accountRest().add('2026-10-18');
     render(app());
     await screen.findByText('1 rest days');
     await act(async () => fireEvent.press(screen.getByText('Withdraw')));
@@ -505,7 +571,7 @@ describe('AuthGate health data consent', () => {
 
   it('withdrawing copies the log to the phone, then erases the account and stops syncing', async () => {
     await consent.give(HealthConsent.POLICY_VERSION);
-    await mockAccount.restDays.add('2026-10-18');
+    await accountRest().add('2026-10-18');
     render(app());
     await screen.findByText('1 rest days');
     await act(async () => fireEvent.press(screen.getByText('Withdraw')));
@@ -515,5 +581,6 @@ describe('AuthGate health data consent', () => {
     expect(await consent.get()).toBeNull();
     expect(await screen.findByText('1 rest days')).toBeTruthy();
     expect(screen.queryByText('Withdraw')).toBeNull();
+    expect(await syncsWith()).toBeNull();
   });
 });

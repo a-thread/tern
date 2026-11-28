@@ -6,6 +6,10 @@ export class LocalMetaKey {
   static readonly COPIED_FROM_ACCOUNT = 'copied_from_account';
   /** The signed-in account's last known health data consent, for launches without a connection. */
   static readonly HEALTH_CONSENT = 'health_consent';
+  /** The account this phone's log syncs with; while set, every change is noted in `sync_outbox`. */
+  static readonly SYNC_USER = 'sync_user';
+  /** Set while the account's changes are written here, so they aren't noted to send back. */
+  static readonly SYNC_APPLYING = 'sync_applying';
 }
 
 export async function getLocalMeta(

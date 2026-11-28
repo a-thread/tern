@@ -5,7 +5,7 @@ import { createMigratedSqlJsDb } from './localDb.sqljs';
 import { DataTables } from './dataTables';
 
 // Tables on the phone that aren't a person's logged data.
-const NOT_DATA = ['settings', 'meta'];
+const NOT_DATA = ['settings', 'meta', 'sync_outbox'];
 
 const migrations = path.join(__dirname, '../../../supabase/migrations');
 const sql = fs
@@ -43,6 +43,20 @@ describe('the data table registry', () => {
       for (const column of spec.columns) expect(names).toContain(column);
       const pk = info.filter((c) => c.pk > 0).map((c) => c.name);
       expect(pk.sort()).toEqual([...spec.key].sort());
+    },
+  );
+
+  it.each(['settings', ...DataTables.ALL.map((t) => t.table)])(
+    '%s notes its changes for syncing',
+    async (table) => {
+      const db = await createMigratedSqlJsDb();
+      const triggers = await db.all<{ name: string }>(
+        "SELECT name FROM sqlite_master WHERE type = 'trigger' AND tbl_name = ?",
+        [table],
+      );
+      expect(triggers.map((t) => t.name).sort()).toEqual(
+        ['delete', 'insert', 'update'].map((e) => `${table}_sync_${e}`),
+      );
     },
   );
 

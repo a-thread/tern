@@ -1,4 +1,4 @@
-import { patchToRow, rowToFood } from './food.repository.supabase';
+import { patchToRow, rowToFood } from './food.repository.local';
 import { Meal } from './models/foodEntry';
 
 describe('food row mapping', () => {

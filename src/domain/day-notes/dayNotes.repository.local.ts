@@ -1,6 +1,13 @@
 import type { LocalDb } from '@shared/backend/localDb';
-import { rowToDayNote } from './dayNotes.repository.supabase';
 import type { DayNotesRepository } from './dayNotes.repository';
+import type { DayNote } from './models/dayNote';
+
+type DayNoteRow = { day: string; note: string };
+
+export const rowToDayNote = (row: DayNoteRow): DayNote => ({
+  day: row.day,
+  text: row.note,
+});
 
 export function createLocalDayNotesRepository(db: LocalDb): DayNotesRepository {
   return {

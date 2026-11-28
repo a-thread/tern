@@ -8,6 +8,8 @@ import {
 } from './domain/settings/SettingsContext';
 import { DataProvider } from './domain/settings/DataContext';
 import { RemindersSync } from './RemindersSync';
+import { SyncRefresh } from './SyncRefresh';
+import { SyncProvider } from './domain/sync/SyncContext';
 import { FoodProvider, useFood } from './domain/food/FoodContext';
 import { SavedMealsProvider } from './domain/saved-meals/SavedMealsContext';
 import { CommonFoodsProvider } from './domain/common-foods/CommonFoodsContext';
@@ -48,6 +50,12 @@ type Entry = ProviderSpec & {
 
 /** Outermost first, each with what it needs; the order is checked at startup. */
 const PROVIDERS: readonly Entry[] = [
+  {
+    // Outermost, so every Context below can be told when another phone changed its data.
+    name: 'sync',
+    needs: [],
+    wrap: (c, b) => <SyncProvider sync={b.sync}>{c}</SyncProvider>,
+  },
   {
     name: 'settings',
     needs: [],
@@ -159,6 +167,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     <>
       <LoadGate>{children}</LoadGate>
       <RemindersSync />
+      <SyncRefresh />
     </>
   );
   const tree = PROVIDERS.reduceRight<React.ReactNode>(
