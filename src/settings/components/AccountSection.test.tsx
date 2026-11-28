@@ -3,7 +3,9 @@ import { render, screen } from '@testing-library/react-native';
 
 import { AccountSection } from './AccountSection';
 
-jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => ({ session: null }) }));
+jest.mock('@/domain/auth/AuthContext', () => ({
+  useAuth: () => ({ session: null }),
+}));
 
 const mockConfig: { version?: string } = {};
 // A getter, because the hoisted import evaluates this factory before mockConfig is assigned.
@@ -32,7 +34,9 @@ describe('AccountSection', () => {
     mockConfig.version = '0.2.3';
     process.env.EXPO_PUBLIC_PLUS_UNLOCKED = '1';
     render(<AccountSection />);
-    expect(screen.getByText('Tern 0.2.3 · test build, Tern Plus unlocked')).toBeTruthy();
+    expect(
+      screen.getByText('Tern 0.2.3 · test build, Tern Plus unlocked'),
+    ).toBeTruthy();
   });
 
   it('shows just the name when the version is unknown', () => {

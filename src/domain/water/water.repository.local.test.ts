@@ -15,7 +15,10 @@ const drink = (id: string, loggedOn: string, time = '08:00') => ({
 // The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<WaterRepository>]>([
   ['memory', async () => createMemoryWaterRepository()],
-  ['local', async () => createLocalWaterRepository(await createMigratedSqlJsDb())],
+  [
+    'local',
+    async () => createLocalWaterRepository(await createMigratedSqlJsDb()),
+  ],
 ])('%s water repository', (_name, create) => {
   it('loads the drinks in a range, oldest first', async () => {
     const repo = await create();

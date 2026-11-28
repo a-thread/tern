@@ -21,7 +21,8 @@ async function sides() {
 const restDays = (repo: ReturnType<typeof createLocalRestDaysRepository>) =>
   repo.load('2026-01-01', '2026-12-31').then((d) => d.sort());
 
-const copiedFrom = (db: LocalDb) => getLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT);
+const copiedFrom = (db: LocalDb) =>
+  getLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT);
 
 describe('moveToAccount', () => {
   it("adds the phone's log to the account, then clears the phone", async () => {
@@ -46,7 +47,9 @@ describe('moveToAccount', () => {
     s.account.importAll = async () => {
       throw new Error('offline');
     };
-    await expect(moveToAccount(s.phone, s.account, s.phoneDb, 'me')).rejects.toThrow();
+    await expect(
+      moveToAccount(s.phone, s.account, s.phoneDb, 'me'),
+    ).rejects.toThrow();
     expect(await restDays(s.phoneRest)).toEqual(['2026-10-17']);
   });
 

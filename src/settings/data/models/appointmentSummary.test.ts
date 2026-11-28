@@ -13,9 +13,24 @@ const data = (over: Partial<TernExport> = {}): TernExport => ({
   weightUnit: 'lb',
   settings: null,
   food: [
-    { logged_on: '2026-11-08', meal: 'breakfast', name: 'Oatmeal', calories: 300 },
-    { logged_on: '2026-11-08', meal: 'breakfast', name: 'Banana', calories: 100 },
-    { logged_on: '2026-10-01', meal: 'dinner', name: 'Too long ago', calories: 500 },
+    {
+      logged_on: '2026-11-08',
+      meal: 'breakfast',
+      name: 'Oatmeal',
+      calories: 300,
+    },
+    {
+      logged_on: '2026-11-08',
+      meal: 'breakfast',
+      name: 'Banana',
+      calories: 100,
+    },
+    {
+      logged_on: '2026-10-01',
+      meal: 'dinner',
+      name: 'Too long ago',
+      calories: 500,
+    },
   ],
   weight: [{ lb: 160, logged_at: '2026-11-07T08:00:00' }],
   waypoints: [],
@@ -25,7 +40,13 @@ const data = (over: Partial<TernExport> = {}): TernExport => ({
   waterEntries: [],
   moodCheckins: [{ day: '2026-11-08', mood: 7, stress: 3 }],
   mealCheckins: [
-    { day: '2026-11-08', meal: 'breakfast', fullness: 3, feeling: 4, note: 'private' },
+    {
+      day: '2026-11-08',
+      meal: 'breakfast',
+      fullness: 3,
+      feeling: 4,
+      note: 'private',
+    },
   ],
   skippedMeals: [{ day: '2026-11-08', meal: 'lunch' }],
   skippedWeighIns: [],
@@ -46,16 +67,28 @@ const ALL_ON: SummaryChoices = {
 
 describe('appointmentSummary', () => {
   it('lists the meals in the span, with skipped meals and how they sat', () => {
-    const text = appointmentSummary(data(), ALL_ON, SummarySpan.TwoWeeks, TODAY);
+    const text = appointmentSummary(
+      data(),
+      ALL_ON,
+      SummarySpan.TwoWeeks,
+      TODAY,
+    );
     expect(text).toContain('Days with meals logged: 1 of 14');
-    expect(text).toContain('  Breakfast: Oatmeal, Banana (Satisfied, feeling good)');
+    expect(text).toContain(
+      '  Breakfast: Oatmeal, Banana (Satisfied, feeling good)',
+    );
     expect(text).toContain('  Lunch: nothing today');
     expect(text).toContain('  About 400 calories');
     expect(text).not.toContain('Too long ago');
   });
 
   it('leaves out written notes', () => {
-    const text = appointmentSummary(data(), ALL_ON, SummarySpan.TwoWeeks, TODAY);
+    const text = appointmentSummary(
+      data(),
+      ALL_ON,
+      SummarySpan.TwoWeeks,
+      TODAY,
+    );
     expect(text).not.toContain('private');
   });
 
@@ -72,7 +105,12 @@ describe('appointmentSummary', () => {
   });
 
   it('gives weight, mood, movement and rest days', () => {
-    const text = appointmentSummary(data(), ALL_ON, SummarySpan.FourWeeks, TODAY);
+    const text = appointmentSummary(
+      data(),
+      ALL_ON,
+      SummarySpan.FourWeeks,
+      TODAY,
+    );
     expect(text).toContain('  Nov 7: 160.0 lb');
     expect(text).toContain('  Nov 8: mood 7/10 (good), stress 3/10 (relaxed)');
     expect(text).toContain('  Days with movement logged: 1 of 28');

@@ -6,7 +6,13 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle, type HostInstance } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+  type HostInstance,
+} from 'react-native';
 
 import { WaterSplash } from './components/WaterSplash';
 
