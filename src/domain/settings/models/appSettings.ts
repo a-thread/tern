@@ -1,4 +1,5 @@
 import type { Units } from '@shared/utils/units';
+import { StoredShape } from '@shared/models/storedJson';
 import { type GoalChange } from './stepGoalHistory';
 import { type Medication } from './medication';
 import { WaterGoal } from './waterGoal';
@@ -166,3 +167,6 @@ export function changesAnything(
       JSON.stringify(current[k]) !== JSON.stringify(patch[k]),
   );
 }
+
+/** How the settings document is stored. */
+export const SettingsShape = new StoredShape(1);

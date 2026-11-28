@@ -58,7 +58,8 @@ async function filled(): Promise<LocalDb> {
 describe('local data repository', () => {
   it('exports everything with stored JSON read back as values', async () => {
     const copy = await createLocalDataRepository(await filled()).exportAll();
-    expect(copy.settings).toEqual({ stepGoal: 8000 });
+    // Stored JSON keeps the version of its shape (shared/models/storedJson.ts).
+    expect(copy.settings).toEqual({ stepGoal: 8000, v: 1 });
     expect(copy.weight).toEqual([
       { id: 'w', lb: 180, logged_at: '2026-10-18T07:00:00.000Z' },
     ]);

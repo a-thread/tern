@@ -1,6 +1,6 @@
 import type { TernClient } from '@shared/backend/supabase';
 import { ok, rows } from '@shared/backend/query';
-import type { AppSettings } from './models/appSettings';
+import { SettingsShape, type AppSettings } from './models/appSettings';
 import type { SettingsRepository } from './settings.repository';
 
 /** The tables anything logged lands in; a row in any of them means the account is in use. */
@@ -31,17 +31,20 @@ export function createSupabaseSettingsRepository(
         .select('data')
         .maybeSingle();
       if (error) throw error;
-      return (data?.data as Partial<AppSettings> | undefined) ?? null;
+      return data
+        ? (SettingsShape.read(data.data) as Partial<AppSettings> | null)
+        : null;
     },
     async save(settings) {
       // user_id defaults to auth.uid(); it's the primary key, so this upserts.
       await ok(
-        db
-          .from('settings')
-          .upsert(
-            { data: settings, updated_at: new Date().toISOString() },
-            { onConflict: 'user_id' },
-          ),
+        db.from('settings').upsert(
+          {
+            data: SettingsShape.stamp(settings),
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'user_id' },
+        ),
       );
     },
     async hasLoggedAnything() {

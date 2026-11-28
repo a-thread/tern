@@ -1,4 +1,5 @@
 import { round1 } from '@shared/utils/number';
+import { StoredShape } from '@shared/models/storedJson';
 import { Units } from '@shared/utils/units';
 import type { Portion, SearchResult } from '../sources/searchResult';
 import {
@@ -286,9 +287,12 @@ const macros = (v: unknown): Macros | null => {
     : null;
 };
 
+/** How a measure is stored on a food entry. */
+export const MeasureShape = new StoredShape(1);
+
 /** Undefined when unusable (older entries have none). */
 export function parseMeasure(raw: unknown): Measure | undefined {
-  const r = raw as Partial<Measure> | null | undefined;
+  const r = MeasureShape.read(raw) as Partial<Measure> | null;
   if (!r || typeof r !== 'object') return undefined;
   const per100 = macros(r.per100);
   if (!per100 || !finite(r.quantity) || r.quantity <= 0) return undefined;
