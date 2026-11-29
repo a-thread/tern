@@ -18,25 +18,11 @@ jest.mock('expo-constants', () => ({
   },
 }));
 
-const PLUS_UNLOCKED = process.env.EXPO_PUBLIC_PLUS_UNLOCKED;
-afterEach(() => {
-  process.env.EXPO_PUBLIC_PLUS_UNLOCKED = PLUS_UNLOCKED;
-});
-
 describe('AccountSection', () => {
   it('shows the version the build was made with', () => {
     mockConfig.version = '0.2.3';
     render(<AccountSection />);
     expect(screen.getByText('Tern 0.2.3')).toBeTruthy();
-  });
-
-  it('says when it is a test build with Tern Plus unlocked', () => {
-    mockConfig.version = '0.2.3';
-    process.env.EXPO_PUBLIC_PLUS_UNLOCKED = '1';
-    render(<AccountSection />);
-    expect(
-      screen.getByText('Tern 0.2.3 · test build, Tern Plus unlocked'),
-    ).toBeTruthy();
   });
 
   it('shows just the name when the version is unknown', () => {

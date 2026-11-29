@@ -37,8 +37,8 @@ is a conventional commit (the `PR title` check enforces it):
 Only commits that change what ships, or how it's built, count (the paths are listed in
 [next-version.sh](../.github/scripts/next-version.sh)). A `fix:` that only touches CI, docs,
 `supabase/` or `scripts/` doesn't release on its own; its bump joins the next app change. To
-release without one (say, after fixing a secret), run Actions > Release > Run workflow with
-`release` ticked: it ships everything since the last tag as at least a patch.
+release without one (say, after fixing a secret), run Actions > Release > Run workflow: it ships
+everything since the last tag as at least a patch.
 
 On each push to `main` the workflow runs typecheck, lint and tests, works out the version from
 the commits since the last `v*` tag, builds, uploads to the Play internal track (and TestFlight
@@ -63,14 +63,8 @@ The version comes from the tag, through `APP_VERSION` in [app.config.ts](../app.
 What stays with you: promoting a build from internal testing to production in the Play Console,
 after trying it on a phone.
 
-Test build: Actions > Release > Run workflow gives an installable preview APK (it never submits).
-Tern Plus is unlocked in it (`EXPO_PUBLIC_PLUS_UNLOCKED`), since Play Billing can't sell to an
-app that wasn't installed from Play; Settings says "test build" at the foot. A test fails if
-`production` ever sets it.
-
 ## Testers and Tern Plus
 
-- **Preview APK:** Plus is already on, with nothing bought. Send the APK.
 - **Play internal testing** (the production build, installed from Play): add the tester's
   Google account under Play Console > Settings > License testing. Their purchases are test
   purchases that charge nothing (subscriptions renew every few minutes and end after a few
@@ -83,8 +77,8 @@ app that wasn't installed from Play; Settings says "test build" at the foot. A t
 
 The server checks Plus as well (see [supabase/README.md](../supabase/README.md#tern-plus)): an
 account can only be written to with a `tern.entitlements` row. Store and promotional
-purchases get one automatically. **Preview APK testers don't**, since nothing was bought:
-once they've made an account, grant them Plus in RevenueCat as above, or add the row by hand:
+purchases get one automatically. To give someone Plus without a purchase, once they've made an
+account, grant it in RevenueCat as above, or add the row by hand:
 
 ```sql
 insert into tern.entitlements (user_id, source) values ('<their user id>', 'manual');

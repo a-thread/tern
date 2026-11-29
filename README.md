@@ -143,9 +143,8 @@ Workflows live in [.github/workflows/](.github/workflows).
 
 - **[CI](.github/workflows/ci.yml)** runs typecheck, lint and tests on every pull request
   and on pushes to `main`.
-- **[Build](.github/workflows/build.yml)** runs CI, then starts an EAS build. Push a
-  `v*` tag for a production build, or run it manually from the Actions tab for an
-  installable `preview` APK.
+- **[Release](.github/workflows/release.yml)** runs CI on pushes to `main`, then builds and
+  uploads to the stores when there's a `feat:` or `fix:` change since the last tag.
 
 Release steps and required secrets are in [docs/RELEASING.md](docs/RELEASING.md).
 

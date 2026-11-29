@@ -65,8 +65,8 @@ the function first and grant anyone who should keep access (below).
    `https://<project-ref>.supabase.co/functions/v1/plus`, and the same random string as the
    _Authorization header value_. Send a test event; the function answers `ok`.
 4. **Run the migration.**
-5. **Grant by hand** anyone RevenueCat has no purchase for: accounts made before Plus, and
-   testers on the preview APK. A manual row has no expiry and the function never changes it.
+5. **Grant by hand** anyone RevenueCat has no purchase for, such as accounts made before Plus.
+   A manual row has no expiry and the function never changes it.
 
    ```sql
    -- One account:
@@ -178,8 +178,7 @@ it is only ever a suggestion.
   fixed now — Google Play ties the listing to it.
 - **Icon and splash:** generated from the Tern mark into `assets/` (icon,
   adaptive icon, splash, notification icon). Replace them if you have final art.
-- **Builds:** `eas.json` has `development`, `preview` (installable APK) and
-  `production` profiles. The Supabase URL and anon key come from `.env` locally;
+- **Builds:** `eas.json` has `development` and `production` profiles. The Supabase URL and anon key come from `.env` locally;
   for EAS builds add them as EAS environment variables
   (`EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, and `EXPO_PUBLIC_USDA_API_KEY` for everyday-food search), since `.env` is not committed.
 - **Privacy policy:** [docs/privacy/index.html](../docs/privacy/index.html) tracks what Tern
