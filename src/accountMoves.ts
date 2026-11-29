@@ -11,19 +11,15 @@ import {
   type TernExport,
 } from './domain/settings/models/ternExport';
 
-/**
- * With Plus the account's log lives on the phone and syncs; without, the phone's log is its
- * own. These carry it across.
- */
+// Moving the log between the phone's own and an account's, as Plus starts and ends.
 
 const isEmpty = (copy: TernExport) =>
   copy.settings === null &&
   TernExportLists.ALL.every((list) => copy[list].length === 0);
 
 /**
- * Makes the phone's database the account's log, synced. With `moveIn` the phone's own log moves
- * in; another account's copy is cleared first, so logs never mix. Returns how many entries were
- * queued to move in, or null when the phone's own log can't move in yet and has to stay put.
+ * Makes the phone's database this account's log, synced. Returns how many entries were queued
+ * to send, or null when the phone's own log has to stay put until Plus is confirmed.
  */
 export async function joinAccount(
   engine: SyncEngine,
@@ -38,15 +34,17 @@ export async function joinAccount(
   const copiedFrom = await getLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT);
   let queued = 0;
   if (syncing !== null || (copiedFrom !== null && copiedFrom !== userId)) {
+    // Another account's copy: cleared, so logs never mix.
     await stopSyncing(db);
     await phone.deleteAll();
     await engine.start(userId, false);
   } else if (copiedFrom === userId) {
-    // This account's log from when Plus ended, edited since: it replaces the account's, or
-    // the edits and deletions made meanwhile would be lost.
+    // Renewing: the phone's copy has edits made since Plus ended, so it replaces the account's
+    // rather than merging, which would bring back what was deleted.
     await account.deleteAll();
     queued = await engine.start(userId, true);
   } else if (moveIn) {
+    // The phone's own log moves in.
     queued = await engine.start(userId, true);
   } else if (isEmpty(await phone.exportAll())) {
     await engine.start(userId, false);
@@ -58,7 +56,7 @@ export async function joinAccount(
   return queued;
 }
 
-/** A synced account's export and erase: the phone has everything, and erasing reaches both. */
+/** Your data, with Plus: export and restore use the phone, and erasing reaches both. */
 export function syncedData(
   phone: DataRepository,
   account: DataRepository,
@@ -67,13 +65,13 @@ export function syncedData(
 ): DataRepository {
   return {
     exportAll: () => phone.exportAll(),
-    // Lands on the phone and is sent from there.
     importAll: (copy) => phone.importAll!(copy),
     async deleteAll() {
       // The account first, so a failure leaves the phone as it was.
       await account.deleteAll();
       await phone.deleteAll();
       await db.run('DELETE FROM sync_outbox');
+      // phone.deleteAll clears the owner, but the empty log is still this account's.
       await setLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT, userId);
     },
     async deleteAccount() {
@@ -84,7 +82,10 @@ export function syncedData(
   };
 }
 
-/** Once per account; another account's copy is cleared first so logs never mix. */
+/**
+ * Copies the account's log onto the phone as Plus ends; false when it's already there. Another
+ * account's copy is cleared first, so logs never mix.
+ */
 export async function copyToPhone(
   account: DataRepository,
   phone: DataRepository,
@@ -103,7 +104,7 @@ export async function copyToPhone(
   return true;
 }
 
-/** Lapsed: erase reaches both; export comes from the phone, which has everything. */
+/** Your data, after Plus ended: export and restore use the phone, and erasing reaches both. */
 export function lapsedData(
   phone: DataRepository,
   account: DataRepository,

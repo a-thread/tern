@@ -1,8 +1,7 @@
 import type { LocalDb } from '../localDb';
 import { fromColumns, toColumn } from '../dataTables';
-import { SYNC_TABLES, type SyncServer, type SyncTable } from './syncEngine';
-
-const specOf = (table: string) => SYNC_TABLES.find((t) => t.table === table)!;
+import type { SyncServer } from './syncServer';
+import { SYNC_TABLES, syncTable, type SyncTable } from './syncTables';
 
 const where = (s: SyncTable) =>
   (s.fixed ? Object.keys(s.fixed) : s.key).map((k) => `${k} = ?`).join(' AND ');
@@ -16,7 +15,7 @@ export function createLocalDbSyncServer(db: LocalDb): SyncServer {
   return {
     async push(changes) {
       for (const c of changes) {
-        const s = specOf(c.table);
+        const s = syncTable(c.table)!;
         if ('deleted' in c) {
           await db.run(
             `DELETE FROM ${s.table} WHERE ${where(s)}`,

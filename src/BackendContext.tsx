@@ -110,8 +110,8 @@ import type { SyncHandle } from './domain/sync/SyncContext';
 import {
   createSyncEngine,
   type SyncEngine,
-  type SyncServer,
 } from '@shared/backend/sync/syncEngine';
+import type { SyncServer } from '@shared/backend/sync/syncServer';
 import { createSupabaseSyncServer } from '@shared/backend/sync/syncServer.supabase';
 import { watchWrites } from '@shared/backend/sync/watchWrites';
 

@@ -1,62 +1,16 @@
 import { inTransaction, type LocalDb, type SqlValue } from '../localDb';
-import {
-  DataTables,
-  fromColumns,
-  toColumn,
-  type DataTable,
-} from '../dataTables';
+import { fromColumns, toColumn } from '../dataTables';
 import { getLocalMeta, LocalMetaKey, setLocalMeta } from '../localMeta';
-
-type Row = Record<string, unknown>;
-
-/** A table as sync sees it: the data tables, plus settings, which is one row. */
-export type SyncTable = Omit<DataTable, 'list'> & {
-  /** Columns the phone's row always has: settings is row 1. */
-  fixed?: Readonly<Record<string, SqlValue>>;
-};
-
-const SETTINGS: SyncTable = {
-  table: 'settings',
-  key: [],
-  columns: ['data', 'updated_at'],
-  json: ['data'],
-  times: ['updated_at'],
-  fixed: { id: 1 },
-};
-
-export const SYNC_TABLES: readonly SyncTable[] = [SETTINGS, ...DataTables.ALL];
-
-/** A row to write to the account, or one to delete there. */
-export type SyncChange =
-  { table: string; row: Row } | { table: string; key: Row; deleted: true };
-
-export type SyncDeletion = { tbl: string; key: Row; deleted_at: string };
-
-/**
- * What a phone has seen: `version`, the account's change counter, and per table (and for
- * `deletions`) the newest time it read. Null means from the start.
- */
-export type SyncSince = Record<string, string | number | null>;
-
-/** One answer to a pull: nothing new since `version`, or up to `page_size` rows per list. */
-export type SyncPage =
-  | { version: number; unchanged: true }
-  | {
-      version: number;
-      unchanged?: false;
-      /** Each row with its `synced_at`, oldest first. */
-      tables: Record<string, Row[]>;
-      deletions: SyncDeletion[];
-      page_size: number;
-    };
-
-/** The account's side (`supabase/migrations/20261129000000_phone_first_sync.sql`). */
-export interface SyncServer {
-  /** The changes it refused, by index, with why. */
-  push(changes: SyncChange[]): Promise<{ index: number; error: string }[]>;
-  /** Everything changed since `since`, in one request. */
-  pull(since: SyncSince): Promise<SyncPage>;
-}
+import type {
+  SyncChange,
+  SyncRow as Row,
+  SyncServer,
+  SyncSince,
+} from './syncServer';
+import { SYNC_TABLES, syncTable, type SyncTable } from './syncTables';
+import { chunks } from './utils/chunks';
+import { later, lookBack } from './utils/cursors';
+import { sameValue } from './utils/sameValue';
 
 export class SyncLimits {
   /** Changes sent per request. */
@@ -73,60 +27,16 @@ const DELETIONS = 'deletions';
 const VERSION = 'version';
 const cursorKey = (name: string) => `sync_cursor:${name}`;
 
+/** Forgets how far this phone has read, so the next pull reads everything. */
+async function clearCursors(db: LocalDb) {
+  for (const name of [...SYNC_TABLES.map((t) => t.table), DELETIONS, VERSION]) {
+    await setLocalMeta(db, cursorKey(name), null);
+  }
+}
+
 /** The key as the outbox triggers write it (`json_object`, in key order), so the two compare. */
 const keyText = (spec: SyncTable, row: Row) =>
   JSON.stringify(Object.fromEntries(spec.key.map((k) => [k, row[k]])));
-
-const spec = (table: string) => SYNC_TABLES.find((t) => t.table === table);
-
-/** JSON with its keys in order, since Postgres's jsonb reorders them. */
-function canonical(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
-  if (value && typeof value === 'object') {
-    const entries = Object.entries(value).sort(([a], [b]) =>
-      a.localeCompare(b),
-    );
-    return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`;
-  }
-  return JSON.stringify(value);
-}
-
-/** Whether a stored value and an incoming one (as `toColumn` makes it) are the same. */
-function sameValue(
-  s: SyncTable,
-  column: string,
-  stored: unknown,
-  next: SqlValue,
-) {
-  if (
-    s.json?.includes(column) &&
-    typeof stored === 'string' &&
-    typeof next === 'string'
-  ) {
-    return canonical(JSON.parse(stored)) === canonical(JSON.parse(next));
-  }
-  return stored === next;
-}
-
-/** Postgres and the phone write times differently ("+00:00", microseconds), so compare as times. */
-const later = (a: string | null, b: string) =>
-  a === null || new Date(b).getTime() > new Date(a).getTime()
-    ? new Date(b).toISOString()
-    : a;
-
-const lookBack = (cursor: string | null) =>
-  cursor === null
-    ? null
-    : new Date(
-        new Date(cursor).getTime() - SyncLimits.OVERLAP_MS,
-      ).toISOString();
-
-function chunks<T>(items: T[], size: number): T[][] {
-  const out: T[][] = [];
-  for (let i = 0; i < items.length; i += size)
-    out.push(items.slice(i, i + size));
-  return out;
-}
 
 const whereKey = (s: SyncTable) =>
   s.fixed
@@ -173,11 +83,13 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     const latest = new Map<string, (typeof waiting)[number]>();
     for (const w of waiting) latest.set(`${w.tbl}|${w.key}`, w);
     const items = [...latest.values()]
-      .filter((w) => spec(w.tbl))
+      .filter((w) => syncTable(w.tbl))
       .sort((a, b) => a.seq - b.seq);
     for (const batch of chunks(items, SyncLimits.BATCH)) {
       const changes = await Promise.all(
-        batch.map((w) => changeFor(spec(w.tbl)!, JSON.parse(w.key) as Row)),
+        batch.map((w) =>
+          changeFor(syncTable(w.tbl)!, JSON.parse(w.key) as Row),
+        ),
       );
       const refused = await server.push(changes);
       // Sending it again would be refused again; the phone keeps its copy.
@@ -273,7 +185,9 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     // The first page looks back for writes that were in flight; later ones carry on exactly.
     let since: SyncSince = {
       [VERSION]: seen === null ? null : Number(seen),
-      ...Object.fromEntries(names.map((n) => [n, lookBack(cursors[n])])),
+      ...Object.fromEntries(
+        names.map((n) => [n, lookBack(cursors[n], SyncLimits.OVERLAP_MS)]),
+      ),
     };
     for (;;) {
       const page = await server.pull(since);
@@ -295,7 +209,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
         }
         for (const d of page.deletions) {
           cursors[DELETIONS] = later(cursors[DELETIONS], d.deleted_at);
-          const s = spec(d.tbl);
+          const s = syncTable(d.tbl);
           if (!s || waiting.has(`${d.tbl}|${keyText(s, d.key)}`)) continue;
           if (await deleteIfHere(s, d.key)) changed.add(s.table);
         }
@@ -322,10 +236,8 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     await quietly(async () => {
       for (const s of SYNC_TABLES) {
         await db.run(`DELETE FROM ${s.table}`);
-        await setLocalMeta(db, cursorKey(s.table), null);
       }
-      await setLocalMeta(db, cursorKey(DELETIONS), null);
-      await setLocalMeta(db, cursorKey(VERSION), null);
+      await clearCursors(db);
     });
   }
 
@@ -394,10 +306,6 @@ export async function stopSyncing(db: LocalDb): Promise<void> {
   await inTransaction(db, async () => {
     await db.run('DELETE FROM sync_outbox');
     await setLocalMeta(db, LocalMetaKey.SYNC_USER, null);
-    for (const s of SYNC_TABLES) {
-      await setLocalMeta(db, cursorKey(s.table), null);
-    }
-    await setLocalMeta(db, cursorKey(DELETIONS), null);
-    await setLocalMeta(db, cursorKey(VERSION), null);
+    await clearCursors(db);
   });
 }

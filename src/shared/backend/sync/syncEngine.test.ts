@@ -1,14 +1,13 @@
 import { createMigratedSqlJsDb } from '../localDb.sqljs';
 import type { LocalDb } from '../localDb';
-import {
-  createSyncEngine,
-  SYNC_TABLES,
-  SyncLimits,
-  type SyncChange,
-  type SyncDeletion,
-  type SyncServer,
-  type SyncSince,
-} from './syncEngine';
+import { createSyncEngine, SyncLimits } from './syncEngine';
+import type {
+  SyncChange,
+  SyncDeletion,
+  SyncServer,
+  SyncSince,
+} from './syncServer';
+import { SYNC_TABLES } from './syncTables';
 
 type Row = Record<string, unknown>;
 

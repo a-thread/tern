@@ -1,5 +1,5 @@
 import type { TernClient } from '../supabase';
-import type { SyncPage, SyncServer } from './syncEngine';
+import type { SyncPage, SyncServer } from './syncServer';
 
 /** The account's side of sync (supabase/migrations/20261129000000_phone_first_sync.sql). */
 export function createSupabaseSyncServer(db: TernClient): SyncServer {
