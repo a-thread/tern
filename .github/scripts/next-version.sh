@@ -3,8 +3,9 @@
 # App/build only: breaking → major (minor before 1.0), feat → minor, fix/perf/revert → patch; FORCE=1 scans all (min patch).
 set -euo pipefail
 
-shipped=(src assets plugins App.tsx app.json app.config.ts eas.json package.json package-lock.json babel.config.js
-  .github/actions/build-android .github/actions/build-ios)
+shipped=(src assets plugins App.tsx app.json app.config.ts eas.json fingerprint.config.js package.json package-lock.json babel.config.js
+  .github/actions/build-android .github/actions/build-ios .github/actions/publish-update
+  .github/scripts/native-changes.sh .github/scripts/runtime-version.sh .github/scripts/wait-for-job.sh)
 if [ "${FORCE:-}" = 1 ]; then shipped=(.); fi
 
 last="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)"

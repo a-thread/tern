@@ -3,6 +3,11 @@ description: >-
   Install Node from .node-version and the npm dependencies, reusing main's saved node_modules when
   package-lock.json hasn't changed. Run after actions/checkout.
 
+inputs:
+  npm-cache:
+    description: "'true' to restore npm's download cache anyway, for `eas build --local`'s own install"
+    default: 'false'
+
 runs:
   using: composite
   steps:
@@ -17,7 +22,7 @@ runs:
       with:
         node-version-file: '.node-version'
         # The npm download cache is only needed when installing.
-        cache: ${{ steps.modules.outputs.cache-hit != 'true' && 'npm' || '' }}
+        cache: ${{ (inputs.npm-cache == 'true' || steps.modules.outputs.cache-hit != 'true') && 'npm' || '' }}
     - if: steps.modules.outputs.cache-hit != 'true'
       shell: bash
       run: npm ci
