@@ -1,4 +1,4 @@
-import { cleanSpaces, sameName } from '@shared/utils/text';
+import { cleanSpaces } from '@shared/utils/text';
 import { Frequency } from '@shared/models/frequency';
 import { dayKey } from '@shared/utils/date';
 
@@ -32,19 +32,12 @@ export class MedicationLimits {
 /** Trimmed, with runs of spaces collapsed. */
 export const cleanMedName = cleanSpaces;
 
-/** Why `name` can't be used for a medication, or null when it can. `selfId` is the one being renamed. */
-export function validateMedName(
-  name: string,
-  existing: readonly Medication[],
-  selfId?: string,
-): string | null {
+/** Why `name` can't be used for a medication, or null when it can. Names may repeat: one taken twice a day is added once per time. */
+export function validateMedName(name: string): string | null {
   const clean = cleanMedName(name);
   if (!clean) return 'Give the medication a name.';
   if (clean.length > MedicationLimits.MAX_NAME_LENGTH)
     return `Keep the name under ${MedicationLimits.MAX_NAME_LENGTH} characters.`;
-  if (existing.some((m) => m.id !== selfId && sameName(m.name, clean))) {
-    return 'You already track a medication with that name.';
-  }
   return null;
 }
 
