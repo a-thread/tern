@@ -3,50 +3,26 @@ import {
   mergeMedications,
   newMedication,
   validateMedName,
-  type Medication,
   MedicationLimits,
 } from './medication';
-import { Frequency } from '@shared/models/frequency';
-
-const med = (
-  id: string,
-  name: string,
-  at = 480,
-  remind = false,
-  schedule: Partial<Pick<Medication, 'frequency' | 'weekday'>> = {},
-): Medication => ({
-  id,
-  name,
-  at,
-  frequency: Frequency.Daily,
-  weekday: 1,
-  remind,
-  ...schedule,
-});
 
 describe('validateMedName', () => {
-  const existing = [med('a', 'Vitamin D')];
-
-  it('accepts a fresh name', () => {
-    expect(validateMedName('Iron', existing)).toBeNull();
+  it('accepts a name', () => {
+    expect(validateMedName('Iron')).toBeNull();
   });
 
   it('rejects empty and over-long names', () => {
-    expect(validateMedName('   ', existing)).not.toBeNull();
+    expect(validateMedName('   ')).not.toBeNull();
     expect(
-      validateMedName(
-        'x'.repeat(MedicationLimits.MAX_NAME_LENGTH + 1),
-        existing,
-      ),
+      validateMedName('x'.repeat(MedicationLimits.MAX_NAME_LENGTH + 1)),
     ).not.toBeNull();
     expect(
-      validateMedName('x'.repeat(MedicationLimits.MAX_NAME_LENGTH), existing),
+      validateMedName('x'.repeat(MedicationLimits.MAX_NAME_LENGTH)),
     ).toBeNull();
   });
 
-  it('rejects a duplicate ignoring case and spacing, but lets a medication keep its own name', () => {
-    expect(validateMedName('  vitamin   d ', existing)).not.toBeNull();
-    expect(validateMedName('Vitamin D', existing, 'a')).toBeNull();
+  it('allows a name already tracked, for one taken more than once a day', () => {
+    expect(validateMedName('Vitamin D')).toBeNull();
   });
 });
 

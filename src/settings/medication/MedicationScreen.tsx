@@ -54,7 +54,7 @@ export default function MedicationScreen() {
     });
 
   const add = () => {
-    const problem = validateMedName(newName, meds);
+    const problem = validateMedName(newName);
     if (problem) {
       toast.show(problem);
       return;
@@ -90,14 +90,14 @@ export default function MedicationScreen() {
       >
         <FootNote>
           Optional. Tern only keeps whether you took each one, nothing about
-          doses or why. Tap a medication on Today to mark it taken.
+          doses or why. Tap a medication on Today to mark it taken. Take one
+          more than once a day? Add it again for each time.
         </FootNote>
 
         {meds.map((m) => (
           <MedicationCard
             key={m.id}
             med={m}
-            others={meds}
             onChange={(patch) => change(m.id, patch)}
             onRemove={() => confirmRemove(m)}
             onInvalid={toast.show}
@@ -142,13 +142,11 @@ export default function MedicationScreen() {
 
 function MedicationCard({
   med,
-  others,
   onChange,
   onRemove,
   onInvalid,
 }: {
   med: Medication;
-  others: Medication[];
   onChange: (patch: Partial<Medication>) => void;
   onRemove: () => void;
   onInvalid: (message: string) => void;
@@ -158,7 +156,7 @@ function MedicationCard({
   useEffect(() => setName(med.name), [med.name]);
 
   const saveName = () => {
-    const problem = validateMedName(name, others, med.id);
+    const problem = validateMedName(name);
     if (problem) {
       onInvalid(problem);
       setName(med.name);
