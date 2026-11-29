@@ -152,8 +152,7 @@ function ChooseBackend({ children }: { children: React.ReactNode }) {
     );
   }
   return (
-    // Keyed by userId to refresh on identity changes. A store that couldn't be reached
-    // gets the benefit of the doubt: the account, with nothing moved.
+    // A store that couldn't be reached gets the benefit of the doubt: nothing is moved.
     <ConsentGate
       key={userId}
       userId={userId}
@@ -169,7 +168,7 @@ enum ConsentStatus {
   Checking = 'checking',
   Needed = 'needed',
   Given = 'given',
-  /** Said no, or withdrew: the phone, with the account's log copied down. */
+  /** Said no or withdrew, so the account's log is copied down and used on the phone. */
   Declined = 'declined',
 }
 
@@ -263,10 +262,9 @@ function ConsentGate({
   const withdraw = useCallback(async () => {
     const account = backend.data;
     const db = await openLocalDb();
-    // Nothing more goes to the account; the phone already holds everything synced.
+    // Stop sending, and make copyToPhone copy this account afresh. Another account's copy is
+    // left for copyToPhone to clear, so logs never mix.
     await stopSyncing(db);
-    // A stale copy of this account is refreshed; another account's is left for copyToPhone to
-    // clear, so the two logs never mix.
     if ((await getLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT)) === userId) {
       await setLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT, null);
     }
@@ -367,22 +365,18 @@ function SignInOver({
 
 const s = StyleSheet.create({ fill: { flex: 1 } });
 
-/** Said once the account's log is on the phone because the server doesn't count Plus yet. */
+/** Shown when the server doesn't count Plus yet, so the log is kept on the phone for now. */
 const NOT_SYNCED_NOTICE =
   "Your account can't sync yet, so Tern is saving to this phone for now. It moves into your account once Tern Plus is confirmed.";
 
 enum Fallback {
-  /** The server doesn't count Plus: the phone, with the account's log copied down. */
+  /** The server doesn't count Plus, so the account's log is copied down and used on the phone. */
   Refused = 'refused',
   /** Plus isn't confirmed and the phone has its own log, which stays as it is. */
   Unconfirmed = 'unconfirmed',
 }
 
-/**
- * Syncs the server's Plus record first, since it gates writes. If the server says no, falls
- * back to the phone; otherwise the phone's database becomes the account's log and syncs, with
- * `moveIn` sending the phone's own log up.
- */
+/** The server's Plus record is synced first, since it decides whether writes are accepted. */
 function AccountBackend({
   userId,
   backend: account,
@@ -483,7 +477,7 @@ function AccountBackend({
       </PhoneBackend>
     );
   }
-  // The phone's own log, untouched: the account's isn't mixed into it.
+  // The phone keeps its own log as it is, so the account's isn't mixed into it.
   if (fallback === Fallback.Unconfirmed) {
     return <PhoneBackend>{children}</PhoneBackend>;
   }
@@ -500,16 +494,14 @@ function PhoneBackend({
   lapsed,
   children,
 }: {
-  /**
-   * `notice` replaces the "Plus has ended" message shown once the account's log is copied, and
-   * `failedNotice` the one for a copy that failed. With `always`, `notice` shows even when
-   * nothing needed copying.
-   */
   lapsed?: {
     userId: string;
     account: DataRepository;
+    /** In place of "Plus has ended", once the account's log is copied. */
     notice?: string;
+    /** In place of the message for a copy that failed. */
     failedNotice?: string;
+    /** Shows `notice` even when nothing needed copying. */
     always?: boolean;
   };
   children: React.ReactNode;
@@ -529,8 +521,8 @@ function PhoneBackend({
     const open = async (): Promise<Backend> => {
       const db = await openLocalDb();
       const local = createLocalBackend(db);
-      // Signed out of an account whose log is here and all synced: it stays with the account.
-      // With changes not yet sent it stays, for that account to send on signing back in.
+      // Signed out of a synced account: a fully sent log is removed from the phone. One with
+      // unsent changes is kept, for that account to send when it signs back in.
       if (!lapsedFor && (await getLocalMeta(db, LocalMetaKey.SYNC_USER))) {
         const [{ waiting }] = await db.all<{ waiting: number }>(
           'SELECT COUNT(*) AS waiting FROM sync_outbox',
