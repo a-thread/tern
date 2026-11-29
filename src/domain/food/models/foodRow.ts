@@ -44,23 +44,30 @@ export function rowToFood(row: FoodRow): FoodEntry {
   };
 }
 
+// Typed by every field, so a new one doesn't compile until it has a column.
+const COLUMNS: Record<keyof NewFoodEntry, string> = {
+  name: 'name',
+  brand: 'brand',
+  meal: 'meal',
+  servings: 'servings',
+  servingLabel: 'serving_label',
+  calories: 'calories',
+  protein: 'protein',
+  carbs: 'carbs',
+  fat: 'fat',
+  tier: 'tier',
+  tierOverridden: 'tier_overridden',
+  measure: 'measure',
+};
+
 /** Maps only the fields present in `patch`, so a partial update never clobbers the rest. */
 export function patchToRow(patch: Partial<NewFoodEntry>) {
   const row: Record<string, unknown> = {};
-  if (patch.name !== undefined) row.name = patch.name;
-  if (patch.brand !== undefined) row.brand = patch.brand;
-  if (patch.meal !== undefined) row.meal = patch.meal;
-  if (patch.servings !== undefined) row.servings = patch.servings;
-  if (patch.servingLabel !== undefined) row.serving_label = patch.servingLabel;
-  if (patch.calories !== undefined) row.calories = patch.calories;
-  if (patch.protein !== undefined) row.protein = patch.protein;
-  if (patch.carbs !== undefined) row.carbs = patch.carbs;
-  if (patch.fat !== undefined) row.fat = patch.fat;
-  if (patch.tier !== undefined) row.tier = patch.tier;
-  if (patch.tierOverridden !== undefined)
-    row.tier_overridden = patch.tierOverridden;
-  if (patch.measure !== undefined)
-    row.measure = patch.measure && MeasureShape.stamp(patch.measure);
+  for (const [field, value] of Object.entries(patch)) {
+    const column = COLUMNS[field as keyof NewFoodEntry];
+    if (column && value !== undefined) row[column] = value;
+  }
+  if (patch.measure) row.measure = MeasureShape.stamp(patch.measure);
   return row;
 }
 
