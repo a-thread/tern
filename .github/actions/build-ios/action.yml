@@ -1,8 +1,7 @@
 name: Build iOS
 description: >-
   Builds the production profile with `eas build --local` on a macOS runner (no EAS build quota
-  used) and uploads the .ipa as the artifact `ios-production`. Production only: the preview
-  profile is ad-hoc signed and installs only on registered devices. Run after actions/checkout.
+  used) and uploads the .ipa as the artifact `ios-production`. Run after actions/checkout.
 
 inputs:
   app-version:

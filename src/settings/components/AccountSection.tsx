@@ -4,7 +4,6 @@ import Constants from 'expo-constants';
 
 import { colors, font, space } from '@shared/theme';
 import { useAuth } from '../../domain/auth/AuthContext';
-import { plusUnlocked } from '../../domain/subscription/plusUnlocked';
 
 /** A release build's version comes from its tag (app.config.ts). */
 export function AccountSection() {
@@ -23,9 +22,7 @@ export function AccountSection() {
           </Pressable>
         </View>
       ) : null}
-      <Text style={s.version}>
-        {plusUnlocked() ? `${name} · test build, Tern Plus unlocked` : name}
-      </Text>
+      <Text style={s.version}>{name}</Text>
     </>
   );
 }

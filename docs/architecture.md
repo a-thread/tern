@@ -77,8 +77,8 @@ Ternaries, health data consent, the Plus check and the shared common foods stay 
 Everything in Tern is free; Tern Plus is the account, which syncs and backs up. The store is
 the source of truth: [`SubscriptionContext`](../src/domain/subscription/SubscriptionContext.tsx)
 reads the `plus` entitlement from RevenueCat. The server is asked too, so Plus granted by hand
-in `tern.entitlements` counts. Without a RevenueCat key, buying is free, and the `preview`
-build turns Plus on for testers (see [RELEASING.md](RELEASING.md)).
+in `tern.entitlements` counts. Without a RevenueCat key, buying is free in development (see
+[RELEASING.md](RELEASING.md) for testers).
 
 There are two tiers:
 

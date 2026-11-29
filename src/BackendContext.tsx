@@ -94,7 +94,6 @@ import {
   type SubscriptionRepository,
 } from './domain/subscription/subscription.repository';
 import { createStoreSubscriptionRepository } from './domain/subscription/subscription.revenuecat';
-import { plusUnlocked } from './domain/subscription/plusUnlocked';
 import { devSupporter } from './domain/subscription/devSupporter';
 import { createSupabasePlusSync } from './domain/subscription/entitlement.supabase';
 import {
@@ -216,19 +215,12 @@ export function createLocalBackend(db: LocalDb): Backend {
 }
 
 /**
- * Outside `Backend`, since it outlives sign-in. Unlocked build, else RevenueCat, else free
- * in-memory in dev, else unavailable, so a missing release key means no Plus, not refused saves.
+ * Outside `Backend`, since it outlives sign-in. RevenueCat, else free in-memory in dev, else
+ * unavailable, so a missing release key means no Plus, not refused saves.
  */
 export function createSubscriptionRepository(
   dev: boolean = __DEV__,
 ): SubscriptionRepository {
-  if (plusUnlocked()) {
-    return createMemorySubscriptionRepository({
-      active: true,
-      renews: false,
-      expiresAt: null,
-    });
-  }
   const store = createStoreSubscriptionRepository();
   if (store) return store;
   if (!dev) {
