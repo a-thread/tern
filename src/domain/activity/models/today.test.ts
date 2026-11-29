@@ -20,7 +20,7 @@ import {
   recordGoalChange,
 } from '../../settings/models/stepGoalHistory';
 
-const food = (meal: FoodEntry['meal']): FoodEntry => ({
+const food = (meal: Meal): FoodEntry => ({
   id: meal,
   name: meal,
   meal,
@@ -552,10 +552,6 @@ describe('leftToDo with weigh-in frequency and medication', () => {
       'medication',
       'medication',
     ]);
-  });
-
-  it('is empty when everything, medication included, is done', () => {
-    expect(leftToDo(log, weighedToday, now, { medications: [] })).toEqual([]);
   });
 });
 

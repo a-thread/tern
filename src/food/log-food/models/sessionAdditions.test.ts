@@ -1,10 +1,7 @@
 import { type FoodEntry, Meal } from '@/domain/food/models/foodEntry';
 import { additionsSince, describeAdditions } from './sessionAdditions';
 
-const entry = (
-  name: string,
-  meal: FoodEntry['meal'] = Meal.Lunch,
-): FoodEntry => ({
+const entry = (name: string, meal: Meal = Meal.Lunch): FoodEntry => ({
   id: `id-${name}`,
   name,
   meal,

@@ -1,14 +1,7 @@
 import type { LocalDb } from '@shared/backend/localDb';
-import { cleanServings, readItems, storedItems } from './models/savedMeals';
+import { storedItems } from './models/savedMeals';
+import { rowToSavedMeal, type SavedMealRow } from './models/savedMealRow';
 import type { SavedMealsRepository } from './savedMeals.repository';
-
-type Row = {
-  id: string;
-  name: string;
-  items: string;
-  servings: number;
-  created_at: string;
-};
 
 export function createLocalSavedMealsRepository(
   db: LocalDb,
@@ -16,16 +9,10 @@ export function createLocalSavedMealsRepository(
   return {
     async list() {
       return (
-        await db.all<Row>(
+        await db.all<SavedMealRow>(
           'SELECT id, name, items, servings, created_at FROM saved_meals ORDER BY name',
         )
-      ).map((r) => ({
-        id: r.id,
-        name: r.name,
-        items: readItems(JSON.parse(r.items)),
-        servings: cleanServings(r.servings),
-        createdAt: r.created_at,
-      }));
+      ).map(rowToSavedMeal);
     },
     async save(meal) {
       // Inserts or updates by id; an update keeps when the meal was first saved.

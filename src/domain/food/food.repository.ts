@@ -1,5 +1,5 @@
 import { foodLog as seed } from './food.mock';
-import type { FoodEntry, NewFoodEntry } from './models/foodEntry';
+import type { FoodEntry, Meal, NewFoodEntry } from './models/foodEntry';
 
 /** Ids come from the caller so an optimistic add keeps its id once saved. */
 export interface FoodRepository {
@@ -11,25 +11,18 @@ export interface FoodRepository {
   update(id: string, patch: Partial<NewFoodEntry>): Promise<void>;
   remove(id: string): Promise<void>;
   /** Core meals marked "nothing today" on `day`. */
-  loadSkipped(day: string): Promise<FoodEntry['meal'][]>;
+  loadSkipped(day: string): Promise<Meal[]>;
   /** Meals marked "nothing today", grouped by day for `from`..`to` inclusive. */
-  skippedHistory(
-    from: string,
-    to: string,
-  ): Promise<Record<string, FoodEntry['meal'][]>>;
+  skippedHistory(from: string, to: string): Promise<Record<string, Meal[]>>;
   /** Marks (or unmarks) a meal as "nothing today". Idempotent. */
-  setSkipped(
-    day: string,
-    meal: FoodEntry['meal'],
-    skipped: boolean,
-  ): Promise<void>;
+  setSkipped(day: string, meal: Meal, skipped: boolean): Promise<void>;
 }
 
 export function createMemoryFoodRepository(
   initial: FoodEntry[] = seed,
 ): FoodRepository {
   let entries = [...initial];
-  let skippedMeals: FoodEntry['meal'][] = [];
+  let skippedMeals: Meal[] = [];
   return {
     load: async () => [...entries],
     // Local mode keeps one day's log, so history is just that day (the end of the range).

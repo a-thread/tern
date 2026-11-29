@@ -1,13 +1,13 @@
 import { Tip } from '@/domain/settings/models/onboarding';
 import { Meals } from '@/domain/food/models/meals';
-import type { FoodEntry } from '@/domain/food/models/foodEntry';
+import type { FoodEntry, Meal } from '@/domain/food/models/foodEntry';
 
 /** Null where there's nothing to point at. */
 export function foodTipTargets(input: {
   editable: boolean;
   foodLog: readonly FoodEntry[];
-  skippedMeals: readonly FoodEntry['meal'][];
-}): { skipMeal: FoodEntry['meal'] | null; firstFoodId: string | null } {
+  skippedMeals: readonly Meal[];
+}): { skipMeal: Meal | null; firstFoodId: string | null } {
   if (!input.editable) return { skipMeal: null, firstFoodId: null };
   const skipMeal =
     Meals.CORE.find(

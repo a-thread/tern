@@ -1,5 +1,5 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
-import type { FoodEntry } from '../domain/food/models/foodEntry';
+import type { Meal } from '../domain/food/models/foodEntry';
 import { TabParamList } from './tabs/types';
 import type { TernaryStackParamList } from '../journey/ternary/navigation';
 
@@ -46,17 +46,17 @@ export type RootStackParamList = {
   /** The setup wizard, only while a new install hasn't finished or skipped it. */
   Welcome: NavigatorScreenParams<WelcomeStackParamList> | undefined;
   Tabs: NavigatorScreenParams<TabParamList> | undefined;
-  LogFood: { meal: FoodEntry['meal'] };
+  LogFood: { meal: Meal };
   LogWeight: undefined;
   CheckIn: undefined;
   /** The viewed day's note. */
   DayNote: undefined;
   /** How a meal sat, on the viewed day. */
-  MealCheckIn: { meal: FoodEntry['meal'] };
+  MealCheckIn: { meal: Meal };
   /** The movement logging flow; `day` is today unless logging for yesterday. */
   LogMovement: { day?: string } | undefined;
   EditFood: { entryId: string };
-  SaveMeal: { meal: FoodEntry['meal'] };
+  SaveMeal: { meal: Meal };
   Settings: NavigatorScreenParams<SettingsStackParamList> | undefined;
   /** The waypoints card, from the chip on Today. */
   Waypoints: { streak: number };

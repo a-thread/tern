@@ -182,20 +182,11 @@ describe('AuthGate without an account', () => {
     expect(await screen.findByText('0 rest days')).toBeTruthy();
   });
 
-  it('shows the sign-in screens only once they are asked for', async () => {
-    render(app());
-    await screen.findByText('0 rest days');
-    expect(screen.queryByText('Forgot password?')).toBeNull();
-
-    mockAuth.signingIn = true;
-    await act(async () => screen.rerender(app()));
-    expect(await screen.findByText('Forgot password?')).toBeTruthy();
-  });
-
-  it('presents the sign-in screens as a modal, so they show over the Settings sheet', async () => {
+  it('presents the sign-in screens as a modal, only once asked for', async () => {
     mockAuth.closeSignIn.mockClear();
     render(app());
     await screen.findByText('0 rest days');
+    expect(screen.queryByText('Forgot password?')).toBeNull();
 
     mockAuth.signingIn = true;
     await act(async () => screen.rerender(app()));

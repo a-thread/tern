@@ -1,25 +1,10 @@
 import type { LocalDb } from '@shared/backend/localDb';
-import { Meal } from '../food/models/foodEntry';
 import type { MealCheckInsRepository } from './mealCheckIns.repository';
-import type { MealCheckIn } from './models/mealCheckIn';
-
-type MealCheckInRow = {
-  day: string;
-  meal: string;
-  fullness: number;
-  feeling: number;
-  note: string | null;
-};
-
-export const rowToMealCheckIn = (row: MealCheckInRow): MealCheckIn => ({
-  day: row.day,
-  meal: row.meal as Meal,
-  fullness: Number(row.fullness),
-  feeling: Number(row.feeling),
-  ...(row.note ? { note: row.note } : {}),
-});
-
-const MEALS: readonly string[] = Object.values(Meal);
+import {
+  hasKnownMeal,
+  rowToMealCheckIn,
+  type MealCheckInRow,
+} from './models/mealCheckInRow';
 
 export function createLocalMealCheckInsRepository(
   db: LocalDb,
@@ -27,13 +12,13 @@ export function createLocalMealCheckInsRepository(
   return {
     async load(from, to) {
       return (
-        await db.all<Parameters<typeof rowToMealCheckIn>[0]>(
+        await db.all<MealCheckInRow>(
           `SELECT day, meal, fullness, feeling, note FROM meal_checkins
            WHERE day BETWEEN ? AND ? ORDER BY day`,
           [from, to],
         )
       )
-        .filter((r) => MEALS.includes(r.meal))
+        .filter(hasKnownMeal)
         .map(rowToMealCheckIn);
     },
     async save(entry) {

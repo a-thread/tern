@@ -1,19 +1,12 @@
 import type { LocalDb } from '@shared/backend/localDb';
 import type { DayNotesRepository } from './dayNotes.repository';
-import type { DayNote } from './models/dayNote';
-
-type DayNoteRow = { day: string; note: string };
-
-export const rowToDayNote = (row: DayNoteRow): DayNote => ({
-  day: row.day,
-  text: row.note,
-});
+import { rowToDayNote, type DayNoteRow } from './models/dayNoteRow';
 
 export function createLocalDayNotesRepository(db: LocalDb): DayNotesRepository {
   return {
     async load(from, to) {
       return (
-        await db.all<Parameters<typeof rowToDayNote>[0]>(
+        await db.all<DayNoteRow>(
           'SELECT day, note FROM day_notes WHERE day BETWEEN ? AND ? ORDER BY day',
           [from, to],
         )
