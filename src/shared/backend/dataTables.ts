@@ -168,3 +168,48 @@ export class DataTables {
 export type DataList = (typeof DataTables.ALL)[number]['list'];
 
 export type DataTableName = (typeof DataTables.ALL)[number]['table'];
+
+type Row = Record<string, unknown>;
+
+/** How a table's columns are stored, which is all converting a row needs. */
+export type ColumnKinds = Pick<
+  DataTable,
+  'columns' | 'numbers' | 'times' | 'json' | 'flags' | 'defaults'
+>;
+
+/** One value from a file as the column stores it; null for anything that doesn't fit. */
+export function toColumn(
+  spec: ColumnKinds,
+  column: string,
+  value: unknown,
+): SqlValue {
+  if (value === undefined || value === null) {
+    return spec.defaults?.[column]?.() ?? null;
+  }
+  if (spec.json?.includes(column)) return JSON.stringify(value);
+  if (spec.flags?.includes(column))
+    return value === true || value === 1 ? 1 : 0;
+  if (spec.numbers?.includes(column)) {
+    const n = Number(value);
+    // Fall back to a default so a NOT NULL column doesn't make INSERT OR IGNORE drop the row.
+    return typeof value !== 'boolean' && value !== '' && Number.isFinite(n)
+      ? n
+      : (spec.defaults?.[column]?.() ?? null);
+  }
+  if (typeof value !== 'string' && typeof value !== 'number') return null;
+  if (spec.times?.includes(column)) {
+    const t = new Date(value);
+    return Number.isNaN(t.getTime()) ? null : t.toISOString();
+  }
+  return value;
+}
+
+/** A stored row as an export holds it: JSON as values, flags as true or false. */
+export function fromColumns(spec: ColumnKinds, row: Row): Row {
+  const out = { ...row };
+  for (const c of spec.json ?? []) {
+    out[c] = out[c] === null ? null : JSON.parse(out[c] as string);
+  }
+  for (const c of spec.flags ?? []) out[c] = out[c] === 1;
+  return out;
+}

@@ -1,6 +1,6 @@
 import { addDays, dayKey } from '@shared/utils/date';
 import { allMealsLogged } from './meals';
-import type { FoodEntry } from './foodEntry';
+import type { FoodEntry, Meal } from './foodEntry';
 import { Aim } from '../../settings/models/aim';
 
 /** See docs/adaptive-target.md. */
@@ -93,7 +93,7 @@ const daysBetween = (a: string, b: string) =>
 /** Food in two meals, or every core meal accounted for. Empty days are never read as zero. */
 export function completeDays(
   byDay: Record<string, readonly Logged[]>,
-  skippedByDay: Record<string, readonly FoodEntry['meal'][]> = {},
+  skippedByDay: Record<string, readonly Meal[]> = {},
 ): string[] {
   return Object.keys(byDay)
     .filter((d) => {
@@ -132,7 +132,7 @@ export type BurnEstimate =
 /** Average intake minus the energy the trend weight gained; "learning" until there's enough data. */
 export function estimateBurn(input: {
   foodByDay: Record<string, readonly Logged[]>;
-  skippedByDay?: Record<string, readonly FoodEntry['meal'][]>;
+  skippedByDay?: Record<string, readonly Meal[]>;
   weighs: readonly Weigh[];
   today: string;
 }): BurnEstimate {
@@ -226,7 +226,7 @@ export type EnergyWeek = {
 /** Oldest first; burn is null while still learning. */
 export function weeklyEnergy(input: {
   foodByDay: Record<string, readonly Logged[]>;
-  skippedByDay?: Record<string, readonly FoodEntry['meal'][]>;
+  skippedByDay?: Record<string, readonly Meal[]>;
   weighs: readonly Weigh[];
   today: string;
   weeks: number;

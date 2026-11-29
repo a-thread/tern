@@ -1,8 +1,6 @@
 import type { LocalDb } from '@shared/backend/localDb';
-import type { WeightEntry } from './models/weightEntry';
+import { rowToWeight, type WeightRow } from './models/weightRow';
 import type { WeightRepository } from './weight.repository';
-
-type WeightRow = { id: string; lb: number; logged_at: string };
 
 /** Weigh-ins stored on the phone. Same limits as the Supabase version, so the app sees the same window. */
 export function createLocalWeightRepository(db: LocalDb): WeightRepository {
@@ -11,11 +9,7 @@ export function createLocalWeightRepository(db: LocalDb): WeightRepository {
       const data = await db.all<WeightRow>(
         'SELECT id, lb, logged_at FROM weight_entries ORDER BY logged_at DESC, id DESC',
       );
-      return data.map((r): WeightEntry => ({
-        id: r.id,
-        lb: r.lb,
-        loggedAt: r.logged_at,
-      }));
+      return data.map(rowToWeight);
     },
     async add(entry) {
       await db.run(

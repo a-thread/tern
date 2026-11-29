@@ -1,6 +1,27 @@
 import { DataTables } from './dataTables';
 
 /**
+ * Notes each insert, update and delete in `sync_outbox`, while the phone syncs with an
+ * account (`meta.sync_user`) and isn't applying the account's own changes (`sync_applying`).
+ * A table added later gets these in its own migration step.
+ */
+function outboxTriggers(table: string, key: readonly string[]): string[] {
+  const keyOf = (row: 'NEW' | 'OLD') =>
+    `json_object(${key.map((k) => `'${k}', ${row}.${k}`).join(', ')})`;
+  const when = `WHEN EXISTS (SELECT 1 FROM meta WHERE key = 'sync_user')
+      AND NOT EXISTS (SELECT 1 FROM meta WHERE key = 'sync_applying')`;
+  return (['INSERT', 'UPDATE', 'DELETE'] as const).map(
+    (event) =>
+      `CREATE TRIGGER ${table}_sync_${event.toLowerCase()} AFTER ${event} ON ${table}
+       ${when}
+       BEGIN
+         INSERT INTO sync_outbox (tbl, key)
+         VALUES ('${table}', ${keyOf(event === 'DELETE' ? 'OLD' : 'NEW')});
+       END`,
+  );
+}
+
+/**
  * Mirrors `supabase/migrations/` minus `user_id`. Append only: never edit a shipped migration,
  * since phones that ran it won't run it again.
  */
@@ -132,6 +153,30 @@ export class LocalSchema {
        item TEXT NOT NULL,
        updated_at TEXT NOT NULL
      )`,
+
+    // 7: changes waiting to sync to the account (src/shared/backend/sync/syncEngine.ts)
+    [
+      `CREATE TABLE sync_outbox (
+         seq INTEGER PRIMARY KEY AUTOINCREMENT,
+         tbl TEXT NOT NULL,
+         key TEXT NOT NULL
+       )`,
+      ...outboxTriggers('settings', []),
+      ...outboxTriggers('food_entries', ['id']),
+      ...outboxTriggers('weight_entries', ['id']),
+      ...outboxTriggers('waypoint_events', ['source', 'day']),
+      ...outboxTriggers('rest_days', ['day']),
+      ...outboxTriggers('saved_meals', ['id']),
+      ...outboxTriggers('medication_doses', ['medication_id', 'day']),
+      ...outboxTriggers('water_entries', ['id']),
+      ...outboxTriggers('mood_checkins', ['day']),
+      ...outboxTriggers('meal_checkins', ['day', 'meal']),
+      ...outboxTriggers('skipped_meals', ['day', 'meal']),
+      ...outboxTriggers('skipped_weigh_ins', ['day']),
+      ...outboxTriggers('movement_entries', ['id']),
+      ...outboxTriggers('day_notes', ['day']),
+      ...outboxTriggers('barcode_foods', ['barcode']),
+    ].join(';\n'),
   ];
 
   /** Every table holding the person's data, for export and "delete my data". */

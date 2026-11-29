@@ -19,19 +19,6 @@ export function TernaryCard() {
   const navigation = useRootNavigation();
   if (!available || !ready) return null;
 
-  if (hidden && ternary) {
-    return (
-      <Group>
-        <Row
-          title='Your ternary is hidden'
-          sub='Show it on Journey again'
-          subLink
-          onPress={() => updateSettings({ hideTernary: false })}
-        />
-      </Group>
-    );
-  }
-
   if (!ternary) {
     return (
       <>
@@ -47,6 +34,22 @@ export function TernaryCard() {
             }
             chevron
             onPress={() => navigation.navigate('Ternary')}
+          />
+        </Group>
+      </>
+    );
+  }
+
+  if (hidden) {
+    return (
+      <>
+        <GroupLabel>Your Ternary</GroupLabel>
+        <Group>
+          <Row
+            title='Your ternary is hidden'
+            sub='Show it on Journey again'
+            subLink
+            onPress={() => updateSettings({ hideTernary: false })}
           />
         </Group>
       </>

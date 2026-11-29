@@ -5,22 +5,18 @@ import {
   createMemoryFoodRepository,
   type FoodRepository,
 } from './domain/food/food.repository';
-import { createSupabaseFoodRepository } from './domain/food/food.repository.supabase';
 import {
   createMemoryWeightRepository,
   type WeightRepository,
 } from './domain/weight/weight.repository';
-import { createSupabaseWeightRepository } from './domain/weight/weight.repository.supabase';
 import {
   createMemorySettingsRepository,
   type SettingsRepository,
 } from './domain/settings/settings.repository';
-import { createSupabaseSettingsRepository } from './domain/settings/settings.repository.supabase';
 import {
   createMemoryWaypointsRepository,
   type WaypointsRepository,
 } from './domain/waypoints/waypoints.repository';
-import { createSupabaseWaypointsRepository } from './domain/waypoints/waypoints.repository.supabase';
 import {
   createMemoryStepsRepository,
   createUnavailableStepsRepository,
@@ -32,32 +28,26 @@ import {
   createMemoryRestDaysRepository,
   type RestDaysRepository,
 } from './domain/activity/restDays.repository';
-import { createSupabaseRestDaysRepository } from './domain/activity/restDays.repository.supabase';
 import {
   createMemorySavedMealsRepository,
   type SavedMealsRepository,
 } from './domain/saved-meals/savedMeals.repository';
-import { createSupabaseSavedMealsRepository } from './domain/saved-meals/savedMeals.repository.supabase';
 import {
   createMemoryMedicationRepository,
   type MedicationRepository,
 } from './domain/medication/medication.repository';
-import { createSupabaseMedicationRepository } from './domain/medication/medication.repository.supabase';
 import {
   createMemoryWaterRepository,
   type WaterRepository,
 } from './domain/water/water.repository';
-import { createSupabaseWaterRepository } from './domain/water/water.repository.supabase';
 import {
   createMemoryMoodRepository,
   type MoodRepository,
 } from './domain/mood/mood.repository';
-import { createSupabaseMoodRepository } from './domain/mood/mood.repository.supabase';
 import {
   createMemoryMealCheckInsRepository,
   type MealCheckInsRepository,
 } from './domain/meal-check-ins/mealCheckIns.repository';
-import { createSupabaseMealCheckInsRepository } from './domain/meal-check-ins/mealCheckIns.repository.supabase';
 import {
   createMemoryCommonFoodsRepository,
   type CommonFoodsRepository,
@@ -67,18 +57,15 @@ import {
   createMemoryMovementRepository,
   type MovementRepository,
 } from './domain/movement/movement.repository';
-import { createSupabaseMovementRepository } from './domain/movement/movement.repository.supabase';
 import {
   createMemoryDayNotesRepository,
   type DayNotesRepository,
 } from './domain/day-notes/dayNotes.repository';
-import { createSupabaseDayNotesRepository } from './domain/day-notes/dayNotes.repository.supabase';
 import { createLocalDayNotesRepository } from './domain/day-notes/dayNotes.repository.local';
 import {
   createMemoryBarcodeFoodsRepository,
   type BarcodeFoodsRepository,
 } from './domain/barcode-foods/barcodeFoods.repository';
-import { createSupabaseBarcodeFoodsRepository } from './domain/barcode-foods/barcodeFoods.repository.supabase';
 import { createLocalBarcodeFoodsRepository } from './domain/barcode-foods/barcodeFoods.repository.local';
 import type { WorkoutsSource } from './domain/movement/movement.healthconnect';
 import { createHealthWorkouts } from './domain/movement/movement.health';
@@ -119,6 +106,14 @@ import { sampleFriends } from './domain/ternary/sampleFriends';
 import { createSupabaseTernaryRepository } from './domain/ternary/ternary.repository.supabase';
 import type { ConsentRepository } from './domain/consent/consent.repository';
 import { createSupabaseConsentRepository } from './domain/consent/consent.repository.supabase';
+import type { SyncHandle } from './domain/sync/SyncContext';
+import {
+  createSyncEngine,
+  type SyncEngine,
+} from '@shared/backend/sync/syncEngine';
+import type { SyncServer } from '@shared/backend/sync/syncServer';
+import { createSupabaseSyncServer } from '@shared/backend/sync/syncServer.supabase';
+import { watchWrites } from '@shared/backend/sync/watchWrites';
 
 /** Every repository the app persists through. Contexts read these; they never touch Supabase directly. */
 export type Backend = {
@@ -148,6 +143,8 @@ export type Backend = {
   data?: DataRepository;
   /** Ternaries: only an account has one, so absent on the phone. */
   ternary?: TernaryRepository;
+  /** A phone syncing with an account. */
+  sync?: SyncHandle;
 };
 
 /** Local mock data — used when no Supabase keys are configured, and in tests. */
@@ -251,28 +248,24 @@ export function createServerPlusGrant(): (() => Promise<boolean>) | undefined {
   return supabase ? createSupabasePlusSync(supabase) : undefined;
 }
 
-/** Repositories bound to the signed-in user's Supabase session. */
-export function createRemoteBackend(): Backend {
+/** What only the account has: the server the phone syncs with, and what the server owns. */
+export type Account = Pick<
+  Backend,
+  'commonFoods' | 'syncPlus' | 'consent' | 'ternary'
+> & {
+  /** Export and erase on the server, and the copy down when Plus ends. */
+  data: DataRepository;
+  syncServer: SyncServer;
+};
+
+/** Bound to the signed-in user's Supabase session. */
+export function createAccount(): Account {
   if (!supabase) throw new Error('Supabase is not configured');
   return {
-    food: createSupabaseFoodRepository(supabase),
-    weight: createSupabaseWeightRepository(supabase),
-    settings: createSupabaseSettingsRepository(supabase),
-    waypoints: createSupabaseWaypointsRepository(supabase),
-    steps: createPhoneStepsRepository(),
-    restDays: createSupabaseRestDaysRepository(supabase),
-    savedMeals: createSupabaseSavedMealsRepository(supabase),
-    medication: createSupabaseMedicationRepository(supabase),
-    water: createSupabaseWaterRepository(supabase),
-    mood: createSupabaseMoodRepository(supabase),
-    mealCheckIns: createSupabaseMealCheckInsRepository(supabase),
     commonFoods: createSupabaseCommonFoodsRepository(supabase),
-    movement: createSupabaseMovementRepository(supabase),
-    dayNotes: createSupabaseDayNotesRepository(supabase),
-    barcodeFoods: createSupabaseBarcodeFoodsRepository(supabase),
-    workouts: createHealthWorkouts(),
     data: createSupabaseDataRepository(supabase),
     syncPlus: createSupabasePlusSync(supabase),
+    syncServer: createSupabaseSyncServer(supabase),
     // Made-up friends alongside your real ternary, on a local development build only.
     ternary: sampleFriends()
       ? withSampleFriends(createSupabaseTernaryRepository(supabase))
@@ -280,6 +273,34 @@ export function createRemoteBackend(): Backend {
     consent: createSupabaseConsentRepository(supabase),
   };
 }
+
+/**
+ * An account's log on the phone, synced: it reads and writes the phone's database like the
+ * phone does, and `engine` keeps the account in step. `data` is what to export and erase.
+ */
+export function createSyncedBackend(
+  db: LocalDb,
+  account: Account,
+  engine: SyncEngine,
+  data: DataRepository,
+): Backend {
+  const watched = watchWrites(db);
+  return {
+    ...createLocalBackend(watched.db),
+    commonFoods: account.commonFoods,
+    syncPlus: account.syncPlus,
+    consent: account.consent,
+    ternary: account.ternary,
+    data,
+    // An account starts from the app's usual defaults, as it did before it synced.
+    settingsDefaults: undefined,
+    sync: { engine, onLocalWrite: watched.onWrite },
+  };
+}
+
+/** The engine for an account's log on this phone. */
+export const createAccountSyncEngine = (db: LocalDb, account: Account) =>
+  createSyncEngine(db, account.syncServer);
 
 const [BackendContext, useBackend] = createRequiredContext<Backend>(
   'useBackend',

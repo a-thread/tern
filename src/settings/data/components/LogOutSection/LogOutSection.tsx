@@ -5,16 +5,17 @@ import { typography } from '@shared/theme';
 import { Group, GroupLabel } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { useToast } from '@shared/state/ToastContext';
+import { confirm } from '@shared/utils/confirm';
+import { useSync } from '@/domain/sync/SyncContext';
 
 export function LogOutSection() {
   const auth = useAuth();
   const toast = useToast();
+  const sync = useSync();
   const [busy, setBusy] = useState(false);
   if (!auth?.session) return null;
 
-  const logOut = async () => {
-    if (busy) return;
-    setBusy(true);
+  const signOut = async () => {
     try {
       await auth.signOut();
     } catch (e) {
@@ -22,6 +23,31 @@ export function LogOutSection() {
       toast.show("Couldn't log out — please try again.");
       setBusy(false);
     }
+  };
+
+  // What hasn't reached the account yet is sent first; anything still waiting is asked about.
+  const logOut = async () => {
+    if (busy) return;
+    setBusy(true);
+    if (sync) {
+      await sync.syncNow();
+      const waiting = await sync.pending();
+      if (waiting > 0) {
+        setBusy(false);
+        confirm({
+          title: 'Not everything has synced',
+          message: `${waiting} ${waiting === 1 ? 'change hasn’t' : 'changes haven’t'} reached your account yet. They stay on this phone and sync when you log back in.`,
+          action: 'Log out',
+          destructive: false,
+          onConfirm: () => {
+            setBusy(true);
+            return signOut();
+          },
+        });
+        return;
+      }
+    }
+    await signOut();
   };
 
   return (

@@ -1,62 +1,18 @@
-import type { LocalDb, SqlValue } from '@shared/backend/localDb';
+import { inTransaction, type LocalDb } from '@shared/backend/localDb';
 import { LocalSchema } from '@shared/backend/localSchema';
 import { LocalMetaKey, setLocalMeta } from '@shared/backend/localMeta';
 import type { DataRepository } from './dataRepository';
 import type { TernExport } from './models/ternExport';
 import {
   DataTables,
+  fromColumns,
+  toColumn,
   type DataList,
-  type DataTable,
 } from '@shared/backend/dataTables';
 
 type Row = Record<string, unknown>;
 
 const now = () => new Date().toISOString();
-
-/** One value from a file as the column stores it; null for anything that doesn't fit. */
-function toColumn(spec: DataTable, column: string, value: unknown): SqlValue {
-  if (value === undefined || value === null) {
-    return spec.defaults?.[column]?.() ?? null;
-  }
-  if (spec.json?.includes(column)) return JSON.stringify(value);
-  if (spec.flags?.includes(column))
-    return value === true || value === 1 ? 1 : 0;
-  if (spec.numbers?.includes(column)) {
-    const n = Number(value);
-    // Fall back to a default so a NOT NULL column doesn't make INSERT OR IGNORE drop the row.
-    return typeof value !== 'boolean' && value !== '' && Number.isFinite(n)
-      ? n
-      : (spec.defaults?.[column]?.() ?? null);
-  }
-  if (typeof value !== 'string' && typeof value !== 'number') return null;
-  if (spec.times?.includes(column)) {
-    const t = new Date(value);
-    return Number.isNaN(t.getTime()) ? null : t.toISOString();
-  }
-  return value;
-}
-
-/** A stored row as an export holds it: JSON as values, flags as true or false. */
-function fromColumns(spec: DataTable, row: Row): Row {
-  const out = { ...row };
-  for (const c of spec.json ?? []) {
-    out[c] = out[c] === null ? null : JSON.parse(out[c] as string);
-  }
-  for (const c of spec.flags ?? []) out[c] = out[c] === 1;
-  return out;
-}
-
-/** Runs `work` in one transaction: it all lands, or none of it does. */
-async function inTransaction(db: LocalDb, work: () => Promise<void>) {
-  await db.exec('BEGIN');
-  try {
-    await work();
-    await db.exec('COMMIT');
-  } catch (error) {
-    await db.exec('ROLLBACK').catch(() => {});
-    throw error;
-  }
-}
 
 /** Export, erase and restore for the on-device database. The export has the same shape as an account's. */
 export function createLocalDataRepository(db: LocalDb): DataRepository {

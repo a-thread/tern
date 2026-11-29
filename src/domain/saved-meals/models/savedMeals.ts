@@ -2,6 +2,7 @@ import { cleanSpaces, sameName } from '@shared/utils/text';
 import {
   dayTotals,
   type FoodEntry,
+  type Meal,
   type NewFoodEntry,
   type Tier,
 } from '../../food/models/foodEntry';
@@ -104,7 +105,7 @@ export const scaleServings = (servings: number, factor: number) =>
 /** `scale` multiplies every item's servings (0.5 = half). */
 export function itemsToEntries(
   items: SavedMealItem[],
-  meal: FoodEntry['meal'],
+  meal: Meal,
   scale = 1,
 ): NewFoodEntry[] {
   // `batch` belongs to the saved item only, never to a log entry.
@@ -141,7 +142,7 @@ export function dominantTier(items: SavedMealItem[]): Tier {
 export function recipeEntry(
   meal: Pick<SavedMeal, 'name' | 'items' | 'servings'>,
   eaten: number,
-  logMeal: FoodEntry['meal'],
+  logMeal: Meal,
 ): NewFoodEntry {
   const total = savedMealTotals(meal.items);
   const per = (v: number) => Math.round((v / meal.servings) * 10) / 10;
