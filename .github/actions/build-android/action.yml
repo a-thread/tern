@@ -2,7 +2,7 @@ name: Build Android
 description: >-
   Builds the production profile with `eas build --local` on this runner (no EAS build quota used)
   and uploads the .aab, R8's mapping.txt and native-debug-symbols.zip as the artifact
-  `android-production`. Run after actions/checkout.
+  `android-production`, and the runtime as `runtime-android`. Run after actions/checkout.
 
 inputs:
   app-version:
@@ -31,6 +31,8 @@ runs:
           gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.json') }}-
           gradle-${{ runner.os }}-
     - uses: ./.github/actions/setup
+      with:
+        npm-cache: 'true'
     - uses: ./.github/actions/ccache
     - name: Build
       shell: bash
@@ -46,6 +48,7 @@ runs:
         # Use ccache for module CMake builds; fixed working paths keep cache keys stable.
         export CMAKE_C_COMPILER_LAUNCHER=ccache CMAKE_CXX_COMPILER_LAUNCHER=ccache
         export CCACHE_BASEDIR="$EAS_LOCAL_BUILD_WORKINGDIR"
+        bash .github/scripts/runtime-version.sh android > "$RUNNER_TEMP/runtime-android.txt"
         npx -y eas-cli@25.3.0 build --platform android --profile production --local --non-interactive \
           --output "$RUNNER_TEMP/tern-android.aab"
         mapping="$(find "$EAS_LOCAL_BUILD_WORKINGDIR" -path '*/outputs/mapping/release/mapping.txt' -print -quit)"
@@ -76,5 +79,11 @@ runs:
           ${{ runner.temp }}/tern-android.aab
           ${{ runner.temp }}/mapping.txt
           ${{ runner.temp }}/native-debug-symbols.zip
+        retention-days: 5
+        if-no-files-found: error
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: runtime-android
+        path: ${{ runner.temp }}/runtime-android.txt
         retention-days: 5
         if-no-files-found: error

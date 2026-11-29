@@ -1,7 +1,8 @@
 name: Build iOS
 description: >-
   Builds the production profile with `eas build --local` on a macOS runner (no EAS build quota
-  used) and uploads the .ipa as the artifact `ios-production`. Run after actions/checkout.
+  used) and uploads the .ipa as the artifact `ios-production` (and the runtime as `runtime-ios`).
+  Run after actions/checkout.
 
 inputs:
   app-version:
@@ -10,6 +11,9 @@ inputs:
   expo-token:
     description: EXPO_TOKEN, for the signing credentials and build number
     required: true
+  linux-runtime:
+    description: The iOS runtime the version job worked out on Linux, to warn if this one differs
+    default: ''
 
 runs:
   using: composite
@@ -29,17 +33,54 @@ runs:
         restore-keys: |
           pods-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.json') }}-
           pods-${{ runner.os }}-
+    # Xcode's compilation cache (plugins/withXcodeCompilationCache.js). Saved entries can't be
+    # replaced, so each run's is its own and the newest is restored.
+    - id: cas-cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/xcode-cas
+        key: xcode-cas-${{ runner.os }}-${{ env.DEVELOPER_DIR }}-${{ hashFiles('package-lock.json', 'app.json') }}-${{ github.run_id }}
+        restore-keys: |
+          xcode-cas-${{ runner.os }}-${{ env.DEVELOPER_DIR }}-${{ hashFiles('package-lock.json', 'app.json') }}-
+          xcode-cas-${{ runner.os }}-${{ env.DEVELOPER_DIR }}-
     - uses: ./.github/actions/setup
-    # No ccache here: most of the compile is Swift (RevenueCat, HealthKit, Expo modules), which
-    # ccache can't cache, and it recorded no compiles at all when it was on.
-    - name: Build
+      with:
+        npm-cache: 'true'
+    - id: build
+      name: Build
       shell: bash
       env:
         EXPO_TOKEN: ${{ inputs.expo-token }}
         APP_VERSION: ${{ inputs.app-version }}
+        LINUX_RUNTIME: ${{ inputs.linux-runtime }}
       run: |
+        export XCODE_CAS_PATH="$RUNNER_TEMP/xcode-cas"
+        mkdir -p "$XCODE_CAS_PATH"
+        # Restored across lockfiles it only grows, so past 4 GB start over (this build saves anew).
+        if [ "$(du -sm "$XCODE_CAS_PATH" | cut -f1)" -gt 4096 ]; then rm -rf "${XCODE_CAS_PATH:?}"/*; fi
+        before="$(du -sm "$XCODE_CAS_PATH" | cut -f1)"
+        # A fixed working path keeps cache keys stable.
+        export EAS_LOCAL_BUILD_WORKINGDIR="$RUNNER_TEMP/eas-build"
+        runtime="$(bash .github/scripts/runtime-version.sh ios)"
+        echo "$runtime" > "$RUNNER_TEMP/runtime-ios.txt"
+        if [ -n "$LINUX_RUNTIME" ] && [ "$runtime" != "$LINUX_RUNTIME" ]; then
+          echo "::warning::iOS runtime is $runtime here but $LINUX_RUNTIME on Linux, so iOS releases can't ship as updates"
+        fi
         npx -y eas-cli@25.3.0 build --platform ios --profile production --local --non-interactive \
           --output "$RUNNER_TEMP/tern-ios.ipa"
+        after="$(du -sm "$XCODE_CAS_PATH" | cut -f1)"
+        echo "Compilation cache: ${before} MB restored, ${after} MB now"
+        # Save only when the build added to it, so a warm build doesn't store another copy.
+        if [ "$((after - before))" -gt 50 ]; then
+          echo "save-cache=true" >> "$GITHUB_OUTPUT"
+        fi
+    - if: >-
+        github.ref_name == github.event.repository.default_branch &&
+        steps.build.outputs.save-cache == 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/xcode-cas
+        key: ${{ steps.cas-cache.outputs.cache-primary-key }}
     - if: github.ref_name == github.event.repository.default_branch
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
@@ -49,5 +90,11 @@ runs:
       with:
         name: ios-production
         path: ${{ runner.temp }}/tern-ios.ipa
+        retention-days: 5
+        if-no-files-found: error
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: runtime-ios
+        path: ${{ runner.temp }}/runtime-ios.txt
         retention-days: 5
         if-no-files-found: error

@@ -52,10 +52,48 @@ the Play build doesn't install on x86 emulators or x86 Chromebooks.
 The Android build keeps a ccache of compiled C and C++ ([ccache action](../.github/actions/ccache/action.yml)),
 saved from `main` once per `package-lock.json`. Its log ends with `ccache --show-stats`; a low hit
 rate after a release that didn't touch native dependencies means the cache isn't matching. iOS
-has none: most of its compile is Swift, which ccache can't cache, so expect 15–20 minutes there.
+uses Xcode's compilation cache, which covers Swift
+([withXcodeCompilationCache](../plugins/withXcodeCompilationCache.js)), saved from `main` once
+per `package-lock.json` and `app.json`. Cold, iOS takes 15–20 minutes; if a warm build still
+does, the cache isn't matching (the build step prints its size).
+
+Builds start alongside typecheck, lint and tests; nothing uploads until those pass.
 
 Every job that installs dependencies reuses `node_modules` saved from `main` when
 `package-lock.json` (and `.node-version`) haven't changed, and only runs `npm ci` otherwise.
+Build jobs also restore npm's download cache for the install `eas build --local` runs.
+
+### Updates instead of store builds
+
+An app build has two layers: the native code (the app shell, Expo modules, HealthKit,
+RevenueCat), which only a store build can change, and the JavaScript in `src/`, which most
+releases are all about. With `expo-updates`, the app can download new JavaScript from Expo
+instead, so a JavaScript-only release takes a few minutes rather than a store build. This is off
+until the repository variable `OTA_RELEASES` is `true`.
+
+**How a release decides.** Each build has a runtime version: a fingerprint of everything native
+(native packages, config plugins, `app.json`, `eas.json`), leaving out the version number
+([fingerprint.config.js](../fingerprint.config.js)). An update only reaches installs with the
+same runtime, so new JavaScript never lands on a native shell that can't run it. Each release
+attaches `runtimes.json` to its GitHub release with the runtime of each platform's store build.
+The next release works out its own and, per platform: same runtime → an EAS update on the
+`production` channel; different → a store build as usual.
+
+**Before turning it on:**
+
+- An update skips the "try it on a phone, then promote" step below. It goes straight to every
+  install with that runtime, **including builds already promoted to production in Play**.
+- The app downloads an update on one launch and runs it from the next.
+- Runtimes are recorded even while `OTA_RELEASES` is off, so the very next JavaScript-only
+  release after turning it on is an update, with no store build first.
+- The Expo robot behind `EXPO_TOKEN` needs permission to publish updates.
+
+**Store builds anyway:** run the workflow with `store-build` ticked.
+
+**If the iOS build warns that its runtime differs from Linux's:** the iOS build runs on macOS but
+the comparison runs on Linux, and they worked out different runtimes. iOS then always gets a
+store build, never an update. It's slower but nothing breaks; find which fingerprint source
+differs (`npx expo-updates runtimeversion:resolve --platform ios --debug` on each).
 
 The version comes from the tag, through `APP_VERSION` in [app.config.ts](../app.config.ts);
 `app.json`'s `version` is only the local fallback. Build numbers come from EAS.
