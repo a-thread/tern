@@ -1,6 +1,5 @@
 import type { LocalDb } from '@shared/backend/localDb';
-import { cleanServings, type SavedMealItem } from './models/savedMeals';
-import { parseMeasure } from '../food/models/measure';
+import { cleanServings, readItems, storedItems } from './models/savedMeals';
 import type { SavedMealsRepository } from './savedMeals.repository';
 
 type Row = {
@@ -23,11 +22,7 @@ export function createLocalSavedMealsRepository(
       ).map((r) => ({
         id: r.id,
         name: r.name,
-        // Items are stored as json, so a measure is checked on the way back in.
-        items: (JSON.parse(r.items) as SavedMealItem[]).map((i) => ({
-          ...i,
-          measure: parseMeasure(i.measure),
-        })),
+        items: readItems(JSON.parse(r.items)),
         servings: cleanServings(r.servings),
         createdAt: r.created_at,
       }));
@@ -43,7 +38,7 @@ export function createLocalSavedMealsRepository(
         [
           meal.id,
           meal.name,
-          JSON.stringify(meal.items),
+          JSON.stringify(storedItems(meal.items)),
           meal.servings,
           meal.createdAt,
           new Date().toISOString(),

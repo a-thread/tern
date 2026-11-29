@@ -1,6 +1,6 @@
 import type { LocalDb } from '@shared/backend/localDb';
 import { LocalSchema } from '@shared/backend/localSchema';
-import type { AppSettings } from './models/appSettings';
+import { SettingsShape, type AppSettings } from './models/appSettings';
 import type { SettingsRepository } from './settings.repository';
 
 /** Settings as one JSON document, like the Supabase `settings.data` column. */
@@ -10,12 +10,16 @@ export function createLocalSettingsRepository(db: LocalDb): SettingsRepository {
       const [row] = await db.all<{ data: string }>(
         'SELECT data FROM settings WHERE id = 1',
       );
-      return row ? (JSON.parse(row.data) as Partial<AppSettings>) : null;
+      if (!row) return null;
+      return SettingsShape.read(JSON.parse(row.data)) as Partial<AppSettings>;
     },
     async save(settings) {
       await db.run(
         'INSERT OR REPLACE INTO settings (id, data, updated_at) VALUES (1, ?, ?)',
-        [JSON.stringify(settings), new Date().toISOString()],
+        [
+          JSON.stringify(SettingsShape.stamp(settings)),
+          new Date().toISOString(),
+        ],
       );
     },
     async hasLoggedAnything() {

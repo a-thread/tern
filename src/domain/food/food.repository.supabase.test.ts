@@ -68,8 +68,11 @@ describe('measure column', () => {
     ).toBeUndefined();
   });
 
-  it('writes the measure only when the patch has one', () => {
-    expect(patchToRow({ measure })).toEqual({ measure });
+  it('writes the measure, with its version, only when the patch has one', () => {
+    expect(patchToRow({ measure })).toEqual({ measure: { ...measure, v: 1 } });
+    expect(
+      rowToFood({ ...row, measure: { ...measure, v: 1 } }).measure,
+    ).toEqual(measure);
     expect(patchToRow({ servings: 2 })).toEqual({ servings: 2 });
   });
 });

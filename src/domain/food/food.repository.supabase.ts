@@ -1,7 +1,7 @@
 import type { TernClient } from '@shared/backend/supabase';
 import { allRows, ok, rows } from '@shared/backend/query';
 import type { FoodEntry, NewFoodEntry, Tier } from './models/foodEntry';
-import { parseMeasure } from './models/measure';
+import { MeasureShape, parseMeasure } from './models/measure';
 import type { FoodRepository } from './food.repository';
 
 type FoodRow = {
@@ -54,7 +54,8 @@ export function patchToRow(patch: Partial<NewFoodEntry>) {
   if (patch.tier !== undefined) row.tier = patch.tier;
   if (patch.tierOverridden !== undefined)
     row.tier_overridden = patch.tierOverridden;
-  if (patch.measure !== undefined) row.measure = patch.measure;
+  if (patch.measure !== undefined)
+    row.measure = patch.measure && MeasureShape.stamp(patch.measure);
   return row;
 }
 
