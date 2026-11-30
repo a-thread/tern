@@ -72,9 +72,11 @@ instead, so a JavaScript-only release takes a few minutes rather than a store bu
 until the repository variable `OTA_RELEASES` is `true`.
 
 **How a release decides.** Each build has a runtime version: a fingerprint of everything native
-(native packages, config plugins, `app.json`, `eas.json`), leaving out the version number
-([fingerprint.config.js](../fingerprint.config.js)). An update only reaches installs with the
-same runtime, so new JavaScript never lands on a native shell that can't run it. Each release
+(native packages, config plugins, `app.json`), leaving out the version number. Keep Expo's
+default fingerprint settings: prebuild rewrites the `android` and `ios` scripts in
+`package.json`, which the defaults leave out, and a mismatch fails the build. An update only
+reaches installs with the same runtime, so new JavaScript never lands on a native shell that
+can't run it. Each release
 attaches `runtimes.json` to its GitHub release with the runtime of each platform's store build.
 The next release works out its own and, per platform: same runtime → an EAS update on the
 `production` channel; different → a store build as usual.
