@@ -59,20 +59,13 @@ describe('joining without Tern Plus', () => {
     await takeRememberedJoin();
   });
 
-  afterEach(() => jest.useRealTimers());
-
   it('says it needs Tern Plus, and signs up keeping the invite', async () => {
     mockAuth.session = null;
     open();
     expect(screen.getByText('Ternaries come with Tern Plus')).toBeTruthy();
     expect(screen.getByText('KTW4QP')).toBeTruthy();
     expect(screen.queryByText('Join')).toBeNull();
-    jest.useFakeTimers();
     fireEvent.press(screen.getByText('Get Tern Plus'));
-    // The ternary's sheet closes first: iOS can't show the sign-in modal over it.
-    expect(mockLeave).toHaveBeenCalled();
-    expect(mockAuth.openSignIn).not.toHaveBeenCalled();
-    jest.runAllTimers();
     expect(mockAuth.openSignIn).toHaveBeenCalledWith({ toSignUp: true });
     expect(await takeRememberedJoin()).toBe('KTW4QP');
   });
@@ -80,9 +73,7 @@ describe('joining without Tern Plus', () => {
   it('renews for an account whose Plus has ended', () => {
     mockAuth.session = { user: { id: 'u' } };
     open();
-    jest.useFakeTimers();
     fireEvent.press(screen.getByText('Renew Tern Plus'));
-    jest.runAllTimers();
     expect(mockAuth.openSignIn).toHaveBeenCalledWith();
   });
 

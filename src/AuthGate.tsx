@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Modal, StyleSheet, View } from 'react-native';
+import { Modal, Platform, StyleSheet, View } from 'react-native';
+import { FullWindowOverlay } from 'react-native-screens';
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
+import { colors } from '@shared/theme';
 
 import { isBackendConfigured } from '@shared/backend/supabase';
 import { openLocalDb } from '@shared/backend/localDb.expo';
@@ -325,8 +327,9 @@ function ConsentGate({
 }
 
 /**
- * Over the app, not in place of it, so closing returns where you were. A `Modal` because iOS
- * draws the Settings sheet above any root-view overlay.
+ * Over the app, not in place of it, so closing returns where you were. On iOS a root `Modal`
+ * can't present over a native sheet (Settings, a ternary) and fails silently, so it's a
+ * full-window overlay there instead; Android keeps the `Modal` for its back button.
  */
 function SignInOver({
   open,
@@ -348,22 +351,33 @@ function SignInOver({
       >
         {children}
       </View>
-      <Modal
-        visible={open}
-        animationType='slide'
-        presentationStyle='fullScreen'
-        // Edge to edge on Android, as the app is, so the screens' safe-area insets still fit.
-        statusBarTranslucent
-        navigationBarTranslucent
-        onRequestClose={onClose}
-      >
-        {open ? screens : null}
-      </Modal>
+      {Platform.OS === 'ios' ? (
+        open ? (
+          <FullWindowOverlay unstable_accessibilityContainerViewIsModal>
+            <View style={s.over}>{screens}</View>
+          </FullWindowOverlay>
+        ) : null
+      ) : (
+        <Modal
+          visible={open}
+          animationType='slide'
+          presentationStyle='fullScreen'
+          // Edge to edge on Android, as the app is, so the screens' safe-area insets still fit.
+          statusBarTranslucent
+          navigationBarTranslucent
+          onRequestClose={onClose}
+        >
+          {open ? screens : null}
+        </Modal>
+      )}
     </View>
   );
 }
 
-const s = StyleSheet.create({ fill: { flex: 1 } });
+const s = StyleSheet.create({
+  fill: { flex: 1 },
+  over: { flex: 1, backgroundColor: colors.paper },
+});
 
 /** Shown when the server doesn't count Plus yet, so the log is kept on the phone for now. */
 const NOT_SYNCED_NOTICE =

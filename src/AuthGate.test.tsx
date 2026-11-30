@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, Pressable, Text } from 'react-native';
+import { Modal, Platform, Pressable, Text } from 'react-native';
+import { FullWindowOverlay } from 'react-native-screens';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -182,8 +183,7 @@ describe('AuthGate without an account', () => {
     expect(await screen.findByText('0 rest days')).toBeTruthy();
   });
 
-  it('presents the sign-in screens as a modal, only once asked for', async () => {
-    mockAuth.closeSignIn.mockClear();
+  it('shows the sign-in screens over the whole window on iOS, only once asked for', async () => {
     render(app());
     await screen.findByText('0 rest days');
     expect(screen.queryByText('Forgot password?')).toBeNull();
@@ -191,13 +191,27 @@ describe('AuthGate without an account', () => {
     mockAuth.signingIn = true;
     await act(async () => screen.rerender(app()));
     await screen.findByText('Forgot password?');
-    // A view laid over the root opened behind Settings, a native sheet, and was never seen.
+    // A root `Modal` can't present over a native sheet (Settings, a ternary) on iOS.
+    expect(screen.UNSAFE_queryByType(Modal)).toBeNull();
+    expect(screen.UNSAFE_getByType(FullWindowOverlay)).toBeTruthy();
+  });
+
+  it('presents the sign-in screens as a modal on Android, which Back closes', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    mockAuth.closeSignIn.mockClear();
+    render(app());
+    await screen.findByText('0 rest days');
+
+    mockAuth.signingIn = true;
+    await act(async () => screen.rerender(app()));
+    await screen.findByText('Forgot password?');
     const modal = screen.UNSAFE_getByType(Modal);
     expect(modal.props.visible).toBe(true);
 
     // Android's back button leaves them, as "Not now" does.
     fireEvent(modal, 'requestClose');
     expect(mockAuth.closeSignIn).toHaveBeenCalled();
+    jest.restoreAllMocks();
   });
 
   it('keeps the app where it was under the sign-in screens, so closing them goes back there', async () => {
