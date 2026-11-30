@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Modal, StyleSheet, View } from 'react-native';
+import { Modal, Platform, StyleSheet, View } from 'react-native';
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
 
 import { isBackendConfigured } from '@shared/backend/supabase';
@@ -32,6 +32,7 @@ import {
 } from './domain/subscription/SubscriptionContext';
 import { isPlusLapsed } from './domain/subscription/models/subscription';
 import AuthFlow from './auth/AuthFlow';
+import { SlideUpOverlay } from './auth/components/SlideUpOverlay/SlideUpOverlay';
 import PaywallScreen from './auth/paywall/PaywallScreen';
 import ResetPasswordScreen from './auth/reset-password/ResetPasswordScreen';
 import HealthConsentScreen from './auth/health-consent/HealthConsentScreen';
@@ -325,8 +326,9 @@ function ConsentGate({
 }
 
 /**
- * Over the app, not in place of it, so closing returns where you were. A `Modal` because iOS
- * draws the Settings sheet above any root-view overlay.
+ * Over the app, not in place of it, so closing returns where you were. On iOS a root `Modal`
+ * can't present over a native sheet (Settings, a ternary) and fails silently, so it's a
+ * full-window overlay there instead; Android keeps the `Modal` for its back button.
  */
 function SignInOver({
   open,
@@ -348,17 +350,21 @@ function SignInOver({
       >
         {children}
       </View>
-      <Modal
-        visible={open}
-        animationType='slide'
-        presentationStyle='fullScreen'
-        // Edge to edge on Android, as the app is, so the screens' safe-area insets still fit.
-        statusBarTranslucent
-        navigationBarTranslucent
-        onRequestClose={onClose}
-      >
-        {open ? screens : null}
-      </Modal>
+      {Platform.OS === 'ios' ? (
+        <SlideUpOverlay open={open}>{screens}</SlideUpOverlay>
+      ) : (
+        <Modal
+          visible={open}
+          animationType='slide'
+          presentationStyle='fullScreen'
+          // Edge to edge on Android, as the app is, so the screens' safe-area insets still fit.
+          statusBarTranslucent
+          navigationBarTranslucent
+          onRequestClose={onClose}
+        >
+          {open ? screens : null}
+        </Modal>
+      )}
     </View>
   );
 }
