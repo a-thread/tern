@@ -53,6 +53,23 @@ describe('Supabase ternary repository', () => {
     });
   });
 
+  it('asks which birds are flown in the ternary a code opens', async () => {
+    const { db, rpc } = fakeDb([1, 4]);
+    expect(
+      await createSupabaseTernaryRepository(db).looksTaken('KTW4QP'),
+    ).toEqual([1, 4]);
+    expect(rpc).toHaveBeenCalledWith('ternary_taken_looks', {
+      p_code: 'KTW4QP',
+    });
+  });
+
+  it('has no birds to show for a code no ternary has', async () => {
+    const { db } = fakeDb(null);
+    expect(
+      await createSupabaseTernaryRepository(db).looksTaken('ZZZ999'),
+    ).toBeNull();
+  });
+
   it('changes your bird, and says when a friend already flies it', async () => {
     const { db, rpc } = fakeDb(false);
     expect(await createSupabaseTernaryRepository(db).setLook(5)).toBe(false);

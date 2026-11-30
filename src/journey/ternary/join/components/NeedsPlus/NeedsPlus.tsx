@@ -18,6 +18,9 @@ export function NeedsPlus({ code }: { code: string }) {
   const navigation = useTernaryNavigation();
   const hasCode = code.length === TernaryRules.INVITE_LENGTH;
 
+  // Back to wherever they were before the ternary opened.
+  const leave = () => navigation.getParent()?.goBack();
+
   const getPlus = () => {
     if (!auth) return;
     if (hasCode) rememberJoin(code);
@@ -55,7 +58,7 @@ export function NeedsPlus({ code }: { code: string }) {
       <TernaryButton
         label='Not now'
         outline
-        onPress={() => navigation.goBack()}
+        onPress={leave}
       />
     </View>
   );

@@ -14,11 +14,14 @@ export function YouFields({
   onName,
   look,
   onLook,
+  taken,
 }: {
   name: string;
   onName: (name: string) => void;
   look: number;
   onLook: (look: number) => void;
+  /** Birds friends already fly, greyed out; known on Join once the code is in. */
+  taken?: ReadonlySet<number>;
 }) {
   return (
     <View>
@@ -35,10 +38,11 @@ export function YouFields({
         </FadeIn>
       </View>
       <Text style={s.note}>
-        How you fly on the map. If a friend already flies it, you’ll get the
-        next free one; you can change it later.
+        {taken?.size
+          ? 'How you fly on the map. Greyed-out birds are already flown by friends; you can change yours later.'
+          : 'How you fly on the map. If a friend already flies it, you’ll get the next free one; you can change it later.'}
       </Text>
-      <LookChoice value={look} onChange={onLook} />
+      <LookChoice value={look} onChange={onLook} taken={taken} />
     </View>
   );
 }

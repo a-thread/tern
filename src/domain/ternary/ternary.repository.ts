@@ -27,6 +27,8 @@ export interface TernaryRepository {
     route: RouteId,
     look: number,
   ): Promise<void>;
+  /** The looks flown in the ternary with this invite code, or null if there's none. */
+  looksTaken(code: string): Promise<number[] | null>;
   /** Joins as `look`, or the first free one if a friend already flies it. */
   join(code: string, yourName: string, look: number): Promise<JoinOutcome>;
   /** Changes the bird you fly as; false if someone else in the ternary flies it. */
@@ -87,6 +89,12 @@ export function createMemoryTernaryRepository(
         flyPrivately: false,
         shareResting: false,
       };
+    },
+    async looksTaken(code) {
+      const sample = sampleTernary('2026-01-01');
+      if (code !== sample.inviteCode) return null;
+      // You'd take the sample's own place, so that one's free.
+      return [...takenLooks(sample.members)];
     },
     async join(code, yourName, look) {
       if (current) return JoinOutcome.Already;

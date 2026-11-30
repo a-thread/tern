@@ -13,6 +13,7 @@ import {
   fishable,
   flock,
   flockWithLooks,
+  firstFreeLook,
   freeLook,
   takenLooks,
   Presence,
@@ -75,6 +76,14 @@ describe('the flock', () => {
     expect(freeLook(members, 6)).toBe(6);
     expect(freeLook(members, 5)).toBe(5);
     expect(freeLook(members, 2)).toBe(1);
+  });
+
+  it('keeps a free bird, and swaps a taken one for the first free', () => {
+    const taken = new Set([0, 1, 4]);
+    expect(firstFreeLook(taken, 3)).toBe(3);
+    expect(firstFreeLook(taken, 4)).toBe(2);
+    const all = new Set([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(firstFreeLook(all, 5)).toBe(5);
   });
 
   it('offers a fish to every friend, quiet or not', () => {
