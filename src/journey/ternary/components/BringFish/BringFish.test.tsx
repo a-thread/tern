@@ -5,6 +5,7 @@ import * as Haptics from 'expo-haptics';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import { sampleTernary } from '@/domain/ternary/ternary.mock';
+import { useIsFocused } from '@react-navigation/native';
 import { BringFish } from './BringFish';
 
 jest.mock('@shared/hooks/useReduceMotion', () => ({
@@ -16,24 +17,43 @@ jest.mock('expo-haptics', () => ({
   ImpactFeedbackStyle: { Light: 'light' },
   NotificationFeedbackType: { Success: 'success' },
 }));
+jest.mock('@react-navigation/native', () => ({
+  useIsFocused: jest.fn(() => true),
+}));
 jest.mock('@/domain/ternary/TernaryContext', () => ({
   useTernary: jest.fn(),
 }));
 
-function open(bringFish: jest.Mock) {
+function open(bringFish: jest.Mock, unseenFish: string[] = []) {
+  const markFishSeen = jest.fn();
   jest.mocked(useTernary).mockReturnValue({
     ternary: sampleTernary('2026-11-29'),
     bringFish,
+    unseenFish,
+    markFishSeen,
   } as unknown as ReturnType<typeof useTernary>);
   render(
     <ToastProvider>
       <BringFish />
     </ToastProvider>,
   );
+  return { markFishSeen };
 }
 
 describe('BringFish', () => {
   beforeEach(() => jest.clearAllMocks());
+
+  it('marks waiting fish seen once you can see them', () => {
+    const { markFishSeen } = open(jest.fn(), ['f1']);
+    expect(markFishSeen).toHaveBeenCalled();
+  });
+
+  it('leaves fish waiting while another screen covers this one', () => {
+    jest.mocked(useIsFocused).mockReturnValue(false);
+    const { markFishSeen } = open(jest.fn(), ['f1']);
+    expect(markFishSeen).not.toHaveBeenCalled();
+    jest.mocked(useIsFocused).mockReturnValue(true);
+  });
 
   it('with Reduce Motion, lands the fish at once: no leap, but the tap and the toast', async () => {
     const bringFish = jest.fn(() => Promise.resolve());

@@ -17,7 +17,7 @@ import { SampleFriends } from './ternary.mock';
  * show; the ternary is marked `sample`, so no arrival bonus is paid for that.
  */
 export function withSampleFriends(repo: TernaryRepository): TernaryRepository {
-  let fishSent = 0;
+  let fishSent: string[] = [];
   let fishDay = '';
   const blocked = new Set<string>();
   const visible = (id: string) => !blocked.has(id);
@@ -27,7 +27,7 @@ export function withSampleFriends(repo: TernaryRepository): TernaryRepository {
     async mine(today) {
       const real = await repo.mine(today);
       if (!real) return null;
-      const sentToday = fishDay === today ? fishSent : 0;
+      const sentToday = fishDay === today ? fishSent : [];
       // On whichever route the ternary flies; postcards stay on everyone's own (Greenland's).
       const route = routeOf(real);
       const stops = routeMilestones(route);
@@ -54,7 +54,8 @@ export function withSampleFriends(repo: TernaryRepository): TernaryRepository {
             : []),
           ...real.fish,
         ],
-        fishSentToday: real.fishSentToday + sentToday,
+        fishSentToday: real.fishSentToday + sentToday.length,
+        fishSentTo: [...real.fishSentTo, ...sentToday],
         postcards: [...real.postcards, ...SampleFriends.postcards()],
         dishes: [
           ...real.dishes,
@@ -76,12 +77,12 @@ export function withSampleFriends(repo: TernaryRepository): TernaryRepository {
       // The count is for one day: a new day starts it again.
       if (fishDay !== today) {
         fishDay = today;
-        fishSent = 0;
+        fishSent = [];
       }
-      if (fishSent >= TernaryRules.MAX_FISH_PER_DAY) {
+      if (fishSent.length >= TernaryRules.MAX_FISH_PER_DAY) {
         throw new Error('That’s all the fish for today');
       }
-      fishSent += 1;
+      fishSent = [...fishSent, toUserId];
     },
     async block(userId) {
       if (SampleFriends.isOne(userId)) blocked.add(userId);

@@ -86,6 +86,7 @@ describe('withSampleFriends', () => {
     await repo.bringFish('sample-maya', TODAY);
     expect(real.bringFish).not.toHaveBeenCalled();
     expect((await repo.mine(TODAY))!.fishSentToday).toBe(1);
+    expect((await repo.mine(TODAY))!.fishSentTo).toEqual(['sample-maya']);
     await repo.block('sample-maya');
     expect(real.block).not.toHaveBeenCalled();
     expect(

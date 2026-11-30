@@ -5,9 +5,11 @@ import {
   Pressable,
   StyleSheet,
   Text,
+  View,
 } from 'react-native';
 
 import { colors, radius, space, typography } from '@shared/theme';
+import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 
 /** A friend to bring a fish to. Their initial hops each time `catches` goes up, as a fish lands. */
@@ -16,6 +18,7 @@ export function FriendTile({
   off,
   disabled,
   catches,
+  brought,
   badgeRef,
   onPress,
 }: {
@@ -24,6 +27,8 @@ export function FriendTile({
   off: boolean;
   disabled: boolean;
   catches: number;
+  /** Fish you've brought them today, landed. */
+  brought: number;
   badgeRef: (node: HostInstance | null) => void;
   onPress: () => void;
 }) {
@@ -51,6 +56,7 @@ export function FriendTile({
       disabled={disabled}
       accessibilityRole='button'
       accessibilityLabel={`Bring ${name} a fish`}
+      accessibilityHint={broughtHint(brought)}
     >
       <Animated.View
         ref={badgeRef}
@@ -80,9 +86,24 @@ export function FriendTile({
       <Text style={typography.rowTitle} numberOfLines={1}>
         {name}
       </Text>
+      {brought ? (
+        <View style={s.brought}>
+          <Icon name='fish' size={11} color={colors.sunDeep} />
+          <Text style={s.broughtText}>
+            {brought > 1 ? `×${brought}` : 'brought'}
+          </Text>
+        </View>
+      ) : null}
     </Pressable>
   );
 }
+
+const broughtHint = (n: number) =>
+  !n
+    ? undefined
+    : n === 1
+      ? 'You brought them a fish today'
+      : `You brought them ${n} fish today`;
 
 const s = StyleSheet.create({
   friend: {
@@ -107,4 +128,6 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   initialText: { ...typography.label, color: colors.violet },
+  brought: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  broughtText: { ...typography.small, color: colors.sunDeep },
 });

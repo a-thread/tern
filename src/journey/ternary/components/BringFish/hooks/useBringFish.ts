@@ -37,6 +37,8 @@ export function useBringFish() {
   const badges = useRef(new Map<string, HostInstance>());
   const [busy, setBusy] = useState(false);
   const [leap, setLeap] = useState<Leap | null>(null);
+  // Who a fish is on its way to, from the tap until it lands: the server counts it first.
+  const [inFlight, setInFlight] = useState<string | null>(null);
   const [catches, setCatches] = useState<Record<string, number>>({});
 
   const badgeRef = useCallback(
@@ -49,6 +51,7 @@ export function useBringFish() {
 
   const land = ({ userId, name }: Friend) => {
     setLeap(null);
+    setInFlight(null);
     setCatches((c) => ({ ...c, [userId]: (c[userId] ?? 0) + 1 }));
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
       () => {},
@@ -60,9 +63,11 @@ export function useBringFish() {
   const bring = async (friend: Friend) => {
     if (busy || leap) return;
     setBusy(true);
+    setInFlight(friend.userId);
     try {
       await bringFish(friend.userId);
     } catch (e) {
+      setInFlight(null);
       console.warn('Could not bring a fish', e);
       toast.show('Couldn’t bring that fish just now. Please try again.');
       return;
@@ -85,6 +90,7 @@ export function useBringFish() {
     badgeRef,
     busy: busy || !!leap,
     leap,
+    inFlight,
     catches,
     bring,
     land,

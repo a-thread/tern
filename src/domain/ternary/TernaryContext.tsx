@@ -16,6 +16,7 @@ import {
   type SharedMeal,
   type Ternary,
   TernaryRules,
+  unseenFish,
 } from './models/ternary';
 
 type TernaryContextValue = {
@@ -48,6 +49,10 @@ type TernaryContextValue = {
     shareResting: boolean;
   }) => Promise<void>;
   bringFish: (toUserId: string) => Promise<void>;
+  /** Ids of the fish brought to you since you last looked: the Journey tab's badge. */
+  unseenFish: string[];
+  /** You've looked at every fish waiting for you. */
+  markFishSeen: () => void;
   sendPostcard: (stopId: string) => Promise<void>;
   bringDish: (stop: string, dish: SharedMeal) => Promise<void>;
   removeDish: (dishId: string) => Promise<void>;
@@ -125,6 +130,22 @@ export function TernaryProvider({
     [reload],
   );
 
+  const fish = ternary?.fish;
+  const seenFish = settings.seenFish;
+  const unseen = useMemo(
+    () =>
+      settingsReady && !hidden && fish
+        ? unseenFish(fish, seenFish).map((f) => f.id)
+        : [],
+    [settingsReady, hidden, fish, seenFish],
+  );
+  const markFishSeen = useCallback(() => {
+    // Only the fish still waiting: older ones have dropped off the list, so it stays small.
+    if (fish && unseenFish(fish, seenFish).length) {
+      updateSettings({ seenFish: fish.map((f) => f.id) });
+    }
+  }, [fish, seenFish, updateSettings]);
+
   const value = useMemo<TernaryContextValue>(() => {
     const need = () => {
       if (!repo) throw new Error('Ternaries need an account with Tern Plus');
@@ -154,6 +175,8 @@ export function TernaryProvider({
         need().setPrivacy(p),
       ),
       bringFish: then((to: string) => need().bringFish(to, today)),
+      unseenFish: unseen,
+      markFishSeen,
       sendPostcard: then((stopId: string) =>
         need().sendPostcard(stopId, today),
       ),
@@ -165,7 +188,18 @@ export function TernaryProvider({
       unblock: then((userId: string) => need().unblock(userId)),
       report: (kind, target) => need().report(kind, target),
     };
-  }, [repo, ready, ternary, hidden, reload, then, today, updateSettings]);
+  }, [
+    repo,
+    ready,
+    ternary,
+    hidden,
+    reload,
+    then,
+    today,
+    updateSettings,
+    unseen,
+    markFishSeen,
+  ]);
 
   return (
     <TernaryContext.Provider value={value}>{children}</TernaryContext.Provider>

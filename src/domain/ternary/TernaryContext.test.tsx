@@ -38,6 +38,30 @@ function setup(repo?: TernaryRepository) {
 }
 
 describe('TernaryContext', () => {
+  it('counts a fish as waiting until it has been seen', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const { result } = setup(
+      createMemoryTernaryRepository(sampleTernary(today)),
+    );
+    await waitFor(() =>
+      expect(result.current.ternary.unseenFish).toEqual(['f1']),
+    );
+    act(() => result.current.ternary.markFishSeen());
+    await waitFor(() => expect(result.current.ternary.unseenFish).toEqual([]));
+    expect(result.current.settings.settings.seenFish).toEqual(['f1']);
+  });
+
+  it('remembers who you brought a fish to today', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const { result } = setup(
+      createMemoryTernaryRepository(sampleTernary(today)),
+    );
+    await waitFor(() => expect(result.current.ternary.ternary).not.toBeNull());
+    const friend = result.current.ternary.ternary!.members.find((m) => !m.you)!;
+    await act(() => result.current.ternary.bringFish(friend.userId));
+    expect(result.current.ternary.ternary?.fishSentTo).toEqual([friend.userId]);
+  });
+
   it('has nothing to offer on the phone, with no account', async () => {
     const { result } = setup(undefined);
     await waitFor(() => expect(result.current.ternary.ready).toBe(true));

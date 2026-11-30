@@ -47,8 +47,9 @@ export function sampleTernary(today: string): Ternary {
       },
       { userId: 'sam', name: 'Sam', you: false, presence: null, look: 2 },
     ],
-    fish: [{ id: 'f1', fromName: 'Maya', day: today }],
+    fish: [{ id: 'f1', fromId: 'maya', fromName: 'Maya', day: today }],
     fishSentToday: 0,
+    fishSentTo: [],
     postcards: [
       {
         id: 'p1',
@@ -101,7 +102,14 @@ export class SampleFriends {
 
   /** A fish from Maya, waiting today. */
   static fish(today: string): Fish[] {
-    return [{ id: SampleFriends.id('fish-1'), fromName: 'Maya', day: today }];
+    return [
+      {
+        id: SampleFriends.id('fish-1'),
+        fromId: SampleFriends.id('maya'),
+        fromName: 'Maya',
+        day: today,
+      },
+    ];
   }
 
   /** Postcards from the first two stops on everyone's own (Greenland) journey. */
