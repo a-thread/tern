@@ -23,9 +23,9 @@ function setup(first: string | null) {
   return { nav, navigate, send: (url: string) => onUrl?.({ url }) };
 }
 
-const joinWith = (code: string) => [
+const joinWith = (code: string, initial = false) => [
   'Ternary',
-  { screen: 'JoinTernary', params: { code }, initial: false },
+  { screen: 'JoinTernary', params: { code }, initial },
 ];
 
 describe('useJoinLinkNavigation', () => {
@@ -33,7 +33,7 @@ describe('useJoinLinkNavigation', () => {
 
   it('opens Join with the code from the link Tern was opened with', async () => {
     const { nav, navigate } = setup('tern://join/KTW4QP');
-    renderHook(() => useJoinLinkNavigation(nav, true));
+    renderHook(() => useJoinLinkNavigation(nav, true, true));
     await act(async () => {});
     expect(navigate).toHaveBeenCalledWith(...joinWith('KTW4QP'));
   });
@@ -41,7 +41,7 @@ describe('useJoinLinkNavigation', () => {
   it('waits until the app is ready, and opens a link that arrives later', async () => {
     const { nav, navigate, send } = setup(null);
     const { rerender } = renderHook(
-      ({ ready }: { ready: boolean }) => useJoinLinkNavigation(nav, ready),
+      ({ ready }: { ready: boolean }) => useJoinLinkNavigation(nav, ready, true),
       { initialProps: { ready: false } },
     );
     await act(async () => {});
@@ -54,15 +54,22 @@ describe('useJoinLinkNavigation', () => {
   it('opens Join again with a code kept while signing up for Plus', async () => {
     rememberJoin('KTW4QP');
     const { nav, navigate } = setup(null);
-    renderHook(() => useJoinLinkNavigation(nav, true));
+    renderHook(() => useJoinLinkNavigation(nav, true, true));
     await act(async () => {});
     expect(navigate).toHaveBeenCalledWith(...joinWith('KTW4QP'));
     expect(navigate).toHaveBeenCalledTimes(1);
   });
 
+  it('opens Join on its own without Plus, so Back leaves the ternary', async () => {
+    const { nav, navigate } = setup('tern://join/HJK234');
+    renderHook(() => useJoinLinkNavigation(nav, true, false));
+    await act(async () => {});
+    expect(navigate).toHaveBeenCalledWith(...joinWith('HJK234', true));
+  });
+
   it('ignores other links', async () => {
     const { nav, navigate, send } = setup(null);
-    renderHook(() => useJoinLinkNavigation(nav, true));
+    renderHook(() => useJoinLinkNavigation(nav, true, true));
     await act(async () => {});
     act(() => send('tern://today'));
     expect(navigate).not.toHaveBeenCalled();

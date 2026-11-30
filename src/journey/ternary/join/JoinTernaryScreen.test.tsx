@@ -22,9 +22,14 @@ import JoinTernaryScreen from './JoinTernaryScreen';
 const mockAuth = { session: null as object | null, openSignIn: jest.fn() };
 jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => mockAuth }));
 const mockGoBack = jest.fn();
+const mockLeave = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ navigate: jest.fn(), goBack: mockGoBack }),
+  useNavigation: () => ({
+    navigate: jest.fn(),
+    goBack: mockGoBack,
+    getParent: () => ({ goBack: mockLeave }),
+  }),
 }));
 
 const metrics = {
@@ -59,6 +64,7 @@ describe('joining without Tern Plus', () => {
   beforeEach(async () => {
     mockAuth.openSignIn.mockClear();
     mockGoBack.mockClear();
+    mockLeave.mockClear();
     await takeRememberedJoin();
   });
 
@@ -84,7 +90,9 @@ describe('joining without Tern Plus', () => {
     mockAuth.session = null;
     open();
     fireEvent.press(screen.getByText('Not now'));
-    expect(mockGoBack).toHaveBeenCalled();
+    // Leaves the ternary, not back to its home, which only says Plus is needed.
+    expect(mockLeave).toHaveBeenCalled();
+    expect(mockGoBack).not.toHaveBeenCalled();
     expect(await takeRememberedJoin()).toBeNull();
   });
 });

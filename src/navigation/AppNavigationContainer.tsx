@@ -7,6 +7,7 @@ import {
 
 import { colors } from '@shared/theme';
 import { useSettings } from '../domain/settings/SettingsContext';
+import { useTernary } from '../domain/ternary/TernaryContext';
 import { lastNavigation, rememberNavigation } from './navigationMemory';
 import type { RootStackParamList } from './types';
 import { useNotificationNavigation } from './useNotificationNavigation';
@@ -29,10 +30,15 @@ export function AppNavigationContainer({
   children: React.ReactNode;
 }) {
   const { settings } = useSettings();
+  const { available: ternaryAvailable } = useTernary();
   const nav = useNavigationContainerRef<RootStackParamList>();
   const [mounted, setMounted] = useState(false);
   useNotificationNavigation(nav, mounted && settings.onboarding.wizardDone);
-  useJoinLinkNavigation(nav, mounted && settings.onboarding.wizardDone);
+  useJoinLinkNavigation(
+    nav,
+    mounted && settings.onboarding.wizardDone,
+    ternaryAvailable,
+  );
   return (
     <NavigationContainer
       ref={nav}
