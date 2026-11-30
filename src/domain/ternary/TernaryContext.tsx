@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useLoader } from '@shared/hooks/useLoader';
@@ -16,6 +22,7 @@ import {
   type SharedMeal,
   type Ternary,
   TernaryRules,
+  unseenFish,
 } from './models/ternary';
 
 type TernaryContextValue = {
@@ -48,6 +55,10 @@ type TernaryContextValue = {
     shareResting: boolean;
   }) => Promise<void>;
   bringFish: (toUserId: string) => Promise<void>;
+  /** Ids of the fish brought to you since you last looked: the Journey tab's badge. */
+  unseenFish: string[];
+  /** You've looked at every fish waiting for you. */
+  markFishSeen: () => void;
   sendPostcard: (stopId: string) => Promise<void>;
   bringDish: (stop: string, dish: SharedMeal) => Promise<void>;
   removeDish: (dishId: string) => Promise<void>;
@@ -125,6 +136,39 @@ export function TernaryProvider({
     [reload],
   );
 
+  const fish = ternary?.fish;
+  const seenFish = settings.seenFish;
+  const unseen = useMemo(
+    () =>
+      settingsReady && !hidden && fish && seenFish
+        ? unseenFish(fish, seenFish).map((f) => f.id)
+        : [],
+    [settingsReady, hidden, fish, seenFish],
+  );
+  // Reloads hand back a new fish list before the last write has settled: write each list once.
+  const written = useRef<string | null>(null);
+  const saveSeen = useCallback(
+    (ids: string[]) => {
+      const key = ids.join(',');
+      if (written.current === key) return;
+      written.current = key;
+      updateSettings({ seenFish: ids });
+    },
+    [updateSettings],
+  );
+  // Updating from a build without the badge: what's already waiting was seen without it.
+  useEffect(() => {
+    if (settingsReady && fish && seenFish === null) {
+      saveSeen(fish.map((f) => f.id));
+    }
+  }, [settingsReady, fish, seenFish, saveSeen]);
+  const markFishSeen = useCallback(() => {
+    // Only the fish still waiting: older ones have dropped off the list, so it stays small.
+    if (fish && unseenFish(fish, seenFish ?? []).length) {
+      saveSeen(fish.map((f) => f.id));
+    }
+  }, [fish, seenFish, saveSeen]);
+
   const value = useMemo<TernaryContextValue>(() => {
     const need = () => {
       if (!repo) throw new Error('Ternaries need an account with Tern Plus');
@@ -154,6 +198,8 @@ export function TernaryProvider({
         need().setPrivacy(p),
       ),
       bringFish: then((to: string) => need().bringFish(to, today)),
+      unseenFish: unseen,
+      markFishSeen,
       sendPostcard: then((stopId: string) =>
         need().sendPostcard(stopId, today),
       ),
@@ -165,7 +211,18 @@ export function TernaryProvider({
       unblock: then((userId: string) => need().unblock(userId)),
       report: (kind, target) => need().report(kind, target),
     };
-  }, [repo, ready, ternary, hidden, reload, then, today, updateSettings]);
+  }, [
+    repo,
+    ready,
+    ternary,
+    hidden,
+    reload,
+    then,
+    today,
+    updateSettings,
+    unseen,
+    markFishSeen,
+  ]);
 
   return (
     <TernaryContext.Provider value={value}>{children}</TernaryContext.Provider>

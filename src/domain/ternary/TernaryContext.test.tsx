@@ -4,6 +4,10 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { createMemoryBackend } from '@/BackendContext';
 import { SettingsProvider, useSettings } from '../settings/SettingsContext';
+import {
+  type AppSettings,
+  initialSettings,
+} from '../settings/models/appSettings';
 import { WaypointsProvider, useWaypoints } from '../waypoints/WaypointsContext';
 import { WaypointSource } from '../waypoints/models/waypoint';
 import { Milestones } from '../waypoints/models/milestone';
@@ -16,11 +20,11 @@ import {
 import { sampleTernary } from './ternary.mock';
 import { TernaryProvider, useTernary } from './TernaryContext';
 
-function setup(repo?: TernaryRepository) {
+function setup(repo?: TernaryRepository, defaults?: AppSettings) {
   const backend = createMemoryBackend();
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <ToastProvider>
-      <SettingsProvider repo={backend.settings}>
+      <SettingsProvider repo={backend.settings} defaults={defaults}>
         <WaypointsProvider repo={backend.waypoints}>
           <TernaryProvider repo={repo}>{children}</TernaryProvider>
         </WaypointsProvider>
@@ -38,6 +42,42 @@ function setup(repo?: TernaryRepository) {
 }
 
 describe('TernaryContext', () => {
+  it('counts a fish as waiting until it has been seen', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const { result } = setup(
+      createMemoryTernaryRepository(sampleTernary(today)),
+      { ...initialSettings, seenFish: [] },
+    );
+    await waitFor(() =>
+      expect(result.current.ternary.unseenFish).toEqual(['f1']),
+    );
+    act(() => result.current.ternary.markFishSeen());
+    await waitFor(() => expect(result.current.ternary.unseenFish).toEqual([]));
+    expect(result.current.settings.settings.seenFish).toEqual(['f1']);
+  });
+
+  it('counts the fish already waiting as seen on the first load after updating', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const { result } = setup(
+      createMemoryTernaryRepository(sampleTernary(today)),
+    );
+    await waitFor(() =>
+      expect(result.current.settings.settings.seenFish).toEqual(['f1']),
+    );
+    expect(result.current.ternary.unseenFish).toEqual([]);
+  });
+
+  it('remembers who you brought a fish to today', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const { result } = setup(
+      createMemoryTernaryRepository(sampleTernary(today)),
+    );
+    await waitFor(() => expect(result.current.ternary.ternary).not.toBeNull());
+    const friend = result.current.ternary.ternary!.members.find((m) => !m.you)!;
+    await act(() => result.current.ternary.bringFish(friend.userId));
+    expect(result.current.ternary.ternary?.fishSentTo).toEqual([friend.userId]);
+  });
+
   it('has nothing to offer on the phone, with no account', async () => {
     const { result } = setup(undefined);
     await waitFor(() => expect(result.current.ternary.ready).toBe(true));

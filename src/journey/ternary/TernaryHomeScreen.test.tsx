@@ -1,5 +1,6 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@shared/state/ToastContext';
@@ -82,6 +83,19 @@ describe('TernaryHomeScreen', () => {
   it('shows a fish waiting', async () => {
     open(TernaryHomeScreen);
     expect(await screen.findByText('Maya brought you a fish')).toBeTruthy();
+  });
+
+  it('marks the friend you brought a fish to, once it lands', async () => {
+    // With Reduce Motion the fish lands at once, with no leap to measure.
+    jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockResolvedValue(true);
+    open(TernaryHomeScreen);
+    fireEvent.press(await screen.findByLabelText('Bring Sam a fish'));
+    expect(await screen.findByText('brought')).toBeTruthy();
+    expect(
+      screen.getByLabelText('Bring Sam a fish').props.accessibilityHint,
+    ).toBe('You brought them a fish today');
   });
 });
 

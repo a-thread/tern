@@ -83,6 +83,7 @@ export function createMemoryTernaryRepository(
         ],
         fish: [],
         fishSentToday: 0,
+        fishSentTo: [],
         postcards: [],
         dishes: [],
         blocked: [],
@@ -132,7 +133,11 @@ export function createMemoryTernaryRepository(
       if (!t.members.some((m) => m.userId === toUserId && !m.you)) {
         throw new Error('Not in your ternary');
       }
-      current = { ...t, fishSentToday: t.fishSentToday + 1 };
+      current = {
+        ...t,
+        fishSentToday: t.fishSentToday + 1,
+        fishSentTo: [...t.fishSentTo, toUserId],
+      };
     },
     async sendPostcard(stopId) {
       const t = need();

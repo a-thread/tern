@@ -22,6 +22,13 @@ export function createSupabaseTernaryRepository(
       // Before 20261128000000_ternary_looks runs there's no look: fly as your place.
       return {
         ...ternary,
+        // Before 20261201000000_ternary_fish_sent_to runs, only the count comes back and a
+        // fish carries only its sender's name.
+        fishSentTo: ternary.fishSentTo ?? [],
+        fish: (ternary.fish ?? []).map((f) => ({
+          ...f,
+          fromId: f.fromId ?? f.fromName,
+        })),
         members: (ternary.members ?? []).map((m, place) => ({
           ...m,
           look: Number.isInteger(m.look) ? m.look : place,

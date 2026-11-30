@@ -4,24 +4,31 @@ import { Animated, StyleSheet, Text, View } from 'react-native';
 import { colors, radius, space, typography } from '@shared/theme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
+import { fishFromTitle, type FishFrom } from '../../utils/fishBySender';
 
-/** A fish a friend brought you. It flops in with a wiggle when you first see it. */
-export function FishGift({ fromName }: { fromName: string }) {
+/**
+ * The fish a friend brought you, stacked into one card. A card with a fish you haven't seen
+ * flops in with a wiggle, and flops again when another arrives.
+ */
+export function FishGift({ gift, fresh }: { gift: FishFrom; fresh: boolean }) {
   const still = useReduceMotion();
-  const flop = useRef(new Animated.Value(still ? 1 : 0)).current;
+  const animate = fresh && !still;
+  const flop = useRef(new Animated.Value(animate ? 0 : 1)).current;
+  const count = gift.ids.length;
 
   useEffect(() => {
-    if (still) return flop.setValue(1);
-    Animated.spring(flop, {
+    if (!animate) return flop.setValue(1);
+    flop.setValue(0);
+    const show = Animated.spring(flop, {
       toValue: 1,
       friction: 3,
       tension: 90,
       delay: 250,
       useNativeDriver: true,
-    }).start();
-    // Once, when the fish is first shown.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    });
+    show.start();
+    return () => show.stop();
+  }, [animate, count, flop]);
 
   return (
     <View style={s.gift}>
@@ -48,9 +55,7 @@ export function FishGift({ fromName }: { fromName: string }) {
         </Animated.View>
       </View>
       <View style={{ flex: 1 }}>
-        <Text
-          style={typography.heading}
-        >{`${fromName} brought you a fish`}</Text>
+        <Text style={typography.heading}>{fishFromTitle(gift)}</Text>
         <Text style={typography.meta}>
           Terns bring each other fish to say they care.
         </Text>

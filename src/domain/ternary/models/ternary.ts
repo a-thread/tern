@@ -34,7 +34,12 @@ export type TernaryMember = {
 };
 
 /** A fish brought to you: kindness only, worth no waypoints. */
-export type Fish = { id: string; fromName: string; day: string };
+export type Fish = {
+  id: string;
+  fromId: string;
+  fromName: string;
+  day: string;
+};
 
 /** A postcard from a stop on a friend's own journey: never a date reached, a total or a pace. */
 export type Postcard = {
@@ -93,6 +98,8 @@ export type Ternary = {
   /** Fish brought to you in the last few days, newest first. */
   fish: Fish[];
   fishSentToday: number;
+  /** Who you brought today's fish to, one id per fish. */
+  fishSentTo: string[];
   postcards: Postcard[];
   dishes: Dish[];
   /** Who you've blocked. Never who has blocked you. */
@@ -218,6 +225,14 @@ export function firstFreeLook(taken: ReadonlySet<number>, wanted = 0): number {
   }
   return wanted;
 }
+
+/** The fish brought to you that you haven't looked at yet. */
+export const unseenFish = (fish: readonly Fish[], seen: readonly string[]) =>
+  fish.filter((f) => !seen.includes(f.id));
+
+/** How many fish you've brought this friend today. */
+export const fishBroughtTo = (ternary: Ternary, userId: string) =>
+  ternary.fishSentTo.filter((id) => id === userId).length;
 
 /** The friends you could bring a fish to: everyone but you. */
 export const fishable = (members: readonly TernaryMember[]) =>
