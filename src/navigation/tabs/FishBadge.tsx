@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text } from 'react-native';
 
-import { colors, font, radius } from '@shared/theme';
+import { colors, radius, typography } from '@shared/theme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { useTernary } from '@/domain/ternary/TernaryContext';
@@ -80,5 +80,5 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     gap: 1,
   },
-  count: { fontFamily: font.medium, fontSize: 10, color: colors.sunDeep },
+  count: { ...typography.small, color: colors.sunDeep },
 });

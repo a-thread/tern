@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useLoader } from '@shared/hooks/useLoader';
@@ -134,17 +140,34 @@ export function TernaryProvider({
   const seenFish = settings.seenFish;
   const unseen = useMemo(
     () =>
-      settingsReady && !hidden && fish
+      settingsReady && !hidden && fish && seenFish
         ? unseenFish(fish, seenFish).map((f) => f.id)
         : [],
     [settingsReady, hidden, fish, seenFish],
   );
+  // Reloads hand back a new fish list before the last write has settled: write each list once.
+  const written = useRef<string | null>(null);
+  const saveSeen = useCallback(
+    (ids: string[]) => {
+      const key = ids.join(',');
+      if (written.current === key) return;
+      written.current = key;
+      updateSettings({ seenFish: ids });
+    },
+    [updateSettings],
+  );
+  // Updating from a build without the badge: what's already waiting was seen without it.
+  useEffect(() => {
+    if (settingsReady && fish && seenFish === null) {
+      saveSeen(fish.map((f) => f.id));
+    }
+  }, [settingsReady, fish, seenFish, saveSeen]);
   const markFishSeen = useCallback(() => {
     // Only the fish still waiting: older ones have dropped off the list, so it stays small.
-    if (fish && unseenFish(fish, seenFish).length) {
-      updateSettings({ seenFish: fish.map((f) => f.id) });
+    if (fish && unseenFish(fish, seenFish ?? []).length) {
+      saveSeen(fish.map((f) => f.id));
     }
-  }, [fish, seenFish, updateSettings]);
+  }, [fish, seenFish, saveSeen]);
 
   const value = useMemo<TernaryContextValue>(() => {
     const need = () => {

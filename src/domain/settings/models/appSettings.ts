@@ -90,8 +90,11 @@ export type AppSettings = {
   hideFriendsFood: boolean;
   /** The last stop the shared bird reached that was seen (and paid, if `day` is set). */
   ternaryArrival: ArrivalSeen | null;
-  /** Fish brought to you that you've already looked at, so the Journey tab stops showing them. */
-  seenFish: string[];
+  /**
+   * Fish brought to you that you've already looked at, so the Journey tab stops showing them.
+   * Null until the ternary first loads: the fish waiting then came before the badge did.
+   */
+  seenFish: string[] | null;
   /** Friends' recipes kept from the recipe swap: names and foods only. */
   keptRecipes: KeptRecipe[];
   healthData: HealthDataSettings;
@@ -139,7 +142,7 @@ export const initialSettings: AppSettings = {
   hideTernary: false,
   hideFriendsFood: false,
   ternaryArrival: null,
-  seenFish: [],
+  seenFish: null,
   keptRecipes: [],
   healthData: {
     readSteps: true,
