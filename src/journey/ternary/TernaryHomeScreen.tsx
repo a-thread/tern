@@ -2,6 +2,7 @@ import React from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
+import { WaterSplashLayer } from '@shared/components/WaterSplashLayer/WaterSplashLayer';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import {
   flockWithLooks,
@@ -83,7 +84,10 @@ export default function TernaryHomeScreen({
         )}
       </Group>
 
-      <BringFish />
+      {/* A fish's landing splashes past the friend's tile, not clipped to it. */}
+      <WaterSplashLayer>
+        <BringFish />
+      </WaterSplashLayer>
 
       <GroupLabel>Together</GroupLabel>
       <Group>
