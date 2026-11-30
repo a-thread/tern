@@ -10,6 +10,7 @@ import { useTernary } from '@/domain/ternary/TernaryContext';
 import {
   cleanInviteCode,
   cleanTernaryName,
+  firstFreeLook,
   JoinOutcome,
   TernaryRules,
 } from '@/domain/ternary/models/ternary';
@@ -19,6 +20,7 @@ import { TernaryField } from '../components/TernaryField/TernaryField';
 import { TernaryButton } from '../components/TernaryButton/TernaryButton';
 import { YouFields } from '../components/YouFields/YouFields';
 import { useYou } from '../hooks/useYou';
+import { useTakenLooks } from './hooks/useTakenLooks';
 import { NeedsPlus } from './components/NeedsPlus/NeedsPlus';
 
 const JOIN_MESSAGES: Record<JoinOutcome, string | null> = {
@@ -43,6 +45,12 @@ export default function JoinTernaryScreen({
   useEffect(() => {
     if (linked) setCode(linked);
   }, [linked]);
+  const taken = useTakenLooks(code);
+  // A friend already flies the bird you have: move to the first free one.
+  const { look, setLook } = you;
+  useEffect(() => {
+    if (taken.has(look)) setLook(firstFreeLook(taken, look));
+  }, [taken, look, setLook]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -102,6 +110,7 @@ export default function JoinTernaryScreen({
         }}
         look={you.look}
         onLook={you.setLook}
+        taken={taken}
       />
       {error ? (
         <Text style={s.error} accessibilityLiveRegion='polite'>
