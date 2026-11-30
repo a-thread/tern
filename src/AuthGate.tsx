@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Modal, Platform, StyleSheet, View } from 'react-native';
-import { FullWindowOverlay } from 'react-native-screens';
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
-import { colors } from '@shared/theme';
 
 import { isBackendConfigured } from '@shared/backend/supabase';
 import { openLocalDb } from '@shared/backend/localDb.expo';
@@ -34,6 +32,7 @@ import {
 } from './domain/subscription/SubscriptionContext';
 import { isPlusLapsed } from './domain/subscription/models/subscription';
 import AuthFlow from './auth/AuthFlow';
+import { SlideUpOverlay } from './auth/components/SlideUpOverlay/SlideUpOverlay';
 import PaywallScreen from './auth/paywall/PaywallScreen';
 import ResetPasswordScreen from './auth/reset-password/ResetPasswordScreen';
 import HealthConsentScreen from './auth/health-consent/HealthConsentScreen';
@@ -352,11 +351,7 @@ function SignInOver({
         {children}
       </View>
       {Platform.OS === 'ios' ? (
-        open ? (
-          <FullWindowOverlay unstable_accessibilityContainerViewIsModal>
-            <View style={s.over}>{screens}</View>
-          </FullWindowOverlay>
-        ) : null
+        <SlideUpOverlay open={open}>{screens}</SlideUpOverlay>
       ) : (
         <Modal
           visible={open}
@@ -374,10 +369,7 @@ function SignInOver({
   );
 }
 
-const s = StyleSheet.create({
-  fill: { flex: 1 },
-  over: { flex: 1, backgroundColor: colors.paper },
-});
+const s = StyleSheet.create({ fill: { flex: 1 } });
 
 /** Shown when the server doesn't count Plus yet, so the log is kept on the phone for now. */
 const NOT_SYNCED_NOTICE =

@@ -68,6 +68,10 @@ const mockAuth = {
   updatePassword: jest.fn(),
   signOut: jest.fn(),
 };
+// The sign-in screens close at once rather than sliding down.
+jest.mock('@shared/hooks/useReduceMotion', () => ({
+  useReduceMotion: () => true,
+}));
 jest.mock('./domain/auth/AuthContext', () => ({
   AuthProvider: ({ children }: { children: React.ReactNode }) => children,
   useAuth: () => mockAuth,
