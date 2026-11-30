@@ -1,0 +1,92 @@
+import { useCallback, useRef, useState } from 'react';
+import type { HostInstance } from 'react-native';
+import * as Haptics from 'expo-haptics';
+
+import { useToast } from '@shared/state/ToastContext';
+import { useReduceMotion } from '@shared/hooks/useReduceMotion';
+import { useWaterSplash } from '@shared/components/WaterSplashLayer/WaterSplashLayer';
+import { useTernary } from '@/domain/ternary/TernaryContext';
+import type { Point } from '../components/LeapingFish/LeapingFish';
+
+type Friend = { userId: string; name: string };
+export type Leap = Friend & { from: Point; to: Point };
+
+const centerIn = (
+  room: HostInstance,
+  node: HostInstance,
+  done: (p: Point) => void,
+) =>
+  room.measureInWindow((rx, ry) =>
+    node.measureInWindow((x, y, w, h) =>
+      done({ x: x - rx + w / 2, y: y - ry + h / 2 }),
+    ),
+  );
+
+/**
+ * Bringing a fish: once the server has it, the fish leaps from `launch` to the friend's badge,
+ * which hops and splashes as it lands, with a "done" tap and a toast. Reduce Motion keeps the
+ * tap and the toast.
+ */
+export function useBringFish() {
+  const { bringFish } = useTernary();
+  const toast = useToast();
+  const still = useReduceMotion();
+  const splash = useWaterSplash();
+  const room = useRef<HostInstance>(null);
+  const launch = useRef<HostInstance>(null);
+  const badges = useRef(new Map<string, HostInstance>());
+  const [busy, setBusy] = useState(false);
+  const [leap, setLeap] = useState<Leap | null>(null);
+  const [catches, setCatches] = useState<Record<string, number>>({});
+
+  const badgeRef = useCallback(
+    (userId: string) => (node: HostInstance | null) => {
+      if (node) badges.current.set(userId, node);
+      else badges.current.delete(userId);
+    },
+    [],
+  );
+
+  const land = ({ userId, name }: Friend) => {
+    setLeap(null);
+    setCatches((c) => ({ ...c, [userId]: (c[userId] ?? 0) + 1 }));
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+      () => {},
+    );
+    if (!still) splash?.splash(badges.current.get(userId) ?? null, false);
+    toast.show(`You brought ${name} a fish.`);
+  };
+
+  const bring = async (friend: Friend) => {
+    if (busy || leap) return;
+    setBusy(true);
+    try {
+      await bringFish(friend.userId);
+    } catch (e) {
+      console.warn('Could not bring a fish', e);
+      toast.show('Couldn’t bring that fish just now. Please try again.');
+      return;
+    } finally {
+      setBusy(false);
+    }
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    const r = room.current;
+    const from = launch.current;
+    const badge = badges.current.get(friend.userId);
+    if (still || !r || !from || !badge) return land(friend);
+    centerIn(r, from, (a) =>
+      centerIn(r, badge, (b) => setLeap({ ...friend, from: a, to: b })),
+    );
+  };
+
+  return {
+    room,
+    launch,
+    badgeRef,
+    busy: busy || !!leap,
+    leap,
+    catches,
+    bring,
+    land,
+  };
+}
