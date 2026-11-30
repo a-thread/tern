@@ -43,6 +43,14 @@ export function createSupabaseTernaryRepository(
           p_look: look,
         }),
       ),
+    async looksTaken(code) {
+      const { data, error } = await db.rpc('ternary_taken_looks', {
+        p_code: code,
+      });
+      if (error) throw error;
+      if (!Array.isArray(data)) return null;
+      return data.filter((look): look is number => Number.isInteger(look));
+    },
     // The server holds a ternary to 8, one for each look, so no size is sent.
     async join(code, yourName, look) {
       const { data, error } = await db.rpc('ternary_join', {

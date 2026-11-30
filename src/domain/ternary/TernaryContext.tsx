@@ -36,6 +36,8 @@ type TernaryContextValue = {
     route: RouteId,
     look: number,
   ) => Promise<void>;
+  /** The birds flown in the ternary with this invite code, or null if there's none. */
+  looksTaken: (code: string) => Promise<number[] | null>;
   /** Joins as `look`, or the first free bird if a friend already flies it. */
   join: (code: string, yourName: string, look: number) => Promise<JoinOutcome>;
   /** Changes the bird you fly as; false if a friend already flies it. */
@@ -138,6 +140,7 @@ export function TernaryProvider({
         (name: string, yourName: string, route: RouteId, look: number) =>
           need().create(name, yourName, route, look),
       ),
+      looksTaken: (code) => need().looksTaken(code),
       join: then((code: string, yourName: string, look: number) =>
         need().join(code, yourName, look),
       ),

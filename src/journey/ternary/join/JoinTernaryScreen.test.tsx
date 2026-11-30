@@ -1,5 +1,10 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@shared/state/ToastContext';
@@ -7,6 +12,10 @@ import { createMemoryBackend } from '@/BackendContext';
 import { SettingsProvider } from '@/domain/settings/SettingsContext';
 import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
 import { TernaryProvider } from '@/domain/ternary/TernaryContext';
+import {
+  createMemoryTernaryRepository,
+  type TernaryRepository,
+} from '@/domain/ternary/ternary.repository';
 import { takeRememberedJoin } from '@/navigation/pendingJoin';
 import JoinTernaryScreen from './JoinTernaryScreen';
 
@@ -34,14 +43,14 @@ const route = {
 };
 
 // No ternary repository: no account with Tern Plus on this phone.
-function open() {
+function open(repo?: TernaryRepository) {
   const backend = createMemoryBackend();
   render(
     <SafeAreaProvider initialMetrics={metrics}>
       <ToastProvider>
         <SettingsProvider repo={backend.settings}>
           <WaypointsProvider repo={backend.waypoints}>
-            <TernaryProvider>
+            <TernaryProvider repo={repo}>
               <JoinTernaryScreen route={route} />
             </TernaryProvider>
           </WaypointsProvider>
@@ -85,5 +94,41 @@ describe('joining without Tern Plus', () => {
     expect(mockLeave).toHaveBeenCalled();
     expect(mockGoBack).not.toHaveBeenCalled();
     expect(await takeRememberedJoin()).toBeNull();
+  });
+});
+
+// The link's code is the sample's, where Maya flies Mint, Sam Gold and Jo Lavender.
+describe('choosing your bird on Join', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('greys out the birds friends already fly', async () => {
+    open(createMemoryTernaryRepository());
+    expect(
+      await screen.findByLabelText('Mint tern, a friend flies it'),
+    ).toBeTruthy();
+    expect(screen.getByLabelText('Gold tern, a friend flies it')).toBeTruthy();
+    expect(
+      screen.getByLabelText('Lavender tern, a friend flies it'),
+    ).toBeTruthy();
+    expect(screen.getByLabelText('Sky tern')).toBeTruthy();
+  });
+
+  it('moves you off a bird a friend flies, to the first free one', async () => {
+    // Picked at random: Mint, which Maya flies.
+    jest.spyOn(Math, 'random').mockReturnValue(1 / 8);
+    open(createMemoryTernaryRepository());
+    await screen.findByLabelText('Mint tern, a friend flies it');
+    expect(
+      screen.getByLabelText('White tern').props.accessibilityState,
+    ).toEqual(expect.objectContaining({ checked: true }));
+  });
+
+  it('greys out nothing for a code no ternary has', async () => {
+    const repo = createMemoryTernaryRepository();
+    const looksTaken = jest.spyOn(repo, 'looksTaken');
+    open(repo);
+    fireEvent.changeText(screen.getByLabelText('Invite code'), 'ZZZ999');
+    await waitFor(() => expect(looksTaken).toHaveBeenCalledWith('ZZZ999'));
+    expect(screen.queryByLabelText(/a friend flies it/)).toBeNull();
   });
 });

@@ -201,13 +201,17 @@ export const takenLooks = (members: readonly TernaryMember[]) =>
 
 /**
  * `wanted` if nobody else flies it, otherwise the first free look: what a new member gets
- * when the one they chose is taken (they can't see which are before they join).
+ * when the one they chose was taken meanwhile.
  */
 export function freeLook(
   members: readonly TernaryMember[],
   wanted = 0,
 ): number {
-  const taken = takenLooks(members);
+  return firstFreeLook(takenLooks(members), wanted);
+}
+
+/** `wanted` if it isn't `taken`, otherwise the first look that isn't; `wanted` if all are. */
+export function firstFreeLook(taken: ReadonlySet<number>, wanted = 0): number {
   if (!taken.has(wanted)) return wanted;
   for (let look = 0; look < TernaryRules.LOOKS; look++) {
     if (!taken.has(look)) return look;
