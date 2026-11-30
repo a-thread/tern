@@ -1,6 +1,6 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { AccessibilityInfo, Alert } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@shared/state/ToastContext';
@@ -42,6 +42,7 @@ const ternary = {
 function open(
   Screen: React.ComponentType,
   overrides: Partial<AppSettings> = {},
+  yours: Partial<typeof ternary> = {},
 ) {
   const backend = createMemoryBackend();
   render(
@@ -57,7 +58,9 @@ function open(
           >
             <WaypointsProvider repo={backend.waypoints}>
               <SavedMealsProvider repo={backend.savedMeals}>
-                <TernaryProvider repo={createMemoryTernaryRepository(ternary)}>
+                <TernaryProvider
+                  repo={createMemoryTernaryRepository({ ...ternary, ...yours })}
+                >
                   <Screen />
                 </TernaryProvider>
               </SavedMealsProvider>
@@ -78,6 +81,42 @@ describe('TernaryHomeScreen', () => {
     expect(screen.getByLabelText('Bring Sam a fish')).toBeTruthy();
     expect(screen.getAllByText('Sam')).toHaveLength(1);
     expect(screen.queryByText(/missing|behind|inactive/i)).toBeNull();
+  });
+
+  it('lists you as hidden while you fly privately, and a tap unhides you', async () => {
+    const alert = jest.spyOn(Alert, 'alert');
+    open(TernaryHomeScreen, {}, { flyPrivately: true });
+    expect(await screen.findByText('Hidden')).toBeTruthy();
+    expect(screen.getByText(/Only you see your own bird/)).toBeTruthy();
+
+    fireEvent.press(screen.getByText('Hidden'));
+    const buttons = alert.mock.calls[0][2]!;
+    await act(async () => {
+      await buttons[buttons.length - 1].onPress!();
+    });
+    expect(screen.queryByText('Hidden')).toBeNull();
+    expect(screen.queryByText(/Only you see your own bird/)).toBeNull();
+    alert.mockRestore();
+  });
+
+  it('lists you as hidden even before you show up today', async () => {
+    open(
+      TernaryHomeScreen,
+      {},
+      {
+        flyPrivately: true,
+        members: ternary.members.map((m) =>
+          m.you ? { ...m, presence: null } : m,
+        ),
+      },
+    );
+    expect(await screen.findByText('Hidden')).toBeTruthy();
+  });
+
+  it('never says hidden when you don’t fly privately', async () => {
+    open(TernaryHomeScreen);
+    expect(await screen.findByText('Flying today')).toBeTruthy();
+    expect(screen.queryByText('Hidden')).toBeNull();
   });
 
   it('shows a fish waiting', async () => {

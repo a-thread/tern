@@ -6,6 +6,7 @@ import { colors, gradients, radius, space, typography } from '@shared/theme';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import {
   flockWithLooks,
+  hiddenFromFriends,
   Presence,
   routeOf,
 } from '@/domain/ternary/models/ternary';
@@ -41,7 +42,10 @@ export function FlockMap({
           route={route}
           flock={flockWithLooks(ternary.members).map(({ member, look }) => ({
             name: member.you ? 'You' : member.name,
-            resting: member.presence === Presence.Resting,
+            // Drawn faint, as a rest day is: friends don't see you.
+            resting:
+              hiddenFromFriends(ternary, member) ||
+              member.presence === Presence.Resting,
             look,
           }))}
         />
@@ -53,6 +57,7 @@ export function FlockMap({
         {stop
           ? `Your shared bird, last stopped at ${stop.name}. Whoever shows up today flies beside it.`
           : 'Your shared bird, on its way to the first stop. Whoever shows up today flies beside it.'}
+        {ternary.flyPrivately ? ' Only you see your own bird.' : ''}
       </Text>
     </LinearGradient>
   );

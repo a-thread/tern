@@ -25,7 +25,7 @@ changed, so the bird never jumps to another map. The Dutch route has a flat map 
 **Flying together.** Friends who showed up today fly in a loose cluster around the shared
 bird; a rest day counts. Terns don't fly in a V, so the cluster has no leader, and it starts
 fresh every morning. A friend who isn't here today isn't drawn: no grey slot, no "missed", no
-history. *Share that I'm resting* (off by default) shows a rest day as resting.
+history. _Share that I'm resting_ (off by default) shows a rest day as resting.
 
 **Your bird.** Everyone chooses which of eight birds they fly as, each its own pose and
 colour, when they start or join (it starts on one picked at random). No two people in a
@@ -36,6 +36,7 @@ today list and on your postcards' stamps.
 
 **Fly privately.** Your showing up still carries the bird, but you're never drawn. Friends
 can't tell whether you're quiet or private, which makes everyone's quiet days unreadable too.
+On your own screen you're listed in Flying today as _Hidden_, and a tap there unhides you.
 
 **Fish.** Tap a friend to bring them a fish, up to 3 a day. It waits for them with no push
 notification, so it never reads as "come back". No read receipts, and it earns nothing.
@@ -50,7 +51,7 @@ ternary. Never a date, a total or how long it took, not even on the postmark: "w
 everyone?" is a moment someone chose to share, not a standing map of everyone's place.
 
 **Recipe swap.** Each stop the shared bird reaches brings a new idea for what to share
-(*Bring something warming*), and each member can share up to five saved meals per stop, and
+(_Bring something warming_), and each member can share up to five saved meals per stop, and
 take any of them back. A recipe (a saved meal that makes more than one serving) is shared
 with its amounts and servings, so a friend can save it to their own meals and log it
 without working out amounts. Its nutrition travels with it but is never shown in the
@@ -60,16 +61,16 @@ recipe can be reported. No likes or comments, and nobody is shown as not having 
 
 **Hide friends' food.** A free safeguard in Food display that hides friends' recipes.
 
-**Taking a break, blocking, leaving.** *Hide the ternary for now* leaves one row on Journey to
+**Taking a break, blocking, leaving.** _Hide the ternary for now_ leaves one row on Journey to
 bring it back, and friends see nothing change. Blocking is silent and can be undone. Leaving
 keeps every waypoint you earned, and takes your fish, postcards and dishes with you.
 
 ## Earning together
 
-| Source | Waypoints | For |
-| --- | --- | --- |
+| Source              | Waypoints          | For                                                                                                                |
+| ------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------ |
 | Showing up together | to the shared bird | Each day, 75 × (members who showed up ÷ members): about a lap a year if everyone shows up daily, whatever the size |
-| Arrived together | 25, your own bird | When the shared bird reaches a stop, at most once a week |
+| Arrived together    | 25, your own bird  | When the shared bird reaches a stop, at most once a week                                                           |
 
 - Fish, postcards and dishes earn nothing, and the arrival bonus never counts as showing up.
 - No all-together bonus and no ternary streak. A quiet member only slows the bird; it never

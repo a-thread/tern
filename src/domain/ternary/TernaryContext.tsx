@@ -194,9 +194,16 @@ export function TernaryProvider({
         await need().leave();
         if (hidden) updateSettings({ hideTernary: false });
       }),
-      setPrivacy: then((p: { flyPrivately: boolean; shareResting: boolean }) =>
-        need().setPrivacy(p),
-      ),
+      // Shown at once, so the switch and your row don't wait on the server; a failed save
+      // reloads what the server has.
+      setPrivacy: async (p) => {
+        setTernary((t) => (t ? { ...t, ...p } : t));
+        try {
+          await need().setPrivacy(p);
+        } finally {
+          await reload();
+        }
+      },
       bringFish: then((to: string) => need().bringFish(to, today)),
       unseenFish: unseen,
       markFishSeen,

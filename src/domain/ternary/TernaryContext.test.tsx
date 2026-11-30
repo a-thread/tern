@@ -147,6 +147,51 @@ describe('TernaryContext', () => {
     expect(you()).toBe(7);
   });
 
+  it('shows a privacy change before the server answers, and undoes it if saving fails', async () => {
+    let answer: (ok: boolean) => void = () => {};
+    const memory = createMemoryTernaryRepository(sampleTernary('2026-11-10'));
+    const repo: TernaryRepository = {
+      ...memory,
+      setPrivacy: (p) =>
+        new Promise((resolve, reject) => {
+          answer = (ok) =>
+            ok
+              ? memory.setPrivacy(p).then(resolve)
+              : reject(new Error('offline'));
+        }),
+    };
+    const { result } = setup(repo);
+    await waitFor(() => expect(result.current.ternary.ternary).not.toBeNull());
+    const flyingPrivately = () => result.current.ternary.ternary?.flyPrivately;
+
+    let saving: Promise<void> = Promise.resolve();
+    act(() => {
+      saving = result.current.ternary.setPrivacy({
+        flyPrivately: true,
+        shareResting: false,
+      });
+    });
+    expect(flyingPrivately()).toBe(true);
+    await act(async () => {
+      answer(true);
+      await saving;
+    });
+    expect(flyingPrivately()).toBe(true);
+
+    act(() => {
+      saving = result.current.ternary.setPrivacy({
+        flyPrivately: false,
+        shareResting: false,
+      });
+    });
+    expect(flyingPrivately()).toBe(false);
+    await act(async () => {
+      answer(false);
+      await saving.catch(() => {});
+    });
+    expect(flyingPrivately()).toBe(true);
+  });
+
   it('only remembers the stop on the first look, paying nothing', async () => {
     const { result } = setup(
       createMemoryTernaryRepository(sampleTernary('2026-11-10')),

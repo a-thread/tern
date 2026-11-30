@@ -142,6 +142,12 @@ export class TernaryRules {
   static readonly INVITE_LENGTH = 6;
 }
 
+/** You, while you fly privately: drawn on your own screen only, so it says so. */
+export const hiddenFromFriends = (
+  ternary: Pick<Ternary, 'flyPrivately'>,
+  member: Pick<TernaryMember, 'you'>,
+) => member.you && ternary.flyPrivately;
+
 /** The shared bird's step for a day: 75 × the share of members who showed up. */
 export function showUpPoints(showedUp: number, members: number): number {
   if (members <= 0) return 0;
