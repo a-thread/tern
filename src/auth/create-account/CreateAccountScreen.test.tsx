@@ -2,7 +2,10 @@ import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { takeRememberedJoin } from '../../navigation/pendingJoin';
+import {
+  rememberJoin,
+  takeRememberedJoin,
+} from '../../navigation/pendingJoin';
 import CreateAccountScreen from './CreateAccountScreen';
 
 const mockAuth = { signUp: jest.fn(async () => {}) };
@@ -46,6 +49,15 @@ describe('creating an account with an invite code', () => {
     });
     expect(mockAuth.signUp).toHaveBeenCalled();
     expect(await takeRememberedJoin()).toBe('KTW4QP');
+  });
+
+  it('fills in the code from a join link', () => {
+    rememberJoin('KTW4QP');
+    fillIn();
+    expect(screen.getByLabelText('Invite code (optional)').props.value).toBe(
+      'KTW4QP',
+    );
+    expect(screen.queryByText('Have an invite code from a friend?')).toBeNull();
   });
 
   it('won’t create the account with a code that can’t be one', async () => {

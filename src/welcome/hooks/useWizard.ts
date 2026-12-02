@@ -2,9 +2,9 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { StepsStatus } from '@/domain/activity/models/stepsStatus';
-import { remindersOff } from '@/domain/settings/models/reminderPlan';
 import { useWelcomeNavigation } from '@/navigation/useAppNavigation';
 import { nextStep, wizardSteps, WizardStep } from '../models/wizardSteps';
+import { useFinishSetup } from './useFinishSetup';
 
 /** Finishing drops the wizard's route, so the app lands on Today. */
 export function useWizard(step: WizardStep) {
@@ -26,19 +26,7 @@ export function useWizard(step: WizardStep) {
   };
   const steps = wizardSteps(input);
 
-  /** Without `askNotifications`, reminders are turned off so Settings never shows ones that can't fire. */
-  const finish = (askNotifications = false) =>
-    updateSettings({
-      ...(askNotifications || settings.onboarding.notificationsAsked
-        ? {}
-        : { reminders: remindersOff(settings.reminders) }),
-      onboarding: {
-        ...settings.onboarding,
-        wizardDone: true,
-        notificationsAsked:
-          settings.onboarding.notificationsAsked || askNotifications,
-      },
-    });
+  const finish = useFinishSetup();
 
   const next = () => {
     const to = nextStep(step, input);

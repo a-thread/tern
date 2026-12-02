@@ -20,6 +20,9 @@ export function rememberJoin(code: string) {
   );
 }
 
+/** The code kept this session, without using it up: sign-up shows it in its invite field. */
+export const keptJoin = () => pending;
+
 /** The kept code, if any and not too old, and forget it so it's only used once. */
 export async function takeRememberedJoin(): Promise<string | null> {
   const inMemory = pending;
