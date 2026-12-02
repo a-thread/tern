@@ -272,14 +272,20 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
 
     /**
      * Starts syncing with `userId`. With `sendExisting`, every row already here is queued to
-     * send (moving the phone's own log in); returns how many.
+     * send (moving the phone's own log in); returns how many. Without `sendSettings` the
+     * phone's settings stay out, so the account's own come down instead.
      */
-    async start(userId: string, sendExisting: boolean): Promise<number> {
+    async start(
+      userId: string,
+      sendExisting: boolean,
+      sendSettings = sendExisting,
+    ): Promise<number> {
       let queued = 0;
       await inTransaction(db, async () => {
         await setLocalMeta(db, LocalMetaKey.SYNC_USER, userId);
         if (!sendExisting) return;
         for (const s of SYNC_TABLES) {
+          if (s.table === 'settings' && !sendSettings) continue;
           const keyJson = s.key.length
             ? `json_object(${s.key.map((k) => `'${k}', ${k}`).join(', ')})`
             : `'{}'`;

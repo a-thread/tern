@@ -3,6 +3,9 @@ import { createMigratedSqlJsDb } from '@shared/backend/localDb.sqljs';
 import { getLocalMeta, LocalMetaKey } from '@shared/backend/localMeta';
 import { createLocalDataRepository } from './domain/settings/dataRepository.local';
 import { createLocalRestDaysRepository } from './domain/activity/restDays.repository.local';
+import { createLocalSettingsRepository } from './domain/settings/settings.repository.local';
+import { initialSettings } from './domain/settings/models/appSettings';
+import { Onboarding } from './domain/settings/models/onboarding';
 import { createSyncEngine } from '@shared/backend/sync/syncEngine';
 import { createLocalDbSyncServer } from '@shared/backend/sync/syncServer.mock';
 import {
@@ -53,6 +56,36 @@ describe('joinAccount', () => {
     expect(await restDays(s.accountRest)).toEqual(['2026-10-17', '2026-10-18']);
     expect(await restDays(s.phoneRest)).toEqual(['2026-10-17', '2026-10-18']);
     expect(await copiedFrom(s.phoneDb)).toBe('me');
+  });
+
+  it("keeps the account's settings when signing in from a setup left halfway", async () => {
+    const s = await joining();
+    const accountSettings = createLocalSettingsRepository(s.accountDb);
+    await accountSettings.save({ ...initialSettings, firstName: 'Maya' });
+    await createLocalSettingsRepository(s.phoneDb).save({
+      ...initialSettings,
+      onboarding: { ...Onboarding.NEW, accountOffered: true },
+    });
+    await s.phoneRest.add('2026-10-17');
+    expect(await s.join()).toBe(1);
+    await s.engine.sync();
+    const phone = await createLocalSettingsRepository(s.phoneDb).load();
+    expect(phone?.firstName).toBe('Maya');
+    expect((await accountSettings.load())?.firstName).toBe('Maya');
+    expect(await restDays(s.accountRest)).toEqual(['2026-10-17']);
+  });
+
+  it("sends a finished setup's settings to the account", async () => {
+    const s = await joining();
+    await createLocalSettingsRepository(s.phoneDb).save({
+      ...initialSettings,
+      firstName: 'Sam',
+      onboarding: Onboarding.DONE,
+    });
+    await s.join();
+    await s.engine.sync();
+    const account = await createLocalSettingsRepository(s.accountDb).load();
+    expect(account?.firstName).toBe('Sam');
   });
 
   it('queues nothing again once the phone syncs with the account', async () => {
