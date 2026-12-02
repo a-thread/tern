@@ -78,6 +78,31 @@ the function first and grant anyone who should keep access (below).
 
    Take a grant back with `delete from tern.entitlements where user_id = '<user id>';`.
 
+## Reports
+
+Reporting a ternary recipe or member name saves a row in `tern.ternary_reports`, and
+[`20261202000000_report_email.sql`](migrations/20261202000000_report_email.sql) emails each one
+as it comes in, through the `report-email` function and [Resend](https://resend.com). Until
+the two Vault secrets below exist, reports are saved and nothing is sent.
+
+1. **Resend:** make an API key, and verify the domain you'll send from.
+2. **Deploy the function and set its secrets** (pick a long random string for the secret):
+
+   ```bash
+   supabase functions deploy report-email --no-verify-jwt
+   supabase secrets set REPORT_EMAIL_SECRET=<random string> RESEND_API_KEY=re_... REPORT_EMAIL_TO=<your inbox> REPORT_EMAIL_FROM="Tern <reports@your-domain>"
+   ```
+
+3. **Run the migration**, then tell the trigger where to send, in the SQL Editor:
+
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/report-email', 'tern_report_email_url');
+   select vault.create_secret('<the same random string>', 'tern_report_email_secret');
+   ```
+
+4. **Test it** with a report from the app. If no email arrives, `select * from net._http_response
+   order by created desc limit 5;` shows what the function answered, and its logs say why.
+
 ## What's stored
 
 | Table                  | Contents                                                               |
