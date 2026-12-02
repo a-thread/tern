@@ -1,5 +1,6 @@
 import React from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
+import { AppState, type AppStateStatus } from 'react-native';
 
 import { ToastProvider } from '@shared/state/ToastContext';
 import { createMemoryBackend } from '@/BackendContext';
@@ -65,6 +66,23 @@ describe('TernaryContext', () => {
       expect(result.current.settings.settings.seenFish).toEqual(['f1']),
     );
     expect(result.current.ternary.unseenFish).toEqual([]);
+  });
+
+  it('brings in who showed up meanwhile when Tern comes back to the front', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const repo = createMemoryTernaryRepository(sampleTernary(today));
+    const mine = jest.spyOn(repo, 'mine');
+    const listeners: ((state: AppStateStatus) => void)[] = [];
+    jest.spyOn(AppState, 'addEventListener').mockImplementation((_, fn) => {
+      listeners.push(fn as (state: AppStateStatus) => void);
+      return { remove: jest.fn() };
+    });
+    const { result } = setup(repo);
+    await waitFor(() => expect(result.current.ternary.ternary).not.toBeNull());
+    const before = mine.mock.calls.length;
+    await act(async () => listeners.forEach((fn) => fn('active')));
+    expect(mine.mock.calls.length).toBeGreaterThan(before);
+    jest.restoreAllMocks();
   });
 
   it('remembers who you brought a fish to today', async () => {

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
@@ -29,9 +30,13 @@ import { HiddenRow } from './components/HiddenRow/HiddenRow';
 export default function TernaryHomeScreen({
   route,
 }: Partial<NativeStackScreenProps<TernaryStackParamList, 'TernaryHome'>>) {
-  const { available, ternary } = useTernary();
+  const { available, ternary, reload } = useTernary();
   const navigation = useTernaryNavigation();
   const arrived = Boolean(route?.params?.arrived);
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (focused) reload();
+  }, [focused, reload]);
 
   if (!available) {
     return (

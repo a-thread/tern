@@ -13,6 +13,7 @@ import { BackendProvider, createMemoryBackend } from '../../BackendContext';
 import { AppProviders } from '../../AppProviders';
 import { ToastProvider } from '@shared/state/ToastContext';
 import RootNavigator from '../../navigation/RootNavigator';
+import { Onboarding } from '../../domain/settings/models/onboarding';
 
 jest.mock('../../domain/settings/reminders', () => ({
   SyncResult: { Ok: 'ok', Denied: 'denied' },
@@ -134,6 +135,9 @@ describe('account invitation', () => {
     await waitFor(async () =>
       expect((await backend.settings.load())?.onboarding).toMatchObject({
         wizardDone: true,
+        // No tips or getting-started card for someone who already has an account.
+        tipsSeen: Onboarding.DONE.tipsSeen,
+        checklistHidden: true,
       }),
     );
     expect(screen.queryByText('Progress answers to your pace')).toBeNull();

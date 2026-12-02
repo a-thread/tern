@@ -157,7 +157,7 @@ export default function RecipeScreen({ route }: Props) {
       )}
 
       {!yours && (dish || kept) ? (
-        <Group>
+        <Group style={s.more}>
           {/* A saved recipe stays kept until taken off the list here. */}
           {items && kept ? (
             <Row title='Remove from Kept to cook' onPress={toggleKeep} />
@@ -176,4 +176,6 @@ const s = StyleSheet.create({
     marginTop: space.xs,
     marginBottom: space.sm,
   },
+  // Apart from the recipe and its button, so reporting doesn't read as part of either.
+  more: { marginTop: space.xl },
 });
