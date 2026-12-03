@@ -105,37 +105,11 @@ the two Vault secrets below exist, reports are saved and nothing is sent.
 
 ## Auth emails
 
-Supabase's own confirm and reset emails come from "Supabase Auth" with its footer. The
-`send-auth-email` [Auth Hook](https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook)
-sends them through Resend instead, from Tern and in Tern's colors.
-
-**The hook takes over auth email for the whole project, every app in it**, and if it fails
-Supabase sends nothing: nobody in any app can confirm an account or reset a password. An
-email counts as Tern's when its redirect is Tern's (`tern://…`, or `app=tern`, which the
-app adds to every link so Expo Go counts too). Every other email gets the plain
-`EmailStyles.PLAIN` look and `OTHER_AUTH_EMAIL_FROM`. **Before turning it on**, give each
-other app in the project its copy and style in `authEmail.ts` / `emailHtml.ts`, the same way
-as Tern, or accept the plain look for them.
-
-1. **Resend:** the API key and verified domain from [Reports](#reports) work here too.
-2. **Logo (optional):** upload `assets/logo-header.png` somewhere public (a public Storage
-   bucket works). Without it the email shows "Tern" as text.
-3. **Create the hook:** _Authentication → Hooks → Send Email hook_ → HTTPS, URL
-   `https://<project-ref>.supabase.co/functions/v1/send-auth-email`. Generate its secret and
-   copy it (`v1,whsec_…`). Don't enable it yet.
-4. **Deploy the function and set its secrets:**
-
-   ```bash
-   supabase functions deploy send-auth-email --no-verify-jwt
-   supabase secrets set SEND_EMAIL_HOOK_SECRET="v1,whsec_..." TERN_AUTH_EMAIL_FROM="Tern <hello@your-domain>" OTHER_AUTH_EMAIL_FROM="<name> <no-reply@your-domain>" TERN_EMAIL_LOGO_URL=https://...
-   ```
-
-5. **Enable the hook**, then sign up in Tern with a new address, and reset a password from
-   each app. The function's logs say why an email didn't go. To undo, disable the hook:
-   Supabase goes back to sending its own emails.
-
-The redirect URLs from [Setup](#setup) step 5 (`tern://**`, `exp://**`) must still match
-links with `?app=tern`; if an email opens the Site URL instead of Tern, check them there.
+Auth emails (confirm, reset, …) for every app in this Supabase project are sent by the
+`send-auth-email` hook in the sibling `supabase-auth-emails` repository, in each app's
+branding; its README covers setup. Tern's part is the `app=tern` it adds to every email link
+(`AuthContext`) and the `app: 'tern'` it saves on a new account, which is how the hook knows
+an email is Tern's.
 
 ## What's stored
 
