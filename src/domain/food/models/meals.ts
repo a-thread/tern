@@ -2,20 +2,16 @@ import { type FoodEntry, Meal } from './foodEntry';
 
 export class Meals {
   /** The meals that count toward the "logging all meals" rule. */
-  static readonly CORE: FoodEntry['meal'][] = [
-    Meal.Breakfast,
-    Meal.Lunch,
-    Meal.Dinner,
-  ];
+  static readonly CORE: Meal[] = [Meal.Breakfast, Meal.Lunch, Meal.Dinner];
 
-  static readonly ALL: FoodEntry['meal'][] = [
+  static readonly ALL: Meal[] = [
     Meal.Breakfast,
     Meal.Lunch,
     Meal.Dinner,
     Meal.Snack,
   ];
 
-  static readonly OPTIONS: { key: FoodEntry['meal']; label: string }[] = [
+  static readonly OPTIONS: { key: Meal; label: string }[] = [
     { key: Meal.Breakfast, label: 'Breakfast' },
     { key: Meal.Lunch, label: 'Lunch' },
     { key: Meal.Dinner, label: 'Dinner' },
@@ -25,21 +21,21 @@ export class Meals {
 
 /** Logged, or marked "nothing today": a skipped meal counts exactly like a logged one. */
 export function mealDone(
-  meal: FoodEntry['meal'],
+  meal: Meal,
   log: FoodEntry[],
-  skipped: readonly FoodEntry['meal'][] = [],
+  skipped: readonly Meal[] = [],
 ): boolean {
   return skipped.includes(meal) || log.some((f) => f.meal === meal);
 }
 
 export function allMealsLogged(
   log: FoodEntry[],
-  skipped: readonly FoodEntry['meal'][] = [],
+  skipped: readonly Meal[] = [],
 ): boolean {
   return Meals.CORE.every((meal) => mealDone(meal, log, skipped));
 }
 
-export function mealTotals(log: FoodEntry[], meal: FoodEntry['meal']) {
+export function mealTotals(log: FoodEntry[], meal: Meal) {
   return log
     .filter((f) => f.meal === meal)
     .reduce((sum, f) => sum + f.calories * f.servings, 0);

@@ -19,17 +19,26 @@ const RENEWING: SubscriptionStatus = {
   renews: true,
   expiresAt: '2026-11-21T12:00:00.000Z',
 };
-const NONE: SubscriptionStatus = { active: false, renews: false, expiresAt: null };
+const NONE: SubscriptionStatus = {
+  active: false,
+  renews: false,
+  expiresAt: null,
+};
 
 type Button = { text: string; onPress?: () => void };
-const buttons = () => (jest.mocked(Alert.alert).mock.calls[0][2] ?? []) as Button[];
-const press = (text: string) => buttons().find((b) => b.text === text)!.onPress!();
+const buttons = () =>
+  (jest.mocked(Alert.alert).mock.calls[0][2] ?? []) as Button[];
+const press = (text: string) =>
+  buttons().find((b) => b.text === text)!.onPress!();
 
 function show(status: SubscriptionStatus, userId: string | null) {
   mockAuth.session = userId ? { user: { id: userId } } : null;
   return render(
     <ToastProvider>
-      <SubscriptionProvider repo={createMemorySubscriptionRepository(status)} userId={userId}>
+      <SubscriptionProvider
+        repo={createMemorySubscriptionRepository(status)}
+        userId={userId}
+      >
         <PlusSection />
       </SubscriptionProvider>
     </ToastProvider>,
@@ -38,7 +47,10 @@ function show(status: SubscriptionStatus, userId: string | null) {
 
 // Jest runs as iPhone by default; Tern Plus is on Google Play for now.
 beforeAll(() => {
-  Object.defineProperty(Platform, 'OS', { get: () => 'android', configurable: true });
+  Object.defineProperty(Platform, 'OS', {
+    get: () => 'android',
+    configurable: true,
+  });
 });
 
 beforeEach(() => {
@@ -53,7 +65,9 @@ describe('Tern Plus in Your data', () => {
     show(RENEWING, 'me');
     expect(await screen.findByText('Synced to your account')).toBeTruthy();
     expect(screen.getByText('Tern Plus')).toBeTruthy();
-    expect(screen.getByText(/Change plan or cancel in Google Play/)).toBeTruthy();
+    expect(
+      screen.getByText(/Change plan or cancel in Google Play/),
+    ).toBeTruthy();
   });
 
   it('says where cancelling is before leaving for the store', async () => {
@@ -71,8 +85,14 @@ describe('Tern Plus in Your data', () => {
 
   it('keeps cancelling in reach when Plus is bought but there is no account yet', async () => {
     show(RENEWING, null);
-    fireEvent.press(await screen.findByText('Tern Plus is on · make your account'));
-    expect(buttons().map((b) => b.text)).toEqual(['Not now', 'Open Google Play', 'Make account']);
+    fireEvent.press(
+      await screen.findByText('Tern Plus is on · make your account'),
+    );
+    expect(buttons().map((b) => b.text)).toEqual([
+      'Not now',
+      'Open Google Play',
+      'Make account',
+    ]);
     press('Make account');
     expect(mockAuth.openSignIn).toHaveBeenCalledWith({ toSignUp: true });
   });

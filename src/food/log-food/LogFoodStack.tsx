@@ -5,6 +5,8 @@ import {
 } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '../../navigation/types';
+import { useBackend } from '../../BackendContext';
+import { BarcodeFoodsProvider } from '@/domain/barcode-foods/BarcodeFoodsContext';
 import LogFoodScreen from './search/LogFoodScreen';
 import BarcodeScanScreen from './barcode-scan/BarcodeScanScreen';
 import FoodDetailScreen from './food-detail/FoodDetailScreen';
@@ -21,20 +23,28 @@ type Props = NativeStackScreenProps<RootStackParamList, 'LogFood'>;
 
 /** Presented modally from the root stack; screens inside push/pop normally. */
 export default function LogFoodStack({ route }: Props) {
+  const { barcodeFoods } = useBackend();
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false, freezeOnBlur: true }}>
-      <Stack.Screen
-        name='Search'
-        component={LogFoodScreen}
-        initialParams={route.params}
-      />
-      <Stack.Screen name='BarcodeScan' component={BarcodeScanScreen} />
-      <Stack.Screen name='FoodDetail' component={FoodDetailScreen} />
-      <Stack.Screen name='ManualFoodEntry' component={ManualFoodEntryScreen} />
-      <Stack.Screen name='SavedMeal' component={SavedMealScreen} />
-      <Stack.Screen name='RecentMeal' component={RecentMealScreen} />
-      <Stack.Screen name='MealEditor' component={MealEditorScreen} />
-      <Stack.Screen name='MealReview' component={MealReviewScreen} />
-    </Stack.Navigator>
+    <BarcodeFoodsProvider repo={barcodeFoods}>
+      <Stack.Navigator
+        screenOptions={{ headerShown: false, freezeOnBlur: true }}
+      >
+        <Stack.Screen
+          name='Search'
+          component={LogFoodScreen}
+          initialParams={route.params}
+        />
+        <Stack.Screen name='BarcodeScan' component={BarcodeScanScreen} />
+        <Stack.Screen name='FoodDetail' component={FoodDetailScreen} />
+        <Stack.Screen
+          name='ManualFoodEntry'
+          component={ManualFoodEntryScreen}
+        />
+        <Stack.Screen name='SavedMeal' component={SavedMealScreen} />
+        <Stack.Screen name='RecentMeal' component={RecentMealScreen} />
+        <Stack.Screen name='MealEditor' component={MealEditorScreen} />
+        <Stack.Screen name='MealReview' component={MealReviewScreen} />
+      </Stack.Navigator>
+    </BarcodeFoodsProvider>
   );
 }

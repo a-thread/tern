@@ -6,7 +6,7 @@ import { usePersist } from '@shared/hooks/usePersist';
 import { useAward } from '../waypoints/hooks/useAward';
 import { allMealsLogged } from './models/meals';
 import { newId } from '@shared/utils/id';
-import { Meal, type FoodEntry, type NewFoodEntry } from './models/foodEntry';
+import { type FoodEntry, Meal, type NewFoodEntry } from './models/foodEntry';
 import type { FoodRepository } from './food.repository';
 import { WaypointSource } from '../waypoints/models/waypoint';
 
@@ -28,7 +28,7 @@ type FoodContextValue = {
   loadSkippedHistory: (
     from: string,
     to: string,
-  ) => Promise<Record<string, FoodEntry['meal'][]>>;
+  ) => Promise<Record<string, Meal[]>>;
   /** Adds to the viewed day. Every write is ignored on a day that can't be edited (before yesterday). */
   addFoodEntry: (entry: NewFoodEntry) => void;
   /** Adds several entries at once (e.g. a saved meal) as a single update. */
@@ -38,13 +38,13 @@ type FoodContextValue = {
   /** One update and one write; returns what was added so it can be undone. */
   replaceFoodEntries: (ids: string[], entries: NewFoodEntry[]) => FoodEntry[];
   /** Core meals marked "nothing today" on the viewed day. Logging food to one un-marks it. */
-  skippedMeals: FoodEntry['meal'][];
+  skippedMeals: Meal[];
   /** Marks (or unmarks) a core meal as "nothing today". */
-  setMealSkipped: (meal: FoodEntry['meal'], skipped: boolean) => void;
+  setMealSkipped: (meal: Meal, skipped: boolean) => void;
 };
 
 const NO_ENTRIES: FoodEntry[] = [];
-const NO_MEALS: FoodEntry['meal'][] = [];
+const NO_MEALS: Meal[] = [];
 
 const [FoodContext, useFood] = createRequiredContext<FoodContextValue>(
   'useFood',
@@ -61,7 +61,7 @@ export function FoodProvider({
   children: React.ReactNode;
 }) {
   const [foodLog, setFoodLog] = useState<FoodEntry[]>([]);
-  const [skippedMeals, setSkippedMeals] = useState<FoodEntry['meal'][]>([]);
+  const [skippedMeals, setSkippedMeals] = useState<Meal[]>([]);
   const { day, editable } = useViewedDay();
   const [loadedDay, setLoadedDay] = useState<string | null>(null);
 
@@ -159,7 +159,7 @@ export function FoodProvider({
   );
 
   const setMealSkipped = useCallback(
-    (meal: FoodEntry['meal'], skipped: boolean) => {
+    (meal: Meal, skipped: boolean) => {
       if (!editable) return;
       setSkippedMeals((prev) => {
         const rest = prev.filter((m) => m !== meal);

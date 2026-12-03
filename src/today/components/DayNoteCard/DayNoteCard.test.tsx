@@ -78,7 +78,10 @@ describe('DayNoteCard', () => {
 
   it('shows an older day read-only', async () => {
     const old = addDays(today, -4);
-    const ui = await show({ day: old, notes: [{ day: old, text: 'Headache' }] });
+    const ui = await show({
+      day: old,
+      notes: [{ day: old, text: 'Headache' }],
+    });
     await waitFor(() => expect(ui.getByText('Headache')).toBeTruthy());
     fireEvent.press(ui.getByText('Headache'));
     expect(mockNavigate).not.toHaveBeenCalled();

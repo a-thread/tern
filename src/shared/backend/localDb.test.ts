@@ -3,7 +3,8 @@ import { createSqlJsDb } from './localDb.sqljs';
 import { LocalSchema } from './localSchema';
 
 const version = async (db: Awaited<ReturnType<typeof createSqlJsDb>>) =>
-  (await db.all<{ user_version: number }>('PRAGMA user_version'))[0].user_version;
+  (await db.all<{ user_version: number }>('PRAGMA user_version'))[0]
+    .user_version;
 
 describe('migrateLocalDb', () => {
   it('runs every migration on a new database', async () => {
@@ -30,9 +31,14 @@ describe('migrateLocalDb', () => {
   it('gives a phone that ran step 1 before it had the meta table one', async () => {
     const db = await createSqlJsDb();
     // Step 1 as an early build shipped it: everything but meta.
-    const earlyStep1 = LocalSchema.MIGRATIONS[0].replace(/CREATE TABLE meta \([^;]*\);/, '');
+    const earlyStep1 = LocalSchema.MIGRATIONS[0].replace(
+      /CREATE TABLE meta \([^;]*\);/,
+      '',
+    );
     await migrateLocalDb(db, [earlyStep1]);
-    expect(await db.all("SELECT name FROM sqlite_master WHERE name = 'meta'")).toEqual([]);
+    expect(
+      await db.all("SELECT name FROM sqlite_master WHERE name = 'meta'"),
+    ).toEqual([]);
 
     await migrateLocalDb(db);
     expect(await version(db)).toBe(LocalSchema.MIGRATIONS.length);
@@ -46,6 +52,8 @@ describe('migrateLocalDb', () => {
       migrateLocalDb(db, ['CREATE TABLE a (x); NOT SQL']),
     ).rejects.toThrow();
     expect(await version(db)).toBe(0);
-    expect(await db.all("SELECT name FROM sqlite_master WHERE name = 'a'")).toEqual([]);
+    expect(
+      await db.all("SELECT name FROM sqlite_master WHERE name = 'a'"),
+    ).toEqual([]);
   });
 });

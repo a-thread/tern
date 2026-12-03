@@ -13,6 +13,8 @@ import { ChartIcon, FoodIcon, HomeIcon } from './TabIcons';
 import { TabAnchorsProvider } from './tabAnchors';
 import { AnchoredTabButton } from './AnchoredTabButton';
 import { TabPill } from './TabPill';
+import { FishBadge } from './FishBadge';
+import { useTernary } from '@/domain/ternary/TernaryContext';
 
 class TabBarLayout {
   static readonly CONTENT_HEIGHT = 54;
@@ -35,6 +37,12 @@ export default function Tabs() {
       : TabBarLayout.MIN_BOTTOM;
   // No Food tab for someone who doesn't log food (Settings › Food › Track food).
   const { settings } = useSettings();
+  const waiting = useTernary().unseenFish.length;
+  const journeyLabel = !waiting
+    ? undefined
+    : waiting === 1
+      ? 'Journey, a fish is waiting for you'
+      : `Journey, ${waiting} fish are waiting for you`;
   return (
     // Each tab's button sits in a view the tips on Today can measure and point at.
     <TabAnchorsProvider>
@@ -111,8 +119,10 @@ export default function Tabs() {
               tabBarIcon: ({ color, focused }) => (
                 <TabPill focused={focused}>
                   <TernMark size={21} color={color} />
+                  <FishBadge />
                 </TabPill>
               ),
+              tabBarAccessibilityLabel: journeyLabel,
               tabBarButton: (props) => (
                 <AnchoredTabButton anchor={anchors.Journey} {...props} />
               ),

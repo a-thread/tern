@@ -15,6 +15,7 @@ import { SettingsProvider } from '../domain/settings/SettingsContext';
 import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
 import { JourneyView } from '../domain/settings/models/journeyView';
 import { SubscriptionProvider } from '../domain/subscription/SubscriptionContext';
+import { TernaryProvider } from '../domain/ternary/TernaryContext';
 import { createMemorySubscriptionRepository } from '../domain/subscription/subscription.repository';
 import type { SubscriptionStatus } from '../domain/subscription/models/subscription';
 import JourneyScreen from './JourneyScreen';
@@ -57,7 +58,9 @@ function open(status?: SubscriptionStatus) {
         >
           <SettingsProvider repo={backend.settings}>
             <WaypointsProvider repo={backend.waypoints}>
-              <JourneyScreen />
+              <TernaryProvider>
+                <JourneyScreen />
+              </TernaryProvider>
             </WaypointsProvider>
           </SettingsProvider>
         </SubscriptionProvider>
@@ -112,7 +115,9 @@ describe('Journey on a wide screen', () => {
     open();
     await screen.findByText('Stops');
     expect(screen.getByTestId('journey-map')).toBeTruthy();
-    expect(StyleSheet.flatten(screen.getByTestId('journey').props.style)).toMatchObject({
+    expect(
+      StyleSheet.flatten(screen.getByTestId('journey').props.style),
+    ).toMatchObject({
       flexDirection: 'row',
     });
   });
@@ -127,7 +132,11 @@ describe('Journey on a wide screen', () => {
     });
     // The flat map is 340 wide for every 200 tall.
     const fitted = screen.getByTestId('journey-map-room').children[0];
-    expect(typeof fitted === 'string' ? null : StyleSheet.flatten(fitted.props.style)).toEqual({
+    expect(
+      typeof fitted === 'string'
+        ? null
+        : StyleSheet.flatten(fitted.props.style),
+    ).toEqual({
       width: 170,
     });
   });
@@ -136,7 +145,8 @@ describe('Journey on a wide screen', () => {
     open();
     await screen.findByText('Stops');
     expect(
-      StyleSheet.flatten(screen.getByTestId('journey').props.style).flexDirection,
+      StyleSheet.flatten(screen.getByTestId('journey').props.style)
+        .flexDirection,
     ).toBeUndefined();
   });
 });

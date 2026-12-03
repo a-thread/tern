@@ -10,7 +10,6 @@ import { DayState } from '@shared/models/dayState';
 import { barDate, type DaySpan } from '../models/barDate';
 import { useDayNotes } from '@/domain/day-notes/DayNotesContext';
 
-
 export type DayBar = {
   label: string;
   value: number;

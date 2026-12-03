@@ -1,12 +1,12 @@
 import type { LocalDb } from '@shared/backend/localDb';
-import { rowToMood } from './mood.repository.supabase';
 import type { MoodRepository } from './mood.repository';
+import { rowToMood, type MoodRow } from './models/moodRow';
 
 export function createLocalMoodRepository(db: LocalDb): MoodRepository {
   return {
     async load(from, to) {
       return (
-        await db.all<Parameters<typeof rowToMood>[0]>(
+        await db.all<MoodRow>(
           'SELECT day, mood, stress FROM mood_checkins WHERE day BETWEEN ? AND ? ORDER BY day',
           [from, to],
         )

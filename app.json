@@ -7,6 +7,12 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "icon": "./assets/icon.png",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/5a0739df-fa83-452d-8c31-92cd473ffa80"
+    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.purlieus.tern",
@@ -79,7 +85,8 @@
       "expo-sqlite",
       "expo-asset",
       "./plugins/withNativeDebugSymbols",
-      "./plugins/withoutAndroidOrientationLock"
+      "./plugins/withoutAndroidOrientationLock",
+      "./plugins/withXcodeCompilationCache"
     ],
     "extra": {
       "eas": {

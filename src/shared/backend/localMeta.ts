@@ -1,11 +1,10 @@
 import type { LocalDb } from './localDb';
 
-/** Small facts about the phone's database itself, not the person's data (so never exported or erased). */
 export class LocalMetaKey {
-  /** The account whose log was last copied onto the phone when its Tern Plus ended. */
   static readonly COPIED_FROM_ACCOUNT = 'copied_from_account';
-  /** The signed-in account's last known health data consent, for launches without a connection. */
   static readonly HEALTH_CONSENT = 'health_consent';
+  static readonly SYNC_USER = 'sync_user';
+  static readonly SYNC_APPLYING = 'sync_applying';
 }
 
 export async function getLocalMeta(
@@ -19,7 +18,6 @@ export async function getLocalMeta(
   return row?.value ?? null;
 }
 
-/** Sets `key`, or clears it with null. */
 export async function setLocalMeta(
   db: LocalDb,
   key: string,

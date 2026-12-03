@@ -2,6 +2,8 @@ import { useCallback, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 
 import { FoodApiError } from '@/domain/food/sources/http';
+import { useBarcodeFoods } from '@/domain/barcode-foods/BarcodeFoodsContext';
+import { loggedAsResult } from '../../models/recentFoods';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { getProductByBarcode } from '../../sources/openFoodFacts';
 import { ScanPhaseKind, type ScanPhase } from '../models/scanPhase';
@@ -12,6 +14,7 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     kind: ScanPhaseKind.Scanning,
   });
   const busy = useRef(false);
+  const barcodeFoods = useBarcodeFoods();
 
   const scanAgain = useCallback(() => {
     busy.current = false;
@@ -25,8 +28,15 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     if (busy.current) return;
     busy.current = true;
     setPhase({ kind: ScanPhaseKind.Looking });
+    const code = raw.trim();
+    // A food they added for this barcode wins over Open Food Facts.
+    const mine = await barcodeFoods.find(code).catch(() => null);
+    if (mine) {
+      onFound({ ...loggedAsResult(mine.item), id: `barcode-${code}` });
+      return;
+    }
     try {
-      const res = await getProductByBarcode(raw);
+      const res = await getProductByBarcode(code);
       if (res.status === 'found') {
         // Stay on "looking" until this screen regains focus (see above).
         onFound(res.result);
@@ -34,6 +44,7 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
       }
       setPhase({
         kind: ScanPhaseKind.Miss,
+        barcode: code,
         name: res.status === 'no-nutrition' ? res.name : undefined,
       });
     } catch (e) {

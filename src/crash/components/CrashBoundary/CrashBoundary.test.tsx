@@ -1,9 +1,18 @@
 import React from 'react';
 import { Linking, Share, Text } from 'react-native';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import CrashBoundary from './CrashBoundary';
-import { installFatalHandler, resetFatalHandlerForTests } from '../../fatalErrors';
+import {
+  installFatalHandler,
+  resetFatalHandlerForTests,
+} from '../../fatalErrors';
 
 let broken = true;
 function Flaky() {
@@ -43,7 +52,9 @@ it('shows the crash screen for a render error, and Try again remounts', () => {
 });
 
 it('Send details opens an email with the report, or the share sheet without a mail app', async () => {
-  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValueOnce(undefined);
+  const openURL = jest
+    .spyOn(Linking, 'openURL')
+    .mockResolvedValueOnce(undefined);
   const share = jest
     .spyOn(Share, 'share')
     .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
@@ -51,13 +62,17 @@ it('Send details opens an email with the report, or the share sheet without a ma
 
   fireEvent.press(screen.getByRole('button', { name: 'Send details' }));
   await waitFor(() => expect(openURL).toHaveBeenCalledTimes(1));
-  expect(openURL.mock.calls[0][0]).toMatch(/^mailto:.+\?subject=.+&body=.*rows%20is%20undefined/);
+  expect(openURL.mock.calls[0][0]).toMatch(
+    /^mailto:.+\?subject=.+&body=.*rows%20is%20undefined/,
+  );
   expect(share).not.toHaveBeenCalled();
 
   openURL.mockRejectedValueOnce(new Error('no handler'));
   fireEvent.press(screen.getByRole('button', { name: 'Send details' }));
   await waitFor(() =>
-    expect(share).toHaveBeenCalledWith({ message: expect.stringContaining('rows is undefined') }),
+    expect(share).toHaveBeenCalledWith({
+      message: expect.stringContaining('rows is undefined'),
+    }),
   );
 });
 
@@ -65,7 +80,10 @@ it('shows a fatal error from outside render instead of the default crash', () =>
   let handler: (e: unknown, fatal?: boolean) => void = () => {};
   const fallback = jest.fn();
   installFatalHandler(
-    { getGlobalHandler: () => fallback, setGlobalHandler: (h) => (handler = h) },
+    {
+      getGlobalHandler: () => fallback,
+      setGlobalHandler: (h) => (handler = h),
+    },
     false,
   );
   renderBoundary(<Text>Today</Text>);
@@ -80,6 +98,9 @@ it('shows a fatal error from outside render instead of the default crash', () =>
 
 it('leaves the default handler alone in dev', () => {
   const setGlobalHandler = jest.fn();
-  installFatalHandler({ getGlobalHandler: () => jest.fn(), setGlobalHandler }, true);
+  installFatalHandler(
+    { getGlobalHandler: () => jest.fn(), setGlobalHandler },
+    true,
+  );
   expect(setGlobalHandler).not.toHaveBeenCalled();
 });

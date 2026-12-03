@@ -1,5 +1,5 @@
 import { Meals } from '../../domain/food/models/meals';
-import type { FoodEntry } from '../../domain/food/models/foodEntry';
+import type { FoodEntry, Meal } from '../../domain/food/models/foodEntry';
 import { Frequency } from '@shared/models/frequency';
 import {
   isLoggedToday,
@@ -7,7 +7,7 @@ import {
 } from '../../domain/weight/models/weightEntry';
 
 export type LeftToDoItem =
-  | { kind: 'meal'; meal: FoodEntry['meal']; title: string; sub: string }
+  | { kind: 'meal'; meal: Meal; title: string; sub: string }
   | { kind: 'weight' }
   | { kind: 'water'; totalOz: number; goalOz: number }
   | { kind: 'checkIn' }
@@ -51,7 +51,7 @@ export function leftToDo(
     /** False while food isn't tracked: no meal row at all. */
     meals?: boolean;
     /** Core meals marked "nothing today"; they count as covered. */
-    skippedMeals?: readonly FoodEntry['meal'][];
+    skippedMeals?: readonly Meal[];
     medications?: readonly DueMedication[];
     /** Today's water so far and the goal; omit (or null) when water isn't tracked. */
     water?: { totalOz: number; goalOz: number } | null;

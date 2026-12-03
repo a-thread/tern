@@ -1,12 +1,12 @@
 import type { LocalDb } from '@shared/backend/localDb';
-import { rowToMovement } from './movement.repository.supabase';
 import type { MovementRepository } from './movement.repository';
+import { rowToMovement, type MovementRow } from './models/movementRow';
 
 export function createLocalMovementRepository(db: LocalDb): MovementRepository {
   return {
     async load(from, to) {
       return (
-        await db.all<Parameters<typeof rowToMovement>[0]>(
+        await db.all<MovementRow>(
           `SELECT id, day, activity, minutes, effort, distance_m, steps, logged_at
            FROM movement_entries WHERE day BETWEEN ? AND ? ORDER BY logged_at`,
           [from, to],

@@ -2,9 +2,10 @@ import { round1, toFiniteNumber } from '@shared/utils/number';
 import type { Tier } from '@/domain/food/models/foodEntry';
 import { servingPortion } from '@/domain/food/models/servingText';
 import { isVolumeAmount } from '@/domain/food/models/volume';
-import { getJson } from '@/domain/food/sources/http';
+import { FoodApiError, getJson } from '@/domain/food/sources/http';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { FoodSource } from '@/domain/food/models/foodSource';
+import { cleanFoodName } from '@/domain/food/models/foodName';
 import {
   isFoodApiLogOn,
   logFoodApi,
@@ -41,7 +42,8 @@ function firstBrand(brands: OffProduct['brands']): string | undefined {
 
 /** Null without a name or calories. Per 100 g; a declared gram serving becomes a portion. */
 export function productToResult(p: OffProduct): SearchResult | null {
-  const name = (p.product_name ?? '').trim();
+  const brand = firstBrand(p.brands);
+  const name = cleanFoodName(p.product_name ?? '', brand);
   if (!name) return null;
 
   const n = p.nutriments ?? {};
@@ -66,7 +68,7 @@ export function productToResult(p: OffProduct): SearchResult | null {
   return {
     id: p.code ?? `${name}-${kcal100}`,
     name,
-    brand: firstBrand(p.brands),
+    brand,
     servingLabel: '100 g',
     calories: Math.round(kcal100),
     protein: round1(toFiniteNumber(n['proteins_100g']) ?? 0),
@@ -157,14 +159,19 @@ export async function getProductByBarcode(
 ): Promise<BarcodeLookup> {
   const clean = code.trim();
   if (!isValidBarcode(clean)) return { status: 'not-found' };
-  const json = (await getJson(
-    `${PRODUCT_URL}/${clean}.json?fields=${FIELDS}`,
-    signal,
-    { 'User-Agent': USER_AGENT },
-  )) as {
-    status?: number;
-    product?: OffProduct;
-  };
+  let json: { status?: number; product?: OffProduct };
+  try {
+    json = (await getJson(
+      `${PRODUCT_URL}/${clean}.json?fields=${FIELDS}`,
+      signal,
+      { 'User-Agent': USER_AGENT },
+    )) as typeof json;
+  } catch (e) {
+    // OFF answers some unknown barcodes with a 404 rather than status 0.
+    if (e instanceof FoodApiError && e.status === 404)
+      return { status: 'not-found' };
+    throw e;
+  }
   logFoodApi(
     `Open Food Facts barcode ${clean}`,
     !isFoodApiLogOn()

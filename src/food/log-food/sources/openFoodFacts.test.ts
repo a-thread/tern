@@ -1,5 +1,6 @@
 import { servingPortion } from '@/domain/food/models/servingText';
 import {
+  getProductByBarcode,
   getProductPortions,
   isValidBarcode,
   productToResult,
@@ -291,5 +292,33 @@ describe('getProductPortions', () => {
     const spy = jest.spyOn(global, 'fetch');
     expect(await getProductPortions('Apples-52')).toEqual({});
     expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+describe('getProductByBarcode', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  // Live data, November 2026: OFF answers 2999999999995 with a 404 and status 0.
+  it('treats a 404 as a product that is not in Open Food Facts', async () => {
+    jest.spyOn(global, 'fetch').mockResolvedValueOnce({
+      ok: false,
+      status: 404,
+      json: async () => ({ status: 0 }),
+    } as Response);
+    expect(await getProductByBarcode('2999999999995')).toEqual({
+      status: 'not-found',
+    });
+  });
+
+  it('still fails on other server errors', async () => {
+    jest.spyOn(global, 'fetch').mockResolvedValueOnce({
+      ok: false,
+      status: 503,
+      json: async () => ({}),
+    } as Response);
+    await expect(getProductByBarcode('2999999999995')).rejects.toMatchObject({
+      kind: 'http',
+      status: 503,
+    });
   });
 });

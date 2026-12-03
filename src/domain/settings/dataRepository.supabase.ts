@@ -2,49 +2,21 @@ import type { TernClient } from '@shared/backend/supabase';
 import { ok, rows } from '@shared/backend/query';
 import type { DataRepository } from './dataRepository';
 import type { TernExport } from './models/ternExport';
-
-const TABLES = {
-  food: 'food_entries',
-  weight: 'weight_entries',
-  waypoints: 'waypoint_events',
-  restDays: 'rest_days',
-  savedMeals: 'saved_meals',
-  medicationDoses: 'medication_doses',
-  waterEntries: 'water_entries',
-  moodCheckins: 'mood_checkins',
-  mealCheckins: 'meal_checkins',
-  skippedMeals: 'skipped_meals',
-  skippedWeighIns: 'skipped_weigh_ins',
-  movementEntries: 'movement_entries',
-  dayNotes: 'day_notes',
-} as const;
-
-/** Each table's key, so paging through it in that order skips and repeats nothing. */
-const KEYS: Record<(typeof TABLES)[keyof typeof TABLES], string[]> = {
-  food_entries: ['id'],
-  weight_entries: ['id'],
-  waypoint_events: ['id'],
-  rest_days: ['day'],
-  saved_meals: ['id'],
-  medication_doses: ['medication_id', 'day'],
-  water_entries: ['id'],
-  mood_checkins: ['day'],
-  meal_checkins: ['day', 'meal'],
-  skipped_meals: ['day', 'meal'],
-  skipped_weigh_ins: ['day'],
-  movement_entries: ['id'],
-  day_notes: ['day'],
-};
+import {
+  DataTables,
+  type DataList,
+  type DataTable,
+} from '@shared/backend/dataTables';
 
 // The server caps rows per request, so read pages until one comes back empty.
 const PAGE = 1000;
 
 export function createSupabaseDataRepository(db: TernClient): DataRepository {
-  const all = async (table: keyof typeof KEYS) => {
+  const all = async ({ table, key }: DataTable) => {
     const found: Record<string, unknown>[] = [];
     for (;;) {
       let query = db.from(table).select('*');
-      for (const key of KEYS[table]) query = query.order(key);
+      for (const column of key) query = query.order(column);
       const page = await rows<Record<string, unknown>>(
         query.range(found.length, found.length + PAGE - 1),
       );
@@ -55,62 +27,29 @@ export function createSupabaseDataRepository(db: TernClient): DataRepository {
 
   return {
     async exportAll(): Promise<TernExport> {
-      const [
-        settings,
-        food,
-        weight,
-        waypoints,
-        restDays,
-        savedMeals,
-        medicationDoses,
-        waterEntries,
-        moodCheckins,
-        mealCheckins,
-        skippedMeals,
-        skippedWeighIns,
-        movementEntries,
-        dayNotes,
-      ] = await Promise.all([
+      const [settings, ...lists] = await Promise.all([
         db.from('settings').select('data').maybeSingle(),
-        all(TABLES.food),
-        all(TABLES.weight),
-        all(TABLES.waypoints),
-        all(TABLES.restDays),
-        all(TABLES.savedMeals),
-        all(TABLES.medicationDoses),
-        all(TABLES.waterEntries),
-        all(TABLES.moodCheckins),
-        all(TABLES.mealCheckins),
-        all(TABLES.skippedMeals),
-        all(TABLES.skippedWeighIns),
-        all(TABLES.movementEntries),
-        all(TABLES.dayNotes),
+        ...DataTables.ALL.map(all),
       ]);
       if (settings.error) throw settings.error;
       return {
         exportedAt: new Date().toISOString(),
         weightUnit: 'lb',
         settings: settings.data?.data ?? null,
-        food,
-        weight,
-        waypoints,
-        restDays,
-        savedMeals,
-        medicationDoses,
-        waterEntries,
-        moodCheckins,
-        mealCheckins,
-        skippedMeals,
-        skippedWeighIns,
-        movementEntries,
-        dayNotes,
+        ...(Object.fromEntries(
+          DataTables.ALL.map((spec, i) => [spec.list, lists[i]]),
+        ) as Record<DataList, unknown[]>),
       };
     },
 
     async deleteAll() {
-      for (const table of [...Object.values(TABLES), 'settings']) {
+      const tables = [...DataTables.ALL.map((t) => t.table), 'settings'];
+      for (const table of tables) {
         await ok(db.from(table).delete().not('user_id', 'is', null));
       }
+      // Out of any ternary too, taking your fish, postcards and dishes with you
+      // (supabase/migrations/20261111000000_ternaries.sql). The shared bird keeps its days.
+      await ok(db.rpc('ternary_leave'));
     },
 
     async deleteAccount() {

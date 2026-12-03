@@ -1,14 +1,10 @@
 name: Build Android
 description: >-
-  Builds with `eas build --local` on this runner (no EAS build quota used) and uploads the .aab
-  (production, with native-debug-symbols.zip) or .apk (preview) with R8's mapping.txt as the
-  artifact `android-<profile>`. Run
-  after actions/checkout.
+  Builds the production profile with `eas build --local` on this runner (no EAS build quota used)
+  and uploads the .aab, R8's mapping.txt and native-debug-symbols.zip as the artifact
+  `android-production`, and the runtime as `runtime-android`. Run after actions/checkout.
 
 inputs:
-  profile:
-    description: EAS build profile (production or preview)
-    required: true
   app-version:
     description: Release version (X.Y.Z) baked into the build; empty keeps app.json's
     default: ''
@@ -35,16 +31,15 @@ runs:
           gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.json') }}-
           gradle-${{ runner.os }}-
     - uses: ./.github/actions/setup
+      with:
+        npm-cache: 'true'
     - uses: ./.github/actions/ccache
     - name: Build
       shell: bash
       env:
         EXPO_TOKEN: ${{ inputs.expo-token }}
-        PROFILE: ${{ inputs.profile }}
         APP_VERSION: ${{ inputs.app-version }}
       run: |
-        ext=apk
-        if [ "$PROFILE" = "production" ]; then ext=aab; fi
         # Keep the build folder for R8's mapping.txt.
         export EAS_LOCAL_BUILD_WORKINGDIR="$RUNNER_TEMP/eas-build"
         export EAS_LOCAL_BUILD_SKIP_CLEANUP=1
@@ -53,8 +48,9 @@ runs:
         # Use ccache for module CMake builds; fixed working paths keep cache keys stable.
         export CMAKE_C_COMPILER_LAUNCHER=ccache CMAKE_CXX_COMPILER_LAUNCHER=ccache
         export CCACHE_BASEDIR="$EAS_LOCAL_BUILD_WORKINGDIR"
-        npx -y eas-cli@25.3.0 build --platform android --profile "$PROFILE" --local --non-interactive \
-          --output "$RUNNER_TEMP/tern-android.$ext"
+        bash .github/scripts/runtime-version.sh android > "$RUNNER_TEMP/runtime-android.txt"
+        npx -y eas-cli@25.3.0 build --platform android --profile production --local --non-interactive \
+          --output "$RUNNER_TEMP/tern-android.aab"
         mapping="$(find "$EAS_LOCAL_BUILD_WORKINGDIR" -path '*/outputs/mapping/release/mapping.txt' -print -quit)"
         if [ -z "$mapping" ]; then
           echo "::error::R8 mapping.txt not found; is enableMinifyInReleaseBuilds still on in app.json?"
@@ -62,12 +58,10 @@ runs:
         fi
         cp "$mapping" "$RUNNER_TEMP/mapping.txt"
         # Play doesn't read the symbols inside the .aab, so they're uploaded as a separate zip.
-        if [ "$ext" = aab ]; then
-          symbols="$RUNNER_TEMP/symbols"
-          meta=BUNDLE-METADATA/com.android.tools.build.debugsymbols
-          unzip -q "$RUNNER_TEMP/tern-android.aab" "$meta/*" -d "$symbols"
-          (cd "$symbols/$meta" && zip -qr "$RUNNER_TEMP/native-debug-symbols.zip" .)
-        fi
+        symbols="$RUNNER_TEMP/symbols"
+        meta=BUNDLE-METADATA/com.android.tools.build.debugsymbols
+        unzip -q "$RUNNER_TEMP/tern-android.aab" "$meta/*" -d "$symbols"
+        (cd "$symbols/$meta" && zip -qr "$RUNNER_TEMP/native-debug-symbols.zip" .)
     - uses: ./.github/actions/ccache
       with:
         save: 'true'
@@ -80,10 +74,16 @@ runs:
         key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: android-${{ inputs.profile }}
+        name: android-production
         path: |
-          ${{ runner.temp }}/tern-android.*
+          ${{ runner.temp }}/tern-android.aab
           ${{ runner.temp }}/mapping.txt
           ${{ runner.temp }}/native-debug-symbols.zip
+        retention-days: 5
+        if-no-files-found: error
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: runtime-android
+        path: ${{ runner.temp }}/runtime-android.txt
         retention-days: 5
         if-no-files-found: error

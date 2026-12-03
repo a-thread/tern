@@ -34,7 +34,11 @@ const PLUS: SubscriptionStatus = {
   renews: true,
   expiresAt: '2026-11-21T12:00:00.000Z',
 };
-const NONE: SubscriptionStatus = { active: false, renews: false, expiresAt: null };
+const NONE: SubscriptionStatus = {
+  active: false,
+  renews: false,
+  expiresAt: null,
+};
 
 /** Shows once the store has answered for whoever is here, so the test asks after that. */
 function Checked() {
@@ -69,7 +73,10 @@ async function deleteAccountWith(status: SubscriptionStatus) {
 
 // Jest runs as iPhone by default; Tern Plus is on Google Play for now.
 beforeAll(() => {
-  Object.defineProperty(Platform, 'OS', { get: () => 'android', configurable: true });
+  Object.defineProperty(Platform, 'OS', {
+    get: () => 'android',
+    configurable: true,
+  });
 });
 beforeEach(() => {
   mockSignedIn = true;
@@ -80,14 +87,22 @@ afterEach(() => jest.restoreAllMocks());
 describe('the rows, by where the data is', () => {
   it('with a synced account, every row says exactly what it touches', async () => {
     await show(PLUS);
-    expect(screen.getByText('Save a file of everything, to restore from later')).toBeTruthy();
     expect(
-      screen.getByText("Add back what's in a Tern export. Anything already here stays."),
+      screen.getByText('Save a file of everything, to restore from later'),
     ).toBeTruthy();
     expect(
-      screen.getByText("Erase everything you've logged. Your account and Tern Plus stay."),
+      screen.getByText(
+        "Add back what's in a Tern export. Anything already here stays.",
+      ),
     ).toBeTruthy();
-    expect(screen.getByText('Close your account and erase all your data')).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Erase everything you've logged. Your account and Tern Plus stay.",
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getByText('Close your account and erase all your data'),
+    ).toBeTruthy();
   });
 
   it('once Tern Plus has ended, keeps it short and leaves out deleting the data alone', async () => {
@@ -113,7 +128,9 @@ describe('Delete my account', () => {
       renews: true,
       expiresAt: '2026-11-21T12:00:00.000Z',
     });
-    expect(message).toMatch(/doesn't cancel Tern Plus\. Cancel it in Google Play first/);
+    expect(message).toMatch(
+      /doesn't cancel Tern Plus\. Cancel it in Google Play first/,
+    );
     expect(labels).toEqual(['Cancel', 'Open Google Play', 'Delete account']);
   });
 

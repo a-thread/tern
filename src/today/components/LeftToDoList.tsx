@@ -60,7 +60,7 @@ export function LeftToDoList() {
                   hitSlop={8}
                   style={s.addBtn}
                   accessibilityRole='button'
-                  accessibilityLabel={`Mark ${item.name} taken`}
+                  accessibilityLabel={`Mark ${item.name} due ${formatMinutes(item.at)} taken`}
                 >
                   <Text style={s.markText}>Mark taken</Text>
                 </Pressable>

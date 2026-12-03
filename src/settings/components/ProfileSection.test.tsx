@@ -20,11 +20,21 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate }),
 }));
 
-const PLUS: SubscriptionStatus = { active: true, renews: true, expiresAt: '2027-01-01T00:00:00Z' };
-const ENDED: SubscriptionStatus = { active: false, renews: false, expiresAt: null };
+const PLUS: SubscriptionStatus = {
+  active: true,
+  renews: true,
+  expiresAt: '2027-01-01T00:00:00Z',
+};
+const ENDED: SubscriptionStatus = {
+  active: false,
+  renews: false,
+  expiresAt: null,
+};
 
 function show(status: SubscriptionStatus, signedIn: boolean) {
-  mockAuth.session = signedIn ? { user: { id: 'me', email: 'me@example.com' } } : null;
+  mockAuth.session = signedIn
+    ? { user: { id: 'me', email: 'me@example.com' } }
+    : null;
   return render(
     <ToastProvider>
       <SubscriptionProvider

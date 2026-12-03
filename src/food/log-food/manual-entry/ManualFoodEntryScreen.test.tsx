@@ -17,6 +17,10 @@ jest.mock('@/domain/saved-meals/SavedMealsContext', () => ({
     saveRecipe: mockSaveRecipe,
   }),
 }));
+const mockRemember = jest.fn();
+jest.mock('@/domain/barcode-foods/BarcodeFoodsContext', () => ({
+  useBarcodeFoods: () => ({ remember: mockRemember }),
+}));
 let mockUnits = 'imperial';
 jest.mock('@/domain/settings/hooks/useUnits', () => ({
   useUnits: () => ({ units: mockUnits }),
@@ -31,10 +35,10 @@ const metrics = {
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
-function open() {
+function open(params: object = {}) {
   const props = {
     navigation: { goBack: jest.fn(), getParent: () => null },
-    route: { params: { meal: Meal.Lunch, name: 'Chili' } },
+    route: { params: { meal: Meal.Lunch, name: 'Chili', ...params } },
   } as unknown as React.ComponentProps<typeof ManualFoodEntryScreen>;
   return render(
     <SafeAreaProvider initialMetrics={metrics}>
@@ -54,6 +58,7 @@ const display = (over: object) => ({
 
 beforeEach(() => {
   mockAdd.mockClear();
+  mockRemember.mockClear();
   mockSaveRecipe.mockReset();
   mockSaveRecipe.mockReturnValue({ ok: true });
   mockUnits = Units.Imperial;
@@ -106,7 +111,9 @@ describe('a homemade batch', () => {
     type(ui, 'How many servings it makes', '8');
     type(ui, 'Calories', '2400');
     type(ui, 'Protein', '160');
-    expect(ui.getByText('Nutrition for the whole batch (optional)')).toBeTruthy();
+    expect(
+      ui.getByText('Nutrition for the whole batch (optional)'),
+    ).toBeTruthy();
     expect(ui.getByText(/One serving: 300 cal · 20g protein/)).toBeTruthy();
     fireEvent.press(ui.getByText('Save recipe and log 1 serving'));
     expect(mockSaveRecipe).toHaveBeenCalledWith(
@@ -141,7 +148,9 @@ describe('a homemade batch', () => {
     const ui = open();
     type(ui, 'How many servings it makes', '8');
     fireEvent.press(ui.getByText('Save recipe and log 1 serving'));
-    expect(ui.getByText('You already have a meal called “Chili”.')).toBeTruthy();
+    expect(
+      ui.getByText('You already have a meal called “Chili”.'),
+    ).toBeTruthy();
     expect(mockAdd).not.toHaveBeenCalled();
   });
 
@@ -202,5 +211,26 @@ describe('ManualFoodEntryScreen', () => {
     expect(mockAdd).toHaveBeenCalledWith(
       expect.objectContaining({ name: 'Chili', meal: Meal.Lunch }),
     );
+  });
+});
+
+describe('a barcode that was not found', () => {
+  it('remembers the food for the barcode, so the next scan finds it', () => {
+    mockDisplay = display({});
+    const ui = open({ barcode: '2999999999995' });
+    type(ui, 'Calories', '210');
+    fireEvent.press(ui.getByText('Save and log'));
+    expect(mockRemember).toHaveBeenCalledWith({
+      barcode: '2999999999995',
+      item: expect.objectContaining({ name: 'Chili', calories: 210 }),
+    });
+    expect(mockAdd).toHaveBeenCalled();
+  });
+
+  it('remembers nothing for a food made without a scan', () => {
+    mockDisplay = display({});
+    const ui = open();
+    fireEvent.press(ui.getByText('Save and log'));
+    expect(mockRemember).not.toHaveBeenCalled();
   });
 });

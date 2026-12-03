@@ -33,3 +33,15 @@ export async function migrateLocalDb(
     }
   }
 }
+
+/** Runs `work` in one transaction: it all lands, or none of it does. */
+export async function inTransaction(db: LocalDb, work: () => Promise<void>) {
+  await db.exec('BEGIN');
+  try {
+    await work();
+    await db.exec('COMMIT');
+  } catch (error) {
+    await db.exec('ROLLBACK').catch(() => {});
+    throw error;
+  }
+}

@@ -1,5 +1,12 @@
 import React, { useRef, useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, type HostInstance } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  StyleSheet,
+  type HostInstance,
+} from 'react-native';
 
 import { colors, font, radius, space } from '../../theme';
 import { Card, ProgressBar, Icon } from '../ui';

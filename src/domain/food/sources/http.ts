@@ -3,6 +3,8 @@ export class FoodApiError extends Error {
   constructor(
     public kind: 'network' | 'timeout' | 'http',
     message: string,
+    /** The HTTP status, when the server answered. */
+    public status?: number,
   ) {
     super(message);
     this.name = 'FoodApiError';
@@ -38,7 +40,11 @@ export async function getJson(
       signal: ctrl.signal,
     });
     if (!res.ok)
-      throw new FoodApiError('http', `Food database returned ${res.status}`);
+      throw new FoodApiError(
+        'http',
+        `Food database returned ${res.status}`,
+        res.status,
+      );
     return await res.json();
   } catch (e) {
     if (e instanceof FoodApiError) throw e;

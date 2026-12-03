@@ -39,11 +39,14 @@ describe('useListSizes', () => {
     );
     const { result } = renderHook(() => useListSizes(foods));
     await act(
-      () => new Promise((done) => setTimeout(done, SizePrefetch.GATHER_MS + 20)),
+      () =>
+        new Promise((done) => setTimeout(done, SizePrefetch.GATHER_MS + 20)),
     );
     // Only the top few are fetched.
     expect(loadSizes).toHaveBeenCalledTimes(SizePrefetch.TOP);
-    expect(result.current[0].portions).toEqual([{ label: 'packet', grams: 35 }]);
+    expect(result.current[0].portions).toEqual([
+      { label: 'packet', grams: 35 },
+    ]);
     expect(result.current[SizePrefetch.TOP].portions).toBeUndefined();
   });
 });

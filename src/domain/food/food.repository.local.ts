@@ -1,27 +1,12 @@
-import type { LocalDb, SqlValue } from '@shared/backend/localDb';
-import type { FoodEntry } from './models/foodEntry';
-import { patchToRow, rowToFood } from './food.repository.supabase';
+import type { LocalDb } from '@shared/backend/localDb';
 import type { FoodRepository } from './food.repository';
-
-type LocalFoodRow = Omit<
-  Parameters<typeof rowToFood>[0],
-  'tier_overridden' | 'measure'
-> & { tier_overridden: number; measure: string | null };
-
-// SQLite has no boolean or json: flags are 0/1 and a measure is JSON text.
-const fromLocal = (row: LocalFoodRow) =>
-  rowToFood({
-    ...row,
-    tier_overridden: row.tier_overridden === 1,
-    measure: row.measure === null ? undefined : JSON.parse(row.measure),
-  });
-
-const toLocal = (value: unknown): SqlValue => {
-  if (value === undefined || value === null) return null;
-  if (typeof value === 'boolean') return value ? 1 : 0;
-  if (typeof value === 'object') return JSON.stringify(value);
-  return value as string | number;
-};
+import type { FoodEntry, Meal } from './models/foodEntry';
+import {
+  localRowToFood,
+  patchToRow,
+  toLocalValue,
+  type LocalFoodRow,
+} from './models/foodRow';
 
 // `created_at` keeps entries in the order they were logged; rowid breaks a tie in the same millisecond.
 const SELECT = 'SELECT * FROM food_entries';
@@ -35,7 +20,7 @@ export function createLocalFoodRepository(db: LocalDb): FoodRepository {
         await db.all<LocalFoodRow>(`${SELECT} WHERE logged_on = ? ${ORDER}`, [
           day,
         ])
-      ).map(fromLocal);
+      ).map(localRowToFood);
     },
     async history(from, to) {
       const data = await db.all<LocalFoodRow>(
@@ -44,7 +29,7 @@ export function createLocalFoodRepository(db: LocalDb): FoodRepository {
       );
       const byDay: Record<string, FoodEntry[]> = {};
       for (const row of data) {
-        (byDay[row.logged_on] ??= []).push(fromLocal(row));
+        (byDay[row.logged_on] ??= []).push(localRowToFood(row));
       }
       return byDay;
     },
@@ -60,7 +45,7 @@ export function createLocalFoodRepository(db: LocalDb): FoodRepository {
       await db.run(
         `INSERT INTO food_entries (${columns.join(', ')})
          VALUES (${columns.map(() => '?').join(', ')})`,
-        Object.values(row).map(toLocal),
+        Object.values(row).map(toLocalValue),
       );
     },
     async update(id, patch) {
@@ -69,7 +54,7 @@ export function createLocalFoodRepository(db: LocalDb): FoodRepository {
       if (!columns.length) return;
       await db.run(
         `UPDATE food_entries SET ${columns.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`,
-        [...Object.values(row).map(toLocal), id],
+        [...Object.values(row).map(toLocalValue), id],
       );
     },
     async remove(id) {
@@ -77,18 +62,18 @@ export function createLocalFoodRepository(db: LocalDb): FoodRepository {
     },
     async loadSkipped(day) {
       return (
-        await db.all<{ meal: FoodEntry['meal'] }>(
+        await db.all<{ meal: Meal }>(
           'SELECT meal FROM skipped_meals WHERE day = ?',
           [day],
         )
       ).map((r) => r.meal);
     },
     async skippedHistory(from, to) {
-      const data = await db.all<{ day: string; meal: FoodEntry['meal'] }>(
+      const data = await db.all<{ day: string; meal: Meal }>(
         'SELECT day, meal FROM skipped_meals WHERE day BETWEEN ? AND ?',
         [from, to],
       );
-      const out: Record<string, FoodEntry['meal'][]> = {};
+      const out: Record<string, Meal[]> = {};
       for (const r of data) {
         (out[r.day] ??= []).push(r.meal);
       }
