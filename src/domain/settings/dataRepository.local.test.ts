@@ -5,6 +5,7 @@ import { createLocalFoodRepository } from '../food/food.repository.local';
 import { Meal } from '../food/models/foodEntry';
 import { createLocalSavedMealsRepository } from '../saved-meals/savedMeals.repository.local';
 import { createLocalWeightRepository } from '../weight/weight.repository.local';
+import { createLocalBarcodeFoodsRepository } from '../barcode-foods/barcodeFoods.repository.local';
 import type { AppSettings } from './models/appSettings';
 import { createLocalDataRepository } from './dataRepository.local';
 import { createLocalSettingsRepository } from './settings.repository.local';
@@ -38,13 +39,27 @@ async function filled(): Promise<LocalDb> {
     servings: 8,
     items: [],
   });
+  await createLocalBarcodeFoodsRepository(db).save({
+    barcode: '2999999999995',
+    item: {
+      name: 'Oat bar',
+      servings: 1,
+      servingLabel: '1 bar',
+      calories: 210,
+      protein: 9,
+      carbs: 24,
+      fat: 8,
+      tier: 3,
+    },
+  });
   return db;
 }
 
 describe('local data repository', () => {
   it('exports everything with stored JSON read back as values', async () => {
     const copy = await createLocalDataRepository(await filled()).exportAll();
-    expect(copy.settings).toEqual({ stepGoal: 8000 });
+    // Stored JSON keeps the version of its shape (shared/models/storedJson.ts).
+    expect(copy.settings).toEqual({ stepGoal: 8000, v: 1 });
     expect(copy.weight).toEqual([
       { id: 'w', lb: 180, logged_at: '2026-10-18T07:00:00.000Z' },
     ]);
@@ -80,7 +95,7 @@ describe('restoring from an export', () => {
     const source = createLocalDataRepository(await filled());
     const copy = await source.exportAll();
     const target = await blank();
-    expect(await target.importAll!(copy)).toBe(3);
+    expect(await target.importAll!(copy)).toBe(4);
     expect({
       ...(await target.exportAll()),
       exportedAt: copy.exportedAt,
@@ -148,6 +163,7 @@ describe('restoring from an export', () => {
       skippedWeighIns: [],
       movementEntries: [],
       dayNotes: [{ user_id: 'u1', day: '2026-10-18', note: 'Joint pain' }],
+      barcodeFoods: [],
     });
     expect(added).toBe(7);
     const copy = await data.exportAll();

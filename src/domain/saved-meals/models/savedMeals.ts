@@ -2,11 +2,17 @@ import { cleanSpaces, sameName } from '@shared/utils/text';
 import {
   dayTotals,
   type FoodEntry,
+  type Meal,
   type NewFoodEntry,
   type Tier,
 } from '../../food/models/foodEntry';
 import { Servings } from '../../food/models/servings';
-import { amountOf, scaleMeasure } from '../../food/models/measure';
+import {
+  amountOf,
+  parseMeasure,
+  scaleMeasure,
+} from '../../food/models/measure';
+import { StoredShape } from '@shared/models/storedJson';
 
 /** One food in a saved meal: a log entry without its id or which meal it was in. */
 export type SavedMealItem = Omit<FoodEntry, 'id' | 'meal'> & {
@@ -99,7 +105,7 @@ export const scaleServings = (servings: number, factor: number) =>
 /** `scale` multiplies every item's servings (0.5 = half). */
 export function itemsToEntries(
   items: SavedMealItem[],
-  meal: FoodEntry['meal'],
+  meal: Meal,
   scale = 1,
 ): NewFoodEntry[] {
   // `batch` belongs to the saved item only, never to a log entry.
@@ -136,7 +142,7 @@ export function dominantTier(items: SavedMealItem[]): Tier {
 export function recipeEntry(
   meal: Pick<SavedMeal, 'name' | 'items' | 'servings'>,
   eaten: number,
-  logMeal: FoodEntry['meal'],
+  logMeal: Meal,
 ): NewFoodEntry {
   const total = savedMealTotals(meal.items);
   const per = (v: number) => Math.round((v / meal.servings) * 10) / 10;
@@ -191,5 +197,21 @@ export function filterMeals(meals: SavedMeal[], query: string): SavedMeal[] {
   return meals.filter((m) => {
     const name = m.name.toLowerCase();
     return words.every((w) => name.includes(w));
+  });
+}
+
+/** How each item of a saved meal is stored. */
+const ItemShape = new StoredShape(1);
+
+/** A saved meal's items as stored: each with its shape's version. */
+export const storedItems = (items: SavedMealItem[]) =>
+  items.map((i) => ItemShape.stamp(i));
+
+/** Stored items read back, upgraded to today's shape and with each measure checked. */
+export function readItems(raw: unknown): SavedMealItem[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((r) => {
+    const item = ItemShape.read(r) as SavedMealItem | null;
+    return item ? [{ ...item, measure: parseMeasure(item.measure) }] : [];
   });
 }

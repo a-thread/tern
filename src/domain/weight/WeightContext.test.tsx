@@ -128,7 +128,9 @@ describe('skipping a weigh-in', () => {
     const loggedAt = `${day}T09:00:00`;
     await act(async () => result.current.weight.setWeighInSkipped(day, true));
 
-    await act(async () => result.current.weight.addWeightEntry(163.4, loggedAt));
+    await act(async () =>
+      result.current.weight.addWeightEntry(163.4, loggedAt),
+    );
 
     expect(result.current.weight.isWeighInSkipped(day)).toBe(false);
   });

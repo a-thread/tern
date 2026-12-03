@@ -1,4 +1,4 @@
-import type { FoodEntry } from '../../domain/food/models/foodEntry';
+import type { FoodEntry, Meal } from '../../domain/food/models/foodEntry';
 import { Meals } from '../../domain/food/models/meals';
 import {
   isLoggedToday,
@@ -7,7 +7,7 @@ import {
 
 export type TodaySummary = {
   /** The meals logged today (in day order) and their calories; null when nothing is logged. */
-  meals: { names: FoodEntry['meal'][]; calories: number } | null;
+  meals: { names: Meal[]; calories: number } | null;
   /** Today's weigh-in, if there is one. */
   weighedIn: WeightEntry | null;
   /** Names of the medications taken today. */

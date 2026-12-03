@@ -11,7 +11,7 @@ Tern is a health tracker built around movement and inspired by the Arctic tern, 
 
 Progress is measured in "Waypoints", which you earn by showing up for the habits YOU choose. As you keep at them, your tern moves along its route, reaching milestones on the way. Waypoints are never for your weight or calorie totals: a weigh-in earns the same whatever the scale says, and calorie totals don't earn or cost you anything.
 
-| ![The Today tab](assets/store/home.png) | ![The Food tab](assets/store/food.png) | ![The Journey tab](assets/store/journey.png) | ![The Trends tab](assets/store/trends.png) |
+| ![The Today tab](assets/store/android/home.png) | ![The Food tab](assets/store/android/food.png) | ![The Journey tab](assets/store/android/journey.png) | ![The Trends tab](assets/store/android/trends.png) |
 | :-------------------------------------: | :------------------------------------: | :------------------------------------------: | :----------------------------------------: |
 |                **Today**                |                **Food**                |                 **Journey**                  |                 **Trends**                 |
 
@@ -143,9 +143,8 @@ Workflows live in [.github/workflows/](.github/workflows).
 
 - **[CI](.github/workflows/ci.yml)** runs typecheck, lint and tests on every pull request
   and on pushes to `main`.
-- **[Build](.github/workflows/build.yml)** runs CI, then starts an EAS build. Push a
-  `v*` tag for a production build, or run it manually from the Actions tab for an
-  installable `preview` APK.
+- **[Release](.github/workflows/release.yml)** runs CI on pushes to `main`, then builds and
+  uploads to the stores when there's a `feat:` or `fix:` change since the last tag.
 
 Release steps and required secrets are in [docs/RELEASING.md](docs/RELEASING.md).
 

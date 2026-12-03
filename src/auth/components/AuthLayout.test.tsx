@@ -12,7 +12,12 @@ const metrics = {
 
 const layout = (onBack?: () => void) => (
   <SafeAreaProvider initialMetrics={metrics}>
-    <AuthLayout title='Tern' subtitle='Sub' onBack={onBack} backLabel='Settings'>
+    <AuthLayout
+      title='Tern'
+      subtitle='Sub'
+      onBack={onBack}
+      backLabel='Settings'
+    >
       <Text>Form</Text>
     </AuthLayout>
   </SafeAreaProvider>

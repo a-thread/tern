@@ -8,7 +8,6 @@ import { ChartTip } from '@shared/components/ChartTip/ChartTip';
 import { DayStateLook } from '../../utils/dayStateStyle';
 import { GridLayout, gridShape, type WeekRow } from './models/weekRows';
 
-
 /** How each kind of day reads once a square is tapped. */
 const STATE_WORD: Readonly<Record<DayState, string>> = {
   [DayState.Goal]: 'goal met',

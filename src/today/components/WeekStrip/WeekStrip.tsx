@@ -1,5 +1,11 @@
 import React, { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View, type HostInstance } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type HostInstance,
+} from 'react-native';
 
 import { colors, font, space } from '@shared/theme';
 import { Icon } from '@shared/components/ui';

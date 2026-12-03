@@ -64,17 +64,20 @@ describe('planReminders', () => {
       [Reminders.EVENING_EAT_ID, ReminderKey.Eat, 20, 30],
     ]);
     expect(untracked.every((r) => !/log|add/i.test(r.body))).toBe(true);
-    expect(
-      planReminders(c, { trackFood: true }).map((r) => r.key),
-    ).toEqual([ReminderKey.Meals, ReminderKey.Meals]);
+    expect(planReminders(c, { trackFood: true }).map((r) => r.key)).toEqual([
+      ReminderKey.Meals,
+      ReminderKey.Meals,
+    ]);
   });
 
   it('starts with reminders to eat off, and keeps saved ones', () => {
     expect(Reminders.DEFAULTS.eat.on).toBe(false);
     expect(mergeReminders({}).eat).toEqual(Reminders.DEFAULTS.eat);
-    expect(
-      mergeReminders({ eat: { on: true, evening: 1260 } }).eat,
-    ).toEqual({ ...Reminders.DEFAULTS.eat, on: true, evening: 1260 });
+    expect(mergeReminders({ eat: { on: true, evening: 1260 } }).eat).toEqual({
+      ...Reminders.DEFAULTS.eat,
+      on: true,
+      evening: 1260,
+    });
   });
 
   it('follows edited times and weekday', () => {

@@ -8,7 +8,10 @@ import {
 // The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<MoodRepository>]>([
   ['memory', async () => createMemoryMoodRepository()],
-  ['local', async () => createLocalMoodRepository(await createMigratedSqlJsDb())],
+  [
+    'local',
+    async () => createLocalMoodRepository(await createMigratedSqlJsDb()),
+  ],
 ])('%s mood repository', (_name, create) => {
   it('loads check-ins in a range, oldest first', async () => {
     const repo = await create();

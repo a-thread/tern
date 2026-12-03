@@ -1,5 +1,11 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, type GestureResponderEvent, PanResponder, type HostInstance } from 'react-native';
+import {
+  Animated,
+  Easing,
+  type GestureResponderEvent,
+  PanResponder,
+  type HostInstance,
+} from 'react-native';
 
 import {
   clampZoom,

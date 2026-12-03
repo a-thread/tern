@@ -2,9 +2,7 @@ import { tierGroupA11yLabel, tierGroupOf, TierGroups } from './tierGroups';
 
 describe('TierGroups', () => {
   it('puts every tier in exactly one group', () => {
-    expect(TierGroups.ALL.flatMap((g) => g.tiers).sort()).toEqual([
-      1, 2, 3, 4,
-    ]);
+    expect(TierGroups.ALL.flatMap((g) => g.tiers).sort()).toEqual([1, 2, 3, 4]);
   });
 
   it('logs tiers 1 and 2 as Whole', () => {

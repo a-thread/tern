@@ -395,8 +395,16 @@ describe('portions that make sense to a person', () => {
   it('leaves the serving out when another portion already weighs the same', () => {
     expect(
       food([
-        { disseminationText: '1 breast, NS as to size', gramWeight: 130, rank: 1 },
-        { disseminationText: 'Quantity not specified', gramWeight: 130, rank: 2 },
+        {
+          disseminationText: '1 breast, NS as to size',
+          gramWeight: 130,
+          rank: 1,
+        },
+        {
+          disseminationText: 'Quantity not specified',
+          gramWeight: 130,
+          rank: 2,
+        },
       ]),
     ).toEqual([{ label: 'breast', grams: 130 }]);
   });

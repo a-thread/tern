@@ -1,4 +1,5 @@
 import type { Units } from '@shared/utils/units';
+import { StoredShape } from '@shared/models/storedJson';
 import { type GoalChange } from './stepGoalHistory';
 import { type Medication } from './medication';
 import { WaterGoal } from './waterGoal';
@@ -6,6 +7,8 @@ import { MovementGoal } from './movementGoal';
 import { Aim } from './aim';
 import { JourneyView } from './journeyView';
 import { TrailColor } from './trailColor';
+import type { ArrivalSeen } from '../../ternary/models/stopover';
+import type { KeptRecipe } from '../../ternary/models/recipeSwap';
 import { settingsSeed } from '../settings.mock';
 import { Frequency } from '@shared/models/frequency';
 import { type ReminderConfig, Reminders } from './reminderPlan';
@@ -81,6 +84,19 @@ export type AppSettings = {
   journeyView: JourneyView;
   /** A Supporter's colour for the line their tern has flown; see `trailFor`. */
   trailColor: TrailColor;
+  /** Taking a break from the ternary without leaving it: Journey shows nothing of it. */
+  hideTernary: boolean;
+  /** A safeguard: hides the recipes friends share in a ternary, so food is never compared. */
+  hideFriendsFood: boolean;
+  /** The last stop the shared bird reached that was seen (and paid, if `day` is set). */
+  ternaryArrival: ArrivalSeen | null;
+  /**
+   * Fish brought to you that you've already looked at, so the Journey tab stops showing them.
+   * Null until the ternary first loads: the fish waiting then came before the badge did.
+   */
+  seenFish: string[] | null;
+  /** Friends' recipes kept from the recipe swap: names and foods only. */
+  keptRecipes: KeptRecipe[];
   healthData: HealthDataSettings;
   /** The setup wizard, tips and getting-started card; see `loadOnboarding`. */
   onboarding: OnboardingState;
@@ -123,6 +139,11 @@ export const initialSettings: AppSettings = {
   celebratedMilestone: null,
   journeyView: JourneyView.Map,
   trailColor: TrailColor.Arctic,
+  hideTernary: false,
+  hideFriendsFood: false,
+  ternaryArrival: null,
+  seenFish: null,
+  keptRecipes: [],
   healthData: {
     readSteps: true,
     readWorkouts: true,
@@ -152,3 +173,6 @@ export function changesAnything(
       JSON.stringify(current[k]) !== JSON.stringify(patch[k]),
   );
 }
+
+/** How the settings document is stored. */
+export const SettingsShape = new StoredShape(1);

@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, useWindowDimensions, type HostInstance } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  useWindowDimensions,
+  type HostInstance,
+} from 'react-native';
 
 import { colors, radius, space } from '@shared/theme';
 import { useScenePose } from './hooks/useScenePose';

@@ -15,6 +15,8 @@ import {
   validateMealName,
   type SavedMeal,
   SavedMealLimits,
+  readItems,
+  storedItems,
 } from './savedMeals';
 import { amountOf } from '../../food/models/measure';
 
@@ -334,5 +336,31 @@ describe('recipes', () => {
     expect(typedYield('')).toBeNull();
     expect(typedYield('0')).toBeNull();
     expect(typedYield('900')).toBe(SavedMealLimits.MAX_SERVINGS);
+  });
+});
+
+describe('stored items', () => {
+  const toast = {
+    name: 'Toast',
+    servings: 1,
+    servingLabel: '1 slice',
+    calories: 80,
+    protein: 3,
+    carbs: 15,
+    fat: 1,
+    tier: 3 as const,
+  };
+
+  it('saves each item with its version and reads it back as it was', () => {
+    const stored = storedItems([toast]);
+    expect(stored).toEqual([{ ...toast, v: 1 }]);
+    expect(readItems(stored)).toEqual([{ ...toast, measure: undefined }]);
+  });
+
+  it('reads items saved before versions, and skips what is not an item', () => {
+    expect(readItems([toast, null, 'x'])).toEqual([
+      { ...toast, measure: undefined },
+    ]);
+    expect(readItems('not a list')).toEqual([]);
   });
 });

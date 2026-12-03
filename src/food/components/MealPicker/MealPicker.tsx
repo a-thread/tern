@@ -1,8 +1,6 @@
 import React from 'react';
 import { SegmentedControl } from '@shared/components/ui';
-import type { FoodEntry } from '@/domain/food/models/foodEntry';
-
-type Meal = FoodEntry['meal'];
+import type { Meal } from '@/domain/food/models/foodEntry';
 
 /** Reassigns which meal a food entry counts toward. */
 export function MealPicker({

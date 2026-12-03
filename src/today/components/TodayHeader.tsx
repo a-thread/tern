@@ -1,5 +1,10 @@
 import React from 'react';
-import { Animated, Pressable, StyleSheet, type HostInstance } from 'react-native';
+import {
+  Animated,
+  Pressable,
+  StyleSheet,
+  type HostInstance,
+} from 'react-native';
 
 import { colors, font } from '@shared/theme';
 import { Chip } from '@shared/components/ui';

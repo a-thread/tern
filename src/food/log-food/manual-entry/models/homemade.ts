@@ -1,4 +1,4 @@
-import type { NewFoodEntry, Tier } from '@/domain/food/models/foodEntry';
+import type { Meal, NewFoodEntry, Tier } from '@/domain/food/models/foodEntry';
 import {
   amountOf,
   scaleMeasure,
@@ -72,10 +72,10 @@ export function homemadeItem(h: Homemade): SavedMealItem {
 }
 
 /** The log entry for eating one serving. */
-export const homemadeEntry = (
-  h: Homemade,
-  meal: NewFoodEntry['meal'],
-): NewFoodEntry => ({ ...homemadeItem(h), meal });
+export const homemadeEntry = (h: Homemade, meal: Meal): NewFoodEntry => ({
+  ...homemadeItem(h),
+  meal,
+});
 
 /** With a serving weight it keeps a whole-pot measure, so later servings stay weighable. */
 export function batchItem(h: Homemade): SavedMealItem {

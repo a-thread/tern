@@ -58,7 +58,9 @@ describe('volume', () => {
   });
 
   it('leaves room for oz and lb after fl oz and ml, without clashing', () => {
-    const all = withWeights(withVolumes([{ label: 'cup', grams: 244 }], 'Milk'));
+    const all = withWeights(
+      withVolumes([{ label: 'cup', grams: 244 }], 'Milk'),
+    );
     expect(all.map((p) => p.label)).toEqual(['cup', 'fl oz', 'ml', 'oz', 'lb']);
   });
 });
@@ -75,7 +77,10 @@ describe('cups and spoons', () => {
     );
     // Peanut butter: 1 tbsp = 16 g.
     expect(knownDensity([{ label: 'tbsp', grams: 16 }])).toBeCloseTo(1.082, 3);
-    expect(knownDensity([{ label: '2 tbsp', grams: 32 }])).toBeCloseTo(1.082, 3);
+    expect(knownDensity([{ label: '2 tbsp', grams: 32 }])).toBeCloseTo(
+      1.082,
+      3,
+    );
   });
 
   it('never guesses: no cup or spoon, ml or fl oz only, or an impossible figure', () => {

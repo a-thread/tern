@@ -1,0 +1,31 @@
+name: Publish update
+description: Publishes an EAS update on the production channel. Run after actions/checkout.
+
+inputs:
+  platform:
+    description: android, ios or all
+    required: true
+  app-version:
+    description: Release version (X.Y.Z) the app shows
+    required: true
+  expo-token:
+    description: EXPO_TOKEN, for an Expo account that can publish updates
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/setup
+    # `eas update` doesn't read the build profile's env from eas.json; GITHUB_ENV passes it as is.
+    - shell: bash
+      run: |
+        node -e 'for (const [k, v] of Object.entries(require("./eas.json").build.production.env ?? {}))
+          require("fs").appendFileSync(process.env.GITHUB_ENV, `${k}=${v}\n`)'
+    - shell: bash
+      env:
+        EXPO_TOKEN: ${{ inputs.expo-token }}
+        APP_VERSION: ${{ inputs.app-version }}
+        PLATFORM: ${{ inputs.platform }}
+      run: |
+        npx -y eas-cli@25.3.0 update --channel production --environment production \
+          --platform "$PLATFORM" --message "v$APP_VERSION" --non-interactive

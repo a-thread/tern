@@ -18,8 +18,16 @@ describe.each([
 ])('%s weight repository', (_name, create) => {
   it('loads weigh-ins newest first', async () => {
     const repo = await create();
-    await repo.add({ id: 'a', lb: 180.4, loggedAt: '2026-10-18T07:00:00.000Z' });
-    await repo.add({ id: 'b', lb: 179.8, loggedAt: '2026-10-19T07:05:00.000Z' });
+    await repo.add({
+      id: 'a',
+      lb: 180.4,
+      loggedAt: '2026-10-18T07:00:00.000Z',
+    });
+    await repo.add({
+      id: 'b',
+      lb: 179.8,
+      loggedAt: '2026-10-19T07:05:00.000Z',
+    });
     expect(await repo.load()).toEqual([
       { id: 'b', lb: 179.8, loggedAt: '2026-10-19T07:05:00.000Z' },
       { id: 'a', lb: 180.4, loggedAt: '2026-10-18T07:00:00.000Z' },
@@ -28,7 +36,11 @@ describe.each([
 
   it('corrects a weight and keeps when it was logged', async () => {
     const repo = await create();
-    await repo.add({ id: 'a', lb: 180.4, loggedAt: '2026-10-18T07:00:00.000Z' });
+    await repo.add({
+      id: 'a',
+      lb: 180.4,
+      loggedAt: '2026-10-18T07:00:00.000Z',
+    });
     await repo.update('a', 178.2);
     expect(await repo.load()).toEqual([
       { id: 'a', lb: 178.2, loggedAt: '2026-10-18T07:00:00.000Z' },
@@ -40,7 +52,10 @@ describe.each([
     await repo.setSkipped('2026-10-18', true);
     await repo.setSkipped('2026-10-18', true);
     await repo.setSkipped('2026-10-19', true);
-    expect((await repo.loadSkipped()).sort()).toEqual(['2026-10-18', '2026-10-19']);
+    expect((await repo.loadSkipped()).sort()).toEqual([
+      '2026-10-18',
+      '2026-10-19',
+    ]);
     await repo.setSkipped('2026-10-18', false);
     expect(await repo.loadSkipped()).toEqual(['2026-10-19']);
   });

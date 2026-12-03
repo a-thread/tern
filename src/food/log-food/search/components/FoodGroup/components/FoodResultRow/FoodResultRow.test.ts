@@ -18,9 +18,7 @@ const oatmeal: SearchResult = {
 describe('resultSubline', () => {
   it('says where a food is from and its brand, and no amount', () => {
     expect(resultSubline(oatmeal, FoodSource.Off)).toBe('Packaged · Key Food');
-    expect(resultSubline({ ...oatmeal, brand: undefined }, undefined)).toBe(
-      '',
-    );
+    expect(resultSubline({ ...oatmeal, brand: undefined }, undefined)).toBe('');
   });
 
   it('uses the detail when there is no brand', () => {
