@@ -27,6 +27,9 @@ export default function AuthFlow() {
     startOnSignUp ? Screen.SignUp : Screen.Login,
   );
   const [info, setInfo] = useState<string | undefined>();
+  // The email typed on one screen follows to the others (Forgot password, Create account).
+  const [email, setEmail] = useState('');
+  const emailProps = { email, onEmailChange: setEmail };
 
   const goTo = (next: Screen, message?: string) => {
     setInfo(message);
@@ -50,6 +53,7 @@ export default function AuthFlow() {
     }
     return (
       <CreateAccountScreen
+        {...emailProps}
         onBack={() => goTo(Screen.Login)}
         onCreated={() =>
           goTo(Screen.Login, 'Check your email to confirm your account.')
@@ -58,10 +62,16 @@ export default function AuthFlow() {
     );
   }
   if (screen === Screen.ForgotPassword) {
-    return <ForgotPasswordScreen onBack={() => goTo(Screen.Login)} />;
+    return (
+      <ForgotPasswordScreen
+        {...emailProps}
+        onBack={() => goTo(Screen.Login)}
+      />
+    );
   }
   return (
     <LoginScreen
+      {...emailProps}
       infoMessage={info}
       onForgotPassword={() => goTo(Screen.ForgotPassword)}
       onCreateAccount={() => goTo(Screen.SignUp)}

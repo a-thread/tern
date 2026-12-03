@@ -74,7 +74,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => sub.remove();
   }, []);
 
-  const redirectTo = Linking.createURL('/');
+  // `app=tern` tells the shared send-auth-email hook to send Tern's emails, in Expo Go too.
+  const redirectTo = Linking.createURL('/', { queryParams: { app: 'tern' } });
 
   const openSignIn = useCallback((options?: { toSignUp?: boolean }) => {
     setStartOnSignUp(Boolean(options?.toSignUp));
@@ -104,7 +105,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // write) until the email is confirmed.
         options: {
           emailRedirectTo: redirectTo,
-          data: { first_name: firstName },
+          data: { first_name: firstName, app: 'tern' },
         },
       });
       if (error) throw error;

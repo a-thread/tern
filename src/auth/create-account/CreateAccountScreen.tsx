@@ -22,15 +22,18 @@ import {
 import { keptJoin, rememberJoin } from '../../navigation/pendingJoin';
 
 export default function CreateAccountScreen({
+  email,
+  onEmailChange,
   onCreated,
   onBack,
 }: {
+  email: string;
+  onEmailChange: (email: string) => void;
   onCreated: () => void;
   onBack: () => void;
 }) {
   const auth = useAuth()!;
   const [firstName, setFirstName] = useState('');
-  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   // A friend's invite: kept through signing in, so Join opens with it once they're in.
@@ -85,7 +88,7 @@ export default function CreateAccountScreen({
         kind='email'
         autoComplete='email'
         value={email}
-        onChangeText={setEmail}
+        onChangeText={onEmailChange}
         invalid={!isValidEmail(email)}
         errorMessage='Enter a valid email address'
       />
