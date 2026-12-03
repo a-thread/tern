@@ -1,4 +1,5 @@
 import { isAuthorized, isReport, reportEmail, type ReportPayload } from './reportEmail';
+import { stopName } from './stopNames';
 
 const dish: ReportPayload = {
   id: 'r1',
@@ -32,12 +33,13 @@ describe('the report-email function', () => {
   });
 
   it('says what was reported, by whom, and the ids to act on it', () => {
-    const { subject, text } = reportEmail(dish);
+    const { subject, text } = reportEmail(dish, stopName);
     expect(subject).toBe('Tern report: a recipe');
     expect(text).toContain(
       'Maya reported a recipe “Strawberry Smoothie” in the ternary “Sunday Swimmers”.',
     );
     expect(text).toContain('Shared by: Aiden (u-aiden)');
+    expect(text).toContain('At: Iceland');
     expect(text).toContain('Foods: Strawberries, frozen; Almond milk');
     expect(text).toContain('Report: r1 (target d1)');
   });

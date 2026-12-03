@@ -40,8 +40,14 @@ export function isAuthorized(header: string | null, secret: string): boolean {
   return diff === 0;
 }
 
-/** The email for one report: enough to judge it, and the ids to act on it in SQL. */
-export function reportEmail(r: ReportPayload): { subject: string; text: string } {
+/**
+ * The email for one report: enough to judge it, and the ids to act on it in SQL. `stopName`
+ * is passed in (from stopNames.ts) because Deno and the app's typecheck can't share an import.
+ */
+export function reportEmail(
+  r: ReportPayload,
+  stopName: (stopId: string) => string = (id) => id,
+): { subject: string; text: string } {
   const d = r.details;
   const what =
     r.kind === 'dish'
@@ -53,7 +59,7 @@ export function reportEmail(r: ReportPayload): { subject: string; text: string }
   ];
   if (r.kind === 'dish' && d) {
     lines.push(`Shared by: ${d.sharedBy ?? 'unknown'} (${d.sharedById ?? '?'})`);
-    if (d.stop) lines.push(`At: ${d.stop}`);
+    if (d.stop) lines.push(`At: ${stopName(d.stop)}`);
     if (d.foods?.length) lines.push(`Foods: ${d.foods.join('; ')}`);
   }
   if (r.kind === 'member' && d?.userId) lines.push(`Member: ${d.userId}`);

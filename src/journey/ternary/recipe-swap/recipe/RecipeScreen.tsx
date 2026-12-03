@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { space, typography } from '@shared/theme';
@@ -25,6 +25,8 @@ import {
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import { findMealByName } from '@/domain/saved-meals/models/savedMeals';
 import { servingsText } from '@/domain/food/models/servings';
+import { cleanFoodName } from '@/domain/food/models/foodName';
+import { QuietLink } from './components/QuietLink/QuietLink';
 
 type Props = NativeStackScreenProps<TernaryStackParamList, 'Recipe'>;
 
@@ -131,11 +133,13 @@ export default function RecipeScreen({ route }: Props) {
           ? items.map((item, i) => (
               <Row
                 key={`${item.name}-${i}`}
-                title={item.name}
+                title={cleanFoodName(item.name, item.brand)}
                 value={servingsText(item.servings, item.servingLabel)}
               />
             ))
-          : recipe.foods.map((food) => <Row key={food} title={food} />)}
+          : recipe.foods.map((food) => (
+              <Row key={food} title={cleanFoodName(food)} />
+            ))}
       </Group>
 
       {yours ? (
@@ -157,13 +161,15 @@ export default function RecipeScreen({ route }: Props) {
       )}
 
       {!yours && (dish || kept) ? (
-        <Group style={s.more}>
+        <View style={s.more}>
           {/* A saved recipe stays kept until taken off the list here. */}
           {items && kept ? (
-            <Row title='Remove from Kept to cook' onPress={toggleKeep} />
+            <QuietLink label='Remove from Kept to cook' onPress={toggleKeep} />
           ) : null}
-          {dish ? <Row title='Report this recipe' onPress={askReport} /> : null}
-        </Group>
+          {dish ? (
+            <QuietLink label='Report this recipe' onPress={askReport} />
+          ) : null}
+        </View>
       ) : null}
     </TernaryPage>
   );
@@ -176,6 +182,5 @@ const s = StyleSheet.create({
     marginTop: space.xs,
     marginBottom: space.sm,
   },
-  // Apart from the recipe and its button, so reporting doesn't read as part of either.
-  more: { marginTop: space.xl },
+  more: { marginTop: space.md },
 });

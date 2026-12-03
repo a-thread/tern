@@ -6,6 +6,7 @@
 // REPORT_EMAIL_FROM. See supabase/README.md, "Reports".
 
 import { isAuthorized, isReport, reportEmail } from './reportEmail.ts';
+import { stopName } from './stopNames.ts';
 
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('POST only', { status: 405 });
@@ -15,7 +16,7 @@ Deno.serve(async (req) => {
   const body = await req.json().catch(() => null);
   if (!isReport(body)) return new Response('not a report', { status: 400 });
 
-  const { subject, text } = reportEmail(body);
+  const { subject, text } = reportEmail(body, stopName);
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
