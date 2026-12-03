@@ -6,6 +6,7 @@ import { useToast } from '@shared/state/ToastContext';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { useWaterSplash } from '@shared/components/WaterSplashLayer/WaterSplashLayer';
 import { useTernary } from '@/domain/ternary/TernaryContext';
+import { fishBroughtTo } from '@/domain/ternary/models/ternary';
 import type { Point } from '../components/LeapingFish/LeapingFish';
 import { launchPoint } from '../components/LeapingFish/models/launchPoint';
 
@@ -32,7 +33,7 @@ const leapInto = (
  * tap and the toast.
  */
 export function useBringFish() {
-  const { bringFish } = useTernary();
+  const { ternary, bringFish } = useTernary();
   const toast = useToast();
   const still = useReduceMotion();
   const splash = useWaterSplash();
@@ -40,8 +41,11 @@ export function useBringFish() {
   const badges = useRef(new Map<string, HostInstance>());
   const [busy, setBusy] = useState(false);
   const [leap, setLeap] = useState<Leap | null>(null);
-  // Who a fish is on its way to, from the tap until it lands: the server counts it first.
-  const [inFlight, setInFlight] = useState<string | null>(null);
+  // Who a fish is on its way to and their count at the tap, held until it lands: the server counts it first.
+  const [inFlight, setInFlight] = useState<{
+    userId: string;
+    brought: number;
+  } | null>(null);
   const [catches, setCatches] = useState<Record<string, number>>({});
 
   const badgeRef = useCallback(
@@ -66,7 +70,10 @@ export function useBringFish() {
   const bring = async (friend: Friend) => {
     if (busy || leap) return;
     setBusy(true);
-    setInFlight(friend.userId);
+    setInFlight({
+      userId: friend.userId,
+      brought: ternary ? fishBroughtTo(ternary, friend.userId) : 0,
+    });
     try {
       await bringFish(friend.userId);
     } catch (e) {

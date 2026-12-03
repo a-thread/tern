@@ -64,12 +64,12 @@ export function BringFish() {
             off={!left}
             disabled={!left || fish.busy}
             catches={fish.catches[m.userId] ?? 0}
-            // The server counts a fish before it lands: the tile says so once it has.
-            brought={Math.max(
-              0,
-              fishBroughtTo(ternary, m.userId) -
-                (fish.inFlight === m.userId ? 1 : 0),
-            )}
+            // The server counts a fish before it lands: the tile keeps the old count until it has.
+            brought={
+              fish.inFlight?.userId === m.userId
+                ? fish.inFlight.brought
+                : fishBroughtTo(ternary, m.userId)
+            }
             badgeRef={fish.badgeRef(m.userId)}
             onPress={() => {
               if (left) fish.bring(m);
