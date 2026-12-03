@@ -9,15 +9,18 @@ import { LEAP_INPUT, leapPath } from './models/leapPath';
 export type Point = { x: number; y: number };
 
 export class LeapTimes {
-  static readonly MS = 750;
+  static readonly MS = 950;
   static readonly FISH = 24;
-  /** The glyph faces left; it is flipped to face right. */
-  static readonly GLYPH_FACES_RIGHT = false;
+  /** Material's fish glyph faces right; it is flipped to travel left. */
+  static readonly GLYPH_FACES_RIGHT = true;
+  /** Big as it comes up from below the screen, small as it drops into the splash. */
+  static readonly START_SCALE = 2.4;
+  static readonly END_SCALE = 0.55;
 }
 
 /**
- * A fish leaping from your side (`from`) into a friend's badge (`to`), both in the parent's
- * coordinates. With Reduce Motion it isn't drawn and lands at once.
+ * A fish leaping up from below the screen (`from`) into a friend's badge (`to`), both in the
+ * parent's coordinates, shrinking as it goes. With Reduce Motion it isn't drawn and lands at once.
  */
 export function LeapingFish({
   from,
@@ -70,9 +73,10 @@ export function LeapingFish({
         style={[
           s.fish,
           {
+            // It starts off screen, so it's whole from the first frame; it fades into the splash.
             opacity: t.interpolate({
-              inputRange: [0, 0.1, 0.92, 1],
-              outputRange: [0, 1, 1, 0],
+              inputRange: [0, 0.92, 1],
+              outputRange: [1, 1, 0],
             }),
             transform: [
               { translateX: along(path.xs) },
@@ -80,8 +84,8 @@ export function LeapingFish({
               { rotate: along(path.turns) },
               {
                 scale: t.interpolate({
-                  inputRange: [0, 0.5, 1],
-                  outputRange: [0.7, 1.25, 0.8],
+                  inputRange: [0, 1],
+                  outputRange: [LeapTimes.START_SCALE, LeapTimes.END_SCALE],
                 }),
               },
               { scaleX: flip },

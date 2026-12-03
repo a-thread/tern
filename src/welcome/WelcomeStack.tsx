@@ -12,11 +12,13 @@ import TargetZoneScreen from './target-zone/TargetZoneScreen';
 import MacroTargetsScreen from './macro-targets/MacroTargetsScreen';
 import AccountScreen from './account/AccountScreen';
 import RemindersStepScreen from './reminders/RemindersStepScreen';
+import { useEndSetupOnSignIn } from './hooks/useEndSetupOnSignIn';
 
 const Stack = createNativeStackNavigator<WelcomeStackParamList>();
 
 /** Mounted only until finished or skipped (`RootNavigator`). */
 export default function WelcomeStack() {
+  useEndSetupOnSignIn();
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name={WizardStep.Intro} component={IntroScreen} />

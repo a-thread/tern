@@ -5,6 +5,7 @@ import { isVolumeAmount } from '@/domain/food/models/volume';
 import { FoodApiError, getJson } from '@/domain/food/sources/http';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { FoodSource } from '@/domain/food/models/foodSource';
+import { cleanFoodName } from '@/domain/food/models/foodName';
 import {
   isFoodApiLogOn,
   logFoodApi,
@@ -41,7 +42,8 @@ function firstBrand(brands: OffProduct['brands']): string | undefined {
 
 /** Null without a name or calories. Per 100 g; a declared gram serving becomes a portion. */
 export function productToResult(p: OffProduct): SearchResult | null {
-  const name = (p.product_name ?? '').trim();
+  const brand = firstBrand(p.brands);
+  const name = cleanFoodName(p.product_name ?? '', brand);
   if (!name) return null;
 
   const n = p.nutriments ?? {};
@@ -66,7 +68,7 @@ export function productToResult(p: OffProduct): SearchResult | null {
   return {
     id: p.code ?? `${name}-${kcal100}`,
     name,
-    brand: firstBrand(p.brands),
+    brand,
     servingLabel: '100 g',
     calories: Math.round(kcal100),
     protein: round1(toFiniteNumber(n['proteins_100g']) ?? 0),

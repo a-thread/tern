@@ -77,16 +77,13 @@ export function BringFish() {
           />
         ))}
       </View>
-      {/* Your side: the fish leaps from here, where your fish for today are counted. */}
-      <View ref={fish.launch} collapsable={false}>
-        <FootNote>
-          {!friends.length
-            ? 'Once friends join, you can bring them a fish here.'
-            : left
-              ? `A fish waits in their tern’s bill until they next open Tern. You can bring ${left} more today.`
-              : 'That’s all the fish for today. You can bring more tomorrow.'}
-        </FootNote>
-      </View>
+      <FootNote>
+        {!friends.length
+          ? 'Once friends join, you can bring them a fish here.'
+          : left
+            ? `A fish waits in their tern’s bill until they next open Tern. You can bring ${left} more today.`
+            : 'That’s all the fish for today. You can bring more tomorrow.'}
+      </FootNote>
       {leap ? (
         <LeapingFish
           key={`${leap.userId}-${fish.catches[leap.userId] ?? 0}`}

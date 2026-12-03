@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
@@ -6,6 +7,7 @@ import { WaterSplashLayer } from '@shared/components/WaterSplashLayer/WaterSplas
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import {
   flockWithLooks,
+  hiddenFromFriends,
   Presence,
   routeOf,
 } from '@/domain/ternary/models/ternary';
@@ -18,6 +20,7 @@ import { FlockMap } from './components/FlockMap/FlockMap';
 import { BringFish } from './components/BringFish/BringFish';
 import { InviteCard } from './components/InviteCard/InviteCard';
 import { FlockBadge } from './components/FlockBadge/FlockBadge';
+import { HiddenRow } from './components/HiddenRow/HiddenRow';
 
 /**
  * Your ternary: the shared bird and who's flying with it today, fish, and the way to the
@@ -27,9 +30,13 @@ import { FlockBadge } from './components/FlockBadge/FlockBadge';
 export default function TernaryHomeScreen({
   route,
 }: Partial<NativeStackScreenProps<TernaryStackParamList, 'TernaryHome'>>) {
-  const { available, ternary } = useTernary();
+  const { available, ternary, reload } = useTernary();
   const navigation = useTernaryNavigation();
   const arrived = Boolean(route?.params?.arrived);
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (focused) reload();
+  }, [focused, reload]);
 
   if (!available) {
     return (
@@ -49,7 +56,10 @@ export default function TernaryHomeScreen({
     );
   }
 
-  const here = flockWithLooks(ternary.members);
+  // While you fly privately you're listed once, as hidden, whether or not you showed up.
+  const here = flockWithLooks(ternary.members).filter(
+    ({ member }) => !hiddenFromFriends(ternary, member),
+  );
   const stop = restingAt(ternary.total, routeOf(ternary));
   return (
     <TernaryPage
@@ -65,21 +75,18 @@ export default function TernaryHomeScreen({
 
       <GroupLabel>Flying today</GroupLabel>
       <Group>
-        {here.length ? (
-          here.map(({ member: m, look }) => (
-            <Row
-              key={m.userId}
-              icon={
-                <FlockBadge
-                  look={look}
-                  faint={m.presence === Presence.Resting}
-                />
-              }
-              title={m.you ? 'You' : m.name}
-              value={m.presence === Presence.Resting ? 'Resting' : 'Here'}
-            />
-          ))
-        ) : (
+        <HiddenRow />
+        {here.map(({ member: m, look }) => (
+          <Row
+            key={m.userId}
+            icon={
+              <FlockBadge look={look} faint={m.presence === Presence.Resting} />
+            }
+            title={m.you ? 'You' : m.name}
+            value={m.presence === Presence.Resting ? 'Resting' : 'Here'}
+          />
+        ))}
+        {here.length || ternary.flyPrivately ? null : (
           <Row title='Nobody yet today' sub='Whoever shows up will fly here' />
         )}
       </Group>

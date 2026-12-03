@@ -1,5 +1,6 @@
 import React from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
+import { AppState, type AppStateStatus } from 'react-native';
 
 import { ToastProvider } from '@shared/state/ToastContext';
 import { createMemoryBackend } from '@/BackendContext';
@@ -65,6 +66,23 @@ describe('TernaryContext', () => {
       expect(result.current.settings.settings.seenFish).toEqual(['f1']),
     );
     expect(result.current.ternary.unseenFish).toEqual([]);
+  });
+
+  it('brings in who showed up meanwhile when Tern comes back to the front', async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const repo = createMemoryTernaryRepository(sampleTernary(today));
+    const mine = jest.spyOn(repo, 'mine');
+    const listeners: ((state: AppStateStatus) => void)[] = [];
+    jest.spyOn(AppState, 'addEventListener').mockImplementation((_, fn) => {
+      listeners.push(fn as (state: AppStateStatus) => void);
+      return { remove: jest.fn() };
+    });
+    const { result } = setup(repo);
+    await waitFor(() => expect(result.current.ternary.ternary).not.toBeNull());
+    const before = mine.mock.calls.length;
+    await act(async () => listeners.forEach((fn) => fn('active')));
+    expect(mine.mock.calls.length).toBeGreaterThan(before);
+    jest.restoreAllMocks();
   });
 
   it('remembers who you brought a fish to today', async () => {
@@ -145,6 +163,51 @@ describe('TernaryContext', () => {
     });
     expect(changed).toBe(true);
     expect(you()).toBe(7);
+  });
+
+  it('shows a privacy change before the server answers, and undoes it if saving fails', async () => {
+    let answer: (ok: boolean) => void = () => {};
+    const memory = createMemoryTernaryRepository(sampleTernary('2026-11-10'));
+    const repo: TernaryRepository = {
+      ...memory,
+      setPrivacy: (p) =>
+        new Promise((resolve, reject) => {
+          answer = (ok) =>
+            ok
+              ? memory.setPrivacy(p).then(resolve)
+              : reject(new Error('offline'));
+        }),
+    };
+    const { result } = setup(repo);
+    await waitFor(() => expect(result.current.ternary.ternary).not.toBeNull());
+    const flyingPrivately = () => result.current.ternary.ternary?.flyPrivately;
+
+    let saving: Promise<void> = Promise.resolve();
+    act(() => {
+      saving = result.current.ternary.setPrivacy({
+        flyPrivately: true,
+        shareResting: false,
+      });
+    });
+    expect(flyingPrivately()).toBe(true);
+    await act(async () => {
+      answer(true);
+      await saving;
+    });
+    expect(flyingPrivately()).toBe(true);
+
+    act(() => {
+      saving = result.current.ternary.setPrivacy({
+        flyPrivately: false,
+        shareResting: false,
+      });
+    });
+    expect(flyingPrivately()).toBe(false);
+    await act(async () => {
+      answer(false);
+      await saving.catch(() => {});
+    });
+    expect(flyingPrivately()).toBe(true);
   });
 
   it('only remembers the stop on the first look, paying nothing', async () => {

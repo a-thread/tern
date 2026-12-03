@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import type { HostInstance } from 'react-native';
+import { Dimensions, type HostInstance } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
 import { useToast } from '@shared/state/ToastContext';
@@ -7,23 +7,27 @@ import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { useWaterSplash } from '@shared/components/WaterSplashLayer/WaterSplashLayer';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import type { Point } from '../components/LeapingFish/LeapingFish';
+import { launchPoint } from '../components/LeapingFish/models/launchPoint';
 
 type Friend = { userId: string; name: string };
 export type Leap = Friend & { from: Point; to: Point };
 
-const centerIn = (
+/** The fish's way, in the room's coordinates: from below the screen to the badge's centre. */
+const leapInto = (
   room: HostInstance,
-  node: HostInstance,
-  done: (p: Point) => void,
+  badge: HostInstance,
+  done: (from: Point, to: Point) => void,
 ) =>
-  room.measureInWindow((rx, ry) =>
-    node.measureInWindow((x, y, w, h) =>
-      done({ x: x - rx + w / 2, y: y - ry + h / 2 }),
-    ),
+  room.measureInWindow((rx, ry, rw) =>
+    badge.measureInWindow((x, y, w, h) => {
+      const to = { x: x - rx + w / 2, y: y - ry + h / 2 };
+      const screen = Dimensions.get('window').height;
+      done(launchPoint(to, { top: ry, width: rw }, screen), to);
+    }),
   );
 
 /**
- * Bringing a fish: once the server has it, the fish leaps from `launch` to the friend's badge,
+ * Bringing a fish: once the server has it, the fish leaps up from below the screen to the friend's badge,
  * which hops and splashes as it lands, with a "done" tap and a toast. Reduce Motion keeps the
  * tap and the toast.
  */
@@ -33,7 +37,6 @@ export function useBringFish() {
   const still = useReduceMotion();
   const splash = useWaterSplash();
   const room = useRef<HostInstance>(null);
-  const launch = useRef<HostInstance>(null);
   const badges = useRef(new Map<string, HostInstance>());
   const [busy, setBusy] = useState(false);
   const [leap, setLeap] = useState<Leap | null>(null);
@@ -76,17 +79,13 @@ export function useBringFish() {
     }
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     const r = room.current;
-    const from = launch.current;
     const badge = badges.current.get(friend.userId);
-    if (still || !r || !from || !badge) return land(friend);
-    centerIn(r, from, (a) =>
-      centerIn(r, badge, (b) => setLeap({ ...friend, from: a, to: b })),
-    );
+    if (still || !r || !badge) return land(friend);
+    leapInto(r, badge, (from, to) => setLeap({ ...friend, from, to }));
   };
 
   return {
     room,
-    launch,
     badgeRef,
     busy: busy || !!leap,
     leap,

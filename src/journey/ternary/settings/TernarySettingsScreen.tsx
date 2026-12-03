@@ -131,7 +131,7 @@ export default function TernarySettingsScreen() {
         />
         <ToggleRow
           title='Fly privately'
-          sub='You still carry the shared bird, but you’re never drawn in the flock'
+          sub='Friends never see you on the map or in Flying today. Your days still carry the shared bird'
           on={ternary.flyPrivately}
           onToggle={(v) => change({ flyPrivately: v })}
         />

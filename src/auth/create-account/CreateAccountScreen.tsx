@@ -19,7 +19,7 @@ import {
   cleanInviteCode,
   TernaryRules,
 } from '../../domain/ternary/models/ternary';
-import { rememberJoin } from '../../navigation/pendingJoin';
+import { keptJoin, rememberJoin } from '../../navigation/pendingJoin';
 
 export default function CreateAccountScreen({
   onCreated,
@@ -34,8 +34,9 @@ export default function CreateAccountScreen({
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   // A friend's invite: kept through signing in, so Join opens with it once they're in.
-  const [showInvite, setShowInvite] = useState(false);
-  const [invite, setInvite] = useState('');
+  // Arriving from a join link, its code is already filled in.
+  const [invite, setInvite] = useState(() => keptJoin() ?? '');
+  const [showInvite, setShowInvite] = useState(() => Boolean(invite));
   const inviteCode = cleanInviteCode(invite);
   const inviteOk =
     !invite.trim() || inviteCode.length === TernaryRules.INVITE_LENGTH;

@@ -1,4 +1,4 @@
-import { LEAP_INPUT, leapPath } from './leapPath';
+import { arcFor, LEAP_INPUT, leapPath } from './leapPath';
 
 describe('leapPath', () => {
   it('starts at the launch, ends on the friend and bows above both', () => {
@@ -9,6 +9,12 @@ describe('leapPath', () => {
     expect(xs[last]).toBeCloseTo(80);
     expect(ys[last]).toBeCloseTo(-120);
     expect(Math.min(...ys)).toBeLessThan(-120);
+  });
+
+  it('still dives into the end when it climbs from far below', () => {
+    const dy = -700;
+    const { turns } = leapPath(120, dy, arcFor(dy));
+    expect(parseFloat(turns[turns.length - 1])).toBeGreaterThan(0);
   });
 
   it('noses up as it leaves and down as it lands, whichever way it travels', () => {

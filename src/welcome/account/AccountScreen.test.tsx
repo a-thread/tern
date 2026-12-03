@@ -13,6 +13,7 @@ import { BackendProvider, createMemoryBackend } from '../../BackendContext';
 import { AppProviders } from '../../AppProviders';
 import { ToastProvider } from '@shared/state/ToastContext';
 import RootNavigator from '../../navigation/RootNavigator';
+import { Onboarding } from '../../domain/settings/models/onboarding';
 
 jest.mock('../../domain/settings/reminders', () => ({
   SyncResult: { Ok: 'ok', Denied: 'denied' },
@@ -23,7 +24,10 @@ jest.mock('@shared/hooks/useReduceMotion', () => ({
   useReduceMotion: () => true,
 }));
 // Accounts exist in this build, and nobody is signed in.
-const mockAuth = { session: null, openSignIn: jest.fn() };
+const mockAuth: { session: object | null; openSignIn: jest.Mock } = {
+  session: null,
+  openSignIn: jest.fn(),
+};
 jest.mock('../../domain/auth/AuthContext', () => ({
   useAuth: () => mockAuth,
 }));
@@ -68,7 +72,10 @@ async function toAccount() {
   await press('Next'); // macro targets
 }
 
-beforeEach(() => mockAuth.openSignIn.mockClear());
+beforeEach(() => {
+  mockAuth.openSignIn.mockClear();
+  mockAuth.session = null;
+});
 
 describe('account invitation', () => {
   it('comes just before reminders, and "Keep on this phone" settles it', async () => {
@@ -106,5 +113,33 @@ describe('account invitation', () => {
     await toAccount();
     expect(await screen.findByText('A nudge now and then?')).toBeTruthy();
     expect(screen.queryByText('Keep your data safe')).toBeNull();
+  });
+
+  it('ends once signed in, so signing in partway through lands on Today', async () => {
+    // Signing in swaps in the account's data, which opens the app afresh, signed in.
+    mockAuth.session = { user: { id: 'me' } };
+    const backend = createMemoryBackend();
+    render(
+      <SafeAreaProvider initialMetrics={metrics}>
+        <ToastProvider>
+          <BackendProvider backend={backend}>
+            <AppProviders>
+              <NavigationContainer>
+                <RootNavigator />
+              </NavigationContainer>
+            </AppProviders>
+          </BackendProvider>
+        </ToastProvider>
+      </SafeAreaProvider>,
+    );
+    await waitFor(async () =>
+      expect((await backend.settings.load())?.onboarding).toMatchObject({
+        wizardDone: true,
+        // No tips or getting-started card for someone who already has an account.
+        tipsSeen: Onboarding.DONE.tipsSeen,
+        checklistHidden: true,
+      }),
+    );
+    expect(screen.queryByText('Progress answers to your pace')).toBeNull();
   });
 });

@@ -6,6 +6,7 @@ import React, {
   useState,
 } from 'react';
 
+import { AppState } from 'react-native';
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useLoader } from '@shared/hooks/useLoader';
 import { useDayKey } from '@shared/hooks/useDayKey';
@@ -98,6 +99,15 @@ export function TernaryProvider({
     setTernary,
     'Could not load your ternary',
   );
+
+  // Friends show up through the day: coming back to Tern brings in who's here now.
+  useEffect(() => {
+    if (!repo) return;
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') reload();
+    });
+    return () => sub.remove();
+  }, [repo, reload]);
 
   const hidden = settings.hideTernary;
   const total = ternary?.total;
@@ -194,9 +204,16 @@ export function TernaryProvider({
         await need().leave();
         if (hidden) updateSettings({ hideTernary: false });
       }),
-      setPrivacy: then((p: { flyPrivately: boolean; shareResting: boolean }) =>
-        need().setPrivacy(p),
-      ),
+      // Shown at once, so the switch and your row don't wait on the server; a failed save
+      // reloads what the server has.
+      setPrivacy: async (p) => {
+        setTernary((t) => (t ? { ...t, ...p } : t));
+        try {
+          await need().setPrivacy(p);
+        } finally {
+          await reload();
+        }
+      },
       bringFish: then((to: string) => need().bringFish(to, today)),
       unseenFish: unseen,
       markFishSeen,
