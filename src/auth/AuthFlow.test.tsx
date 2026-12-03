@@ -44,6 +44,51 @@ beforeEach(() => {
   mockAuth.closeSignIn.mockClear();
 });
 
+describe('the email typed while signing in', () => {
+  beforeEach(() => {
+    mockAuth.startOnSignUp = false;
+    mockAuth.sendPasswordReset.mockReset();
+  });
+
+  it('follows to Forgot password and back', async () => {
+    app();
+    fireEvent.changeText(
+      await screen.findByLabelText('Email address'),
+      'maya@demo.com',
+    );
+    fireEvent.press(screen.getByText('Forgot password?'));
+    expect(screen.getByText('Forgot your password?')).toBeTruthy();
+    expect(screen.getByLabelText('Email address').props.value).toBe(
+      'maya@demo.com',
+    );
+    fireEvent.press(screen.getByText('Back to sign in'));
+    expect(screen.getByLabelText('Email address').props.value).toBe(
+      'maya@demo.com',
+    );
+  });
+
+  it('shows only the error when a resend fails, not the last "check your email"', async () => {
+    mockAuth.sendPasswordReset
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('email rate limit exceeded'));
+    app();
+    fireEvent.changeText(
+      await screen.findByLabelText('Email address'),
+      'maya@demo.com',
+    );
+    fireEvent.press(screen.getByText('Forgot password?'));
+    await act(async () => fireEvent.press(screen.getByText('Send reset link')));
+    expect(
+      screen.getByText('Check your email for a password reset link.'),
+    ).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByText('Send reset link')));
+    expect(screen.getByText('email rate limit exceeded')).toBeTruthy();
+    expect(
+      screen.queryByText('Check your email for a password reset link.'),
+    ).toBeNull();
+  });
+});
+
 describe('AuthFlow and Tern Plus', () => {
   it('puts the paywall in front of making an account', async () => {
     app();

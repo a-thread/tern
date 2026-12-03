@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -16,10 +16,23 @@ const metrics = {
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
+// AuthFlow holds the email in the app; this stands in for it.
+function Screen() {
+  const [email, setEmail] = useState('');
+  return (
+    <CreateAccountScreen
+      email={email}
+      onEmailChange={setEmail}
+      onCreated={jest.fn()}
+      onBack={jest.fn()}
+    />
+  );
+}
+
 function fillIn() {
   render(
     <SafeAreaProvider initialMetrics={metrics}>
-      <CreateAccountScreen onCreated={jest.fn()} onBack={jest.fn()} />
+      <Screen />
     </SafeAreaProvider>,
   );
   fireEvent.changeText(screen.getByLabelText('First name'), 'Rudy');

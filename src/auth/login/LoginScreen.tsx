@@ -11,16 +11,19 @@ import { useSubmit } from '../hooks/useSubmit';
 import { isValidEmail, isValidPassword } from '../../domain/auth/validation';
 
 export default function LoginScreen({
+  email,
+  onEmailChange,
   infoMessage,
   onForgotPassword,
   onCreateAccount,
 }: {
+  email: string;
+  onEmailChange: (email: string) => void;
   infoMessage?: string;
   onForgotPassword: () => void;
   onCreateAccount: () => void;
 }) {
   const auth = useAuth()!;
-  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { busy, error, run } = useSubmit('Incorrect email or password');
 
@@ -46,7 +49,7 @@ export default function LoginScreen({
         kind='email'
         autoComplete='email'
         value={email}
-        onChangeText={setEmail}
+        onChangeText={onEmailChange}
         invalid={!isValidEmail(email)}
         errorMessage='Enter a valid email address'
       />
