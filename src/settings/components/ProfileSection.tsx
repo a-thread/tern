@@ -64,7 +64,8 @@ function SignedInCard() {
   const [name, setName] = useState(settings.firstName);
   useEffect(() => setName(settings.firstName), [settings.firstName]);
   const saveName = () => {
-    const trimmed = name.trim();
+    // Left empty, the name goes back to what it was.
+    const trimmed = name.trim() || settings.firstName;
     setName(trimmed);
     if (trimmed !== settings.firstName) updateSettings({ firstName: trimmed });
   };

@@ -15,6 +15,11 @@ import {
 } from './settings.repository';
 import { Onboarding } from './models/onboarding';
 
+let mockSession: object | null = null;
+jest.mock('../auth/AuthContext', () => ({
+  useAuth: () => (mockSession ? { session: mockSession } : null),
+}));
+
 /** Settings as loaded over `defaults`, from `saved` (null: never saved). */
 async function loadWith(
   defaults: AppSettings,
@@ -31,6 +36,37 @@ async function loadWith(
   await waitFor(() => expect(result.current.ready).toBe(true));
   return result.current.settings;
 }
+
+describe('a missing name', () => {
+  const nameWith = async (ownedByAccount: boolean) => {
+    const repo = createMemorySettingsRepository();
+    await repo.save({ ...initialSettings, firstName: '' });
+    const { result } = renderHook(() => useSettings(), {
+      wrapper: ({ children }: { children: React.ReactNode }) => (
+        <SettingsProvider repo={repo} ownedByAccount={ownedByAccount}>
+          {children}
+        </SettingsProvider>
+      ),
+    });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    return (await repo.load())?.firstName;
+  };
+
+  beforeEach(() => {
+    mockSession = { user: { user_metadata: { first_name: 'Maya' } } };
+  });
+  afterEach(() => {
+    mockSession = null;
+  });
+
+  it("is filled in from sign-up on an account's settings", async () => {
+    expect(await nameWith(true)).toBe('Maya');
+  });
+
+  it("is left alone on the phone's own, which someone else may use", async () => {
+    expect(await nameWith(false)).toBe('');
+  });
+});
 
 describe('defaults on the phone, with no account', () => {
   it('start with movement (60 minutes), macros, water and mood on, and calories and weight off', async () => {

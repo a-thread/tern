@@ -1,6 +1,6 @@
 import type { InitialState, NavigationState } from '@react-navigation/native';
 
-/** Sign-in remounts the app, so this returns it to Settings. Memory only: launches start on Today. */
+/** Renewing Plus or restoring a backup remounts the app, so this returns it where it was. Launches and sign-ins start on Today. */
 let last: NavigationState | undefined;
 
 export function rememberNavigation(state: NavigationState | undefined) {

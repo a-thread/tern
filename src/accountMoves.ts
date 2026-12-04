@@ -17,14 +17,6 @@ const isEmpty = (copy: TernExport) =>
   copy.settings === null &&
   TernExportLists.ALL.every((list) => copy[list].length === 0);
 
-/** Settings saved before setup existed have no `onboarding`, and count as finished. */
-const setupFinished = async (phone: DataRepository) => {
-  const settings = (await phone.exportAll()).settings as {
-    onboarding?: { wizardDone?: unknown };
-  } | null;
-  return settings?.onboarding?.wizardDone !== false;
-};
-
 /**
  * Makes the phone's database this account's log, synced. Returns how many entries were queued
  * to send, or null when the phone's own log has to stay put until Plus is confirmed.
@@ -52,9 +44,8 @@ export async function joinAccount(
     await account.deleteAll();
     queued = await engine.start(userId, true);
   } else if (moveIn) {
-    // The phone's own log moves in. Settings from a setup left halfway (signing in from it)
-    // would replace the account's, name included.
-    queued = await engine.start(userId, true, await setupFinished(phone));
+    // The phone's own log moves in. Its settings wait for the account's, which win.
+    queued = await engine.start(userId, true, false);
   } else if (isEmpty(await phone.exportAll())) {
     await engine.start(userId, false);
   } else {

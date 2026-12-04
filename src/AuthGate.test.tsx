@@ -1,7 +1,18 @@
+import type { NavigationState } from '@react-navigation/native';
+import {
+  lastNavigation,
+  rememberNavigation,
+} from './navigation/navigationMemory';
 import React, { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, Text } from 'react-native';
 import { FullWindowOverlay } from 'react-native-screens';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import type { LocalDb } from '@shared/backend/localDb';
@@ -241,6 +252,28 @@ describe('AuthGate without an account', () => {
     await act(async () => fireEvent.press(screen.getByText('Erase')));
     expect(await screen.findByText('0 rest days')).toBeTruthy();
     expect(mounts).toBe(2);
+  });
+});
+
+describe('signing in', () => {
+  const inSettings = { index: 1 } as unknown as NavigationState;
+  afterEach(() => rememberNavigation(undefined));
+
+  it('starts on Today, not back in Settings; a refreshed session keeps the place', async () => {
+    mockPlus = createMemorySubscriptionRepository(PLUS);
+    const ui = render(app());
+    await screen.findByText('0 rest days');
+    rememberNavigation(inSettings);
+
+    mockAuth.session = { user: { id: 'me', email: 'me@example.com' } };
+    ui.rerender(app());
+    await waitFor(async () => expect(await syncsWith()).toBe('me'));
+    expect(lastNavigation()).toBeUndefined();
+
+    rememberNavigation(inSettings);
+    mockAuth.session = { user: { id: 'me', email: 'me@example.com' } };
+    ui.rerender(app());
+    expect(lastNavigation()).toBe(inSettings);
   });
 });
 
