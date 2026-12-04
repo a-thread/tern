@@ -3,7 +3,8 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import LoadingBird from '@shared/components/LoadingBird/LoadingBird';
 import { SheetNav } from '@shared/components/ui';
 import { useLoggedFoods } from '../hooks/useLoggedFoods';
@@ -14,6 +15,8 @@ type Props = NativeStackScreenProps<LogFoodStackParamList, 'RecentMeal'>;
 
 /** A meal you've already logged: what was in it, and one tap to log it again. */
 export default function RecentMealScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { meal: initialMeal, recentId } = route.params;
   const insets = useSafeAreaInsets();
   const { meals, loaded } = useLoggedFoods();
@@ -87,27 +90,29 @@ export default function RecentMealScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  head: { paddingVertical: space.md },
-  name: {
-    fontFamily: font.display,
-    fontSize: 24,
-    color: colors.ink,
-    letterSpacing: -0.2,
-  },
-  sub: { ...typography.meta, marginTop: 4 },
-  note: {
-    fontFamily: font.body,
-    fontSize: 12,
-    color: colors.ink2,
-    textAlign: 'center',
-    paddingTop: space.lg,
-  },
-  gone: {
-    fontFamily: font.body,
-    fontSize: 13.5,
-    color: colors.ink2,
-    textAlign: 'center',
-    padding: space.xl,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    head: { paddingVertical: space.md },
+    name: {
+      fontFamily: font.display,
+      fontSize: 24,
+      color: colors.ink,
+      letterSpacing: -0.2,
+    },
+    sub: { ...typography.meta, marginTop: 4 },
+    note: {
+      fontFamily: font.body,
+      fontSize: 12,
+      color: colors.ink2,
+      textAlign: 'center',
+      paddingTop: space.lg,
+    },
+    gone: {
+      fontFamily: font.body,
+      fontSize: 13.5,
+      color: colors.ink2,
+      textAlign: 'center',
+      padding: space.xl,
+    },
+  }),
+);

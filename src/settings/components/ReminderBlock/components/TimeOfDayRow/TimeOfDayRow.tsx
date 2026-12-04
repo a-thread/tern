@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, font } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { SegmentedControl, Stepper } from '@shared/components/ui';
 import { SettingsSubRow } from '@/settings/components/SettingsSubRow/SettingsSubRow';
 import {
@@ -33,6 +34,7 @@ export default function TimeOfDayRow({
   /** Indent under a reminder's toggle (default). */
   nested?: boolean;
 }) {
+  const s = useStyles();
   const { hour, minute, meridiem } = clockParts(minutes);
   // What's being typed: saved once the field is left, so "12" isn't saved as 1 and then 12.
   // The ref holds it too, so leaving the field (blur and submit both fire) saves it once.
@@ -101,8 +103,10 @@ export default function TimeOfDayRow({
   );
 }
 
-const s = StyleSheet.create({
-  controls: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  colon: { fontFamily: font.semibold, fontSize: 13, color: colors.ink2 },
-  meridiem: { width: 84, marginLeft: 4 },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    controls: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+    colon: { fontFamily: font.semibold, fontSize: 13, color: colors.ink2 },
+    meridiem: { width: 84, marginLeft: 4 },
+  }),
+);

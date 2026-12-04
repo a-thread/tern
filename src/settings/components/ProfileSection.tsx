@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-import { colors, font, typography } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Chevron, Group } from '@shared/components/ui';
 import { useAuth } from '../../domain/auth/AuthContext';
 import { AccountLimits } from '../../domain/auth/validation';
@@ -21,6 +22,8 @@ export function ProfileSection() {
 }
 
 function PhoneOnlyCard({ onPress }: { onPress: () => void }) {
+  const { colors, typography } = useTheme();
+  const s = useStyles();
   return (
     <Group style={{ marginTop: 4 }}>
       <Pressable
@@ -49,6 +52,8 @@ function PhoneOnlyCard({ onPress }: { onPress: () => void }) {
 
 /** Signed in, or the sample data (no accounts at all), which keeps the plain name field. */
 function SignedInCard() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { settings, updateSettings } = useSettings();
   const auth = useAuth();
   const lapsed = usePlusLapsed();
@@ -126,24 +131,26 @@ function SignedInCard() {
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 11,
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-  },
-  avatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: colors.water,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: { fontFamily: font.semibold, fontSize: 15, color: '#EAF2F4' },
-  nameInput: { ...typography.rowTitle, padding: 0 },
-  sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
-  link: { fontFamily: font.semibold, color: colors.water },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 11,
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+    },
+    avatar: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      backgroundColor: colors.waterFill,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    avatarText: { fontFamily: font.semibold, fontSize: 15, color: '#EAF2F4' },
+    nameInput: { ...typography.rowTitle, padding: 0 },
+    sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
+    link: { fontFamily: font.semibold, color: colors.water },
+  }),
+);

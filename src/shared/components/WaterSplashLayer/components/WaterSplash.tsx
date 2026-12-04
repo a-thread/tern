@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
-import { colors } from '../../../theme';
+import type { ColorToken } from '@shared/theme/palette';
+import { themedStyles, useTheme } from '../../../theme/useTheme';
 
 /** How big a splash is: a drink gets a small one, the drink that reaches the goal a big one. */
 export class SplashSize {
@@ -20,8 +21,8 @@ export class SplashSize {
 const STEPS = 10;
 const DROP_W = 8;
 const DROP_H = 12;
-const DROP_COLORS = [colors.water, colors.waterMid, colors.waterMid];
-const SPRAY_COLORS = [colors.waterMid, colors.waterLight];
+const DROP_COLORS: ColorToken[] = ['water', 'waterMid', 'waterMid'];
+const SPRAY_COLORS: ColorToken[] = ['waterMid', 'waterLight'];
 
 /** A drop's flight, sampled at each step: where it is, which way it points and how stretched it is. */
 type Flight = {
@@ -30,7 +31,7 @@ type Flight = {
   turns: string[];
   stretch: number[];
 };
-type Drop = Flight & { size: number; color: string };
+type Drop = Flight & { size: number; color: ColorToken };
 type Bubble = { xs: number[]; ys: number[]; r: number; start: number };
 
 const between = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
@@ -110,6 +111,8 @@ export function WaterSplash({
   big: boolean;
   onDone: () => void;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const t = useRef(new Animated.Value(0)).current;
   const drops = useMemo(
     () => makeDrops(big ? SplashSize.BIG_DROPS : SplashSize.DROPS, big),
@@ -186,7 +189,7 @@ export function WaterSplash({
               borderRadius: d.size / 2,
               left: -d.size / 2,
               top: -d.size / 2,
-              backgroundColor: d.color,
+              backgroundColor: colors[d.color],
               opacity: fade,
               transform: [
                 { translateX: along(d.xs) },
@@ -271,7 +274,7 @@ export function WaterSplash({
           <Svg width={DROP_W} height={DROP_H} viewBox='0 0 8 12'>
             <Path
               d='M4 0C4 0 0 5.6 0 8a4 4 0 0 0 8 0C8 5.6 4 0 4 0Z'
-              fill={d.color}
+              fill={colors[d.color]}
               fillOpacity={0.9}
             />
             {/* A sliver of light down one side, the way a real drop catches it. */}
@@ -290,25 +293,27 @@ export function WaterSplash({
   );
 }
 
-const s = StyleSheet.create({
-  origin: { position: 'absolute', width: 0, height: 0 },
-  ripple: {
-    position: 'absolute',
-    left: -16,
-    top: -16,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 2,
-    borderColor: colors.waterMid,
-  },
-  drop: {
-    position: 'absolute',
-    left: -DROP_W / 2,
-    top: -DROP_H / 2,
-    width: DROP_W,
-    height: DROP_H,
-  },
-  spray: { position: 'absolute' },
-  bubble: { position: 'absolute' },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    origin: { position: 'absolute', width: 0, height: 0 },
+    ripple: {
+      position: 'absolute',
+      left: -16,
+      top: -16,
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      borderWidth: 2,
+      borderColor: colors.waterMid,
+    },
+    drop: {
+      position: 'absolute',
+      left: -DROP_W / 2,
+      top: -DROP_H / 2,
+      width: DROP_W,
+      height: DROP_H,
+    },
+    spray: { position: 'absolute' },
+    bubble: { position: 'absolute' },
+  }),
+);

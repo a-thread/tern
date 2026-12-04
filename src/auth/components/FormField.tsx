@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { colors, font, radius, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 
 /**
  * Text field that only shows its error once it has been touched (blurred),
@@ -28,6 +29,7 @@ export function FormField({
   errorMessage?: string;
   onSubmitEditing?: () => void;
 }) {
+  const s = useStyles();
   const [touched, setTouched] = useState(false);
   const showInvalid = touched && invalid;
   return (
@@ -55,29 +57,31 @@ export function FormField({
   );
 }
 
-const s = StyleSheet.create({
-  label: {
-    fontFamily: font.medium,
-    fontSize: 12.5,
-    color: colors.ink2,
-    marginBottom: 5,
-  },
-  input: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg - 1,
-    borderWidth: 1,
-    borderColor: 'transparent',
-    paddingHorizontal: space.md,
-    paddingVertical: 13,
-    fontFamily: font.body,
-    fontSize: 15,
-    color: colors.ink,
-  },
-  inputInvalid: { borderColor: colors.danger },
-  fieldError: {
-    fontFamily: font.body,
-    fontSize: 12,
-    color: colors.danger,
-    marginTop: 4,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    label: {
+      fontFamily: font.medium,
+      fontSize: 12.5,
+      color: colors.ink2,
+      marginBottom: 5,
+    },
+    input: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg - 1,
+      borderWidth: 1,
+      borderColor: 'transparent',
+      paddingHorizontal: space.md,
+      paddingVertical: 13,
+      fontFamily: font.body,
+      fontSize: 15,
+      color: colors.ink,
+    },
+    inputInvalid: { borderColor: colors.danger },
+    fieldError: {
+      fontFamily: font.body,
+      fontSize: 12,
+      color: colors.danger,
+      marginTop: 4,
+    },
+  }),
+);

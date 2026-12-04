@@ -21,7 +21,8 @@ import {
   PopupCard,
   popup,
 } from '@shared/components/PopupCard/PopupCard';
-import { colors, gradients } from '@shared/theme';
+import { gradients } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Milestone'>;
 
@@ -39,6 +40,7 @@ class Timing {
 
 /** Once per stop (`useMilestoneReward`). */
 export default function MilestoneScreen({ route }: Props) {
+  const { colors } = useTheme();
   const still = useReduceMotion();
   const { waypoints, events } = useWaypoints();
   const stop = latestMilestone(route.params.waypoints);

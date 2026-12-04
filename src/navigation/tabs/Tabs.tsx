@@ -1,6 +1,7 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import TernMark from '@shared/components/TernMark';
 import TodayScreen from '../../today/TodayScreen';
 import FoodScreen from '../../food/FoodScreen';
@@ -28,6 +29,7 @@ const Tab = createBottomTabNavigator<TabParamList>();
 
 // Primary Pages
 export default function Tabs() {
+  const { colors, typography } = useTheme();
   // The app draws edge-to-edge, so the bar must make room for the system
   // navigation area itself (a fixed height would sit under it).
   const insets = useSafeAreaInsets();
@@ -54,7 +56,7 @@ export default function Tabs() {
             tabBarActiveTintColor: colors.coral,
             tabBarInactiveTintColor: colors.ink3,
             tabBarStyle: {
-              backgroundColor: 'rgba(255,255,255,0.94)',
+              backgroundColor: colors.tabBar,
               borderTopColor: colors.border,
               height: TabBarLayout.CONTENT_HEIGHT + bottomPadding,
               paddingTop: 8,

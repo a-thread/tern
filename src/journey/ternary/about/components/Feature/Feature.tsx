@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
 /**
  * One thing you can do in a ternary: a small picture, a short title, and a line or two (or a
@@ -20,6 +21,8 @@ export function Feature({
   /** The card's first feature, with no space above it. */
   first?: boolean;
 }) {
+  const { typography } = useTheme();
+  const s = useStyles();
   return (
     <View style={[s.row, !first && s.gap]}>
       <View style={s.picture} importantForAccessibility='no-hide-descendants'>
@@ -37,11 +40,13 @@ export function Feature({
   );
 }
 
-const s = StyleSheet.create({
-  row: { flexDirection: 'row', gap: space.md },
-  gap: { marginTop: space.lg },
-  // Wide enough for the three-bird flock, so every title lines up.
-  picture: { width: 66, alignItems: 'center', paddingTop: 2 },
-  words: { flex: 1, gap: 2 },
-  text: { ...typography.meta, lineHeight: 19 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    row: { flexDirection: 'row', gap: space.md },
+    gap: { marginTop: space.lg },
+    // Wide enough for the three-bird flock, so every title lines up.
+    picture: { width: 66, alignItems: 'center', paddingTop: 2 },
+    words: { flex: 1, gap: 2 },
+    text: { ...typography.meta, lineHeight: 19 },
+  }),
+);

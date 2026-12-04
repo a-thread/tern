@@ -3,7 +3,8 @@ import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   Group,
   GroupLabel,
@@ -20,6 +21,8 @@ const MIN = StepGoal.MIN;
 const MAX = StepGoal.MAX;
 
 export default function StepGoalScreen() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { settings, updateSettings } = useSettings();
@@ -109,26 +112,28 @@ export default function StepGoalScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  suggestLink: {
-    fontFamily: font.semibold,
-    fontSize: 13,
-    color: colors.ink,
-    marginTop: space.sm,
-  },
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  historyText: { ...typography.meta, lineHeight: 19 },
-  bold: { fontFamily: font.semibold, color: colors.ink },
-  footNote: {
-    fontFamily: font.body,
-    fontSize: 11,
-    lineHeight: 17,
-    color: colors.ink3,
-    paddingHorizontal: space.sm,
-    paddingTop: space.md,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    suggestLink: {
+      fontFamily: font.semibold,
+      fontSize: 13,
+      color: colors.ink,
+      marginTop: space.sm,
+    },
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    historyText: { ...typography.meta, lineHeight: 19 },
+    bold: { fontFamily: font.semibold, color: colors.ink },
+    footNote: {
+      fontFamily: font.body,
+      fontSize: 11,
+      lineHeight: 17,
+      color: colors.ink3,
+      paddingHorizontal: space.sm,
+      paddingTop: space.md,
+    },
+  }),
+);

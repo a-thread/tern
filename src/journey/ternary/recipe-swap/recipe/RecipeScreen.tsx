@@ -2,7 +2,8 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
 import { useToast } from '@shared/state/ToastContext';
 import { confirm } from '@shared/utils/confirm';
@@ -36,6 +37,7 @@ type Props = NativeStackScreenProps<TernaryStackParamList, 'Recipe'>;
  * your way. A friend's recipe can be reported; nobody is told.
  */
 export default function RecipeScreen({ route }: Props) {
+  const s = useStyles();
   const { ternary, report, removeDish } = useTernary();
   const { meals, saveSharedMeal } = useSavedMeals();
   const { settings, updateSettings } = useSettings();
@@ -175,12 +177,14 @@ export default function RecipeScreen({ route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  from: { ...typography.label, marginTop: space.md },
-  name: {
-    ...typography.screenTitle,
-    marginTop: space.xs,
-    marginBottom: space.sm,
-  },
-  more: { marginTop: space.md },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    from: { ...typography.label, marginTop: space.md },
+    name: {
+      ...typography.screenTitle,
+      marginTop: space.xs,
+      marginBottom: space.sm,
+    },
+    more: { marginTop: space.md },
+  }),
+);

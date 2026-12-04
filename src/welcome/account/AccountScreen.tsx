@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
@@ -19,6 +20,8 @@ const WHAT_AN_ACCOUNT_DOES = [
 
 /** Shown once: "Keep on this phone" or having an account settles it. */
 export default function AccountScreen() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const wizard = useWizard(Step.Account);
   const auth = useAuth();
 
@@ -57,23 +60,25 @@ export default function AccountScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  // A white card, like the promises on the welcome screen.
-  list: {
-    gap: space.md,
-    marginTop: space.xl,
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.lg,
-  },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  badge: {
-    width: 34,
-    height: 34,
-    borderRadius: radius.md,
-    backgroundColor: colors.waterTint,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  text: { ...typography.rowTitle, flex: 1 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    // A white card, like the promises on the welcome screen.
+    list: {
+      gap: space.md,
+      marginTop: space.xl,
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.lg,
+    },
+    row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+    badge: {
+      width: 34,
+      height: 34,
+      borderRadius: radius.md,
+      backgroundColor: colors.waterTint,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    text: { ...typography.rowTitle, flex: 1 },
+  }),
+);

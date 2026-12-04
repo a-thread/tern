@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, radius, space, typography } from '../../theme';
+import { font, radius, space } from '../../theme';
+import { themedStyles } from '../../theme/useTheme';
 import { useSliderValue } from '../../hooks/useSliderValue';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { CalorieTarget } from '@/domain/food/models/calorieTarget';
@@ -9,6 +10,7 @@ import { rescaleMacros } from '@/domain/food/models/macroSplit';
 
 /** Macro grams move with it so the split holds. */
 export function CalorieTargetPicker() {
+  const s = useStyles();
   const { settings, updateSettings } = useSettings();
 
   const setCalories = (calorieTarget: number) =>
@@ -69,56 +71,58 @@ export function CalorieTargetPicker() {
   );
 }
 
-const s = StyleSheet.create({
-  display: { alignItems: 'center', paddingVertical: 18 },
-  num: {
-    fontFamily: font.displayMedium,
-    fontSize: 42,
-    color: colors.ink,
-    lineHeight: 46,
-  },
-  unit: {
-    fontFamily: font.body,
-    fontSize: 13,
-    color: colors.ink2,
-    marginTop: 4,
-  },
-  chips: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 8,
-    marginBottom: space.md,
-  },
-  chip: {
-    backgroundColor: colors.card,
-    borderRadius: radius.pill,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-  },
-  chipText: { fontFamily: font.medium, fontSize: 12.5, color: colors.ink2 },
-  slider: { height: 24, justifyContent: 'center', marginHorizontal: 6 },
-  sliderFill: {
-    position: 'absolute',
-    left: 0,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: colors.coral,
-  },
-  sliderKnob: {
-    position: 'absolute',
-    width: 22,
-    height: 22,
-    marginLeft: -11,
-    borderRadius: 11,
-    backgroundColor: '#fff',
-    borderWidth: 2.5,
-    borderColor: colors.coral,
-  },
-  sliderEnds: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 6,
-    marginTop: 4,
-  },
-  sliderEndText: typography.tick,
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    display: { alignItems: 'center', paddingVertical: 18 },
+    num: {
+      fontFamily: font.displayMedium,
+      fontSize: 42,
+      color: colors.ink,
+      lineHeight: 46,
+    },
+    unit: {
+      fontFamily: font.body,
+      fontSize: 13,
+      color: colors.ink2,
+      marginTop: 4,
+    },
+    chips: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: 8,
+      marginBottom: space.md,
+    },
+    chip: {
+      backgroundColor: colors.card,
+      borderRadius: radius.pill,
+      paddingHorizontal: 14,
+      paddingVertical: 6,
+    },
+    chipText: { fontFamily: font.medium, fontSize: 12.5, color: colors.ink2 },
+    slider: { height: 24, justifyContent: 'center', marginHorizontal: 6 },
+    sliderFill: {
+      position: 'absolute',
+      left: 0,
+      height: 5,
+      borderRadius: 3,
+      backgroundColor: colors.coralFill,
+    },
+    sliderKnob: {
+      position: 'absolute',
+      width: 22,
+      height: 22,
+      marginLeft: -11,
+      borderRadius: 11,
+      backgroundColor: '#fff',
+      borderWidth: 2.5,
+      borderColor: colors.coral,
+    },
+    sliderEnds: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingHorizontal: 6,
+      marginTop: 4,
+    },
+    sliderEndText: typography.tick,
+  }),
+);

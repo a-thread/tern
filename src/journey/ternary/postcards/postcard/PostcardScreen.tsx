@@ -9,7 +9,8 @@ import {
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, postcardColors, space, typography } from '@shared/theme';
+import { postcardColors, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { useTernary } from '@/domain/ternary/TernaryContext';
@@ -35,6 +36,8 @@ class Flip {
  * on. Tapping outside the card, or ✕, closes it.
  */
 export default function PostcardScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { ternary, ready } = useTernary();
   const still = useReduceMotion();
   const window = useWindowDimensions();
@@ -148,36 +151,38 @@ export default function PostcardScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: postcardColors.backdrop,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.lg,
-  },
-  face: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    backfaceVisibility: 'hidden',
-    shadowColor: colors.ink,
-    shadowOpacity: 0.35,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 12 },
-    elevation: 12,
-  },
-  hint: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  hintText: { ...typography.meta, color: colors.onDarkSoft },
-  close: {
-    position: 'absolute',
-    top: 56,
-    right: space.xl,
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: colors.chipOnDark,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    overlay: {
+      flex: 1,
+      backgroundColor: postcardColors.backdrop,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: space.lg,
+    },
+    face: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      backfaceVisibility: 'hidden',
+      shadowColor: colors.shadow,
+      shadowOpacity: 0.35,
+      shadowRadius: 20,
+      shadowOffset: { width: 0, height: 12 },
+      elevation: 12,
+    },
+    hint: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+    hintText: { ...typography.meta, color: colors.onDarkSoft },
+    close: {
+      position: 'absolute',
+      top: 56,
+      right: space.xl,
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      backgroundColor: colors.chipOnDark,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  }),
+);

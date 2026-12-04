@@ -7,7 +7,8 @@ import {
   View,
 } from 'react-native';
 
-import { colors, font, radius, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
 /** Coral primary action; disabled until the form is valid, and shows `busyLabel` while working. */
 export function SubmitButton({
@@ -23,6 +24,8 @@ export function SubmitButton({
   disabled: boolean;
   onPress: () => void;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const off = disabled || busy;
   return (
     <Pressable
@@ -44,14 +47,20 @@ export function SubmitButton({
   );
 }
 
-const s = StyleSheet.create({
-  button: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.lg - 1,
-    paddingVertical: 13,
-    alignItems: 'center',
-    marginTop: space.sm,
-  },
-  busyRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  buttonText: { fontFamily: font.bold, fontSize: 14.5, color: colors.onAction },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    button: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.lg - 1,
+      paddingVertical: 13,
+      alignItems: 'center',
+      marginTop: space.sm,
+    },
+    busyRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    buttonText: {
+      fontFamily: font.bold,
+      fontSize: 14.5,
+      color: colors.onAction,
+    },
+  }),
+);

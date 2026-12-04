@@ -2,7 +2,8 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BottomSheet } from '@shared/components/ui';
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { IntakeInfoKind, intakeInfoCopy } from './models/intakeInfoCopy';
 
 /** A short explainer for the calories and macros slides, as a sheet that slides up from the bottom. */
@@ -21,6 +22,7 @@ export function IntakeInfoSheet({
   /** Runs the sheet's action link, when its copy has one. */
   onAction?: () => void;
 }) {
+  const s = useStyles();
   const copy = intakeInfoCopy(kind, { proteinAsMinimum });
   return (
     <BottomSheet visible={visible} onClose={onClose}>
@@ -47,39 +49,41 @@ export function IntakeInfoSheet({
   );
 }
 
-const s = StyleSheet.create({
-  sheet: {
-    backgroundColor: colors.card,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: space.lg,
-  },
-  top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: space.sm,
-  },
-  title: typography.heading,
-  close: { fontFamily: font.body, fontSize: 24, color: colors.ink3 },
-  lead: {
-    fontFamily: font.medium,
-    fontSize: 13,
-    lineHeight: 19,
-    color: colors.ink,
-    marginBottom: space.xs,
-  },
-  point: {
-    fontFamily: font.body,
-    fontSize: 12.5,
-    lineHeight: 18,
-    color: colors.ink2,
-    marginTop: space.sm,
-  },
-  action: {
-    fontFamily: font.semibold,
-    fontSize: 13,
-    color: colors.coral,
-    marginTop: space.lg,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    sheet: {
+      backgroundColor: colors.card,
+      borderTopLeftRadius: 20,
+      borderTopRightRadius: 20,
+      padding: space.lg,
+    },
+    top: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: space.sm,
+    },
+    title: typography.heading,
+    close: { fontFamily: font.body, fontSize: 24, color: colors.ink3 },
+    lead: {
+      fontFamily: font.medium,
+      fontSize: 13,
+      lineHeight: 19,
+      color: colors.ink,
+      marginBottom: space.xs,
+    },
+    point: {
+      fontFamily: font.body,
+      fontSize: 12.5,
+      lineHeight: 18,
+      color: colors.ink2,
+      marginTop: space.sm,
+    },
+    action: {
+      fontFamily: font.semibold,
+      fontSize: 13,
+      color: colors.coral,
+      marginTop: space.lg,
+    },
+  }),
+);

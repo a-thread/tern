@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   planName,
   type PlanOption,
@@ -26,6 +27,8 @@ export function PlanChoice({
   description?: string;
   onChoose: () => void;
 }) {
+  const { typography } = useTheme();
+  const s = useStyles();
   const name = planName(option);
   const price = priceLabel(option);
   return (
@@ -55,42 +58,48 @@ export function PlanChoice({
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    backgroundColor: colors.card,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    paddingHorizontal: space.md,
-    paddingVertical: 14,
-    marginBottom: space.sm,
-  },
-  chosen: { borderColor: colors.coral },
-  dot: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    borderWidth: 1.5,
-    borderColor: colors.dove,
-  },
-  dotChosen: { borderColor: colors.coral, borderWidth: 5 },
-  body: { flex: 1, gap: space.xs },
-  description: { ...typography.small, lineHeight: 16 },
-  name: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: space.sm,
-  },
-  // Gold, the color for goal moments: coral stays the action.
-  badge: {
-    backgroundColor: colors.sunTint,
-    borderRadius: radius.pill,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-  },
-  badgeText: { fontFamily: font.semibold, fontSize: 11, color: colors.sunDeep },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.md,
+      backgroundColor: colors.card,
+      borderWidth: 1.5,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      paddingHorizontal: space.md,
+      paddingVertical: 14,
+      marginBottom: space.sm,
+    },
+    chosen: { borderColor: colors.coral },
+    dot: {
+      width: 16,
+      height: 16,
+      borderRadius: 8,
+      borderWidth: 1.5,
+      borderColor: colors.dove,
+    },
+    dotChosen: { borderColor: colors.coral, borderWidth: 5 },
+    body: { flex: 1, gap: space.xs },
+    description: { ...typography.small, lineHeight: 16 },
+    name: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: space.sm,
+    },
+    // Gold, the color for goal moments: coral stays the action.
+    badge: {
+      backgroundColor: colors.sunTint,
+      borderRadius: radius.pill,
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+    },
+    badgeText: {
+      fontFamily: font.semibold,
+      fontSize: 11,
+      color: colors.sunDeep,
+    },
+  }),
+);

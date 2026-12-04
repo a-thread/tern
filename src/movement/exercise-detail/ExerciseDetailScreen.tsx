@@ -3,7 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { PushHeader, SegmentedControl, Stepper } from '@shared/components/ui';
 import { useUnits } from '../../domain/settings/hooks/useUnits';
 import { useMovement } from '../../domain/movement/MovementContext';
@@ -50,6 +51,8 @@ const GUIDE: { effort: Effort; text: string }[] = [
 
 /** With `entryId`, edits that entry. */
 export default function ExerciseDetailScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const { activity, day, entryId } = route.params;
   const info = ACTIVITY_INFO[activity];
@@ -204,70 +207,72 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: space.lg,
-    paddingVertical: 16,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
-  },
-  name: { fontFamily: font.medium, fontSize: 16, color: colors.ink },
-  rowTitle: { fontFamily: font.body, fontSize: 15, color: colors.ink },
-  value: { fontFamily: font.bold, fontSize: 16, color: colors.ink },
-  sub: {
-    fontFamily: font.body,
-    fontSize: 11.5,
-    color: colors.ink3,
-    marginTop: 2,
-  },
-  block: {
-    paddingHorizontal: space.lg,
-    paddingVertical: 16,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
-  },
-  label: {
-    fontFamily: font.semibold,
-    fontSize: 11,
-    letterSpacing: 0.4,
-    textTransform: 'uppercase',
-    color: colors.ink2,
-    marginBottom: 8,
-  },
-  note: {
-    fontFamily: font.body,
-    fontSize: 12,
-    color: colors.ink2,
-    paddingHorizontal: space.lg,
-    paddingTop: space.md,
-  },
-  guide: { paddingHorizontal: space.lg, paddingTop: space.lg, gap: 6 },
-  guideTitle: { fontFamily: font.semibold, fontSize: 13, color: colors.ink },
-  guideLine: {
-    fontFamily: font.body,
-    fontSize: 12.5,
-    lineHeight: 18,
-    color: colors.ink2,
-  },
-  guideLabel: { fontFamily: font.semibold, color: colors.ink },
-  footer: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingHorizontal: space.lg,
-    paddingTop: space.sm,
-    paddingBottom: space.md,
-    backgroundColor: colors.paper,
-  },
-  save: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.md,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  saveText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: space.lg,
+      paddingVertical: 16,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    name: { fontFamily: font.medium, fontSize: 16, color: colors.ink },
+    rowTitle: { fontFamily: font.body, fontSize: 15, color: colors.ink },
+    value: { fontFamily: font.bold, fontSize: 16, color: colors.ink },
+    sub: {
+      fontFamily: font.body,
+      fontSize: 11.5,
+      color: colors.ink3,
+      marginTop: 2,
+    },
+    block: {
+      paddingHorizontal: space.lg,
+      paddingVertical: 16,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    label: {
+      fontFamily: font.semibold,
+      fontSize: 11,
+      letterSpacing: 0.4,
+      textTransform: 'uppercase',
+      color: colors.ink2,
+      marginBottom: 8,
+    },
+    note: {
+      fontFamily: font.body,
+      fontSize: 12,
+      color: colors.ink2,
+      paddingHorizontal: space.lg,
+      paddingTop: space.md,
+    },
+    guide: { paddingHorizontal: space.lg, paddingTop: space.lg, gap: 6 },
+    guideTitle: { fontFamily: font.semibold, fontSize: 13, color: colors.ink },
+    guideLine: {
+      fontFamily: font.body,
+      fontSize: 12.5,
+      lineHeight: 18,
+      color: colors.ink2,
+    },
+    guideLabel: { fontFamily: font.semibold, color: colors.ink },
+    footer: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 0,
+      paddingHorizontal: space.lg,
+      paddingTop: space.sm,
+      paddingBottom: space.md,
+      backgroundColor: colors.paper,
+    },
+    save: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.md,
+      paddingVertical: 14,
+      alignItems: 'center',
+    },
+    saveText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
+  }),
+);

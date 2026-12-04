@@ -15,7 +15,8 @@ import {
   popup,
 } from '@shared/components/PopupCard/PopupCard';
 import { formatShortDate } from '@shared/utils/date';
-import { gradients, radius, space, typography } from '@shared/theme';
+import { gradients, radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
 import type { RootStackParamList } from '../../navigation/types';
 import { useWaypoints } from '../../domain/waypoints/WaypointsContext';
@@ -34,6 +35,7 @@ const PHOTO_RATIO = 0.62;
 
 /** Still, unlike the card that celebrates reaching it. */
 export default function DestinationScreen({ navigation, route }: Props) {
+  const s = useStyles();
   const toast = useToast();
   const { waypoints, events, ready } = useWaypoints();
   const stop = milestonesFor(waypoints, events).find(
@@ -110,25 +112,27 @@ export default function DestinationScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  // Starts below the card's ✕, so the close button never sits on the photo.
-  photoWrap: {
-    alignSelf: 'stretch',
-    marginTop: space.lg,
-    marginBottom: space.xs,
-  },
-  // A fixed size, edge to edge inside the card. A percentage width lets Android fall back to
-  // the picture's own pixel size, which drew it far bigger than the card.
-  photo: {
-    width: CARD_INNER_WIDTH,
-    height: CARD_INNER_WIDTH * PHOTO_RATIO,
-    borderRadius: radius.md,
-  },
-  credit: {
-    ...typography.small,
-    color: popup.soft.color,
-    marginTop: space.xs,
-    textAlign: 'right',
-  },
-  fact: { lineHeight: 18, paddingVertical: 3 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    // Starts below the card's ✕, so the close button never sits on the photo.
+    photoWrap: {
+      alignSelf: 'stretch',
+      marginTop: space.lg,
+      marginBottom: space.xs,
+    },
+    // A fixed size, edge to edge inside the card. A percentage width lets Android fall back to
+    // the picture's own pixel size, which drew it far bigger than the card.
+    photo: {
+      width: CARD_INNER_WIDTH,
+      height: CARD_INNER_WIDTH * PHOTO_RATIO,
+      borderRadius: radius.md,
+    },
+    credit: {
+      ...typography.small,
+      color: popup.soft.color,
+      marginTop: space.xs,
+      textAlign: 'right',
+    },
+    fact: { lineHeight: 18, paddingVertical: 3 },
+  }),
+);

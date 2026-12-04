@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, font, radius } from '@shared/theme';
+import { font, radius } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, IconBadge, Row, Icon } from '@shared/components/ui';
 import { useUnits } from '../../domain/settings/hooks/useUnits';
 import { formatMinutes } from '../../domain/settings/models/reminderPlan';
@@ -13,6 +14,8 @@ import { useRootNavigation } from '../../navigation/useAppNavigation';
 
 /** Earlier than yesterday has nothing open. Hidden when empty. */
 export function LeftToDoList() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const navigation = useRootNavigation();
   const { openItems, lastWeight, isToday } = useDayItems();
   const { formatWeight } = useUnits();
@@ -109,12 +112,14 @@ export function LeftToDoList() {
   );
 }
 
-const s = StyleSheet.create({
-  markText: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
-  addBtn: {
-    backgroundColor: colors.coralTint,
-    borderRadius: radius.md,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    markText: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
+    addBtn: {
+      backgroundColor: colors.coralTint,
+      borderRadius: radius.md,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+  }),
+);

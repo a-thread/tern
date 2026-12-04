@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 
 /** Errors only; loading is the search bar's, so nothing here flickers. */
 export function SearchStatus({
@@ -15,6 +16,7 @@ export function SearchStatus({
   anyResults: boolean;
   onRetry: () => void;
 }) {
+  const s = useStyles();
   if (!failedLabels.length) return null;
   const text =
     failedAll && !anyResults
@@ -30,21 +32,23 @@ export function SearchStatus({
   );
 }
 
-const s = StyleSheet.create({
-  note: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: space.sm,
-    paddingHorizontal: space.sm,
-    paddingTop: space.md,
-  },
-  text: {
-    flex: 1,
-    fontFamily: font.body,
-    fontSize: 12,
-    lineHeight: 17,
-    color: colors.ink2,
-  },
-  retry: { fontFamily: font.semibold, fontSize: 12.5, color: colors.coral },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    note: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: space.sm,
+      paddingHorizontal: space.sm,
+      paddingTop: space.md,
+    },
+    text: {
+      flex: 1,
+      fontFamily: font.body,
+      fontSize: 12,
+      lineHeight: 17,
+      color: colors.ink2,
+    },
+    retry: { fontFamily: font.semibold, fontSize: 12.5, color: colors.coral },
+  }),
+);

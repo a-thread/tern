@@ -1,13 +1,15 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, radius, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { GroupLabel } from '@shared/components/ui';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useAdaptiveTarget } from '../../domain/food/hooks/useAdaptiveTarget';
 
 /** Only when worth making and unanswered this week. */
 export function TargetSuggestionCard() {
+  const s = useStyles();
   const { settings } = useSettings();
   const adaptive = useAdaptiveTarget();
   const e = adaptive.estimate;
@@ -47,32 +49,34 @@ export function TargetSuggestionCard() {
   );
 }
 
-const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  title: { fontFamily: font.semibold, fontSize: 14, color: colors.ink },
-  sub: {
-    fontFamily: font.body,
-    fontSize: 12,
-    lineHeight: 17,
-    color: colors.ink2,
-    marginTop: 4,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    marginTop: space.md,
-  },
-  use: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.md,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-  },
-  useText: { fontFamily: font.bold, fontSize: 13, color: colors.onAction },
-  notNow: { fontFamily: font.medium, fontSize: 13, color: colors.ink2 },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    title: { fontFamily: font.semibold, fontSize: 14, color: colors.ink },
+    sub: {
+      fontFamily: font.body,
+      fontSize: 12,
+      lineHeight: 17,
+      color: colors.ink2,
+      marginTop: 4,
+    },
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.md,
+      marginTop: space.md,
+    },
+    use: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.md,
+      paddingHorizontal: 14,
+      paddingVertical: 8,
+    },
+    useText: { fontFamily: font.bold, fontSize: 13, color: colors.onAction },
+    notNow: { fontFamily: font.medium, fontSize: 13, color: colors.ink2 },
+  }),
+);

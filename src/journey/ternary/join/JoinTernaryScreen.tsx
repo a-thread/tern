@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { FootNote } from '@shared/components/ui';
 import { useToast } from '@shared/state/ToastContext';
 import { useTernaryNavigation } from '@/navigation/useAppNavigation';
@@ -35,6 +36,7 @@ const JOIN_MESSAGES: Record<JoinOutcome, string | null> = {
 export default function JoinTernaryScreen({
   route,
 }: Partial<NativeStackScreenProps<TernaryStackParamList, 'JoinTernary'>>) {
+  const s = useStyles();
   const { join, available } = useTernary();
   const toast = useToast();
   const navigation = useTernaryNavigation();
@@ -122,6 +124,8 @@ export default function JoinTernaryScreen({
   );
 }
 
-const s = StyleSheet.create({
-  error: { ...typography.meta, color: colors.danger, marginBottom: space.sm },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    error: { ...typography.meta, color: colors.danger, marginBottom: space.sm },
+  }),
+);

@@ -2,7 +2,8 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useWizard } from '../../hooks/useWizard';
 import { WizardStep as Step } from '../../models/wizardSteps';
@@ -36,6 +37,8 @@ export function WizardStep({
   /** Shown above the title, e.g. the welcome screen's mark. */
   hero?: React.ReactNode;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const wizard = useWizard(step);
   const topAction =
@@ -133,57 +136,59 @@ export function WizardStep({
   );
 }
 
-const s = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: colors.paper,
-    paddingHorizontal: space.lg,
-  },
-  top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    minHeight: 28,
-  },
-  lead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  dots: { flexDirection: 'row', gap: 5 },
-  // Done steps stay tinted, so the dots read as progress rather than a row of equals.
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.dove },
-  dotDone: { backgroundColor: colors.coralTint },
-  dotOn: { width: 22, backgroundColor: colors.coral },
-  skip: { fontFamily: font.medium, fontSize: 14, color: colors.ink2 },
-  content: { paddingTop: space.xl, paddingBottom: space.lg },
-  contentCentered: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    paddingBottom: space.xxl,
-  },
-  title: {
-    ...typography.screenTitle,
-    fontSize: 26,
-    lineHeight: 32,
-  },
-  body: {
-    ...typography.meta,
-    lineHeight: 19,
-    marginTop: space.sm,
-  },
-  centered: { textAlign: 'center' },
-  primary: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.md,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  primaryText: {
-    fontFamily: font.semibold,
-    fontSize: 15,
-    color: colors.onAction,
-  },
-  secondary: { alignItems: 'center', paddingTop: space.md },
-  secondaryText: {
-    fontFamily: font.medium,
-    fontSize: 13.5,
-    color: colors.ink2,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    root: {
+      flex: 1,
+      backgroundColor: colors.paper,
+      paddingHorizontal: space.lg,
+    },
+    top: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      minHeight: 28,
+    },
+    lead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+    dots: { flexDirection: 'row', gap: 5 },
+    // Done steps stay tinted, so the dots read as progress rather than a row of equals.
+    dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.dove },
+    dotDone: { backgroundColor: colors.coralTint },
+    dotOn: { width: 22, backgroundColor: colors.coralFill },
+    skip: { fontFamily: font.medium, fontSize: 14, color: colors.ink2 },
+    content: { paddingTop: space.xl, paddingBottom: space.lg },
+    contentCentered: {
+      flexGrow: 1,
+      justifyContent: 'center',
+      paddingBottom: space.xxl,
+    },
+    title: {
+      ...typography.screenTitle,
+      fontSize: 26,
+      lineHeight: 32,
+    },
+    body: {
+      ...typography.meta,
+      lineHeight: 19,
+      marginTop: space.sm,
+    },
+    centered: { textAlign: 'center' },
+    primary: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.md,
+      paddingVertical: 14,
+      alignItems: 'center',
+    },
+    primaryText: {
+      fontFamily: font.semibold,
+      fontSize: 15,
+      color: colors.onAction,
+    },
+    secondary: { alignItems: 'center', paddingTop: space.md },
+    secondaryText: {
+      fontFamily: font.medium,
+      fontSize: 13.5,
+      color: colors.ink2,
+    },
+  }),
+);

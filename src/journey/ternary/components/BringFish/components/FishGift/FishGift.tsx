@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { fishFromTitle, type FishFrom } from '../../utils/fishBySender';
@@ -11,6 +12,8 @@ import { fishFromTitle, type FishFrom } from '../../utils/fishBySender';
  * flops in with a wiggle, and flops again when another arrives.
  */
 export function FishGift({ gift, fresh }: { gift: FishFrom; fresh: boolean }) {
+  const { colors, typography } = useTheme();
+  const s = useStyles();
   const still = useReduceMotion();
   const animate = fresh && !still;
   const flop = useRef(new Animated.Value(animate ? 0 : 1)).current;
@@ -64,24 +67,26 @@ export function FishGift({ gift, fresh }: { gift: FishFrom; fresh: boolean }) {
   );
 }
 
-const s = StyleSheet.create({
-  gift: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    padding: space.md,
-    marginTop: space.md,
-  },
-  giftIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: colors.sunTint,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    gift: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.md,
+      backgroundColor: colors.card,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      padding: space.md,
+      marginTop: space.md,
+    },
+    giftIcon: {
+      width: 34,
+      height: 34,
+      borderRadius: 17,
+      backgroundColor: colors.sunTint,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  }),
+);

@@ -10,7 +10,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   FootNote,
   Group,
@@ -41,6 +42,8 @@ import {
 type Props = NativeStackScreenProps<MovementStackParamList, 'Exercises'>;
 
 export default function ExercisesScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const today = useDayKey();
   const day = route.params?.day ?? today;
@@ -170,23 +173,25 @@ export default function ExercisesScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  remove: { fontFamily: font.semibold, fontSize: 12.5, color: colors.coral },
-  search: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: colors.track,
-    borderRadius: radius.md - 1,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    marginTop: space.md,
-  },
-  input: {
-    flex: 1,
-    fontFamily: font.body,
-    fontSize: 14,
-    color: colors.ink,
-    padding: 0,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    remove: { fontFamily: font.semibold, fontSize: 12.5, color: colors.coral },
+    search: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      backgroundColor: colors.track,
+      borderRadius: radius.md - 1,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      marginTop: space.md,
+    },
+    input: {
+      flex: 1,
+      fontFamily: font.body,
+      fontSize: 14,
+      color: colors.ink,
+      padding: 0,
+    },
+  }),
+);

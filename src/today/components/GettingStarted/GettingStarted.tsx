@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, Icon, IconBadge, Row } from '@shared/components/ui';
 import { healthAppName } from '@shared/utils/healthApp';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
@@ -13,6 +14,8 @@ import { startItems, StartItem } from '../../models/gettingStarted';
 
 /** Rows tick off from what really happened. Pays no waypoints. */
 export function GettingStarted() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const navigation = useRootNavigation();
   const { settings, updateSettings } = useSettings();
   const { onboarding } = settings;
@@ -94,22 +97,24 @@ export function GettingStarted() {
   );
 }
 
-const s = StyleSheet.create({
-  wrap: { marginTop: space.lg },
-  head: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 7,
-    marginHorizontal: space.xs + 2,
-  },
-  heading: typography.heading,
-  count: { fontFamily: font.body, fontSize: 12.5, color: colors.ink2 },
-  todo: {
-    width: 28,
-    height: 28,
-    borderRadius: radius.sm,
-    borderWidth: 1.5,
-    borderColor: colors.dove,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    wrap: { marginTop: space.lg },
+    head: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 7,
+      marginHorizontal: space.xs + 2,
+    },
+    heading: typography.heading,
+    count: { fontFamily: font.body, fontSize: 12.5, color: colors.ink2 },
+    todo: {
+      width: 28,
+      height: 28,
+      borderRadius: radius.sm,
+      borderWidth: 1.5,
+      borderColor: colors.dove,
+    },
+  }),
+);

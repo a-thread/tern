@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { IconBadge, Row, Icon } from '@shared/components/ui';
 import {
   isRecipe,
@@ -17,6 +17,7 @@ export function SavedMealRow({
   meal: SavedMeal;
   onPress: () => void;
 }) {
+  const { colors } = useTheme();
   const { showCalories } = useFoodDisplay();
   // A recipe shows one serving, since that is what gets logged.
   const cals = Math.round(savedMealTotals(meal.items).calories / meal.servings);

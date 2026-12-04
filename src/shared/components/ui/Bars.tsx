@@ -1,11 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
-import { colors } from '../../theme';
+import { useTheme } from '../../theme/useTheme';
 
 export function ProgressBar({
   value,
   color,
-  track = colors.progressTrack,
+  track,
   height = 6,
 }: {
   value: number;
@@ -13,12 +13,13 @@ export function ProgressBar({
   track?: string;
   height?: number;
 }) {
+  const { colors } = useTheme();
   return (
     <View
       style={{
         height,
         borderRadius: height / 2,
-        backgroundColor: track,
+        backgroundColor: track ?? colors.progressTrack,
         overflow: 'hidden',
       }}
     >

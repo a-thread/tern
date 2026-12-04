@@ -3,7 +3,8 @@ import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { TrendRanges, TrendRange } from '../models/trendRange';
 import {
   Card,
@@ -32,6 +33,8 @@ import { DayState } from '@shared/models/dayState';
 type Props = NativeStackScreenProps<TrendsStackParamList, 'StepsDetail'>;
 
 export default function StepsDetailScreen({ navigation }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const [range, setRange] = useState<TrendRange>(TrendRange.Month);
   const { settings } = useSettings();
@@ -144,6 +147,7 @@ export default function StepsDetailScreen({ navigation }: Props) {
 }
 
 function StatBox({ value, label }: { value: number; label: string }) {
+  const s = useStyles();
   return (
     <View style={s.statBox}>
       <Text style={s.statVal}>{value}</Text>
@@ -152,30 +156,32 @@ function StatBox({ value, label }: { value: number; label: string }) {
   );
 }
 
-const s = StyleSheet.create({
-  seg: {
-    marginVertical: space.md,
-  },
-  metricValue: {
-    fontFamily: font.displayMedium,
-    fontSize: 30,
-    color: colors.ink,
-  },
-  metricSub: typography.caption,
-  statGrid: { flexDirection: 'row', gap: 8, marginTop: space.md },
-  statBox: {
-    flex: 1,
-    backgroundColor: colors.paper,
-    borderRadius: radius.sm + 2,
-    padding: 9,
-    alignItems: 'center',
-  },
-  statVal: { fontFamily: font.bold, fontSize: 15, color: colors.ink },
-  statLabel: typography.small,
-  legend: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    gap: 14,
-    marginTop: space.sm,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    seg: {
+      marginVertical: space.md,
+    },
+    metricValue: {
+      fontFamily: font.displayMedium,
+      fontSize: 30,
+      color: colors.ink,
+    },
+    metricSub: typography.caption,
+    statGrid: { flexDirection: 'row', gap: 8, marginTop: space.md },
+    statBox: {
+      flex: 1,
+      backgroundColor: colors.paper,
+      borderRadius: radius.sm + 2,
+      padding: 9,
+      alignItems: 'center',
+    },
+    statVal: { fontFamily: font.bold, fontSize: 15, color: colors.ink },
+    statLabel: typography.small,
+    legend: {
+      flexDirection: 'row',
+      justifyContent: 'flex-start',
+      gap: 14,
+      marginTop: space.sm,
+    },
+  }),
+);

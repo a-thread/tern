@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { Icon, IconBadge, Row } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import type { Meal } from '@/domain/food/models/foodEntry';
@@ -10,6 +10,7 @@ import { useRootNavigation } from '@/navigation/useAppNavigation';
 
 /** On read-only days, only existing check-ins show. */
 export function MealCheckInRow({ meal }: { meal: Meal }) {
+  const { colors } = useTheme();
   const navigation = useRootNavigation();
   const { editable } = useViewedDay();
   const { forMeal } = useMealCheckIns();

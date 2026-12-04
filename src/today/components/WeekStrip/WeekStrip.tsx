@@ -7,7 +7,8 @@ import {
   type HostInstance,
 } from 'react-native';
 
-import { colors, font, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { DayRing } from './components/DayRing';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
@@ -34,6 +35,7 @@ export function WeekStrip({
   stripRef?: React.RefObject<HostInstance | null>;
   restRef?: React.RefObject<HostInstance | null>;
 }) {
+  const s = useStyles();
   const {
     day: selectedDay,
     today: todayKey,
@@ -209,6 +211,8 @@ function WeekArrow({
   label: string;
   onPress?: () => void;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <Pressable
       onPress={onPress}
@@ -224,38 +228,40 @@ function WeekArrow({
   );
 }
 
-const s = StyleSheet.create({
-  arrow: { alignSelf: 'center' },
-  weekRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: space.md,
-    paddingHorizontal: 2,
-  },
-  caption: {
-    fontFamily: font.body,
-    fontSize: 11.5,
-    lineHeight: 16,
-    color: colors.ink3,
-    textAlign: 'center',
-    marginTop: space.sm,
-    paddingHorizontal: space.md,
-  },
-  restLink: {
-    fontFamily: font.semibold,
-    fontSize: 12,
-    color: colors.driftwood,
-    textAlign: 'center',
-    marginTop: space.sm,
-  },
-  restNote: { fontFamily: font.body, color: colors.ink3 },
-  // The anchor carries the link's top margin, so the outline sits snug on the text.
-  restAnchor: { alignSelf: 'center', marginTop: space.sm },
-  anchored: { marginTop: 0 },
-  backLink: { color: colors.coral },
-  pastLinks: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: space.lg,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    arrow: { alignSelf: 'center' },
+    weekRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginTop: space.md,
+      paddingHorizontal: 2,
+    },
+    caption: {
+      fontFamily: font.body,
+      fontSize: 11.5,
+      lineHeight: 16,
+      color: colors.ink3,
+      textAlign: 'center',
+      marginTop: space.sm,
+      paddingHorizontal: space.md,
+    },
+    restLink: {
+      fontFamily: font.semibold,
+      fontSize: 12,
+      color: colors.driftwood,
+      textAlign: 'center',
+      marginTop: space.sm,
+    },
+    restNote: { fontFamily: font.body, color: colors.ink3 },
+    // The anchor carries the link's top margin, so the outline sits snug on the text.
+    restAnchor: { alignSelf: 'center', marginTop: space.sm },
+    anchored: { marginTop: 0 },
+    backLink: { color: colors.coral },
+    pastLinks: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: space.lg,
+    },
+  }),
+);

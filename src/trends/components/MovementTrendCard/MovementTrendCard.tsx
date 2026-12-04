@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Text } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { TrendCard, TrendFigure } from '../TrendCard';
 import { StepBars } from '../StepBars';
 import { useDayKey } from '@shared/hooks/useDayKey';
@@ -30,6 +31,7 @@ export function MovementTrendCard({
   /** Bump to read the history again (pull to refresh). */
   refreshKey?: number;
 }) {
+  const { typography } = useTheme();
   const { settings } = useSettings();
   const { units } = useUnits();
   const { todayMinutes, loadRange } = useMovement(); // todayMinutes is a trigger: reload after logging

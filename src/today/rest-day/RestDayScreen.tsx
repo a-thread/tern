@@ -3,12 +3,15 @@ import { Icon } from '@shared/components/ui';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import type { RootStackParamList } from '../../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RestDay'>;
 
 export default function RestDayScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { dayName, steps, waypoints } = route.params;
 
   return (
@@ -46,55 +49,57 @@ export default function RestDayScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(20,15,10,0.4)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: space.xl,
-  },
-  card: {
-    width: '100%',
-    maxWidth: 320,
-    backgroundColor: colors.driftwoodTint,
-    borderRadius: radius.xl,
-    padding: space.lg,
-  },
-  close: { position: 'absolute', top: 10, right: 12, padding: 4 },
-  closeText: { color: colors.driftwood, fontSize: 14, opacity: 0.6 },
-  head: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    marginBottom: 12,
-  },
-  iconBadge: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.md,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: typography.heading,
-  sub: {
-    fontFamily: font.body,
-    fontSize: 12,
-    color: colors.ink2,
-    marginTop: 1,
-  },
-  body: {
-    fontFamily: font.body,
-    fontSize: 13,
-    color: colors.ink,
-    lineHeight: 20,
-  },
-  dayName: {
-    fontFamily: font.body,
-    fontSize: 11,
-    color: colors.driftwood,
-    marginTop: 12,
-    opacity: 0.7,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    overlay: {
+      flex: 1,
+      backgroundColor: 'rgba(20,15,10,0.4)',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: space.xl,
+    },
+    card: {
+      width: '100%',
+      maxWidth: 320,
+      backgroundColor: colors.driftwoodTint,
+      borderRadius: radius.xl,
+      padding: space.lg,
+    },
+    close: { position: 'absolute', top: 10, right: 12, padding: 4 },
+    closeText: { color: colors.driftwood, fontSize: 14, opacity: 0.6 },
+    head: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      marginBottom: 12,
+    },
+    iconBadge: {
+      width: 36,
+      height: 36,
+      borderRadius: radius.md,
+      backgroundColor: colors.card,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    title: typography.heading,
+    sub: {
+      fontFamily: font.body,
+      fontSize: 12,
+      color: colors.ink2,
+      marginTop: 1,
+    },
+    body: {
+      fontFamily: font.body,
+      fontSize: 13,
+      color: colors.ink,
+      lineHeight: 20,
+    },
+    dayName: {
+      fontFamily: font.body,
+      fontSize: 11,
+      color: colors.driftwood,
+      marginTop: 12,
+      opacity: 0.7,
+    },
+  }),
+);

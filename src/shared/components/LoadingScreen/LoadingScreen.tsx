@@ -7,7 +7,8 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
-import { colors } from '../../theme';
+import type { ColorToken } from '@shared/theme/palette';
+import { themedStyles, useTheme } from '../../theme/useTheme';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import LoadingBird from '../LoadingBird/LoadingBird';
 
@@ -47,7 +48,7 @@ type Flyer = {
   size: number;
   /** Height in the sky, as a fraction of the screen. */
   top: number;
-  color: string;
+  color: ColorToken;
   /** Wingbeat speed; farther birds beat slower. */
   speed: number;
   /** How much it rises and falls on the way, in points. */
@@ -60,7 +61,7 @@ const FLOCK: Flyer[] = [
     ms: 9500,
     size: 34,
     top: 0.2,
-    color: colors.waterLight,
+    color: 'waterLight',
     speed: 1.1,
     drift: 8,
   },
@@ -69,7 +70,7 @@ const FLOCK: Flyer[] = [
     ms: 12000,
     size: 24,
     top: 0.3,
-    color: colors.dove,
+    color: 'dove',
     speed: 0.95,
     drift: 12,
   },
@@ -78,7 +79,7 @@ const FLOCK: Flyer[] = [
     ms: 8500,
     size: 40,
     top: 0.7,
-    color: colors.waterMid,
+    color: 'waterMid',
     speed: 1.2,
     drift: 9,
   },
@@ -87,7 +88,7 @@ const FLOCK: Flyer[] = [
     ms: 13000,
     size: 22,
     top: 0.8,
-    color: colors.dove,
+    color: 'dove',
     speed: 1.0,
     drift: 6,
   },
@@ -102,6 +103,8 @@ function Crossing({
   width: number;
   height: number;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const t = useLap(bird.start, bird.ms);
   // Up and down on the way across, a little nearer in the middle than at either edge.
   const wobble = [0, 0.25, -0.1, 0.45, 0.15, -0.2, 0.3, 0, 0.2, -0.1, 0].map(
@@ -133,7 +136,7 @@ function Crossing({
       <LoadingBird
         decorative
         size={bird.size}
-        color={bird.color}
+        color={colors[bird.color]}
         speed={bird.speed}
       />
     </Animated.View>
@@ -158,6 +161,7 @@ function WindStreak({
   width: number;
   height: number;
 }) {
+  const s = useStyles();
   const t = useLap(streak.start, streak.ms);
   const translateX = t.interpolate({
     inputRange: [0, 1],
@@ -184,15 +188,13 @@ function WindStreak({
 }
 
 /** With reduce motion, one still bird. */
-export default function LoadingScreen({
-  background = colors.paper,
-}: {
-  background?: string;
-}) {
+export default function LoadingScreen({ background }: { background?: string }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { width, height } = useWindowDimensions();
   const still = useReduceMotion();
   return (
-    <View style={[s.screen, { backgroundColor: background }]}>
+    <View style={[s.screen, { backgroundColor: background ?? colors.paper }]}>
       {still
         ? null
         : STREAKS.map((streak, i) => (
@@ -218,19 +220,21 @@ export default function LoadingScreen({
   );
 }
 
-const s = StyleSheet.create({
-  screen: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  flyer: { position: 'absolute', left: 0 },
-  streak: {
-    position: 'absolute',
-    left: 0,
-    height: 2,
-    borderRadius: 1,
-    backgroundColor: colors.dove,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    screen: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+    },
+    flyer: { position: 'absolute', left: 0 },
+    streak: {
+      position: 'absolute',
+      left: 0,
+      height: 2,
+      borderRadius: 1,
+      backgroundColor: colors.dove,
+    },
+  }),
+);

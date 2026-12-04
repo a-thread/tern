@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Card, GroupLabel, Icon, IconBadge } from '@shared/components/ui';
 import { SettingsPage } from '../components/SettingsPage';
 import { TipJar } from './components/TipJar/TipJar';
@@ -9,6 +10,8 @@ import { SupporterRow } from './components/SupporterRow/SupporterRow';
 import { Letter } from './components/Letter/Letter';
 
 export default function AboutScreen() {
+  const { colors, typography } = useTheme();
+  const s = useStyles();
   return (
     <SettingsPage title='About Tern'>
       <Card>
@@ -57,8 +60,10 @@ export default function AboutScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  maker: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  para: { ...typography.meta, lineHeight: 19, marginTop: space.sm },
-  line: { ...typography.meta, lineHeight: 19, marginTop: space.xs },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    maker: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+    para: { ...typography.meta, lineHeight: 19, marginTop: space.sm },
+    line: { ...typography.meta, lineHeight: 19, marginTop: space.xs },
+  }),
+);

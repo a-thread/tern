@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text } from 'react-native';
 
-import { colors, typography } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { TrendRanges, TrendRange } from '../models/trendRange';
 import { TrendCard, TrendHeader } from './TrendCard';
 import { StepBars } from './StepBars';
@@ -14,6 +14,7 @@ import { useTrendsNavigation } from '@/navigation/useAppNavigation';
 
 /** Average steps for the range with the change since the range before, and a bar per day (or week). */
 export function StepsTrendCard({ range }: { range: TrendRange }) {
+  const { colors, typography } = useTheme();
   const navigation = useTrendsNavigation();
   const { settings } = useSettings();
   const { days, status, stepsReadable } = useActivity();

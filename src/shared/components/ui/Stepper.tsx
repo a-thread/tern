@@ -8,7 +8,8 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import { colors, font } from '../../theme';
+import { font } from '../../theme';
+import { themedStyles } from '../../theme/useTheme';
 
 /** With `onChangeValue`, the value can also be typed. */
 export function Stepper({
@@ -42,6 +43,7 @@ export function Stepper({
   /** 'number-pad' for whole numbers, so no decimal key is offered only to be ignored. */
   keyboardType?: 'decimal-pad' | 'number-pad';
 }) {
+  const s = useStyles();
   return (
     <View style={[s.stepper, style]}>
       <Pressable
@@ -89,27 +91,29 @@ export function Stepper({
   );
 }
 
-const s = StyleSheet.create({
-  stepper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.track,
-    borderRadius: 10,
-    overflow: 'hidden',
-  },
-  btn: {
-    fontFamily: font.body,
-    fontSize: 17,
-    color: colors.coral,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  btnCompact: { fontSize: 16, paddingHorizontal: 9, paddingVertical: 4 },
-  value: {
-    fontFamily: font.semibold,
-    fontSize: 13,
-    color: colors.ink,
-    textAlign: 'center',
-  },
-  valueCompact: { fontSize: 12 },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    stepper: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.track,
+      borderRadius: 10,
+      overflow: 'hidden',
+    },
+    btn: {
+      fontFamily: font.body,
+      fontSize: 17,
+      color: colors.coral,
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+    },
+    btnCompact: { fontSize: 16, paddingHorizontal: 9, paddingVertical: 4 },
+    value: {
+      fontFamily: font.semibold,
+      fontSize: 13,
+      color: colors.ink,
+      textAlign: 'center',
+    },
+    valueCompact: { fontSize: 12 },
+  }),
+);

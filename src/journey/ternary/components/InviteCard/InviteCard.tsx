@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Card, GroupLabel } from '@shared/components/ui';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import { fishable } from '@/domain/ternary/models/ternary';
@@ -10,6 +11,7 @@ import { ButtonTone, TernaryButton } from '../TernaryButton/TernaryButton';
 
 /** While nobody else has joined: your code, and a button to send it to friends. */
 export function InviteCard() {
+  const s = useStyles();
   const { ternary } = useTernary();
   const invite = useInvite();
   if (!ternary || fishable(ternary.members).length) return null;
@@ -37,14 +39,16 @@ export function InviteCard() {
   );
 }
 
-const s = StyleSheet.create({
-  lead: { ...typography.meta, lineHeight: 19 },
-  code: {
-    fontFamily: font.bold,
-    fontSize: 26,
-    letterSpacing: 6,
-    color: colors.ink,
-    textAlign: 'center',
-    marginTop: space.md,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    lead: { ...typography.meta, lineHeight: 19 },
+    code: {
+      fontFamily: font.bold,
+      fontSize: 26,
+      letterSpacing: 6,
+      color: colors.ink,
+      textAlign: 'center',
+      marginTop: space.md,
+    },
+  }),
+);

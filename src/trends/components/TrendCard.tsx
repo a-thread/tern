@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Card } from '@shared/components/ui';
 
 /** A Trends card: a small title over whatever the card shows. Tappable when `onPress` is given. */
@@ -14,6 +15,7 @@ export function TrendCard({
   onPress?: () => void;
   children: React.ReactNode;
 }) {
+  const s = useStyles();
   const card = (
     <Card style={{ marginBottom: space.md }}>
       {title ? <Text style={s.title}>{title}</Text> : null}
@@ -31,6 +33,7 @@ export function TrendCard({
 
 /** A card's headline figure and the line explaining it. */
 export function TrendFigure({ value, sub }: { value: string; sub: string }) {
+  const s = useStyles();
   return (
     <View style={{ flexShrink: 1 }}>
       <Text style={s.value}>{value}</Text>
@@ -51,6 +54,7 @@ export function TrendHeader({
   sub: string;
   delta?: { text: string; bg: string; color: string } | null;
 }) {
+  const s = useStyles();
   return (
     <View style={s.top}>
       <View style={{ flexShrink: 1 }}>
@@ -68,15 +72,17 @@ export function TrendHeader({
   );
 }
 
-const s = StyleSheet.create({
-  top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-  },
-  delta: { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
-  deltaText: { fontFamily: font.semibold, fontSize: 11 },
-  title: typography.label,
-  value: typography.stat,
-  sub: typography.small,
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    top: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start',
+    },
+    delta: { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
+    deltaText: { fontFamily: font.semibold, fontSize: 11 },
+    title: typography.label,
+    value: typography.stat,
+    sub: typography.small,
+  }),
+);

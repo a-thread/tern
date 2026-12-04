@@ -3,7 +3,8 @@ import { View, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
-import { colors, space } from '@shared/theme';
+import { space } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import {
   Group,
   FootNote,
@@ -27,6 +28,7 @@ const TAB_LABEL: Record<Tab, string> = {
 
 /** Settings › Targets: calories and macros, each tracked on its own switch, and their targets. */
 export default function TargetsScreen() {
+  const { colors } = useTheme();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { settings, updateSettings } = useSettings();

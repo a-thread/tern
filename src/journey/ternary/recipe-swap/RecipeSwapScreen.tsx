@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Card, FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
 import { useToast } from '@shared/state/ToastContext';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
@@ -26,6 +27,8 @@ import {
  * Friends' recipes are hidden entirely when the person has turned that safeguard on.
  */
 export default function RecipeSwapScreen() {
+  const { typography } = useTheme();
+  const s = useStyles();
   const { ternary, bringDish } = useTernary();
   const { meals } = useSavedMeals();
   const { settings } = useSettings();
@@ -157,7 +160,9 @@ export default function RecipeSwapScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  idea: { marginTop: space.md },
-  prompt: { ...typography.heading, fontSize: 18, marginTop: space.xs },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    idea: { marginTop: space.md },
+    prompt: { ...typography.heading, fontSize: 18, marginTop: space.xs },
+  }),
+);

@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable, ViewStyle } from 'react-native';
-import { colors, font, radius, space, typography } from '../../theme';
+import { font, radius, space } from '../../theme';
+import { themedStyles, useTheme } from '../../theme/useTheme';
 import { Chevron } from './Chevron';
 
 /** A section heading. `accessory` sits right after the text, e.g. an info button. */
@@ -11,6 +12,7 @@ export function GroupLabel({
   children: string;
   accessory?: React.ReactNode;
 }) {
+  const s = useStyles();
   return (
     <View style={s.groupLabelRow}>
       <Text style={s.groupLabel}>{children}</Text>
@@ -21,6 +23,7 @@ export function GroupLabel({
 
 /** A quiet note under a group. Text, which may hold a link (a nested pressable `Text`). */
 export function FootNote({ children }: { children: React.ReactNode }) {
+  const s = useStyles();
   return <Text style={s.footNote}>{children}</Text>;
 }
 
@@ -33,6 +36,7 @@ export function Group({
   children: React.ReactNode;
   style?: ViewStyle;
 }) {
+  const s = useStyles();
   const items = React.Children.toArray(children);
   return (
     <View style={[s.group, style]}>
@@ -53,6 +57,7 @@ export function Group({
 
 /** The hairline between rows of a Group, for rows that live inside one feature component. */
 export function Divider() {
+  const s = useStyles();
   return <View style={s.divider} />;
 }
 
@@ -63,6 +68,7 @@ export function Card({
   children: React.ReactNode;
   style?: ViewStyle;
 }) {
+  const s = useStyles();
   return <View style={[s.card, style]}>{children}</View>;
 }
 
@@ -93,6 +99,8 @@ export function Row({
   chevron,
   onPress,
 }: RowProps) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const body = (
     <View style={s.row}>
       {icon ? <View style={s.iconSlot}>{icon}</View> : null}
@@ -135,6 +143,7 @@ export function IconBadge({
   size?: number;
   children: React.ReactNode;
 }) {
+  const s = useStyles();
   return (
     <View
       style={[
@@ -156,17 +165,21 @@ export function IconBadge({
 
 export function Chip({
   children,
-  bg = colors.coralTint,
-  color = colors.coral,
+  bg,
+  color,
 }: {
   children: React.ReactNode;
   bg?: string;
   color?: string;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
-    <View style={[s.chip, { backgroundColor: bg }]}>
+    <View style={[s.chip, { backgroundColor: bg ?? colors.coralTint }]}>
       {typeof children === 'string' ? (
-        <Text style={[s.chipText, { color }]}>{children}</Text>
+        <Text style={[s.chipText, { color: color ?? colors.coral }]}>
+          {children}
+        </Text>
       ) : (
         children
       )}
@@ -174,71 +187,73 @@ export function Chip({
   );
 }
 
-const s = StyleSheet.create({
-  groupLabel: {
-    fontFamily: font.semibold,
-    fontSize: 11,
-    letterSpacing: 0.4,
-    textTransform: 'uppercase',
-    color: colors.ink2,
-  },
-  groupLabelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginLeft: space.xs + 2,
-    marginTop: space.lg,
-    marginBottom: 7,
-  },
-  footNote: {
-    fontFamily: font.body,
-    fontSize: 11,
-    lineHeight: 17,
-    color: colors.ink3,
-    paddingHorizontal: space.sm,
-    paddingTop: space.sm,
-  },
-  group: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    overflow: 'hidden',
-  },
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  divider: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: colors.border,
-    marginLeft: space.md + 1,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-    gap: 11,
-  },
-  iconSlot: {},
-  rowTitle: typography.rowTitle,
-  rowSub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
-  rowSubLink: { fontFamily: font.semibold, color: colors.water },
-  rowValue: { fontFamily: font.body, fontSize: 13.5, color: colors.ink2 },
-  iconBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: radius.sm,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    borderRadius: radius.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  chipText: { fontFamily: font.semibold, fontSize: 12 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    groupLabel: {
+      fontFamily: font.semibold,
+      fontSize: 11,
+      letterSpacing: 0.4,
+      textTransform: 'uppercase',
+      color: colors.ink2,
+    },
+    groupLabelRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      marginLeft: space.xs + 2,
+      marginTop: space.lg,
+      marginBottom: 7,
+    },
+    footNote: {
+      fontFamily: font.body,
+      fontSize: 11,
+      lineHeight: 17,
+      color: colors.ink3,
+      paddingHorizontal: space.sm,
+      paddingTop: space.sm,
+    },
+    group: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      overflow: 'hidden',
+    },
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    divider: {
+      height: StyleSheet.hairlineWidth,
+      backgroundColor: colors.border,
+      marginLeft: space.md + 1,
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+      gap: 11,
+    },
+    iconSlot: {},
+    rowTitle: typography.rowTitle,
+    rowSub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
+    rowSubLink: { fontFamily: font.semibold, color: colors.water },
+    rowValue: { fontFamily: font.body, fontSize: 13.5, color: colors.ink2 },
+    iconBadge: {
+      width: 28,
+      height: 28,
+      borderRadius: radius.sm,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    chip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      borderRadius: radius.pill,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+    chipText: { fontFamily: font.semibold, fontSize: 12 },
+  }),
+);

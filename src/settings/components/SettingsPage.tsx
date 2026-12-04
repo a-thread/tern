@@ -3,7 +3,8 @@ import { ScrollView, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, space } from '@shared/theme';
+import { space } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { PushHeader } from '@shared/components/ui';
 
 /** A page one level into Settings: the header back to the index, and its groups scrolling below. */
@@ -16,6 +17,7 @@ export function SettingsPage({
   backLabel?: string;
   children: React.ReactNode;
 }) {
+  const { colors } = useTheme();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   return (

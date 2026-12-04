@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing } from 'react-native';
 import Svg, { Path, Circle, G } from 'react-native-svg';
-import { colors } from '../theme';
+import { useTheme } from '../theme/useTheme';
 import { TERN_PATH } from './TernMark';
 import { useReduceMotion } from '../hooks/useReduceMotion';
 
@@ -92,6 +92,7 @@ export function FlightPath({
   progress: number;
   replayKey?: number;
 }) {
+  const { colors } = useTheme();
   const clamped = Math.min(Math.max(progress, 0), 1);
   const travel = useRef(new Animated.Value(0)).current;
   const pop = useRef(new Animated.Value(0)).current;

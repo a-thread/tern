@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Stepper } from '@shared/components/ui';
 import {
   clampSteps,
@@ -16,6 +17,7 @@ export function StepsRow({
   value: number;
   onChange: (steps: number) => void;
 }) {
+  const s = useStyles();
   const [typed, setTyped] = useState<string | null>(null);
   const step = (dir: 1 | -1) => {
     setTyped(null);
@@ -55,15 +57,17 @@ export function StepsRow({
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: space.lg,
-    paddingVertical: 16,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
-  },
-  title: typography.rowTitle,
-  sub: { ...typography.caption, marginTop: 2 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: space.lg,
+      paddingVertical: 16,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.border,
+    },
+    title: typography.rowTitle,
+    sub: { ...typography.caption, marginTop: 2 },
+  }),
+);

@@ -3,7 +3,8 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { FootNote, Group, PushHeader, Row } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { formatLongDate } from '@shared/utils/date';
@@ -16,6 +17,8 @@ type Props = NativeStackScreenProps<TrendsStackParamList, 'Notes'>;
 
 /** Every note of the last six months, newest first. Tapping one shows that day on Today. */
 export default function NotesScreen({ navigation }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const root = useRootNavigation();
   const { setDay } = useViewedDay();
@@ -69,12 +72,14 @@ export default function NotesScreen({ navigation }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  empty: {
-    ...typography.caption,
-    textAlign: 'center',
-    lineHeight: 17,
-    paddingHorizontal: 12,
-    marginTop: space.lg,
-  },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    empty: {
+      ...typography.caption,
+      textAlign: 'center',
+      lineHeight: 17,
+      paddingHorizontal: 12,
+      marginTop: space.lg,
+    },
+  }),
+);

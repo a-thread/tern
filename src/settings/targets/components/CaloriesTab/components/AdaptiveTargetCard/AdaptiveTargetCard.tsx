@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   BottomSheet,
   FootNote,
@@ -20,6 +21,8 @@ import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
 const AIMS = Object.values(Aim);
 
 export function AdaptiveTargetCard() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { settings, updateSettings } = useSettings();
   const adaptive = useAdaptiveTarget();
   const { formatWeight } = useUnits();
@@ -162,68 +165,70 @@ export function AdaptiveTargetCard() {
   );
 }
 
-const s = StyleSheet.create({
-  label: {
-    fontFamily: font.body,
-    fontSize: 12,
-    color: colors.ink2,
-    marginTop: space.md,
-    marginBottom: 6,
-    marginLeft: space.xs,
-  },
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-    marginTop: space.md,
-  },
-  title: { fontFamily: font.semibold, fontSize: 14, color: colors.ink },
-  sub: {
-    fontFamily: font.body,
-    fontSize: 12,
-    lineHeight: 17,
-    color: colors.ink2,
-    marginTop: 4,
-  },
-  suggest: {
-    marginTop: space.md,
-    paddingTop: space.md,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.border,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    marginTop: space.sm,
-  },
-  use: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.md,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-  },
-  useText: { fontFamily: font.bold, fontSize: 13, color: colors.onAction },
-  notNow: { fontFamily: font.medium, fontSize: 13, color: colors.ink2 },
-  how: {
-    fontFamily: font.semibold,
-    fontSize: 12.5,
-    color: colors.coral,
-    marginTop: space.md,
-  },
-  sheetTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: space.sm,
-  },
-  sheetTitle: typography.heading,
-  close: { fontFamily: font.body, fontSize: 24, color: colors.ink3 },
-  point: {
-    fontFamily: font.body,
-    fontSize: 12.5,
-    lineHeight: 18,
-    color: colors.ink2,
-    marginTop: space.sm,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    label: {
+      fontFamily: font.body,
+      fontSize: 12,
+      color: colors.ink2,
+      marginTop: space.md,
+      marginBottom: 6,
+      marginLeft: space.xs,
+    },
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+      marginTop: space.md,
+    },
+    title: { fontFamily: font.semibold, fontSize: 14, color: colors.ink },
+    sub: {
+      fontFamily: font.body,
+      fontSize: 12,
+      lineHeight: 17,
+      color: colors.ink2,
+      marginTop: 4,
+    },
+    suggest: {
+      marginTop: space.md,
+      paddingTop: space.md,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
+    actions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.md,
+      marginTop: space.sm,
+    },
+    use: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.md,
+      paddingHorizontal: 14,
+      paddingVertical: 8,
+    },
+    useText: { fontFamily: font.bold, fontSize: 13, color: colors.onAction },
+    notNow: { fontFamily: font.medium, fontSize: 13, color: colors.ink2 },
+    how: {
+      fontFamily: font.semibold,
+      fontSize: 12.5,
+      color: colors.coral,
+      marginTop: space.md,
+    },
+    sheetTop: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: space.sm,
+    },
+    sheetTitle: typography.heading,
+    close: { fontFamily: font.body, fontSize: 24, color: colors.ink3 },
+    point: {
+      fontFamily: font.body,
+      fontSize: 12.5,
+      lineHeight: 18,
+      color: colors.ink2,
+      marginTop: space.sm,
+    },
+  }),
+);

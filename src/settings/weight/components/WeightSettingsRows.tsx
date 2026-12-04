@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, font } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Divider, Row, Stepper, ToggleRow } from '@shared/components/ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
@@ -10,6 +11,7 @@ import { Units } from '@shared/utils/units';
 
 /** Whether weight is tracked at all, and the optional goal weight that draws a line on the trend. */
 export function WeightSettingsRows() {
+  const s = useStyles();
   const { settings, updateSettings } = useSettings();
   const { units, toDisplay, fromDisplay, formatGoal } = useUnits();
   const { weightEntries } = useWeight();
@@ -80,6 +82,8 @@ export function WeightSettingsRows() {
   );
 }
 
-const s = StyleSheet.create({
-  link: { fontFamily: font.medium, fontSize: 13, color: colors.coral },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    link: { fontFamily: font.medium, fontSize: 13, color: colors.coral },
+  }),
+);

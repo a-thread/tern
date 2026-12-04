@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { storeName } from '@shared/utils/storeApp';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import {
@@ -40,6 +41,7 @@ const FOUNDING_NOTE = 'Founding price, kept while you stay subscribed';
  * changes nothing. Once Plus is on (bought or restored) the flow moves on by itself.
  */
 export default function PaywallScreen({ onBack }: { onBack: () => void }) {
+  const s = useStyles();
   const { ready, plans, purchase, restore } = useSubscription();
   const [chosen, setChosen] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -136,6 +138,8 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
   );
 }
 
-const s = StyleSheet.create({
-  fine: { ...typography.small, marginTop: space.md, lineHeight: 16 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    fine: { ...typography.small, marginTop: space.md, lineHeight: 16 },
+  }),
+);

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { colors, font } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   FootNote,
   Group,
@@ -34,6 +35,8 @@ import { useRootNavigation } from '@/navigation/useAppNavigation';
 export function DoneList({
   quietWhenEmpty = false,
 }: { quietWhenEmpty?: boolean } = {}) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const navigation = useRootNavigation();
   const {
     summary,
@@ -181,6 +184,8 @@ export function DoneList({
   );
 }
 
-const s = StyleSheet.create({
-  markText: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    markText: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
+  }),
+);

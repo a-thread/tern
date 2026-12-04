@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Group, GroupLabel, Stepper } from '@shared/components/ui';
 import { Meals } from '@/domain/food/models/meals';
 import { useFood } from '@/domain/food/FoodContext';
@@ -101,6 +102,7 @@ export function MealAdder({
   /** What the portion is relative to: "logged" or "saved". */
   scaleNoun: string;
 }) {
+  const s = useStyles();
   const {
     target,
     setTarget,
@@ -182,21 +184,23 @@ export function MealAdder({
   );
 }
 
-const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md,
-  },
-  bigBtn: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.lg,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: space.lg,
-  },
-  bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
-  scaleRow: { flexDirection: 'row', alignItems: 'center' },
-  scaleTitle: typography.rowTitle,
-  scaleSub: { ...typography.caption, marginTop: 1 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md,
+    },
+    bigBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.lg,
+      paddingVertical: 14,
+      alignItems: 'center',
+      marginTop: space.lg,
+    },
+    bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
+    scaleRow: { flexDirection: 'row', alignItems: 'center' },
+    scaleTitle: typography.rowTitle,
+    scaleSub: { ...typography.caption, marginTop: 1 },
+  }),
+);

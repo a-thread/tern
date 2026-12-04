@@ -1,7 +1,7 @@
 import React from 'react';
 import { Path } from 'react-native-svg';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { type MapShape } from '../../models/journeyMapShapes';
 
 /** Memoised so the ~30 fps flight doesn't redraw the coastline. Lines thin by `k` (zoom). */
@@ -18,6 +18,7 @@ export const MapBase = React.memo(function MapBase({
   lap: number;
   k: number;
 }) {
+  const { colors } = useTheme();
   return (
     <>
       {shape.sphere ? (

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { FootNote, Group, Row } from '@shared/components/ui';
 import { ZoneStepper } from '@shared/components/ZoneStepper/ZoneStepper';
 import { useSettings } from '@/domain/settings/SettingsContext';
@@ -11,6 +12,7 @@ import { WizardStep as Step } from '../models/wizardSteps';
 
 /** The intake bars' zone, with a preview of where it sits. Skipped, it keeps following the target. */
 export default function TargetZoneScreen() {
+  const s = useStyles();
   const { settings } = useSettings();
   const zone = resolveZone(settings.calorieZone, settings.calorieTarget);
   const { zoneStart, zoneEnd } = zoneScale(0, zone);
@@ -54,28 +56,30 @@ export default function TargetZoneScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  preview: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    paddingHorizontal: space.md + 1,
-    paddingTop: space.xl + 4,
-    paddingBottom: space.lg,
-    marginVertical: space.lg,
-  },
-  track: { height: 8, borderRadius: 4, backgroundColor: colors.doveTint },
-  zone: {
-    position: 'absolute',
-    top: -3,
-    height: 14,
-    borderRadius: 5,
-    backgroundColor: colors.auroraTint,
-  },
-  zoneLabel: {
-    ...typography.small,
-    color: colors.aurora,
-    position: 'absolute',
-    top: space.sm,
-    marginLeft: space.md + 1,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    preview: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      paddingHorizontal: space.md + 1,
+      paddingTop: space.xl + 4,
+      paddingBottom: space.lg,
+      marginVertical: space.lg,
+    },
+    track: { height: 8, borderRadius: 4, backgroundColor: colors.doveTint },
+    zone: {
+      position: 'absolute',
+      top: -3,
+      height: 14,
+      borderRadius: 5,
+      backgroundColor: colors.auroraTint,
+    },
+    zoneLabel: {
+      ...typography.small,
+      color: colors.aurora,
+      position: 'absolute',
+      top: space.sm,
+      marginLeft: space.md + 1,
+    },
+  }),
+);

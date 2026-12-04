@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
 
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { PointTapZones } from '@shared/components/PointTapZones/PointTapZones';
 import { TrendCard, TrendFigure } from '../TrendCard';
 import { useFocusLoad } from '../../hooks/useFocusLoad';
@@ -29,6 +30,8 @@ export function EnergyTrendCard({
   /** Bump to read the history again (pull to refresh). */
   refreshKey?: number;
 } = {}) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { loadHistory, loadSkippedHistory, foodLog } = useFood();
   const { weightEntries } = useWeight();
   const today = useDayKey();
@@ -170,6 +173,8 @@ export function EnergyTrendCard({
   );
 }
 
-const s = StyleSheet.create({
-  legend: { ...typography.small, marginTop: 6 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    legend: { ...typography.small, marginTop: 6 },
+  }),
+);

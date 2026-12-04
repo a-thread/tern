@@ -69,6 +69,9 @@ src/
 - **Keep import lists short**: one import line per module (lint enforces it), and when a screen pulls
   in many Contexts just to wire one behaviour (pull to refresh across six of them), put that in a hook
   beside the screen (`useTodayRefresh`) so the screen imports one thing.
+- **Light and dark**: colors and typography come from `useTheme()`, and a stylesheet that uses them
+  from `themedStyles(({ colors }) => StyleSheet.create({…}))` (`@shared/theme/useTheme`). Outside a
+  component, store a `ColorToken` name and look it up when rendering.
 - **Tokens, not literals**: colors, fonts, radii and spacing come from `@shared/theme`
   (`colors.danger`, `typography.caption`, `space.md`). Don't hand-write a font/size/color combo that
   a `typography` token already covers.

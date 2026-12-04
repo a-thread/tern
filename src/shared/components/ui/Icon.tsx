@@ -1,7 +1,7 @@
 import React from 'react';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-import { colors } from '../../theme';
+import { useTheme } from '../../theme/useTheme';
 
 export type IconName = React.ComponentProps<
   typeof MaterialCommunityIcons
@@ -11,7 +11,7 @@ export type IconName = React.ComponentProps<
 export function Icon({
   name,
   size = 16,
-  color = colors.ink2,
+  color,
   accessibilityLabel,
 }: {
   name: IconName;
@@ -19,11 +19,12 @@ export function Icon({
   color?: string;
   accessibilityLabel?: string;
 }) {
+  const { colors } = useTheme();
   return (
     <MaterialCommunityIcons
       name={name}
       size={size}
-      color={color}
+      color={color ?? colors.ink2}
       accessibilityLabel={accessibilityLabel}
       accessibilityElementsHidden={!accessibilityLabel}
       importantForAccessibility={

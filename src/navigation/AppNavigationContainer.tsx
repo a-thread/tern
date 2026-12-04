@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   DefaultTheme,
   NavigationContainer,
   useNavigationContainerRef,
 } from '@react-navigation/native';
 
-import { colors } from '@shared/theme';
+import { darkColors } from '@shared/theme/palette';
+import { useTheme } from '@shared/theme/useTheme';
 import { useSettings } from '../domain/settings/SettingsContext';
 import { useTernary } from '../domain/ternary/TernaryContext';
 import { lastNavigation, rememberNavigation } from './navigationMemory';
@@ -13,15 +14,24 @@ import type { RootStackParamList } from './types';
 import { useNotificationNavigation } from './useNotificationNavigation';
 import { useJoinLinkNavigation } from './useJoinLinkNavigation';
 
-const navTheme = {
-  ...DefaultTheme,
-  colors: {
-    ...DefaultTheme.colors,
-    background: colors.paper,
-    card: colors.card,
-    border: colors.border,
-  },
-};
+/** The navigator's own backgrounds and lines, behind every screen. */
+function useNavTheme() {
+  const { colors } = useTheme();
+  return useMemo(
+    () => ({
+      ...DefaultTheme,
+      dark: colors === darkColors,
+      colors: {
+        ...DefaultTheme.colors,
+        background: colors.paper,
+        card: colors.card,
+        border: colors.border,
+        text: colors.ink,
+      },
+    }),
+    [colors],
+  );
+}
 
 /** Restores the place after a remount, except while the wizard is pending (it'd be skipped). */
 export function AppNavigationContainer({
@@ -29,6 +39,7 @@ export function AppNavigationContainer({
 }: {
   children: React.ReactNode;
 }) {
+  const navTheme = useNavTheme();
   const { settings } = useSettings();
   const { available: ternaryAvailable } = useTernary();
   const nav = useNavigationContainerRef<RootStackParamList>();

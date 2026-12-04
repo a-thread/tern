@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { DayNoteText } from '@/domain/day-notes/models/dayNote';
 
 /** Shows the remaining room near the limit, and `error` right under it. */
@@ -14,6 +15,8 @@ export function DayNoteField({
   onChange: (text: string) => void;
   error?: string | null;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const left = DayNoteText.MAX_LENGTH - value.length;
   return (
     <>
@@ -44,30 +47,32 @@ export function DayNoteField({
   );
 }
 
-const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    paddingHorizontal: 13,
-    paddingVertical: 4,
-  },
-  input: {
-    fontFamily: font.body,
-    fontSize: 14,
-    color: colors.ink,
-    minHeight: 140,
-    paddingVertical: 10,
-  },
-  count: {
-    ...typography.small,
-    textAlign: 'right',
-    marginTop: space.xs,
-    marginRight: space.xs,
-  },
-  error: {
-    ...typography.small,
-    color: colors.danger,
-    marginTop: space.xs,
-    marginHorizontal: space.xs,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      paddingHorizontal: 13,
+      paddingVertical: 4,
+    },
+    input: {
+      fontFamily: font.body,
+      fontSize: 14,
+      color: colors.ink,
+      minHeight: 140,
+      paddingVertical: 10,
+    },
+    count: {
+      ...typography.small,
+      textAlign: 'right',
+      marginTop: space.xs,
+      marginRight: space.xs,
+    },
+    error: {
+      ...typography.small,
+      color: colors.danger,
+      marginTop: space.xs,
+      marginHorizontal: space.xs,
+    },
+  }),
+);

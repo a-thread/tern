@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, font, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, Icon, IconBadge, Row } from '@shared/components/ui';
 import { StepGoalSlider } from '@shared/components/StepGoalSlider/StepGoalSlider';
 import { healthAppName } from '@shared/utils/healthApp';
@@ -14,6 +15,8 @@ import { WizardStep as Step } from '../models/wizardSteps';
 
 /** Connecting the phone's health app, and a daily step goal (the same slider as Settings). */
 export default function StepsScreen() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { settings } = useSettings();
   const { status } = useActivity();
   const { busy, requestAccess } = useConnectHealth();
@@ -61,7 +64,9 @@ export default function StepsScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  connect: { fontFamily: font.semibold, fontSize: 13.5, color: colors.coral },
-  group: { marginTop: space.md },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    connect: { fontFamily: font.semibold, fontSize: 13.5, color: colors.coral },
+    group: { marginTop: space.md },
+  }),
+);

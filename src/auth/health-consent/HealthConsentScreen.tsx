@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { AuthBanner } from '../components/AuthBanner';
 import { AuthLayout } from '../components/AuthLayout';
 import { type Bullet, BulletList } from '../components/BulletList/BulletList';
@@ -45,6 +46,7 @@ export default function HealthConsentScreen({
   onAgree: () => Promise<void>;
   onDecline: () => void;
 }) {
+  const s = useStyles();
   const { busy, error, run } = useSubmit(
     "Couldn't reach Tern's server. Please try again.",
   );
@@ -74,6 +76,8 @@ export default function HealthConsentScreen({
   );
 }
 
-const s = StyleSheet.create({
-  fine: { ...typography.small, marginTop: space.md, lineHeight: 16 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    fine: { ...typography.small, marginTop: space.md, lineHeight: 16 },
+  }),
+);

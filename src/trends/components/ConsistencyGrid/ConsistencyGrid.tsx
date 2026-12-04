@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { DayState } from '@shared/models/dayState';
 import { useChartSelection } from '@shared/hooks/useChartSelection';
 import { formatShortDate } from '@shared/utils/date';
@@ -21,6 +22,9 @@ type Day = { day: string; state: DayState };
 
 /** Lined up by weekday so weekly patterns show; layout from `gridShape`. */
 export function ConsistencyGrid({ days }: { days: readonly Day[] }) {
+  const { colors } = useTheme();
+  const dayStyle = DayStateLook.style(colors);
+  const cs = useCs();
   const { selected, toggle } = useChartSelection(days.map((d) => d.day));
   const describe = (d: Day) =>
     `${formatShortDate(d.day)} · ${STATE_WORD[d.state]}`;
@@ -43,11 +47,7 @@ export function ConsistencyGrid({ days }: { days: readonly Day[] }) {
         accessibilityRole='button'
         accessibilityLabel={describe(d)}
         accessibilityState={{ selected: selected === slot }}
-        style={[
-          shape,
-          DayStateLook.STYLE[d.state],
-          selected === slot ? cs.picked : null,
-        ]}
+        style={[shape, dayStyle[d.state], selected === slot ? cs.picked : null]}
       />
     );
   };
@@ -102,21 +102,23 @@ export function ConsistencyGrid({ days }: { days: readonly Day[] }) {
   );
 }
 
-const cs = StyleSheet.create({
-  // Seven columns across the whole card. The days are wider than tall, so a month stays a
-  // glance (five or six short rows) rather than a tall block of big squares.
-  calendar: { marginTop: space.sm },
-  strip: { marginTop: space.sm },
-  calendarGap: { gap: 4 },
-  stripGap: { gap: 2 },
-  row: { flexDirection: 'row', alignItems: 'center' },
-  cellsBox: { flex: 1 },
-  cells: { flexDirection: 'row' },
-  cell: { flex: 1 },
-  calendarCell: { height: 26, borderRadius: 5 },
-  // Six months is 26 columns: squares as wide as the card allows.
-  stripCell: { aspectRatio: 1, borderRadius: 2 },
-  headLetter: { ...typography.tick, flex: 1, textAlign: 'center' },
-  rowLabel: { ...typography.tick, width: 10 },
-  picked: { borderWidth: 2, borderColor: colors.ink },
-});
+const useCs = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    // Seven columns across the whole card. The days are wider than tall, so a month stays a
+    // glance (five or six short rows) rather than a tall block of big squares.
+    calendar: { marginTop: space.sm },
+    strip: { marginTop: space.sm },
+    calendarGap: { gap: 4 },
+    stripGap: { gap: 2 },
+    row: { flexDirection: 'row', alignItems: 'center' },
+    cellsBox: { flex: 1 },
+    cells: { flexDirection: 'row' },
+    cell: { flex: 1 },
+    calendarCell: { height: 26, borderRadius: 5 },
+    // Six months is 26 columns: squares as wide as the card allows.
+    stripCell: { aspectRatio: 1, borderRadius: 2 },
+    headLetter: { ...typography.tick, flex: 1, textAlign: 'center' },
+    rowLabel: { ...typography.tick, width: 10 },
+    picked: { borderWidth: 2, borderColor: colors.ink },
+  }),
+);

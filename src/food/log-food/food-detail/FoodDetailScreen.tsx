@@ -11,7 +11,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
 import { Meals } from '@/domain/food/models/meals';
 import type { Tier } from '@/domain/food/models/foodEntry';
@@ -44,6 +45,8 @@ import type { LogFoodStackParamList } from '../navigation';
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'FoodDetail'>;
 
 export default function FoodDetailScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { meal: initialMeal, result: searched, pick } = route.params;
   // Sizes search left out: already here if the list fetched them, else on their way.
   const { food: result, loading: sizesLoading } = useFoodSizes(searched);
@@ -279,6 +282,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
 
 /** One macro in grams, or a dash while the amount isn't settled. */
 function MacroMini({ value, label }: { value: number | null; label: string }) {
+  const s = useStyles();
   return (
     <View>
       <Text style={s.macroVal}>
@@ -289,61 +293,67 @@ function MacroMini({ value, label }: { value: number | null; label: string }) {
   );
 }
 
-const s = StyleSheet.create({
-  head: { paddingVertical: space.md },
-  loadingText: { ...typography.meta, flex: 1 },
-  name: {
-    fontFamily: font.display,
-    fontSize: 21,
-    color: colors.ink,
-    lineHeight: 26,
-  },
-  brand: { ...typography.meta, marginTop: 3 },
-  calCard: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-  },
-  calBig: { fontFamily: font.displayMedium, fontSize: 32, color: colors.ink },
-  calLabel: typography.caption,
-  macroMini: { flexDirection: 'row', gap: 16 },
-  macroVal: {
-    fontFamily: font.bold,
-    fontSize: 13.5,
-    color: colors.ink,
-    textAlign: 'center',
-  },
-  macroLabel: { ...typography.small, textAlign: 'center' },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-    gap: 8,
-  },
-  rowTitle: typography.rowTitle,
-  rowInput: {
-    flex: 1,
-    fontFamily: font.body,
-    fontSize: 13.5,
-    color: colors.ink2,
-    padding: 0,
-    textAlign: 'right',
-  },
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  bigBtn: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.lg - 1,
-    paddingVertical: 13,
-    alignItems: 'center',
-    marginTop: space.lg,
-  },
-  bigBtnText: { fontFamily: font.bold, fontSize: 14.5, color: colors.onAction },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    head: { paddingVertical: space.md },
+    loadingText: { ...typography.meta, flex: 1 },
+    name: {
+      fontFamily: font.display,
+      fontSize: 21,
+      color: colors.ink,
+      lineHeight: 26,
+    },
+    brand: { ...typography.meta, marginTop: 3 },
+    calCard: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'flex-end',
+    },
+    calBig: { fontFamily: font.displayMedium, fontSize: 32, color: colors.ink },
+    calLabel: typography.caption,
+    macroMini: { flexDirection: 'row', gap: 16 },
+    macroVal: {
+      fontFamily: font.bold,
+      fontSize: 13.5,
+      color: colors.ink,
+      textAlign: 'center',
+    },
+    macroLabel: { ...typography.small, textAlign: 'center' },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+      gap: 8,
+    },
+    rowTitle: typography.rowTitle,
+    rowInput: {
+      flex: 1,
+      fontFamily: font.body,
+      fontSize: 13.5,
+      color: colors.ink2,
+      padding: 0,
+      textAlign: 'right',
+    },
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    bigBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.lg - 1,
+      paddingVertical: 13,
+      alignItems: 'center',
+      marginTop: space.lg,
+    },
+    bigBtnText: {
+      fontFamily: font.bold,
+      fontSize: 14.5,
+      color: colors.onAction,
+    },
+  }),
+);

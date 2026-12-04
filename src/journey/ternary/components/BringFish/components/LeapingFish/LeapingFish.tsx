@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { LEAP_INPUT, leapPath } from './models/leapPath';
@@ -31,6 +31,7 @@ export function LeapingFish({
   to: Point;
   onLanded: () => void;
 }) {
+  const { colors } = useTheme();
   const still = useReduceMotion();
   const t = useRef(new Animated.Value(0)).current;
   const dx = to.x - from.x;

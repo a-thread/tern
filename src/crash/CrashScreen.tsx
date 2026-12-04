@@ -10,7 +10,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Contact } from '@shared/models/contact';
 import { crashEmailUrl, crashReport } from './utils/crashReport';
 import RestingTern from './components/RestingTern/RestingTern';
@@ -23,6 +24,7 @@ export default function CrashScreen({
   error: Error;
   onRetry: () => void;
 }) {
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const send = async () => {
     const version = Constants.expoConfig?.version ?? 'unknown';
@@ -81,32 +83,34 @@ export default function CrashScreen({
   );
 }
 
-const s = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: colors.paper,
-    paddingHorizontal: space.lg,
-  },
-  body: { flex: 1, justifyContent: 'center', gap: space.sm },
-  art: { marginBottom: space.lg },
-  title: { ...typography.screenTitle, fontSize: 26, lineHeight: 32 },
-  text: { ...typography.meta, lineHeight: 19 },
-  detail: { ...typography.caption, marginTop: space.sm },
-  primary: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.md,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  primaryText: {
-    fontFamily: font.semibold,
-    fontSize: 15,
-    color: colors.onAction,
-  },
-  secondary: { alignItems: 'center', paddingTop: space.md },
-  secondaryText: {
-    fontFamily: font.medium,
-    fontSize: 13.5,
-    color: colors.ink2,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    root: {
+      flex: 1,
+      backgroundColor: colors.paper,
+      paddingHorizontal: space.lg,
+    },
+    body: { flex: 1, justifyContent: 'center', gap: space.sm },
+    art: { marginBottom: space.lg },
+    title: { ...typography.screenTitle, fontSize: 26, lineHeight: 32 },
+    text: { ...typography.meta, lineHeight: 19 },
+    detail: { ...typography.caption, marginTop: space.sm },
+    primary: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.md,
+      paddingVertical: 14,
+      alignItems: 'center',
+    },
+    primaryText: {
+      fontFamily: font.semibold,
+      fontSize: 15,
+      color: colors.onAction,
+    },
+    secondary: { alignItems: 'center', paddingTop: space.md },
+    secondaryText: {
+      fontFamily: font.medium,
+      fontSize: 13.5,
+      color: colors.ink2,
+    },
+  }),
+);

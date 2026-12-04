@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import type { IconName } from '@shared/components/ui/Icon';
 
@@ -15,6 +16,8 @@ export function LetterLink({
   label: string;
   onPress: () => void;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <Pressable
       style={s.link}
@@ -30,14 +33,16 @@ export function LetterLink({
   );
 }
 
-const s = StyleSheet.create({
-  link: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    minHeight: 44,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.border,
-  },
-  label: { ...typography.rowTitle, flex: 1 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    link: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.sm,
+      minHeight: 44,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
+    label: { ...typography.rowTitle, flex: 1 },
+  }),
+);

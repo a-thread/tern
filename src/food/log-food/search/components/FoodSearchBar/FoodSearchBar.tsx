@@ -9,7 +9,8 @@ import {
   View,
 } from 'react-native';
 
-import { colors, font, radius, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
 /** The `busy` line sits inside the field so nothing below moves. */
 export function FoodSearchBar({
@@ -23,6 +24,8 @@ export function FoodSearchBar({
   onScan: () => void;
   busy?: boolean;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <View style={s.bar}>
       <Icon name='magnify' size={17} color={colors.ink3} />
@@ -48,6 +51,7 @@ export function FoodSearchBar({
 
 /** An indeterminate line: a short segment sliding along the bottom edge. */
 function ProgressLine() {
+  const s = useStyles();
   const [width, setWidth] = useState(0);
   const t = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -91,33 +95,35 @@ function ProgressLine() {
   );
 }
 
-const s = StyleSheet.create({
-  bar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: colors.track,
-    borderRadius: radius.md - 1,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    marginHorizontal: space.lg,
-    overflow: 'hidden',
-  },
-  input: {
-    flex: 1,
-    fontFamily: font.body,
-    fontSize: 14,
-    color: colors.ink,
-    padding: 0,
-  },
-  scan: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    backgroundColor: colors.coral,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  track: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 2 },
-  segment: { height: 2, borderRadius: 1, backgroundColor: colors.coral },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    bar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      backgroundColor: colors.track,
+      borderRadius: radius.md - 1,
+      paddingHorizontal: 12,
+      paddingVertical: 9,
+      marginHorizontal: space.lg,
+      overflow: 'hidden',
+    },
+    input: {
+      flex: 1,
+      fontFamily: font.body,
+      fontSize: 14,
+      color: colors.ink,
+      padding: 0,
+    },
+    scan: {
+      width: 34,
+      height: 34,
+      borderRadius: 10,
+      backgroundColor: colors.coralFill,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    track: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 2 },
+    segment: { height: 2, borderRadius: 1, backgroundColor: colors.coralFill },
+  }),
+);

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays, formatShortDate } from '@shared/utils/date';
 import { TrendCard, TrendFigure } from './TrendCard';
@@ -12,6 +13,7 @@ import { useDayNotes } from '@/domain/day-notes/DayNotesContext';
 
 /** How many days in the range have a note, and the latest one. Tapping opens every note. */
 export default function NotesTrendCard({ range }: { range: TrendRange }) {
+  const s = useStyles();
   const navigation = useTrendsNavigation();
   const { notes } = useDayNotes();
   const today = useDayKey();
@@ -43,7 +45,9 @@ export default function NotesTrendCard({ range }: { range: TrendRange }) {
   );
 }
 
-const s = StyleSheet.create({
-  sub: { ...typography.small, marginTop: space.xs },
-  latest: { ...typography.caption, marginTop: space.sm },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    sub: { ...typography.small, marginTop: space.xs },
+    latest: { ...typography.caption, marginTop: space.sm },
+  }),
+);

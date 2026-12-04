@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, font, radius, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import { hasSent } from '@/domain/ternary/models/postcards';
@@ -25,6 +26,8 @@ export function SendPostcard({
   stopId: string;
   name: string;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { ternary, hidden, sendPostcard } = useTernary();
   const [state, setState] = useState(SendState.Idle);
   if (!ternary || hidden) return null;
@@ -78,22 +81,24 @@ export function SendPostcard({
   );
 }
 
-const s = StyleSheet.create({
-  button: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    minHeight: 44,
-    marginTop: space.md,
-    paddingHorizontal: space.md,
-    borderRadius: radius.pill,
-    backgroundColor: colors.chipOnDark,
-  },
-  sent: { opacity: 0.85 },
-  label: {
-    fontFamily: font.semibold,
-    fontSize: 13,
-    color: colors.onDark,
-    flexShrink: 1,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    button: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.sm,
+      minHeight: 44,
+      marginTop: space.md,
+      paddingHorizontal: space.md,
+      borderRadius: radius.pill,
+      backgroundColor: colors.chipOnDark,
+    },
+    sent: { opacity: 0.85 },
+    label: {
+      fontFamily: font.semibold,
+      fontSize: 13,
+      color: colors.onDark,
+      flexShrink: 1,
+    },
+  }),
+);

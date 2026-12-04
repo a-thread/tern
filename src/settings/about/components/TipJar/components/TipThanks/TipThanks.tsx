@@ -1,13 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, Text } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 
 /** Stays in the card rather than fading like a toast. */
 export function TipThanks({ text }: { text: string }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const still = useReduceMotion();
   const beat = useRef(new Animated.Value(0)).current;
 
@@ -54,16 +57,18 @@ export function TipThanks({ text }: { text: string }) {
   );
 }
 
-const s = StyleSheet.create({
-  thanks: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    marginTop: space.md,
-    paddingVertical: space.sm,
-    paddingHorizontal: space.md,
-    backgroundColor: colors.auroraTint,
-    borderRadius: radius.md,
-  },
-  text: { ...typography.meta, color: colors.aurora, flex: 1 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    thanks: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.sm,
+      marginTop: space.md,
+      paddingVertical: space.sm,
+      paddingHorizontal: space.md,
+      backgroundColor: colors.auroraTint,
+      borderRadius: radius.md,
+    },
+    text: { ...typography.meta, color: colors.aurora, flex: 1 },
+  }),
+);

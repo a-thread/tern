@@ -8,28 +8,18 @@ import {
   type HostInstance,
 } from 'react-native';
 
-import { colors, space, typography } from '../../theme';
+import { space } from '../../theme';
+import { themedStyles, useTheme } from '../../theme/useTheme';
 import { Icon } from '../ui';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 
-/** Light ink on the page, or pale ink over a dark hero (Journey). */
+/** The page's own ink, or pale ink over a dark hero (Journey). */
 export enum TabHeaderTone {
   Light = 'light',
   OnDark = 'onDark',
 }
 
-const INK = {
-  [TabHeaderTone.Light]: {
-    eyebrow: colors.ink2,
-    title: colors.ink,
-    gear: colors.ink2,
-  },
-  [TabHeaderTone.OnDark]: {
-    eyebrow: '#BDB4D6',
-    title: '#F4F1F8',
-    gear: '#F4F1F8',
-  },
-};
+const ON_DARK = { eyebrow: '#BDB4D6', title: '#F4F1F8', gear: '#F4F1F8' };
 
 /** Always ends with the settings gear, so Settings is one tap from every tab. */
 export function TabHeader({
@@ -51,8 +41,13 @@ export function TabHeader({
   /** The settings gear, for a tip to point at. */
   gearRef?: React.RefObject<HostInstance | null>;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const navigation = useRootNavigation();
-  const ink = INK[tone];
+  const ink =
+    tone === TabHeaderTone.OnDark
+      ? ON_DARK
+      : { eyebrow: colors.ink2, title: colors.ink, gear: colors.ink2 };
 
   return (
     <View style={[s.header, style]}>
@@ -87,17 +82,19 @@ export function TabHeader({
   );
 }
 
-const s = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    paddingHorizontal: space.lg,
-    paddingBottom: space.sm,
-  },
-  titles: { flexShrink: 1 },
-  eyebrow: typography.meta,
-  title: typography.screenTitle,
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  gear: { padding: 2 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    header: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'flex-end',
+      paddingHorizontal: space.lg,
+      paddingBottom: space.sm,
+    },
+    titles: { flexShrink: 1 },
+    eyebrow: typography.meta,
+    title: typography.screenTitle,
+    actions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    gear: { padding: 2 },
+  }),
+);
