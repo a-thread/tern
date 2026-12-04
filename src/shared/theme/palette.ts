@@ -29,7 +29,7 @@ export const lightColors = {
   bubble: '#26262B',
   bubbleBorder: '#26262B',
   onBubble: '#F5F3EE',
-  onBubbleSoft: '#6C6C71',
+  onBubbleSoft: '#B7BCBA',
 
   // primary action — use sparingly
   coral: '#C23A19',

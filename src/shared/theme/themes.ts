@@ -47,7 +47,7 @@ const themeFor = (
     1: colors.kelp,
     2: colors.kelp,
     3: colors.sun,
-    4: colors.coralFill,
+    4: colors.coral,
   } as Record<Tier, string>,
   /** The number on a tier dot, readable on that dot's colour. */
   tierTextColors,
@@ -82,7 +82,7 @@ export const darkTheme: Theme = themeFor(
     1: darkColors.paper,
     2: darkColors.paper,
     3: darkColors.paper,
-    4: darkColors.onAction,
+    4: darkColors.paper,
   },
 );
 

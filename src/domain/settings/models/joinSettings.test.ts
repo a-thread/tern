@@ -40,6 +40,18 @@ describe('joinSettings', () => {
     expect(joined).toMatchObject({ firstName: 'Maya', stepGoal: 4800 });
   });
 
+  it('copes with malformed medications on either side', () => {
+    const broken = { medications: {} } as unknown as typeof phone;
+    expect(joinSettings({ ...phone, ...broken }, account)).toBe(account);
+    const holes = { medications: [null] } as unknown as typeof phone;
+    expect(
+      joinSettings(
+        { ...phone, medications: [newMedication('Vitamin D', 'd')] },
+        { ...account, ...holes },
+      ).medications,
+    ).toHaveLength(1);
+  });
+
   it("takes the phone's finished setup over one the account left halfway, but not its name", () => {
     const joined = joinSettings(phone, {
       ...account,

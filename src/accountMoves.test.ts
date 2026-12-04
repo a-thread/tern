@@ -85,6 +85,7 @@ describe('joinAccount', () => {
     });
     await s.join();
     await s.engine.sync();
+    await s.engine.sync();
     const account = await createLocalSettingsRepository(s.accountDb).load();
     expect(account?.firstName).toBe('Sam');
   });
@@ -148,6 +149,39 @@ describe('joinAccount', () => {
     expect(await engine.pending()).toBe(0);
   });
 
+  it("keeps the phone's settings waiting until they're settled, so signing out can't erase them", async () => {
+    const s = await joining();
+    await createLocalSettingsRepository(s.phoneDb).save(initialSettings);
+    await s.join();
+    await s.engine.push();
+    expect(await s.engine.pending()).toBe(1);
+  });
+
+  it("keeps the phone's settings when the account's were erased earlier", async () => {
+    const s = await joining();
+    const phoneSettings = createLocalSettingsRepository(s.phoneDb);
+    await phoneSettings.save({ ...initialSettings, stepGoal: 4800 });
+    const server = createLocalDbSyncServer(s.accountDb);
+    const erased = {
+      tbl: 'settings',
+      key: {},
+      deleted_at: '2026-11-01T00:00:00.000Z',
+    };
+    const engine = createSyncEngine(s.phoneDb, {
+      ...server,
+      pull: async (since) => {
+        const page = await server.pull(since);
+        return page.unchanged ? page : { ...page, deletions: [erased] };
+      },
+    });
+    await joinAccount(engine, s.phone, s.account, s.phoneDb, 'me', true);
+    await engine.sync();
+    expect((await phoneSettings.load())?.stepGoal).toBe(4800);
+    await engine.push();
+    const account = await createLocalSettingsRepository(s.accountDb).load();
+    expect(account?.stepGoal).toBe(4800);
+  });
+
   it("brings the phone's medications into an account that has settings", async () => {
     const s = await joining();
     const accountSettings = createLocalSettingsRepository(s.accountDb);
@@ -158,6 +192,7 @@ describe('joinAccount', () => {
       onboarding: Onboarding.DONE,
     });
     await s.join();
+    await s.engine.sync();
     await s.engine.sync();
     expect(await accountSettings.load()).toMatchObject({
       firstName: 'Maya',

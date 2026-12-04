@@ -1,5 +1,5 @@
-import { darkColors, type ColorToken } from './palette';
-import { darkTheme, skyFor } from './themes';
+import { darkColors, lightColors, type ColorToken } from './palette';
+import { darkTheme, lightTheme, skyFor } from './themes';
 
 function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -26,8 +26,6 @@ describe('the dark palette', () => {
     ['ink3', 'paper', TEXT],
     ['ink2', 'track', TEXT],
     ['ink', 'segment', TEXT],
-    ['onBubble', 'bubble', TEXT],
-    ['onBubbleSoft', 'bubble', TEXT],
     ['coral', 'card', TEXT],
     ['coral', 'coralTint', TEXT],
     ['danger', 'card', TEXT],
@@ -57,6 +55,22 @@ describe('the dark palette', () => {
       contrast(darkTheme.tierTextColors[tier], darkTheme.tierColors[tier]),
     ).toBeGreaterThanOrEqual(TEXT);
   });
+});
+
+describe('in both palettes', () => {
+  it.each([lightColors, darkColors])('a tip reads to its last line', (c) => {
+    expect(contrast(c.onBubble, c.bubble)).toBeGreaterThanOrEqual(TEXT);
+    expect(contrast(c.onBubbleSoft, c.bubble)).toBeGreaterThanOrEqual(TEXT);
+  });
+
+  it.each([lightTheme, darkTheme])(
+    'the most processed tier shows on its track',
+    ({ colors, tierColors }) => {
+      expect(
+        contrast(tierColors[4], colors.progressTrack),
+      ).toBeGreaterThanOrEqual(CONTROL);
+    },
+  );
 });
 
 describe('skyFor', () => {

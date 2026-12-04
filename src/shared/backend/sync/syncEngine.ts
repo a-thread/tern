@@ -76,8 +76,9 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     );
   }
 
-  /** The first read of the account's settings: joins the phone's to them. */
-  async function settleSettings(s: SyncTable, row: Row): Promise<boolean> {
+  /** Joins the phone's settings to the account's; true when the phone's changed. */
+  async function settleSettings(row: Row): Promise<boolean> {
+    const s = syncTable('settings')!;
     const [mine] = await db.all<{ data: string }>(
       'SELECT data FROM settings WHERE id = 1',
     );
@@ -92,7 +93,6 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     );
     if (own) await db.run("DELETE FROM sync_outbox WHERE tbl = 'settings'");
     else await queueSettings();
-    await setLocalMeta(db, LocalMetaKey.SETTINGS_HELD, null);
     return changed;
   }
 
@@ -214,7 +214,8 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     }
     const seen = await getLocalMeta(db, cursorKey(VERSION));
     const waiting = await waitingKeys();
-    let held = await settingsHeld();
+    const held = await settingsHeld();
+    let accountSettings: Row | null = null;
 
     // The first page looks back for writes that were in flight; later ones carry on exactly.
     let since: SyncSince = {
@@ -238,8 +239,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           for (const row of rows) {
             cursors[s.table] = later(cursors[s.table], String(row.synced_at));
             if (held && s.table === 'settings') {
-              if (await settleSettings(s, row)) changed.add(s.table);
-              held = false;
+              accountSettings = row;
               continue;
             }
             if (waiting.has(`${s.table}|${keyText(s, row)}`)) continue;
@@ -249,6 +249,8 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
         for (const d of page.deletions) {
           cursors[DELETIONS] = later(cursors[DELETIONS], d.deleted_at);
           const s = syncTable(d.tbl);
+          // Settings erased from the account long ago say nothing about the phone's own.
+          if (held && d.tbl === 'settings') continue;
           if (!s || waiting.has(`${d.tbl}|${keyText(s, d.key)}`)) continue;
           if (await deleteIfHere(s, d.key)) changed.add(s.table);
         }
@@ -260,9 +262,11 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
         // Only once every page is in: a phone that stops halfway asks again next time.
         if (!full) {
           await setLocalMeta(db, cursorKey(VERSION), String(page.version));
-          // The account has no settings, so the phone's become its own.
+          // Last, so the app reloads them right away rather than saving its old ones over them.
           if (held) {
-            await queueSettings();
+            if (!accountSettings) await queueSettings();
+            else if (await settleSettings(accountSettings))
+              changed.add('settings');
             await setLocalMeta(db, LocalMetaKey.SETTINGS_HELD, null);
           }
         }
@@ -290,16 +294,8 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     sync(): Promise<Set<string>> {
       running ??= (async () => {
         try {
-          const held = await settingsHeld();
           await push();
-          const changed = await pull();
-          // Settings settled by that read are waiting to go; if this fails, the next sync sends them.
-          if (held) {
-            await push().catch((e) =>
-              console.warn('Could not send the settings yet', e),
-            );
-          }
-          return changed;
+          return await pull();
         } finally {
           running = null;
         }
@@ -342,7 +338,6 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
         );
         if (!sendExisting) return;
         for (const s of SYNC_TABLES) {
-          if (s.table === 'settings' && !sendSettings) continue;
           const keyJson = s.key.length
             ? `json_object(${s.key.map((k) => `'${k}', ${k}`).join(', ')})`
             : `'{}'`;
