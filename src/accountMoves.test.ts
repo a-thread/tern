@@ -5,7 +5,6 @@ import { createLocalDataRepository } from './domain/settings/dataRepository.loca
 import { createLocalRestDaysRepository } from './domain/activity/restDays.repository.local';
 import { createLocalSettingsRepository } from './domain/settings/settings.repository.local';
 import { initialSettings } from './domain/settings/models/appSettings';
-import { newMedication } from './domain/settings/models/medication';
 import { Onboarding } from './domain/settings/models/onboarding';
 import { createSyncEngine } from '@shared/backend/sync/syncEngine';
 import { createLocalDbSyncServer } from '@shared/backend/sync/syncServer.mock';
@@ -76,7 +75,7 @@ describe('joinAccount', () => {
     expect(await restDays(s.accountRest)).toEqual(['2026-10-17']);
   });
 
-  it("sends a finished setup's settings to an account with none", async () => {
+  it("sends a finished setup's settings to the account", async () => {
     const s = await joining();
     await createLocalSettingsRepository(s.phoneDb).save({
       ...initialSettings,
@@ -85,119 +84,8 @@ describe('joinAccount', () => {
     });
     await s.join();
     await s.engine.sync();
-    await s.engine.sync();
     const account = await createLocalSettingsRepository(s.accountDb).load();
     expect(account?.firstName).toBe('Sam');
-  });
-
-  it('keeps the settings of an account that has them, after a look around signed out', async () => {
-    const s = await joining();
-    const accountSettings = createLocalSettingsRepository(s.accountDb);
-    await accountSettings.save({
-      ...initialSettings,
-      firstName: 'Maya',
-      stepGoal: 4800,
-    });
-    await createLocalSettingsRepository(s.phoneDb).save({
-      ...initialSettings,
-      onboarding: Onboarding.DONE,
-    });
-    await s.phoneRest.add('2026-10-17');
-    await s.join();
-    await s.engine.sync();
-    const phone = await createLocalSettingsRepository(s.phoneDb).load();
-    for (const kept of [phone, await accountSettings.load()]) {
-      expect(kept).toMatchObject({ firstName: 'Maya', stepGoal: 4800 });
-    }
-    expect(await restDays(s.accountRest)).toEqual(['2026-10-17']);
-  });
-
-  it("never sends the phone's settings before the account's are read, even if that fails", async () => {
-    const s = await joining();
-    const accountSettings = createLocalSettingsRepository(s.accountDb);
-    const phoneSettings = createLocalSettingsRepository(s.phoneDb);
-    await accountSettings.save({ ...initialSettings, firstName: 'Maya' });
-    await phoneSettings.save({
-      ...initialSettings,
-      onboarding: Onboarding.DONE,
-    });
-    const server = createLocalDbSyncServer(s.accountDb);
-    let offline = true;
-    const engine = createSyncEngine(s.phoneDb, {
-      ...server,
-      pull: async (since) => {
-        if (offline) throw new Error('offline');
-        return server.pull(since);
-      },
-    });
-    // The account can't be reached to join it, either.
-    const unreachable = {
-      ...s.account,
-      exportAll: () => Promise.reject(new Error('offline')),
-    };
-    await joinAccount(engine, s.phone, unreachable, s.phoneDb, 'me', true);
-    await expect(engine.sync()).rejects.toThrow('offline');
-    // The app saves settings by itself on its first open.
-    await phoneSettings.save({ ...initialSettings, celebratedMilestone: 0 });
-    await expect(engine.sync()).rejects.toThrow('offline');
-    expect((await accountSettings.load())?.firstName).toBe('Maya');
-
-    offline = false;
-    await engine.sync();
-    expect((await accountSettings.load())?.firstName).toBe('Maya');
-    expect((await phoneSettings.load())?.firstName).toBe('Maya');
-    expect(await engine.pending()).toBe(0);
-  });
-
-  it("keeps the phone's settings waiting until they're settled, so signing out can't erase them", async () => {
-    const s = await joining();
-    await createLocalSettingsRepository(s.phoneDb).save(initialSettings);
-    await s.join();
-    await s.engine.push();
-    expect(await s.engine.pending()).toBe(1);
-  });
-
-  it("keeps the phone's settings when the account's were erased earlier", async () => {
-    const s = await joining();
-    const phoneSettings = createLocalSettingsRepository(s.phoneDb);
-    await phoneSettings.save({ ...initialSettings, stepGoal: 4800 });
-    const server = createLocalDbSyncServer(s.accountDb);
-    const erased = {
-      tbl: 'settings',
-      key: {},
-      deleted_at: '2026-11-01T00:00:00.000Z',
-    };
-    const engine = createSyncEngine(s.phoneDb, {
-      ...server,
-      pull: async (since) => {
-        const page = await server.pull(since);
-        return page.unchanged ? page : { ...page, deletions: [erased] };
-      },
-    });
-    await joinAccount(engine, s.phone, s.account, s.phoneDb, 'me', true);
-    await engine.sync();
-    expect((await phoneSettings.load())?.stepGoal).toBe(4800);
-    await engine.push();
-    const account = await createLocalSettingsRepository(s.accountDb).load();
-    expect(account?.stepGoal).toBe(4800);
-  });
-
-  it("brings the phone's medications into an account that has settings", async () => {
-    const s = await joining();
-    const accountSettings = createLocalSettingsRepository(s.accountDb);
-    await accountSettings.save({ ...initialSettings, firstName: 'Maya' });
-    await createLocalSettingsRepository(s.phoneDb).save({
-      ...initialSettings,
-      medications: [newMedication('Vitamin D', 'd')],
-      onboarding: Onboarding.DONE,
-    });
-    await s.join();
-    await s.engine.sync();
-    await s.engine.sync();
-    expect(await accountSettings.load()).toMatchObject({
-      firstName: 'Maya',
-      medications: [{ id: 'd', name: 'Vitamin D' }],
-    });
   });
 
   it('queues nothing again once the phone syncs with the account', async () => {

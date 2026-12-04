@@ -261,8 +261,6 @@ describe('sync engine', () => {
        VALUES ('f1', '2026-11-28', 'lunch', 'Soup', 1, '1 bowl', 200, 8, 20, 6, 2, 1,
          '{"quantity":1}', '2026-11-28T12:00:00.000Z')`,
     );
-    // The first sync reads the account's settings, the next sends the phone's.
-    await a.engine.sync();
     await a.engine.sync();
     expect(account.rows('settings')[0]).toMatchObject({
       data: { stepGoal: 9000 },
@@ -320,8 +318,6 @@ describe('sync engine', () => {
     await a.db.run(
       'INSERT OR REPLACE INTO settings (id, data, updated_at) VALUES (1, \'{"stepGoal":9000,"aim":"maintain"}\', \'2026-11-28T10:00:00.000Z\')',
     );
-    // The first sync reads the account's settings, the next sends the phone's.
-    await a.engine.sync();
     await a.engine.sync();
     const [key] = [...account.table('settings').keys()];
     const row = account.table('settings').get(key)!;

@@ -1,7 +1,6 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { initialSettings } from '@/domain/settings/models/appSettings';
 import { createMemorySettingsRepository } from '@/domain/settings/settings.repository';
 import { SettingsProvider } from '@/domain/settings/SettingsContext';
 import { ToastProvider } from '@shared/state/ToastContext';
@@ -32,11 +31,7 @@ const ENDED: SubscriptionStatus = {
   expiresAt: null,
 };
 
-function show(
-  status: SubscriptionStatus,
-  signedIn: boolean,
-  settings = createMemorySettingsRepository(),
-) {
+function show(status: SubscriptionStatus, signedIn: boolean) {
   mockAuth.session = signedIn
     ? { user: { id: 'me', email: 'me@example.com' } }
     : null;
@@ -46,7 +41,7 @@ function show(
         repo={createMemorySubscriptionRepository(status)}
         userId={signedIn ? 'me' : null}
       >
-        <SettingsProvider repo={settings}>
+        <SettingsProvider repo={createMemorySettingsRepository()}>
           <ProfileSection />
         </SettingsProvider>
       </SubscriptionProvider>
@@ -73,17 +68,6 @@ describe('ProfileSection', () => {
     expect(screen.getByLabelText('First name')).toBeTruthy();
     expect(screen.getByText('me@example.com')).toBeTruthy();
     expect(await screen.findByLabelText('Synced to your account')).toBeTruthy();
-  });
-
-  it('puts the name back when it is left empty', async () => {
-    const settings = createMemorySettingsRepository();
-    await settings.save({ ...initialSettings, firstName: 'Maya' });
-    show(PLUS, true, settings);
-    await screen.findByDisplayValue('Maya');
-    fireEvent.changeText(screen.getByLabelText('First name'), '  ');
-    fireEvent(screen.getByLabelText('First name'), 'blur');
-    expect(screen.getByDisplayValue('Maya')).toBeTruthy();
-    expect((await settings.load())?.firstName).toBe('Maya');
   });
 
   it('with an account, opens Account and data', () => {

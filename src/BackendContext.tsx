@@ -144,8 +144,6 @@ export type Backend = {
   ternary?: TernaryRepository;
   /** A phone syncing with an account. */
   sync?: SyncHandle;
-  /** The log belongs to the signed-in account, so a missing name is filled in from its sign-up. */
-  ownedByAccount?: boolean;
 };
 
 /** Local mock data — used when no Supabase keys are configured, and in tests. */
@@ -289,7 +287,6 @@ export function createSyncedBackend(
     // An account starts from the app's usual defaults, as it did before it synced.
     settingsDefaults: undefined,
     sync: { engine, onLocalWrite: watched.onWrite },
-    ownedByAccount: true,
   };
 }
 
