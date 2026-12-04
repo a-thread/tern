@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, typography } from '../../theme';
+import { themedStyles, useTheme } from '../../theme/useTheme';
 import { FootNote, Group, GroupLabel } from '@shared/components/ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import {
@@ -16,6 +16,8 @@ import { Radio } from './components/Radio/Radio';
 import { SplitDetail } from './components/SplitDetail/SplitDetail';
 
 export function MacroSplitPicker() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { settings, updateSettings } = useSettings();
   const [editing, setEditing] = useState(false);
 
@@ -78,14 +80,16 @@ export function MacroSplitPicker() {
   );
 }
 
-const s = StyleSheet.create({
-  presetRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 12,
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-  },
-  rowTitle: typography.rowTitle,
-  rowSub: { ...typography.caption, marginTop: 2 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    presetRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 12,
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+    },
+    rowTitle: typography.rowTitle,
+    rowSub: { ...typography.caption, marginTop: 2 },
+  }),
+);

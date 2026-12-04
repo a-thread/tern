@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
-import { colors } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { FlockLooks } from '@/journey/models/flockLooks';
 import { FlockBadge } from '@/journey/ternary/components/FlockBadge/FlockBadge';
@@ -29,6 +29,7 @@ export function LookCell({
   off: boolean;
   onChoose: () => void;
 }) {
+  const s = useStyles();
   const still = useReduceMotion();
   const on = useRef(new Animated.Value(chosen ? 1 : 0)).current;
   const was = useRef(chosen);
@@ -104,21 +105,23 @@ export function LookCell({
   );
 }
 
-const s = StyleSheet.create({
-  // A quarter of the row each, so four sit across whatever the width.
-  cell: {
-    width: '25%',
-    height: CellSizes.OUTER,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ring: {
-    position: 'absolute',
-    width: CellSizes.OUTER,
-    height: CellSizes.OUTER,
-    borderRadius: CellSizes.OUTER / 2,
-    borderWidth: CellSizes.RING,
-    borderColor: colors.coral,
-  },
-  off: { opacity: 0.35 },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    // A quarter of the row each, so four sit across whatever the width.
+    cell: {
+      width: '25%',
+      height: CellSizes.OUTER,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    ring: {
+      position: 'absolute',
+      width: CellSizes.OUTER,
+      height: CellSizes.OUTER,
+      borderRadius: CellSizes.OUTER / 2,
+      borderWidth: CellSizes.RING,
+      borderColor: colors.coral,
+    },
+    off: { opacity: 0.35 },
+  }),
+);

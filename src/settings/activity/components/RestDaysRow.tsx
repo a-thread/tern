@@ -1,11 +1,12 @@
 import React from 'react';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { IconBadge, Row, Icon } from '@shared/components/ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 
 /** A Settings row showing the weekly rest-day allowance; tapping it opens the rest-days screen. */
 export function RestDaysRow({ onPress }: { onPress: () => void }) {
+  const { colors } = useTheme();
   const { settings } = useSettings();
   return (
     <Row

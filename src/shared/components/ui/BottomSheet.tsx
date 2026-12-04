@@ -11,7 +11,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, space } from '../../theme';
+import { space } from '../../theme';
+import { themedStyles } from '../../theme/useTheme';
 
 const FADE_IN_MS = 180;
 const SLIDE_IN_MS = 280;
@@ -31,6 +32,7 @@ export function BottomSheet({
   onHidden?: () => void;
   children: React.ReactNode;
 }) {
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   // Stays mounted through the exit animation, then lets the modal go.
@@ -124,13 +126,15 @@ export function BottomSheet({
   );
 }
 
-const s = StyleSheet.create({
-  scrim: { backgroundColor: 'rgba(43,38,34,0.35)' },
-  anchor: { flex: 1, justifyContent: 'flex-end' },
-  sheet: {
-    backgroundColor: colors.card,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: space.lg,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    scrim: { backgroundColor: 'rgba(43,38,34,0.35)' },
+    anchor: { flex: 1, justifyContent: 'flex-end' },
+    sheet: {
+      backgroundColor: colors.card,
+      borderTopLeftRadius: 20,
+      borderTopRightRadius: 20,
+      padding: space.lg,
+    },
+  }),
+);

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, typography } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 
 /** `nested` (default) indents under a reminder's toggle. */
 export function SettingsSubRow({
@@ -13,6 +14,7 @@ export function SettingsSubRow({
   nested?: boolean;
   children: React.ReactNode;
 }) {
+  const s = useStyles();
   return (
     <View style={[s.row, nested ? s.rowNested : s.rowTop]}>
       <Text style={nested ? s.label : s.labelTop}>{label}</Text>
@@ -21,10 +23,12 @@ export function SettingsSubRow({
   );
 }
 
-const s = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13 },
-  rowNested: { paddingLeft: 26, paddingVertical: 8 },
-  rowTop: { paddingVertical: 10 },
-  label: { flex: 1, fontFamily: font.body, fontSize: 13, color: colors.ink2 },
-  labelTop: { ...typography.rowTitle, flex: 1 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13 },
+    rowNested: { paddingLeft: 26, paddingVertical: 8 },
+    rowTop: { paddingVertical: 10 },
+    label: { flex: 1, fontFamily: font.body, fontSize: 13, color: colors.ink2 },
+    labelTop: { ...typography.rowTitle, flex: 1 },
+  }),
+);

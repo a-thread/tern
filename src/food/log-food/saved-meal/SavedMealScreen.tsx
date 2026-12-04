@@ -10,7 +10,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { SheetNav } from '@shared/components/ui';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import { SavedMealLimits } from '@/domain/saved-meals/models/savedMeals';
@@ -22,6 +23,8 @@ type Props = NativeStackScreenProps<LogFoodStackParamList, 'SavedMeal'>;
 
 /** A saved meal: what's in it, and one tap to add all of it to a meal. */
 export default function SavedMealScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { meal: initialMeal, mealId } = route.params;
   const insets = useSafeAreaInsets();
   const { meals, renameMeal, deleteMeal, startDraft } = useSavedMeals();
@@ -133,35 +136,37 @@ export default function SavedMealScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  head: { paddingVertical: space.md },
-  name: {
-    fontFamily: font.display,
-    fontSize: 24,
-    color: colors.ink,
-    letterSpacing: -0.2,
-    padding: 0,
-  },
-  error: {
-    fontFamily: font.body,
-    fontSize: 12.5,
-    color: colors.danger,
-    marginTop: 4,
-  },
-  sub: { ...typography.meta, marginTop: 4 },
-  editBtn: { alignItems: 'center', paddingTop: space.lg },
-  editText: { fontFamily: font.semibold, fontSize: 13.5, color: colors.ink },
-  deleteBtn: { alignItems: 'center', paddingVertical: space.lg },
-  deleteText: {
-    fontFamily: font.semibold,
-    fontSize: 13.5,
-    color: colors.danger,
-  },
-  gone: {
-    fontFamily: font.body,
-    fontSize: 13.5,
-    color: colors.ink2,
-    textAlign: 'center',
-    padding: space.xl,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    head: { paddingVertical: space.md },
+    name: {
+      fontFamily: font.display,
+      fontSize: 24,
+      color: colors.ink,
+      letterSpacing: -0.2,
+      padding: 0,
+    },
+    error: {
+      fontFamily: font.body,
+      fontSize: 12.5,
+      color: colors.danger,
+      marginTop: 4,
+    },
+    sub: { ...typography.meta, marginTop: 4 },
+    editBtn: { alignItems: 'center', paddingTop: space.lg },
+    editText: { fontFamily: font.semibold, fontSize: 13.5, color: colors.ink },
+    deleteBtn: { alignItems: 'center', paddingVertical: space.lg },
+    deleteText: {
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+      color: colors.danger,
+    },
+    gone: {
+      fontFamily: font.body,
+      fontSize: 13.5,
+      color: colors.ink2,
+      textAlign: 'center',
+      padding: space.xl,
+    },
+  }),
+);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
-import { colors } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 
 const SPRITE = require('../../../../assets/tern-landing.png');
 
@@ -15,6 +15,7 @@ class LandingSprite {
 
 /** A still tern standing on a line of ground; decoration only. */
 export default function RestingTern({ width = 120 }: { width?: number }) {
+  const s = useStyles();
   const height = (width * LandingSprite.CELL.h) / LandingSprite.CELL.w;
   const feet = height * LandingSprite.FEET_Y;
   return (
@@ -41,14 +42,16 @@ export default function RestingTern({ width = 120 }: { width?: number }) {
   );
 }
 
-const s = StyleSheet.create({
-  frame: { position: 'absolute', top: 0, left: 0, overflow: 'hidden' },
-  ground: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    height: 2,
-    borderRadius: 1,
-    backgroundColor: colors.border,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    frame: { position: 'absolute', top: 0, left: 0, overflow: 'hidden' },
+    ground: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      height: 2,
+      borderRadius: 1,
+      backgroundColor: colors.border,
+    },
+  }),
+);

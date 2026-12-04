@@ -11,7 +11,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
 import { useConnectHealth } from '@shared/hooks/useConnectHealth';
 import { healthAccessPath, healthAppName } from '@shared/utils/healthApp';
@@ -36,6 +37,8 @@ import { noStepsThisWeek } from '../../domain/activity/models/dayRecord';
 import { useMovement } from '../../domain/movement/MovementContext';
 
 export default function HealthDataScreen() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { settings, updateSettings } = useSettings();
@@ -90,8 +93,8 @@ export default function HealthDataScreen() {
         }}
       >
         <View style={s.summaryCard}>
-          <IconBadge bg='#E4EFE6'>
-            <Icon name='heart-pulse' size={19} color='#3B6B4A' />
+          <IconBadge bg={colors.doneTint}>
+            <Icon name='heart-pulse' size={19} color={colors.done} />
           </IconBadge>
           <View style={{ flex: 1 }}>
             <Text style={s.rowTitle}>{healthApp}</Text>
@@ -108,7 +111,7 @@ export default function HealthDataScreen() {
             </Text>
           </View>
           {unavailable ? null : status === StepsStatus.Connected ? (
-            <Chip bg='#E4EFE6' color='#3B6B4A'>
+            <Chip bg={colors.doneTint} color={colors.done}>
               On
             </Chip>
           ) : (
@@ -119,7 +122,7 @@ export default function HealthDataScreen() {
               accessibilityRole='button'
               accessibilityLabel='Off. Tap to allow access to steps'
             >
-              <Chip bg='#E4EFE6' color='#3B6B4A'>
+              <Chip bg={colors.doneTint} color={colors.done}>
                 Off
               </Chip>
             </Pressable>
@@ -208,36 +211,38 @@ export default function HealthDataScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  hint: {
-    backgroundColor: colors.sunTint,
-    borderRadius: radius.md,
-    padding: space.md,
-    marginTop: space.md,
-  },
-  hintText: { ...typography.meta, color: colors.ink },
-  summaryCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 11,
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-    marginTop: 6,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-  },
-  rowTitle: typography.rowTitle,
-  rowSub: { ...typography.caption, marginTop: 2 },
-  link: { color: colors.coral },
-  dangerBtn: { alignItems: 'center', paddingVertical: 11, marginTop: 8 },
-  dangerText: {
-    fontFamily: font.semibold,
-    fontSize: 13.5,
-    color: colors.danger,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    hint: {
+      backgroundColor: colors.sunTint,
+      borderRadius: radius.md,
+      padding: space.md,
+      marginTop: space.md,
+    },
+    hintText: { ...typography.meta, color: colors.ink },
+    summaryCard: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 11,
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+      marginTop: 6,
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+    },
+    rowTitle: typography.rowTitle,
+    rowSub: { ...typography.caption, marginTop: 2 },
+    link: { color: colors.coral },
+    dangerBtn: { alignItems: 'center', paddingVertical: 11, marginTop: 8 },
+    dangerText: {
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+      color: colors.danger,
+    },
+  }),
+);

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 
 /** Leaving the ternary, set apart in red since it can't be undone. */
@@ -15,6 +16,8 @@ export function LeaveRow({
   alone: boolean;
   onPress: () => void;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <Pressable
       style={({ pressed }) => [s.row, pressed && s.pressed]}
@@ -39,21 +42,23 @@ export function LeaveRow({
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    marginTop: space.lg,
-    paddingHorizontal: space.md,
-    paddingVertical: space.md,
-    backgroundColor: colors.card,
-    borderWidth: 1.5,
-    borderColor: colors.danger,
-    borderRadius: radius.lg,
-  },
-  pressed: { opacity: 0.7 },
-  words: { flex: 1, gap: 2 },
-  title: { ...typography.rowTitle, color: colors.danger },
-  sub: { ...typography.caption, lineHeight: 16 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.md,
+      marginTop: space.lg,
+      paddingHorizontal: space.md,
+      paddingVertical: space.md,
+      backgroundColor: colors.card,
+      borderWidth: 1.5,
+      borderColor: colors.danger,
+      borderRadius: radius.lg,
+    },
+    pressed: { opacity: 0.7 },
+    words: { flex: 1, gap: 2 },
+    title: { ...typography.rowTitle, color: colors.danger },
+    sub: { ...typography.caption, lineHeight: 16 },
+  }),
+);

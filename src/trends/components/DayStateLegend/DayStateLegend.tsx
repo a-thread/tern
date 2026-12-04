@@ -1,11 +1,12 @@
 import React from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 
+import { useTheme } from '@shared/theme/useTheme';
 import { DayState } from '@shared/models/dayState';
 import { LegendDot } from '../LegendDot';
 import { DayStateLook } from '../../utils/dayStateStyle';
 
-/** Draws from `DayStateLook.STYLE`, like the bars and grid. */
+/** Draws from `DayStateLook.style`, like the bars and grid. */
 export function DayStateLegend({
   frozen = false,
   children,
@@ -17,6 +18,8 @@ export function DayStateLegend({
   children?: React.ReactNode;
   style?: ViewStyle;
 }) {
+  const { colors } = useTheme();
+  const dayStyle = DayStateLook.style(colors);
   const states = [
     DayState.Goal,
     DayState.Partial,
@@ -28,8 +31,8 @@ export function DayStateLegend({
       {states.map((state) => (
         <LegendDot
           key={state}
-          color={DayStateLook.STYLE[state].backgroundColor}
-          border={DayStateLook.STYLE[state].borderColor}
+          color={dayStyle[state].backgroundColor}
+          border={dayStyle[state].borderColor}
           label={DayStateLook.LABEL[state]}
         />
       ))}

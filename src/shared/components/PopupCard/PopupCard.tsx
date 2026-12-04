@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { colors, font } from '@shared/theme';
+import { font } from '@shared/theme';
+import { lightColors } from '@shared/theme/palette';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 
 /** The card's width; the confetti and route are laid out against it. */
@@ -102,7 +103,7 @@ const s = StyleSheet.create({
   link: {
     fontFamily: font.semibold,
     fontSize: 13,
-    color: colors.sunLight,
+    color: lightColors.sunLight,
     marginTop: 16,
   },
 });
@@ -147,7 +148,7 @@ export const popup = StyleSheet.create({
     fontSize: 12.5,
     color: 'rgba(255,255,255,0.88)',
   },
-  gold: { fontFamily: font.semibold, color: colors.sunLight },
+  gold: { fontFamily: font.semibold, color: lightColors.sunLight },
   soft: {
     fontFamily: font.body,
     fontSize: 11.5,

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import type { IconName } from '@shared/components/ui/Icon';
 
@@ -15,7 +16,7 @@ export function Bullet({
   first,
   sub,
   icon,
-  iconColor = colors.ink2,
+  iconColor,
 }: {
   /** Text, which may hold a link (a nested pressable `Text`). */
   children: React.ReactNode;
@@ -27,11 +28,13 @@ export function Bullet({
   icon?: IconName;
   iconColor?: string;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <View style={[s.row, !first && s.gap, sub && s.sub]}>
       {icon ? (
         <View style={s.icon}>
-          <Icon name={icon} size={16} color={iconColor} />
+          <Icon name={icon} size={16} color={iconColor ?? colors.ink2} />
         </View>
       ) : (
         <Text style={s.dot} importantForAccessibility='no'>
@@ -43,12 +46,14 @@ export function Bullet({
   );
 }
 
-const s = StyleSheet.create({
-  row: { flexDirection: 'row', gap: space.sm },
-  gap: { marginTop: space.xs },
-  sub: { marginLeft: space.lg },
-  dot: { ...typography.meta, lineHeight: 19 },
-  // Centred on the first line of text, whose line height is 19.
-  icon: { height: 19, justifyContent: 'center' },
-  text: { ...typography.meta, lineHeight: 19, flex: 1 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    row: { flexDirection: 'row', gap: space.sm },
+    gap: { marginTop: space.xs },
+    sub: { marginLeft: space.lg },
+    dot: { ...typography.meta, lineHeight: 19 },
+    // Centred on the first line of text, whose line height is 19.
+    icon: { height: 19, justifyContent: 'center' },
+    text: { ...typography.meta, lineHeight: 19, flex: 1 },
+  }),
+);

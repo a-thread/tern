@@ -13,7 +13,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
 import { WeightTrend } from '@shared/components/WeightTrend';
 import type { RootStackParamList } from '../navigation/types';
@@ -56,6 +57,8 @@ const PIPS = Array.from(
 );
 
 export default function CheckInScreen({ navigation }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   // The viewed day: today, or yesterday when filling it in from a past day.
   const { day: today, today: realToday } = useViewedDay();
@@ -105,7 +108,7 @@ export default function CheckInScreen({ navigation }: Props) {
 
   const value = scores[active];
   const meta = METRICS.find((m) => m.id === active)!;
-  const color = scoreColor(active, value);
+  const color = scoreColor(active, value, colors);
 
   // The number gives a small bounce each time the score changes (or the metric switches).
   const pop = useRef(new Animated.Value(1)).current;
@@ -178,7 +181,9 @@ export default function CheckInScreen({ navigation }: Props) {
                 onPress={() => setActive(m.id)}
                 style={[
                   s.switchItem,
-                  on && { backgroundColor: scoreColor(m.id, scores[m.id]) },
+                  on && {
+                    backgroundColor: scoreColor(m.id, scores[m.id], colors),
+                  },
                 ]}
                 accessibilityRole='button'
                 accessibilityState={{ selected: on }}
@@ -200,7 +205,7 @@ export default function CheckInScreen({ navigation }: Props) {
         </View>
 
         <LinearGradient
-          colors={[scoreTint(active, value), colors.card]}
+          colors={[scoreTint(active, value, colors), colors.card]}
           style={s.hero}
         >
           <MoodFace smile={smile(active, value)} color={color} />
@@ -231,6 +236,7 @@ export default function CheckInScreen({ navigation }: Props) {
                           backgroundColor: scoreColor(
                             active,
                             t.visible ? t.v : value,
+                            colors,
                           ),
                         },
                       ]}
@@ -265,7 +271,9 @@ export default function CheckInScreen({ navigation }: Props) {
                 s.pip,
                 {
                   backgroundColor:
-                    n <= value ? scoreColor(active, n) : colors.doveTint,
+                    n <= value
+                      ? scoreColor(active, n, colors)
+                      : colors.doveTint,
                 },
                 n === value && s.pipCurrent,
               ]}
@@ -280,7 +288,10 @@ export default function CheckInScreen({ navigation }: Props) {
             <Pressable
               key={d}
               onPress={() => setScore(active, scoresRef.current[active] + d)}
-              style={[s.stepBtn, { backgroundColor: scoreTint(active, value) }]}
+              style={[
+                s.stepBtn,
+                { backgroundColor: scoreTint(active, value, colors) },
+              ]}
               accessibilityRole='button'
               accessibilityLabel={`${d > 0 ? 'Raise' : 'Lower'} ${meta.label.toLowerCase()} by 1`}
             >
@@ -324,7 +335,7 @@ export default function CheckInScreen({ navigation }: Props) {
             <Text
               style={[
                 s.rowSub,
-                { color: scoreColor(MoodMetric.Mood, scores.mood) },
+                { color: scoreColor(MoodMetric.Mood, scores.mood, colors) },
               ]}
             >
               {`${scores.mood} · ${scoreWord(MoodMetric.Mood, scores.mood)}`}
@@ -336,7 +347,9 @@ export default function CheckInScreen({ navigation }: Props) {
               <Text
                 style={[
                   s.rowSub,
-                  { color: scoreColor(MoodMetric.Stress, scores.stress) },
+                  {
+                    color: scoreColor(MoodMetric.Stress, scores.stress, colors),
+                  },
                 ]}
               >
                 {`${scores.stress} · ${scoreWord(MoodMetric.Stress, scores.stress)}`}
@@ -362,118 +375,124 @@ export default function CheckInScreen({ navigation }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  switch: {
-    flexDirection: 'row',
-    alignSelf: 'center',
-    backgroundColor: colors.card,
-    borderRadius: radius.md,
-    padding: 3,
-    marginTop: space.sm,
-    marginBottom: space.md,
-  },
-  switchItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 22,
-    paddingVertical: 7,
-    borderRadius: radius.md - 2,
-  },
-  unsetDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: colors.coral,
-  },
-  switchText: { fontFamily: font.semibold, fontSize: 13, color: colors.ink2 },
-  switchTextOn: { color: colors.card },
-  hero: {
-    alignItems: 'center',
-    borderRadius: radius.lg,
-    paddingTop: space.lg,
-    paddingBottom: space.sm,
-    overflow: 'hidden',
-  },
-  display: {
-    alignItems: 'baseline',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginTop: space.sm,
-  },
-  val: {
-    minWidth: 60,
-    textAlign: 'center',
-    fontFamily: font.displayMedium,
-    fontSize: 52,
-    lineHeight: 58,
-  },
-  unit: {
-    fontFamily: font.body,
-    fontSize: 15,
-    color: colors.ink2,
-    marginLeft: 5,
-  },
-  word: { fontFamily: font.semibold, fontSize: 14, marginBottom: space.sm },
-  ruler: {
-    height: RULER_H,
-    width: '100%',
-    justifyContent: 'flex-end',
-    overflow: 'hidden',
-  },
-  rulerTrack: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    height: RULER_H - 6,
-    width: TICK_W * (TICKS_EACH_SIDE * 2 + 1),
-    alignSelf: 'center',
-  },
-  tickCol: { width: TICK_W, alignItems: 'center' },
-  tick: { borderRadius: 3 },
-  tickLabel: { ...typography.tick, position: 'absolute', top: 40 },
-  pips: { flexDirection: 'row', gap: 5, marginTop: space.md },
-  pip: { flex: 1, height: 12, borderRadius: 6 },
-  pipCurrent: { transform: [{ scaleY: 1.5 }] },
-  stepRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: space.sm,
-    marginVertical: space.md,
-  },
-  stepBtn: {
-    minWidth: 56,
-    alignItems: 'center',
-    paddingVertical: 8,
-    borderRadius: radius.md,
-  },
-  stepText: { fontFamily: font.semibold, fontSize: 13.5 },
-  hint: {
-    ...typography.caption,
-    textAlign: 'center',
-    lineHeight: 17,
-    paddingHorizontal: 12,
-  },
-  weekCard: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  weekTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-    marginBottom: 8,
-  },
-  weekVal: { fontFamily: font.displayMedium, fontSize: 19, color: colors.ink },
-  weekSub: typography.caption,
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-  },
-  rowTitle: typography.rowTitle,
-  rowSub: { fontFamily: font.body, fontSize: 12, color: colors.ink2 },
-  danger: { color: colors.danger },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    switch: {
+      flexDirection: 'row',
+      alignSelf: 'center',
+      backgroundColor: colors.card,
+      borderRadius: radius.md,
+      padding: 3,
+      marginTop: space.sm,
+      marginBottom: space.md,
+    },
+    switchItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      paddingHorizontal: 22,
+      paddingVertical: 7,
+      borderRadius: radius.md - 2,
+    },
+    unsetDot: {
+      width: 6,
+      height: 6,
+      borderRadius: 3,
+      backgroundColor: colors.coralFill,
+    },
+    switchText: { fontFamily: font.semibold, fontSize: 13, color: colors.ink2 },
+    switchTextOn: { color: colors.card },
+    hero: {
+      alignItems: 'center',
+      borderRadius: radius.lg,
+      paddingTop: space.lg,
+      paddingBottom: space.sm,
+      overflow: 'hidden',
+    },
+    display: {
+      alignItems: 'baseline',
+      flexDirection: 'row',
+      justifyContent: 'center',
+      marginTop: space.sm,
+    },
+    val: {
+      minWidth: 60,
+      textAlign: 'center',
+      fontFamily: font.displayMedium,
+      fontSize: 52,
+      lineHeight: 58,
+    },
+    unit: {
+      fontFamily: font.body,
+      fontSize: 15,
+      color: colors.ink2,
+      marginLeft: 5,
+    },
+    word: { fontFamily: font.semibold, fontSize: 14, marginBottom: space.sm },
+    ruler: {
+      height: RULER_H,
+      width: '100%',
+      justifyContent: 'flex-end',
+      overflow: 'hidden',
+    },
+    rulerTrack: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      height: RULER_H - 6,
+      width: TICK_W * (TICKS_EACH_SIDE * 2 + 1),
+      alignSelf: 'center',
+    },
+    tickCol: { width: TICK_W, alignItems: 'center' },
+    tick: { borderRadius: 3 },
+    tickLabel: { ...typography.tick, position: 'absolute', top: 40 },
+    pips: { flexDirection: 'row', gap: 5, marginTop: space.md },
+    pip: { flex: 1, height: 12, borderRadius: 6 },
+    pipCurrent: { transform: [{ scaleY: 1.5 }] },
+    stepRow: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: space.sm,
+      marginVertical: space.md,
+    },
+    stepBtn: {
+      minWidth: 56,
+      alignItems: 'center',
+      paddingVertical: 8,
+      borderRadius: radius.md,
+    },
+    stepText: { fontFamily: font.semibold, fontSize: 13.5 },
+    hint: {
+      ...typography.caption,
+      textAlign: 'center',
+      lineHeight: 17,
+      paddingHorizontal: 12,
+    },
+    weekCard: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    weekTop: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'baseline',
+      marginBottom: 8,
+    },
+    weekVal: {
+      fontFamily: font.displayMedium,
+      fontSize: 19,
+      color: colors.ink,
+    },
+    weekSub: typography.caption,
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+    },
+    rowTitle: typography.rowTitle,
+    rowSub: { fontFamily: font.body, fontSize: 12, color: colors.ink2 },
+    danger: { color: colors.danger },
+  }),
+);

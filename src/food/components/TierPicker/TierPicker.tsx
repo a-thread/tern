@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { colors, font, radius, tierColors, typography } from '@shared/theme';
+import { font, radius } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import type { Tier } from '@/domain/food/models/foodEntry';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { TierDot } from '@shared/components/TierDot';
@@ -26,6 +27,8 @@ export function TierPicker({
   suggestedBy?: SearchResult['source'];
   showNumber?: boolean;
 }) {
+  const { colors, tierColors } = useTheme();
+  const s = useStyles();
   const note = tierSuggestionNote(suggested, suggestedBy);
   return (
     <View>
@@ -68,29 +71,34 @@ export function TierPicker({
   );
 }
 
-const s = StyleSheet.create({
-  tierPicker: { flexDirection: 'row', gap: 7 },
-  tierOpt: {
-    flex: 1,
-    borderRadius: radius.md,
-    paddingVertical: 9,
-    alignItems: 'center',
-    gap: 4,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: '#fff',
-  },
-  tierOptSel: { borderColor: colors.coral, backgroundColor: colors.coralTint },
-  tierOptLabel: typography.small,
-  tierOptLabelSel: { fontFamily: font.bold, color: colors.ink },
-  suggestNote: {
-    fontFamily: font.body,
-    fontSize: 11,
-    lineHeight: 16,
-    color: colors.ink2,
-    backgroundColor: colors.waterTint,
-    borderRadius: radius.md,
-    padding: 10,
-    marginTop: 9,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    tierPicker: { flexDirection: 'row', gap: 7 },
+    tierOpt: {
+      flex: 1,
+      borderRadius: radius.md,
+      paddingVertical: 9,
+      alignItems: 'center',
+      gap: 4,
+      borderWidth: 1.5,
+      borderColor: colors.border,
+      backgroundColor: colors.card,
+    },
+    tierOptSel: {
+      borderColor: colors.coral,
+      backgroundColor: colors.coralTint,
+    },
+    tierOptLabel: typography.small,
+    tierOptLabelSel: { fontFamily: font.bold, color: colors.ink },
+    suggestNote: {
+      fontFamily: font.body,
+      fontSize: 11,
+      lineHeight: 16,
+      color: colors.ink2,
+      backgroundColor: colors.waterTint,
+      borderRadius: radius.md,
+      padding: 10,
+      marginTop: 9,
+    },
+  }),
+);

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
 import { TernaryRules } from '@/domain/ternary/models/ternary';
 import { FlockLooks } from '@/journey/models/flockLooks';
@@ -23,6 +24,8 @@ export function YouFields({
   /** Birds friends already fly, greyed out; known on Join once the code is in. */
   taken?: ReadonlySet<number>;
 }) {
+  const { typography } = useTheme();
+  const s = useStyles();
   return (
     <View>
       <TernaryField
@@ -47,7 +50,9 @@ export function YouFields({
   );
 }
 
-const s = StyleSheet.create({
-  label: { flexDirection: 'row', marginBottom: space.xs },
-  note: { ...typography.caption, lineHeight: 16, marginBottom: space.sm },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    label: { flexDirection: 'row', marginBottom: space.xs },
+    note: { ...typography.caption, lineHeight: 16, marginBottom: space.sm },
+  }),
+);

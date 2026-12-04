@@ -9,14 +9,8 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 
-import {
-  colors,
-  font,
-  radius,
-  space,
-  tierColors,
-  typography,
-} from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { GroupLabel, InfoDot, ProgressBar } from '@shared/components/ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
@@ -41,13 +35,15 @@ import { useViewedDay } from '@/shared/state/ViewedDayContext';
 import { dayWord } from '@/shared/utils/date';
 
 const MACROS = [
-  { key: 'protein', label: 'Protein', color: colors.kelp },
-  { key: 'carbs', label: 'Carbs', color: colors.glacierDeep },
-  { key: 'fat', label: 'Fat', color: colors.sunDeep },
+  { key: 'protein', label: 'Protein', color: 'kelp' },
+  { key: 'carbs', label: 'Carbs', color: 'glacierDeep' },
+  { key: 'fat', label: 'Fat', color: 'sunDeep' },
 ] as const;
 
 /** Neutral by design: nothing turns red and going past a target is never flagged. */
 export function IntakeBars() {
+  const { colors, tierColors } = useTheme();
+  const s = useStyles();
   const { foodLog: entries } = useFood();
   const totals = dayTotals(entries);
   const { settings } = useSettings();
@@ -226,7 +222,7 @@ export function IntakeBars() {
                                 ? minimumFill(totals[key], target)
                                 : macroFill(totals[key], target)
                             }
-                            color={color}
+                            color={colors[color]}
                             height={5}
                           />
                           {minimum ? (
@@ -275,74 +271,76 @@ export function IntakeBars() {
   );
 }
 
-const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-    marginTop: space.xs,
-  },
-  title: { fontFamily: font.semibold, fontSize: 13.5, color: colors.ink },
-  status: { ...typography.caption, marginTop: 6 },
-  pct: { fontFamily: font.body, fontSize: 11.5, color: colors.ink3 },
-  mark: {
-    position: 'absolute',
-    top: -3,
-    width: 2,
-    height: 11,
-    borderRadius: 1,
-    backgroundColor: colors.ink2,
-  },
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  track: {
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.progressTrack,
-    marginTop: 26,
-    marginBottom: 8,
-  },
-  fill: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.aurora,
-  },
-  zone: {
-    position: 'absolute',
-    top: -3,
-    height: 14,
-    borderRadius: 5,
-    backgroundColor: colors.auroraTint,
-  },
-  zoneLabel: {
-    position: 'absolute',
-    top: -20,
-    ...typography.small,
-    color: colors.aurora,
-  },
-  ends: { flexDirection: 'row', justifyContent: 'space-between' },
-  now: { fontFamily: font.semibold, fontSize: 12, color: colors.ink },
-  end: { fontFamily: font.body, fontSize: 11.5, color: colors.ink3 },
-  macroTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 6,
-  },
-  macroLabel: { fontFamily: font.body, fontSize: 12.5, color: colors.ink },
-  macroSub: typography.caption,
-  dots: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 5,
-    marginTop: space.md,
-  },
-  dot: {
-    width: 5,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: colors.controlOff,
-  },
-  dotOn: { backgroundColor: colors.ink },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+      marginTop: space.xs,
+    },
+    title: { fontFamily: font.semibold, fontSize: 13.5, color: colors.ink },
+    status: { ...typography.caption, marginTop: 6 },
+    pct: { fontFamily: font.body, fontSize: 11.5, color: colors.ink3 },
+    mark: {
+      position: 'absolute',
+      top: -3,
+      width: 2,
+      height: 11,
+      borderRadius: 1,
+      backgroundColor: colors.ink2,
+    },
+    titleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+    track: {
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: colors.progressTrack,
+      marginTop: 26,
+      marginBottom: 8,
+    },
+    fill: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: colors.aurora,
+    },
+    zone: {
+      position: 'absolute',
+      top: -3,
+      height: 14,
+      borderRadius: 5,
+      backgroundColor: colors.auroraTint,
+    },
+    zoneLabel: {
+      position: 'absolute',
+      top: -20,
+      ...typography.small,
+      color: colors.aurora,
+    },
+    ends: { flexDirection: 'row', justifyContent: 'space-between' },
+    now: { fontFamily: font.semibold, fontSize: 12, color: colors.ink },
+    end: { fontFamily: font.body, fontSize: 11.5, color: colors.ink3 },
+    macroTop: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginBottom: 6,
+    },
+    macroLabel: { fontFamily: font.body, fontSize: 12.5, color: colors.ink },
+    macroSub: typography.caption,
+    dots: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: 5,
+      marginTop: space.md,
+    },
+    dot: {
+      width: 5,
+      height: 5,
+      borderRadius: 3,
+      backgroundColor: colors.controlOff,
+    },
+    dotOn: { backgroundColor: colors.ink },
+  }),
+);

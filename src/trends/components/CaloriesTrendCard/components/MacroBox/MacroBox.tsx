@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { font, typography } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 
 /** One macro's average, as a tinted tile. */
 export function MacroBox({
@@ -15,6 +16,7 @@ export function MacroBox({
   bg: string;
   color: string;
 }) {
+  const s = useStyles();
   return (
     <View style={[s.box, { backgroundColor: bg }]}>
       <Text style={[s.value, { color }]}>{value}</Text>
@@ -23,8 +25,10 @@ export function MacroBox({
   );
 }
 
-const s = StyleSheet.create({
-  box: { flex: 1, borderRadius: 9, padding: 8, alignItems: 'center' },
-  value: { fontFamily: font.bold, fontSize: 13.5 },
-  label: typography.small,
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    box: { flex: 1, borderRadius: 9, padding: 8, alignItems: 'center' },
+    value: { fontFamily: font.bold, fontSize: 13.5 },
+    label: typography.small,
+  }),
+);

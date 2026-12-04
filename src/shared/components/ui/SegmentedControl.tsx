@@ -7,7 +7,8 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import { colors, font, typography } from '../../theme';
+import { font } from '../../theme';
+import { themedStyles } from '../../theme/useTheme';
 
 /** A row of equal pills where exactly one is chosen, e.g. a date range or a meal. */
 export function SegmentedControl<T extends string>({
@@ -24,6 +25,7 @@ export function SegmentedControl<T extends string>({
   label?: (option: T) => string;
   style?: StyleProp<ViewStyle>;
 }) {
+  const s = useStyles();
   return (
     <View style={[s.seg, style]}>
       {options.map((option) => {
@@ -44,16 +46,23 @@ export function SegmentedControl<T extends string>({
   );
 }
 
-const s = StyleSheet.create({
-  seg: {
-    flexDirection: 'row',
-    backgroundColor: colors.track,
-    borderRadius: 10,
-    padding: 3,
-    gap: 3,
-  },
-  item: { flex: 1, alignItems: 'center', paddingVertical: 6, borderRadius: 8 },
-  itemOn: { backgroundColor: colors.card },
-  text: typography.meta,
-  textOn: { fontFamily: font.semibold, color: colors.ink },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    seg: {
+      flexDirection: 'row',
+      backgroundColor: colors.track,
+      borderRadius: 10,
+      padding: 3,
+      gap: 3,
+    },
+    item: {
+      flex: 1,
+      alignItems: 'center',
+      paddingVertical: 6,
+      borderRadius: 8,
+    },
+    itemOn: { backgroundColor: colors.segment },
+    text: typography.meta,
+    textOn: { fontFamily: font.semibold, color: colors.ink },
+  }),
+);

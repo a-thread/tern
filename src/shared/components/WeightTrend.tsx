@@ -10,7 +10,7 @@ import Svg, {
   Text as SvgText,
 } from 'react-native-svg';
 import { View } from 'react-native';
-import { colors } from '../theme';
+import { useTheme } from '../theme/useTheme';
 import { useChartSelection } from '../hooks/useChartSelection';
 import { formatShortDate } from '../utils/date';
 import { PointTapZones } from './PointTapZones/PointTapZones';
@@ -34,6 +34,7 @@ export function WeightTrend({
   /** What a tapped point's value reads as ("172.4 lb"). */
   formatValue?: (value: number) => string;
 }) {
+  const { colors } = useTheme();
   const W = 280;
   const H = height;
   const tappable = days !== undefined && days.length === trend.length;

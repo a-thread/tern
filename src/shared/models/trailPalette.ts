@@ -1,10 +1,10 @@
-import { colors } from '@shared/theme';
+import { lightColors } from '@shared/theme/palette';
 import { TrailColor } from '@/domain/settings/models/trailColor';
 
-/** All light enough for Journey's dark sky. */
+/** All light enough for Journey's sky, which is dark in both modes. */
 export const TRAIL_PALETTE: Record<TrailColor, string> = {
-  [TrailColor.Arctic]: colors.route,
-  [TrailColor.MidnightSun]: colors.sunLight,
-  [TrailColor.Glacier]: colors.waterLight,
-  [TrailColor.Twilight]: colors.violetTint,
+  [TrailColor.Arctic]: lightColors.route,
+  [TrailColor.MidnightSun]: lightColors.sunLight,
+  [TrailColor.Glacier]: lightColors.waterLight,
+  [TrailColor.Twilight]: lightColors.violetTint,
 };

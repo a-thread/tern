@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, font, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { IntakeBars } from '@shared/components/IntakeBars/IntakeBars';
 import { useFood } from '@/domain/food/FoodContext';
@@ -16,6 +17,7 @@ export function RestDayLists({
   onReveal: () => void;
   leaving: boolean;
 }) {
+  const s = useStyles();
   const { editable } = useViewedDay();
   const { foodLog } = useFood();
 
@@ -38,7 +40,13 @@ export function RestDayLists({
   );
 }
 
-const s = StyleSheet.create({
-  anyway: { alignSelf: 'center', paddingVertical: space.md },
-  anywayText: { fontFamily: font.semibold, fontSize: 13, color: colors.coral },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    anyway: { alignSelf: 'center', paddingVertical: space.md },
+    anywayText: {
+      fontFamily: font.semibold,
+      fontSize: 13,
+      color: colors.coral,
+    },
+  }),
+);

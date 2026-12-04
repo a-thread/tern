@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { FootNote } from '@shared/components/ui';
 import { useToast } from '@shared/state/ToastContext';
 import { useTernaryNavigation } from '@/navigation/useAppNavigation';
@@ -20,6 +21,7 @@ import { RouteChoice } from './components/RouteChoice/RouteChoice';
 
 /** Starting a ternary: its name first, then you, then which migration it flies. */
 export default function StartTernaryScreen() {
+  const s = useStyles();
   const { create } = useTernary();
   const toast = useToast();
   const navigation = useTernaryNavigation();
@@ -86,7 +88,9 @@ export default function StartTernaryScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  label: { ...typography.label, marginBottom: space.xs },
-  error: { ...typography.meta, color: colors.danger, marginBottom: space.sm },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    label: { ...typography.label, marginBottom: space.xs },
+    error: { ...typography.meta, color: colors.danger, marginBottom: space.sm },
+  }),
+);

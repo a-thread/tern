@@ -9,14 +9,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-  colors,
-  font,
-  radius,
-  space,
-  tierColors,
-  typography,
-} from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   Group,
   GroupLabel,
@@ -47,6 +41,8 @@ import { TipOverlay } from '@shared/components/TipOverlay/TipOverlay';
 import { useFoodTips } from './hooks/useFoodTips';
 
 export default function FoodScreen() {
+  const { colors } = useTheme();
+  const s = useStyles();
   // Today unless a past day was picked on Home; yesterday can still be filled in.
   const { day, isToday, editable, showToday } = useViewedDay();
   const when = isToday ? 'today' : 'yesterday';
@@ -285,6 +281,8 @@ function FoodRow({
   /** Leave out on a day that can only be looked at. */
   onPress?: () => void;
 }) {
+  const { colors, tierColors } = useTheme();
+  const s = useStyles();
   return (
     <Pressable
       style={s.foodRow}
@@ -317,6 +315,8 @@ function FoodRow({
 }
 
 function AddRow({ onPress }: { onPress: () => void }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <Pressable
       style={s.foodRow}
@@ -331,6 +331,8 @@ function AddRow({ onPress }: { onPress: () => void }) {
 
 /** A quiet row under a meal's foods for keeping them as a reusable saved meal. */
 function SaveMealRow({ onPress }: { onPress: () => void }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <Pressable
       style={s.foodRow}
@@ -345,6 +347,8 @@ function SaveMealRow({ onPress }: { onPress: () => void }) {
 
 /** Counts toward "all meals" like food, so a complete log never means eating more. */
 function SkipMealRow({ text, onPress }: { text: string; onPress: () => void }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <Pressable
       style={s.foodRow}
@@ -359,6 +363,8 @@ function SkipMealRow({ text, onPress }: { text: string; onPress: () => void }) {
 }
 
 function SkippedRow({ text, onUndo }: { text: string; onUndo?: () => void }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <View style={s.foodRow}>
       <View style={{ flex: 1 }}>
@@ -374,23 +380,25 @@ function SkippedRow({ text, onUndo }: { text: string; onUndo?: () => void }) {
   );
 }
 
-const s = StyleSheet.create({
-  header: { paddingBottom: 0 },
-  backChip: {
-    backgroundColor: colors.coralTint,
-    borderRadius: radius.md,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  backText: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
-  foodRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 13,
-    paddingVertical: 11,
-  },
-  foodName: typography.rowTitle,
-  foodSub: { ...typography.small, marginTop: 1 },
-  foodCals: typography.caption,
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    header: { paddingBottom: 0 },
+    backChip: {
+      backgroundColor: colors.coralTint,
+      borderRadius: radius.md,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+    backText: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
+    foodRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingHorizontal: 13,
+      paddingVertical: 11,
+    },
+    foodName: typography.rowTitle,
+    foodSub: { ...typography.small, marginTop: 1 },
+    foodCals: typography.caption,
+  }),
+);

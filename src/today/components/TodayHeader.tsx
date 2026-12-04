@@ -6,7 +6,8 @@ import {
   type HostInstance,
 } from 'react-native';
 
-import { colors, font } from '@shared/theme';
+import { font } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { Chip } from '@shared/components/ui';
 import TernMark from '@shared/components/TernMark';
 import { AnimatedNumber } from '@shared/components/AnimatedNumber/AnimatedNumber';
@@ -27,6 +28,7 @@ export function TodayHeader({
   /** The settings gear, for the tip about Settings. */
   gearRef?: React.RefObject<HostInstance | null>;
 }) {
+  const { colors } = useTheme();
   const navigation = useRootNavigation();
   // Follows the week strip: a past day that was tapped is named here too, not just below.
   const { day, today } = useViewedDay();

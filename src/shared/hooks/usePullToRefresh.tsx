@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshControl } from 'react-native';
-import { colors } from '../theme';
+import { useTheme } from '../theme/useTheme';
 
 /** Runs all `refreshers` in parallel; failures are ignored (each logs its own). */
 export function usePullToRefresh(
   refreshers: readonly (() => Promise<unknown>)[],
 ): React.ReactElement<React.ComponentProps<typeof RefreshControl>> {
+  const { colors } = useTheme();
   const [refreshing, setRefreshing] = useState(false);
   const running = useRef(false);
   const mounted = useRef(true);

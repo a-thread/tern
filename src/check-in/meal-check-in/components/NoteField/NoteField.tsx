@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { MealCheckInNote } from '@/domain/meal-check-ins/models/mealCheckIn';
 
 /** The optional note on a meal check-in: a few lines of free text, with how much room is left. */
@@ -12,6 +13,8 @@ export function NoteField({
   value: string;
   onChange: (text: string) => void;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const left = MealCheckInNote.MAX_LENGTH - value.length;
   return (
     <>
@@ -37,24 +40,26 @@ export function NoteField({
   );
 }
 
-const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    paddingHorizontal: 13,
-    paddingVertical: 4,
-  },
-  input: {
-    fontFamily: font.body,
-    fontSize: 14,
-    color: colors.ink,
-    minHeight: 76,
-    paddingVertical: 10,
-  },
-  count: {
-    ...typography.small,
-    textAlign: 'right',
-    marginTop: space.xs,
-    marginRight: space.xs,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      paddingHorizontal: 13,
+      paddingVertical: 4,
+    },
+    input: {
+      fontFamily: font.body,
+      fontSize: 14,
+      color: colors.ink,
+      minHeight: 76,
+      paddingVertical: 10,
+    },
+    count: {
+      ...typography.small,
+      textAlign: 'right',
+      marginTop: space.xs,
+      marginRight: space.xs,
+    },
+  }),
+);

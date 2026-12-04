@@ -1,11 +1,12 @@
 import React from 'react';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { IconBadge, Row, Icon } from '@shared/components/ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 
 /** A Settings row showing the daily step goal; tapping it opens the goal screen. */
 export function StepGoalRow({ onPress }: { onPress: () => void }) {
+  const { colors } = useTheme();
   const { settings } = useSettings();
   return (
     <Row

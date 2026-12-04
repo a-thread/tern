@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
-import { colors, space } from '@shared/theme';
+import { space } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { Group, Icon, IconBadge, Row } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
@@ -10,6 +11,7 @@ import { SupportOffer, supportOffer } from '../../models/supportOffer';
 
 /** Only without Plus; subscribers see their plan under Your data. */
 export function SupporterRow() {
+  const { colors } = useTheme();
   const auth = useAuth();
   const { active } = useSubscription();
   const lapsed = usePlusLapsed();

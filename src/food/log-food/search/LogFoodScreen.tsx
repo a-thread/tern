@@ -4,7 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { StackActions } from '@react-navigation/native';
 
-import { colors, font, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { SheetNav, FootNote, SegmentedControl } from '@shared/components/ui';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import type { RecentMeal } from '../models/recentMeals';
@@ -31,6 +32,8 @@ type Props = NativeStackScreenProps<LogFoodStackParamList, 'Search'>;
 
 /** Search, scan or pick from your own meals and foods to log into a meal. */
 export default function LogFoodScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   // `pick`: choosing a food for a saved meal being built, not logging to today.
   const { meal, pick: pickMode } = route.params;
   const insets = useSafeAreaInsets();
@@ -198,9 +201,15 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  seg: { marginHorizontal: space.lg, marginVertical: space.md },
-  ghostBtn: { alignItems: 'center', paddingVertical: 11, marginTop: 4 },
-  checkIn: { alignItems: 'center', paddingBottom: space.sm },
-  ghostText: { fontFamily: font.semibold, fontSize: 13.5, color: colors.coral },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    seg: { marginHorizontal: space.lg, marginVertical: space.md },
+    ghostBtn: { alignItems: 'center', paddingVertical: 11, marginTop: 4 },
+    checkIn: { alignItems: 'center', paddingBottom: space.sm },
+    ghostText: {
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+      color: colors.coral,
+    },
+  }),
+);

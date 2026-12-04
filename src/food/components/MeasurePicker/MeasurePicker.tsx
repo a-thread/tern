@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, Stepper } from '@shared/components/ui';
 import { Units } from '@shared/utils/units';
 import { formatCount, typedServings } from '@/domain/food/models/servings';
@@ -69,6 +70,8 @@ export function MeasurePicker({
   measure: Measure;
   onChange: (next: Measure) => void;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { units } = useUnits();
   const [typed, setTyped] = useState(String(formatCount(measure.quantity)));
   // What is being typed into the stepper for a counted size; null shows the amount itself.
@@ -190,37 +193,39 @@ export function MeasurePicker({
   );
 }
 
-const s = StyleSheet.create({
-  // In line with the rows below (13 = space.md + 1).
-  units: { paddingHorizontal: space.md + 1, paddingVertical: space.md },
-  caption: typography.caption,
-  list: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs + 2 },
-  option: {
-    minWidth: 40,
-    alignItems: 'center',
-    paddingHorizontal: 11,
-    paddingVertical: 6,
-    borderRadius: radius.sm,
-    backgroundColor: colors.doveTint,
-  },
-  optionOn: { backgroundColor: colors.ink },
-  optionText: { fontFamily: font.medium, fontSize: 12.5, color: colors.ink2 },
-  optionTextOn: { color: colors.paper },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-    gap: 8,
-  },
-  rowTitle: typography.rowTitle,
-  typed: { flexDirection: 'row', alignItems: 'center', gap: space.xs + 2 },
-  input: {
-    minWidth: 60,
-    fontFamily: font.body,
-    fontSize: 13.5,
-    color: colors.ink2,
-    padding: 0,
-    textAlign: 'right',
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    // In line with the rows below (13 = space.md + 1).
+    units: { paddingHorizontal: space.md + 1, paddingVertical: space.md },
+    caption: typography.caption,
+    list: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs + 2 },
+    option: {
+      minWidth: 40,
+      alignItems: 'center',
+      paddingHorizontal: 11,
+      paddingVertical: 6,
+      borderRadius: radius.sm,
+      backgroundColor: colors.doveTint,
+    },
+    optionOn: { backgroundColor: colors.ink },
+    optionText: { fontFamily: font.medium, fontSize: 12.5, color: colors.ink2 },
+    optionTextOn: { color: colors.paper },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+      gap: 8,
+    },
+    rowTitle: typography.rowTitle,
+    typed: { flexDirection: 'row', alignItems: 'center', gap: space.xs + 2 },
+    input: {
+      minWidth: 60,
+      fontFamily: font.body,
+      fontSize: 13.5,
+      color: colors.ink2,
+      padding: 0,
+      textAlign: 'right',
+    },
+  }),
+);

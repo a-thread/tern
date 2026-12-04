@@ -20,7 +20,8 @@ import {
 } from '../models/waypointSummary';
 import { PopupCard, popup } from '@shared/components/PopupCard/PopupCard';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
-import { colors, gradients } from '@shared/theme';
+import { gradients } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Waypoints'>;
 
@@ -31,6 +32,7 @@ const LINE_STAGGER_MS = 60;
 
 /** Counts up from the total the last time this was open. */
 export default function WaypointsScreen({ route }: Props) {
+  const s = useStyles();
   const { streak } = route.params;
   const { waypoints, events } = useWaypoints();
   const { settings } = useSettings();
@@ -145,6 +147,7 @@ function Leg({
   from: number;
   to: number;
 }) {
+  const s = useStyles();
   const still = useReduceMotion();
   const leg = legFor(to, events);
   const was = legProgress(leg, from);
@@ -205,38 +208,40 @@ function Leg({
   );
 }
 
-const s = StyleSheet.create({
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  pill: {
-    fontSize: 11.5,
-    color: 'rgba(255,255,255,0.9)',
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    borderRadius: 12,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    overflow: 'hidden',
-  },
-  bar: {
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-    overflow: 'hidden',
-    marginTop: 6,
-    marginBottom: 5,
-  },
-  barWas: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(242,200,136,0.35)',
-  },
-  barNow: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    bottom: 0,
-    backgroundColor: colors.sunLight,
-    borderRadius: 3,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+    pill: {
+      fontSize: 11.5,
+      color: 'rgba(255,255,255,0.9)',
+      backgroundColor: 'rgba(255,255,255,0.12)',
+      borderRadius: 12,
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+      overflow: 'hidden',
+    },
+    bar: {
+      height: 6,
+      borderRadius: 3,
+      backgroundColor: 'rgba(255,255,255,0.18)',
+      overflow: 'hidden',
+      marginTop: 6,
+      marginBottom: 5,
+    },
+    barWas: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      bottom: 0,
+      backgroundColor: 'rgba(242,200,136,0.35)',
+    },
+    barNow: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      bottom: 0,
+      backgroundColor: colors.sunLight,
+      borderRadius: 3,
+    },
+  }),
+);

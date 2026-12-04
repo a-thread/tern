@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import { FullWindowOverlay } from 'react-native-screens';
 
-import { colors } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 
 /** About as long as iOS's own sheet slide. */
@@ -21,6 +21,7 @@ export function SlideUpOverlay({
   open: boolean;
   children: React.ReactNode;
 }) {
+  const s = useStyles();
   const { height } = useWindowDimensions();
   const still = useReduceMotion();
   const [shown, setShown] = useState(open);
@@ -59,6 +60,8 @@ export function SlideUpOverlay({
   );
 }
 
-const s = StyleSheet.create({
-  sheet: { flex: 1, backgroundColor: colors.paper },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    sheet: { flex: 1, backgroundColor: colors.paper },
+  }),
+);

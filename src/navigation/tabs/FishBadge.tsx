@@ -1,13 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text } from 'react-native';
 
-import { colors, radius, typography } from '@shared/theme';
+import { radius } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 
 /** A fish on the Journey tab while a friend's fish waits for you; it pops in and wiggles. */
 export function FishBadge() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const unseenFish = useTernary().unseenFish.length;
   const still = useReduceMotion();
   const pop = useRef(new Animated.Value(unseenFish ? 1 : 0)).current;
@@ -63,22 +66,24 @@ export function FishBadge() {
   );
 }
 
-const s = StyleSheet.create({
-  badge: {
-    position: 'absolute',
-    top: -6,
-    right: 2,
-    minWidth: 20,
-    height: 20,
-    paddingHorizontal: 4,
-    borderRadius: radius.pill,
-    backgroundColor: colors.sunTint,
-    borderWidth: 1.5,
-    borderColor: colors.card,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 1,
-  },
-  count: { ...typography.small, color: colors.sunDeep },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    badge: {
+      position: 'absolute',
+      top: -6,
+      right: 2,
+      minWidth: 20,
+      height: 20,
+      paddingHorizontal: 4,
+      borderRadius: radius.pill,
+      backgroundColor: colors.sunTint,
+      borderWidth: 1.5,
+      borderColor: colors.card,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 1,
+    },
+    count: { ...typography.small, color: colors.sunDeep },
+  }),
+);

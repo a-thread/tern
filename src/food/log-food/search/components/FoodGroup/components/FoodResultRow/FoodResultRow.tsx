@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { colors, tierColors } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Row, Icon } from '@shared/components/ui';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
@@ -36,6 +36,8 @@ export function FoodResultRow({
   from?: FoodSource;
   onPress: () => void;
 }) {
+  const { colors, tierColors } = useTheme();
+  const s = useStyles();
   const { showTiers, showTierNumber } = useFoodDisplay();
   return (
     <Row
@@ -63,20 +65,22 @@ export function FoodResultRow({
   );
 }
 
-const s = StyleSheet.create({
-  plusBtn: {
-    width: 25,
-    height: 25,
-    borderRadius: 8,
-    backgroundColor: colors.coralTint,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tierSlot: {
-    width: 19,
-    height: 19,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    plusBtn: {
+      width: 25,
+      height: 25,
+      borderRadius: 8,
+      backgroundColor: colors.coralTint,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    tierSlot: {
+      width: 19,
+      height: 19,
+      borderRadius: 10,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+  }),
+);

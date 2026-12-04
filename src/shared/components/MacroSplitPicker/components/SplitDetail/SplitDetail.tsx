@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { typography } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import {
   gramRange,
@@ -11,6 +11,7 @@ import {
 import { MACRO_LABEL } from '../../models/macroLabel';
 
 export function SplitDetail({ split }: { split: MacroSplit }) {
+  const s = useStyles();
   const { settings } = useSettings();
   return (
     <View style={{ marginTop: 6, gap: 2 }}>
@@ -27,6 +28,8 @@ export function SplitDetail({ split }: { split: MacroSplit }) {
   );
 }
 
-const s = StyleSheet.create({
-  rowSub: { ...typography.caption, marginTop: 2 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    rowSub: { ...typography.caption, marginTop: 2 },
+  }),
+);

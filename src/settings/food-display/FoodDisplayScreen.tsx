@@ -3,14 +3,8 @@ import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
-import {
-  colors,
-  font,
-  radius,
-  space,
-  tierColors,
-  typography,
-} from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   Group,
   GroupLabel,
@@ -30,6 +24,8 @@ const PREVIEW_ITEMS = [
 ];
 
 export default function FoodDisplayScreen() {
+  const { colors, tierColors } = useTheme();
+  const s = useStyles();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { settings, updateSettings } = useSettings();
@@ -150,29 +146,31 @@ export default function FoodDisplayScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  previewLabel: {
-    ...typography.tick,
-    marginTop: space.md,
-    marginLeft: space.xs + 2,
-  },
-  previewCard: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-    marginTop: 8,
-  },
-  previewRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingVertical: 6,
-  },
-  previewName: {
-    flex: 1,
-    fontFamily: font.body,
-    fontSize: 13.5,
-    color: colors.ink,
-  },
-  previewCals: typography.caption,
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    previewLabel: {
+      ...typography.tick,
+      marginTop: space.md,
+      marginLeft: space.xs + 2,
+    },
+    previewCard: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+      marginTop: 8,
+    },
+    previewRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingVertical: 6,
+    },
+    previewName: {
+      flex: 1,
+      fontFamily: font.body,
+      fontSize: 13.5,
+      color: colors.ink,
+    },
+    previewCals: typography.caption,
+  }),
+);

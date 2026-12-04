@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { colors, typography } from '../../theme';
+import { themedStyles, useTheme } from '../../theme/useTheme';
 
 export function Toggle({
   on,
@@ -12,8 +12,10 @@ export function Toggle({
   /** What it switches, for screen readers. */
   label?: string;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const body = (
-    <View style={[s.toggle, on && { backgroundColor: colors.coral }]}>
+    <View style={[s.toggle, on && { backgroundColor: colors.coralFill }]}>
       <View style={[s.knob, on && { left: 20 }]} />
     </View>
   );
@@ -47,6 +49,7 @@ export function ToggleRow({
   /** An `IconBadge` before the title, as on a `Row`. */
   icon?: React.ReactNode;
 }) {
+  const s = useStyles();
   return (
     <View style={s.row}>
       {icon}
@@ -59,34 +62,36 @@ export function ToggleRow({
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-    gap: 11,
-  },
-  rowTitle: typography.rowTitle,
-  rowSub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
-  toggle: {
-    width: 44,
-    height: 26,
-    borderRadius: 14,
-    backgroundColor: colors.controlOff,
-    justifyContent: 'center',
-  },
-  knob: {
-    position: 'absolute',
-    left: 2.5,
-    width: 21,
-    height: 21,
-    borderRadius: 11,
-    backgroundColor: '#fff',
-    shadowColor: '#000',
-    shadowOpacity: 0.2,
-    shadowRadius: 2,
-    shadowOffset: { width: 0, height: 1 },
-    elevation: 2,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+      gap: 11,
+    },
+    rowTitle: typography.rowTitle,
+    rowSub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
+    toggle: {
+      width: 44,
+      height: 26,
+      borderRadius: 14,
+      backgroundColor: colors.controlOff,
+      justifyContent: 'center',
+    },
+    knob: {
+      position: 'absolute',
+      left: 2.5,
+      width: 21,
+      height: 21,
+      borderRadius: 11,
+      backgroundColor: '#fff',
+      shadowColor: '#000',
+      shadowOpacity: 0.2,
+      shadowRadius: 2,
+      shadowOffset: { width: 0, height: 1 },
+      elevation: 2,
+    },
+  }),
+);

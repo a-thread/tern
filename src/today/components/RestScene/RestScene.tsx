@@ -6,7 +6,8 @@ import {
   type HostInstance,
 } from 'react-native';
 
-import { colors, radius, space } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useScenePose } from './hooks/useScenePose';
 import { SceneBackdrop } from './components/SceneBackdrop';
 import { SpriteBird } from './components/SpriteBird';
@@ -43,6 +44,7 @@ export function RestScene({
   note,
   noteLink,
 }: RestSceneProps) {
+  const styles = useStyles();
   const pose = useScenePose({ entrance, leaving, onLeft, onTouchdown });
   const { width: windowWidth } = useWindowDimensions();
 
@@ -74,21 +76,23 @@ export function RestScene({
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    // As wide as the week strip and the lists below, and set down the way the sky card was.
-    marginTop: space.xs,
-  },
-  canvasWrapper: {
-    position: 'relative',
-    alignSelf: 'stretch',
-    aspectRatio: SceneCanvas.WIDTH / SceneCanvas.HEIGHT,
-    borderRadius: radius.md,
-    overflow: 'hidden',
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md,
+      borderWidth: 1,
+      borderColor: colors.border,
+      // As wide as the week strip and the lists below, and set down the way the sky card was.
+      marginTop: space.xs,
+    },
+    canvasWrapper: {
+      position: 'relative',
+      alignSelf: 'stretch',
+      aspectRatio: SceneCanvas.WIDTH / SceneCanvas.HEIGHT,
+      borderRadius: radius.md,
+      overflow: 'hidden',
+    },
+  }),
+);

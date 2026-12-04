@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { TRAIL_PALETTE } from '@shared/models/trailPalette';
 import { useSettings } from '@/domain/settings/SettingsContext';
@@ -11,6 +12,8 @@ import { useRootNavigation } from '@/navigation/useAppNavigation';
 
 /** Supporters only. */
 export function TrailLink() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { supporter } = useSubscription();
   const { settings } = useSettings();
   const navigation = useRootNavigation();
@@ -39,23 +42,25 @@ export function TrailLink() {
   );
 }
 
-const s = StyleSheet.create({
-  link: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'center',
-    gap: space.sm,
-    marginTop: space.md,
-    paddingVertical: space.xs,
-    paddingHorizontal: space.md,
-    borderRadius: radius.pill,
-    backgroundColor: colors.chipOnDark,
-  },
-  stroke: {
-    width: 14,
-    height: 3,
-    borderRadius: 2,
-    transform: [{ rotate: '-30deg' }],
-  },
-  text: { ...typography.meta, color: colors.onDarkSoft },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    link: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'center',
+      gap: space.sm,
+      marginTop: space.md,
+      paddingVertical: space.xs,
+      paddingHorizontal: space.md,
+      borderRadius: radius.pill,
+      backgroundColor: colors.chipOnDark,
+    },
+    stroke: {
+      width: 14,
+      height: 3,
+      borderRadius: 2,
+      transform: [{ rotate: '-30deg' }],
+    },
+    text: { ...typography.meta, color: colors.onDarkSoft },
+  }),
+);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, tierColors, typography } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import type { FoodEntry } from '@/domain/food/models/foodEntry';
 import { TierDot } from '@shared/components/TierDot';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
@@ -20,6 +20,8 @@ export default function ItemRow({
   item: Item;
   onPress?: () => void;
 }) {
+  const { colors, tierColors } = useTheme();
+  const s = useStyles();
   const { showTiers, showTierNumber, showCalories } = useFoodDisplay();
   const row = (
     <View style={s.row}>
@@ -55,15 +57,17 @@ export default function ItemRow({
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 13,
-    paddingVertical: 11,
-  },
-  name: typography.rowTitle,
-  sub: { ...typography.small, marginTop: 1 },
-  cals: typography.caption,
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingHorizontal: 13,
+      paddingVertical: 11,
+    },
+    name: typography.rowTitle,
+    sub: { ...typography.small, marginTop: 1 },
+    cals: typography.caption,
+  }),
+);

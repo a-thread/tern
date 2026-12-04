@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, typography } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Group } from '@shared/components/ui';
 import { useToast } from '@shared/state/ToastContext';
 import { confirm } from '@shared/utils/confirm';
@@ -10,6 +10,7 @@ import { useHealthConsent } from '@/domain/consent/HealthConsentContext';
 
 /** For an account with Plus: withdrawing is as easy as agreeing was, and agreeing can come later. */
 export function ConsentSection() {
+  const s = useStyles();
   const consent = useHealthConsent();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
@@ -77,10 +78,12 @@ export function ConsentSection() {
   );
 }
 
-const s = StyleSheet.create({
-  row: { paddingHorizontal: 13, paddingVertical: 12 },
-  text: { flex: 1 },
-  title: { ...typography.rowTitle },
-  danger: { color: colors.danger },
-  sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    row: { paddingHorizontal: 13, paddingVertical: 12 },
+    text: { flex: 1 },
+    title: { ...typography.rowTitle },
+    danger: { color: colors.danger },
+    sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
+  }),
+);

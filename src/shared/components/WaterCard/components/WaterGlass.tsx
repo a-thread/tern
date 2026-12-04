@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing } from 'react-native';
 import Svg, { ClipPath, Circle, Defs, Path } from 'react-native-svg';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 
 const W = 200;
 const H = 190;
@@ -58,6 +58,7 @@ export default function WaterGlass({
   /** Changes whenever water is added or removed, so the glass sloshes even when it is already full. */
   pourKey: number;
 }) {
+  const { colors } = useTheme();
   const target = Math.min(Math.max(progress, 0), 1);
   const level = useRef(new Animated.Value(target)).current;
   // 0 at the start of a pour, 1 once the water has settled.

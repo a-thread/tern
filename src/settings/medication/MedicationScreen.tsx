@@ -10,7 +10,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Frequency } from '@shared/models/frequency';
 import {
   Group,
@@ -40,6 +41,8 @@ import {
 import { confirm } from '@shared/utils/confirm';
 
 export default function MedicationScreen() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { settings, updateSettings } = useSettings();
@@ -151,6 +154,7 @@ function MedicationCard({
   onRemove: () => void;
   onInvalid: (message: string) => void;
 }) {
+  const s = useStyles();
   // Edited locally and saved on blur, so each keystroke isn't a settings write.
   const [name, setName] = useState(med.name);
   useEffect(() => setName(med.name), [med.name]);
@@ -239,54 +243,56 @@ function MedicationCard({
   );
 }
 
-const s = StyleSheet.create({
-  nameRow: { paddingHorizontal: 13, paddingVertical: 4 },
-  nameInput: {
-    fontFamily: font.medium,
-    fontSize: 15,
-    color: colors.ink,
-    paddingVertical: 8,
-  },
-  freqRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 13,
-    paddingVertical: 10,
-  },
-  freqLabel: typography.rowTitle,
-  freqSeg: {
-    flexDirection: 'row',
-    backgroundColor: colors.track,
-    borderRadius: 9,
-    padding: 2,
-  },
-  freqItem: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 7 },
-  freqItemOn: { backgroundColor: '#fff' },
-  freqText: typography.meta,
-  freqTextOn: { fontFamily: font.semibold, color: colors.ink },
-  removeRow: { paddingHorizontal: 13, paddingVertical: 12 },
-  removeText: {
-    fontFamily: font.semibold,
-    fontSize: 13.5,
-    color: colors.danger,
-  },
-  addRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  input: {
-    flex: 1,
-    backgroundColor: colors.card,
-    borderRadius: radius.md,
-    paddingHorizontal: 13,
-    paddingVertical: 11,
-    fontFamily: font.body,
-    fontSize: 14,
-    color: colors.ink,
-  },
-  addBtn: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.md,
-    paddingHorizontal: 18,
-    paddingVertical: 12,
-  },
-  addText: { fontFamily: font.bold, fontSize: 14, color: colors.onAction },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    nameRow: { paddingHorizontal: 13, paddingVertical: 4 },
+    nameInput: {
+      fontFamily: font.medium,
+      fontSize: 15,
+      color: colors.ink,
+      paddingVertical: 8,
+    },
+    freqRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: 13,
+      paddingVertical: 10,
+    },
+    freqLabel: typography.rowTitle,
+    freqSeg: {
+      flexDirection: 'row',
+      backgroundColor: colors.track,
+      borderRadius: 9,
+      padding: 2,
+    },
+    freqItem: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 7 },
+    freqItemOn: { backgroundColor: colors.segment },
+    freqText: typography.meta,
+    freqTextOn: { fontFamily: font.semibold, color: colors.ink },
+    removeRow: { paddingHorizontal: 13, paddingVertical: 12 },
+    removeText: {
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+      color: colors.danger,
+    },
+    addRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+    input: {
+      flex: 1,
+      backgroundColor: colors.card,
+      borderRadius: radius.md,
+      paddingHorizontal: 13,
+      paddingVertical: 11,
+      fontFamily: font.body,
+      fontSize: 14,
+      color: colors.ink,
+    },
+    addBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.md,
+      paddingHorizontal: 18,
+      paddingVertical: 12,
+    },
+    addText: { fontFamily: font.bold, fontSize: 14, color: colors.onAction },
+  }),
+);

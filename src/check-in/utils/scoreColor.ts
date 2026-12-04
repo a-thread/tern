@@ -1,4 +1,4 @@
-import { colors } from '@shared/theme';
+import type { ColorToken, Palette } from '@shared/theme/palette';
 import {
   clampScore,
   MoodScale,
@@ -8,21 +8,25 @@ import {
 import { mix } from '@shared/utils/color';
 
 /** Never alarming or red; coral is left for actions. */
-const STOPS: Record<MoodMetric, [string, string, string]> = {
-  mood: [colors.violet, colors.waterMid, colors.sun],
-  stress: [colors.glacier, colors.sun, colors.driftwood],
+const STOPS: Record<MoodMetric, [ColorToken, ColorToken, ColorToken]> = {
+  mood: ['violet', 'waterMid', 'sun'],
+  stress: ['glacier', 'sun', 'driftwood'],
 };
 
-export function scoreColor(metric: MoodMetric, score: number): string {
+export function scoreColor(
+  metric: MoodMetric,
+  score: number,
+  colors: Palette,
+): string {
   const t =
     (clampScore(score) - MoodScale.MIN) / (MoodScale.MAX - MoodScale.MIN);
-  const [low, mid, high] = STOPS[metric];
+  const [low, mid, high] = STOPS[metric].map((token) => colors[token]);
   return t < 0.5 ? mix(low, mid, t * 2) : mix(mid, high, (t - 0.5) * 2);
 }
 
 /** A soft wash of the score's colour, for backgrounds. */
-export const scoreTint = (metric: MoodMetric, score: number) =>
-  mix(scoreColor(metric, score), '#FFFFFF', 0.82);
+export const scoreTint = (metric: MoodMetric, score: number, colors: Palette) =>
+  mix(scoreColor(metric, score, colors), colors.card, 0.82);
 
 /** -1 frown to 1 smile; low stress smiles too. */
 export function smile(metric: MoodMetric, score: number): number {

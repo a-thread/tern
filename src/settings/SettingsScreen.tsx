@@ -3,7 +3,8 @@ import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, space } from '@shared/theme';
+import { space } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import {
@@ -39,6 +40,7 @@ type Props = NativeStackScreenProps<SettingsStackParamList, 'SettingsRoot'>;
 
 /** One summary row per section, so the page fits on a screen. */
 export default function SettingsScreen({ navigation }: Props) {
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { available: dataAvailable, canImport } = useData();
   const { settings } = useSettings();

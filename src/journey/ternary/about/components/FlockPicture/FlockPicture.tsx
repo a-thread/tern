@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { colors } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { FlockBadge } from '@/journey/ternary/components/FlockBadge/FlockBadge';
 
 /** Three friends' birds overlapping, as they fly on the map. */
@@ -18,6 +18,7 @@ class FlockSizes {
 
 /** A small flock of three friends' birds: "fly one bird together", as a picture. */
 export function FlockPicture() {
+  const s = useStyles();
   return (
     <View style={s.row} importantForAccessibility='no-hide-descendants'>
       {LOOKS.map((look, i) => (
@@ -29,12 +30,14 @@ export function FlockPicture() {
   );
 }
 
-const s = StyleSheet.create({
-  row: { flexDirection: 'row' },
-  ring: {
-    borderRadius: FlockSizes.BADGE / 2 + FlockSizes.RING,
-    borderWidth: FlockSizes.RING,
-    borderColor: colors.card,
-  },
-  tucked: { marginLeft: -FlockSizes.OVERLAP },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    row: { flexDirection: 'row' },
+    ring: {
+      borderRadius: FlockSizes.BADGE / 2 + FlockSizes.RING,
+      borderWidth: FlockSizes.RING,
+      borderColor: colors.card,
+    },
+    tucked: { marginLeft: -FlockSizes.OVERLAP },
+  }),
+);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { typography } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 
 /** One entry in a chart legend: a small swatch and what it means. `border` outlines a pale swatch. */
 export function LegendDot({
@@ -12,6 +12,7 @@ export function LegendDot({
   label: string;
   border?: string;
 }) {
+  const s = useStyles();
   return (
     <View style={s.item}>
       <View
@@ -26,8 +27,10 @@ export function LegendDot({
   );
 }
 
-const s = StyleSheet.create({
-  item: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  swatch: { width: 9, height: 9, borderRadius: 2 },
-  text: typography.small,
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    item: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+    swatch: { width: 9, height: 9, borderRadius: 2 },
+    text: typography.small,
+  }),
+);

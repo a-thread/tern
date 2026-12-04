@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Card } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { TernaryRules } from '@/domain/ternary/models/ternary';
@@ -14,6 +15,8 @@ import { TernaryButton } from '@/journey/ternary/components/TernaryButton/Ternar
  * they're in, Join opens again with it filled in.
  */
 export function NeedsPlus({ code }: { code: string }) {
+  const { typography } = useTheme();
+  const s = useStyles();
   const auth = useAuth();
   const navigation = useTernaryNavigation();
   const hasCode = code.length === TernaryRules.INVITE_LENGTH;
@@ -55,24 +58,22 @@ export function NeedsPlus({ code }: { code: string }) {
           onPress={getPlus}
         />
       ) : null}
-      <TernaryButton
-        label='Not now'
-        outline
-        onPress={leave}
-      />
+      <TernaryButton label='Not now' outline onPress={leave} />
     </View>
   );
 }
 
-const s = StyleSheet.create({
-  card: { marginTop: space.md },
-  para: { ...typography.meta, lineHeight: 19, marginTop: space.xs },
-  code: {
-    fontFamily: font.bold,
-    fontSize: 24,
-    letterSpacing: 6,
-    color: colors.ink,
-    textAlign: 'center',
-    marginTop: space.md,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    card: { marginTop: space.md },
+    para: { ...typography.meta, lineHeight: 19, marginTop: space.xs },
+    code: {
+      fontFamily: font.bold,
+      fontSize: 24,
+      letterSpacing: 6,
+      color: colors.ink,
+      textAlign: 'center',
+      marginTop: space.md,
+    },
+  }),
+);

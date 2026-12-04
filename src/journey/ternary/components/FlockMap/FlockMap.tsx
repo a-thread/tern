@@ -2,7 +2,8 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { colors, gradients, radius, space, typography } from '@shared/theme';
+import { gradients, radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import {
   flockWithLooks,
@@ -27,6 +28,7 @@ export function FlockMap({
   arriving?: boolean;
   onArrived?: () => void;
 }) {
+  const s = useStyles();
   const { ternary } = useTernary();
   if (!ternary) return null;
   const route = routeOf(ternary);
@@ -63,18 +65,20 @@ export function FlockMap({
   );
 }
 
-const s = StyleSheet.create({
-  sky: {
-    borderRadius: radius.xl,
-    overflow: 'hidden',
-    paddingBottom: space.md,
-    marginTop: space.md,
-  },
-  caption: {
-    ...typography.meta,
-    color: colors.onDarkSoft,
-    lineHeight: 18,
-    paddingHorizontal: space.md,
-    marginTop: space.sm,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    sky: {
+      borderRadius: radius.xl,
+      overflow: 'hidden',
+      paddingBottom: space.md,
+      marginTop: space.md,
+    },
+    caption: {
+      ...typography.meta,
+      color: colors.onDarkSoft,
+      lineHeight: 18,
+      paddingHorizontal: space.md,
+      marginTop: space.sm,
+    },
+  }),
+);

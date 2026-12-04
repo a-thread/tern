@@ -1,7 +1,8 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { WeightTrend } from '@shared/components/WeightTrend';
 import { TrendCard, TrendFigure } from './TrendCard';
 import { useRootNavigation } from '../../navigation/useAppNavigation';
@@ -23,6 +24,7 @@ const METRICS: { id: MoodMetric; label: string }[] = [
 
 /** Average mood and stress for the Trends range, each with its line. Tapping opens today's check-in. */
 export default function MoodTrendCard({ range }: { range: TrendRange }) {
+  const s = useStyles();
   const navigation = useRootNavigation();
   const { entries } = useMood();
   const today = useDayKey();
@@ -65,7 +67,9 @@ export default function MoodTrendCard({ range }: { range: TrendRange }) {
   );
 }
 
-const s = StyleSheet.create({
-  sub: typography.small,
-  block: { marginTop: space.md },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    sub: typography.small,
+    block: { marginTop: space.md },
+  }),
+);

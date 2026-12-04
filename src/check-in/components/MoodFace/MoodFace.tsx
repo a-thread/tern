@@ -1,7 +1,7 @@
 import React from 'react';
 import Svg, { Circle, Path } from 'react-native-svg';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { mix } from '@shared/utils/color';
 
 /** A simple face whose mouth follows `smile` (-1 frown, 0 flat, 1 smile), tinted with `color`. */
@@ -14,6 +14,7 @@ export default function MoodFace({
   color: string;
   size?: number;
 }) {
+  const { colors } = useTheme();
   const s = Math.min(Math.max(Number.isFinite(smile) ? smile : 0, -1), 1);
   const mouthY = 58 + s * 12; // the mouth's control point: below the ends smiles, above frowns
   return (
@@ -27,7 +28,7 @@ export default function MoodFace({
         cx={44}
         cy={44}
         r={40}
-        fill={mix(color, '#FFFFFF', 0.7)}
+        fill={mix(color, colors.card, 0.7)}
         stroke={color}
         strokeWidth={3}
       />
