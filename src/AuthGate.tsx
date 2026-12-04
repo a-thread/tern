@@ -44,6 +44,7 @@ import {
   readRememberedConsent,
   rememberedConsent,
 } from './domain/consent/models/healthConsent';
+import { rememberNavigation } from './navigation/navigationMemory';
 import {
   copyToPhone,
   joinAccount,
@@ -101,6 +102,10 @@ function SampleBackend({ children }: { children: React.ReactNode }) {
 function RequireSession({ children }: { children: React.ReactNode }) {
   const auth = useAuth()!;
   const userId = auth.session?.user.id;
+  // Signing in starts on Today, not back in Settings where it was opened.
+  useEffect(() => {
+    if (userId) rememberNavigation(undefined);
+  }, [userId]);
   return (
     <Plus userId={userId ?? null}>
       <ChooseBackend>{children}</ChooseBackend>
@@ -557,7 +562,14 @@ function PhoneBackend({
         }
       }
       return lapsedFor && account
-        ? { ...local, data: lapsedData(local.data!, account) }
+        ? {
+            ...local,
+            data: lapsedData(local.data!, account),
+            // Not when the copy failed: what's here may be someone else's.
+            ownedByAccount:
+              (await getLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT)) ===
+              lapsedFor,
+          }
         : local;
     };
     open().then(

@@ -92,8 +92,10 @@ There are two tiers:
 
 `AuthGate` decides where the log lives, using the moves in [`accountMoves.ts`](../src/accountMoves.ts):
 
-- **Plus:** the phone, synced with the account. Joining queues the phone's own log to send.
-  Another account's copy is cleared first, so logs never mix.
+- **Plus:** the phone, synced with the account. Joining queues the phone's own log to send,
+  but its settings wait until the account's have been read: an account that has settings keeps them,
+  plus any medications added on the phone (`joinSettings`). Another account's copy is cleared
+  first, so logs never mix.
 - **Plus ended:** the phone stops syncing and keeps what it has.
 - **Plus not confirmed:** the phone's own log stays as it is.
 - **Log out:** a fully synced copy leaves the phone. One with unsent changes stays until that

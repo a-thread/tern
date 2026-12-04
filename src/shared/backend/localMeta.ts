@@ -5,6 +5,8 @@ export class LocalMetaKey {
   static readonly HEALTH_CONSENT = 'health_consent';
   static readonly SYNC_USER = 'sync_user';
   static readonly SYNC_APPLYING = 'sync_applying';
+  /** Set until the account's settings have been read once; the phone's aren't sent before that. */
+  static readonly SETTINGS_HELD = 'settings_held';
 }
 
 export async function getLocalMeta(

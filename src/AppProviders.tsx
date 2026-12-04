@@ -60,7 +60,11 @@ const PROVIDERS: readonly Entry[] = [
     name: 'settings',
     needs: [],
     wrap: (c, b) => (
-      <SettingsProvider repo={b.settings} defaults={b.settingsDefaults}>
+      <SettingsProvider
+        repo={b.settings}
+        defaults={b.settingsDefaults}
+        ownedByAccount={b.ownedByAccount}
+      >
         {c}
       </SettingsProvider>
     ),
