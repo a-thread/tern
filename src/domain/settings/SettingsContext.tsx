@@ -152,8 +152,8 @@ export function SettingsProvider({
               : WaterGoal.DEFAULT_OZ,
         };
         const name = signedUpNameRef.current?.trim();
-        // Only when never set — clearing the name in Settings must stick.
-        if (saved?.firstName === undefined && name) {
+        // A name can't be cleared, so a blank one was never set.
+        if (!saved?.firstName?.trim() && name) {
           loaded.firstName = name;
           repo
             .save(loaded)

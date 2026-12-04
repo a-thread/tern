@@ -75,7 +75,7 @@ describe('joinAccount', () => {
     expect(await restDays(s.accountRest)).toEqual(['2026-10-17']);
   });
 
-  it("sends a finished setup's settings to the account", async () => {
+  it("sends a finished setup's settings to an account with none", async () => {
     const s = await joining();
     await createLocalSettingsRepository(s.phoneDb).save({
       ...initialSettings,
@@ -86,6 +86,28 @@ describe('joinAccount', () => {
     await s.engine.sync();
     const account = await createLocalSettingsRepository(s.accountDb).load();
     expect(account?.firstName).toBe('Sam');
+  });
+
+  it('keeps the settings of an account that has them, after a look around signed out', async () => {
+    const s = await joining();
+    const accountSettings = createLocalSettingsRepository(s.accountDb);
+    await accountSettings.save({
+      ...initialSettings,
+      firstName: 'Maya',
+      stepGoal: 4800,
+    });
+    await createLocalSettingsRepository(s.phoneDb).save({
+      ...initialSettings,
+      onboarding: Onboarding.DONE,
+    });
+    await s.phoneRest.add('2026-10-17');
+    await s.join();
+    await s.engine.sync();
+    const phone = await createLocalSettingsRepository(s.phoneDb).load();
+    for (const kept of [phone, await accountSettings.load()]) {
+      expect(kept).toMatchObject({ firstName: 'Maya', stepGoal: 4800 });
+    }
+    expect(await restDays(s.accountRest)).toEqual(['2026-10-17']);
   });
 
   it('queues nothing again once the phone syncs with the account', async () => {

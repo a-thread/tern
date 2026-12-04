@@ -52,9 +52,12 @@ export async function joinAccount(
     await account.deleteAll();
     queued = await engine.start(userId, true);
   } else if (moveIn) {
-    // The phone's own log moves in. Settings from a setup left halfway (signing in from it)
-    // would replace the account's, name included.
-    queued = await engine.start(userId, true, await setupFinished(phone));
+    // The phone's own log moves in. Its settings do only for an account that has none, and not
+    // from a setup left halfway (signing in from it).
+    const sendSettings =
+      (await setupFinished(phone)) &&
+      (await account.exportAll()).settings === null;
+    queued = await engine.start(userId, true, sendSettings);
   } else if (isEmpty(await phone.exportAll())) {
     await engine.start(userId, false);
   } else {
