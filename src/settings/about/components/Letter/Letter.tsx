@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Card } from '@shared/components/ui';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
 import { LetterRest } from './components/LetterRest/LetterRest';
 
 /** Folded to its first paragraph so Support Tern stays in reach; it doesn't fold again. */
 export function Letter() {
+  const s = useStyles();
   const [whole, setWhole] = useState(false);
 
   return (
@@ -39,12 +41,14 @@ export function Letter() {
   );
 }
 
-const s = StyleSheet.create({
-  first: { ...typography.meta, lineHeight: 19 },
-  more: { alignSelf: 'flex-start', marginTop: space.sm },
-  moreText: {
-    ...typography.meta,
-    fontFamily: font.semibold,
-    color: colors.water,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    first: { ...typography.meta, lineHeight: 19 },
+    more: { alignSelf: 'flex-start', marginTop: space.sm },
+    moreText: {
+      ...typography.meta,
+      fontFamily: font.semibold,
+      color: colors.water,
+    },
+  }),
+);

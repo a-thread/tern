@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { typography } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Group, GroupLabel } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { useToast } from '@shared/state/ToastContext';
@@ -9,6 +9,7 @@ import { confirm } from '@shared/utils/confirm';
 import { useSync } from '@/domain/sync/SyncContext';
 
 export function LogOutSection() {
+  const s = useStyles();
   const auth = useAuth();
   const toast = useToast();
   const sync = useSync();
@@ -72,14 +73,16 @@ export function LogOutSection() {
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 11,
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-  },
-  title: typography.rowTitle,
-  sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 11,
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+    },
+    title: typography.rowTitle,
+    sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
+  }),
+);

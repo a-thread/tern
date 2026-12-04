@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, typography } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { formatLongDate } from '@shared/utils/date';
@@ -9,6 +9,7 @@ import { dayRange } from './utils/dayRange';
 
 /** Moves the same viewed day as Today's week strip. */
 export function DaySwitcher() {
+  const s = useStyles();
   const { day, today, setDay } = useViewedDay();
   const { prev, next } = dayRange(day, today);
 
@@ -39,6 +40,7 @@ function Arrow({
   /** Left out at the end of the range: the arrow stays, dimmed, so the date doesn't shift. */
   onPress?: () => void;
 }) {
+  const { colors } = useTheme();
   return (
     <Pressable
       onPress={onPress}
@@ -53,7 +55,9 @@ function Arrow({
   );
 }
 
-const s = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  date: typography.meta,
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+    date: typography.meta,
+  }),
+);

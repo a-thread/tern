@@ -3,7 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, SheetNav } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { confirm } from '@shared/utils/confirm';
@@ -16,6 +17,8 @@ import { DayNoteField } from './components/DayNoteField/DayNoteField';
 type Props = NativeStackScreenProps<RootStackParamList, 'DayNote'>;
 
 export default function DayNoteScreen({ navigation }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const { day, today, editable } = useViewedDay();
   const { onDay, save, clearDay } = useDayNotes();
@@ -101,15 +104,17 @@ export default function DayNoteScreen({ navigation }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  head: { paddingVertical: space.md },
-  title: {
-    fontFamily: font.display,
-    fontSize: 24,
-    color: colors.ink,
-    letterSpacing: -0.2,
-  },
-  sub: { ...typography.meta, marginTop: 4 },
-  row: { paddingHorizontal: 13, paddingVertical: 12 },
-  danger: { ...typography.rowTitle, color: colors.danger },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    head: { paddingVertical: space.md },
+    title: {
+      fontFamily: font.display,
+      fontSize: 24,
+      color: colors.ink,
+      letterSpacing: -0.2,
+    },
+    sub: { ...typography.meta, marginTop: 4 },
+    row: { paddingHorizontal: 13, paddingVertical: 12 },
+    danger: { ...typography.rowTitle, color: colors.danger },
+  }),
+);

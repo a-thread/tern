@@ -2,7 +2,7 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 
 import RestDayScreen from '../today/rest-day/RestDayScreen';
 import LogFoodStack from '../food/log-food/LogFoodStack';
@@ -32,6 +32,7 @@ import Tabs from './tabs/Tabs';
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 export default function RootNavigator() {
+  const { colors } = useTheme();
   const { settings } = useSettings();
   // The app draws edge to edge, so on Android a sub page would run under the system
   // navigation bar. Its container stops above it instead (the tab bar does the same for itself).

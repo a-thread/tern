@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, font } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { WeightTrend } from '@shared/components/WeightTrend';
 import { TrendRanges, TrendRange } from '../models/trendRange';
@@ -16,6 +17,8 @@ import { Frequency } from '@shared/models/frequency';
 
 /** The smoothed weight line for the range and how far it moved. Tapping opens the weight detail. */
 export function WeightTrendCard({ range }: { range: TrendRange }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const navigation = useTrendsNavigation();
   const { settings } = useSettings();
   const { weightEntries, weightTrend } = useWeight();
@@ -83,27 +86,29 @@ export function WeightTrendCard({ range }: { range: TrendRange }) {
   );
 }
 
-const s = StyleSheet.create({
-  legendNote: {
-    fontFamily: font.body,
-    fontSize: 10.5,
-    color: colors.ink3,
-    marginTop: 6,
-    lineHeight: 15,
-  },
-  empty: { alignItems: 'center', paddingVertical: 10 },
-  emptyTitle: {
-    fontFamily: font.display,
-    fontSize: 16,
-    color: colors.ink,
-    marginTop: 10,
-    marginBottom: 7,
-  },
-  emptyBody: {
-    fontFamily: font.body,
-    fontSize: 12,
-    color: colors.ink2,
-    textAlign: 'center',
-    lineHeight: 18,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    legendNote: {
+      fontFamily: font.body,
+      fontSize: 10.5,
+      color: colors.ink3,
+      marginTop: 6,
+      lineHeight: 15,
+    },
+    empty: { alignItems: 'center', paddingVertical: 10 },
+    emptyTitle: {
+      fontFamily: font.display,
+      fontSize: 16,
+      color: colors.ink,
+      marginTop: 10,
+      marginBottom: 7,
+    },
+    emptyBody: {
+      fontFamily: font.body,
+      fontSize: 12,
+      color: colors.ink2,
+      textAlign: 'center',
+      lineHeight: 18,
+    },
+  }),
+);

@@ -8,7 +8,8 @@ import {
   type HostInstance,
 } from 'react-native';
 
-import { colors, font, radius, space } from '../../theme';
+import { font, radius, space } from '../../theme';
+import { themedStyles, useTheme } from '../../theme/useTheme';
 import { Card, ProgressBar, Icon } from '../ui';
 import { useToast } from '../../state/ToastContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
@@ -31,6 +32,8 @@ export default function WaterCard({ bare = false }: { bare?: boolean }) {
 }
 
 function WaterCardBody({ bare }: { bare: boolean }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { totalOz, goalOz, progress, reached, addWater, undoLast, lastOz } =
     useWater();
   // Before yesterday the day's water is only shown, not added to.
@@ -175,88 +178,99 @@ function WaterCardBody({ bare }: { bare: boolean }) {
   );
 }
 
-const s = StyleSheet.create({
-  big: {
-    fontFamily: font.displayMedium,
-    fontSize: 30,
-    color: colors.ink,
-    textAlign: 'center',
-    marginTop: 2,
-  },
-  bigSub: {
-    fontFamily: font.body,
-    fontSize: 12,
-    color: colors.ink2,
-    textAlign: 'center',
-    marginTop: 2,
-  },
-  top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: space.sm,
-  },
-  title: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
-  name: { fontFamily: font.semibold, fontSize: 13, color: colors.ink },
-  amount: {
-    fontFamily: font.body,
-    fontSize: 12,
-    color: colors.ink2,
-    flexShrink: 1,
-    textAlign: 'right',
-  },
-  done: {
-    fontFamily: font.body,
-    fontSize: 11.5,
-    color: colors.water,
-    marginTop: 6,
-  },
-  quickRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-    marginTop: space.md,
-  },
-  quick: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: radius.md,
-    backgroundColor: colors.waterTint,
-  },
-  quickOn: { backgroundColor: colors.doveTint },
-  quickPressed: {
-    backgroundColor: colors.waterLight,
-    transform: [{ scale: 0.94 }],
-  },
-  quickText: { fontFamily: font.semibold, fontSize: 12.5, color: colors.water },
-  customRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    marginTop: space.sm,
-  },
-  input: {
-    flex: 1,
-    backgroundColor: colors.paper,
-    borderRadius: radius.md,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    fontFamily: font.body,
-    fontSize: 14,
-    color: colors.ink,
-  },
-  addBtn: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.md,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-  addText: { fontFamily: font.bold, fontSize: 13.5, color: colors.onAction },
-  undo: {
-    fontFamily: font.semibold,
-    fontSize: 12,
-    color: colors.ink2,
-    marginTop: space.md,
-    textAlign: 'center',
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    big: {
+      fontFamily: font.displayMedium,
+      fontSize: 30,
+      color: colors.ink,
+      textAlign: 'center',
+      marginTop: 2,
+    },
+    bigSub: {
+      fontFamily: font.body,
+      fontSize: 12,
+      color: colors.ink2,
+      textAlign: 'center',
+      marginTop: 2,
+    },
+    top: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: space.sm,
+    },
+    title: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      flexShrink: 1,
+    },
+    name: { fontFamily: font.semibold, fontSize: 13, color: colors.ink },
+    amount: {
+      fontFamily: font.body,
+      fontSize: 12,
+      color: colors.ink2,
+      flexShrink: 1,
+      textAlign: 'right',
+    },
+    done: {
+      fontFamily: font.body,
+      fontSize: 11.5,
+      color: colors.water,
+      marginTop: 6,
+    },
+    quickRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 6,
+      marginTop: space.md,
+    },
+    quick: {
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      borderRadius: radius.md,
+      backgroundColor: colors.waterTint,
+    },
+    quickOn: { backgroundColor: colors.doveTint },
+    quickPressed: {
+      backgroundColor: colors.waterLight,
+      transform: [{ scale: 0.94 }],
+    },
+    quickText: {
+      fontFamily: font.semibold,
+      fontSize: 12.5,
+      color: colors.water,
+    },
+    customRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.sm,
+      marginTop: space.sm,
+    },
+    input: {
+      flex: 1,
+      backgroundColor: colors.paper,
+      borderRadius: radius.md,
+      paddingHorizontal: 12,
+      paddingVertical: 9,
+      fontFamily: font.body,
+      fontSize: 14,
+      color: colors.ink,
+    },
+    addBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.md,
+      paddingHorizontal: 16,
+      paddingVertical: 10,
+    },
+    addText: { fontFamily: font.bold, fontSize: 13.5, color: colors.onAction },
+    undo: {
+      fontFamily: font.semibold,
+      fontSize: 12,
+      color: colors.ink2,
+      marginTop: space.md,
+      textAlign: 'center',
+    },
+  }),
+);

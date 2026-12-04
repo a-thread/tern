@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, font } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 
 /** A compact either/or switch with the chosen option filled in, e.g. lb / kg or Daily / Weekly. */
 export function PillToggle<T extends string>({
@@ -15,6 +16,7 @@ export function PillToggle<T extends string>({
   /** The text shown for an option; defaults to the option itself. */
   label?: (option: T) => string;
 }) {
+  const s = useStyles();
   return (
     <View style={s.track}>
       {options.map((option) => {
@@ -35,16 +37,18 @@ export function PillToggle<T extends string>({
   );
 }
 
-const s = StyleSheet.create({
-  track: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.track,
-    borderRadius: 10,
-    overflow: 'hidden',
-  },
-  item: { paddingHorizontal: 16, paddingVertical: 7 },
-  itemOn: { backgroundColor: colors.ink },
-  text: { fontFamily: font.semibold, fontSize: 13, color: colors.ink2 },
-  textOn: { color: colors.paper },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    track: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.track,
+      borderRadius: 10,
+      overflow: 'hidden',
+    },
+    item: { paddingHorizontal: 16, paddingVertical: 7 },
+    itemOn: { backgroundColor: colors.ink },
+    text: { fontFamily: font.semibold, fontSize: 13, color: colors.ink2 },
+    textOn: { color: colors.paper },
+  }),
+);

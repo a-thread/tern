@@ -1,8 +1,10 @@
 import React from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
+import { TernLogo } from '@shared/components/TernLogo/TernLogo';
 import TernMark from '@shared/components/TernMark';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
@@ -14,26 +16,35 @@ const PROMISES = [
   {
     key: 'waypoints',
     // The tern mark, as on the waypoints chip.
-    icon: <TernMark size={24} color={colors.violet} />,
-    tint: colors.violetTint,
+    icon: (color: string) => <TernMark size={24} color={color} />,
+    color: 'violet',
+    tint: 'violetTint',
     text: 'Waypoints for logging, moving and resting',
   },
   {
     key: 'rest',
-    icon: <Icon name='weather-night' size={18} color={colors.driftwood} />,
-    tint: colors.driftwoodTint,
+    icon: (color: string) => (
+      <Icon name='weather-night' size={18} color={color} />
+    ),
+    color: 'driftwood',
+    tint: 'driftwoodTint',
     text: 'Rest days keep your streak going',
   },
   {
     key: 'no-guilt',
-    icon: <Icon name='heart-outline' size={18} color={colors.aurora} />,
-    tint: colors.auroraTint,
+    icon: (color: string) => (
+      <Icon name='heart-outline' size={18} color={color} />
+    ),
+    color: 'aurora',
+    tint: 'auroraTint',
     text: 'Targets are guides: nothing is flagged, above or below',
   },
-];
+] as const;
 
 /** The first screen: what Tern promises, and the ways out (skip, or sign in to an account). */
 export default function IntroScreen() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const wizard = useWizard(Step.Intro);
   const auth = useAuth();
 
@@ -44,12 +55,7 @@ export default function IntroScreen() {
       hero={
         // The app icon's artwork, pre-cropped (as on the sign-in screens) so the 2000px
         // adaptive icon isn't decoded just to be shown small.
-        <Image
-          source={require('../../../assets/logo-header.png')}
-          style={s.mark}
-          resizeMode='contain'
-          accessibilityLabel='Tern'
-        />
+        <TernLogo style={s.mark} />
       }
       title='Progress answers to your pace'
       body='A minute of setup, then Today is yours.'
@@ -69,7 +75,9 @@ export default function IntroScreen() {
       <View style={s.promises}>
         {PROMISES.map((p) => (
           <View key={p.key} style={s.promise}>
-            <View style={[s.badge, { backgroundColor: p.tint }]}>{p.icon}</View>
+            <View style={[s.badge, { backgroundColor: colors[p.tint] }]}>
+              {p.icon(colors[p.color])}
+            </View>
             <Text style={s.promiseText}>{p.text}</Text>
           </View>
         ))}
@@ -78,27 +86,29 @@ export default function IntroScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  mark: {
-    alignSelf: 'center',
-    width: 240,
-    height: 142,
-    marginBottom: space.lg,
-  },
-  promises: {
-    gap: space.md,
-    marginTop: space.xl,
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.lg,
-  },
-  promise: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  badge: {
-    width: 34,
-    height: 34,
-    borderRadius: radius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  promiseText: { ...typography.rowTitle, flex: 1, lineHeight: 19 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    mark: {
+      alignSelf: 'center',
+      width: 240,
+      height: 142,
+      marginBottom: space.lg,
+    },
+    promises: {
+      gap: space.md,
+      marginTop: space.xl,
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.lg,
+    },
+    promise: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+    badge: {
+      width: 34,
+      height: 34,
+      borderRadius: radius.md,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    promiseText: { ...typography.rowTitle, flex: 1, lineHeight: 19 },
+  }),
+);

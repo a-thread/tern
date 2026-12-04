@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { type RouteId, Routes } from '@/domain/waypoints/models/routes';
 
 /**
@@ -15,6 +16,8 @@ export function RouteChoice({
   value: RouteId;
   onChange: (route: RouteId) => void;
 }) {
+  const { typography } = useTheme();
+  const s = useStyles();
   return (
     <View accessibilityRole='radiogroup' style={s.list}>
       {Routes.ALL.map((route) => {
@@ -40,27 +43,29 @@ export function RouteChoice({
   );
 }
 
-const s = StyleSheet.create({
-  list: { gap: space.sm, marginBottom: space.md },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    backgroundColor: colors.card,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    padding: space.md,
-  },
-  chosen: { borderColor: colors.coral },
-  dot: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    borderWidth: 1.5,
-    borderColor: colors.controlOff,
-  },
-  dotChosen: { borderColor: colors.coral, borderWidth: 5 },
-  text: { flex: 1, gap: 2 },
-  summary: { ...typography.caption, lineHeight: 16 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    list: { gap: space.sm, marginBottom: space.md },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.md,
+      backgroundColor: colors.card,
+      borderWidth: 1.5,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      padding: space.md,
+    },
+    chosen: { borderColor: colors.coral },
+    dot: {
+      width: 16,
+      height: 16,
+      borderRadius: 8,
+      borderWidth: 1.5,
+      borderColor: colors.controlOff,
+    },
+    dotChosen: { borderColor: colors.coral, borderWidth: 5 },
+    text: { flex: 1, gap: 2 },
+    summary: { ...typography.caption, lineHeight: 16 },
+  }),
+);

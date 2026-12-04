@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { ServingsStepper } from '../ServingsStepper/ServingsStepper';
 
 /** "How many servings?" for a recipe: quarter steps, or tap the number and type it. */
@@ -20,6 +21,7 @@ export function RecipeServings({
   title?: string;
   sub?: string;
 }) {
+  const s = useStyles();
   return (
     <View style={s.card}>
       <View style={s.text}>
@@ -37,15 +39,17 @@ export function RecipeServings({
   );
 }
 
-const s = StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md,
-  },
-  text: { flex: 1 },
-  title: typography.rowTitle,
-  sub: { ...typography.caption, marginTop: 1 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    card: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md,
+    },
+    text: { flex: 1 },
+    title: typography.rowTitle,
+    sub: { ...typography.caption, marginTop: 1 },
+  }),
+);

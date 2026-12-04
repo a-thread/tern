@@ -11,7 +11,8 @@ import {
 } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { colors, font, radius, space } from '../../theme';
+import { font, radius, space } from '../../theme';
+import { themedStyles } from '../../theme/useTheme';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import type { Rect } from '../../utils/measureInWindow';
 
@@ -43,6 +44,7 @@ export function TipOverlay({
   onGotIt: () => void;
   onSkip: () => void;
 }) {
+  const s = useStyles();
   const still = useReduceMotion();
   // The dimming fades in once; each new tip only fades its card.
   const appear = useRef(new Animated.Value(still ? 1 : 0)).current;
@@ -189,34 +191,42 @@ function scrimWithHole(
   ].join(' ');
 }
 
-const s = StyleSheet.create({
-  outline: {
-    position: 'absolute',
-    borderRadius: radius.md,
-    borderWidth: 2,
-    borderColor: colors.sun,
-  },
-  card: {
-    position: 'absolute',
-    left: space.lg,
-    right: space.lg,
-    backgroundColor: colors.ink,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  text: {
-    fontFamily: font.body,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.paper,
-  },
-  lead: { fontFamily: font.semibold },
-  actions: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: space.md,
-  },
-  count: { fontFamily: font.body, fontSize: 12.5, color: colors.ink3 },
-  gotIt: { fontFamily: font.semibold, fontSize: 14, color: colors.sun },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    outline: {
+      position: 'absolute',
+      borderRadius: radius.md,
+      borderWidth: 2,
+      borderColor: colors.sun,
+    },
+    card: {
+      position: 'absolute',
+      left: space.lg,
+      right: space.lg,
+      backgroundColor: colors.bubble,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.bubbleBorder,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    text: {
+      fontFamily: font.body,
+      fontSize: 14,
+      lineHeight: 20,
+      color: colors.onBubble,
+    },
+    lead: { fontFamily: font.semibold },
+    actions: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginTop: space.md,
+    },
+    count: {
+      fontFamily: font.body,
+      fontSize: 12.5,
+      color: colors.onBubbleSoft,
+    },
+    gotIt: { fontFamily: font.semibold, fontSize: 14, color: colors.sun },
+  }),
+);

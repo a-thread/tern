@@ -3,7 +3,8 @@ import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   Card,
   GroupLabel,
@@ -32,6 +33,8 @@ const RANGES = ['Month', '6 months', 'All'] as const;
 const RANGE_DAYS = { Month: 30, '6 months': 180, All: Infinity } as const;
 
 export default function WeightDetailScreen({ navigation }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const [range, setRange] = useState<(typeof RANGES)[number]>('6 months');
   const { weightEntries, weightTrend: overallTrend } = useWeight();
@@ -156,47 +159,53 @@ export default function WeightDetailScreen({ navigation }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  seg: {
-    marginVertical: space.md,
-  },
-  metricTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-  },
-  metricValue: {
-    fontFamily: font.displayMedium,
-    fontSize: 30,
-    color: colors.ink,
-  },
-  metricSub: { ...typography.caption, marginTop: 2 },
-  delta: {
-    backgroundColor: colors.waterTint,
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-  },
-  deltaText: { fontFamily: font.semibold, fontSize: 11.5, color: colors.water },
-  legend: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 14,
-    marginTop: space.sm,
-  },
-  emptyWeight: { alignItems: 'center', paddingVertical: 10 },
-  emptyTitle: {
-    fontFamily: font.display,
-    fontSize: 16,
-    color: colors.ink,
-    marginTop: 10,
-    marginBottom: 7,
-  },
-  emptyBody: {
-    fontFamily: font.body,
-    fontSize: 12,
-    color: colors.ink2,
-    textAlign: 'center',
-    lineHeight: 18,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    seg: {
+      marginVertical: space.md,
+    },
+    metricTop: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start',
+    },
+    metricValue: {
+      fontFamily: font.displayMedium,
+      fontSize: 30,
+      color: colors.ink,
+    },
+    metricSub: { ...typography.caption, marginTop: 2 },
+    delta: {
+      backgroundColor: colors.waterTint,
+      borderRadius: 8,
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+    },
+    deltaText: {
+      fontFamily: font.semibold,
+      fontSize: 11.5,
+      color: colors.water,
+    },
+    legend: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: 14,
+      marginTop: space.sm,
+    },
+    emptyWeight: { alignItems: 'center', paddingVertical: 10 },
+    emptyTitle: {
+      fontFamily: font.display,
+      fontSize: 16,
+      color: colors.ink,
+      marginTop: 10,
+      marginBottom: 7,
+    },
+    emptyBody: {
+      fontFamily: font.body,
+      fontSize: 12,
+      color: colors.ink2,
+      textAlign: 'center',
+      lineHeight: 18,
+    },
+  }),
+);

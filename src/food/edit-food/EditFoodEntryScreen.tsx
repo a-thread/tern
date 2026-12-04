@@ -10,7 +10,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
 import type { RootStackParamList } from '../../navigation/types';
 import { Meals } from '../../domain/food/models/meals';
@@ -34,6 +35,8 @@ import { confirm } from '@shared/utils/confirm';
 type Props = NativeStackScreenProps<RootStackParamList, 'EditFood'>;
 
 export default function EditFoodEntryScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { entryId } = route.params;
   const insets = useSafeAreaInsets();
   const { foodLog, updateFoodEntry, removeFoodEntry } = useFood();
@@ -194,63 +197,69 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  gone: {
-    fontFamily: font.body,
-    fontSize: 13,
-    color: colors.ink2,
-    textAlign: 'center',
-    marginTop: space.xl,
-    paddingHorizontal: space.lg,
-  },
-  head: { paddingVertical: space.md },
-  name: {
-    fontFamily: font.display,
-    fontSize: 21,
-    color: colors.ink,
-    lineHeight: 26,
-  },
-  brand: { ...typography.meta, marginTop: 3 },
-  calCard: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  calBig: { fontFamily: font.displayMedium, fontSize: 32, color: colors.ink },
-  calLabel: { ...typography.caption, marginTop: 2 },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-    gap: 8,
-  },
-  rowTitle: typography.rowTitle,
-  rowInput: {
-    flex: 1,
-    fontFamily: font.body,
-    fontSize: 13.5,
-    color: colors.ink2,
-    padding: 0,
-    textAlign: 'right',
-  },
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  bigBtn: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.lg - 1,
-    paddingVertical: 13,
-    alignItems: 'center',
-    marginTop: space.lg,
-  },
-  bigBtnText: { fontFamily: font.bold, fontSize: 14.5, color: colors.onAction },
-  deleteBtn: { alignItems: 'center', paddingVertical: 13, marginTop: 4 },
-  deleteText: {
-    fontFamily: font.semibold,
-    fontSize: 13.5,
-    color: colors.danger,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    gone: {
+      fontFamily: font.body,
+      fontSize: 13,
+      color: colors.ink2,
+      textAlign: 'center',
+      marginTop: space.xl,
+      paddingHorizontal: space.lg,
+    },
+    head: { paddingVertical: space.md },
+    name: {
+      fontFamily: font.display,
+      fontSize: 21,
+      color: colors.ink,
+      lineHeight: 26,
+    },
+    brand: { ...typography.meta, marginTop: 3 },
+    calCard: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    calBig: { fontFamily: font.displayMedium, fontSize: 32, color: colors.ink },
+    calLabel: { ...typography.caption, marginTop: 2 },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+      gap: 8,
+    },
+    rowTitle: typography.rowTitle,
+    rowInput: {
+      flex: 1,
+      fontFamily: font.body,
+      fontSize: 13.5,
+      color: colors.ink2,
+      padding: 0,
+      textAlign: 'right',
+    },
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    bigBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.lg - 1,
+      paddingVertical: 13,
+      alignItems: 'center',
+      marginTop: space.lg,
+    },
+    bigBtnText: {
+      fontFamily: font.bold,
+      fontSize: 14.5,
+      color: colors.onAction,
+    },
+    deleteBtn: { alignItems: 'center', paddingVertical: 13, marginTop: 4 },
+    deleteText: {
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+      color: colors.danger,
+    },
+  }),
+);

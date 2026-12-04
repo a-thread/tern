@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays } from '@shared/utils/date';
 import { TrendRange } from '../../models/trendRange';
@@ -22,6 +23,8 @@ export function CaloriesTrendCard({
   /** Bump to read the history again (pull to refresh). */
   refreshKey?: number;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { settings } = useSettings();
   const { showCalories, showMacros } = useFoodDisplay();
   const { foodLog, loadHistory } = useFood();
@@ -80,8 +83,10 @@ export function CaloriesTrendCard({
   );
 }
 
-const s = StyleSheet.create({
-  macroRow: { flexDirection: 'row', gap: 6, marginTop: space.sm + 1 },
-  macroRowAlone: { flexDirection: 'row', gap: 6 },
-  macroSub: { ...typography.small, marginTop: space.sm },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    macroRow: { flexDirection: 'row', gap: 6, marginTop: space.sm + 1 },
+    macroRowAlone: { flexDirection: 'row', gap: 6 },
+    macroSub: { ...typography.small, marginTop: space.sm },
+  }),
+);

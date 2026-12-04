@@ -3,7 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, SheetNav, ToggleRow } from '@shared/components/ui';
 import { TextField } from '../components/TextField/TextField';
 import { MealServingsRow } from '../components/MealServingsRow/MealServingsRow';
@@ -30,6 +31,8 @@ type Props = NativeStackScreenProps<RootStackParamList, 'SaveMeal'>;
 
 /** Several servings makes a recipe, and today's log can swap the pot for the share eaten. */
 export default function SaveMealScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { meal } = route.params;
   const insets = useSafeAreaInsets();
   const toast = useToast();
@@ -196,26 +199,28 @@ export default function SaveMealScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  empty: {
-    fontFamily: font.body,
-    fontSize: 13,
-    color: colors.ink2,
-    padding: space.md,
-  },
-  note: {
-    ...typography.caption,
-    lineHeight: 17,
-    marginTop: space.sm,
-    marginHorizontal: 4,
-  },
-  share: { marginTop: space.sm },
-  bigBtn: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.lg,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: space.lg,
-  },
-  bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    empty: {
+      fontFamily: font.body,
+      fontSize: 13,
+      color: colors.ink2,
+      padding: space.md,
+    },
+    note: {
+      ...typography.caption,
+      lineHeight: 17,
+      marginTop: space.sm,
+      marginHorizontal: 4,
+    },
+    share: { marginTop: space.sm },
+    bigBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.lg,
+      paddingVertical: 14,
+      alignItems: 'center',
+      marginTop: space.lg,
+    },
+    bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
+  }),
+);

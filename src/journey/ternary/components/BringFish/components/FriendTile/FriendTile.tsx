@@ -8,7 +8,8 @@ import {
   View,
 } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 
@@ -32,6 +33,8 @@ export function FriendTile({
   badgeRef: (node: HostInstance | null) => void;
   onPress: () => void;
 }) {
+  const { colors, typography } = useTheme();
+  const s = useStyles();
   const still = useReduceMotion();
   const hop = useRef(new Animated.Value(1)).current;
   const seen = useRef(catches);
@@ -105,29 +108,31 @@ const broughtHint = (n: number) =>
       ? 'You brought them a fish today'
       : `You brought them ${n} fish today`;
 
-const s = StyleSheet.create({
-  friend: {
-    width: '31%',
-    minHeight: 72,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.xs,
-    padding: space.sm,
-  },
-  off: { opacity: 0.5 },
-  initial: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: colors.violetTint,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  initialText: { ...typography.label, color: colors.violet },
-  brought: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  broughtText: { ...typography.small, color: colors.sunDeep },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    friend: {
+      width: '31%',
+      minHeight: 72,
+      backgroundColor: colors.card,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: space.xs,
+      padding: space.sm,
+    },
+    off: { opacity: 0.5 },
+    initial: {
+      width: 30,
+      height: 30,
+      borderRadius: 15,
+      backgroundColor: colors.violetTint,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    initialText: { ...typography.label, color: colors.violet },
+    brought: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+    broughtText: { ...typography.small, color: colors.sunDeep },
+  }),
+);

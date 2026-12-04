@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, typography } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Group } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { useToast } from '@shared/state/ToastContext';
@@ -16,6 +16,7 @@ import { storeName } from '@shared/utils/storeApp';
 
 /** Account with Plus, phone otherwise. Once Plus has ended, erasing reaches both. */
 export function DataSection() {
+  const s = useStyles();
   const data = useData();
   const auth = useAuth();
   const signedIn = Boolean(auth?.session);
@@ -227,15 +228,17 @@ export function DataSection() {
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 11,
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-  },
-  title: typography.rowTitle,
-  danger: { color: colors.danger },
-  sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 11,
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+    },
+    title: typography.rowTitle,
+    danger: { color: colors.danger },
+    sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
+  }),
+);

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   MEAL_SCORES,
   mealScoreWord,
@@ -25,6 +26,8 @@ export function ScoreChoice({
   color: string;
   tint: string;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <View
       style={s.row}
@@ -59,15 +62,17 @@ export function ScoreChoice({
   );
 }
 
-const s = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 6 },
-  choice: {
-    flex: 1,
-    alignItems: 'center',
-    borderRadius: radius.md,
-    paddingVertical: space.sm + 2,
-    paddingHorizontal: 2,
-  },
-  num: { fontFamily: font.displayMedium, fontSize: 20 },
-  word: { ...typography.small, textAlign: 'center', marginTop: 2 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    row: { flexDirection: 'row', gap: 6 },
+    choice: {
+      flex: 1,
+      alignItems: 'center',
+      borderRadius: radius.md,
+      paddingVertical: space.sm + 2,
+      paddingHorizontal: 2,
+    },
+    num: { fontFamily: font.displayMedium, fontSize: 20 },
+    word: { ...typography.small, textAlign: 'center', marginTop: 2 },
+  }),
+);

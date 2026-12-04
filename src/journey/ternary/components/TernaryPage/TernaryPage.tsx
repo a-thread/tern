@@ -3,7 +3,8 @@ import { ScrollView, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, space } from '@shared/theme';
+import { space } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { PushHeader } from '@shared/components/ui';
 
 /** A page of the ternary: the header back, and its groups scrolling below. */
@@ -19,6 +20,7 @@ export function TernaryPage({
   top?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const { colors } = useTheme();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   return (

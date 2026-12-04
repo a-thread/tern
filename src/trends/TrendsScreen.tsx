@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, space } from '@shared/theme';
+import { space } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { TabHeader } from '@shared/components/TabHeader/TabHeader';
 import { FootNote, SegmentedControl } from '@shared/components/ui';
 import { useDayKey } from '@shared/hooks/useDayKey';
@@ -23,6 +24,7 @@ import { useTrendsRefresh } from './hooks/useTrendsRefresh';
 
 /** The Trends tab: a range picker over one card per thing being tracked. */
 export default function TrendsScreen() {
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const [range, setRange] = useState<TrendRange>(TrendRange.Month);
   const { settings } = useSettings();

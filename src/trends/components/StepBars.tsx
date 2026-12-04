@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { colors, space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { ChartTip } from '@shared/components/ChartTip/ChartTip';
 import { useChartSelection } from '@shared/hooks/useChartSelection';
 import { LegendDot } from './LegendDot';
@@ -38,6 +39,9 @@ export function StepBars({
   /** What a tapped bar's value reads as ("8,410 steps"). */
   formatValue?: (bar: DayBar) => string;
 }) {
+  const { colors } = useTheme();
+  const dayStyle = DayStateLook.style(colors);
+  const cs = useCs();
   const { noted } = useDayNotes();
   const dates = days.map((d) => barDate(d) ?? '');
   const { selected, toggle } = useChartSelection(dates);
@@ -71,7 +75,7 @@ export function StepBars({
             <View
               style={[
                 cs.bar,
-                DayStateLook.STYLE[d.state],
+                dayStyle[d.state],
                 { height: `${h}%` },
                 selected !== null && selected !== i ? cs.dimmed : null,
               ]}
@@ -141,67 +145,70 @@ export function StepBars({
   );
 }
 
-const cs = StyleSheet.create({
-  bars: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    marginTop: space.md,
-    position: 'relative',
-  },
-  goalLine: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    borderTopWidth: 1.5,
-    borderTopColor: colors.dove,
-    borderStyle: 'dashed',
-  },
-  goalKey: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  goalKeyLine: {
-    width: 12,
-    borderTopWidth: 1.5,
-    borderTopColor: colors.dove,
-    borderStyle: 'dashed',
-  },
-  goalKeyText: typography.small,
-  // The bars have their own fixed-height area; the labels sit below it, so the
-  // tallest bar can never grow up into the text above the chart.
-  barCol: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    height: '100%',
-  },
-  bar: { width: '100%', borderTopLeftRadius: 3, borderTopRightRadius: 3 },
-  // The other bars step back while one is picked, so it's clear which one the label names.
-  dimmed: { opacity: 0.4 },
-  noteRow: { flexDirection: 'row', marginTop: 3, height: 5 },
-  noteCol: { flex: 1, alignItems: 'center' },
-  noteDot: {
-    width: 5,
-    height: 5,
-    borderRadius: 2.5,
-    backgroundColor: colors.driftwood,
-  },
-  labelRow: { flexDirection: 'row', marginTop: 4 },
-  barLabel: { ...typography.tick, flex: 1, textAlign: 'center' },
-  edgeRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 4,
-  },
-  edgeLabel: typography.tick,
-  legend: { marginTop: space.sm },
-  legendRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 14,
-  },
-});
+const useCs = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    bars: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      marginTop: space.md,
+      position: 'relative',
+    },
+    goalLine: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      borderTopWidth: 1.5,
+      borderTopColor: colors.dove,
+      borderStyle: 'dashed',
+    },
+    goalKey: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+    goalKeyLine: {
+      width: 12,
+      borderTopWidth: 1.5,
+      borderTopColor: colors.dove,
+      borderStyle: 'dashed',
+    },
+    goalKeyText: typography.small,
+    // The bars have their own fixed-height area; the labels sit below it, so the
+    // tallest bar can never grow up into the text above the chart.
+    barCol: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+      height: '100%',
+    },
+    bar: { width: '100%', borderTopLeftRadius: 3, borderTopRightRadius: 3 },
+    // The other bars step back while one is picked, so it's clear which one the label names.
+    dimmed: { opacity: 0.4 },
+    noteRow: { flexDirection: 'row', marginTop: 3, height: 5 },
+    noteCol: { flex: 1, alignItems: 'center' },
+    noteDot: {
+      width: 5,
+      height: 5,
+      borderRadius: 2.5,
+      backgroundColor: colors.driftwood,
+    },
+    labelRow: { flexDirection: 'row', marginTop: 4 },
+    barLabel: { ...typography.tick, flex: 1, textAlign: 'center' },
+    edgeRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginTop: 4,
+    },
+    edgeLabel: typography.tick,
+    legend: { marginTop: space.sm },
+    legendRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      gap: 14,
+    },
+  }),
+);
 
 /** The legend's entry for the dashed goal line. */
 function GoalKey() {
+  const cs = useCs();
   return (
     <View style={cs.goalKey}>
       <View style={cs.goalKeyLine} />

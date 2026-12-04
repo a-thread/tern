@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 
@@ -20,6 +21,8 @@ export function TipTile({
   disabled: boolean;
   onPress: () => void;
 }) {
+  const { colors, typography } = useTheme();
+  const s = useStyles();
   const still = useReduceMotion();
   const press = useRef(new Animated.Value(0)).current;
   const leap = useRef(new Animated.Value(0)).current;
@@ -108,19 +111,21 @@ export function TipTile({
   );
 }
 
-const s = StyleSheet.create({
-  press: { flex: 1 },
-  tile: {
-    flex: 1,
-    minHeight: 84,
-    paddingVertical: space.sm,
-    backgroundColor: colors.paper,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.xs,
-  },
-  waiting: { opacity: 0.5 },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    press: { flex: 1 },
+    tile: {
+      flex: 1,
+      minHeight: 84,
+      paddingVertical: space.sm,
+      backgroundColor: colors.paper,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: space.xs,
+    },
+    waiting: { opacity: 0.5 },
+  }),
+);

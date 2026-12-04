@@ -6,7 +6,8 @@ import type {
   NativeStackScreenProps,
 } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
 import { SwipeToRemove } from '../../components/SwipeToRemove/SwipeToRemove';
 import type { RootStackParamList } from '@/navigation/types';
@@ -22,6 +23,8 @@ type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealReview'>;
 
 /** Everything in the meal being added to, with its totals; tap a food to change or remove it. */
 export default function MealReviewScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { meal } = route.params;
   const insets = useSafeAreaInsets();
   const { foodLog, removeFoodEntry } = useFood();
@@ -111,6 +114,7 @@ export default function MealReviewScreen({ navigation, route }: Props) {
 }
 
 function Macro({ value, label }: { value: number; label: string }) {
+  const s = useStyles();
   return (
     <View style={{ flex: 1 }}>
       <Text style={s.macroVal}>{Math.round(value)}g</Text>
@@ -119,36 +123,42 @@ function Macro({ value, label }: { value: number; label: string }) {
   );
 }
 
-const s = StyleSheet.create({
-  head: { paddingVertical: space.md },
-  name: {
-    fontFamily: font.display,
-    fontSize: 24,
-    color: colors.ink,
-    letterSpacing: -0.2,
-  },
-  sub: { ...typography.meta, marginTop: 4 },
-  macros: {
-    flexDirection: 'row',
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md,
-  },
-  macroVal: {
-    fontFamily: font.bold,
-    fontSize: 15,
-    color: colors.ink,
-    textAlign: 'center',
-  },
-  macroLabel: { ...typography.small, textAlign: 'center', marginTop: 1 },
-  bigBtn: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.lg,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: space.lg,
-  },
-  bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
-  link: { alignItems: 'center', paddingVertical: 13, marginTop: 4 },
-  linkText: { fontFamily: font.semibold, fontSize: 13.5, color: colors.coral },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    head: { paddingVertical: space.md },
+    name: {
+      fontFamily: font.display,
+      fontSize: 24,
+      color: colors.ink,
+      letterSpacing: -0.2,
+    },
+    sub: { ...typography.meta, marginTop: 4 },
+    macros: {
+      flexDirection: 'row',
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md,
+    },
+    macroVal: {
+      fontFamily: font.bold,
+      fontSize: 15,
+      color: colors.ink,
+      textAlign: 'center',
+    },
+    macroLabel: { ...typography.small, textAlign: 'center', marginTop: 1 },
+    bigBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.lg,
+      paddingVertical: 14,
+      alignItems: 'center',
+      marginTop: space.lg,
+    },
+    bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
+    link: { alignItems: 'center', paddingVertical: 13, marginTop: 4 },
+    linkText: {
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+      color: colors.coral,
+    },
+  }),
+);

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { BottomSheet } from '@shared/components/ui';
 import WaterCard from '@shared/components/WaterCard/WaterCard';
 
@@ -15,6 +16,7 @@ export default function WaterSheet({
   onClose: () => void;
   onHidden: () => void;
 }) {
+  const s = useStyles();
   return (
     <BottomSheet visible={visible} onClose={onClose} onHidden={onHidden}>
       <View style={s.top}>
@@ -27,11 +29,13 @@ export default function WaterSheet({
   );
 }
 
-const s = StyleSheet.create({
-  top: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginBottom: space.sm,
-  },
-  close: { fontFamily: font.body, fontSize: 24, color: colors.ink3 },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    top: {
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+      marginBottom: space.sm,
+    },
+    close: { fontFamily: font.body, fontSize: 24, color: colors.ink3 },
+  }),
+);

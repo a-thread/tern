@@ -8,7 +8,9 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { colors, font, radius, skyFor, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { skyFor } from '@shared/theme/themes';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { FlightPath } from '@shared/components/FlightPath';
 import { CountUp } from '@shared/components/AnimatedNumber/AnimatedNumber';
 import { useSettings } from '@/domain/settings/SettingsContext';
@@ -33,6 +35,8 @@ export function StepsHero({
   heroRef: React.RefObject<HostInstance | null>;
   replayKey: number;
 }) {
+  const { skies } = useTheme();
+  const s = useStyles();
   const navigation = useRootNavigation();
   const { settings } = useSettings();
   const { todaySteps, streak, freezes, status, stepsReadable, days } =
@@ -77,7 +81,7 @@ export function StepsHero({
   return (
     <View ref={heroRef} collapsable={false}>
       <LinearGradient
-        colors={skyFor(progress) as [string, string, ...string[]]}
+        colors={skyFor(skies, progress) as [string, string, ...string[]]}
         style={s.hero}
       >
         <View style={s.top}>
@@ -166,47 +170,49 @@ export function StepsHero({
   );
 }
 
-const s = StyleSheet.create({
-  hero: { borderRadius: radius.xl, padding: space.lg, marginTop: space.xs },
-  top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 6,
-  },
-  greeting: { fontFamily: font.body, fontSize: 11.5, color: '#E4DCE4' },
-  chips: { flexDirection: 'row', gap: 6 },
-  moveChip: {
-    alignSelf: 'center',
-    backgroundColor: 'rgba(0,0,0,0.45)',
-    borderRadius: 13,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    marginTop: space.sm,
-  },
-  streakChip: {
-    backgroundColor: 'rgba(0,0,0,0.22)',
-    borderRadius: 13,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  streakText: {
-    fontFamily: font.semibold,
-    fontSize: 11.5,
-    color: colors.onDark,
-  },
-  // The count and the line under it sit over the light end of every sky, so they're dark ink, not white.
-  stepBig: {
-    fontFamily: font.displayMedium,
-    fontSize: 32,
-    color: colors.onSkyLight,
-    textAlign: 'center',
-    marginTop: 4,
-  },
-  stepSub: {
-    fontFamily: font.medium,
-    fontSize: 12,
-    color: colors.onSkyLight,
-    textAlign: 'center',
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    hero: { borderRadius: radius.xl, padding: space.lg, marginTop: space.xs },
+    top: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 6,
+    },
+    greeting: { fontFamily: font.body, fontSize: 11.5, color: '#E4DCE4' },
+    chips: { flexDirection: 'row', gap: 6 },
+    moveChip: {
+      alignSelf: 'center',
+      backgroundColor: 'rgba(0,0,0,0.45)',
+      borderRadius: 13,
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      marginTop: space.sm,
+    },
+    streakChip: {
+      backgroundColor: 'rgba(0,0,0,0.22)',
+      borderRadius: 13,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+    streakText: {
+      fontFamily: font.semibold,
+      fontSize: 11.5,
+      color: colors.onDark,
+    },
+    // The count and the line under it sit over the light end of every sky, so they're dark ink, not white.
+    stepBig: {
+      fontFamily: font.displayMedium,
+      fontSize: 32,
+      color: colors.onSkyLight,
+      textAlign: 'center',
+      marginTop: 4,
+    },
+    stepSub: {
+      fontFamily: font.medium,
+      fontSize: 12,
+      color: colors.onSkyLight,
+      textAlign: 'center',
+    },
+  }),
+);

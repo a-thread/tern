@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import {
   FootNote,
   Group,
@@ -37,6 +37,7 @@ function Badge({
 
 /** No name here: that belongs to an account. */
 export default function TrackScreen() {
+  const { colors } = useTheme();
   const { settings, updateSettings } = useSettings();
 
   return (

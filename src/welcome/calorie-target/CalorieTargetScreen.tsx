@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import {
   Group,
   GroupLabel,
@@ -19,6 +20,7 @@ const AIMS = Object.values(Aim);
 
 /** No estimate from age or height: the adaptive target learns the real number. */
 export default function CalorieTargetScreen() {
+  const s = useStyles();
   const { settings, updateSettings } = useSettings();
   const adaptive = useAdaptiveTarget();
 
@@ -63,6 +65,8 @@ export default function CalorieTargetScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  label: { ...typography.label, marginTop: space.md, marginBottom: 6 },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    label: { ...typography.label, marginTop: space.md, marginBottom: 6 },
+  }),
+);

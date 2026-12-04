@@ -1,7 +1,8 @@
 import React, { useMemo, useRef } from 'react';
 import { PanResponder, StyleSheet, Text, View } from 'react-native';
 
-import { colors, font } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { MovementLimits } from '@/domain/movement/models/movementEntry';
 
 /** Drag distance for one minute. */
@@ -16,6 +17,7 @@ export function MinutesRuler({
   value: number;
   onChange: (minutes: number) => void;
 }) {
+  const s = useStyles();
   const current = useRef(value);
   current.current = value;
   const start = useRef(value);
@@ -89,40 +91,42 @@ export function MinutesRuler({
   );
 }
 
-const s = StyleSheet.create({
-  ruler: {
-    height: 84,
-    backgroundColor: colors.track,
-    overflow: 'hidden',
-    justifyContent: 'flex-start',
-  },
-  track: {
-    flexDirection: 'row',
-    alignSelf: 'center',
-    height: 84,
-    width: PX_PER_MINUTE * (SPAN * 2 + 1),
-  },
-  tickCol: { width: PX_PER_MINUTE, alignItems: 'center' },
-  tick: { width: 1.5, height: 14, backgroundColor: colors.ink3 },
-  tickMid: { height: 22 },
-  tickMajor: { height: 32, width: 2, backgroundColor: colors.ink },
-  label: {
-    position: 'absolute',
-    top: 40,
-    width: 40,
-    textAlign: 'center',
-    fontFamily: font.semibold,
-    fontSize: 13,
-    color: colors.ink,
-  },
-  needle: {
-    position: 'absolute',
-    left: '50%',
-    top: 0,
-    width: 3,
-    height: 36,
-    marginLeft: -1.5,
-    backgroundColor: colors.coral,
-    borderRadius: 2,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    ruler: {
+      height: 84,
+      backgroundColor: colors.track,
+      overflow: 'hidden',
+      justifyContent: 'flex-start',
+    },
+    track: {
+      flexDirection: 'row',
+      alignSelf: 'center',
+      height: 84,
+      width: PX_PER_MINUTE * (SPAN * 2 + 1),
+    },
+    tickCol: { width: PX_PER_MINUTE, alignItems: 'center' },
+    tick: { width: 1.5, height: 14, backgroundColor: colors.ink3 },
+    tickMid: { height: 22 },
+    tickMajor: { height: 32, width: 2, backgroundColor: colors.ink },
+    label: {
+      position: 'absolute',
+      top: 40,
+      width: 40,
+      textAlign: 'center',
+      fontFamily: font.semibold,
+      fontSize: 13,
+      color: colors.ink,
+    },
+    needle: {
+      position: 'absolute',
+      left: '50%',
+      top: 0,
+      width: 3,
+      height: 36,
+      marginLeft: -1.5,
+      backgroundColor: colors.coralFill,
+      borderRadius: 2,
+    },
+  }),
+);

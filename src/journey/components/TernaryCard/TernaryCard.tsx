@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, IconBadge, Icon, Row } from '@shared/components/ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useTernary } from '@/domain/ternary/TernaryContext';
@@ -14,6 +14,7 @@ import { useRootNavigation } from '@/navigation/useAppNavigation';
  * is the only way into the ternary, so hiding it mustn't lock the person out.
  */
 export function TernaryCard() {
+  const { colors } = useTheme();
   const { available, ready, ternary, hidden } = useTernary();
   const { updateSettings } = useSettings();
   const navigation = useRootNavigation();

@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-import { colors } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { IconBadge } from '@shared/components/ui';
 import { LogHome } from '../../models/logHome';
 
@@ -17,6 +17,8 @@ export function LogHomeMark({
   home: LogHome;
   variant: 'corner' | 'badge';
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const synced = home === LogHome.Account;
   const tint = synced ? colors.waterTint : colors.driftwoodTint;
   const glyph = (
@@ -52,18 +54,20 @@ export function LogHomeMark({
   );
 }
 
-const s = StyleSheet.create({
-  // Ringed in the card's color so it reads as a mark on the avatar, not part of it.
-  corner: {
-    position: 'absolute',
-    right: -5,
-    bottom: -5,
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    borderWidth: 2,
-    borderColor: colors.card,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    // Ringed in the card's color so it reads as a mark on the avatar, not part of it.
+    corner: {
+      position: 'absolute',
+      right: -5,
+      bottom: -5,
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      borderWidth: 2,
+      borderColor: colors.card,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  }),
+);

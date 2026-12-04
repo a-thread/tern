@@ -12,7 +12,8 @@ import {
 } from 'react-native';
 import Svg, { Circle, G, Image as SvgImage } from 'react-native-svg';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { AnimatedPath } from '@shared/components/FlightPath';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
@@ -134,6 +135,8 @@ export function JourneyMap({
   /** Take the space it's given and fit inside it, instead of sizing from its width. */
   fill?: boolean;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { settings, updateSettings } = useSettings();
   const views = routeViews(route);
   const view = routeView(route, settings.journeyView);
@@ -596,65 +599,67 @@ export function JourneyMap({
 /** The most of the screen's height the map may take. */
 const MAX_SCREEN_SHARE = 0.45;
 
-const s = StyleSheet.create({
-  fit: { width: '100%', alignSelf: 'center' },
-  // Shrinks to what's left beside the rest of its column, so the map never pushes past it.
-  fill: {
-    flex: 1,
-    minHeight: 0,
-    alignSelf: 'stretch',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  // Zoomed in, the map stays inside its frame, rounded like the app's other cards.
-  frame: {
-    width: '100%',
-    overflow: 'hidden',
-    borderRadius: radius.xl,
-  },
-  label: {
-    position: 'absolute',
-    width: MapLayout.LABEL_W,
-    alignItems: 'center',
-  },
-  name: {
-    position: 'absolute',
-    width: FlockIcons.NAME_W,
-    alignItems: 'center',
-  },
-  labelText: {
-    ...typography.label,
-    color: colors.onDark,
-    backgroundColor: colors.chipOnDark,
-    borderRadius: 10,
-    overflow: 'hidden',
-    paddingHorizontal: 9,
-    paddingVertical: 3,
-  },
-  controls: {
-    position: 'absolute',
-    top: space.lg,
-    right: space.lg,
-    flexDirection: 'row',
-    gap: 6,
-  },
-  pill: {
-    backgroundColor: colors.chipOnDark,
-    borderRadius: radius.pill,
-  },
-  pillButton: {
-    width: 28,
-    height: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  toggle: { flexDirection: 'row', padding: 2 },
-  toggleButton: {
-    width: 28,
-    height: 24,
-    borderRadius: radius.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  toggleOn: { backgroundColor: colors.mapLand },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    fit: { width: '100%', alignSelf: 'center' },
+    // Shrinks to what's left beside the rest of its column, so the map never pushes past it.
+    fill: {
+      flex: 1,
+      minHeight: 0,
+      alignSelf: 'stretch',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    // Zoomed in, the map stays inside its frame, rounded like the app's other cards.
+    frame: {
+      width: '100%',
+      overflow: 'hidden',
+      borderRadius: radius.xl,
+    },
+    label: {
+      position: 'absolute',
+      width: MapLayout.LABEL_W,
+      alignItems: 'center',
+    },
+    name: {
+      position: 'absolute',
+      width: FlockIcons.NAME_W,
+      alignItems: 'center',
+    },
+    labelText: {
+      ...typography.label,
+      color: colors.onDark,
+      backgroundColor: colors.chipOnDark,
+      borderRadius: 10,
+      overflow: 'hidden',
+      paddingHorizontal: 9,
+      paddingVertical: 3,
+    },
+    controls: {
+      position: 'absolute',
+      top: space.lg,
+      right: space.lg,
+      flexDirection: 'row',
+      gap: 6,
+    },
+    pill: {
+      backgroundColor: colors.chipOnDark,
+      borderRadius: radius.pill,
+    },
+    pillButton: {
+      width: 28,
+      height: 28,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    toggle: { flexDirection: 'row', padding: 2 },
+    toggleButton: {
+      width: 28,
+      height: 24,
+      borderRadius: radius.pill,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    toggleOn: { backgroundColor: colors.mapLand },
+  }),
+);

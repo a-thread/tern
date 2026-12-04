@@ -9,7 +9,8 @@ import {
 } from 'react-native';
 
 import { BottomSheet } from '@shared/components/ui';
-import { colors, font, space, tierColors, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { TierGroups } from '@/domain/food/models/tierGroups';
 import { TierDot } from '../TierDot';
 import { FoodTypeInfos } from './models/foodTypeInfo';
@@ -24,6 +25,8 @@ export function NovaInfoSheet({
   onClose: () => void;
   footnote: string;
 }) {
+  const { tierColors } = useTheme();
+  const s = useStyles();
   const { height } = useWindowDimensions();
   return (
     <BottomSheet visible={visible} onClose={onClose}>
@@ -72,19 +75,21 @@ export function NovaInfoSheet({
   );
 }
 
-const s = StyleSheet.create({
-  top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: space.sm,
-  },
-  title: typography.heading,
-  close: { fontFamily: font.body, fontSize: 24, color: colors.ink3 },
-  lead: { ...typography.meta, lineHeight: 18, marginBottom: space.sm },
-  row: { flexDirection: 'row', gap: 10, marginTop: space.md },
-  name: { fontFamily: font.semibold, fontSize: 13, color: colors.ink },
-  body: { ...typography.caption, lineHeight: 17, marginTop: 2 },
-  examplesLabel: { fontFamily: font.semibold },
-  foot: { ...typography.tick, lineHeight: 16, marginTop: space.lg },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    top: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: space.sm,
+    },
+    title: typography.heading,
+    close: { fontFamily: font.body, fontSize: 24, color: colors.ink3 },
+    lead: { ...typography.meta, lineHeight: 18, marginBottom: space.sm },
+    row: { flexDirection: 'row', gap: 10, marginTop: space.md },
+    name: { fontFamily: font.semibold, fontSize: 13, color: colors.ink },
+    body: { ...typography.caption, lineHeight: 17, marginTop: 2 },
+    examplesLabel: { fontFamily: font.semibold },
+    foot: { ...typography.tick, lineHeight: 16, marginTop: space.lg },
+  }),
+);

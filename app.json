@@ -5,7 +5,7 @@
     "scheme": "tern",
     "version": "0.1.2",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
     "runtimeVersion": {
       "policy": "fingerprint"
@@ -41,7 +41,11 @@
           "image": "./assets/splash.png",
           "imageWidth": 360,
           "resizeMode": "contain",
-          "backgroundColor": "#F5F3EE"
+          "backgroundColor": "#F5F3EE",
+          "dark": {
+            "image": "./assets/splash-dark.png",
+            "backgroundColor": "#12181E"
+          }
         }
       ],
       "expo-sharing",

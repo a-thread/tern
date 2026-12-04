@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text } from 'react-native';
 
-import { colors, typography } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { Card, GroupLabel, Icon } from '@shared/components/ui';
 import { TrendRanges, TrendRange } from '../models/trendRange';
 import { ConsistencyGrid } from './ConsistencyGrid/ConsistencyGrid';
@@ -11,6 +11,7 @@ import { useActivity } from '../../domain/activity/ActivityContext';
 
 /** A grid of the range's days by how each went, with the longest streak kept up. */
 export function ConsistencyCard({ range }: { range: TrendRange }) {
+  const { colors, typography } = useTheme();
   const { days } = useActivity();
   const inRange = days.slice(-TrendRanges.DAYS[range]);
   const streak = longestConsecutiveStreak(inRange);

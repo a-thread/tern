@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, font, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 
 /** A lesser action under the page's button, as text, like "Not now" on the paywall. */
 export function QuietLink({
@@ -11,6 +12,7 @@ export function QuietLink({
   label: string;
   onPress: () => void;
 }) {
+  const s = useStyles();
   return (
     <Pressable
       style={s.link}
@@ -23,7 +25,9 @@ export function QuietLink({
   );
 }
 
-const s = StyleSheet.create({
-  link: { alignSelf: 'center', paddingVertical: space.sm },
-  label: { fontFamily: font.medium, fontSize: 14, color: colors.ink2 },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    link: { alignSelf: 'center', paddingVertical: space.sm },
+    label: { fontFamily: font.medium, fontSize: 14, color: colors.ink2 },
+  }),
+);

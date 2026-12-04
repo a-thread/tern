@@ -13,7 +13,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
 import { WeightTrend } from '@shared/components/WeightTrend';
 import type { RootStackParamList } from '../navigation/types';
@@ -34,6 +35,8 @@ const MAX_LB = 1100;
 const STARTING_LB = 170;
 
 export default function LogWeightScreen({ navigation }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const {
     weightEntries,
@@ -247,98 +250,112 @@ export default function LogWeightScreen({ navigation }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  display: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    paddingVertical: 20,
-  },
-  stepRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: space.sm,
-    marginBottom: space.md,
-  },
-  stepBtn: {
-    minWidth: 56,
-    alignItems: 'center',
-    paddingVertical: 8,
-    borderRadius: radius.md,
-    backgroundColor: colors.card,
-  },
-  stepText: { fontFamily: font.semibold, fontSize: 13.5, color: colors.ink },
-  val: {
-    padding: 0,
-    minWidth: 90,
-    textAlign: 'center',
-    fontFamily: font.displayMedium,
-    fontSize: 46,
-    color: colors.ink,
-    lineHeight: 50,
-  },
-  unit: {
-    fontFamily: font.body,
-    fontSize: 15,
-    color: colors.ink2,
-    marginLeft: 5,
-    marginTop: 14,
-  },
-  ruler: {
-    height: 66,
-    marginBottom: 6,
-    justifyContent: 'flex-end',
-    overflow: 'hidden',
-  },
-  rulerTrack: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    height: 44,
-    width: 33 * 11,
-    alignSelf: 'center',
-  },
-  tickCol: { width: 11, alignItems: 'center' },
-  tickLine: { width: 1.5, height: 13, backgroundColor: colors.dove },
-  tickLineMajor: { height: 26, width: 2, backgroundColor: colors.ink3 },
-  tickLabel: { ...typography.tick, position: 'absolute', top: 28 },
-  needle: {
-    position: 'absolute',
-    left: '50%',
-    top: 0,
-    width: 2.5,
-    height: 46,
-    marginLeft: -1.25,
-    backgroundColor: colors.coral,
-    borderRadius: 2,
-  },
-  hint: {
-    ...typography.caption,
-    textAlign: 'center',
-    lineHeight: 17,
-    paddingHorizontal: 12,
-  },
-  skip: { alignSelf: 'center', paddingVertical: space.sm, marginTop: space.sm },
-  skipText: { fontFamily: font.semibold, fontSize: 13.5, color: colors.coral },
-  weekCard: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  weekTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-    marginBottom: 8,
-  },
-  weekVal: { fontFamily: font.displayMedium, fontSize: 19, color: colors.ink },
-  weekSub: typography.caption,
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-  },
-  rowTitle: typography.rowTitle,
-  rowSub: { fontFamily: font.body, fontSize: 12, color: colors.ink2 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    display: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      justifyContent: 'center',
+      paddingVertical: 20,
+    },
+    stepRow: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: space.sm,
+      marginBottom: space.md,
+    },
+    stepBtn: {
+      minWidth: 56,
+      alignItems: 'center',
+      paddingVertical: 8,
+      borderRadius: radius.md,
+      backgroundColor: colors.card,
+    },
+    stepText: { fontFamily: font.semibold, fontSize: 13.5, color: colors.ink },
+    val: {
+      padding: 0,
+      minWidth: 90,
+      textAlign: 'center',
+      fontFamily: font.displayMedium,
+      fontSize: 46,
+      color: colors.ink,
+      lineHeight: 50,
+    },
+    unit: {
+      fontFamily: font.body,
+      fontSize: 15,
+      color: colors.ink2,
+      marginLeft: 5,
+      marginTop: 14,
+    },
+    ruler: {
+      height: 66,
+      marginBottom: 6,
+      justifyContent: 'flex-end',
+      overflow: 'hidden',
+    },
+    rulerTrack: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      height: 44,
+      width: 33 * 11,
+      alignSelf: 'center',
+    },
+    tickCol: { width: 11, alignItems: 'center' },
+    tickLine: { width: 1.5, height: 13, backgroundColor: colors.dove },
+    tickLineMajor: { height: 26, width: 2, backgroundColor: colors.ink3 },
+    tickLabel: { ...typography.tick, position: 'absolute', top: 28 },
+    needle: {
+      position: 'absolute',
+      left: '50%',
+      top: 0,
+      width: 2.5,
+      height: 46,
+      marginLeft: -1.25,
+      backgroundColor: colors.coralFill,
+      borderRadius: 2,
+    },
+    hint: {
+      ...typography.caption,
+      textAlign: 'center',
+      lineHeight: 17,
+      paddingHorizontal: 12,
+    },
+    skip: {
+      alignSelf: 'center',
+      paddingVertical: space.sm,
+      marginTop: space.sm,
+    },
+    skipText: {
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+      color: colors.coral,
+    },
+    weekCard: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    weekTop: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'baseline',
+      marginBottom: 8,
+    },
+    weekVal: {
+      fontFamily: font.displayMedium,
+      fontSize: 19,
+      color: colors.ink,
+    },
+    weekSub: typography.caption,
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+    },
+    rowTitle: typography.rowTitle,
+    rowSub: { fontFamily: font.body, fontSize: 12, color: colors.ink2 },
+  }),
+);

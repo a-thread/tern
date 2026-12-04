@@ -10,7 +10,9 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, font, space, gradients, typography } from '@shared/theme';
+import { font, space, gradients } from '@shared/theme';
+import type { ColorToken } from '@shared/theme/palette';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   Group,
   GroupLabel,
@@ -51,26 +53,28 @@ import { useWaypoints } from '../domain/waypoints/WaypointsContext';
 import { useTernary } from '../domain/ternary/TernaryContext';
 import { TernaryCard } from './components/TernaryCard/TernaryCard';
 
-const MILESTONE_COLORS = [colors.glacier, colors.violet, colors.aurora];
+const MILESTONE_COLORS = ['glacierFill', 'violetFill', 'auroraFill'] as const;
 
 /** The badge colors for each way of earning, matching the feature it comes from. */
-const RULE_STYLE: Record<WaypointSource, { bg: string; fg: string }> = {
-  [WaypointSource.Steps]: { bg: colors.glacierTint, fg: colors.glacierDeep },
-  [WaypointSource.Meals]: { bg: colors.kelpTint, fg: colors.kelp },
-  [WaypointSource.Breakfast]: { bg: colors.kelpTint, fg: colors.kelp },
-  [WaypointSource.Lunch]: { bg: colors.kelpTint, fg: colors.kelp },
-  [WaypointSource.Dinner]: { bg: colors.kelpTint, fg: colors.kelp },
-  [WaypointSource.Water]: { bg: colors.waterTint, fg: colors.water },
-  [WaypointSource.Weight]: { bg: colors.waterTint, fg: colors.water },
-  [WaypointSource.Mood]: { bg: colors.violetTint, fg: colors.violet },
-  [WaypointSource.Medication]: { bg: colors.coralTint, fg: colors.coral },
-  [WaypointSource.Rest]: { bg: colors.driftwoodTint, fg: colors.driftwood },
-  [WaypointSource.Streak]: { bg: colors.sunTint, fg: colors.sunDeep },
-  [WaypointSource.Movement]: { bg: colors.glacierTint, fg: colors.glacierDeep },
-  [WaypointSource.Arrival]: { bg: colors.auroraTint, fg: colors.aurora },
+const RULE_STYLE: Record<WaypointSource, { bg: ColorToken; fg: ColorToken }> = {
+  [WaypointSource.Steps]: { bg: 'glacierTint', fg: 'glacierDeep' },
+  [WaypointSource.Meals]: { bg: 'kelpTint', fg: 'kelp' },
+  [WaypointSource.Breakfast]: { bg: 'kelpTint', fg: 'kelp' },
+  [WaypointSource.Lunch]: { bg: 'kelpTint', fg: 'kelp' },
+  [WaypointSource.Dinner]: { bg: 'kelpTint', fg: 'kelp' },
+  [WaypointSource.Water]: { bg: 'waterTint', fg: 'water' },
+  [WaypointSource.Weight]: { bg: 'waterTint', fg: 'water' },
+  [WaypointSource.Mood]: { bg: 'violetTint', fg: 'violet' },
+  [WaypointSource.Medication]: { bg: 'coralTint', fg: 'coral' },
+  [WaypointSource.Rest]: { bg: 'driftwoodTint', fg: 'driftwood' },
+  [WaypointSource.Streak]: { bg: 'sunTint', fg: 'sunDeep' },
+  [WaypointSource.Movement]: { bg: 'glacierTint', fg: 'glacierDeep' },
+  [WaypointSource.Arrival]: { bg: 'auroraTint', fg: 'aurora' },
 };
 
 export default function JourneyScreen() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const navigation = useRootNavigation();
   const { waypoints, events, reload } = useWaypoints();
@@ -247,8 +251,11 @@ export default function JourneyScreen() {
                         s.msDot,
                         {
                           backgroundColor:
-                            MILESTONE_COLORS[
-                              (reached.length - 1 - i) % MILESTONE_COLORS.length
+                            colors[
+                              MILESTONE_COLORS[
+                                (reached.length - 1 - i) %
+                                  MILESTONE_COLORS.length
+                              ]
                             ],
                         },
                       ]}
@@ -282,9 +289,12 @@ export default function JourneyScreen() {
                 key={rule.id}
                 title={rule.label}
                 icon={
-                  <IconBadge bg={RULE_STYLE[rule.id].bg}>
+                  <IconBadge bg={colors[RULE_STYLE[rule.id].bg]}>
                     <Text
-                      style={[s.rulePoints, { color: RULE_STYLE[rule.id].fg }]}
+                      style={[
+                        s.rulePoints,
+                        { color: colors[RULE_STYLE[rule.id].fg] },
+                      ]}
                     >
                       {rule.points}
                       {rule.id === WaypointSource.Streak ? '+' : ''}
@@ -332,50 +342,52 @@ export default function JourneyScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.paper },
-  rootWide: { flexDirection: 'row' },
-  column: { flex: 1 },
-  // Wide, the map and total sit in the middle of the space under the header.
-  heroBody: { flex: 1, justifyContent: 'center' },
-  statusStrip: { backgroundColor: gradients.journey[0] },
-  listArea: { flex: 1 },
-  heroTotal: { alignItems: 'center', marginTop: 6 },
-  heroShadow: { position: 'absolute', top: 0, left: 0, right: 0, height: 14 },
-  hero: { paddingHorizontal: space.lg, paddingBottom: space.lg },
-  heroHeader: { paddingHorizontal: 0, paddingBottom: space.md },
-  heroNumber: {
-    fontFamily: font.displayMedium,
-    fontSize: 34,
-    color: '#F4F1F8',
-    lineHeight: 38,
-  },
-  heroLabel: {
-    ...typography.meta,
-    color: colors.onDarkSoft,
-    marginTop: 3,
-  },
-  nextTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-  },
-  nextName: { fontFamily: font.semibold, fontSize: 14, color: colors.ink },
-  nextCount: typography.caption,
-  nextSub: { ...typography.caption, marginTop: 7 },
-  msDot: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  msPending: {
-    backgroundColor: '#fff',
-    borderWidth: 2,
-    borderColor: colors.dove,
-    borderStyle: 'dashed',
-  },
-  msPendingText: { color: colors.ink3, fontSize: 11, fontFamily: font.bold },
-  rulePoints: { fontFamily: font.bold, fontSize: typography.small.fontSize },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    root: { flex: 1, backgroundColor: colors.paper },
+    rootWide: { flexDirection: 'row' },
+    column: { flex: 1 },
+    // Wide, the map and total sit in the middle of the space under the header.
+    heroBody: { flex: 1, justifyContent: 'center' },
+    statusStrip: { backgroundColor: gradients.journey[0] },
+    listArea: { flex: 1 },
+    heroTotal: { alignItems: 'center', marginTop: 6 },
+    heroShadow: { position: 'absolute', top: 0, left: 0, right: 0, height: 14 },
+    hero: { paddingHorizontal: space.lg, paddingBottom: space.lg },
+    heroHeader: { paddingHorizontal: 0, paddingBottom: space.md },
+    heroNumber: {
+      fontFamily: font.displayMedium,
+      fontSize: 34,
+      color: '#F4F1F8',
+      lineHeight: 38,
+    },
+    heroLabel: {
+      ...typography.meta,
+      color: colors.onDarkSoft,
+      marginTop: 3,
+    },
+    nextTop: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'baseline',
+    },
+    nextName: { fontFamily: font.semibold, fontSize: 14, color: colors.ink },
+    nextCount: typography.caption,
+    nextSub: { ...typography.caption, marginTop: 7 },
+    msDot: {
+      width: 26,
+      height: 26,
+      borderRadius: 13,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    msPending: {
+      backgroundColor: colors.card,
+      borderWidth: 2,
+      borderColor: colors.dove,
+      borderStyle: 'dashed',
+    },
+    msPendingText: { color: colors.ink3, fontSize: 11, fontFamily: font.bold },
+    rulePoints: { fontFamily: font.bold, fontSize: typography.small.fontSize },
+  }),
+);

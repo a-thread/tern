@@ -3,14 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import {
-  colors,
-  font,
-  radius,
-  space,
-  tierColors,
-  typography,
-} from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   Group,
   GroupLabel,
@@ -39,6 +33,8 @@ type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealEditor'>;
 
 /** Adds foods through search in "pick" mode. Nothing is saved until Save. */
 export default function MealEditorScreen({ navigation }: Props) {
+  const { colors, tierColors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const toast = useToast();
   const { showTiers, showTierNumber, showCalories } = useFoodDisplay();
@@ -216,30 +212,32 @@ export default function MealEditorScreen({ navigation }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 13,
-    paddingVertical: 11,
-  },
-  name: typography.rowTitle,
-  sub: { ...typography.small, marginTop: 1 },
-  remove: { fontSize: 13, color: colors.ink3, paddingHorizontal: 2 },
-  bigBtn: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.lg,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: space.lg,
-  },
-  bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
-  gone: {
-    fontFamily: font.body,
-    fontSize: 13.5,
-    color: colors.ink2,
-    textAlign: 'center',
-    padding: space.xl,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingHorizontal: 13,
+      paddingVertical: 11,
+    },
+    name: typography.rowTitle,
+    sub: { ...typography.small, marginTop: 1 },
+    remove: { fontSize: 13, color: colors.ink3, paddingHorizontal: 2 },
+    bigBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.lg,
+      paddingVertical: 14,
+      alignItems: 'center',
+      marginTop: space.lg,
+    },
+    bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
+    gone: {
+      fontFamily: font.body,
+      fontSize: 13.5,
+      color: colors.ink2,
+      textAlign: 'center',
+      padding: space.xl,
+    },
+  }),
+);

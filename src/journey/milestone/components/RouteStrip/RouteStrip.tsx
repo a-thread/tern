@@ -4,7 +4,7 @@ import Svg, { Circle, G, Path } from 'react-native-svg';
 
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { Milestones } from '@/domain/waypoints/models/milestone';
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -41,6 +41,7 @@ export function RouteStrip({
   to: number;
   delay?: number;
 }) {
+  const { colors } = useTheme();
   const still = useReduceMotion();
   const [t, setT] = useState(still ? 1 : 0);
   const pop = useRef(new Animated.Value(still ? 1 : 0)).current;

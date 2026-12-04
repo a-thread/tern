@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Stepper } from '@shared/components/ui';
 import {
   cleanServings,
@@ -21,6 +22,7 @@ export function MealServingsRow({
   title?: string;
   sub?: string;
 }) {
+  const s = useStyles();
   const [typed, setTyped] = useState<string | null>(null);
   const change = (next: number) => {
     setTyped(null);
@@ -54,16 +56,18 @@ export function MealServingsRow({
   );
 }
 
-const s = StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md,
-  },
-  text: { flex: 1 },
-  title: typography.rowTitle,
-  sub: { ...typography.caption, marginTop: 1 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    card: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.sm,
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md,
+    },
+    text: { flex: 1 },
+    title: typography.rowTitle,
+    sub: { ...typography.caption, marginTop: 1 },
+  }),
+);

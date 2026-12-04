@@ -3,7 +3,8 @@ import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
-import { colors, radius, space, typography } from '@shared/theme';
+import { radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   Group,
   GroupLabel,
@@ -18,6 +19,8 @@ import { useActivity } from '../../domain/activity/ActivityContext';
 import { StreakFreezes } from '../../domain/activity/models/dayRecord';
 
 export default function RestDaysScreen() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { settings, updateSettings } = useSettings();
@@ -137,10 +140,12 @@ export default function RestDaysScreen() {
 }
 
 function InfoRow({ text, sub }: { text: string; sub: string }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <View style={s.row}>
-      <IconBadge bg='#E4EFE6'>
-        <Icon name='check' size={16} color='#3B6B4A' />
+      <IconBadge bg={colors.doneTint}>
+        <Icon name='check' size={16} color={colors.done} />
       </IconBadge>
       <View style={{ flex: 1 }}>
         <Text style={s.rowTitle}>{text}</Text>
@@ -150,21 +155,23 @@ function InfoRow({ text, sub }: { text: string; sub: string }) {
   );
 }
 
-const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-    marginTop: 6,
-  },
-  intro: { ...typography.meta, lineHeight: 19 },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 11,
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-  },
-  rowTitle: typography.rowTitle,
-  rowSub: { ...typography.caption, marginTop: 2 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+      marginTop: 6,
+    },
+    intro: { ...typography.meta, lineHeight: 19 },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 11,
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+    },
+    rowTitle: typography.rowTitle,
+    rowSub: { ...typography.caption, marginTop: 2 },
+  }),
+);

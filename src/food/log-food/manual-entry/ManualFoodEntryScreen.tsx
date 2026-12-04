@@ -10,7 +10,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, radius, space, typography } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   FootNote,
   Group,
@@ -47,6 +48,8 @@ import type { LogFoodStackParamList } from '../navigation';
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'ManualFoodEntry'>;
 
 export default function ManualFoodEntryScreen({ navigation, route }: Props) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { meal, name: initialName, pick, barcode } = route.params;
   const insets = useSafeAreaInsets();
   const { addFoodEntry } = useFood();
@@ -358,6 +361,8 @@ function FieldRow({
   accessibilityLabel?: string;
   error?: string | null;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   return (
     <View>
       <View style={s.row}>
@@ -384,45 +389,51 @@ function FieldRow({
   );
 }
 
-const s = StyleSheet.create({
-  intro: { ...typography.meta, lineHeight: 18, marginTop: space.sm },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 13,
-    paddingVertical: 11,
-    gap: 8,
-  },
-  // Wide enough for "Serving weighs" on one line.
-  rowLabel: { ...typography.rowTitle, width: 112 },
-  rowInput: {
-    flex: 1,
-    fontFamily: font.body,
-    fontSize: 14,
-    color: colors.ink,
-    padding: 0,
-    textAlign: 'right',
-  },
-  rowSuffix: { fontFamily: font.body, fontSize: 13, color: colors.ink2 },
-  error: {
-    ...typography.caption,
-    color: colors.danger,
-    // In line with the row's own inset (13), tucked up under it.
-    paddingHorizontal: space.md + 1,
-    paddingBottom: space.sm,
-    marginTop: -space.xs,
-  },
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    padding: space.md + 1,
-  },
-  bigBtn: {
-    backgroundColor: colors.coral,
-    borderRadius: radius.lg - 1,
-    paddingVertical: 13,
-    alignItems: 'center',
-    marginTop: space.lg,
-  },
-  bigBtnText: { fontFamily: font.bold, fontSize: 14.5, color: colors.onAction },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    intro: { ...typography.meta, lineHeight: 18, marginTop: space.sm },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 13,
+      paddingVertical: 11,
+      gap: 8,
+    },
+    // Wide enough for "Serving weighs" on one line.
+    rowLabel: { ...typography.rowTitle, width: 112 },
+    rowInput: {
+      flex: 1,
+      fontFamily: font.body,
+      fontSize: 14,
+      color: colors.ink,
+      padding: 0,
+      textAlign: 'right',
+    },
+    rowSuffix: { fontFamily: font.body, fontSize: 13, color: colors.ink2 },
+    error: {
+      ...typography.caption,
+      color: colors.danger,
+      // In line with the row's own inset (13), tucked up under it.
+      paddingHorizontal: space.md + 1,
+      paddingBottom: space.sm,
+      marginTop: -space.xs,
+    },
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
+    bigBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.lg - 1,
+      paddingVertical: 13,
+      alignItems: 'center',
+      marginTop: space.lg,
+    },
+    bigBtnText: {
+      fontFamily: font.bold,
+      fontSize: 14.5,
+      color: colors.onAction,
+    },
+  }),
+);

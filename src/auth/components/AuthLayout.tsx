@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Animated,
-  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -12,8 +11,10 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, font, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
+import { TernLogo } from '@shared/components/TernLogo/TernLogo';
 import { useBackGesture } from '../hooks/useBackGesture';
 
 /**
@@ -37,6 +38,8 @@ export function AuthLayout({
   backLabel?: string;
   children: React.ReactNode;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const { panHandlers, translateX } = useBackGesture(onBack);
   return (
@@ -73,12 +76,7 @@ export function AuthLayout({
           >
             {showMark ? (
               <View style={s.mark}>
-                <Image
-                  source={require('../../../assets/logo-header.png')}
-                  style={s.markImage}
-                  resizeMode='contain'
-                  accessibilityLabel='Tern'
-                />
+                <TernLogo style={s.markImage} />
               </View>
             ) : null}
             <Text style={s.title}>{title}</Text>
@@ -91,30 +89,36 @@ export function AuthLayout({
   );
 }
 
-const s = StyleSheet.create({
-  // What shows behind the page while it is swiped away.
-  backdrop: { flex: 1, backgroundColor: colors.dove },
-  page: { flex: 1, backgroundColor: colors.paper },
-  nav: { paddingHorizontal: space.md },
-  back: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' },
-  backText: { fontFamily: font.medium, fontSize: 15, color: colors.coral },
-  mark: { alignItems: 'center', marginBottom: space.sm },
-  // logo-header.png is the app icon artwork pre-cropped to this frame's ratio and
-  // sized for it (660x390 = 3x), instead of decoding the 2000x2000 launcher icon.
-  markImage: { width: 220, height: 130 },
-  title: {
-    fontFamily: font.display,
-    fontSize: 28,
-    color: colors.ink,
-    textAlign: 'center',
-  },
-  subtitle: {
-    fontFamily: font.body,
-    fontSize: 13.5,
-    color: colors.ink2,
-    textAlign: 'center',
-    marginTop: 4,
-    marginBottom: space.lg,
-    lineHeight: 19,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    // What shows behind the page while it is swiped away.
+    backdrop: { flex: 1, backgroundColor: colors.dove },
+    page: { flex: 1, backgroundColor: colors.paper },
+    nav: { paddingHorizontal: space.md },
+    back: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+    },
+    backText: { fontFamily: font.medium, fontSize: 15, color: colors.coral },
+    mark: { alignItems: 'center', marginBottom: space.sm },
+    // logo-header.png is the app icon artwork pre-cropped to this frame's ratio and
+    // sized for it (660x390 = 3x), instead of decoding the 2000x2000 launcher icon.
+    markImage: { width: 220, height: 130 },
+    title: {
+      fontFamily: font.display,
+      fontSize: 28,
+      color: colors.ink,
+      textAlign: 'center',
+    },
+    subtitle: {
+      fontFamily: font.body,
+      fontSize: 13.5,
+      color: colors.ink2,
+      textAlign: 'center',
+      marginTop: 4,
+      marginBottom: space.lg,
+      lineHeight: 19,
+    },
+  }),
+);

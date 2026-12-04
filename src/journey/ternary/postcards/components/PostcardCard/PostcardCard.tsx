@@ -8,15 +8,8 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import {
-  colors,
-  font,
-  gradients,
-  postcardColors,
-  radius,
-  space,
-  typography,
-} from '@shared/theme';
+import { font, gradients, postcardColors, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { stopNamed } from '@/domain/ternary/models/stopover';
 import type { Postcard } from '@/domain/ternary/models/ternary';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
@@ -42,6 +35,8 @@ export function PostcardCard({
   /** Its place in the list, for the tilt. */
   index: number;
 }) {
+  const { colors, typography } = useTheme();
+  const s = useStyles();
   const navigation = useRootNavigation();
   const stop = stopNamed(card.stopId);
   if (!stop) return null;
@@ -102,48 +97,50 @@ export function PostcardCard({
   );
 }
 
-const s = StyleSheet.create({
-  card: {
-    backgroundColor: postcardColors.card,
-    borderRadius: radius.sm,
-    padding: space.sm,
-    paddingBottom: space.xs,
-    marginBottom: space.lg,
-    marginHorizontal: space.xs,
-    shadowColor: colors.ink,
-    shadowOpacity: 0.14,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 3,
-  },
-  pressed: { opacity: 0.85 },
-  picture: { height: 132, justifyContent: 'flex-end' },
-  image: { borderRadius: 3 },
-  shade: { padding: space.md, borderRadius: 3 },
-  words: { gap: 0 },
-  greetings: {
-    fontFamily: font.displayItalic,
-    fontSize: 16,
-    color: colors.onDark,
-  },
-  place: {
-    fontFamily: font.display,
-    fontSize: 22,
-    lineHeight: 26,
-    color: colors.onDark,
-  },
-  foot: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
-    paddingHorizontal: space.xs,
-    paddingTop: space.xs,
-    gap: space.sm,
-  },
-  from: {
-    flex: 1,
-    fontFamily: font.hand,
-    fontSize: 20,
-    color: postcardColors.ink,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: postcardColors.card,
+      borderRadius: radius.sm,
+      padding: space.sm,
+      paddingBottom: space.xs,
+      marginBottom: space.lg,
+      marginHorizontal: space.xs,
+      shadowColor: colors.shadow,
+      shadowOpacity: 0.14,
+      shadowRadius: 8,
+      shadowOffset: { width: 0, height: 4 },
+      elevation: 3,
+    },
+    pressed: { opacity: 0.85 },
+    picture: { height: 132, justifyContent: 'flex-end' },
+    image: { borderRadius: 3 },
+    shade: { padding: space.md, borderRadius: 3 },
+    words: { gap: 0 },
+    greetings: {
+      fontFamily: font.displayItalic,
+      fontSize: 16,
+      color: colors.onDark,
+    },
+    place: {
+      fontFamily: font.display,
+      fontSize: 22,
+      lineHeight: 26,
+      color: colors.onDark,
+    },
+    foot: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      justifyContent: 'space-between',
+      paddingHorizontal: space.xs,
+      paddingTop: space.xs,
+      gap: space.sm,
+    },
+    from: {
+      flex: 1,
+      fontFamily: font.hand,
+      fontSize: 20,
+      color: postcardColors.ink,
+    },
+  }),
+);

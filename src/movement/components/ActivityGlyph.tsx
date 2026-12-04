@@ -1,7 +1,7 @@
 import React from 'react';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { Activity } from '../../domain/movement/models/movementEntry';
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
@@ -46,17 +46,18 @@ const ICONS: Record<Activity, IconName> = {
 export function ActivityGlyph({
   activity,
   size = 22,
-  color = colors.glacierDeep,
+  color,
 }: {
   activity: Activity;
   size?: number;
   color?: string;
 }) {
+  const { colors } = useTheme();
   return (
     <MaterialCommunityIcons
       name={ICONS[activity] ?? ICONS[Activity.Other]}
       size={size}
-      color={color}
+      color={color ?? colors.glacierDeep}
     />
   );
 }

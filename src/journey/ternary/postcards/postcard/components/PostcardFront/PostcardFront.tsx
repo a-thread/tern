@@ -9,14 +9,9 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import {
-  colors,
-  font,
-  gradients,
-  radius,
-  space,
-  typography,
-} from '@shared/theme';
+import { font, gradients, radius, space } from '@shared/theme';
+import { lightColors } from '@shared/theme/palette';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
 import type { DestinationPhoto } from '@/journey/models/destinationPhotos';
 
@@ -36,6 +31,8 @@ export function PostcardFront({
   photo: DestinationPhoto | null;
   width: number;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const toast = useToast();
   const inner = width - Frame.PAD * 2;
   const words = (
@@ -108,39 +105,42 @@ export class Frame {
   static readonly RATIO = 1.3;
 }
 
-const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.onDark,
-    borderRadius: radius.sm,
-    padding: Frame.PAD,
-    paddingBottom: space.sm,
-  },
-  picture: {
-    justifyContent: 'space-between',
-    borderRadius: 2,
-    overflow: 'hidden',
-  },
-  topShade: { padding: space.lg, paddingBottom: space.xxl },
-  bottomShade: { padding: space.lg, paddingTop: space.xxl },
-  greetings: {
-    fontFamily: font.displayItalic,
-    fontSize: 28,
-    color: colors.onDark,
-  },
-  place: {
-    fontFamily: font.displayItalic,
-    fontSize: 34,
-    lineHeight: 38,
-    color: colors.onDark,
-  },
-  foot: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    paddingTop: space.sm,
-    paddingHorizontal: space.xs,
-  },
-  creditTap: { flex: 1 },
-  credit: { ...typography.small, color: colors.ink3 },
-  from: { ...typography.small, color: colors.ink2 },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.onDark,
+      borderRadius: radius.sm,
+      padding: Frame.PAD,
+      paddingBottom: space.sm,
+    },
+    picture: {
+      justifyContent: 'space-between',
+      borderRadius: 2,
+      overflow: 'hidden',
+    },
+    topShade: { padding: space.lg, paddingBottom: space.xxl },
+    bottomShade: { padding: space.lg, paddingTop: space.xxl },
+    greetings: {
+      fontFamily: font.displayItalic,
+      fontSize: 28,
+      color: colors.onDark,
+    },
+    place: {
+      fontFamily: font.displayItalic,
+      fontSize: 34,
+      lineHeight: 38,
+      color: colors.onDark,
+    },
+    foot: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.sm,
+      paddingTop: space.sm,
+      paddingHorizontal: space.xs,
+    },
+    creditTap: { flex: 1 },
+    // On the postcard's white border, whichever mode.
+    credit: { ...typography.small, color: lightColors.ink3 },
+    from: { ...typography.small, color: lightColors.ink2 },
+  }),
+);

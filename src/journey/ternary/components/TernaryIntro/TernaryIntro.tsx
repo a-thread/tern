@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { space, typography } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { Card, FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
 import { useTernaryNavigation } from '@/navigation/useAppNavigation';
 import { Bullet } from '../Bullet/Bullet';
@@ -10,6 +11,7 @@ import { FlockDrift } from './components/FlockDrift/FlockDrift';
 
 /** Out of a ternary: what one is and why you'd want one, then start one or join a friend's. */
 export function TernaryIntro() {
+  const s = useStyles();
   const navigation = useTernaryNavigation();
   return (
     <View>
@@ -53,8 +55,10 @@ export function TernaryIntro() {
   );
 }
 
-const s = StyleSheet.create({
-  pitch: { ...typography.meta, lineHeight: 19 },
-  about: { marginTop: space.sm },
-  actions: { marginTop: space.lg },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    pitch: { ...typography.meta, lineHeight: 19 },
+    about: { marginTop: space.sm },
+    actions: { marginTop: space.lg },
+  }),
+);

@@ -2,11 +2,13 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 
-import { colors, font, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useAuth } from '../../domain/auth/AuthContext';
 
 /** A release build's version comes from its tag (app.config.ts). */
 export function AccountSection() {
+  const s = useStyles();
   const auth = useAuth();
   const name = `Tern ${Constants.expoConfig?.version ?? ''}`.trim();
   return (
@@ -27,14 +29,20 @@ export function AccountSection() {
   );
 }
 
-const s = StyleSheet.create({
-  signOut: { alignItems: 'center', gap: space.md, paddingVertical: space.lg },
-  signOutText: { fontFamily: font.semibold, fontSize: 14, color: colors.ink2 },
-  version: {
-    fontFamily: font.body,
-    fontSize: 11.5,
-    color: colors.ink3,
-    textAlign: 'center',
-    marginTop: space.md,
-  },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    signOut: { alignItems: 'center', gap: space.md, paddingVertical: space.lg },
+    signOutText: {
+      fontFamily: font.semibold,
+      fontSize: 14,
+      color: colors.ink2,
+    },
+    version: {
+      fontFamily: font.body,
+      fontSize: 11.5,
+      color: colors.ink3,
+      textAlign: 'center',
+      marginTop: space.md,
+    },
+  }),
+);

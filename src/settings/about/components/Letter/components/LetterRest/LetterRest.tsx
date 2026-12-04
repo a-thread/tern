@@ -1,13 +1,15 @@
 import React from 'react';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 
-import { font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
 import { AboutLinks } from '@/settings/about/models/aboutLinks';
 import { LetterLink } from '../LetterLink/LetterLink';
 
 /** The letter after its first paragraph: the rest, the sign-off, and its two links. */
 export function LetterRest() {
+  const s = useStyles();
   const toast = useToast();
 
   const open = (url: string, what: string) =>
@@ -55,12 +57,14 @@ export function LetterRest() {
   );
 }
 
-const s = StyleSheet.create({
-  para: { ...typography.meta, lineHeight: 19, marginTop: space.sm },
-  signOff: {
-    ...typography.heading,
-    fontFamily: font.display,
-    marginTop: space.md,
-  },
-  links: { marginTop: space.md },
-});
+const useStyles = themedStyles(({ typography }) =>
+  StyleSheet.create({
+    para: { ...typography.meta, lineHeight: 19, marginTop: space.sm },
+    signOff: {
+      ...typography.heading,
+      fontFamily: font.display,
+      marginTop: space.md,
+    },
+    links: { marginTop: space.md },
+  }),
+);

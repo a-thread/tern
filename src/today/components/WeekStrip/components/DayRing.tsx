@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, Easing } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
-import { colors, font, typography } from '@shared/theme';
+import { font } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -34,6 +35,8 @@ function DayRingBase({
   /** Stagger, in ms, before the ring starts filling. */
   delay?: number;
 }) {
+  const { colors } = useTheme();
+  const cs = useCs();
   const r = 12;
   const circ = 2 * Math.PI * r;
   const fill = useRef(new Animated.Value(0)).current;
@@ -119,23 +122,25 @@ function DayRingBase({
 // Memoized: the week strip re-renders with its screen, but a ring only needs to when its own props change.
 export const DayRing = React.memo(DayRingBase);
 
-const cs = StyleSheet.create({
-  moved: {
-    position: 'absolute',
-    right: 1,
-    bottom: 1,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.glacierDeep,
-    borderWidth: 1.5,
-    borderColor: colors.paper,
-  },
-  outline: {
-    padding: 3,
-    borderRadius: 999,
-    borderWidth: 1.5,
-    borderColor: 'transparent',
-  },
-  dayLabel: typography.small,
-});
+const useCs = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    moved: {
+      position: 'absolute',
+      right: 1,
+      bottom: 1,
+      width: 8,
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: colors.glacierDeep,
+      borderWidth: 1.5,
+      borderColor: colors.paper,
+    },
+    outline: {
+      padding: 3,
+      borderRadius: 999,
+      borderWidth: 1.5,
+      borderColor: 'transparent',
+    },
+    dayLabel: typography.small,
+  }),
+);

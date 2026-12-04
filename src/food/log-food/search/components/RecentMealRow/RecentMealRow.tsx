@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { IconBadge, Row, Icon } from '@shared/components/ui';
 import { savedMealTotals } from '@/domain/saved-meals/models/savedMeals';
 import type { RecentMeal } from '@/food/log-food/models/recentMeals';
@@ -14,6 +14,7 @@ export function RecentMealRow({
   meal: RecentMeal;
   onPress: () => void;
 }) {
+  const { colors } = useTheme();
   const { showCalories } = useFoodDisplay();
   const cals = Math.round(savedMealTotals(meal.items).calories);
   const n = meal.items.length;

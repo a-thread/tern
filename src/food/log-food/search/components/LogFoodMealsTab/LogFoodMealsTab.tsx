@@ -2,7 +2,8 @@ import React from 'react';
 import { Icon } from '@shared/components/ui';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { colors, font, radius, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import type { RecentMeal } from '@/food/log-food/models/recentMeals';
 import type { SavedMeal } from '@/domain/saved-meals/models/savedMeals';
 import type { FoodLookup } from '../../hooks/useFoodLookup';
@@ -23,6 +24,8 @@ export function LogFoodMealsTab({
   onOpenMeal: (meal: SavedMeal) => void;
   onOpenPastMeal: (meal: RecentMeal) => void;
 }) {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { yourMeals, pastMeals, trimmed } = lookup;
   return (
     <>
@@ -57,16 +60,22 @@ export function LogFoodMealsTab({
   );
 }
 
-const s = StyleSheet.create({
-  newMeal: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    paddingHorizontal: 13,
-    paddingVertical: 12,
-    marginTop: space.md,
-  },
-  newMealText: { fontFamily: font.semibold, fontSize: 14, color: colors.coral },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    newMeal: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      paddingHorizontal: 13,
+      paddingVertical: 12,
+      marginTop: space.md,
+    },
+    newMealText: {
+      fontFamily: font.semibold,
+      fontSize: 14,
+      color: colors.coral,
+    },
+  }),
+);

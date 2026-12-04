@@ -16,7 +16,18 @@ bright mark on a mostly-white bird. Every other domain has its own hue:
 
 If you find yourself reaching for coral to make something stand out, reach for the
 domain color instead. The tokens live in
-[`src/shared/theme/index.ts`](../src/shared/theme/index.ts).
+[`src/shared/theme/palette.ts`](../src/shared/theme/palette.ts).
+
+## Light and dark
+
+Tern follows the phone's light or dark setting; there is no switch in the app. Dark mode is
+"dusk blue", the deep end of the evening sky card carried into the rest of the app.
+
+- Every area keeps its own hue, in a lighter shade so it reads on dark.
+- Coral comes in two shades: `coralFill` behind white text (buttons, switches) stays close to
+  the brand coral, and `coral`, for text and icons, is lighter in dark mode.
+- Today's skies are dimmed, so the hero isn't the brightest thing on the screen.
+- Journey, the popup cards and postcards look the same in both modes.
 
 ## Design commitments
 

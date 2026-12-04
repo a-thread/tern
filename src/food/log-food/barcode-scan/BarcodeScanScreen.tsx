@@ -11,7 +11,8 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { colors, font, space, typography } from '@shared/theme';
+import { font, space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import LoadingBird from '@shared/components/LoadingBird/LoadingBird';
 import { useSessionAdditions } from '../hooks/useSessionAdditions';
 import { describeAdditions } from '../models/sessionAdditions';
@@ -25,6 +26,7 @@ type Props = NativeStackScreenProps<LogFoodStackParamList, 'BarcodeScan'>;
 
 /** Falls back to manual entry when there's no nutrition. */
 export default function BarcodeScanScreen({ navigation, route }: Props) {
+  const s = useStyles();
   const { meal, pick } = route.params;
   const insets = useSafeAreaInsets();
   const [permission, requestPermission] = useCameraPermissions();
@@ -196,149 +198,155 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
   );
 }
 
-const s = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: '#14181B' },
-  nav: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: space.lg,
-    paddingBottom: space.sm,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(255,255,255,0.12)',
-  },
-  cancel: { fontFamily: font.body, fontSize: 14, color: '#C9D4D9' },
-  title: { fontFamily: font.semibold, fontSize: 15, color: '#F2F6F7' },
-  scanner: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 24,
-  },
-  viewfinder: {
-    width: 290,
-    height: 190,
-    borderRadius: 14,
-    overflow: 'hidden',
-    backgroundColor: '#0E1113',
-  },
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(14,17,19,0.55)',
-  },
-  corner: {
-    position: 'absolute',
-    width: 26,
-    height: 26,
-    borderColor: colors.coral,
-    borderWidth: 3,
-  },
-  tl: {
-    top: 0,
-    left: 0,
-    borderRightWidth: 0,
-    borderBottomWidth: 0,
-    borderTopLeftRadius: 14,
-  },
-  tr: {
-    top: 0,
-    right: 0,
-    borderLeftWidth: 0,
-    borderBottomWidth: 0,
-    borderTopRightRadius: 14,
-  },
-  bl: {
-    bottom: 0,
-    left: 0,
-    borderRightWidth: 0,
-    borderTopWidth: 0,
-    borderBottomLeftRadius: 14,
-  },
-  br: {
-    bottom: 0,
-    right: 0,
-    borderLeftWidth: 0,
-    borderTopWidth: 0,
-    borderBottomRightRadius: 14,
-  },
-  hint: {
-    color: '#C9D4D9',
-    fontFamily: font.body,
-    fontSize: 12.5,
-    marginTop: 22,
-    textAlign: 'center',
-  },
-  card: {
-    marginTop: 20,
-    padding: space.md,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.07)',
-    alignSelf: 'stretch',
-    gap: 6,
-  },
-  cardTitle: { color: '#F2F6F7', fontFamily: font.semibold, fontSize: 14 },
-  cardBody: {
-    color: '#C9D4D9',
-    fontFamily: font.body,
-    fontSize: 12.5,
-    lineHeight: 18,
-  },
-  cardActions: { flexDirection: 'row', gap: 22, marginTop: 4 },
-  action: {
-    color: colors.coral,
-    fontFamily: font.semibold,
-    fontSize: 13.5,
-    marginTop: 4,
-  },
-  altAction: {
-    color: '#C9D4D9',
-    fontFamily: font.semibold,
-    fontSize: 13.5,
-    marginTop: 4,
-  },
-  alt: {
-    color: colors.coral,
-    fontFamily: font.semibold,
-    fontSize: 13,
-    marginTop: 16,
-  },
-  altPlain: {
-    color: '#C9D4D9',
-    fontFamily: font.body,
-    fontSize: 12.5,
-    marginTop: 14,
-  },
-  typeRow: {
-    flexDirection: 'row',
-    gap: 10,
-    marginTop: 16,
-    alignSelf: 'stretch',
-  },
-  input: {
-    flex: 1,
-    color: '#F2F6F7',
-    fontFamily: font.body,
-    fontSize: 15,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    borderRadius: 10,
-    backgroundColor: 'rgba(255,255,255,0.09)',
-  },
-  go: {
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    borderRadius: 10,
-    backgroundColor: colors.coral,
-  },
-  goText: { color: colors.onAction, fontFamily: font.semibold, fontSize: 13.5 },
-  foot: {
-    color: '#7C8B93',
-    fontFamily: font.body,
-    fontSize: typography.small.fontSize,
-    marginTop: 26,
-    textAlign: 'center',
-    lineHeight: 16,
-  },
-});
+const useStyles = themedStyles(({ colors, typography }) =>
+  StyleSheet.create({
+    wrap: { flex: 1, backgroundColor: '#14181B' },
+    nav: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: space.lg,
+      paddingBottom: space.sm,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: 'rgba(255,255,255,0.12)',
+    },
+    cancel: { fontFamily: font.body, fontSize: 14, color: '#C9D4D9' },
+    title: { fontFamily: font.semibold, fontSize: 15, color: '#F2F6F7' },
+    scanner: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 24,
+    },
+    viewfinder: {
+      width: 290,
+      height: 190,
+      borderRadius: 14,
+      overflow: 'hidden',
+      backgroundColor: '#0E1113',
+    },
+    overlay: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: 'rgba(14,17,19,0.55)',
+    },
+    corner: {
+      position: 'absolute',
+      width: 26,
+      height: 26,
+      borderColor: colors.coral,
+      borderWidth: 3,
+    },
+    tl: {
+      top: 0,
+      left: 0,
+      borderRightWidth: 0,
+      borderBottomWidth: 0,
+      borderTopLeftRadius: 14,
+    },
+    tr: {
+      top: 0,
+      right: 0,
+      borderLeftWidth: 0,
+      borderBottomWidth: 0,
+      borderTopRightRadius: 14,
+    },
+    bl: {
+      bottom: 0,
+      left: 0,
+      borderRightWidth: 0,
+      borderTopWidth: 0,
+      borderBottomLeftRadius: 14,
+    },
+    br: {
+      bottom: 0,
+      right: 0,
+      borderLeftWidth: 0,
+      borderTopWidth: 0,
+      borderBottomRightRadius: 14,
+    },
+    hint: {
+      color: '#C9D4D9',
+      fontFamily: font.body,
+      fontSize: 12.5,
+      marginTop: 22,
+      textAlign: 'center',
+    },
+    card: {
+      marginTop: 20,
+      padding: space.md,
+      borderRadius: 12,
+      backgroundColor: 'rgba(255,255,255,0.07)',
+      alignSelf: 'stretch',
+      gap: 6,
+    },
+    cardTitle: { color: '#F2F6F7', fontFamily: font.semibold, fontSize: 14 },
+    cardBody: {
+      color: '#C9D4D9',
+      fontFamily: font.body,
+      fontSize: 12.5,
+      lineHeight: 18,
+    },
+    cardActions: { flexDirection: 'row', gap: 22, marginTop: 4 },
+    action: {
+      color: colors.coral,
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+      marginTop: 4,
+    },
+    altAction: {
+      color: '#C9D4D9',
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+      marginTop: 4,
+    },
+    alt: {
+      color: colors.coral,
+      fontFamily: font.semibold,
+      fontSize: 13,
+      marginTop: 16,
+    },
+    altPlain: {
+      color: '#C9D4D9',
+      fontFamily: font.body,
+      fontSize: 12.5,
+      marginTop: 14,
+    },
+    typeRow: {
+      flexDirection: 'row',
+      gap: 10,
+      marginTop: 16,
+      alignSelf: 'stretch',
+    },
+    input: {
+      flex: 1,
+      color: '#F2F6F7',
+      fontFamily: font.body,
+      fontSize: 15,
+      paddingHorizontal: 12,
+      paddingVertical: 9,
+      borderRadius: 10,
+      backgroundColor: 'rgba(255,255,255,0.09)',
+    },
+    go: {
+      justifyContent: 'center',
+      paddingHorizontal: 16,
+      borderRadius: 10,
+      backgroundColor: colors.coralFill,
+    },
+    goText: {
+      color: colors.onAction,
+      fontFamily: font.semibold,
+      fontSize: 13.5,
+    },
+    foot: {
+      color: '#7C8B93',
+      fontFamily: font.body,
+      fontSize: typography.small.fontSize,
+      marginTop: 26,
+      textAlign: 'center',
+      lineHeight: 16,
+    },
+  }),
+);

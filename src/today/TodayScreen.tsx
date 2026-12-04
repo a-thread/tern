@@ -2,7 +2,8 @@ import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, space } from '@shared/theme';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
 import { useCelebrationPlayback } from './hooks/useCelebrationPlayback';
 import { useMilestoneReward } from './hooks/useMilestoneReward';
 import { useTodayRefresh } from './hooks/useTodayRefresh';
@@ -24,6 +25,7 @@ import { WaterSplashLayer } from '@shared/components/WaterSplashLayer/WaterSplas
 
 /** Every section follows the viewed day. */
 export default function TodayScreen() {
+  const s = useStyles();
   const insets = useSafeAreaInsets();
   const refreshControl = useTodayRefresh();
   const rest = useRestDay();
@@ -102,8 +104,10 @@ export default function TodayScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.paper },
-  splashLayer: { flex: 1 },
-  content: { paddingHorizontal: space.lg, paddingBottom: space.lg },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    root: { flex: 1, backgroundColor: colors.paper },
+    splashLayer: { flex: 1 },
+    content: { paddingHorizontal: space.lg, paddingBottom: space.lg },
+  }),
+);

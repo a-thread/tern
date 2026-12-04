@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { colors, font } from '../theme';
+import { font } from '../theme';
+import { useTheme } from '../theme/useTheme';
 import { useReduceMotion } from '../hooks/useReduceMotion';
 
 type Point = { x: number; y: number };
@@ -31,6 +32,7 @@ function Feather() {
 }
 
 function Sparkle() {
+  const { colors } = useTheme();
   return (
     <Svg width={20} height={20} viewBox='0 0 20 20'>
       <Path

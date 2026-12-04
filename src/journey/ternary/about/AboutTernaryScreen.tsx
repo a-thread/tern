@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import {
   Card,
   FootNote,
@@ -33,6 +33,7 @@ const badge = (name: IconName, bg: string, color: string) => (
  * mentions are links, once you're in a ternary that has them.
  */
 export default function AboutTernaryScreen() {
+  const { colors } = useTheme();
   return (
     <TernaryPage title='How does it work?'>
       <GroupLabel>What you can do together</GroupLabel>

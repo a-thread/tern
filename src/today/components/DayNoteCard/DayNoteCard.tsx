@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { colors } from '@shared/theme';
+import { useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, IconBadge, Row, Icon } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useDayNotes } from '@/domain/day-notes/DayNotesContext';
@@ -8,6 +8,7 @@ import { useRootNavigation } from '@/navigation/useAppNavigation';
 
 /** Editable today and yesterday, read-only before. */
 export function DayNoteCard() {
+  const { colors } = useTheme();
   const navigation = useRootNavigation();
   const { isToday, editable } = useViewedDay();
   const { enabled, onDay } = useDayNotes();

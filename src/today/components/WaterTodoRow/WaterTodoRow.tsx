@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
 import { Pressable, StyleSheet, Text, type HostInstance } from 'react-native';
 
-import { colors, font, radius } from '@shared/theme';
+import { font, radius } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { IconBadge, Row, Icon } from '@shared/components/ui';
 import { useDrinkCelebration } from '@shared/hooks/useDrinkCelebration';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
@@ -10,6 +11,8 @@ import { useOpenWaterSheet } from '../../hooks/useWaterSheet';
 
 /** Water in the "Left to do" list: today's total, and a quick-add button that splashes when it logs a drink. */
 export function WaterTodoRow() {
+  const { colors } = useTheme();
+  const s = useStyles();
   const { totalOz, goalOz, addWater } = useWater();
   const { formatVolume, quickWaterOz } = useUnits();
   const openWaterSheet = useOpenWaterSheet();
@@ -51,13 +54,15 @@ export function WaterTodoRow() {
   );
 }
 
-const s = StyleSheet.create({
-  addText: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
-  addBtn: {
-    backgroundColor: colors.coralTint,
-    borderRadius: radius.md,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  addBtnPressed: { transform: [{ scale: 0.92 }], opacity: 0.8 },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    addText: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
+    addBtn: {
+      backgroundColor: colors.coralTint,
+      borderRadius: radius.md,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+    addBtnPressed: { transform: [{ scale: 0.92 }], opacity: 0.8 },
+  }),
+);

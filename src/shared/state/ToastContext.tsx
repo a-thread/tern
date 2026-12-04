@@ -9,7 +9,8 @@ import React, {
 } from 'react';
 import { Pressable, Text, View, StyleSheet } from 'react-native';
 
-import { colors, font, radius, space } from '../theme';
+import { font, radius, space } from '../theme';
+import { themedStyles } from '../theme/useTheme';
 
 /** A button on the toast, e.g. "Undo" after removing something. */
 export type ToastAction = { label: string; onPress: () => void };
@@ -27,6 +28,7 @@ const VISIBLE_WITH_ACTION_MS = 6000;
 
 /** A small message at the bottom of the screen, e.g. when a background save fails. */
 export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const s = useStyles();
   const [toast, setToast] = useState<{
     message: string;
     action?: ToastAction;
@@ -82,24 +84,28 @@ export function useToast() {
   return useContext(ToastContext);
 }
 
-const s = StyleSheet.create({
-  wrap: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 96,
-    alignItems: 'center',
-    paddingHorizontal: space.lg,
-  },
-  toast: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    backgroundColor: colors.ink,
-    borderRadius: radius.lg,
-    paddingHorizontal: space.md,
-    paddingVertical: 10,
-  },
-  text: { fontFamily: font.medium, fontSize: 13, color: colors.paper },
-  action: { fontFamily: font.semibold, fontSize: 13, color: colors.sun },
-});
+const useStyles = themedStyles(({ colors }) =>
+  StyleSheet.create({
+    wrap: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 96,
+      alignItems: 'center',
+      paddingHorizontal: space.lg,
+    },
+    toast: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.md,
+      backgroundColor: colors.bubble,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.bubbleBorder,
+      borderRadius: radius.lg,
+      paddingHorizontal: space.md,
+      paddingVertical: 10,
+    },
+    text: { fontFamily: font.medium, fontSize: 13, color: colors.onBubble },
+    action: { fontFamily: font.semibold, fontSize: 13, color: colors.sun },
+  }),
+);
