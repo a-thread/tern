@@ -1,13 +1,13 @@
 import { useCallback } from 'react';
+import { StatusBar } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { setStatusBarStyle } from 'expo-status-bar';
 
-/** Use light status bar text while focused; follow the theme again on blur. */
+/** Light status bar text while focused. A stack entry, so a light/dark switch can't override it. */
 export function useLightStatusBar() {
   useFocusEffect(
     useCallback(() => {
-      setStatusBarStyle('light');
-      return () => setStatusBarStyle('auto');
+      const entry = StatusBar.pushStackEntry({ barStyle: 'light-content' });
+      return () => StatusBar.popStackEntry(entry);
     }, []),
   );
 }

@@ -72,8 +72,8 @@ src/
 - **Light and dark**: colors and typography come from `useTheme()`, and a stylesheet that uses them
   from `themedStyles(({ colors }) => StyleSheet.create({…}))` (`@shared/theme/useTheme`). Outside a
   component, store a `ColorToken` name and look it up when rendering.
-- **Tokens, not literals**: colors, fonts, radii and spacing come from `@shared/theme`
-  (`colors.danger`, `typography.caption`, `space.md`). Don't hand-write a font/size/color combo that
+- **Tokens, not literals**: use the theme's `colors.danger` and `typography.caption`, and fonts, radii
+  and spacing from `@shared/theme` (`space.md`). Don't hand-write a font/size/color combo that
   a `typography` token already covers.
 - **Repositories**: `ok(query)` for writes and `rows<T>(query)` for selects (`@shared/backend/query`).
 - **Contexts** load with `useLoader`, save with `usePersist`, or use `useSyncedList` for an

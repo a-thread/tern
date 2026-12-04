@@ -557,7 +557,14 @@ function PhoneBackend({
         }
       }
       return lapsedFor && account
-        ? { ...local, data: lapsedData(local.data!, account) }
+        ? {
+            ...local,
+            data: lapsedData(local.data!, account),
+            // Not when the copy failed: what's here may be someone else's.
+            ownedByAccount:
+              (await getLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT)) ===
+              lapsedFor,
+          }
         : local;
     };
     open().then(

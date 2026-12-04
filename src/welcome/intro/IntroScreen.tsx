@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
-import { TernLogo } from '@shared/components/TernLogo';
+import { TernLogo } from '@shared/components/TernLogo/TernLogo';
 import TernMark from '@shared/components/TernMark';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';

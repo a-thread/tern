@@ -45,10 +45,13 @@ export { useSettings };
 export function SettingsProvider({
   repo,
   defaults = initialSettings,
+  ownedByAccount = false,
   children,
 }: {
   repo: SettingsRepository;
   defaults?: AppSettings;
+  /** These are the signed-in account's settings, not the phone's own. */
+  ownedByAccount?: boolean;
   children: React.ReactNode;
 }) {
   const toast = useToast();
@@ -153,7 +156,7 @@ export function SettingsProvider({
         };
         const name = signedUpNameRef.current?.trim();
         // A name can't be cleared, so a blank one was never set.
-        if (!saved?.firstName?.trim() && name) {
+        if (ownedByAccount && !saved?.firstName?.trim() && name) {
           loaded.firstName = name;
           repo
             .save(loaded)
@@ -171,7 +174,7 @@ export function SettingsProvider({
     return () => {
       cancelled = true;
     };
-  }, [repo, defaults, loads]);
+  }, [repo, defaults, loads, ownedByAccount]);
 
   const updateSettings = useCallback(
     (patch: Partial<AppSettings>) => {

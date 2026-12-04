@@ -222,7 +222,11 @@ const useStyles = themedStyles(({ colors }) =>
       alignItems: 'center',
       marginTop: space.md,
     },
-    count: { fontFamily: font.body, fontSize: 12.5, color: colors.ink3 },
+    count: {
+      fontFamily: font.body,
+      fontSize: 12.5,
+      color: colors.onBubbleSoft,
+    },
     gotIt: { fontFamily: font.semibold, fontSize: 14, color: colors.sun },
   }),
 );

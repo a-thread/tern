@@ -27,6 +27,7 @@ describe('the dark palette', () => {
     ['ink2', 'track', TEXT],
     ['ink', 'segment', TEXT],
     ['onBubble', 'bubble', TEXT],
+    ['onBubbleSoft', 'bubble', TEXT],
     ['coral', 'card', TEXT],
     ['coral', 'coralTint', TEXT],
     ['danger', 'card', TEXT],

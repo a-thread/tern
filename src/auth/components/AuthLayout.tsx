@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
-import { TernLogo } from '@shared/components/TernLogo';
+import { TernLogo } from '@shared/components/TernLogo/TernLogo';
 import { useBackGesture } from '../hooks/useBackGesture';
 
 /**

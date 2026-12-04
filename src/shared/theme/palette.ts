@@ -29,6 +29,7 @@ export const lightColors = {
   bubble: '#26262B',
   bubbleBorder: '#26262B',
   onBubble: '#F5F3EE',
+  onBubbleSoft: '#6C6C71',
 
   // primary action — use sparingly
   coral: '#C23A19',
@@ -137,6 +138,7 @@ export const darkColors: Palette = {
   bubble: '#2C3944',
   bubbleBorder: '#43525E',
   onBubble: '#F0EEE8',
+  onBubbleSoft: '#A9B1B7',
 
   coral: '#F09A78',
   /** Lifted just enough for a switch to show on a card (3.1:1). */

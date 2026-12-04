@@ -283,7 +283,7 @@ export function WaterSplash({
               cy={8}
               rx={0.8}
               ry={1.7}
-              fill={colors.card}
+              fill={colors.onAction}
               fillOpacity={0.55}
             />
           </Svg>
