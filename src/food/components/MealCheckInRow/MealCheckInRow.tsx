@@ -7,6 +7,7 @@ import type { Meal } from '@/domain/food/models/foodEntry';
 import { useMealCheckIns } from '@/domain/meal-check-ins/MealCheckInsContext';
 import { describeMealCheckIn } from '@/domain/meal-check-ins/models/mealCheckIn';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 /** On read-only days, only existing check-ins show. */
 export function MealCheckInRow({ meal }: { meal: Meal }) {
@@ -18,11 +19,15 @@ export function MealCheckInRow({ meal }: { meal: Meal }) {
 
   return (
     <Row
-      title={done ? 'How it went' : 'How was it?'}
+      title={
+        done
+          ? t('food.mealCheckInRow.howItWent')
+          : t('food.mealCheckInRow.howWasIt')
+      }
       sub={
         done
           ? describeMealCheckIn(done) + (done.note ? ` · “${done.note}”` : '')
-          : 'Fullness, how you feel, and a note'
+          : t('food.mealCheckInRow.fullnessHowYouFeel')
       }
       // A long note is cut short here; the check-in shows it whole.
       subLines={2}

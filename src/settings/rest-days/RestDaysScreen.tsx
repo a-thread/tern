@@ -17,6 +17,7 @@ import {
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useActivity } from '../../domain/activity/ActivityContext';
 import { StreakFreezes } from '../../domain/activity/models/dayRecord';
+import { t } from '@shared/i18n/i18n';
 
 export default function RestDaysScreen() {
   const { colors } = useTheme();
@@ -39,8 +40,8 @@ export default function RestDaysScreen() {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Rest days'
-        backLabel='Back'
+        title={t('settings.restDays.restDays')}
+        backLabel={t('shared.action.back')}
         onBack={() => navigation.goBack()}
       />
 
@@ -52,18 +53,20 @@ export default function RestDaysScreen() {
       >
         <View style={s.card}>
           <Text style={s.intro}>
-            Arctic terns stop for weeks at a time mid-migration to rest and
-            refuel. Rest days work the same way here: they're part of the route,
-            not a break from it.
+            {t('settings.restDays.arcticTernsStopFor')}
           </Text>
         </View>
 
-        <GroupLabel>Allowance</GroupLabel>
+        <GroupLabel>{t('settings.restDays.allowance')}</GroupLabel>
         <Group>
           <View style={s.row}>
             <View style={{ flex: 1 }}>
-              <Text style={s.rowTitle}>Rest days per week</Text>
-              <Text style={s.rowSub}>Unused ones don't carry over</Text>
+              <Text style={s.rowTitle}>
+                {t('settings.restDays.restDaysPerWeek')}
+              </Text>
+              <Text style={s.rowSub}>
+                {t('settings.restDays.unusedOnesDontCarry')}
+              </Text>
             </View>
             <Stepper
               value={settings.restDaysPerWeek}
@@ -73,25 +76,25 @@ export default function RestDaysScreen() {
             />
           </View>
           <ToggleRow
-            title='Auto-detect'
-            sub='Count a past day under your goal as rest, within your allowance'
+            title={t('settings.restDays.autoDetect')}
+            sub={t('settings.restDays.countAPastDay')}
             on={settings.autoDetectRestDays}
             onToggle={(v) => updateSettings({ autoDetectRestDays: v })}
           />
         </Group>
 
-        <GroupLabel>What a rest day does</GroupLabel>
+        <GroupLabel>{t('settings.restDays.whatARestDay')}</GroupLabel>
         <Group>
           <InfoRow
-            text='Keeps your streak'
-            sub="The count holds; it doesn't increase"
+            text={t('settings.restDays.keepsYourStreak')}
+            sub={t('settings.restDays.theCountHoldsIt')}
           />
           <InfoRow
-            text='Earns 10 waypoints'
+            text={t('settings.restDays.earns10Waypoints')}
             sub={
               settings.trackMovement
-                ? "Resting counts as showing up. It stays a rest day even if you reach your step or movement goal, and you earn the goal's waypoints too."
-                : "Resting counts as showing up. It stays a rest day even if you reach your step goal, and you earn the goal's waypoints too."
+                ? t('settings.restDays.restingCountsAsShowing')
+                : t('settings.restDays.restingCountsAsShowing2')
             }
           />
           <View style={s.row}>
@@ -99,40 +102,44 @@ export default function RestDaysScreen() {
               <Icon name='minus' size={16} color={colors.driftwood} />
             </IconBadge>
             <View style={{ flex: 1 }}>
-              <Text style={s.rowTitle}>Shows in driftwood</Text>
+              <Text style={s.rowTitle}>
+                {t('settings.restDays.showsInDriftwood')}
+              </Text>
               <Text style={s.rowSub}>
-                Distinct from a day under your goal on your charts
+                {t('settings.restDays.distinctFromADay')}
               </Text>
             </View>
           </View>
         </Group>
 
-        <GroupLabel>Streak freezes</GroupLabel>
+        <GroupLabel>{t('settings.restDays.streakFreezes')}</GroupLabel>
         <Group>
           <InfoRow
             text={
               freezes === 0
-                ? 'No freezes right now'
-                : `${freezes} ${freezes === 1 ? 'freeze' : 'freezes'} ready`
+                ? t('settings.restDays.noFreezesRightNow')
+                : t('settings.restDays.freezesReady', { count: freezes })
             }
-            sub='Held for the next day that would break your streak'
+            sub={t('settings.restDays.heldForTheNext')}
           />
           <InfoRow
-            text={`Earn one every ${StreakFreezes.EVERY} days`}
-            sub={`For every ${StreakFreezes.EVERY} days in a row you hit your goal. Hold up to ${StreakFreezes.MAX}.`}
+            text={t('settings.restDays.earnOneEveryDays', {
+              every: StreakFreezes.EVERY,
+            })}
+            sub={t('settings.restDays.forEveryDaysIn', {
+              every: StreakFreezes.EVERY,
+              max: StreakFreezes.MAX,
+            })}
           />
           <InfoRow
-            text='Used for you'
-            sub='Miss a day and one covers it, so your streak carries on. Covered days show in blue.'
+            text={t('settings.restDays.usedForYou')}
+            sub={t('settings.restDays.missADayAnd')}
           />
         </Group>
 
-        <GroupLabel>When rest days run out</GroupLabel>
+        <GroupLabel>{t('settings.restDays.whenRestDaysRun')}</GroupLabel>
         <View style={s.card}>
-          <Text style={s.intro}>
-            Running out of rest days never erases your waypoints or history.
-            Your streak just starts over, unless a freeze covers the day.
-          </Text>
+          <Text style={s.intro}>{t('settings.restDays.runningOutOfRest')}</Text>
         </View>
       </ScrollView>
     </View>

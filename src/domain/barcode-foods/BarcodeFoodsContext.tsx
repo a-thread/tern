@@ -4,6 +4,7 @@ import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useToast } from '@shared/state/ToastContext';
 import type { BarcodeFoodsRepository } from './barcodeFoods.repository';
 import type { BarcodeFood } from './models/barcodeFood';
+import { t } from '@shared/i18n/i18n';
 
 type BarcodeFoodsContextValue = {
   /** The food added by hand for this barcode, if any. */
@@ -34,7 +35,9 @@ export function BarcodeFoodsProvider({
       remember: (food) => {
         repo.save(food).catch((e) => {
           console.warn('Saving barcode food failed', e);
-          toast.show("Couldn't remember that barcode.");
+          toast.show(
+            t('domain.barcodeFoodsContext.couldntRememberThatBarcode'),
+          );
         });
       },
     }),

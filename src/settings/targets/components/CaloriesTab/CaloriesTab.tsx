@@ -6,6 +6,7 @@ import { resolveZone } from '@/domain/food/models/intakeZone';
 import { ZoneStepper } from '@shared/components/ZoneStepper/ZoneStepper';
 import { CalorieTargetPicker } from '@shared/components/CalorieTargetPicker/CalorieTargetPicker';
 import { AdaptiveTargetCard } from './components/AdaptiveTargetCard/AdaptiveTargetCard';
+import { t } from '@shared/i18n/i18n';
 
 /** The Calories tab of Targets: the daily target, the intake-bar zone, and the adaptive suggestion. */
 export function CaloriesTab() {
@@ -17,21 +18,24 @@ export function CaloriesTab() {
       <CalorieTargetPicker />
       {settings.trackMacros ? (
         <FootNote>
-          Your macro percentages stay the same when you change calories.
+          {t('settings.caloriesTab.yourMacroPercentagesStay')}
         </FootNote>
       ) : null}
 
       {settings.showIntakeBars ? (
         <>
-          <GroupLabel>Target zone</GroupLabel>
+          <GroupLabel>{t('settings.caloriesTab.targetZone')}</GroupLabel>
           <Group>
-            <Row title='Low' right={<ZoneStepper end='min' zone={zone} />} />
-            <Row title='High' right={<ZoneStepper end='max' zone={zone} />} />
+            <Row
+              title={t('settings.caloriesTab.low')}
+              right={<ZoneStepper end='min' zone={zone} />}
+            />
+            <Row
+              title={t('settings.caloriesTab.high')}
+              right={<ZoneStepper end='max' zone={zone} />}
+            />
           </Group>
-          <FootNote>
-            The range shown on your intake bars. It starts around your calorie
-            target, and you can set your own.
-          </FootNote>
+          <FootNote>{t('settings.caloriesTab.theRangeShownOn')}</FootNote>
         </>
       ) : null}
 

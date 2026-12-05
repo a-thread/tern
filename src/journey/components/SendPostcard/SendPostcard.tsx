@@ -6,6 +6,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import { hasSent } from '@/domain/ternary/models/postcards';
+import { t } from '@shared/i18n/i18n';
 
 enum SendState {
   Idle,
@@ -50,16 +51,19 @@ export function SendPostcard({
   // Short on the button, which already sits on the stop's own card; the whole sentence for a
   // screen reader, which hears it out of that context.
   const label = {
-    [SendState.Idle]: 'Send a postcard',
+    [SendState.Idle]: t('journey.sendPostcard.sendAPostcard'),
     [SendState.Sending]: 'Sending…',
-    [SendState.Sent]: 'Postcard sent',
-    [SendState.Failed]: 'Couldn’t send it. Try again',
+    [SendState.Sent]: t('journey.sendPostcard.postcardSent'),
+    [SendState.Failed]: t('journey.sendPostcard.couldntSendItTry'),
   }[state];
   const spoken =
     state === SendState.Sent
-      ? `Postcard sent to ${ternary.name}`
+      ? t('journey.sendPostcard.postcardSentTo', { name: ternary.name })
       : state === SendState.Idle
-        ? `Send ${ternary.name} a postcard from ${name}`
+        ? t('journey.sendPostcard.sendAPostcardFrom', {
+            name: ternary.name,
+            name2: name,
+          })
         : label;
 
   return (

@@ -14,6 +14,7 @@ import { lightColors } from '@shared/theme/palette';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
 import type { DestinationPhoto } from '@/journey/models/destinationPhotos';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * A postcard's picture side: the place's photo (or a warm sky where there's none) inside a
@@ -41,7 +42,9 @@ export function PostcardFront({
         colors={[colors.heroShadow, colors.heroShadowClear]}
         style={s.topShade}
       >
-        <Text style={s.greetings}>Greetings from</Text>
+        <Text style={s.greetings}>
+          {t('journey.postcardFront.greetingsFrom')}
+        </Text>
       </LinearGradient>
       <LinearGradient
         colors={[colors.heroShadowClear, colors.heroShadow]}
@@ -55,7 +58,7 @@ export function PostcardFront({
   const openCredit = (url: string) =>
     Linking.openURL(url).catch((e) => {
       console.warn('Could not open the photo page', e);
-      toast.show("Couldn't open Wikimedia Commons.");
+      toast.show(t('journey.postcardFront.couldntOpenWikimediaCommons'));
     });
 
   return (
@@ -83,11 +86,17 @@ export function PostcardFront({
             onPress={() => openCredit(photo.url)}
             hitSlop={6}
             accessibilityRole='link'
-            accessibilityLabel={`Photo by ${photo.author}, ${photo.license}. Opens Wikimedia Commons`}
+            accessibilityLabel={t(
+              'journey.postcardFront.photoByOpensWikimedia',
+              { author: photo.author, license: photo.license },
+            )}
             style={s.creditTap}
           >
             <Text style={s.credit} numberOfLines={1}>
-              {`Photo: ${photo.author} · ${photo.license}`}
+              {t('journey.postcardFront.photo', {
+                author: photo.author,
+                license: photo.license,
+              })}
             </Text>
           </Pressable>
         ) : (

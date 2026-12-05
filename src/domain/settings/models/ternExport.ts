@@ -1,4 +1,5 @@
 import { DataTables, type DataList } from '@shared/backend/dataTables';
+import { t } from '@shared/i18n/i18n';
 
 /** Everything Tern holds about one person, as stored (weights are in pounds). */
 export type TernExport = {
@@ -15,7 +16,7 @@ export class TernExportLists {
 export type ParsedExport =
   { ok: true; copy: TernExport } | { ok: false; message: string };
 
-const NOT_TERN = "This file isn't a Tern export.";
+const NOT_TERN = t('domain.ternExport.thisFileIsntA');
 
 /** Checks only the shape; bad rows are skipped on write, and missing lists read as empty. */
 export function parseTernExport(text: string): ParsedExport {
@@ -33,7 +34,7 @@ export function parseTernExport(text: string): ParsedExport {
   if (r.weightUnit !== 'lb') {
     return {
       ok: false,
-      message: "This export's weights are in a unit Tern can't read.",
+      message: t('domain.ternExport.thisExportsWeightsAre'),
     };
   }
   const lists = Object.fromEntries(

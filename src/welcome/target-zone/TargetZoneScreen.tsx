@@ -9,6 +9,8 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { resolveZone, zoneScale } from '@/domain/food/models/intakeZone';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** The intake bars' zone, with a preview of where it sits. Skipped, it keeps following the target. */
 export default function TargetZoneScreen() {
@@ -20,17 +22,20 @@ export default function TargetZoneScreen() {
   return (
     <WizardStep
       step={Step.TargetZone}
-      title='Your target zone'
-      body='The range shown on your intake bars. Above or below it is just information, and never flagged.'
+      title={t('welcome.targetZone.yourTargetZone')}
+      body={t('welcome.targetZone.theRangeShownOn')}
     >
       <View
         style={s.preview}
         accessible
-        accessibilityLabel={`Zone from ${zone.min.toLocaleString()} to ${zone.max.toLocaleString()} calories`}
+        accessibilityLabel={t('welcome.targetZone.zoneFromToCalories', {
+          min: formatNumber(zone.min),
+          max: formatNumber(zone.max),
+        })}
       >
         <Text
           style={[s.zoneLabel, { left: `${zoneStart * 100}%` }]}
-        >{`${zone.min.toLocaleString()}–${zone.max.toLocaleString()}`}</Text>
+        >{`${formatNumber(zone.min)}–${formatNumber(zone.max)}`}</Text>
         <View style={s.track}>
           <View
             style={[
@@ -45,13 +50,16 @@ export default function TargetZoneScreen() {
       </View>
 
       <Group>
-        <Row title='Low' right={<ZoneStepper end='min' zone={zone} />} />
-        <Row title='High' right={<ZoneStepper end='max' zone={zone} />} />
+        <Row
+          title={t('welcome.targetZone.low')}
+          right={<ZoneStepper end='min' zone={zone} />}
+        />
+        <Row
+          title={t('welcome.targetZone.high')}
+          right={<ZoneStepper end='max' zone={zone} />}
+        />
       </Group>
-      <FootNote>
-        It starts 15% either side of your target. Skip to keep it following your
-        target.
-      </FootNote>
+      <FootNote>{t('welcome.targetZone.itStarts15Either')}</FootNote>
     </WizardStep>
   );
 }

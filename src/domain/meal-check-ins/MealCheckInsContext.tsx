@@ -14,6 +14,7 @@ import {
   isValidMealScore,
   type MealCheckIn,
 } from './models/mealCheckIn';
+import { t } from '@shared/i18n/i18n';
 
 /** How far back the context keeps meal check-ins. */
 export const HISTORY_DAYS = 180;
@@ -96,7 +97,7 @@ export function MealCheckInsProvider({
         repo.save(entry),
         {
           log: 'Could not save meal check-in',
-          toast: "Couldn't save how the meal went — please try again.",
+          toast: t('domain.mealCheckInsContext.couldntSaveHowThe'),
         },
       );
       return true;
@@ -112,7 +113,7 @@ export function MealCheckInsProvider({
         repo.remove(day, meal),
         {
           log: 'Could not remove meal check-in',
-          toast: "Couldn't undo that — please try again.",
+          toast: t('domain.mealCheckInsContext.couldntUndoThatPlease'),
         },
       );
     },

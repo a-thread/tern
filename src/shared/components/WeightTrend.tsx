@@ -14,6 +14,8 @@ import { useTheme } from '../theme/useTheme';
 import { useChartSelection } from '../hooks/useChartSelection';
 import { formatShortDate } from '../utils/date';
 import { PointTapZones } from './PointTapZones/PointTapZones';
+import { t } from '../i18n/i18n';
+import { formatDecimal } from '../i18n/formatNumber';
 
 /** The band is the point: it shows daily noise as normal rather than as change. */
 export function WeightTrend({
@@ -108,7 +110,9 @@ export function WeightTrend({
             fontSize={8.5}
             fill={colors.kelp}
           >
-            goal {Number(goal.toFixed(1))}
+            {t('shared.weightTrend.goal', {
+              number: formatDecimal(Number(goal.toFixed(1))),
+            })}
           </SvgText>
         </>
       ) : null}

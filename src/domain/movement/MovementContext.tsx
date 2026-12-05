@@ -24,6 +24,7 @@ import {
   type MovementEntry,
   MovementSource,
 } from './models/movementEntry';
+import { t } from '@shared/i18n/i18n';
 
 /** How far back movement is loaded: the same history the week rings and streak use. */
 const HISTORY_DAYS = 180;
@@ -169,7 +170,7 @@ export function MovementProvider({
       };
       change((prev) => [...prev, entry], repo.add(entry), {
         log: 'Could not save movement',
-        toast: "Couldn't save that movement — please try again.",
+        toast: t('domain.movementContext.couldntSaveThatMovement'),
       });
       return true;
     },
@@ -202,7 +203,7 @@ export function MovementProvider({
         repo.update(changed),
         {
           log: 'Could not update movement',
-          toast: "Couldn't save that change — please try again.",
+          toast: t('domain.movementContext.couldntSaveThatChange'),
         },
       );
       return true;
@@ -216,7 +217,7 @@ export function MovementProvider({
       if (!target || target.source !== MovementSource.Manual) return;
       change((prev) => prev.filter((e) => e.id !== id), repo.remove(id), {
         log: 'Could not remove movement',
-        toast: "Couldn't remove that — please try again.",
+        toast: t('domain.movementContext.couldntRemoveThatPlease'),
       });
     },
     [entries, repo, change],

@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 
 import { space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles } from '@shared/theme/useTheme';
 import { WeightTrend } from '@shared/components/WeightTrend';
 import { TrendCard, TrendFigure } from './TrendCard';
@@ -16,11 +17,9 @@ import {
 } from '../../domain/mood/models/moodStats';
 import { MoodMetric } from '../../domain/mood/models/moodEntry';
 import { useMood } from '../../domain/mood/MoodContext';
+import { formatDecimal } from '@shared/i18n/formatNumber';
 
-const METRICS: { id: MoodMetric; label: string }[] = [
-  { id: MoodMetric.Mood, label: 'Mood' },
-  { id: MoodMetric.Stress, label: 'Stress' },
-];
+const METRICS = [MoodMetric.Mood, MoodMetric.Stress];
 
 /** Average mood and stress for the Trends range, each with its line. Tapping opens today's check-in. */
 export default function MoodTrendCard({ range }: { range: TrendRange }) {
@@ -36,25 +35,35 @@ export default function MoodTrendCard({ range }: { range: TrendRange }) {
 
   return (
     <TrendCard
-      title='Mood & stress'
+      title={t('trends.mood.title')}
       onPress={() => navigation.navigate('CheckIn')}
     >
       {inRange.length === 0 ? (
-        <Text style={s.sub}>No check-ins in this range yet.</Text>
+        <Text style={s.sub}>{t('trends.mood.none')}</Text>
       ) : (
-        METRICS.map((m, i) => {
-          const avg = average(inRange, m.id);
+        METRICS.map((metric, i) => {
+          const avg = average(inRange, metric);
           return (
-            <View key={m.id} style={i > 0 ? s.block : undefined}>
+            <View key={metric} style={i > 0 ? s.block : undefined}>
               <TrendFigure
-                value={avg === null ? '—' : `${m.label} ${avg.toFixed(1)}`}
-                sub={`average ${TrendRanges.LABEL[range]} · out of 10`}
+                value={
+                  avg === null
+                    ? '—'
+                    : t(`trends.mood.figure.${metric}`, {
+                        score: formatDecimal(avg.toFixed(1)),
+                      })
+                }
+                sub={t('trends.mood.average', {
+                  range: TrendRanges.inWords(range),
+                })}
               />
               {inRange.length > 1 ? (
                 <WeightTrend
-                  trend={seriesOf(inRange, m.id)}
+                  trend={seriesOf(inRange, metric)}
                   days={inRange.map((e) => e.day)}
-                  formatValue={(v) => `${m.label.toLowerCase()} ${v}`}
+                  formatValue={(v) =>
+                    t(`trends.mood.point.${metric}`, { score: v })
+                  }
                   spread={0.5}
                   height={60}
                 />

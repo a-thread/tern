@@ -14,6 +14,7 @@ import {
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { remindersOn } from '@/domain/settings/models/reminderPlan';
 import { useRootNavigation } from '../../navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 export function RestDayHero({
   heroRef,
@@ -39,12 +40,8 @@ export function RestDayHero({
         rest.finishLeaving();
       }}
       onTouchdown={rest.markTouchedDown}
-      title='Rest day'
-      line={
-        isToday
-          ? 'Your streak is safe. Nothing you need to do today.'
-          : past.line
-      }
+      title={t('today.restDayHero.restDay')}
+      line={isToday ? t('today.restDayHero.yourStreakIsSafe') : past.line}
       detail={restDetail(
         stepsReadable ? (rest.record?.steps ?? todaySteps) : null,
         isToday ? streak : 0,
@@ -62,7 +59,7 @@ export function RestDayHero({
       noteLink={
         !isToday && past.linksToSettings
           ? {
-              label: 'Rest day settings',
+              label: t('today.restDayHero.restDaySettings'),
               onPress: () =>
                 navigation.navigate('Settings', { screen: 'RestDays' }),
             }

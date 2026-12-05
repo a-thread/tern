@@ -5,6 +5,7 @@ import { BottomSheet } from '@shared/components/ui';
 import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { IntakeInfoKind, intakeInfoCopy } from './models/intakeInfoCopy';
+import { t } from '@shared/i18n/i18n';
 
 /** A short explainer for the calories and macros slides, as a sheet that slides up from the bottom. */
 export function IntakeInfoSheet({
@@ -29,7 +30,11 @@ export function IntakeInfoSheet({
       <View>
         <View style={s.top}>
           <Text style={s.title}>{copy.title}</Text>
-          <Pressable onPress={onClose} hitSlop={10} accessibilityLabel='Close'>
+          <Pressable
+            onPress={onClose}
+            hitSlop={10}
+            accessibilityLabel={t('shared.intakeInfoSheet.close')}
+          >
             <Text style={s.close}>×</Text>
           </Pressable>
         </View>

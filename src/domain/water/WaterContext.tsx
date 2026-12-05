@@ -18,6 +18,7 @@ import {
   type WaterEntry,
 } from './models/waterEntry';
 import { WaypointSource } from '../waypoints/models/waypoint';
+import { t } from '@shared/i18n/i18n';
 
 type WaterContextValue = {
   /** False until the drinks have loaded once. */
@@ -101,7 +102,7 @@ export function WaterProvider({
       setEntries((prev) => [...prev, entry]);
       persist(repo.add(entry), {
         log: 'Could not save water',
-        toast: "Couldn't save that drink — please try again.",
+        toast: t('domain.waterContext.couldntSaveThatDrink'),
       });
       return true;
     },
@@ -115,7 +116,7 @@ export function WaterProvider({
     setEntries((prev) => prev.filter((e) => e.id !== lastId));
     persist(repo.remove(lastId), {
       log: 'Could not remove water',
-      toast: "Couldn't undo that — please try again.",
+      toast: t('domain.waterContext.couldntUndoThatPlease'),
     });
   }, [lastId, editable, repo, persist]);
 

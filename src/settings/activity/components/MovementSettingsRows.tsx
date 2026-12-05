@@ -6,6 +6,7 @@ import { healthAppName } from '@shared/utils/healthApp';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useMovement } from '@/domain/movement/MovementContext';
 import { stepMovementGoal } from '@/domain/settings/models/movementGoal';
+import { t } from '@shared/i18n/i18n';
 
 /** Whether movement is tracked, and how many minutes make a goal day. */
 export function MovementSettingsRows() {
@@ -19,7 +20,9 @@ export function MovementSettingsRows() {
       return;
     if (!(await movement.connectWorkouts())) {
       toast.show(
-        `Allow Tern to read workouts in ${healthAppName()} to count them.`,
+        t('settings.movementSettingsRows.allowTernToRead', {
+          healthAppName: healthAppName(),
+        }),
       );
     }
   };
@@ -30,8 +33,8 @@ export function MovementSettingsRows() {
   return (
     <>
       <ToggleRow
-        title='Track movement'
-        sub='Swims, rides, lifting, classes: no calories, just minutes'
+        title={t('settings.movementSettingsRows.trackMovement')}
+        sub={t('settings.movementSettingsRows.swimsRidesLiftingClasses')}
         on={settings.trackMovement}
         onToggle={toggle}
       />
@@ -39,14 +42,16 @@ export function MovementSettingsRows() {
         <>
           <Divider />
           <Row
-            title='Counts as a goal day'
-            sub={`${settings.movementGoalMinutes} minutes of movement makes it a goal day, even if your steps fall short. Walks and runs already count as steps.`}
+            title={t('settings.movementSettingsRows.countsAsAGoal')}
+            sub={t('settings.movementSettingsRows.minutesOfMovementMakes', {
+              movementGoalMinutes: settings.movementGoalMinutes,
+            })}
             right={
               <Stepper
                 value={settings.movementGoalMinutes}
                 valueMinWidth={36}
-                decrementLabel='Fewer minutes'
-                incrementLabel='More minutes'
+                decrementLabel={t('settings.movementSettingsRows.fewerMinutes')}
+                incrementLabel={t('settings.movementSettingsRows.moreMinutes')}
                 onDecrement={() => step(-1)}
                 onIncrement={() => step(1)}
               />

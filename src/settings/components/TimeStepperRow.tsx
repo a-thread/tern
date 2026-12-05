@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Stepper } from '@shared/components/ui';
 import { SettingsSubRow } from './SettingsSubRow/SettingsSubRow';
+import { t } from '@shared/i18n/i18n';
 
 /** A labelled row with a − / + stepper around a value, for times and days. */
 export default function TimeStepperRow({
@@ -22,8 +23,8 @@ export default function TimeStepperRow({
         value={value}
         onDecrement={() => onStep(-1)}
         onIncrement={() => onStep(1)}
-        decrementLabel={`Earlier ${label}`}
-        incrementLabel={`Later ${label}`}
+        decrementLabel={t('settings.timeStepperRow.earlier', { label })}
+        incrementLabel={t('settings.timeStepperRow.later', { label })}
         valueMinWidth={78}
       />
     </SettingsSubRow>

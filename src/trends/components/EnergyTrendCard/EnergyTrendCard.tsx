@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
 
 import { space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { PointTapZones } from '@shared/components/PointTapZones/PointTapZones';
 import { TrendCard, TrendFigure } from '../TrendCard';
@@ -18,6 +19,7 @@ import {
   type EnergyWeek,
 } from '@/domain/food/models/energyBalance';
 import { energyWeekLabel } from './models/energyWeekLabel';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 const WEEKS = 8;
 const W = 300;
@@ -91,13 +93,22 @@ export function EnergyTrendCard({
   }
 
   return (
-    <TrendCard title='Energy estimate'>
+    <TrendCard title={t('trends.energy.title')}>
       <TrendFigure
-        value={latest?.burn ? `${latest.burn.toLocaleString()} a day` : '—'}
+        value={
+          latest?.burn
+            ? t('trends.energy.perDay', {
+                calories: formatNumber(latest.burn),
+              })
+            : '—'
+        }
         sub={
           latest?.burn
-            ? `what you seem to use · last ${WEEKS} weeks`
-            : `still learning: needs ${AdaptiveTarget.MIN_LOGGED_DAYS} logged days and ${AdaptiveTarget.MIN_WEIGH_INS} weigh-ins`
+            ? t('trends.energy.period', { weeks: WEEKS })
+            : t('trends.energy.learning', {
+                days: AdaptiveTarget.MIN_LOGGED_DAYS,
+                weighIns: AdaptiveTarget.MIN_WEIGH_INS,
+              })
         }
       />
       {values.length ? (
@@ -107,7 +118,7 @@ export function EnergyTrendCard({
               viewBox={`0 0 ${W} ${H}`}
               width='100%'
               height={H}
-              accessibilityLabel='Estimated energy use and logged intake by week'
+              accessibilityLabel={t('trends.energy.chart')}
             >
               {[0.25, 0.5, 0.75].map((f) => (
                 <Line
@@ -163,9 +174,11 @@ export function EnergyTrendCard({
             />
           </View>
           <Text style={s.legend}>
-            <Text style={{ color: colors.aurora }}>━ </Text>what you seem to use
+            <Text style={{ color: colors.aurora }}>━ </Text>
+            {t('trends.energy.legendUse')}
             {'   '}
-            <Text style={{ color: colors.sunDeep }}>┅ </Text>logged intake
+            <Text style={{ color: colors.sunDeep }}>┅ </Text>
+            {t('trends.energy.legendLogged')}
           </Text>
         </View>
       ) : null}

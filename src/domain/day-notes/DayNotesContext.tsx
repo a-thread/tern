@@ -13,6 +13,7 @@ import {
   noteFor,
   type DayNote,
 } from './models/dayNote';
+import { t } from '@shared/i18n/i18n';
 
 /** How far back the context keeps notes: enough for the longest Trends range. */
 const HISTORY_DAYS = 180;
@@ -75,7 +76,7 @@ export function DayNotesProvider({
     if (!editable) return;
     change((prev) => prev.filter((n) => n.day !== day), repo.remove(day), {
       log: 'Could not remove note',
-      toast: "Couldn't remove your note — please try again.",
+      toast: t('domain.dayNotesContext.couldntRemoveYourNote'),
     });
   }, [repo, day, editable, change]);
 
@@ -93,7 +94,7 @@ export function DayNotesProvider({
         repo.save(note),
         {
           log: 'Could not save note',
-          toast: "Couldn't save your note — please try again.",
+          toast: t('domain.dayNotesContext.couldntSaveYourNote'),
         },
       );
       return true;

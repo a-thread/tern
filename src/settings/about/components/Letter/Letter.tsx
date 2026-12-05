@@ -6,6 +6,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { Card } from '@shared/components/ui';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
 import { LetterRest } from './components/LetterRest/LetterRest';
+import { t } from '@shared/i18n/i18n';
 
 /** Folded to its first paragraph so Support Tern stays in reach; it doesn't fold again. */
 export function Letter() {
@@ -14,14 +15,7 @@ export function Letter() {
 
   return (
     <Card>
-      <Text style={s.first}>
-        I made Tern for myself. I’d been using an app that was framed as a tool
-        to help me lose weight and be healthy but in the end, and I ended up
-        falling back into old disordered eating habits. So, in my off hours, I
-        started building something different: an app that felt good, that I
-        wanted to come back to, and that didn’t try to sell me anything or sell
-        anything of mine.
-      </Text>
+      <Text style={s.first}>{t('settings.letter.iMadeTernFor')}</Text>
       {whole ? (
         // Fades in, or appears at once with Reduce Motion on.
         <FadeIn>
@@ -34,7 +28,9 @@ export function Letter() {
           hitSlop={8}
           accessibilityRole='button'
         >
-          <Text style={s.moreText}>Read the whole letter</Text>
+          <Text style={s.moreText}>
+            {t('settings.letter.readTheWholeLetter')}
+          </Text>
         </Pressable>
       )}
     </Card>

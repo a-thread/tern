@@ -21,6 +21,7 @@ import { TernaryPage } from '../components/TernaryPage/TernaryPage';
 import { LookChoice } from '../components/LookChoice/LookChoice';
 import { LeaveRow } from './components/LeaveRow/LeaveRow';
 import { useInvite } from '../hooks/useInvite';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * The ternary's settings: the bird you fly as, what you share, taking a break without leaving, inviting friends,
@@ -35,7 +36,11 @@ export default function TernarySettingsScreen() {
   const root = useRootNavigation();
   const invite = useInvite();
   if (!ternary)
-    return <TernaryPage title='Ternary settings'>{null}</TernaryPage>;
+    return (
+      <TernaryPage title={t('journey.ternarySettings.ternarySettings')}>
+        {null}
+      </TernaryPage>
+    );
 
   const privacy = {
     flyPrivately: ternary.flyPrivately,
@@ -44,7 +49,7 @@ export default function TernarySettingsScreen() {
   const change = (next: Partial<typeof privacy>) =>
     setPrivacy({ ...privacy, ...next }).catch((e) => {
       console.warn('Could not save ternary privacy', e);
-      toast.show('Couldn’t save that just now. Please try again.');
+      toast.show(t('journey.ternarySettings.couldntSaveThatJust'));
     });
 
   const yourLook = ternary.members.find((m) => m.you)?.look ?? 0;
@@ -53,53 +58,70 @@ export default function TernarySettingsScreen() {
     setLook(look)
       .then((changed) => {
         // Taken by someone you can't see here, or chosen at the same moment.
-        if (!changed) toast.show('A friend already flies that bird.');
+        if (!changed)
+          toast.show(t('journey.ternarySettings.aFriendAlreadyFlies'));
       })
       .catch((e) => {
         console.warn('Could not change your bird', e);
-        toast.show('Couldn’t change your bird just now. Please try again.');
+        toast.show(t('journey.ternarySettings.couldntChangeYourBird'));
       });
   };
 
   const reportMember = async (userId: string) => {
     try {
       await report(ReportKind.Member, userId);
-      toast.show('Thanks. It’s been reported.');
+      toast.show(t('journey.ternarySettings.thanksItsBeenReported'));
     } catch (e) {
       console.warn('Could not report a member', e);
-      toast.show('Couldn’t report that just now. Please try again.');
+      toast.show(t('journey.ternarySettings.couldntReportThatJust'));
     }
   };
 
   const askBlock = (userId: string, name: string) =>
     confirm({
-      title: `Block ${name}?`,
-      message: `You’ll stop seeing each other in ${ternary.name}. ${name} isn’t told. To report their name to Tern as well, choose Report.`,
-      action: 'Block',
-      also: { text: 'Report', onPress: () => reportMember(userId) },
+      title: t('journey.ternarySettings.block', { name }),
+      message: t('journey.ternarySettings.youllStopSeeingEach', {
+        name: ternary.name,
+        name2: name,
+      }),
+      action: t('journey.ternarySettings.block2'),
+      also: {
+        text: t('journey.ternarySettings.report'),
+        onPress: () => reportMember(userId),
+      },
       onConfirm: () =>
-        block(userId).catch(() => toast.show('Couldn’t block just now.')),
+        block(userId).catch(() =>
+          toast.show(t('journey.ternarySettings.couldntBlockJustNow')),
+        ),
     });
 
   const askUnblock = (userId: string, name: string) =>
     confirm({
-      title: `Unblock ${name}?`,
-      message: `You’ll see each other in ${ternary.name} again.`,
-      action: 'Unblock',
+      title: t('journey.ternarySettings.unblock', { name }),
+      message: t('journey.ternarySettings.youllSeeEachOther', {
+        name: ternary.name,
+      }),
+      action: t('journey.ternarySettings.unblock2'),
       destructive: false,
       onConfirm: () =>
-        unblock(userId).catch(() => toast.show('Couldn’t unblock just now.')),
+        unblock(userId).catch(() =>
+          toast.show(t('journey.ternarySettings.couldntUnblockJustNow')),
+        ),
     });
 
   // The server deletes a ternary its last member leaves; someone you blocked still counts.
   const alone = ternary.members.length === 1 && ternary.blocked.length === 0;
   const askLeave = () =>
     confirm({
-      title: alone ? `Delete ${ternary.name}?` : `Leave ${ternary.name}?`,
+      title: alone
+        ? t('journey.ternarySettings.delete', { name: ternary.name })
+        : t('journey.ternarySettings.leave', { name: ternary.name }),
       message: alone
-        ? 'You’re the only one in it, so leaving deletes it for good. You keep every waypoint you’ve earned.'
-        : 'You keep every waypoint you’ve earned, and the shared bird keeps the days you flew together. The fish, postcards and meals you sent leave with you, and so do the fish brought to you.',
-      action: alone ? 'Leave and delete' : 'Leave',
+        ? t('journey.ternarySettings.youreTheOnlyOne')
+        : t('journey.ternarySettings.youKeepEveryWaypoint'),
+      action: alone
+        ? t('journey.ternarySettings.leaveAndDelete')
+        : t('journey.ternarySettings.leave2'),
       onConfirm: async () => {
         try {
           await leave();
@@ -107,55 +129,54 @@ export default function TernarySettingsScreen() {
           root.navigate('Tabs', { screen: 'Journey' });
         } catch (e) {
           console.warn('Could not leave the ternary', e);
-          toast.show('Couldn’t leave just now. Please try again.');
+          toast.show(t('journey.ternarySettings.couldntLeaveJustNow'));
         }
       },
     });
 
   return (
-    <TernaryPage title='Ternary settings'>
-      <GroupLabel>Your bird</GroupLabel>
+    <TernaryPage title={t('journey.ternarySettings.ternarySettings')}>
+      <GroupLabel>{t('journey.ternarySettings.yourBird')}</GroupLabel>
       <LookChoice
         value={yourLook}
         onChange={chooseLook}
         taken={takenLooks(ternary.members)}
       />
 
-      <GroupLabel>What you share</GroupLabel>
+      <GroupLabel>{t('journey.ternarySettings.whatYouShare')}</GroupLabel>
       <Group>
         <ToggleRow
-          title='Share that I’m resting'
-          sub='Otherwise a rest day just shows “Here”'
+          title={t('journey.ternarySettings.shareThatImResting')}
+          sub={t('journey.ternarySettings.otherwiseARestDay')}
           on={ternary.shareResting}
           onToggle={(v) => change({ shareResting: v })}
         />
         <ToggleRow
-          title='Fly privately'
-          sub='Friends never see you on the map or in Flying today. Your days still carry the shared bird'
+          title={t('journey.ternarySettings.flyPrivately')}
+          sub={t('journey.ternarySettings.friendsNeverSeeYou')}
           on={ternary.flyPrivately}
           onToggle={(v) => change({ flyPrivately: v })}
         />
       </Group>
-      <FootNote>
-        Nobody ever sees what you ate, weighed or walked, your streak, or how
-        far your own tern has flown.
-      </FootNote>
+      <FootNote>{t('journey.ternarySettings.nobodyEverSeesWhat')}</FootNote>
 
-      <GroupLabel>Taking a break</GroupLabel>
+      <GroupLabel>{t('journey.ternarySettings.takingABreak')}</GroupLabel>
       <Group>
         <ToggleRow
-          title='Hide the ternary for now'
-          sub='Journey keeps one row to bring it back. Your friends see nothing change'
+          title={t('journey.ternarySettings.hideTheTernaryFor')}
+          sub={t('journey.ternarySettings.journeyKeepsOneRow')}
           on={settings.hideTernary}
           onToggle={(v) => updateSettings({ hideTernary: v })}
         />
       </Group>
 
-      <GroupLabel>Friends</GroupLabel>
+      <GroupLabel>{t('journey.ternarySettings.friends')}</GroupLabel>
       <Group>
         <Row
-          title='Invite a friend'
-          sub={`Code ${ternary.inviteCode}`}
+          title={t('journey.ternarySettings.inviteAFriend')}
+          sub={t('journey.ternarySettings.code', {
+            inviteCode: ternary.inviteCode,
+          })}
           chevron
           onPress={invite}
         />
@@ -163,26 +184,23 @@ export default function TernarySettingsScreen() {
           <Row
             key={m.userId}
             title={m.name}
-            sub='Block or report'
+            sub={t('journey.ternarySettings.blockOrReport')}
             subLink
             onPress={() => askBlock(m.userId, m.name)}
           />
         ))}
       </Group>
-      <FootNote>
-        Blocking is silent: they just stop seeing you. A report goes to Tern and
-        is read by a person.
-      </FootNote>
+      <FootNote>{t('journey.ternarySettings.blockingIsSilentThey')}</FootNote>
 
       {ternary.blocked.length ? (
         <>
-          <GroupLabel>Blocked</GroupLabel>
+          <GroupLabel>{t('journey.ternarySettings.blocked')}</GroupLabel>
           <Group>
             {ternary.blocked.map((b) => (
               <Row
                 key={b.userId}
                 title={b.name}
-                sub='Unblock'
+                sub={t('journey.ternarySettings.unblock2')}
                 subLink
                 onPress={() => askUnblock(b.userId, b.name)}
               />

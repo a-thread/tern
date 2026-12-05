@@ -11,6 +11,7 @@ import { usePlusLapsed } from '../../../hooks/usePlusLapsed';
 import { manageSubscription } from '../../../utils/manageSubscription';
 import { LogHome, logHome } from '../../../models/logHome';
 import { LogHomeMark } from '../../../components/LogHomeMark/LogHomeMark';
+import { t } from '@shared/i18n/i18n';
 
 /** One row on the phone so the screen stays short. Needs an account backend. */
 export function PlusSection() {
@@ -34,9 +35,7 @@ export function PlusSection() {
   const openStore = () =>
     manageSubscription().catch((e) => {
       console.warn('Could not open the store', e);
-      toast.show(
-        `Couldn't open ${store} — manage Tern Plus from its subscriptions page.`,
-      );
+      toast.show(t('settings.plusSection.couldntOpenManageTern', { store }));
     });
 
   const press = () => {
@@ -49,12 +48,15 @@ export function PlusSection() {
         // Bought, but no account yet: making one is the usual next step, and changing plan
         // or cancelling has to stay in reach too, since there's no account page to find it on.
         confirm({
-          title: 'Tern Plus is on',
-          message: `Make your account to start syncing your data. To change plan or cancel, go to ${store}.`,
-          action: 'Make account',
+          title: t('settings.plusSection.ternPlusIsOn'),
+          message: t('settings.plusSection.makeYourAccountTo', { store }),
+          action: t('settings.plusSection.makeAccount'),
           destructive: false,
-          cancel: 'Not now',
-          also: { text: `Open ${store}`, onPress: openStore },
+          cancel: t('shared.action.notNow'),
+          also: {
+            text: t('settings.plusSection.open', { store }),
+            onPress: openStore,
+          },
           onConfirm: () => auth.openSignIn({ toSignUp: true }),
         });
         return;
@@ -64,11 +66,11 @@ export function PlusSection() {
       case PlusAction.Manage:
         // Says where cancelling is before leaving the app, and that it costs no data.
         confirm({
-          title: 'Manage Tern Plus',
-          message: `Change plan or cancel in ${store}. Your data stays either way: if Plus ends, it's kept on this phone.`,
-          action: `Open ${store}`,
+          title: t('settings.plusSection.manageTernPlus'),
+          message: t('settings.plusSection.changePlanOrCancel', { store }),
+          action: t('settings.plusSection.open', { store }),
           destructive: false,
-          cancel: 'Not now',
+          cancel: t('shared.action.notNow'),
           onConfirm: openStore,
         });
         return;
@@ -80,7 +82,9 @@ export function PlusSection() {
   const tappable = action !== PlusAction.None;
   return (
     <>
-      {home === LogHome.Account ? <GroupLabel>Tern Plus</GroupLabel> : null}
+      {home === LogHome.Account ? (
+        <GroupLabel>{t('settings.plusSection.ternPlus')}</GroupLabel>
+      ) : null}
       <Group>
         <Row
           title={title}

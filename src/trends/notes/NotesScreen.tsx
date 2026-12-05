@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { FootNote, Group, PushHeader, Row } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
@@ -35,8 +36,8 @@ export default function NotesScreen({ navigation }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Notes'
-        backLabel='Trends'
+        title={t('trends.notes.title')}
+        backLabel={t('trends.title')}
         onBack={() => navigation.goBack()}
       />
 
@@ -47,10 +48,7 @@ export default function NotesScreen({ navigation }: Props) {
         }}
       >
         {list.length === 0 ? (
-          <Text style={s.empty}>
-            No notes yet. Write one from Today: how your body feels, what got in
-            the way, anything worth remembering.
-          </Text>
+          <Text style={s.empty}>{t('trends.notes.none')}</Text>
         ) : (
           <Group style={{ marginTop: space.md }}>
             {list.map((n) => (
@@ -64,9 +62,7 @@ export default function NotesScreen({ navigation }: Props) {
             ))}
           </Group>
         )}
-        <FootNote>
-          Tap a note to see that day’s steps and food beside it.
-        </FootNote>
+        <FootNote>{t('trends.notes.tapNote')}</FootNote>
       </ScrollView>
     </View>
   );

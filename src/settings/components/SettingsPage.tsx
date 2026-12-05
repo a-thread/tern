@@ -6,11 +6,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { space } from '@shared/theme';
 import { useTheme } from '@shared/theme/useTheme';
 import { PushHeader } from '@shared/components/ui';
+import { t } from '@shared/i18n/i18n';
 
 /** A page one level into Settings: the header back to the index, and its groups scrolling below. */
 export function SettingsPage({
   title,
-  backLabel = 'Settings',
+  backLabel = t('settings.settingsPage.settings'),
   children,
 }: {
   title: string;

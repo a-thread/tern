@@ -1,6 +1,7 @@
 import { Tip } from '@/domain/settings/models/onboarding';
 import { Meals } from '@/domain/food/models/meals';
 import type { FoodEntry, Meal } from '@/domain/food/models/foodEntry';
+import { t } from '@shared/i18n/i18n';
 
 /** Null where there's nothing to point at. */
 export function foodTipTargets(input: {
@@ -30,13 +31,13 @@ export function foodTipText(
   switch (tip) {
     case Tip.FoodSkipMeal:
       return {
-        lead: `“No ${mealName} ${when}” counts toward a full log.`,
-        rest: "A full log means you've logged every meal for that day.",
+        lead: t('food.foodTips.noCountsTowardA', { mealName, when }),
+        rest: t('food.foodTips.aFullLogMeans'),
       };
     default:
       return {
-        lead: 'Swipe a food left to remove it.',
-        rest: "Tap it to edit the amount, meal association or food type if you're tracking NOVA processing levels.",
+        lead: t('food.foodTips.swipeAFoodLeft'),
+        rest: t('food.foodTips.tapItToEdit'),
       };
   }
 }

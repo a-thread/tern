@@ -1,8 +1,10 @@
 import { DayRecord } from '../../domain/activity/models/dayRecord';
+import { t } from '@shared/i18n/i18n';
 import { DayState } from '@shared/models/dayState';
 import { monthName, weekdayLetter } from '@shared/utils/date';
 import { TrendRanges, TrendRange } from './trendRange';
 import type { BarDays } from './barDate';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** `day` is set on daily bars, `week` on weekly averages. */
 export type StepBar = BarDays & {
@@ -13,7 +15,9 @@ export type StepBar = BarDays & {
 
 /** A tapped step bar's value: "8,410 steps", or "8,410 steps a day" for a week's average. */
 export const stepsValue = (bar: StepBar): string =>
-  `${bar.value.toLocaleString()} steps${bar.week ? ' a day' : ''}`;
+  t(bar.week ? 'trends.steps.valueADay' : 'trends.steps.value', {
+    steps: formatNumber(bar.value),
+  });
 
 /** Weekly bars (six months) are labelled when a month begins. */
 export function bucketSteps(days: DayRecord[], range: TrendRange): StepBar[] {

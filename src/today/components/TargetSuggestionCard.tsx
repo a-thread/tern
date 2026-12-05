@@ -6,6 +6,8 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { GroupLabel } from '@shared/components/ui';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useAdaptiveTarget } from '../../domain/food/hooks/useAdaptiveTarget';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** Only when worth making and unanswered this week. */
 export function TargetSuggestionCard() {
@@ -18,13 +20,20 @@ export function TargetSuggestionCard() {
 
   return (
     <>
-      <GroupLabel>Your calorie target</GroupLabel>
+      <GroupLabel>
+        {t('today.targetSuggestionCard.yourCalorieTarget')}
+      </GroupLabel>
       <View style={s.card}>
         <Text style={s.title}>
-          {`Your target could be ${adaptive.suggestion.toLocaleString()} (from ${settings.calorieTarget.toLocaleString()})`}
+          {t('today.targetSuggestionCard.yourTargetCouldBe', {
+            suggestion: formatNumber(adaptive.suggestion),
+            calorieTarget: formatNumber(settings.calorieTarget),
+          })}
         </Text>
         <Text style={s.sub}>
-          {`You've been using about ${e.kcal.toLocaleString()} a day, from what you logged and your weight trend.`}
+          {t('today.targetSuggestionCard.youveBeenUsingAbout', {
+            kcal: formatNumber(e.kcal),
+          })}
         </Text>
         <View style={s.actions}>
           <Pressable
@@ -32,16 +41,18 @@ export function TargetSuggestionCard() {
             onPress={adaptive.apply}
             accessibilityRole='button'
           >
-            <Text
-              style={s.useText}
-            >{`Use ${adaptive.suggestion.toLocaleString()}`}</Text>
+            <Text style={s.useText}>
+              {t('today.targetSuggestionCard.use', {
+                suggestion: formatNumber(adaptive.suggestion),
+              })}
+            </Text>
           </Pressable>
           <Pressable
             onPress={adaptive.dismiss}
             hitSlop={8}
             accessibilityRole='button'
           >
-            <Text style={s.notNow}>Not now</Text>
+            <Text style={s.notNow}>{t('shared.action.notNow')}</Text>
           </Pressable>
         </View>
       </View>

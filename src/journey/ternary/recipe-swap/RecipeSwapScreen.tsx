@@ -20,6 +20,7 @@ import {
   ButtonTone,
   TernaryButton,
 } from '../components/TernaryButton/TernaryButton';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * The recipe swap: meals shared at the stop the shared bird rests at, with that stop's idea,
@@ -35,7 +36,12 @@ export default function RecipeSwapScreen() {
   const toast = useToast();
   const navigation = useTernaryNavigation();
   const [choosing, setChoosing] = useState(false);
-  if (!ternary) return <TernaryPage title='Recipe swap'>{null}</TernaryPage>;
+  if (!ternary)
+    return (
+      <TernaryPage title={t('journey.recipeSwap.recipeSwap')}>
+        {null}
+      </TernaryPage>
+    );
 
   const stop = restingAt(ternary.total, routeOf(ternary));
   const hideFriends = settings.hideFriendsFood;
@@ -56,10 +62,10 @@ export default function RecipeSwapScreen() {
     try {
       await bringDish(stop.id, dishFromSavedMeal(meal));
       setChoosing(false);
-      toast.show(`You shared ${meal.name}.`);
+      toast.show(t('journey.recipeSwap.youShared', { name: meal.name }));
     } catch (e) {
       console.warn('Could not share a recipe', e);
-      toast.show('Couldn’t share that just now. Please try again.');
+      toast.show(t('journey.recipeSwap.couldntShareThatJust'));
     }
   };
 
@@ -68,7 +74,7 @@ export default function RecipeSwapScreen() {
     <Row
       key={d.id}
       title={d.name}
-      sub={`${d.yours ? 'You' : d.fromName} · ${d.foods.join(', ')}`}
+      sub={`${d.yours ? t('journey.recipeSwap.you') : d.fromName} · ${d.foods.join(', ')}`}
       subLines={1}
       chevron
       onPress={() => open(d.id)}
@@ -76,26 +82,26 @@ export default function RecipeSwapScreen() {
   );
 
   return (
-    <TernaryPage title='Recipe swap'>
+    <TernaryPage title={t('journey.recipeSwap.recipeSwap')}>
       {stop ? (
         <Card style={s.idea}>
           <Text style={typography.label}>{stop.name}</Text>
           <Text style={s.prompt}>{promptFor(stop.id)}</Text>
         </Card>
       ) : (
-        <FootNote>Opens at your shared bird’s first stop.</FootNote>
+        <FootNote>{t('journey.recipeSwap.opensAtYourShared')}</FootNote>
       )}
 
       {stop && now.length ? (
         <>
-          <GroupLabel>Shared here</GroupLabel>
+          <GroupLabel>{t('journey.recipeSwap.sharedHere')}</GroupLabel>
           <Group>{now.map(dishRow)}</Group>
         </>
       ) : null}
 
       {stop && choosing ? (
         <>
-          <GroupLabel>Your saved meals</GroupLabel>
+          <GroupLabel>{t('journey.recipeSwap.yourSavedMeals')}</GroupLabel>
           <Group>
             {sharable.length ? (
               sharable.map((m) => (
@@ -108,13 +114,21 @@ export default function RecipeSwapScreen() {
               ))
             ) : (
               <Row
-                title={meals.length ? 'All shared here' : 'No saved meals yet'}
-                sub={meals.length ? undefined : 'Save one in Food first'}
+                title={
+                  meals.length
+                    ? t('journey.recipeSwap.allSharedHere')
+                    : t('journey.recipeSwap.noSavedMealsYet')
+                }
+                sub={
+                  meals.length
+                    ? undefined
+                    : t('journey.recipeSwap.saveOneInFood')
+                }
               />
             )}
           </Group>
           <TernaryButton
-            label='Cancel'
+            label={t('shared.action.cancel')}
             outline
             tone={ButtonTone.Aurora}
             onPress={() => setChoosing(false)}
@@ -124,7 +138,7 @@ export default function RecipeSwapScreen() {
 
       {stop && !choosing && canShare ? (
         <TernaryButton
-          label='Share a meal'
+          label={t('journey.recipeSwap.shareAMeal')}
           tone={ButtonTone.Aurora}
           onPress={() => setChoosing(true)}
         />
@@ -132,7 +146,7 @@ export default function RecipeSwapScreen() {
 
       {kept.length ? (
         <>
-          <GroupLabel>Kept to cook</GroupLabel>
+          <GroupLabel>{t('journey.recipeSwap.keptToCook')}</GroupLabel>
           <Group>
             {kept.map((k) => (
               <Row
@@ -150,12 +164,14 @@ export default function RecipeSwapScreen() {
 
       {earlier.length ? (
         <>
-          <GroupLabel>Earlier stops</GroupLabel>
+          <GroupLabel>{t('journey.recipeSwap.earlierStops')}</GroupLabel>
           <Group>{earlier.map(dishRow)}</Group>
         </>
       ) : null}
 
-      {hideFriends ? <FootNote>Friends’ recipes are hidden.</FootNote> : null}
+      {hideFriends ? (
+        <FootNote>{t('journey.recipeSwap.friendsRecipesAreHidden')}</FootNote>
+      ) : null}
     </TernaryPage>
   );
 }

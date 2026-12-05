@@ -28,6 +28,7 @@ import { quantityText } from '@/domain/food/models/measure';
 import type { LogFoodStackParamList } from '../navigation';
 import { Meal } from '@/domain/food/models/foodEntry';
 import { confirm } from '@shared/utils/confirm';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealEditor'>;
 
@@ -62,11 +63,11 @@ export default function MealEditorScreen({ navigation }: Props) {
         }}
       >
         <SheetNav
-          title='Meal'
-          leftLabel='Back'
+          title={t('food.mealEditor.meal')}
+          leftLabel={t('shared.action.back')}
           onLeftPress={() => navigation.goBack()}
         />
-        <Text style={s.gone}>There is no meal open.</Text>
+        <Text style={s.gone}>{t('food.mealEditor.thereIsNoMeal')}</Text>
       </View>
     );
   }
@@ -82,12 +83,12 @@ export default function MealEditorScreen({ navigation }: Props) {
     };
     if (!isDraftDirty(draft)) return close();
     confirm({
-      title: 'Discard changes?',
+      title: t('food.mealEditor.discardChanges'),
       message: isNew
-        ? 'This meal has not been saved.'
-        : 'Your changes to this meal will be lost.',
-      action: 'Discard',
-      cancel: 'Keep editing',
+        ? t('food.mealEditor.thisMealHasNot')
+        : t('food.mealEditor.yourChangesToThis'),
+      action: t('food.mealEditor.discard'),
+      cancel: t('food.mealEditor.keepEditing'),
       onConfirm: close,
     });
   };
@@ -97,8 +98,8 @@ export default function MealEditorScreen({ navigation }: Props) {
     if (!result.ok) return setError(result.error);
     toast.show(
       result.created
-        ? `Saved “${result.meal.name}”`
-        : `Updated “${result.meal.name}”`,
+        ? t('food.mealEditor.saved', { name: result.meal.name })
+        : t('food.mealEditor.updated', { name: result.meal.name }),
     );
     navigation.goBack();
   };
@@ -113,10 +114,12 @@ export default function MealEditorScreen({ navigation }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title={isNew ? 'New meal' : 'Edit meal'}
-        leftLabel='Cancel'
+        title={
+          isNew ? t('food.mealEditor.newMeal') : t('food.mealEditor.editMeal')
+        }
+        leftLabel={t('shared.action.cancel')}
         onLeftPress={cancel}
-        rightLabel='Save'
+        rightLabel={t('shared.action.save')}
         onRightPress={save}
       />
 
@@ -127,17 +130,17 @@ export default function MealEditorScreen({ navigation }: Props) {
         }}
         keyboardShouldPersistTaps='handled'
       >
-        <GroupLabel>Name</GroupLabel>
+        <GroupLabel>{t('food.mealEditor.name')}</GroupLabel>
         <TextField
           value={draft.name}
           onChangeText={(v) => {
             setDraftName(v);
             setError(null);
           }}
-          placeholder='e.g. Post-run snack'
+          placeholder={t('food.mealEditor.eGPostRun')}
           maxLength={SavedMealLimits.MAX_NAME_LENGTH}
           autoFocus={isNew}
-          accessibilityLabel='Meal name'
+          accessibilityLabel={t('food.mealEditor.mealName')}
           error={error}
         />
 
@@ -146,7 +149,12 @@ export default function MealEditorScreen({ navigation }: Props) {
         </View>
 
         <GroupLabel>
-          {`${draft.items.length} ${draft.items.length === 1 ? 'food' : 'foods'}${showCalories ? ` · ${Math.round(totals.calories)} cal` : ''}`}
+          {showCalories
+            ? t('food.mealEditor.foodsCal', {
+                count: draft.items.length,
+                calories: Math.round(totals.calories),
+              })
+            : t('food.mealEditor.foods', { count: draft.items.length })}
         </GroupLabel>
         <Group>
           {draft.items.map((item, i) => (
@@ -163,7 +171,9 @@ export default function MealEditorScreen({ navigation }: Props) {
                 <Text style={s.sub}>
                   {item.servingLabel}
                   {showCalories
-                    ? ` · ${Math.round(item.calories * item.servings)} cal`
+                    ? t('food.mealEditor.cal', {
+                        calories: Math.round(item.calories * item.servings),
+                      })
                     : ''}
                 </Text>
               </View>
@@ -175,15 +185,17 @@ export default function MealEditorScreen({ navigation }: Props) {
                 }
                 onDecrement={() => stepDraftItem(i, -Servings.STEP)}
                 onIncrement={() => stepDraftItem(i, Servings.STEP)}
-                decrementLabel={`Less ${item.name}`}
-                incrementLabel={`More ${item.name}`}
+                decrementLabel={t('food.mealEditor.less', { name: item.name })}
+                incrementLabel={t('food.mealEditor.more', { name: item.name })}
                 valueMinWidth={32}
                 compact
               />
               <Pressable
                 onPress={() => removeDraftItem(i)}
                 hitSlop={10}
-                accessibilityLabel={`Remove ${item.name}`}
+                accessibilityLabel={t('food.mealEditor.remove', {
+                  name: item.name,
+                })}
               >
                 <Text style={s.remove}>✕</Text>
               </Pressable>
@@ -198,14 +210,16 @@ export default function MealEditorScreen({ navigation }: Props) {
             <Icon name='plus' size={15} color={colors.coral} />
             <Text style={[s.name, { color: colors.coral }]}>
               {atLimit
-                ? `Up to ${SavedMealLimits.MAX_ITEMS} foods`
-                : 'Add food'}
+                ? t('food.mealEditor.upToFoods', {
+                    maxItems: SavedMealLimits.MAX_ITEMS,
+                  })
+                : t('food.mealEditor.addFood')}
             </Text>
           </Pressable>
         </Group>
 
         <Pressable style={s.bigBtn} onPress={save}>
-          <Text style={s.bigBtnText}>Save meal</Text>
+          <Text style={s.bigBtnText}>{t('food.mealEditor.saveMeal')}</Text>
         </Pressable>
       </ScrollView>
     </View>

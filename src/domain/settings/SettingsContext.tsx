@@ -25,6 +25,7 @@ import { clampMovementGoal } from './models/movementGoal';
 import { Aim } from './models/aim';
 import { JourneyView } from './models/journeyView';
 import { loadOnboarding, Onboarding } from './models/onboarding';
+import { t } from '@shared/i18n/i18n';
 
 type SettingsContextValue = {
   settings: AppSettings;
@@ -194,7 +195,7 @@ export function SettingsProvider({
       setSettings(next);
       repo.save(next).catch((e) => {
         console.warn('Could not save settings', e);
-        toast.show("Couldn't save your settings — they may not stick.");
+        toast.show(t('domain.settingsContext.couldntSaveYourSettings'));
       });
     },
     [repo, toast],

@@ -16,6 +16,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { TernLogo } from '@shared/components/TernLogo/TernLogo';
 import { useBackGesture } from '../hooks/useBackGesture';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * Shared frame for every auth screen: a back button, logo, title, subtitle, then the form.
@@ -27,7 +28,7 @@ export function AuthLayout({
   subtitle,
   showMark,
   onBack,
-  backLabel = 'Back',
+  backLabel = t('shared.action.back'),
   children,
 }: {
   title: string;

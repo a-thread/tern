@@ -1,10 +1,11 @@
-import { Meals } from '../../domain/food/models/meals';
+import { Meals, mealWord } from '../../domain/food/models/meals';
 import type { FoodEntry, Meal } from '../../domain/food/models/foodEntry';
 import { Frequency } from '@shared/models/frequency';
 import {
   isLoggedToday,
   type WeightEntry,
 } from '../../domain/weight/models/weightEntry';
+import { t } from '@shared/i18n/i18n';
 
 export type LeftToDoItem =
   | { kind: 'meal'; meal: Meal; title: string; sub: string }
@@ -75,10 +76,13 @@ export function leftToDo(
     items.push({
       kind: 'meal',
       meal: missing[0],
-      title: `Log ${missing[0]}`,
+      title: t('today.leftToDo.log', { meal: mealWord(missing[0]) }),
       sub: anyLogged
-        ? `${covered} of ${Meals.CORE.length} meals logged`
-        : 'No meals logged yet',
+        ? t('today.leftToDo.ofMealsLogged', {
+            covered,
+            meals: Meals.CORE.length,
+          })
+        : t('today.leftToDo.noMealsLoggedYet'),
     });
   }
 

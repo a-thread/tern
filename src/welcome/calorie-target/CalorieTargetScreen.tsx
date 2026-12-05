@@ -15,6 +15,7 @@ import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
+import { t } from '@shared/i18n/i18n';
 
 const AIMS = Object.values(Aim);
 
@@ -27,23 +28,23 @@ export default function CalorieTargetScreen() {
   return (
     <WizardStep
       step={Step.CalorieTarget}
-      title='Your daily calorie target'
-      body='A starting point. You can change it any time.'
+      title={t('welcome.calorieTarget.yourDailyCalorieTarget')}
+      body={t('welcome.calorieTarget.aStartingPointYou')}
     >
       <CalorieTargetPicker />
 
-      <GroupLabel>Show it</GroupLabel>
+      <GroupLabel>{t('welcome.calorieTarget.showIt')}</GroupLabel>
       <Group>
         <ToggleRow
-          title='Show intake bars'
-          sub='Calories against a soft zone on Food and Today'
+          title={t('welcome.calorieTarget.showIntakeBars')}
+          sub={t('welcome.calorieTarget.caloriesAgainstASoft')}
           on={settings.showIntakeBars}
           onToggle={(v) => updateSettings({ showIntakeBars: v })}
         />
         {adaptive.available ? (
           <ToggleRow
-            title='Adapt my target'
-            sub='Learns how much energy you use from your log and weight trend'
+            title={t('welcome.calorieTarget.adaptMyTarget')}
+            sub={t('welcome.calorieTarget.learnsHowMuchEnergy')}
             on={settings.adaptTarget}
             onToggle={(v) => updateSettings({ adaptTarget: v })}
           />
@@ -52,7 +53,7 @@ export default function CalorieTargetScreen() {
 
       {adaptive.on ? (
         <>
-          <Text style={s.label}>Aiming to</Text>
+          <Text style={s.label}>{t('welcome.calorieTarget.aimingTo')}</Text>
           <SegmentedControl
             options={AIMS}
             value={settings.aim}

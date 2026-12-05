@@ -1,75 +1,131 @@
+import { t } from '@shared/i18n/i18n';
+
 /** Several per slot so the words vary day to day (`variantFor` rotates them). */
 export type ReminderText = { title: string; body: string };
 
 export const LUNCH_MESSAGES: readonly ReminderText[] = [
-  { title: 'Lunch', body: 'Whenever you’re ready, log what you had.' },
-  { title: 'Lunch time', body: 'Had something to eat? You can add it here.' },
-  { title: 'Lunch', body: 'What did lunch look like today?' },
   {
-    title: 'Lunch',
-    body: 'Take your time. Add lunch whenever it feels right.',
+    title: t('domain.mealMessages.lunch'),
+    body: t('domain.mealMessages.wheneverYoureReadyLog'),
   },
-  { title: 'Midday', body: 'A little note about lunch, if you’d like.' },
-  { title: 'Lunch break', body: 'Enjoy your lunch. You can add it afterward.' },
-  { title: 'Noon-ish', body: 'What’s on the plate today?' },
-  { title: 'Lunch', body: 'If you’ve eaten, there’s a spot for it here.' },
+  {
+    title: t('domain.mealMessages.lunchTime'),
+    body: t('domain.mealMessages.hadSomethingToEat'),
+  },
+  {
+    title: t('domain.mealMessages.lunch'),
+    body: t('domain.mealMessages.whatDidLunchLook'),
+  },
+  {
+    title: t('domain.mealMessages.lunch'),
+    body: t('domain.mealMessages.takeYourTimeAdd'),
+  },
+  {
+    title: t('domain.mealMessages.midday'),
+    body: t('domain.mealMessages.aLittleNoteAbout'),
+  },
+  {
+    title: t('domain.mealMessages.lunchBreak'),
+    body: t('domain.mealMessages.enjoyYourLunchYou'),
+  },
+  {
+    title: t('domain.mealMessages.noonIsh'),
+    body: t('domain.mealMessages.whatsOnThePlate'),
+  },
+  {
+    title: t('domain.mealMessages.lunch'),
+    body: t('domain.mealMessages.ifYouveEatenTheres'),
+  },
 ];
 
 export const DINNER_MESSAGES: readonly ReminderText[] = [
-  { title: 'Dinner', body: 'Whenever you’re ready, add what you had.' },
-  { title: 'Dinner time', body: 'Had dinner? You can add it here.' },
-  { title: 'Dinner', body: 'What did dinner look like tonight?' },
-  { title: 'Dinner', body: 'Enjoy your meal. You can add it afterward.' },
-  { title: 'Winding down', body: 'A little note about dinner, if you’d like.' },
-  { title: 'Dinner', body: 'No rush. Add it whenever you’re ready.' },
   {
-    title: 'This evening',
-    body: 'Anything from tonight you’d like to remember?',
+    title: t('domain.mealMessages.dinner'),
+    body: t('domain.mealMessages.wheneverYoureReadyAdd'),
   },
   {
-    title: 'Supper',
-    body: 'Hope dinner was a good one. Add it when you’re ready.',
+    title: t('domain.mealMessages.dinnerTime'),
+    body: t('domain.mealMessages.hadDinnerYouCan'),
+  },
+  {
+    title: t('domain.mealMessages.dinner'),
+    body: t('domain.mealMessages.whatDidDinnerLook'),
+  },
+  {
+    title: t('domain.mealMessages.dinner'),
+    body: t('domain.mealMessages.enjoyYourMealYou'),
+  },
+  {
+    title: t('domain.mealMessages.windingDown'),
+    body: t('domain.mealMessages.aLittleNoteAbout2'),
+  },
+  {
+    title: t('domain.mealMessages.dinner'),
+    body: t('domain.mealMessages.noRushAddIt'),
+  },
+  {
+    title: t('domain.mealMessages.thisEvening'),
+    body: t('domain.mealMessages.anythingFromTonightYoud'),
+  },
+  {
+    title: t('domain.mealMessages.supper'),
+    body: t('domain.mealMessages.hopeDinnerWasA'),
   },
 ];
 
 /** For someone who doesn't track food: a kind nudge, never a "should". */
 export const EAT_MIDDAY_MESSAGES: readonly ReminderText[] = [
-  { title: 'Time to eat', body: 'A little something now, if you haven’t yet.' },
-  { title: 'Lunch', body: 'Have you had a chance to eat today?' },
-  { title: 'Midday', body: 'A good moment for a bite to eat.' },
   {
-    title: 'A gentle nudge',
-    body: 'Something to eat would be good about now.',
+    title: t('domain.mealMessages.timeToEat'),
+    body: t('domain.mealMessages.aLittleSomethingNow'),
   },
   {
-    title: 'Lunch time',
-    body: 'Take a little break and have something to eat.',
+    title: t('domain.mealMessages.lunch'),
+    body: t('domain.mealMessages.haveYouHadA'),
   },
-  { title: 'Midday', body: 'Lunch, whenever you can fit it in.' },
+  {
+    title: t('domain.mealMessages.midday'),
+    body: t('domain.mealMessages.aGoodMomentFor'),
+  },
+  {
+    title: t('domain.mealMessages.aGentleNudge'),
+    body: t('domain.mealMessages.somethingToEatWould'),
+  },
+  {
+    title: t('domain.mealMessages.lunchTime'),
+    body: t('domain.mealMessages.takeALittleBreak'),
+  },
+  {
+    title: t('domain.mealMessages.midday'),
+    body: t('domain.mealMessages.lunchWheneverYouCan'),
+  },
 ];
 
 export const EAT_EVENING_MESSAGES: readonly ReminderText[] = [
   {
-    title: 'Dinner',
-    body: 'Time for something to eat before the evening winds down.',
+    title: t('domain.mealMessages.dinner'),
+    body: t('domain.mealMessages.timeForSomethingTo'),
   },
   {
-    title: 'Before bed',
-    body: 'Have you eaten tonight? A little something now helps later.',
+    title: t('domain.mealMessages.beforeBed'),
+    body: t('domain.mealMessages.haveYouEatenTonight'),
   },
   {
-    title: 'This evening',
-    body: 'A good moment for dinner, if you haven’t had it.',
+    title: t('domain.mealMessages.thisEvening'),
+    body: t('domain.mealMessages.aGoodMomentFor2'),
   },
   {
-    title: 'A gentle nudge',
-    body: 'Something to eat now, so you’re not hungry at bedtime.',
+    title: t('domain.mealMessages.aGentleNudge'),
+    body: t('domain.mealMessages.somethingToEatNow'),
   },
   {
-    title: 'Supper',
-    body: 'Dinner, or even a snack, before the night gets late.',
+    title: t('domain.mealMessages.supper'),
+    body: t('domain.mealMessages.dinnerOrEvenA'),
   },
-  { title: 'Evening', body: 'Have something to eat while there’s still time.' },
+  {
+    title: t('domain.mealMessages.evening'),
+    body: t('domain.mealMessages.haveSomethingToEat'),
+  },
 ];
 
 /** Which message to use on a given day. Consecutive days always differ. */

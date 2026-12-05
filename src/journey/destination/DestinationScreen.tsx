@@ -27,6 +27,7 @@ import {
 import { onCurrentLap } from '../../domain/ternary/models/postcards';
 import { photoFor } from '../models/destinationPhotos';
 import { SendPostcard } from '../components/SendPostcard/SendPostcard';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Destination'>;
 
@@ -55,7 +56,7 @@ export default function DestinationScreen({ navigation, route }: Props) {
   const openCredit = (url: string) =>
     Linking.openURL(url).catch((e) => {
       console.warn('Could not open the photo page', e);
-      toast.show("Couldn't open Wikimedia Commons.");
+      toast.show(t('journey.destination.couldntOpenWikimediaCommons'));
     });
 
   return (
@@ -69,16 +70,24 @@ export default function DestinationScreen({ navigation, route }: Props) {
             resizeMode='cover'
             accessibilityIgnoresInvertColors
             accessible
-            accessibilityLabel={`Photo of ${stop.name}`}
+            accessibilityLabel={t('journey.destination.photoOf', {
+              name: stop.name,
+            })}
           />
           <Pressable
             onPress={() => openCredit(photo.url)}
             hitSlop={6}
             accessibilityRole='link'
-            accessibilityLabel={`Photo by ${photo.author}, ${photo.license}. Opens Wikimedia Commons`}
+            accessibilityLabel={t('journey.destination.photoByOpensWikimedia', {
+              author: photo.author,
+              license: photo.license,
+            })}
           >
             <Text style={s.credit} numberOfLines={1}>
-              {`Photo: ${photo.author} · ${photo.license}`}
+              {t('journey.destination.photo', {
+                author: photo.author,
+                license: photo.license,
+              })}
             </Text>
           </Pressable>
         </View>
@@ -88,16 +97,22 @@ export default function DestinationScreen({ navigation, route }: Props) {
       <Text style={popup.label}>
         {[
           stop.reachedOn
-            ? `Reached ${formatShortDate(stop.reachedOn)}`
-            : 'Reached',
-          stop.lap > 1 ? `Migration ${stop.lap}` : null,
+            ? t('journey.destination.reached', {
+                shortDate: formatShortDate(stop.reachedOn),
+              })
+            : t('journey.destination.reached2'),
+          stop.lap > 1
+            ? t('journey.destination.migration', { lap: stop.lap })
+            : null,
         ]
           .filter(Boolean)
           .join(' · ')}
       </Text>
 
       <View style={popup.section}>
-        <Text style={popup.sectionTitle}>About this stop</Text>
+        <Text style={popup.sectionTitle}>
+          {t('journey.destination.aboutThisStop')}
+        </Text>
         {stop.facts.map((fact) => (
           <Text key={fact} style={[popup.lineText, s.fact]}>
             {`• ${fact}`}

@@ -29,6 +29,7 @@ import {
   type SearchState,
 } from './useFoodSearch';
 import { FoodSource } from '@/domain/food/models/foodSource';
+import { t } from '@shared/i18n/i18n';
 
 export const FOOD_FILTERS = ['All', 'Meals', 'Recent'] as const;
 export type FoodFilter = (typeof FOOD_FILTERS)[number];
@@ -111,7 +112,7 @@ export function useFoodLookup({
   );
   const sources = [
     ...(usdaOn ? [{ label: 'USDA', ...everyday }] : []),
-    { label: 'packaged foods', ...packaged },
+    { label: t('food.useFoodLookup.packagedFoods'), ...packaged },
   ];
   const pending = sources.some((x) => x.state.status === 'loading');
   const failed = sources.filter((x) => x.state.status === 'error');

@@ -8,8 +8,10 @@ import {
   MigrationPhase,
   MigrationRoute,
 } from '../../domain/waypoints/models/migrationRoute';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
-const km = (n: number) => `${n.toLocaleString()} km`;
+const km = (n: number) => `${formatNumber(n)} km`;
 
 export default function RouteInfoScreen() {
   const toast = useToast();
@@ -19,42 +21,52 @@ export default function RouteInfoScreen() {
   const open = (url: string) =>
     Linking.openURL(url).catch((e) => {
       console.warn('Could not open the paper', e);
-      toast.show("Couldn't open the paper.");
+      toast.show(t('journey.routeInfo.couldntOpenThePaper'));
     });
 
   return (
     <PopupCard colors={gradients.journey} journeyLink={false}>
-      <Text style={popup.title}>A real tern's route</Text>
-      <Text style={popup.label}>{`${STOPS.length} stops · ${km(total)}`}</Text>
+      <Text style={popup.title}>{t('journey.routeInfo.aRealTernsRoute')}</Text>
+      <Text style={popup.label}>
+        {t('journey.routeInfo.stops', { stops: STOPS.length, km: km(total) })}
+      </Text>
 
       <View style={popup.section}>
-        <Text style={popup.sectionTitle}>Where it comes from</Text>
-        <Text style={[popup.lineText, s.line]}>
-          In 2007, scientists fitted tiny trackers to Arctic terns nesting in
-          northeast Greenland and followed them for a whole year. Your tern
-          flies the route they took.
+        <Text style={popup.sectionTitle}>
+          {t('journey.routeInfo.whereItComesFrom')}
         </Text>
         <Text style={[popup.lineText, s.line]}>
-          {`Each part of the trip is as long as the tracked birds flew it on average: ${km(PHASE_KM[MigrationPhase.South])} south, ${km(PHASE_KM[MigrationPhase.Winter])} along the Antarctic ice through the southern summer, and ${km(PHASE_KM[MigrationPhase.North])} home.`}
+          {t('journey.routeInfo.in2007ScientistsFitted')}
         </Text>
         <Text style={[popup.lineText, s.line]}>
-          {`Each waypoint carries your tern ${KM_PER_WAYPOINT} km, so a typical day of showing up gets round in about a year, as the bird does.`}
+          {t('journey.routeInfo.eachPartOfThe', {
+            km: km(PHASE_KM[MigrationPhase.South]),
+            km2: km(PHASE_KM[MigrationPhase.Winter]),
+            km3: km(PHASE_KM[MigrationPhase.North]),
+          })}
         </Text>
         <Text style={[popup.lineText, s.line]}>
-          The stops are real places on or beside the tracked routes. The terns
-          fly past most of them without landing.
+          {t('journey.routeInfo.eachWaypointCarriesYour', {
+            kmPerWaypoint: KM_PER_WAYPOINT,
+          })}
+        </Text>
+        <Text style={[popup.lineText, s.line]}>
+          {t('journey.routeInfo.theStopsAreReal')}
         </Text>
       </View>
 
       <View style={popup.section}>
-        <Text style={popup.sectionTitle}>Sources</Text>
+        <Text style={popup.sectionTitle}>{t('journey.routeInfo.sources')}</Text>
         {SOURCES.map((source) => (
           <Pressable
             key={source.url}
             onPress={() => open(source.url)}
             hitSlop={6}
             accessibilityRole='link'
-            accessibilityLabel={`${source.cite}: ${source.title}. Opens the paper`}
+            accessibilityLabel={t('journey.routeInfo.opensThePaper', {
+              cite: source.cite,
+              title: source.title,
+            })}
           >
             <Text style={[popup.lineText, s.line]}>
               <Text style={s.cite}>{source.cite}</Text>

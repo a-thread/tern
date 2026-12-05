@@ -8,14 +8,15 @@ import { useAuth } from '@/domain/auth/AuthContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { useWizard } from '../hooks/useWizard';
 import { WizardStep as Step } from '../models/wizardSteps';
+import { t } from '@shared/i18n/i18n';
 
 const WHAT_AN_ACCOUNT_DOES = [
   {
     icon: 'cloud-check-outline',
-    text: 'Synced and backed up, so a lost phone loses nothing',
+    text: t('welcome.account.syncedAndBackedUp'),
   },
-  { icon: 'cellphone-link', text: 'The same Tern on more than one phone' },
-  { icon: 'lock-outline', text: 'Yours: no ads, and nothing sold' },
+  { icon: 'cellphone-link', text: t('welcome.account.theSameTernOn') },
+  { icon: 'lock-outline', text: t('welcome.account.yoursNoAdsAnd') },
 ] as const;
 
 /** Shown once: "Keep on this phone" or having an account settles it. */
@@ -28,21 +29,24 @@ export default function AccountScreen() {
   return (
     <WizardStep
       step={Step.Account}
-      title='Keep your data safe'
-      body='You can use Tern without an account. Create one with Tern Plus to back up your data and use Tern on other phones.'
+      title={t('welcome.account.keepYourDataSafe')}
+      body={t('welcome.account.youCanUseTern')}
       // These open over the wizard and leave it here, so backing out comes back to this screen.
       primary={{
-        label: 'Create an account',
+        label: t('welcome.account.createAnAccount'),
         onPress: () => auth?.openSignIn({ toSignUp: true }),
       }}
       secondary={{
-        label: 'I already have an account',
+        label: t('welcome.account.iAlreadyHaveAn'),
         onPress: () => auth?.openSignIn(),
       }}
       // Either way out settles the question, so it isn't asked again.
-      skip={{ label: 'Skip', onPress: () => wizard.answerAccount() }}
+      skip={{
+        label: t('welcome.account.skip'),
+        onPress: () => wizard.answerAccount(),
+      }}
       tertiary={{
-        label: 'Keep on this phone',
+        label: t('welcome.account.keepOnThisPhone'),
         onPress: () => wizard.answerAccount(),
       }}
     >

@@ -38,6 +38,7 @@ import {
   MovementSource,
   isFromHealthApp,
 } from '../../domain/movement/models/movementEntry';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<MovementStackParamList, 'Exercises'>;
 
@@ -55,10 +56,10 @@ export default function ExercisesScreen({ navigation, route }: Props) {
   const canLog = isLoggableDay(day, today);
   const title =
     day === today
-      ? 'Log movement'
+      ? t('movement.exercises.logMovement')
       : day === addDays(today, -1)
-        ? "Yesterday's movement"
-        : 'Movement';
+        ? t('movement.exercises.yesterdaysMovement')
+        : t('movement.exercises.movement');
   const list = searchActivities(query);
 
   return (
@@ -67,7 +68,7 @@ export default function ExercisesScreen({ navigation, route }: Props) {
     >
       <SheetNav
         title={title}
-        leftLabel='Done'
+        leftLabel={t('shared.action.done')}
         onLeftPress={() => navigation.getParent()?.goBack()}
       />
 
@@ -80,7 +81,7 @@ export default function ExercisesScreen({ navigation, route }: Props) {
       >
         {logged.length ? (
           <>
-            <GroupLabel>Logged</GroupLabel>
+            <GroupLabel>{t('movement.exercises.logged')}</GroupLabel>
             <Group>
               {logged.map((e) => (
                 <Row
@@ -88,9 +89,13 @@ export default function ExercisesScreen({ navigation, route }: Props) {
                   icon={<ActivityGlyph activity={e.activity} />}
                   title={ACTIVITY_INFO[e.activity].label}
                   sub={[
-                    e.steps ? formatSteps(e.steps) : `${e.minutes} min`,
+                    e.steps
+                      ? formatSteps(e.steps)
+                      : t('movement.exercises.min', { minutes: e.minutes }),
                     e.effort
-                      ? `${EFFORT_LABEL[e.effort].toLowerCase()} intensity`
+                      ? t('movement.exercises.intensity', {
+                          effort: EFFORT_LABEL[e.effort].toLowerCase(),
+                        })
                       : null,
                     e.distanceM ? formatDistance(e.distanceM, units) : null,
                     isFromHealthApp(e.source) ? healthAppName() : null,
@@ -114,9 +119,13 @@ export default function ExercisesScreen({ navigation, route }: Props) {
                         onPress={() => remove(e.id)}
                         hitSlop={8}
                         accessibilityRole='button'
-                        accessibilityLabel={`Remove ${ACTIVITY_INFO[e.activity].label}`}
+                        accessibilityLabel={t('movement.exercises.remove', {
+                          label: ACTIVITY_INFO[e.activity].label,
+                        })}
                       >
-                        <Text style={s.remove}>Remove</Text>
+                        <Text style={s.remove}>
+                          {t('shared.action.remove')}
+                        </Text>
                       </Pressable>
                     ) : undefined
                   }
@@ -133,13 +142,13 @@ export default function ExercisesScreen({ navigation, route }: Props) {
               <TextInput
                 value={query}
                 onChangeText={setQuery}
-                placeholder='Search exercises'
+                placeholder={t('movement.exercises.searchExercises')}
                 placeholderTextColor={colors.ink3}
                 style={s.input}
               />
             </View>
 
-            <GroupLabel>Exercise</GroupLabel>
+            <GroupLabel>{t('movement.exercises.exercise')}</GroupLabel>
             {list.length ? (
               <Group>
                 {list.map((a) => (
@@ -158,15 +167,18 @@ export default function ExercisesScreen({ navigation, route }: Props) {
                 ))}
               </Group>
             ) : (
-              <FootNote>{`Nothing matches "${query.trim()}". Try "Other".`}</FootNote>
+              <FootNote>
+                {t('movement.exercises.nothingMatchesTryOther', {
+                  trim: query.trim(),
+                })}
+              </FootNote>
             )}
             <FootNote>
-              Walking, running, hiking and stairs are already in your steps, so
-              they're logged but don't add to a goal day.
+              {t('movement.exercises.walkingRunningHikingAnd')}
             </FootNote>
           </>
         ) : (
-          <FootNote>Movement can be logged for today and yesterday.</FootNote>
+          <FootNote>{t('movement.exercises.movementCanBeLogged')}</FootNote>
         )}
       </ScrollView>
     </View>

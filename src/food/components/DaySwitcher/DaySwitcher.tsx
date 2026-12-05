@@ -6,6 +6,7 @@ import { Icon } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { formatLongDate } from '@shared/utils/date';
 import { dayRange } from './utils/dayRange';
+import { t } from '@shared/i18n/i18n';
 
 /** Moves the same viewed day as Today's week strip. */
 export function DaySwitcher() {
@@ -17,13 +18,13 @@ export function DaySwitcher() {
     <View style={s.row}>
       <Arrow
         name='chevron-left'
-        label='Previous day'
+        label={t('food.daySwitcher.previousDay')}
         onPress={prev ? () => setDay(prev) : undefined}
       />
       <Text style={s.date}>{formatLongDate(day)}</Text>
       <Arrow
         name='chevron-right'
-        label='Next day'
+        label={t('food.daySwitcher.nextDay')}
         onPress={next ? () => setDay(next) : undefined}
       />
     </View>

@@ -33,7 +33,7 @@ export function DayStateLegend({
           key={state}
           color={dayStyle[state].backgroundColor}
           border={dayStyle[state].borderColor}
-          label={DayStateLook.LABEL[state]}
+          label={DayStateLook.label(state)}
         />
       ))}
       {children}

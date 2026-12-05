@@ -11,6 +11,7 @@ import {
   syncStreakAlerts,
   SyncResult,
 } from './domain/settings/reminders';
+import { t } from '@shared/i18n/i18n';
 
 /** Syncs scheduled reminders with settings. */
 export function RemindersSync() {
@@ -105,9 +106,7 @@ export function RemindersSync() {
     )
       .then((result) => {
         if (result === SyncResult.Denied && anyOn && !firstRun) {
-          toast.show(
-            'Notifications are off for Tern — turn them on in system settings.',
-          );
+          toast.show(t('app.remindersSync.notificationsAreOffFor'));
         }
       })
       .catch((e) => console.warn('Could not schedule reminders', e));

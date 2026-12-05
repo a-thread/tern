@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
+import { t } from '@shared/i18n/i18n';
 
 /** Leaving the ternary, set apart in red since it can't be undone. */
 export function LeaveRow({
@@ -24,18 +25,20 @@ export function LeaveRow({
       onPress={onPress}
       accessibilityRole='button'
       accessibilityHint={
-        alone ? 'Deletes the ternary, since you’re its only member' : undefined
+        alone ? t('journey.leaveRow.deletesTheTernarySince') : undefined
       }
     >
       <Icon name='exit-run' size={20} color={colors.danger} />
       <View style={s.words}>
         <Text style={s.title}>
-          {alone ? `Leave and delete ${name}` : `Leave ${name}`}
+          {alone
+            ? t('journey.leaveRow.leaveAndDelete', { name })
+            : t('journey.leaveRow.leave', { name })}
         </Text>
         <Text style={s.sub}>
           {alone
-            ? 'You’re the only one in it. You keep your waypoints.'
-            : 'You keep every waypoint you’ve earned'}
+            ? t('journey.leaveRow.youreTheOnlyOne')
+            : t('journey.leaveRow.youKeepEveryWaypoint')}
         </Text>
       </View>
     </Pressable>

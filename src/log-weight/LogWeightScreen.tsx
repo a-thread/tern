@@ -24,6 +24,8 @@ import { isLoggedOn } from '../domain/weight/models/weightEntry';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { atTimeOn, dayWord } from '@shared/utils/date';
 import { Units } from '@shared/utils/units';
+import { t } from '@shared/i18n/i18n';
+import { formatDecimal } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'LogWeight'>;
 
@@ -134,10 +136,14 @@ export default function LogWeightScreen({ navigation }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title={todaysEntry ? 'Edit weight' : 'Log weight'}
-        leftLabel='Cancel'
+        title={
+          todaysEntry
+            ? t('logWeight.logWeight.editWeight')
+            : t('logWeight.logWeight.logWeight')
+        }
+        leftLabel={t('shared.action.cancel')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel='Save'
+        rightLabel={t('shared.action.save')}
         onRightPress={save}
         rightDisabled={!canSave}
       />
@@ -163,7 +169,7 @@ export default function LogWeightScreen({ navigation }: Props) {
             keyboardType='decimal-pad'
             selectTextOnFocus
             maxLength={6}
-            accessibilityLabel='Weight'
+            accessibilityLabel={t('logWeight.logWeight.weight')}
           />
           <Text style={s.unit}>{weightLabel}</Text>
         </View>
@@ -174,7 +180,9 @@ export default function LogWeightScreen({ navigation }: Props) {
               <View key={i} style={s.tickCol}>
                 <View style={[s.tickLine, t.major && s.tickLineMajor]} />
                 {t.major ? (
-                  <Text style={s.tickLabel}>{t.v.toFixed(1)}</Text>
+                  <Text style={s.tickLabel}>
+                    {formatDecimal(t.v.toFixed(1))}
+                  </Text>
                 ) : null}
               </View>
             ))}
@@ -192,7 +200,17 @@ export default function LogWeightScreen({ navigation }: Props) {
               }}
               style={s.stepBtn}
               accessibilityRole='button'
-              accessibilityLabel={`${d > 0 ? 'Add' : 'Subtract'} ${Math.abs(d)} ${weightLabel}`}
+              accessibilityLabel={
+                d > 0
+                  ? t('logWeight.logWeight.add', {
+                      amount: Math.abs(d),
+                      weightLabel,
+                    })
+                  : t('logWeight.logWeight.subtract', {
+                      amount: Math.abs(d),
+                      weightLabel,
+                    })
+              }
             >
               <Text style={s.stepText}>
                 {d > 0 ? '+' : '−'}
@@ -202,10 +220,7 @@ export default function LogWeightScreen({ navigation }: Props) {
           ))}
         </View>
 
-        <Text style={s.hint}>
-          Day-to-day changes are mostly water. Tern shows a smoothed trend
-          instead.
-        </Text>
+        <Text style={s.hint}>{t('logWeight.logWeight.dayToDayChanges')}</Text>
 
         {!todaysEntry ? (
           <Pressable
@@ -213,35 +228,43 @@ export default function LogWeightScreen({ navigation }: Props) {
             style={s.skip}
             hitSlop={8}
             accessibilityRole='button'
-            accessibilityLabel={`Skip weighing in ${dayWord(day, today).toLowerCase()}`}
+            accessibilityLabel={t('logWeight.logWeight.skipWeighingIn', {
+              dayWord: dayWord(day, today).toLowerCase(),
+            })}
           >
-            <Text style={s.skipText}>{`Skip ${dayWord(day, today)}`}</Text>
+            <Text style={s.skipText}>
+              {t('logWeight.logWeight.skip', { dayWord: dayWord(day, today) })}
+            </Text>
           </Pressable>
         ) : null}
 
         {weekAvgLb !== null ? (
           <>
-            <GroupLabel>This week</GroupLabel>
+            <GroupLabel>{t('logWeight.logWeight.thisWeek')}</GroupLabel>
             <View style={s.weekCard}>
               <View style={s.weekTop}>
                 <Text style={s.weekVal}>{formatWeight(weekAvgLb)}</Text>
-                <Text style={s.weekSub}>7-day average</Text>
+                <Text style={s.weekSub}>
+                  {t('logWeight.logWeight.n7DayAverage')}
+                </Text>
               </View>
               <WeightTrend trend={week} spread={0.5} height={44} />
             </View>
           </>
         ) : null}
 
-        <GroupLabel>Details</GroupLabel>
+        <GroupLabel>{t('logWeight.logWeight.details')}</GroupLabel>
         <Group>
           <View style={s.row}>
-            <Text style={s.rowTitle}>Date</Text>
+            <Text style={s.rowTitle}>{t('logWeight.logWeight.date')}</Text>
             <Text style={s.rowSub}>{dayWord(day, today)}</Text>
           </View>
           <View style={s.row}>
-            <Text style={s.rowTitle}>Units</Text>
+            <Text style={s.rowTitle}>{t('logWeight.logWeight.units')}</Text>
             <Text style={s.rowSub}>
-              {units === Units.Imperial ? 'Pounds' : 'Kilograms'}
+              {units === Units.Imperial
+                ? t('logWeight.logWeight.pounds')
+                : t('logWeight.logWeight.kilograms')}
             </Text>
           </View>
         </Group>

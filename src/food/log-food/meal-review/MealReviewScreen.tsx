@@ -18,6 +18,7 @@ import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import ItemRow from '../../components/ItemRow/ItemRow';
 import { ListNote } from '../components/ListNote/ListNote';
 import type { LogFoodStackParamList } from '../navigation';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealReview'>;
 
@@ -42,10 +43,10 @@ export default function MealReviewScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='Review'
-        leftLabel='Back'
+        title={t('food.mealReview.review')}
+        leftLabel={t('shared.action.back')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel='Done'
+        rightLabel={t('shared.action.done')}
         onRightPress={() => navigation.getParent()?.goBack()}
       />
 
@@ -58,23 +59,30 @@ export default function MealReviewScreen({ navigation, route }: Props) {
         <View style={s.head}>
           <Text style={s.name}>{label}</Text>
           <Text style={s.sub}>
-            {entries.length} {entries.length === 1 ? 'food' : 'foods'}
-            {showCalories ? ` · ${Math.round(totals.calories)} cal` : ''}
+            {t('food.mealReview.foods', { count: entries.length })}
+            {showCalories
+              ? t('food.mealReview.cal', {
+                  calories: Math.round(totals.calories),
+                })
+              : ''}
           </Text>
         </View>
 
         {entries.length && showMacros ? (
           <View style={s.macros}>
-            <Macro value={totals.protein} label='protein' />
-            <Macro value={totals.carbs} label='carbs' />
-            <Macro value={totals.fat} label='fat' />
+            <Macro
+              value={totals.protein}
+              label={t('food.mealReview.protein')}
+            />
+            <Macro value={totals.carbs} label={t('food.mealReview.carbs')} />
+            <Macro value={totals.fat} label={t('food.mealReview.fat')} />
           </View>
         ) : null}
 
         <GroupLabel>
           {entries.length
-            ? `In ${label.toLowerCase()} · tap a food to change it, swipe to remove`
-            : `In ${label.toLowerCase()}`}
+            ? t('food.mealReview.inTapAFood', { label: label.toLowerCase() })
+            : t('food.mealReview.in', { label: label.toLowerCase() })}
         </GroupLabel>
         {entries.length ? (
           <Group>
@@ -93,11 +101,13 @@ export default function MealReviewScreen({ navigation, route }: Props) {
             ))}
           </Group>
         ) : (
-          <ListNote>{`Nothing in ${label.toLowerCase()} yet.`}</ListNote>
+          <ListNote>
+            {t('food.mealReview.nothingInYet', { label: label.toLowerCase() })}
+          </ListNote>
         )}
 
         <Pressable style={s.bigBtn} onPress={() => navigation.goBack()}>
-          <Text style={s.bigBtnText}>Add more food</Text>
+          <Text style={s.bigBtnText}>{t('food.mealReview.addMoreFood')}</Text>
         </Pressable>
         {entries.length ? (
           <Pressable
@@ -105,7 +115,7 @@ export default function MealReviewScreen({ navigation, route }: Props) {
             hitSlop={8}
             style={s.link}
           >
-            <Text style={s.linkText}>Save as meal</Text>
+            <Text style={s.linkText}>{t('food.mealReview.saveAsMeal')}</Text>
           </Pressable>
         ) : null}
       </ScrollView>

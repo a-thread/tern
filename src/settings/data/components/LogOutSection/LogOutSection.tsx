@@ -7,6 +7,7 @@ import { useAuth } from '@/domain/auth/AuthContext';
 import { useToast } from '@shared/state/ToastContext';
 import { confirm } from '@shared/utils/confirm';
 import { useSync } from '@/domain/sync/SyncContext';
+import { t } from '@shared/i18n/i18n';
 
 export function LogOutSection() {
   const s = useStyles();
@@ -21,7 +22,7 @@ export function LogOutSection() {
       await auth.signOut();
     } catch (e) {
       console.warn('Could not log out', e);
-      toast.show("Couldn't log out — please try again.");
+      toast.show(t('settings.logOutSection.couldntLogOutPlease'));
       setBusy(false);
     }
   };
@@ -36,9 +37,11 @@ export function LogOutSection() {
       if (waiting > 0) {
         setBusy(false);
         confirm({
-          title: 'Not everything has synced',
-          message: `${waiting} ${waiting === 1 ? 'change hasn’t' : 'changes haven’t'} reached your account yet. They stay on this phone and sync when you log back in.`,
-          action: 'Log out',
+          title: t('settings.logOutSection.notEverythingHasSynced'),
+          message: t('settings.logOutSection.changesHaventReachedYour', {
+            count: waiting,
+          }),
+          action: t('settings.logOutSection.logOut'),
           destructive: false,
           onConfirm: () => {
             setBusy(true);
@@ -53,7 +56,7 @@ export function LogOutSection() {
 
   return (
     <>
-      <GroupLabel>Account</GroupLabel>
+      <GroupLabel>{t('settings.logOutSection.account')}</GroupLabel>
       <Group>
         <Pressable
           style={s.row}
@@ -62,9 +65,10 @@ export function LogOutSection() {
           accessibilityRole='button'
         >
           <View style={{ flex: 1 }}>
-            <Text style={s.title}>Log out</Text>
+            <Text style={s.title}>{t('settings.logOutSection.logOut')}</Text>
             <Text style={s.sub}>
-              {auth.session.user.email ?? 'End this session on this phone'}
+              {auth.session.user.email ??
+                t('settings.logOutSection.endThisSessionOn')}
             </Text>
           </View>
         </Pressable>

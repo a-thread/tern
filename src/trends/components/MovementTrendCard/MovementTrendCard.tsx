@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Text } from 'react-native';
 
 import { space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { useTheme } from '@shared/theme/useTheme';
 import { TrendCard, TrendFigure } from '../TrendCard';
 import { StepBars } from '../StepBars';
@@ -61,19 +62,30 @@ export function MovementTrendCard({
   const distanceM = entries.reduce((s, e) => s + (e.distanceM ?? 0), 0);
   const extras = [
     share,
-    distanceM > 0 ? `${formatDistance(distanceM, units)} in all` : null,
+    distanceM > 0
+      ? t('trends.movement.distanceInAll', {
+          distance: formatDistance(distanceM, units),
+        })
+      : null,
   ]
     .filter(Boolean)
     .join(' · ');
 
   return (
-    <TrendCard title='Active minutes'>
+    <TrendCard title={t('trends.movement.title')}>
       <TrendFigure
-        value={average === null ? '—' : `${average} min`}
+        value={
+          average === null
+            ? '—'
+            : t('trends.movement.minutes', { minutes: average })
+        }
         sub={
           average === null
-            ? 'no movement logged yet'
-            : `a day on average ${TrendRanges.LABEL[range]} · goal day at ${settings.movementGoalMinutes} min`
+            ? t('trends.movement.none')
+            : t('trends.movement.average', {
+                range: TrendRanges.inWords(range),
+                goal: settings.movementGoalMinutes,
+              })
         }
       />
       {/* Nothing logged: the line above says so, without an empty chart under it. */}
@@ -87,7 +99,14 @@ export function MovementTrendCard({
           }
           showLegend={false}
           showLabels={range !== TrendRange.Month}
-          formatValue={(bar) => `${bar.value} min${bar.week ? ' in all' : ''}`}
+          formatValue={(bar) =>
+            t(
+              bar.week
+                ? 'trends.movement.minutesInAll'
+                : 'trends.movement.minutes',
+              { minutes: bar.value },
+            )
+          }
         />
       )}
       {extras ? (

@@ -8,6 +8,7 @@ import { useTernary } from '@/domain/ternary/TernaryContext';
 import { fishable } from '@/domain/ternary/models/ternary';
 import { useInvite } from '../../hooks/useInvite';
 import { ButtonTone, TernaryButton } from '../TernaryButton/TernaryButton';
+import { t } from '@shared/i18n/i18n';
 
 /** While nobody else has joined: your code, and a button to send it to friends. */
 export function InviteCard() {
@@ -17,20 +18,22 @@ export function InviteCard() {
   if (!ternary || fishable(ternary.members).length) return null;
   return (
     <>
-      <GroupLabel>Invite your friends</GroupLabel>
+      <GroupLabel>{t('journey.inviteCard.inviteYourFriends')}</GroupLabel>
       <Card>
         <Text style={s.lead}>
-          {`It’s just you in ${ternary.name} so far. Send friends your code and they can join from Journey.`}
+          {t('journey.inviteCard.itsJustYouIn', { name: ternary.name })}
         </Text>
         <Text
           style={s.code}
-          accessibilityLabel={`Invite code ${ternary.inviteCode.split('').join(' ')}`}
+          accessibilityLabel={t('journey.inviteCard.inviteCode', {
+            split: ternary.inviteCode.split('').join(' '),
+          })}
           selectable
         >
           {ternary.inviteCode}
         </Text>
         <TernaryButton
-          label='Share invite'
+          label={t('journey.inviteCard.shareInvite')}
           tone={ButtonTone.Aurora}
           onPress={invite}
         />

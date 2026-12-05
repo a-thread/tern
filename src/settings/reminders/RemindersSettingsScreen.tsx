@@ -11,6 +11,7 @@ import { WeightReminderRows } from '../components/WeightReminderRows';
 import { WaterReminderRows } from '../components/WaterReminderRows';
 import { MoodReminderRows } from '../components/MoodReminderRows';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 type Section = keyof Pick<
   SettingsStackParamList,
@@ -24,58 +25,54 @@ export default function RemindersSettingsScreen() {
 
   const off = (what: string, section: Section) => (
     <Row
-      title={`${what} isn't tracked`}
-      sub='Turn it on to set this reminder'
+      title={t('settings.remindersSettings.isntTracked', { what })}
+      sub={t('settings.remindersSettings.turnItOnTo')}
       chevron
       onPress={() => navigation.navigate(section)}
     />
   );
 
   return (
-    <SettingsPage title='Reminders'>
-      <GroupLabel>Streak</GroupLabel>
+    <SettingsPage title={t('settings.remindersSettings.reminders')}>
+      <GroupLabel>{t('settings.remindersSettings.streak')}</GroupLabel>
       <Group>
         <StreakReminderRows />
       </Group>
 
-      <GroupLabel>Meals</GroupLabel>
+      <GroupLabel>{t('settings.remindersSettings.meals')}</GroupLabel>
       <Group>
         {/* Without food tracking there's nothing to log, but a reminder to eat still helps. */}
         {settings.trackFood ? <MealReminderRows /> : <EatReminderRows />}
       </Group>
 
-      <GroupLabel>Weigh-in</GroupLabel>
+      <GroupLabel>{t('settings.remindersSettings.weighIn')}</GroupLabel>
       <Group>
         {settings.trackWeight ? (
           <WeightReminderRows />
         ) : (
-          off('Weight', 'WeightSettings')
+          off(t('settings.remindersSettings.weight'), 'WeightSettings')
         )}
       </Group>
 
-      <GroupLabel>Water</GroupLabel>
+      <GroupLabel>{t('settings.remindersSettings.water')}</GroupLabel>
       <Group>
         {settings.trackWater ? (
           <WaterReminderRows />
         ) : (
-          off('Water', 'WaterSettings')
+          off(t('settings.remindersSettings.water'), 'WaterSettings')
         )}
       </Group>
 
-      <GroupLabel>Mood check-in</GroupLabel>
+      <GroupLabel>{t('settings.remindersSettings.moodCheckIn')}</GroupLabel>
       <Group>
         {settings.trackMood ? (
           <MoodReminderRows />
         ) : (
-          off('Mood and stress', 'MoodSettings')
+          off(t('settings.remindersSettings.moodAndStress'), 'MoodSettings')
         )}
       </Group>
 
-      <FootNote>
-        A reminder stays quiet once you've already done what it's for today,
-        like logging every meal, weighing in, reaching your water goal, checking
-        in or taking a medication.
-      </FootNote>
+      <FootNote>{t('settings.remindersSettings.aReminderStaysQuiet')}</FootNote>
     </SettingsPage>
   );
 }

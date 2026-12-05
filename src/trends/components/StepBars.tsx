@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { ChartTip } from '@shared/components/ChartTip/ChartTip';
 import { useChartSelection } from '@shared/hooks/useChartSelection';
@@ -60,7 +61,9 @@ export function StepBars({
   const extraKeys = (
     <>
       {goalPct !== null ? <GoalKey /> : null}
-      {anyNoted ? <LegendDot color={colors.driftwood} label='note' /> : null}
+      {anyNoted ? (
+        <LegendDot color={colors.driftwood} label={t('trends.legend.note')} />
+      ) : null}
     </>
   );
   return (
@@ -212,7 +215,7 @@ function GoalKey() {
   return (
     <View style={cs.goalKey}>
       <View style={cs.goalKeyLine} />
-      <Text style={cs.goalKeyText}>goal</Text>
+      <Text style={cs.goalKeyText}>{t('trends.legend.goal')}</Text>
     </View>
   );
 }

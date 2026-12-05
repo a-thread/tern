@@ -25,6 +25,7 @@ import {
   MovementLimits,
   MovementMeasure,
 } from '../../domain/movement/models/movementEntry';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<MovementStackParamList, 'ExerciseDetail'>;
 
@@ -37,15 +38,15 @@ const DISTANCE_STEP = 0.1;
 const GUIDE: { effort: Effort; text: string }[] = [
   {
     effort: Effort.Easy,
-    text: 'Breathing stays easy and you could hold a full conversation.',
+    text: t('movement.exerciseDetail.breathingStaysEasyAnd'),
   },
   {
     effort: Effort.Moderate,
-    text: 'Breathing picks up, and talking takes some effort.',
+    text: t('movement.exerciseDetail.breathingPicksUpAnd'),
   },
   {
     effort: Effort.Hard,
-    text: "Breathing hard: a few words at a time is all you've got.",
+    text: t('movement.exerciseDetail.breathingHardAFew'),
   },
 ];
 
@@ -110,8 +111,8 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Exercise'
-        backLabel='Exercises'
+        title={t('movement.exerciseDetail.exercise')}
+        backLabel={t('movement.exerciseDetail.exercises')}
         onBack={() => navigation.goBack()}
       />
 
@@ -123,7 +124,7 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
 
         {info.inSteps ? (
           <View style={s.block}>
-            <Text style={s.label}>Log it by</Text>
+            <Text style={s.label}>{t('movement.exerciseDetail.logItBy')}</Text>
             <SegmentedControl
               options={MEASURES}
               value={measure}
@@ -138,15 +139,19 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
         ) : (
           <>
             <View style={s.row}>
-              <Text style={s.rowTitle}>Duration</Text>
-              <Text style={s.value}>{`${minutes} min`}</Text>
+              <Text style={s.rowTitle}>
+                {t('movement.exerciseDetail.duration')}
+              </Text>
+              <Text style={s.value}>
+                {t('movement.exerciseDetail.min', { minutes })}
+              </Text>
             </View>
             <MinutesRuler value={minutes} onChange={setMinutes} />
           </>
         )}
 
         <View style={s.block}>
-          <Text style={s.label}>Intensity</Text>
+          <Text style={s.label}>{t('movement.exerciseDetail.intensity')}</Text>
           <SegmentedControl
             options={EFFORTS}
             value={effort}
@@ -158,8 +163,10 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
         {info.distance ? (
           <View style={s.row}>
             <View style={{ flex: 1 }}>
-              <Text style={s.rowTitle}>Distance</Text>
-              <Text style={s.sub}>Optional</Text>
+              <Text style={s.rowTitle}>
+                {t('movement.exerciseDetail.distance')}
+              </Text>
+              <Text style={s.sub}>{t('movement.exerciseDetail.optional')}</Text>
             </View>
             <Stepper
               value={
@@ -168,8 +175,8 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
                   : `— ${distanceUnit(units)}`
               }
               valueMinWidth={64}
-              decrementLabel='Less distance'
-              incrementLabel='More distance'
+              decrementLabel={t('movement.exerciseDetail.lessDistance')}
+              incrementLabel={t('movement.exerciseDetail.moreDistance')}
               onDecrement={() => stepDistance(-1)}
               onIncrement={() => stepDistance(1)}
             />
@@ -178,17 +185,18 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
 
         {bySteps ? (
           <Text style={s.note}>
-            Added to your steps for the day, for when your phone wasn't with
-            you.
+            {t('movement.exerciseDetail.addedToYourSteps')}
           </Text>
         ) : !countsTowardGoal(activity) ? (
           <Text style={s.note}>
-            Already in your steps, so it's logged but doesn't add to a goal day.
+            {t('movement.exerciseDetail.alreadyInYourSteps')}
           </Text>
         ) : null}
 
         <View style={s.guide}>
-          <Text style={s.guideTitle}>Not sure how hard it was?</Text>
+          <Text style={s.guideTitle}>
+            {t('movement.exerciseDetail.notSureHowHard')}
+          </Text>
           {GUIDE.map((g) => (
             <Text key={g.effort} style={s.guideLine}>
               <Text style={s.guideLabel}>{EFFORT_LABEL[g.effort]}: </Text>
@@ -200,7 +208,11 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
 
       <View style={s.footer}>
         <Pressable style={s.save} onPress={save} accessibilityRole='button'>
-          <Text style={s.saveText}>{editing ? 'Save changes' : 'Save'}</Text>
+          <Text style={s.saveText}>
+            {editing
+              ? t('movement.exerciseDetail.saveChanges')
+              : t('shared.action.save')}
+          </Text>
         </Pressable>
       </View>
     </View>

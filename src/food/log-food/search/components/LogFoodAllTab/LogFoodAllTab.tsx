@@ -11,6 +11,7 @@ import { MealGroup } from '../MealGroup/MealGroup';
 import { RecentMealRow } from '../RecentMealRow/RecentMealRow';
 import { SavedMealRow } from '../SavedMealRow/SavedMealRow';
 import { SearchStatus } from './components/SearchStatus/SearchStatus';
+import { t } from '@shared/i18n/i18n';
 
 /** The All tab: your meals and recent foods before a search, one ranked list of foods once there is one. */
 export function LogFoodAllTab({
@@ -42,7 +43,7 @@ export function LogFoodAllTab({
       <>
         {l.yourMeals.length ? (
           <MealGroup
-            label='Your meals'
+            label={t('food.logFoodAllTab.yourMeals')}
             meals={l.yourMeals}
             onPick={onOpenMeal}
             Row={SavedMealRow}
@@ -50,7 +51,7 @@ export function LogFoodAllTab({
         ) : null}
         {l.pastMeals.length ? (
           <MealGroup
-            label='Recent meals'
+            label={t('food.logFoodAllTab.recentMeals')}
             meals={l.pastMeals.slice(0, 5)}
             onPick={onOpenPastMeal}
             Row={RecentMealRow}
@@ -58,16 +59,13 @@ export function LogFoodAllTab({
         ) : null}
         {l.recent.length ? (
           <FoodGroup
-            label='Logged recently'
+            label={t('food.logFoodAllTab.loggedRecently')}
             foods={l.recent}
             onPick={onPickFood}
           />
         ) : null}
         {!l.yourMeals.length && !l.pastMeals.length && !l.recent.length ? (
-          <ListNote>
-            Search foods above, or scan a barcode. Foods you log will show up
-            here for next time.
-          </ListNote>
+          <ListNote>{t('food.logFoodAllTab.searchFoodsAboveOr')}</ListNote>
         ) : null}
       </>
     );
@@ -77,14 +75,18 @@ export function LogFoodAllTab({
     <>
       {l.yourMeals.length ? (
         <MealGroup
-          label='Your meals'
+          label={t('food.logFoodAllTab.yourMeals')}
           meals={l.yourMeals.slice(0, 5)}
           onPick={onOpenMeal}
           Row={SavedMealRow}
         />
       ) : null}
       {l.foods.length ? (
-        <FoodGroup label='Foods' foods={l.foods} onPick={onPickFood} />
+        <FoodGroup
+          label={t('food.logFoodAllTab.foods')}
+          foods={l.foods}
+          onPick={onPickFood}
+        />
       ) : null}
       <SearchStatus
         failedLabels={l.failedLabels}
@@ -94,7 +96,7 @@ export function LogFoodAllTab({
       />
       {l.nothingFound ? (
         <ListNote>
-          No matches for “{l.trimmed}”. Try fewer words, or create it below.
+          {t('food.logFoodAllTab.noMatchesForTry', { trimmed: l.trimmed })}
         </ListNote>
       ) : null}
     </>

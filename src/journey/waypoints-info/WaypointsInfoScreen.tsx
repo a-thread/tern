@@ -8,54 +8,64 @@ import { formatShortDate } from '@shared/utils/date';
 import { useWaypoints } from '../../domain/waypoints/WaypointsContext';
 import { useActivity } from '../../domain/activity/ActivityContext';
 import { waypointStats } from './models/waypointStats';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 export default function WaypointsInfoScreen() {
   const { waypoints, events } = useWaypoints();
   const { streak } = useActivity();
   const today = useDayKey();
   const stats = waypointStats(events, today);
-  const dayWord = (n: number) => (n === 1 ? 'day' : 'days');
 
   return (
     <PopupCard colors={gradients.journey} journeyLink={false}>
-      <Text style={popup.label}>Your waypoints</Text>
-      <Text style={popup.big}>{waypoints.toLocaleString()}</Text>
       <Text style={popup.label}>
-        {`earned on ${stats.days} ${dayWord(stats.days)}`}
+        {t('journey.waypointsInfo.yourWaypoints')}
+      </Text>
+      <Text style={popup.big}>{formatNumber(waypoints)}</Text>
+      <Text style={popup.label}>
+        {t('journey.waypointsInfo.earnedOn', { count: stats.days })}
       </Text>
 
       <View style={popup.section}>
-        <Text style={popup.sectionTitle}>How it works</Text>
-        <Text style={[popup.lineText, s.line]}>
-          You earn waypoints for showing up: logging, moving, resting and
-          hitting your goals.
+        <Text style={popup.sectionTitle}>
+          {t('journey.waypointsInfo.howItWorks')}
         </Text>
         <Text style={[popup.lineText, s.line]}>
-          A day counts once you earn at least one waypoint on it.
+          {t('journey.waypointsInfo.youEarnWaypointsFor')}
+        </Text>
+        <Text style={[popup.lineText, s.line]}>
+          {t('journey.waypointsInfo.aDayCountsOnce')}
         </Text>
         {/* The streak reads the phone's step history; waypoints only come on days Tern is opened. */}
         {streak > stats.days ? (
           <Text style={[popup.lineText, s.line]}>
-            {`Your ${streak}-day streak can be longer. It counts every day your phone recorded you reaching your goal, including days before Tern and days you didn't open it.`}
+            {t('journey.waypointsInfo.yourDayStreakCan', { streak })}
           </Text>
         ) : null}
       </View>
 
       {stats.best ? (
         <View style={popup.section}>
-          <Text style={popup.sectionTitle}>So far</Text>
+          <Text style={popup.sectionTitle}>
+            {t('journey.waypointsInfo.soFar')}
+          </Text>
           <View style={popup.line}>
-            <Text style={popup.lineText}>Last 7 days</Text>
+            <Text style={popup.lineText}>
+              {t('journey.waypointsInfo.last7Days')}
+            </Text>
             <Text style={[popup.lineText, popup.gold]}>
-              {`+${stats.thisWeek.toLocaleString()}`}
+              {`+${formatNumber(stats.thisWeek)}`}
             </Text>
           </View>
           <View style={popup.line}>
             <Text style={popup.lineText}>
-              {`Best day · ${formatShortDate(stats.best.day)}`}
+              {t('journey.waypointsInfo.bestDay', {
+                shortDate: formatShortDate(stats.best.day),
+              })}
             </Text>
             <Text style={[popup.lineText, popup.gold]}>
-              {`+${stats.best.points.toLocaleString()}`}
+              {`+${formatNumber(stats.best.points)}`}
             </Text>
           </View>
         </View>

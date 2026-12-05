@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { space } from '../../theme';
 import { themedStyles } from '../../theme/useTheme';
+import { t } from '../../i18n/i18n';
 
 const FADE_IN_MS = 180;
 const SLIDE_IN_MS = 280;
@@ -95,7 +96,7 @@ export function BottomSheet({
         <Pressable
           style={{ flex: 1 }}
           onPress={onClose}
-          accessibilityLabel='Close'
+          accessibilityLabel={t('shared.bottomSheet.close')}
         />
       </Animated.View>
       <KeyboardAvoidingView

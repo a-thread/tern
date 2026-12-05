@@ -14,11 +14,14 @@ import { useMealCheckIns } from '@/domain/meal-check-ins/MealCheckInsContext';
 import { MealCheckInMetric } from '@/domain/meal-check-ins/models/mealCheckIn';
 import { ScoreChoice } from './components/ScoreChoice/ScoreChoice';
 import { NoteField } from './components/NoteField/NoteField';
+import { mealWord } from '@/domain/food/models/meals';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'MealCheckIn'>;
 
 /** "lunch", or "your snack": how the meal reads in a sentence. */
-const mealWords = (meal: Meal) => (meal === Meal.Snack ? 'your snack' : meal);
+const mealWords = (meal: Meal) =>
+  meal === Meal.Snack ? t('checkIn.mealCheckIn.yourSnack') : mealWord(meal);
 
 /** Nothing is judged; it's only there to look back on. */
 export default function MealCheckInScreen({ navigation, route }: Props) {
@@ -54,10 +57,10 @@ export default function MealCheckInScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='How was it?'
-        leftLabel='Cancel'
+        title={t('checkIn.mealCheckIn.howWasIt')}
+        leftLabel={t('shared.action.cancel')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel='Save'
+        rightLabel={t('shared.action.save')}
         onRightPress={save}
         rightDisabled={fullness === null || feeling === null}
       />
@@ -71,37 +74,36 @@ export default function MealCheckInScreen({ navigation, route }: Props) {
         }}
       >
         <View style={s.head}>
-          <Text style={s.title}>{`How was ${words}?`}</Text>
+          <Text style={s.title}>
+            {t('checkIn.mealCheckIn.howWas', { words })}
+          </Text>
           <Text style={s.sub}>{dayWord(day, today)}</Text>
         </View>
 
-        <GroupLabel>How full are you?</GroupLabel>
+        <GroupLabel>{t('checkIn.mealCheckIn.howFullAreYou')}</GroupLabel>
         <ScoreChoice
           metric={MealCheckInMetric.Fullness}
-          label='Fullness'
+          label={t('checkIn.mealCheckIn.fullness')}
           value={fullness}
           onChange={setFullness}
           color={colors.kelp}
           tint={colors.kelpTint}
         />
 
-        <GroupLabel>How do you feel?</GroupLabel>
+        <GroupLabel>{t('checkIn.mealCheckIn.howDoYouFeel')}</GroupLabel>
         <ScoreChoice
           metric={MealCheckInMetric.Feeling}
-          label='Feeling'
+          label={t('checkIn.mealCheckIn.feeling')}
           value={feeling}
           onChange={setFeeling}
           color={colors.violet}
           tint={colors.violetTint}
         />
 
-        <GroupLabel>Note (optional)</GroupLabel>
+        <GroupLabel>{t('checkIn.mealCheckIn.noteOptional')}</GroupLabel>
         <NoteField value={note} onChange={setNote} />
 
-        <Text style={s.hint}>
-          There are no right answers. Tern only shows you how meals tend to sit
-          with you over time.
-        </Text>
+        <Text style={s.hint}>{t('checkIn.mealCheckIn.thereAreNoRight')}</Text>
 
         {existing ? (
           <Group style={{ marginTop: space.lg }}>
@@ -110,7 +112,9 @@ export default function MealCheckInScreen({ navigation, route }: Props) {
               onPress={remove}
               accessibilityRole='button'
             >
-              <Text style={s.danger}>Remove this note</Text>
+              <Text style={s.danger}>
+                {t('checkIn.mealCheckIn.removeThisNote')}
+              </Text>
             </Pressable>
           </Group>
         ) : null}

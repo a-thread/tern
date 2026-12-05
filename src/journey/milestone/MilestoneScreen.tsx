@@ -23,6 +23,8 @@ import {
 } from '@shared/components/PopupCard/PopupCard';
 import { gradients } from '@shared/theme';
 import { useTheme } from '@shared/theme/useTheme';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Milestone'>;
 
@@ -95,12 +97,21 @@ export default function MilestoneScreen({ route }: Props) {
       >
         <Text style={popup.label}>
           {stop.lap > 1
-            ? `Milestone reached · Migration ${stop.lap}`
-            : 'Milestone reached'}
+            ? t('journey.milestone.milestoneReachedMigration', {
+                lap: stop.lap,
+              })
+            : t('journey.milestone.milestoneReached')}
         </Text>
         <Text style={popup.title}>{stop.name}</Text>
         <Text style={popup.label}>
-          {`${stop.waypoints.toLocaleString()} waypoints${days > 0 ? ` · ${days} ${days === 1 ? 'day' : 'days'} of showing up` : ''}`}
+          {days > 0
+            ? t('journey.milestone.waypointsDaysOfShowing', {
+                count: days,
+                waypoints: formatNumber(stop.waypoints),
+              })
+            : t('journey.milestone.waypoints', {
+                waypoints: formatNumber(stop.waypoints),
+              })}
         </Text>
       </FadeIn>
 
@@ -124,9 +135,14 @@ export default function MilestoneScreen({ route }: Props) {
           {stop.note}
         </Text>
         <View style={[popup.section, { alignItems: 'center' }]}>
-          <Text style={popup.sectionTitle}>Next stop</Text>
+          <Text style={popup.sectionTitle}>
+            {t('journey.milestone.nextStop')}
+          </Text>
           <Text style={popup.lineText}>
-            {`${next.name} · ${Math.max(next.waypoints - waypoints, 0).toLocaleString()} to go`}
+            {t('journey.milestone.toGo', {
+              name: next.name,
+              waypoints: formatNumber(Math.max(next.waypoints - waypoints, 0)),
+            })}
           </Text>
         </View>
         <SendPostcard stopId={stop.id} name={stop.name} />

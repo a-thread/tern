@@ -232,7 +232,11 @@ describe('bucketSteps', () => {
   });
 
   it('exposes the days in each range', () => {
-    expect(TrendRanges.DAYS).toEqual({ Week: 7, Month: 30, '6 months': 180 });
+    expect(TrendRanges.DAYS).toEqual({
+      [TrendRange.Week]: 7,
+      [TrendRange.Month]: 30,
+      [TrendRange.SixMonths]: 180,
+    });
   });
 });
 

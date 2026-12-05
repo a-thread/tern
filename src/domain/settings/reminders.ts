@@ -25,6 +25,7 @@ import {
   StreakAlerts,
   type StreakAlertInput,
 } from './models/streakAlerts';
+import { t } from '@shared/i18n/i18n';
 
 const CHANNEL_ID = 'reminders';
 
@@ -52,7 +53,7 @@ async function ensurePermission(): Promise<boolean> {
   if (!granted) return false;
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-      name: 'Reminders',
+      name: t('domain.reminders.channel'),
       importance: Notifications.AndroidImportance.DEFAULT,
     });
   }

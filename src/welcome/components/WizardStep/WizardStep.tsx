@@ -7,6 +7,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useWizard } from '../../hooks/useWizard';
 import { WizardStep as Step } from '../../models/wizardSteps';
+import { t } from '@shared/i18n/i18n';
 
 type Action = { label: string; onPress: () => void };
 
@@ -42,8 +43,13 @@ export function WizardStep({
   const insets = useSafeAreaInsets();
   const wizard = useWizard(step);
   const topAction =
-    skip === undefined ? { label: 'Skip', onPress: wizard.next } : skip;
-  const main = primary ?? { label: 'Next', onPress: wizard.next };
+    skip === undefined
+      ? { label: t('welcome.wizardStep.skip'), onPress: wizard.next }
+      : skip;
+  const main = primary ?? {
+    label: t('welcome.wizardStep.next'),
+    onPress: wizard.next,
+  };
 
   return (
     <View
@@ -62,7 +68,7 @@ export function WizardStep({
               onPress={wizard.back}
               hitSlop={12}
               accessibilityRole='button'
-              accessibilityLabel='Back'
+              accessibilityLabel={t('shared.action.back')}
             >
               <Icon name='chevron-left' size={24} color={colors.ink2} />
             </Pressable>
@@ -70,7 +76,10 @@ export function WizardStep({
           <View
             style={s.dots}
             accessible
-            accessibilityLabel={`Step ${wizard.index + 1} of ${wizard.steps.length}`}
+            accessibilityLabel={t('welcome.wizardStep.stepOf', {
+              step: wizard.index + 1,
+              steps: wizard.steps.length,
+            })}
           >
             {wizard.steps.map((st, i) => (
               <View

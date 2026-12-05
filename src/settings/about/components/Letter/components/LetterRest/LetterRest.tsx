@@ -6,6 +6,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
 import { AboutLinks } from '@/settings/about/models/aboutLinks';
 import { LetterLink } from '../LetterLink/LetterLink';
+import { t } from '@shared/i18n/i18n';
 
 /** The letter after its first paragraph: the rest, the sign-off, and its two links. */
 export function LetterRest() {
@@ -15,42 +16,29 @@ export function LetterRest() {
   const open = (url: string, what: string) =>
     Linking.openURL(url).catch((e) => {
       console.warn(`Could not open ${what}`, e);
-      toast.show(`Couldn't open ${what}.`);
+      toast.show(t('settings.letterRest.couldntOpen', { what }));
     });
 
   return (
     <>
-      <Text style={s.para}>
-        With feedback from my partner, I added safeguards for other traps around
-        tracking, food and movement, more ways to keep notes, and ternaries, so
-        we could send each other recipes and little fish.
-      </Text>
-      <Text style={s.para}>
-        My hope is that Tern itself stays free, with Tern Plus covering the
-        account and syncing, so people like us can keep flying toward our goals,
-        and past them.
-      </Text>
-      <Text style={s.para}>
-        If you’re a fellow programmer (or just curious) feel free to check out
-        the source code on Github. And if Tern speaks to you, I’d love to hear
-        from you!
-      </Text>
-      <Text style={s.para}>
-        I hope you get some joy out of a project that has brought me quite a bit
-        of it.
-      </Text>
+      <Text style={s.para}>{t('settings.letterRest.withFeedbackFromMy')}</Text>
+      <Text style={s.para}>{t('settings.letterRest.myHopeIsThat')}</Text>
+      <Text style={s.para}>{t('settings.letterRest.ifYoureAFellow')}</Text>
+      <Text style={s.para}>{t('settings.letterRest.iHopeYouGet')}</Text>
       <Text style={s.signOff}>– Aiden</Text>
 
       <View style={s.links}>
         <LetterLink
           icon='github'
-          label='Source code on GitHub'
+          label={t('settings.letterRest.sourceCodeOnGithub')}
           onPress={() => open(AboutLinks.SOURCE_CODE, 'GitHub')}
         />
         <LetterLink
           icon='email-outline'
-          label='Email Aiden'
-          onPress={() => open(AboutLinks.EMAIL, 'your mail app')}
+          label={t('settings.letterRest.emailAiden')}
+          onPress={() =>
+            open(AboutLinks.EMAIL, t('settings.letterRest.yourMailApp'))
+          }
         />
       </View>
     </>

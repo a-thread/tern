@@ -35,6 +35,7 @@ import { usePlusLapsed } from './hooks/usePlusLapsed';
 import { useAuth } from '../domain/auth/AuthContext';
 import { useSubscription } from '../domain/subscription/SubscriptionContext';
 import { aboutSummary } from './about/models/aboutSummary';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<SettingsStackParamList, 'SettingsRoot'>;
 
@@ -56,8 +57,8 @@ export default function SettingsScreen({ navigation }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Settings'
-        backLabel='Back'
+        title={t('settings.settings.settings')}
+        backLabel={t('shared.action.back')}
         onBack={() => navigation.getParent()?.goBack()}
       />
 
@@ -69,13 +70,13 @@ export default function SettingsScreen({ navigation }: Props) {
       >
         <ProfileSection />
 
-        <GroupLabel>Tracking</GroupLabel>
+        <GroupLabel>{t('settings.settings.tracking')}</GroupLabel>
         <Group>
           <SectionRow
             icon='shoe-print'
             color={colors.sunDeep}
             tint={colors.sunTint}
-            title='Steps and activity'
+            title={t('settings.settings.stepsAndActivity')}
             summary={activitySummary(settings)}
             onPress={() => navigation.navigate('ActivitySettings')}
           />
@@ -83,7 +84,7 @@ export default function SettingsScreen({ navigation }: Props) {
             icon='silverware-fork-knife'
             color={colors.kelp}
             tint={colors.kelpTint}
-            title='Food'
+            title={t('settings.settings.food')}
             summary={foodSummary(settings)}
             onPress={() => navigation.navigate('FoodSettings')}
           />
@@ -91,7 +92,7 @@ export default function SettingsScreen({ navigation }: Props) {
             icon='scale-bathroom'
             color={colors.glacierDeep}
             tint={colors.glacierTint}
-            title='Weight'
+            title={t('settings.settings.weight')}
             summary={weightSummary(settings)}
             onPress={() => navigation.navigate('WeightSettings')}
           />
@@ -99,7 +100,7 @@ export default function SettingsScreen({ navigation }: Props) {
             icon='water-outline'
             color={colors.water}
             tint={colors.waterTint}
-            title='Water'
+            title={t('settings.settings.water')}
             summary={waterSummary(settings)}
             onPress={() => navigation.navigate('WaterSettings')}
           />
@@ -107,7 +108,7 @@ export default function SettingsScreen({ navigation }: Props) {
             icon='emoticon-happy-outline'
             color={colors.violet}
             tint={colors.violetTint}
-            title='Mood and stress'
+            title={t('settings.settings.moodAndStress')}
             summary={moodSummary(settings)}
             onPress={() => navigation.navigate('MoodSettings')}
           />
@@ -115,7 +116,7 @@ export default function SettingsScreen({ navigation }: Props) {
             icon='note-text-outline'
             color={colors.driftwood}
             tint={colors.driftwoodTint}
-            title='Notes'
+            title={t('settings.settings.notes')}
             summary={notesSummary(settings)}
             onPress={() => navigation.navigate('NotesSettings')}
           />
@@ -123,19 +124,19 @@ export default function SettingsScreen({ navigation }: Props) {
             icon='pill'
             color={colors.aurora}
             tint={colors.auroraTint}
-            title='Medication'
+            title={t('settings.settings.medication')}
             summary={medicationSummary(settings)}
             onPress={() => navigation.navigate('Medication')}
           />
         </Group>
 
-        <GroupLabel>App</GroupLabel>
+        <GroupLabel>{t('settings.settings.app')}</GroupLabel>
         <Group>
           <SectionRow
             icon='bell-outline'
             color={colors.coral}
             tint={colors.coralTint}
-            title='Reminders'
+            title={t('settings.settings.reminders')}
             summary={remindersSummary(settings)}
             onPress={() => navigation.navigate('RemindersSettings')}
           />
@@ -143,7 +144,7 @@ export default function SettingsScreen({ navigation }: Props) {
             icon='heart-pulse'
             color={colors.coral}
             tint={colors.coralTint}
-            title='Health data'
+            title={t('settings.settings.healthData')}
             summary={healthDataSummary(settings)}
             onPress={() => navigation.navigate('HealthData')}
           />
@@ -164,7 +165,7 @@ export default function SettingsScreen({ navigation }: Props) {
               icon='database-outline'
               color={colors.driftwood}
               tint={colors.driftwoodTint}
-              title='Your data'
+              title={t('settings.settings.yourData')}
               summary={dataSummary({ home, canImport })}
               onPress={() => navigation.navigate('DataSettings')}
             />
@@ -173,7 +174,7 @@ export default function SettingsScreen({ navigation }: Props) {
             icon='information-outline'
             color={colors.sunDeep}
             tint={colors.sunTint}
-            title='About Tern'
+            title={t('settings.settings.aboutTern')}
             summary={aboutSummary(hasTips)}
             onPress={() => navigation.navigate('About')}
           />
@@ -183,10 +184,7 @@ export default function SettingsScreen({ navigation }: Props) {
 
         {/* The food databases are credited while food is logged, where they're used. */}
         {settings.trackFood ? (
-          <FootNote>
-            Nutrition data from Open Food Facts, used under the Open Database
-            License, and USDA FoodData Central.
-          </FootNote>
+          <FootNote>{t('settings.settings.nutritionDataFromOpen')}</FootNote>
         ) : null}
       </ScrollView>
     </View>

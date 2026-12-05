@@ -41,6 +41,7 @@ import { toFrame, toMap } from './utils/mapZoom';
 import { legZoom } from './utils/legZoom';
 import { useMapZoom } from './hooks/useMapZoom';
 import { MapBase } from './components/MapBase/MapBase';
+import { t } from '@shared/i18n/i18n';
 
 /** Timings and sizes for the map's tern, labels and toggle. */
 class MapLayout {
@@ -331,7 +332,7 @@ export function JourneyMap({
       ? {
           text:
             tapped.stop === next
-              ? `Next: ${stops[tapped.stop].name}`
+              ? t('journey.journeyMap.next', { name: stops[tapped.stop].name })
               : stops[tapped.stop].name,
           left: labelLeft,
           top:
@@ -377,13 +378,15 @@ export function JourneyMap({
             accessibilityRole='button'
             accessibilityLabel={
               next >= 0
-                ? `Map of the migration. Heading to ${stops[next].name}`
-                : 'Map of the migration'
+                ? t('journey.journeyMap.mapOfTheMigration', {
+                    name: stops[next].name,
+                  })
+                : t('journey.journeyMap.mapOfTheMigration2')
             }
-            accessibilityHint='Shows the name of the nearest stop. Use the Zoom in and Zoom out actions to zoom.'
+            accessibilityHint={t('journey.journeyMap.showsTheNameOf')}
             accessibilityActions={[
-              { name: 'zoomIn', label: 'Zoom in' },
-              { name: 'zoomOut', label: 'Zoom out' },
+              { name: 'zoomIn', label: t('journey.journeyMap.zoomIn') },
+              { name: 'zoomOut', label: t('journey.journeyMap.zoomOut') },
             ]}
             onAccessibilityAction={(e) =>
               onAccessibilityAction(e.nativeEvent.actionName)
@@ -531,7 +534,9 @@ export function JourneyMap({
             style={[s.pill, s.pillButton]}
             accessibilityRole='button'
             accessibilityLabel={
-              whole ? 'Zoom to the tern' : 'Show the whole route'
+              whole
+                ? t('journey.journeyMap.zoomToTheTern')
+                : t('journey.journeyMap.showTheWholeRoute')
             }
           >
             <Icon
@@ -551,12 +556,12 @@ export function JourneyMap({
                 {
                   to: JourneyView.Map,
                   icon: 'map-outline' as const,
-                  name: 'Flat map',
+                  name: t('journey.journeyMap.flatMap'),
                 },
                 {
                   to: JourneyView.Globe,
                   icon: 'earth' as const,
-                  name: 'Globe',
+                  name: t('journey.journeyMap.globe'),
                 },
               ].map(({ to, icon, name }) => (
                 <Pressable

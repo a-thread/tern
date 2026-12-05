@@ -12,6 +12,7 @@ import { logHome } from '../models/logHome';
 import { usePlusLapsed } from '../hooks/usePlusLapsed';
 import { LogHomeMark } from './LogHomeMark/LogHomeMark';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 /** Signed out, offers sign-in; signed in, shows who and where the data is. */
 export function ProfileSection() {
@@ -31,7 +32,7 @@ function PhoneOnlyCard({ onPress }: { onPress: () => void }) {
         onPress={onPress}
         android_ripple={{ color: colors.doveTint }}
         accessibilityRole='button'
-        accessibilityLabel='Saved on phone only. Sign in or create an account'
+        accessibilityLabel={t('settings.profileSection.savedOnPhoneOnly')}
       >
         <View style={[s.avatar, { backgroundColor: colors.driftwoodTint }]}>
           <MaterialCommunityIcons
@@ -41,8 +42,12 @@ function PhoneOnlyCard({ onPress }: { onPress: () => void }) {
           />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={typography.rowTitle}>Saved on phone only</Text>
-          <Text style={[s.sub, s.link]}>Sign in or create an account</Text>
+          <Text style={typography.rowTitle}>
+            {t('settings.profileSection.savedOnPhoneOnly2')}
+          </Text>
+          <Text style={[s.sub, s.link]}>
+            {t('settings.profileSection.signInOrCreate')}
+          </Text>
         </View>
         <Chevron />
       </Pressable>
@@ -106,23 +111,25 @@ function SignedInCard() {
             onChangeText={setName}
             onBlur={saveName}
             onSubmitEditing={saveName}
-            placeholder='First name'
+            placeholder={t('settings.profileSection.firstName')}
             placeholderTextColor={colors.ink3}
             maxLength={AccountLimits.MAX_NAME_LENGTH}
             autoCapitalize='words'
             autoComplete='given-name'
             returnKeyType='done'
-            accessibilityLabel='First name'
+            accessibilityLabel={t('settings.profileSection.firstName')}
             style={s.nameInput}
           />
-          <Text style={s.sub}>{email ?? 'Sample data · nothing is saved'}</Text>
+          <Text style={s.sub}>
+            {email ?? t('settings.profileSection.sampleDataNothingIs')}
+          </Text>
         </View>
         {openAccount ? (
           <Pressable
             onPress={openAccount}
             hitSlop={12}
             accessibilityRole='button'
-            accessibilityLabel='Account and data'
+            accessibilityLabel={t('settings.profileSection.accountAndData')}
           >
             <Chevron />
           </Pressable>

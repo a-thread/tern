@@ -13,6 +13,7 @@ import { usePlusLapsed } from '../../hooks/usePlusLapsed';
 import { manageSubscription } from '../../utils/manageSubscription';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { storeName } from '@shared/utils/storeApp';
+import { t } from '@shared/i18n/i18n';
 
 /** Account with Plus, phone otherwise. Once Plus has ended, erasing reaches both. */
 export function DataSection() {
@@ -39,10 +40,11 @@ export function DataSection() {
     setBusy(true);
     try {
       const { outcome, savedAs } = await saveExport(await data.exportAll());
-      if (outcome === ExportOutcome.Saved) toast.show(`Saved ${savedAs}.`);
+      if (outcome === ExportOutcome.Saved)
+        toast.show(t('settings.dataSection.saved', { savedAs: savedAs ?? '' }));
     } catch (e) {
       console.warn('Could not export data', e);
-      toast.show("Couldn't export your data — please try again.");
+      toast.show(t('settings.dataSection.couldntExportYourData'));
     } finally {
       setBusy(false);
     }
@@ -55,7 +57,7 @@ export function DataSection() {
       text = await pickExport();
     } catch (e) {
       console.warn('Could not read the chosen file', e);
-      toast.show("Couldn't open that file — please try again.");
+      toast.show(t('settings.dataSection.couldntOpenThatFile'));
       return;
     }
     if (text === null) return;
@@ -65,12 +67,12 @@ export function DataSection() {
       return;
     }
     confirm({
-      title: 'Restore from this file?',
+      title: t('settings.dataSection.restoreFromThisFile'),
       // Restoring adds; starting over from the file is "Delete my data" first, so say how.
       message: onPhone
-        ? "Everything in the export is added to this phone. Anything already here stays, and your settings are replaced by the file's. To start over from the file instead, delete your data first."
-        : 'Everything in the export is added to your account. Anything already there stays, and so do your settings. To start over from the file instead, delete your data first.',
-      action: 'Restore',
+        ? t('settings.dataSection.everythingInTheExport')
+        : t('settings.dataSection.everythingInTheExport2'),
+      action: t('settings.dataSection.restore'),
       destructive: false,
       onConfirm: async () => {
         setBusy(true);
@@ -79,12 +81,12 @@ export function DataSection() {
           const added = await data.importAll(parsed.copy);
           toast.show(
             added
-              ? `Restored ${added} ${added === 1 ? 'entry' : 'entries'}.`
-              : 'Everything in that file was already here.',
+              ? t('settings.dataSection.restoredEntries', { count: added })
+              : t('settings.dataSection.everythingInThatFile'),
           );
         } catch (e) {
           console.warn('Could not restore data', e);
-          toast.show("Couldn't restore that file — nothing was changed.");
+          toast.show(t('settings.dataSection.couldntRestoreThatFile'));
         } finally {
           setBusy(false);
         }
@@ -95,9 +97,15 @@ export function DataSection() {
   const deleteData = () => {
     if (busy) return;
     confirm({
-      title: 'Delete all your data?',
-      message: `This erases your food log, saved meals, weigh-ins, water, movement, medication and mood history, waypoints, rest days and settings from ${signedIn ? 'Tern' : 'this phone'}. It can't be undone. ${signedIn ? "You'll be signed out, and your login stays so you can start fresh." : 'Tern starts fresh.'}`,
-      action: 'Delete',
+      title: t('settings.dataSection.deleteAllYourData'),
+      message: signedIn
+        ? signedIn
+          ? t('settings.dataSection.thisErasesYourFood')
+          : t('settings.dataSection.thisErasesYourFood2')
+        : signedIn
+          ? t('settings.dataSection.thisErasesYourFood3')
+          : t('settings.dataSection.thisErasesYourFood4'),
+      action: t('settings.dataSection.delete'),
       onConfirm: async () => {
         setBusy(true);
         try {
@@ -106,7 +114,7 @@ export function DataSection() {
           if (signedIn) await auth?.signOut();
         } catch (e) {
           console.warn('Could not delete data', e);
-          toast.show("Couldn't delete your data — please try again.");
+          toast.show(t('settings.dataSection.couldntDeleteYourData'));
           setBusy(false);
         }
       },
@@ -117,7 +125,9 @@ export function DataSection() {
     manageSubscription().catch((e) => {
       console.warn('Could not open the store', e);
       toast.show(
-        `Couldn't open ${storeName()} — cancel Tern Plus from its subscriptions page.`,
+        t('settings.dataSection.couldntOpenCancelTern', {
+          storeName: storeName(),
+        }),
       );
     });
 
@@ -125,16 +135,16 @@ export function DataSection() {
     if (busy) return;
     const store = storeName();
     confirm({
-      title: 'Delete your account?',
-      message:
-        "This permanently deletes your account and all your data: your food log, saved meals, weigh-ins, water, movement, medication and mood history, waypoints, rest days and settings. It can't be undone." +
-        // The store bills for Tern Plus, not Tern: a deleted account keeps being charged.
-        (stillCharging
-          ? `\n\nThis doesn't cancel Tern Plus. Cancel it in ${store} first, or you'll keep being charged.`
-          : ''),
-      action: 'Delete account',
+      title: t('settings.dataSection.deleteYourAccount'),
+      message: stillCharging
+        ? t('settings.dataSection.thisPermanentlyDeletesYour', { store })
+        : t('settings.dataSection.thisPermanentlyDeletesYour2'),
+      action: t('settings.dataSection.deleteAccount'),
       also: stillCharging
-        ? { text: `Open ${store}`, onPress: openStore }
+        ? {
+            text: t('settings.dataSection.open', { store }),
+            onPress: openStore,
+          }
         : undefined,
       onConfirm: async () => {
         setBusy(true);
@@ -142,7 +152,7 @@ export function DataSection() {
           await data.deleteAccount();
         } catch (e) {
           console.warn('Could not delete account', e);
-          toast.show("Couldn't delete your account — please try again.");
+          toast.show(t('settings.dataSection.couldntDeleteYourAccount'));
           setBusy(false);
           return;
         }
@@ -167,11 +177,11 @@ export function DataSection() {
         accessibilityRole='button'
       >
         <View style={{ flex: 1 }}>
-          <Text style={s.title}>Export my data</Text>
+          <Text style={s.title}>{t('settings.dataSection.exportMyData')}</Text>
           <Text style={s.sub}>
             {synced
-              ? 'Save a file of everything, to restore from later'
-              : 'Save a file of everything'}
+              ? t('settings.dataSection.saveAFileOf')
+              : t('settings.dataSection.saveAFileOf2')}
           </Text>
         </View>
       </Pressable>
@@ -183,11 +193,13 @@ export function DataSection() {
           accessibilityRole='button'
         >
           <View style={{ flex: 1 }}>
-            <Text style={s.title}>Restore from a file</Text>
+            <Text style={s.title}>
+              {t('settings.dataSection.restoreFromAFile')}
+            </Text>
             <Text style={s.sub}>
               {synced
-                ? "Add back what's in a Tern export. Anything already here stays."
-                : "Add back what's in a Tern export"}
+                ? t('settings.dataSection.addBackWhatsIn')
+                : t('settings.dataSection.addBackWhatsIn2')}
             </Text>
           </View>
         </Pressable>
@@ -200,11 +212,13 @@ export function DataSection() {
           accessibilityRole='button'
         >
           <View style={{ flex: 1 }}>
-            <Text style={[s.title, s.danger]}>Delete my data</Text>
+            <Text style={[s.title, s.danger]}>
+              {t('settings.dataSection.deleteMyData')}
+            </Text>
             <Text style={s.sub}>
               {synced
-                ? "Erase everything you've logged. Your account and Tern Plus stay."
-                : 'Erase everything on this phone'}
+                ? t('settings.dataSection.eraseEverythingYouveLogged')
+                : t('settings.dataSection.eraseEverythingOnThis')}
             </Text>
           </View>
         </Pressable>
@@ -217,9 +231,11 @@ export function DataSection() {
           accessibilityRole='button'
         >
           <View style={{ flex: 1 }}>
-            <Text style={[s.title, s.danger]}>Delete my account</Text>
+            <Text style={[s.title, s.danger]}>
+              {t('settings.dataSection.deleteMyAccount')}
+            </Text>
             <Text style={s.sub}>
-              Close your account and erase all your data
+              {t('settings.dataSection.closeYourAccountAnd')}
             </Text>
           </View>
         </Pressable>

@@ -11,6 +11,7 @@ import { ListNote } from '@/food/log-food/components/ListNote/ListNote';
 import { MealGroup } from '../MealGroup/MealGroup';
 import { RecentMealRow } from '../RecentMealRow/RecentMealRow';
 import { SavedMealRow } from '../SavedMealRow/SavedMealRow';
+import { t } from '@shared/i18n/i18n';
 
 /** The Meals tab: start a new meal, or pick one of your saved or past meals. */
 export function LogFoodMealsTab({
@@ -31,11 +32,11 @@ export function LogFoodMealsTab({
     <>
       <Pressable style={s.newMeal} onPress={onNewMeal}>
         <Icon name='plus' size={15} color={colors.coral} />
-        <Text style={s.newMealText}>New meal</Text>
+        <Text style={s.newMealText}>{t('food.logFoodMealsTab.newMeal')}</Text>
       </Pressable>
       {yourMeals.length ? (
         <MealGroup
-          label='Your meals'
+          label={t('food.logFoodMealsTab.yourMeals')}
           meals={yourMeals}
           onPick={onOpenMeal}
           Row={SavedMealRow}
@@ -43,7 +44,7 @@ export function LogFoodMealsTab({
       ) : null}
       {pastMeals.length ? (
         <MealGroup
-          label='Recent meals'
+          label={t('food.logFoodMealsTab.recentMeals')}
           meals={pastMeals}
           onPick={onOpenPastMeal}
           Row={RecentMealRow}
@@ -52,8 +53,8 @@ export function LogFoodMealsTab({
       {!yourMeals.length && !pastMeals.length ? (
         <ListNote>
           {trimmed
-            ? `Nothing matches “${trimmed}”.`
-            : 'Meals you build or save show up here.'}
+            ? t('food.logFoodMealsTab.nothingMatches', { trimmed })
+            : t('food.logFoodMealsTab.mealsYouBuildOr')}
         </ListNote>
       ) : null}
     </>

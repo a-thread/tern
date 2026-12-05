@@ -10,6 +10,7 @@ import { LogOutSection } from './components/LogOutSection/LogOutSection';
 import { AppointmentSummary } from './components/AppointmentSummary/AppointmentSummary';
 import { ConsentSection } from './components/ConsentSection/ConsentSection';
 import { useHealthConsent } from '@/domain/consent/HealthConsentContext';
+import { t } from '@shared/i18n/i18n';
 
 export default function DataSettingsScreen() {
   const { available } = useData();
@@ -17,25 +18,31 @@ export default function DataSettingsScreen() {
   const signedIn = Boolean(useAuth()?.session);
   const consent = useHealthConsent();
   return (
-    <SettingsPage title={signedIn ? 'Account and data' : 'Your data'}>
+    <SettingsPage
+      title={
+        signedIn
+          ? t('settings.dataSettings.accountAndData')
+          : t('settings.dataSettings.yourData')
+      }
+    >
       {available ? (
         <>
           <PlusSection />
-          <GroupLabel>For an appointment</GroupLabel>
+          <GroupLabel>{t('settings.dataSettings.forAnAppointment')}</GroupLabel>
           <AppointmentSummary />
-          <GroupLabel>Export and delete</GroupLabel>
+          <GroupLabel>{t('settings.dataSettings.exportAndDelete')}</GroupLabel>
           <DataSection />
           {consent ? (
             <>
-              <GroupLabel>Health data consent</GroupLabel>
+              <GroupLabel>
+                {t('settings.dataSettings.healthDataConsent')}
+              </GroupLabel>
               <ConsentSection />
             </>
           ) : null}
         </>
       ) : (
-        <FootNote>
-          Sample data isn't stored, so there's nothing to export.
-        </FootNote>
+        <FootNote>{t('settings.dataSettings.sampleDataIsntStored')}</FootNote>
       )}
       <LogOutSection />
     </SettingsPage>

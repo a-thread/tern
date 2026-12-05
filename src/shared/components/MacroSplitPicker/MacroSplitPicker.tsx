@@ -14,6 +14,8 @@ import {
 import { CustomSplitSheet } from './components/CustomSplitSheet/CustomSplitSheet';
 import { Radio } from './components/Radio/Radio';
 import { SplitDetail } from './components/SplitDetail/SplitDetail';
+import { t } from '../../i18n/i18n';
+import { formatNumber } from '../../i18n/formatNumber';
 
 export function MacroSplitPicker() {
   const { colors } = useTheme();
@@ -31,7 +33,7 @@ export function MacroSplitPicker() {
 
   return (
     <>
-      <GroupLabel>Macro split</GroupLabel>
+      <GroupLabel>{t('shared.macroSplitPicker.macroSplit')}</GroupLabel>
       <Group>
         {MacroSplits.PRESETS.map((p) => {
           const on = selected?.key === p.key;
@@ -62,8 +64,12 @@ export function MacroSplitPicker() {
         >
           <Radio on={!selected} />
           <View style={{ flex: 1 }}>
-            <Text style={s.rowTitle}>Custom</Text>
-            <Text style={s.rowSub}>Set your own split</Text>
+            <Text style={s.rowTitle}>
+              {t('shared.macroSplitPicker.custom')}
+            </Text>
+            <Text style={s.rowSub}>
+              {t('shared.macroSplitPicker.setYourOwnSplit')}
+            </Text>
             {!selected ? <SplitDetail split={split} /> : null}
           </View>
         </Pressable>
@@ -71,7 +77,12 @@ export function MacroSplitPicker() {
       {/* Gram targets come from the split and a day's calories, even while calories aren't tracked. */}
       {settings.trackCalories ? null : (
         <FootNote>
-          {`Gram targets assume about ${settings.calorieTarget.toLocaleString()} calories a day: ${settings.macroTargets.protein}g protein, ${settings.macroTargets.carbs}g carbs, ${settings.macroTargets.fat}g fat.`}
+          {t('shared.macroSplitPicker.gramTargetsAssumeAbout', {
+            calorieTarget: formatNumber(settings.calorieTarget),
+            protein: settings.macroTargets.protein,
+            carbs: settings.macroTargets.carbs,
+            fat: settings.macroTargets.fat,
+          })}
         </FootNote>
       )}
 

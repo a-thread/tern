@@ -39,13 +39,14 @@ import { IntakeBars } from '@shared/components/IntakeBars/IntakeBars';
 import { useRootNavigation } from '../navigation/useAppNavigation';
 import { TipOverlay } from '@shared/components/TipOverlay/TipOverlay';
 import { useFoodTips } from './hooks/useFoodTips';
+import { t } from '@shared/i18n/i18n';
 
 export default function FoodScreen() {
   const { colors } = useTheme();
   const s = useStyles();
   // Today unless a past day was picked on Home; yesterday can still be filled in.
   const { day, isToday, editable, showToday } = useViewedDay();
-  const when = isToday ? 'today' : 'yesterday';
+  const when = isToday ? t('shared.when.today') : t('shared.when.yesterday');
   const insets = useSafeAreaInsets();
   const navigation = useRootNavigation();
   const {
@@ -73,8 +74,8 @@ export default function FoodScreen() {
   // A swipe removes at once, so the toast offers it back (as a new entry in the same meal).
   const removeWithUndo = ({ id, ...entry }: FoodEntry) => {
     removeFoodEntry(id);
-    toast.show(`Removed ${entry.name}`, {
-      label: 'Undo',
+    toast.show(t('food.food.removed', { name: entry.name }), {
+      label: t('shared.action.undo'),
       onPress: () => addFoodEntry(entry),
     });
   };
@@ -87,7 +88,7 @@ export default function FoodScreen() {
     >
       <TabHeader
         eyebrow={<DaySwitcher />}
-        title='Food'
+        title={t('food.food.food')}
         // What comes first (a section label, or the water card) brings its own space above it.
         style={s.header}
         accessory={
@@ -98,7 +99,7 @@ export default function FoodScreen() {
               style={s.backChip}
               accessibilityRole='button'
             >
-              <Text style={s.backText}>Back to today</Text>
+              <Text style={s.backText}>{t('food.food.backToToday')}</Text>
             </Pressable>
           )
         }
@@ -122,7 +123,7 @@ export default function FoodScreen() {
             style={{ marginTop: space.xl }}
           />
         ) : !editable && !foodLog.length && !skippedMeals.length ? (
-          <FootNote>Nothing logged this day.</FootNote>
+          <FootNote>{t('food.food.nothingLoggedThisDay')}</FootNote>
         ) : (
           Meals.OPTIONS.map(({ key, label }) => {
             const items = foodLog.filter((f) => f.meal === key);
@@ -149,11 +150,14 @@ export default function FoodScreen() {
                           editable ? (
                             <SkippedRow
                               key='skipped'
-                              text={`No ${name} ${when}`}
+                              text={t('food.food.no', { name, when })}
                               onUndo={() => setMealSkipped(key, false)}
                             />
                           ) : (
-                            <SkippedRow key='skipped' text={`No ${name}`} />
+                            <SkippedRow
+                              key='skipped'
+                              text={t('food.food.no2', { name })}
+                            />
                           ),
                         ]
                       : []),
@@ -230,7 +234,7 @@ export default function FoodScreen() {
                                 collapsable={false}
                               >
                                 <SkipMealRow
-                                  text={`No ${name} ${when}`}
+                                  text={t('food.food.no', { name, when })}
                                   onPress={() => setMealSkipped(key, true)}
                                 />
                               </View>,
@@ -244,11 +248,13 @@ export default function FoodScreen() {
         )}
 
         {settings.showTiers ? (
-          <FootNote>{`${settings.showTierNumber ? 'Numbers' : 'Colors'} show processing level (NOVA), not a judgment about what to eat. Nutrition data from USDA FoodData Central and Open Food Facts.`}</FootNote>
-        ) : (
           <FootNote>
-            Nutrition data from USDA FoodData Central and Open Food Facts.
+            {settings.showTierNumber
+              ? t('food.food.numbersShowProcessingLevel')
+              : t('food.food.colorsShowProcessingLevel')}
           </FootNote>
+        ) : (
+          <FootNote>{t('food.food.nutritionDataFromUsda')}</FootNote>
         )}
       </ScrollView>
 
@@ -301,7 +307,7 @@ function FoodRow({
         <Text style={s.foodName}>{item.name}</Text>
         <Text style={s.foodSub}>
           {servingsText(item.servings, item.servingLabel)}
-          {item.tierOverridden ? ' · custom' : ''}
+          {item.tierOverridden ? t('food.food.custom') : ''}
         </Text>
       </View>
       {showCalories ? (
@@ -324,7 +330,9 @@ function AddRow({ onPress }: { onPress: () => void }) {
       onPress={onPress}
     >
       <Icon name='plus' size={15} color={colors.coral} />
-      <Text style={[s.foodName, { color: colors.coral }]}>Add food</Text>
+      <Text style={[s.foodName, { color: colors.coral }]}>
+        {t('food.food.addFood')}
+      </Text>
     </Pressable>
   );
 }
@@ -340,7 +348,9 @@ function SaveMealRow({ onPress }: { onPress: () => void }) {
       onPress={onPress}
     >
       <Icon name='bookmark-outline' size={15} color={colors.ink2} />
-      <Text style={[s.foodName, { color: colors.ink2 }]}>Save as meal</Text>
+      <Text style={[s.foodName, { color: colors.ink2 }]}>
+        {t('food.food.saveAsMeal')}
+      </Text>
     </Pressable>
   );
 }
@@ -369,11 +379,13 @@ function SkippedRow({ text, onUndo }: { text: string; onUndo?: () => void }) {
     <View style={s.foodRow}>
       <View style={{ flex: 1 }}>
         <Text style={s.foodName}>{text}</Text>
-        <Text style={s.foodSub}>Counts as logged</Text>
+        <Text style={s.foodSub}>{t('food.food.countsAsLogged')}</Text>
       </View>
       {onUndo ? (
         <Pressable onPress={onUndo} hitSlop={8} accessibilityRole='button'>
-          <Text style={[s.foodCals, { color: colors.coral }]}>Undo</Text>
+          <Text style={[s.foodCals, { color: colors.coral }]}>
+            {t('shared.action.undo')}
+          </Text>
         </Pressable>
       ) : null}
     </View>

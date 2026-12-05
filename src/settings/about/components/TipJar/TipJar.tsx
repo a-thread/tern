@@ -8,6 +8,7 @@ import { TipFish } from './models/tipFish';
 import { tipThanks } from './models/tipThanks';
 import { TipTile } from './components/TipTile/TipTile';
 import { TipThanks } from './components/TipThanks/TipThanks';
+import { t } from '@shared/i18n/i18n';
 
 /** Unlocks nothing. Hidden when the store has no tips. */
 export function TipJar() {
@@ -31,7 +32,7 @@ export function TipJar() {
       }
     } catch (e) {
       console.warn('Could not leave a tip', e);
-      toast.show('Couldn’t reach the store. Please try again.');
+      toast.show(t('settings.tipJar.couldntReachTheStore'));
     } finally {
       setBusy(null);
     }

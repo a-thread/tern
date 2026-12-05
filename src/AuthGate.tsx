@@ -51,6 +51,7 @@ import {
   lapsedData,
   syncedData,
 } from './accountMoves';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * Signed out: the phone. Signed in with Plus: the account's log, on the phone and synced (the
@@ -178,10 +179,8 @@ enum ConsentStatus {
   Declined = 'declined',
 }
 
-const DECLINED_NOTICE =
-  'Sync is off, so your log is kept on this phone. Turn it on any time in Settings › Account and data.';
-const DECLINED_COPY_FAILED =
-  "Sync is off, so Tern is saving to this phone. Your account's log couldn't be copied here yet; Tern will try again.";
+const DECLINED_NOTICE = t('app.authGate.syncIsOffSo');
+const DECLINED_COPY_FAILED = t('app.authGate.syncIsOffSo2');
 
 /**
  * Nothing reaches the server until the account has agreed to the current policy. A backend
@@ -203,7 +202,7 @@ function ConsentGate({
     consent ? ConsentStatus.Checking : ConsentStatus.Given,
   );
   const [given, setGiven] = useState<HealthConsentRecord | null>(null);
-  const [phoneNotice, setPhoneNotice] = useState(DECLINED_NOTICE);
+  const [phoneNotice, setPhoneNotice] = useState<string>(DECLINED_NOTICE);
 
   // Kept on the phone so a launch without a connection doesn't ask again.
   const remember = useCallback(
@@ -280,15 +279,11 @@ function ConsentGate({
     await remember(null);
     try {
       await account.deleteAll();
-      setPhoneNotice(
-        "Consent withdrawn. Your log is on this phone, and your account's copy is erased.",
-      );
+      setPhoneNotice(t('app.authGate.consentWithdrawnYourLog'));
     } catch (e) {
       // Consent is gone, so stop syncing anyway; "Delete my data" there erases both.
       console.warn("Could not erase the account's log after withdrawing", e);
-      setPhoneNotice(
-        "Consent withdrawn and your log is on this phone, but your account's copy couldn't be erased yet. Use Delete my data to try again.",
-      );
+      setPhoneNotice(t('app.authGate.consentWithdrawnAndYour'));
     }
     setStatus(ConsentStatus.Declined);
   }, [backend, consent, remember, userId]);
@@ -377,8 +372,7 @@ function SignInOver({
 const s = StyleSheet.create({ fill: { flex: 1 } });
 
 /** Shown when the server doesn't count Plus yet, so the log is kept on the phone for now. */
-const NOT_SYNCED_NOTICE =
-  "Your account can't sync yet, so Tern is saving to this phone for now. It moves into your account once Tern Plus is confirmed.";
+const NOT_SYNCED_NOTICE = t('app.authGate.yourAccountCantSync');
 
 enum Fallback {
   /** The server doesn't count Plus, so the account's log is copied down and used on the phone. */
@@ -445,16 +439,14 @@ function AccountBackend({
           await engine.sync();
           if (queued > 0) {
             toast.show(
-              `Moved ${queued} ${queued === 1 ? 'entry' : 'entries'} from this phone into your account.`,
+              t('app.authGate.movedEntriesFromThis', { count: queued }),
             );
           }
         } catch (e) {
           // Kept on the phone and queued, so it's sent once the account can be reached.
           console.warn('Could not sync with the account', e);
           if (queued > 0) {
-            toast.show(
-              "Couldn't move this phone's data into your account yet. It's safe on the phone, and Tern will try again.",
-            );
+            toast.show(t('app.authGate.couldntMoveThisPhones'));
           }
         }
       }
@@ -469,9 +461,7 @@ function AccountBackend({
       .catch((e) => {
         // Nothing on the phone was cleared, so it's tried again next time.
         console.warn("Could not set up the account's log on this phone", e);
-        toast.show(
-          "Couldn't move this phone's data into your account yet. It's safe on the phone, and Tern will try again.",
-        );
+        toast.show(t('app.authGate.couldntMoveThisPhones'));
         if (live) setFallback(Fallback.Unconfirmed);
       });
     return () => {
@@ -547,18 +537,12 @@ function PhoneBackend({
         try {
           const copied = await copyToPhone(account, local.data!, db, lapsedFor);
           if (copied || always) {
-            toast.show(
-              notice ??
-                'Tern Plus has ended, so your data is kept on this phone now. Renew in Settings › Account and data to sync it again.',
-            );
+            toast.show(notice ?? t('app.authGate.ternPlusHasEnded'));
           }
         } catch (e) {
           // Carry on with what the phone has; the copy is tried again next time.
           console.warn("Could not copy the account's log onto the phone", e);
-          toast.show(
-            failedNotice ??
-              "Tern Plus has ended, and your account's data couldn't be copied onto this phone yet. Tern will try again.",
-          );
+          toast.show(failedNotice ?? t('app.authGate.ternPlusHasEnded2'));
         }
       }
       return lapsedFor && account
@@ -578,9 +562,7 @@ function PhoneBackend({
         if (!live) return;
         // Rare (a full or damaged disk). Say so rather than lose what they log without a word.
         console.warn('Could not open the local database', error);
-        toast.show(
-          "Couldn't open Tern's storage on this phone. Nothing will be saved for now.",
-        );
+        toast.show(t('app.authGate.couldntOpenTernsStorage'));
         setBackend(createBlankMemoryBackend());
       },
     );

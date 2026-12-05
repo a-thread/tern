@@ -5,6 +5,7 @@ import Svg, { Circle, G, Path } from 'react-native-svg';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { Milestones } from '@/domain/waypoints/models/milestone';
 import { useTheme } from '@shared/theme/useTheme';
+import { t } from '@shared/i18n/i18n';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -43,7 +44,7 @@ export function RouteStrip({
 }) {
   const { colors } = useTheme();
   const still = useReduceMotion();
-  const [t, setT] = useState(still ? 1 : 0);
+  const [flown, setFlown] = useState(still ? 1 : 0);
   const pop = useRef(new Animated.Value(still ? 1 : 0)).current;
   const stops = useMemo(
     () =>
@@ -53,12 +54,12 @@ export function RouteStrip({
 
   useEffect(() => {
     if (still) {
-      setT(1);
+      setFlown(1);
       pop.setValue(1);
       return;
     }
     const progress = new Animated.Value(0);
-    const id = progress.addListener(({ value }) => setT(value));
+    const id = progress.addListener(({ value }) => setFlown(value));
     const anim = Animated.sequence([
       Animated.delay(delay),
       Animated.timing(progress, {
@@ -81,7 +82,7 @@ export function RouteStrip({
     };
   }, [still, delay, pop]);
 
-  const at = from + (to - from) * t;
+  const at = from + (to - from) * flown;
   const bird = pointAt(at);
   const ahead = pointAt(Math.min(at + 0.01, 1));
   const angle =
@@ -94,7 +95,7 @@ export function RouteStrip({
       height={H}
       viewBox={`0 0 ${W} ${H}`}
       style={{ marginTop: 14 }}
-      accessibilityLabel='The route so far'
+      accessibilityLabel={t('journey.routeStrip.theRouteSoFar')}
     >
       <Path
         d={pathBetween(0, 1)}

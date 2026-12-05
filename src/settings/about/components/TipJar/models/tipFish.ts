@@ -1,6 +1,12 @@
+import { t } from '@shared/i18n/i18n';
+
 /** By rank, smallest first. App-only names; the store says "Small tip" and so on. */
 export class TipFish {
-  static readonly NAMES = ['sand eel', 'capelin', 'herring'] as const;
+  static readonly NAMES = [
+    t('settings.tipFish.sandEel'),
+    t('settings.tipFish.capelin'),
+    t('settings.tipFish.herring'),
+  ] as const;
   /** The fish icon's size on each tile, growing with the tip. */
   static readonly SIZES = [16, 20, 24] as const;
 

@@ -15,6 +15,7 @@ import { Bullet } from '../components/Bullet/Bullet';
 import { SettingsLink } from './components/SettingsLink/SettingsLink';
 import { Feature } from './components/Feature/Feature';
 import { FlockPicture } from './components/FlockPicture/FlockPicture';
+import { Language, t } from '@shared/i18n/i18n';
 
 const SEEN: IconName = 'eye-outline';
 const HIDDEN: IconName = 'eye-off-outline';
@@ -34,24 +35,35 @@ const badge = (name: IconName, bg: string, color: string) => (
  */
 export default function AboutTernaryScreen() {
   const { colors } = useTheme();
+  const resting = t('journey.aboutTernary.resting', {
+    link: Language.SLOT,
+  }).split(Language.SLOT);
+  const offTheMap = t('journey.aboutTernary.offTheMap', {
+    link: Language.SLOT,
+  }).split(Language.SLOT);
   return (
-    <TernaryPage title='How does it work?'>
-      <GroupLabel>What you can do together</GroupLabel>
+    <TernaryPage title={t('journey.aboutTernary.howDoesItWork')}>
+      <GroupLabel>{t('journey.aboutTernary.whatYouCanDo')}</GroupLabel>
       <Card>
-        <Feature first picture={<FlockPicture />} title='Fly one bird together'>
-          <Bullet first>
-            Each day you show up, resting or otherwise, your shared bird flies
-            further.
-          </Bullet>
+        <Feature
+          first
+          picture={<FlockPicture />}
+          title={t('journey.aboutTernary.flyOneBirdTogether')}
+        >
+          <Bullet first>{t('journey.aboutTernary.eachDayYouShow')}</Bullet>
           <Bullet>
-            {`When your shared bird reaches a new stop, everyone gets ${TernaryRules.ARRIVAL_POINTS} waypoints!`}
+            {t('journey.aboutTernary.whenYourSharedBird', {
+              arrivalPoints: TernaryRules.ARRIVAL_POINTS,
+            })}
           </Bullet>
         </Feature>
         <Feature
           picture={badge('fish', colors.sunTint, colors.sunDeep)}
-          title='Send fish'
+          title={t('journey.aboutTernary.sendFish')}
         >
-          {`Send each other up to ${TernaryRules.MAX_FISH_PER_DAY} fish a day, for encouragement as you all work towards your goals.`}
+          {t('journey.aboutTernary.sendEachOtherUp', {
+            maxFishPerDay: TernaryRules.MAX_FISH_PER_DAY,
+          })}
         </Feature>
         <Feature
           picture={badge(
@@ -59,59 +71,56 @@ export default function AboutTernaryScreen() {
             colors.glacierTint,
             colors.glacierDeep,
           )}
-          title='Send postcards'
+          title={t('journey.aboutTernary.sendPostcards')}
         >
-          When your own bird reaches a new stop, send a postcard about the place
-          you’ve reached.
+          {t('journey.aboutTernary.whenYourOwnBird')}
         </Feature>
         <Feature
           picture={badge('silverware-fork-knife', colors.kelpTint, colors.kelp)}
-          title='Swap meals'
+          title={t('journey.aboutTernary.swapMeals')}
         >
-          <Bullet first>
-            Share your saved meals with the people in your ternary. Recipes go
-            with their amounts.
-          </Bullet>
-          <Bullet>
-            Save a friend’s meal to your own, ready to log without working out
-            amounts.
-          </Bullet>
+          <Bullet first>{t('journey.aboutTernary.shareYourSavedMeals')}</Bullet>
+          <Bullet>{t('journey.aboutTernary.saveAFriendsMeal')}</Bullet>
         </Feature>
       </Card>
 
-      <GroupLabel>What friends can see</GroupLabel>
+      <GroupLabel>{t('journey.aboutTernary.whatFriendsCanSee')}</GroupLabel>
       <Card>
         <Bullet first icon={SEEN} iconColor={colors.kelp}>
-          That you showed up today
+          {t('journey.aboutTernary.thatYouShowedUp')}
         </Bullet>
         <Bullet icon={SEEN} iconColor={colors.kelp}>
-          That you’re resting, if you <SettingsLink>turn that on</SettingsLink>
+          {resting[0]}
+          <SettingsLink>{t('journey.aboutTernary.turnThatOn')}</SettingsLink>
+          {resting[1]}
         </Bullet>
         <Bullet icon={SEEN} iconColor={colors.kelp}>
-          The fish, postcards and meals you send
+          {t('journey.aboutTernary.theFishPostcardsAnd')}
         </Bullet>
       </Card>
 
-      <GroupLabel>What friends never see</GroupLabel>
+      <GroupLabel>{t('journey.aboutTernary.whatFriendsNeverSee')}</GroupLabel>
       <Card>
         <Bullet first icon={HIDDEN}>
-          What you eat or weigh
-        </Bullet>
-        <Bullet icon={HIDDEN}>How much you walk or exercise</Bullet>
-        <Bullet icon={HIDDEN}>
-          Your streak, or how far your own bird has flown (other than any
-          postcards you choose to send)
+          {t('journey.aboutTernary.whatYouEatOr')}
         </Bullet>
         <Bullet icon={HIDDEN}>
-          Calories or nutrition in the meals you share, or how much you ate
+          {t('journey.aboutTernary.howMuchYouWalk')}
+        </Bullet>
+        <Bullet icon={HIDDEN}>
+          {t('journey.aboutTernary.yourStreakOrHow')}
+        </Bullet>
+        <Bullet icon={HIDDEN}>
+          {t('journey.aboutTernary.caloriesOrNutritionIn')}
         </Bullet>
       </Card>
 
       <FootNote>
-        Want to stay off the map? Turn on{' '}
-        <SettingsLink>Fly privately in Ternary settings</SettingsLink>. You can
-        take a break or leave any time and keep all your waypoints. Everyone in
-        a ternary has Tern Plus, and you can be in one at a time.
+        {offTheMap[0]}
+        <SettingsLink>
+          {t('journey.aboutTernary.flyPrivatelyInTernary')}
+        </SettingsLink>
+        {offTheMap[1]}
       </FootNote>
     </TernaryPage>
   );

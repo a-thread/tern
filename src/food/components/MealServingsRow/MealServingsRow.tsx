@@ -8,13 +8,14 @@ import {
   cleanServings,
   typedYield,
 } from '@/domain/saved-meals/models/savedMeals';
+import { t } from '@shared/i18n/i18n';
 
 /** "Makes 8 servings": how many servings a meal makes, steppable or typed. More than 1 makes it a recipe. */
 export function MealServingsRow({
   value,
   onChange,
-  title = 'Makes',
-  sub = 'More than 1 makes it a recipe, logged by the serving',
+  title = t('food.mealServingsRow.makes'),
+  sub = t('food.mealServingsRow.moreThan1Makes'),
 }: {
   value: number;
   onChange: (servings: number) => void;
@@ -38,8 +39,8 @@ export function MealServingsRow({
         value={typed ?? String(value)}
         onDecrement={() => change(value - 1)}
         onIncrement={() => change(value + 1)}
-        decrementLabel='Make fewer servings'
-        incrementLabel='Make more servings'
+        decrementLabel={t('food.mealServingsRow.makeFewerServings')}
+        incrementLabel={t('food.mealServingsRow.makeMoreServings')}
         onChangeValue={(v) => {
           const text = v.replace(/[^0-9]/g, '');
           setTyped(text);
@@ -48,10 +49,14 @@ export function MealServingsRow({
         }}
         onEndEditing={() => setTyped(null)}
         keyboardType='number-pad'
-        valueLabel='Servings this meal makes'
+        valueLabel={t('food.mealServingsRow.servingsThisMealMakes')}
         valueMinWidth={36}
       />
-      <Text style={s.title}>{value === 1 ? 'serving' : 'servings'}</Text>
+      <Text style={s.title}>
+        {value === 1
+          ? t('food.mealServingsRow.serving')
+          : t('food.mealServingsRow.servings')}
+      </Text>
     </View>
   );
 }

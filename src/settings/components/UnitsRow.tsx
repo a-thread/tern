@@ -5,6 +5,7 @@ import { Row } from '@shared/components/ui';
 import { Units } from '@shared/utils/units';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useUnits } from '../../domain/settings/hooks/useUnits';
+import { t } from '@shared/i18n/i18n';
 
 const UNITS: readonly Units[] = [Units.Imperial, Units.Metric];
 
@@ -14,7 +15,7 @@ export function UnitsRow({ icon }: { icon?: React.ReactNode } = {}) {
   const { units } = useUnits();
   return (
     <Row
-      title='Units'
+      title={t('settings.unitsRow.units')}
       icon={icon}
       right={
         <PillToggle

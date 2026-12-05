@@ -10,6 +10,7 @@ import { useAuth } from '@/domain/auth/AuthContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { useWizard } from '../hooks/useWizard';
 import { WizardStep as Step } from '../models/wizardSteps';
+import { t } from '@shared/i18n/i18n';
 
 /** Tern's promises, each in the colour of what it's about (docs/design.md). */
 const PROMISES = [
@@ -19,7 +20,7 @@ const PROMISES = [
     icon: (color: string) => <TernMark size={24} color={color} />,
     color: 'violet',
     tint: 'violetTint',
-    text: 'Waypoints for logging, moving and resting',
+    text: t('welcome.intro.waypointsForLoggingMoving'),
   },
   {
     key: 'rest',
@@ -28,7 +29,7 @@ const PROMISES = [
     ),
     color: 'driftwood',
     tint: 'driftwoodTint',
-    text: 'Rest days keep your streak going',
+    text: t('welcome.intro.restDaysKeepYour'),
   },
   {
     key: 'no-guilt',
@@ -37,7 +38,7 @@ const PROMISES = [
     ),
     color: 'aurora',
     tint: 'auroraTint',
-    text: 'Targets are guides: nothing is flagged, above or below',
+    text: t('welcome.intro.targetsAreGuidesNothing'),
   },
 ] as const;
 
@@ -57,16 +58,19 @@ export default function IntroScreen() {
         // adaptive icon isn't decoded just to be shown small.
         <TernLogo style={s.mark} />
       }
-      title='Progress answers to your pace'
-      body='A minute of setup, then Today is yours.'
-      primary={{ label: 'Get started', onPress: wizard.next }}
-      skip={{ label: 'Skip setup', onPress: () => wizard.finish() }}
+      title={t('welcome.intro.progressAnswersToYour')}
+      body={t('welcome.intro.aMinuteOfSetup')}
+      primary={{ label: t('welcome.intro.getStarted'), onPress: wizard.next }}
+      skip={{
+        label: t('welcome.intro.skipSetup'),
+        onPress: () => wizard.finish(),
+      }}
       // Signing in loads the account's own settings, which have already been set up. Either
       // way the account question has been answered, so it isn't asked again later on.
       secondary={
         auth
           ? {
-              label: 'I already have an account',
+              label: t('welcome.intro.iAlreadyHaveAn'),
               onPress: () => wizard.answerAccount(() => auth.openSignIn()),
             }
           : undefined

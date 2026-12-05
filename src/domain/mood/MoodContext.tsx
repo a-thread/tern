@@ -11,6 +11,7 @@ import { useAward } from '../waypoints/hooks/useAward';
 import { entryFor } from './models/moodStats';
 import { isValidScore, type MoodEntry } from './models/moodEntry';
 import { WaypointSource } from '../waypoints/models/waypoint';
+import { t } from '@shared/i18n/i18n';
 
 /** How far back the context keeps check-ins: enough for the longest Trends range. */
 export const HISTORY_DAYS = 180;
@@ -85,7 +86,7 @@ export function MoodProvider({
         repo.save(entry),
         {
           log: 'Could not save check-in',
-          toast: "Couldn't save your check-in — please try again.",
+          toast: t('domain.moodContext.couldntSaveYourCheck'),
         },
       );
       return true;
@@ -97,7 +98,7 @@ export function MoodProvider({
     if (!editable) return;
     change((prev) => prev.filter((e) => e.day !== day), repo.remove(day), {
       log: 'Could not remove check-in',
-      toast: "Couldn't undo that — please try again.",
+      toast: t('domain.moodContext.couldntUndoThatPlease'),
     });
   }, [repo, day, editable, change]);
 

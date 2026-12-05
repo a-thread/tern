@@ -11,6 +11,7 @@ import { WaterTodoRow } from './WaterTodoRow/WaterTodoRow';
 import { formatLoggedAt } from '../../domain/weight/models/weightEntry';
 import { useDayItems } from '../hooks/useDayItems';
 import { useRootNavigation } from '../../navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 /** Earlier than yesterday has nothing open. Hidden when empty. */
 export function LeftToDoList() {
@@ -24,7 +25,11 @@ export function LeftToDoList() {
   if (!openItems.length) return null;
   return (
     <>
-      <GroupLabel>{isToday ? 'Left to do' : 'Left from yesterday'}</GroupLabel>
+      <GroupLabel>
+        {isToday
+          ? t('today.leftToDoList.leftToDo')
+          : t('today.leftToDoList.leftFromYesterday')}
+      </GroupLabel>
       <Group>
         {openItems.map((item) =>
           item.kind === 'water' ? (
@@ -32,8 +37,12 @@ export function LeftToDoList() {
           ) : item.kind === 'checkIn' ? (
             <Row
               key='check-in'
-              title='Check in'
-              sub={`${isToday ? 'How are your mood and stress today' : 'How were your mood and stress yesterday'}?`}
+              title={t('today.leftToDoList.checkIn')}
+              sub={
+                isToday
+                  ? t('today.leftToDoList.howAreYourMood')
+                  : t('today.leftToDoList.howWereYourMood')
+              }
               onPress={() => navigation.navigate('CheckIn')}
               icon={
                 <IconBadge bg={colors.violetTint}>
@@ -49,8 +58,10 @@ export function LeftToDoList() {
           ) : item.kind === 'medication' ? (
             <Row
               key={`med-${item.medicationId}`}
-              title={`Take ${item.name}`}
-              sub={`Due ${formatMinutes(item.at)}`}
+              title={t('today.leftToDoList.take', { name: item.name })}
+              sub={t('today.leftToDoList.due', {
+                minutes: formatMinutes(item.at),
+              })}
               icon={
                 <IconBadge bg={colors.violetTint}>
                   <Icon name='pill' size={16} color={colors.violet} />
@@ -63,9 +74,14 @@ export function LeftToDoList() {
                   hitSlop={8}
                   style={s.addBtn}
                   accessibilityRole='button'
-                  accessibilityLabel={`Mark ${item.name} due ${formatMinutes(item.at)} taken`}
+                  accessibilityLabel={t('today.leftToDoList.markDueTaken', {
+                    name: item.name,
+                    minutes: formatMinutes(item.at),
+                  })}
                 >
-                  <Text style={s.markText}>Mark taken</Text>
+                  <Text style={s.markText}>
+                    {t('today.leftToDoList.markTaken')}
+                  </Text>
                 </Pressable>
               }
             />
@@ -91,11 +107,14 @@ export function LeftToDoList() {
           ) : (
             <Row
               key='weight'
-              title='Log weight'
+              title={t('today.leftToDoList.logWeight')}
               sub={
                 lastWeight
-                  ? `Last: ${formatWeight(lastWeight.lb)}, ${formatLoggedAt(lastWeight.loggedAt)}`
-                  : 'No weight logged yet'
+                  ? t('today.leftToDoList.last', {
+                      weight: formatWeight(lastWeight.lb),
+                      loggedAt: formatLoggedAt(lastWeight.loggedAt),
+                    })
+                  : t('today.leftToDoList.noWeightLoggedYet')
               }
               onPress={() => navigation.navigate('LogWeight')}
               icon={

@@ -1,6 +1,7 @@
 import { cleanSpaces } from '@shared/utils/text';
 import { Frequency } from '@shared/models/frequency';
 import { dayKey } from '@shared/utils/date';
+import { t } from '@shared/i18n/i18n';
 
 /** A medication the user chose to track. Stored in settings; doses are stored separately. */
 export type Medication = {
@@ -35,9 +36,11 @@ export const cleanMedName = cleanSpaces;
 /** Why `name` can't be used for a medication, or null when it can. Names may repeat: one taken twice a day is added once per time. */
 export function validateMedName(name: string): string | null {
   const clean = cleanMedName(name);
-  if (!clean) return 'Give the medication a name.';
+  if (!clean) return t('domain.medication.giveTheMedicationA');
   if (clean.length > MedicationLimits.MAX_NAME_LENGTH)
-    return `Keep the name under ${MedicationLimits.MAX_NAME_LENGTH} characters.`;
+    return t('domain.medication.keepTheNameUnder', {
+      maxNameLength: MedicationLimits.MAX_NAME_LENGTH,
+    });
   return null;
 }
 

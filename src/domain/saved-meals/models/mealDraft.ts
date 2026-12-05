@@ -10,6 +10,7 @@ import {
   type SavedMealItem,
   SavedMealLimits,
 } from './savedMeals';
+import { t } from '@shared/i18n/i18n';
 
 /** How a saved or recent meal can be scaled when it is logged. */
 export class MealScale {
@@ -73,10 +74,10 @@ export const isDraftDirty = (d: MealDraft) =>
 export function validateDraft(d: MealDraft, meals: SavedMeal[]): string | null {
   const problem = validateMealName(d.name);
   if (problem) return problem;
-  if (!d.items.length) return 'Add at least one food.';
+  if (!d.items.length) return t('domain.mealDraft.addAtLeastOne');
   const clash = findMealByName(meals, d.name);
   if (clash && clash.id !== d.id) {
-    return `You already have a meal called “${clash.name}”.`;
+    return t('domain.mealDraft.youAlreadyHaveA', { name: clash.name });
   }
   return null;
 }

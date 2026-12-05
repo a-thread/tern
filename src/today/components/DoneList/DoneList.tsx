@@ -30,6 +30,8 @@ import { useDayItems } from '../../hooks/useDayItems';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { DoneBadge } from './components/DoneBadge';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** Read-only before yesterday, except "Meals logged" still opens the day in Food. */
 export function DoneList({
@@ -65,20 +67,24 @@ export function DoneList({
   // An older day with nothing on it says so; today and yesterday have "Left to do" above.
   if (!anythingDone)
     return editable || quietWhenEmpty ? null : (
-      <FootNote>Nothing logged this day.</FootNote>
+      <FootNote>{t('today.doneList.nothingLoggedThisDay')}</FootNote>
     );
   return (
     <>
-      <GroupLabel>{isToday ? 'Today so far' : dayWord(day, today)}</GroupLabel>
+      <GroupLabel>
+        {isToday ? t('today.doneList.todaySoFar') : dayWord(day, today)}
+      </GroupLabel>
       <Group>
         {mealsDone.length ? (
           <Row
             key='done-meals'
-            title='Meals logged'
+            title={t('today.doneList.mealsLogged')}
             sub={
               mealsDone.join(', ') +
               (showCalories && summary.meals
-                ? ` · ${summary.meals.calories.toLocaleString()} cal`
+                ? t('today.doneList.cal', {
+                    calories: formatNumber(summary.meals.calories),
+                  })
                 : '')
             }
             icon={<DoneBadge />}
@@ -89,7 +95,7 @@ export function DoneList({
         {summary.weighedIn ? (
           <Row
             key='done-weight'
-            title='Weighed in'
+            title={t('today.doneList.weighedIn')}
             sub={`${formatWeight(summary.weighedIn.lb)}, ${formatLoggedAt(summary.weighedIn.loggedAt)}`}
             icon={<DoneBadge />}
             chevron={editable}
@@ -101,18 +107,27 @@ export function DoneList({
         {weighInSkipped && !summary.weighedIn ? (
           <Row
             key='done-weight-skipped'
-            title='Skipped weigh-in'
+            title={t('today.doneList.skippedWeighIn')}
             icon={<DoneBadge />}
             // Mirrors "Skip" on the Log weight screen: the row is the action, and it puts the weigh-in back.
-            right={editable ? <Text style={s.markText}>Undo</Text> : undefined}
+            right={
+              editable ? (
+                <Text style={s.markText}>{t('shared.action.undo')}</Text>
+              ) : undefined
+            }
             onPress={editable ? () => setWeighInSkipped(day, false) : undefined}
           />
         ) : null}
         {summary.checkIn ? (
           <Row
             key='done-check-in'
-            title='Mood check-in'
-            sub={`Mood ${summary.checkIn.mood} · ${scoreWord(MoodMetric.Mood, summary.checkIn.mood)} · Stress ${summary.checkIn.stress} · ${scoreWord(MoodMetric.Stress, summary.checkIn.stress)}`}
+            title={t('today.doneList.moodCheckIn')}
+            sub={t('today.doneList.moodStress', {
+              mood: summary.checkIn.mood,
+              scoreWord: scoreWord(MoodMetric.Mood, summary.checkIn.mood),
+              stress: summary.checkIn.stress,
+              scoreWord2: scoreWord(MoodMetric.Stress, summary.checkIn.stress),
+            })}
             icon={<DoneBadge />}
             chevron={editable}
             onPress={
@@ -123,18 +138,25 @@ export function DoneList({
         {takenMedications.map((m) => (
           <Row
             key={`done-med-${m.id}`}
-            title={`Took ${m.name}`}
+            title={t('today.doneList.took', { name: m.name })}
             icon={<DoneBadge />}
             // Mirrors "Mark taken" in Left to do: the row is the action (today and yesterday).
-            right={editable ? <Text style={s.markText}>Undo</Text> : undefined}
+            right={
+              editable ? (
+                <Text style={s.markText}>{t('shared.action.undo')}</Text>
+              ) : undefined
+            }
             onPress={editable ? () => setTaken(m.id, false) : undefined}
           />
         ))}
         {waterDone && summary.waterOz !== null ? (
           <Row
             key='done-water'
-            title='Water'
-            sub={`${formatVolume(summary.waterOz)} of ${formatVolume(water.goalOz)}`}
+            title={t('today.doneList.water')}
+            sub={t('today.doneList.of', {
+              volume: formatVolume(summary.waterOz),
+              volume2: formatVolume(water.goalOz),
+            })}
             // A past day lists whatever was drunk; the tick is only for a goal that was met.
             icon={
               water.reached ? (
@@ -152,12 +174,16 @@ export function DoneList({
         {movementOnDay.length ? (
           <Row
             key='done-movement'
-            title={`Moved ${movementSummary(movementOnDay)}`}
+            title={t('today.doneList.moved', {
+              movementSummary: movementSummary(movementOnDay),
+            })}
             sub={
               fromHealthApp
-                ? `Includes workouts from ${healthAppName()}`
+                ? t('today.doneList.includesWorkoutsFrom', {
+                    healthAppName: healthAppName(),
+                  })
                 : editable
-                  ? 'Add more, or change one'
+                  ? t('today.doneList.addMoreOrChange')
                   : undefined
             }
             icon={<DoneBadge />}
@@ -172,8 +198,16 @@ export function DoneList({
         {summary.stepGoalReached ? (
           <Row
             key='done-steps'
-            title={movedToGoal ? 'Movement goal reached' : 'Step goal reached'}
-            sub={stepsReadable ? `${steps.toLocaleString()} steps` : undefined}
+            title={
+              movedToGoal
+                ? t('today.doneList.movementGoalReached')
+                : t('today.doneList.stepGoalReached')
+            }
+            sub={
+              stepsReadable
+                ? t('today.doneList.steps', { steps: formatNumber(steps) })
+                : undefined
+            }
             icon={<DoneBadge />}
             chevron
             onPress={() => navigation.navigate('Tabs', { screen: 'Trends' })}

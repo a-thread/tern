@@ -5,6 +5,7 @@ import { IconBadge, Row, Icon } from '@shared/components/ui';
 import { savedMealTotals } from '@/domain/saved-meals/models/savedMeals';
 import type { RecentMeal } from '@/food/log-food/models/recentMeals';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
+import { t } from '@shared/i18n/i18n';
 
 /** A meal from a past day: the day and meal it was, and what was in it. */
 export function RecentMealRow({
@@ -27,7 +28,11 @@ export function RecentMealRow({
         </IconBadge>
       }
       title={meal.title}
-      sub={`${showCalories ? `${cals} cal` : `${n} ${n === 1 ? 'food' : 'foods'}`} · ${names}`}
+      sub={
+        showCalories
+          ? t('food.recentMealRow.cal', { cals, names })
+          : t('food.recentMealRow.foods', { count: n, names })
+      }
       subLines={1}
       chevron
       onPress={onPress}

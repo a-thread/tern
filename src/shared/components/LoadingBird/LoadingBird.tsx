@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 
 import { useReduceMotion } from '../../hooks/useReduceMotion';
+import { t } from '../../i18n/i18n';
 
 // bird-sprite.png: 16 frames, each 260 x 560 px, laid out horizontally (4160 x 560).
 // The beak is anchored at the same pixel in every cell, so the bird stays put.
@@ -40,7 +41,7 @@ interface LoadingBirdProps {
 export default function LoadingBird({
   size = 56,
   color,
-  label = 'Loading',
+  label = t('shared.loadingBird.loading'),
   style,
   speed = 1,
   delay = 0,

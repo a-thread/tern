@@ -1,15 +1,14 @@
+import { t } from '@shared/i18n/i18n';
 import { StepsStatus } from '../../domain/activity/models/stepsStatus';
 
 /** No Settings link where the phone can't read steps at all. */
 export function noStepsNote(status: StepsStatus, readSteps: boolean): string {
   switch (status) {
     case StepsStatus.Connected:
-      return readSteps
-        ? ''
-        : 'Reading steps is off. Turn it on in Settings → Health data to see this.';
+      return readSteps ? '' : t('trends.steps.readingOff');
     case StepsStatus.NeedsPermission:
-      return 'Connect step data in Settings → Health data to see this.';
+      return t('trends.steps.connect');
     default:
-      return "Steps can't be read on this phone.";
+      return t('trends.steps.unavailable');
   }
 }

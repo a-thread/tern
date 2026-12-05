@@ -1,9 +1,10 @@
 import React from 'react';
 import { Text } from 'react-native';
 
+import { t } from '@shared/i18n/i18n';
 import { useTheme } from '@shared/theme/useTheme';
 import { Card, GroupLabel, Icon } from '@shared/components/ui';
-import { TrendRanges, TrendRange } from '../models/trendRange';
+import { TrendRanges, type TrendRange } from '../models/trendRange';
 import { ConsistencyGrid } from './ConsistencyGrid/ConsistencyGrid';
 import { Insight } from './Insight';
 import { longestConsecutiveStreak } from '../models/stepsSummary';
@@ -18,13 +19,9 @@ export function ConsistencyCard({ range }: { range: TrendRange }) {
 
   return (
     <>
-      <GroupLabel>Consistency</GroupLabel>
+      <GroupLabel>{t('trends.consistency.title')}</GroupLabel>
       <Card>
-        <Text style={typography.small}>
-          {range === TrendRange.SixMonths
-            ? 'Last 6 months'
-            : `Last ${TrendRanges.DAYS[range]} days`}
-        </Text>
+        <Text style={typography.small}>{TrendRanges.heading(range)}</Text>
         <ConsistencyGrid days={inRange} />
       </Card>
 
@@ -32,7 +29,7 @@ export function ConsistencyCard({ range }: { range: TrendRange }) {
         <Insight
           icon={<Icon name='trending-up' size={15} color={colors.aurora} />}
         >
-          {`Your longest streak in this period is ${streak} days.`}
+          {t('trends.consistency.longestStreak', { count: streak })}
         </Insight>
       ) : null}
     </>

@@ -1,4 +1,5 @@
 import type { Palette } from '@shared/theme/palette';
+import { t } from '@shared/i18n/i18n';
 import { DayState } from '@shared/models/dayState';
 
 export type DayStateStyle = {
@@ -33,11 +34,7 @@ export class DayStateLook {
   }
 
   /** What each kind of day is called in a legend. */
-  static readonly LABEL: Readonly<Record<DayState, string>> = {
-    [DayState.Goal]: 'goal met',
-    [DayState.Partial]: 'partial',
-    [DayState.Rest]: 'rest',
-    [DayState.Frozen]: 'freeze',
-    [DayState.None]: 'no steps',
-  };
+  static label(state: DayState): string {
+    return t(`trends.day.${state}`);
+  }
 }

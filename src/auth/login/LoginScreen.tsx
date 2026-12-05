@@ -9,6 +9,7 @@ import { LinkColumn } from '../components/LinkColumn';
 import { SubmitButton } from '../components/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';
 import { isValidEmail, isValidPassword } from '../../domain/auth/validation';
+import { t } from '@shared/i18n/i18n';
 
 export default function LoginScreen({
   email,
@@ -25,7 +26,9 @@ export default function LoginScreen({
 }) {
   const auth = useAuth()!;
   const [password, setPassword] = useState('');
-  const { busy, error, run } = useSubmit('Incorrect email or password');
+  const { busy, error, run } = useSubmit(
+    t('auth.login.incorrectEmailOrPassword'),
+  );
 
   const canSubmit = isValidEmail(email) && isValidPassword(password);
   // On success the session changes and AuthGate swaps this screen out.
@@ -37,24 +40,24 @@ export default function LoginScreen({
     <AuthLayout
       showMark
       title='Tern'
-      subtitle='Progress answers to your pace.'
+      subtitle={t('auth.login.progressAnswersToYour')}
       onBack={auth.closeSignIn}
-      backLabel='Back'
+      backLabel={t('shared.action.back')}
     >
       <AuthBanner variant='error' message={error || null} />
       <AuthBanner variant='info' message={infoMessage ?? null} />
 
       <FormField
-        label='Email address'
+        label={t('auth.login.emailAddress')}
         kind='email'
         autoComplete='email'
         value={email}
         onChangeText={onEmailChange}
         invalid={!isValidEmail(email)}
-        errorMessage='Enter a valid email address'
+        errorMessage={t('auth.login.enterAValidEmail')}
       />
       <FormField
-        label='Password'
+        label={t('auth.login.password')}
         kind='password'
         autoComplete='current-password'
         value={password}
@@ -63,16 +66,22 @@ export default function LoginScreen({
       />
 
       <SubmitButton
-        label='Sign in'
-        busyLabel='Signing in…'
+        label={t('auth.login.signIn')}
+        busyLabel={t('auth.login.signingIn')}
         busy={busy}
         disabled={!canSubmit}
         onPress={submit}
       />
 
       <LinkColumn>
-        <LinkButton label='Forgot password?' onPress={onForgotPassword} />
-        <LinkButton label='Create an account' onPress={onCreateAccount} />
+        <LinkButton
+          label={t('auth.login.forgotPassword')}
+          onPress={onForgotPassword}
+        />
+        <LinkButton
+          label={t('auth.login.createAnAccount')}
+          onPress={onCreateAccount}
+        />
       </LinkColumn>
     </AuthLayout>
   );

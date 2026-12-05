@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays } from '@shared/utils/date';
@@ -13,6 +14,7 @@ import { averageIntake, type IntakeAverage } from '../../models/intake';
 import { useFood } from '@/domain/food/FoodContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** Average calories and macros logged over the last week (or 30 days for longer ranges). */
 export function CaloriesTrendCard({
@@ -40,45 +42,45 @@ export function CaloriesTrendCard({
     'Could not load food history',
   );
 
+  const average = intake
+    ? t('trends.food.average', { days: foodDays })
+    : t('trends.food.none');
+
   // Calories and macros are tracked separately; the card shows whichever are shown.
   return (
-    <TrendCard title={showCalories ? 'Calories' : 'Macros'}>
+    <TrendCard
+      title={showCalories ? t('trends.food.calories') : t('trends.food.macros')}
+    >
       {showCalories ? (
         <TrendFigure
-          value={intake ? intake.calories.toLocaleString() : '—'}
-          sub={`${intake ? `daily average · last ${foodDays} days` : 'no food logged yet'} · target ${settings.calorieTarget.toLocaleString()}`}
+          value={intake ? formatNumber(intake.calories) : '—'}
+          sub={`${average} · ${t('trends.food.target', { calories: formatNumber(settings.calorieTarget) })}`}
         />
       ) : null}
       {showMacros ? (
         <View style={showCalories ? s.macroRow : s.macroRowAlone}>
           <MacroBox
             value={intake ? `${intake.protein}g` : '—'}
-            label='protein'
+            label={t('trends.food.protein')}
             bg={colors.kelpTint}
             color={colors.kelp}
           />
           <MacroBox
             value={intake ? `${intake.carbs}g` : '—'}
-            label='carbs'
+            label={t('trends.food.carbs')}
             bg={colors.glacierTint}
             color={colors.glacierDeep}
           />
           <MacroBox
             value={intake ? `${intake.fat}g` : '—'}
-            label='fat'
+            label={t('trends.food.fat')}
             bg={colors.sunTint}
             color={colors.sunDeep}
           />
         </View>
       ) : null}
       {/* With calories hidden, the macros say when there's nothing yet, as the calories line does. */}
-      {!showCalories ? (
-        <Text style={s.macroSub}>
-          {intake
-            ? `daily average · last ${foodDays} days`
-            : 'no food logged yet'}
-        </Text>
-      ) : null}
+      {!showCalories ? <Text style={s.macroSub}>{average}</Text> : null}
     </TrendCard>
   );
 }

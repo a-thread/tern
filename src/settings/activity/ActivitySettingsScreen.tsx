@@ -7,24 +7,25 @@ import { RestDaysRow } from './components/RestDaysRow';
 import { StreakReminderRows } from '../components/StreakReminderRows';
 import { MovementSettingsRows } from './components/MovementSettingsRows';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 /** Settings › Steps and activity: the step goal, rest days, movement, and the streak alert. */
 export default function ActivitySettingsScreen() {
   const navigation = useSettingsNavigation();
   return (
-    <SettingsPage title='Steps and activity'>
-      <GroupLabel>Steps</GroupLabel>
+    <SettingsPage title={t('settings.activitySettings.stepsAndActivity')}>
+      <GroupLabel>{t('settings.activitySettings.steps')}</GroupLabel>
       <Group>
         <StepGoalRow onPress={() => navigation.navigate('StepGoal')} />
         <RestDaysRow onPress={() => navigation.navigate('RestDays')} />
       </Group>
 
-      <GroupLabel>Movement</GroupLabel>
+      <GroupLabel>{t('settings.activitySettings.movement')}</GroupLabel>
       <Group>
         <MovementSettingsRows />
       </Group>
 
-      <GroupLabel>Reminder</GroupLabel>
+      <GroupLabel>{t('settings.activitySettings.reminder')}</GroupLabel>
       <Group>
         <StreakReminderRows />
       </Group>

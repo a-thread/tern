@@ -11,6 +11,8 @@ import { useMovement } from '../../domain/movement/MovementContext';
 import { entriesOn } from '../../domain/movement/models/movementEntry';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { dayKey, parseDayKey } from '@shared/utils/date';
+import { mealWord } from '@/domain/food/models/meals';
+import { t } from '@shared/i18n/i18n';
 
 const capitalize = (word: string) =>
   word.charAt(0).toUpperCase() + word.slice(1);
@@ -95,8 +97,10 @@ export function useDayItems() {
 
   // Meals done: those with food, then those marked "nothing today".
   const mealsDone = [
-    ...(summary.meals?.names ?? []).map(capitalize),
-    ...skippedMeals.map((m) => `no ${m}`),
+    ...(summary.meals?.names ?? []).map((m) => capitalize(mealWord(m))),
+    ...skippedMeals.map((m) =>
+      t('today.useDayItems.no', { meal: mealWord(m) }),
+    ),
   ];
   // Today's water shows once the goal is met; a past day shows whatever was drunk.
   const waterDone = summary.waterOz !== null && (water.reached || !isToday);

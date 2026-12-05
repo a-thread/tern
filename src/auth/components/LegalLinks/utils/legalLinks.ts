@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import { t } from '@shared/i18n/i18n';
 
 export class LegalUrls {
   static readonly PRIVACY = 'https://purlieus.dev/tern/privacy/';
@@ -14,8 +15,14 @@ export type LegalLink = { label: string; url: string };
  * and on iPhone the terms of use too (App Review guideline 3.1.2).
  */
 export function legalLinks(os = Platform.OS): LegalLink[] {
-  const privacy = { label: 'Privacy Policy', url: LegalUrls.PRIVACY };
+  const privacy = {
+    label: t('auth.legalLinks.privacyPolicy'),
+    url: LegalUrls.PRIVACY,
+  };
   return os === 'ios'
-    ? [{ label: 'Terms of Use', url: LegalUrls.APPLE_TERMS }, privacy]
+    ? [
+        { label: t('auth.legalLinks.termsOfUse'), url: LegalUrls.APPLE_TERMS },
+        privacy,
+      ]
     : [privacy];
 }

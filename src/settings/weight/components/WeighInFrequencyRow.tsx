@@ -4,6 +4,7 @@ import { PillToggle } from '../../components/PillToggle';
 import { Row } from '@shared/components/ui';
 import { Frequency } from '@shared/models/frequency';
 import { useSettings } from '@/domain/settings/SettingsContext';
+import { t } from '@shared/i18n/i18n';
 
 const FREQUENCIES = [Frequency.Daily, Frequency.Weekly];
 
@@ -12,18 +13,22 @@ export function WeighInFrequencyRow() {
   const { settings, updateSettings } = useSettings();
   return (
     <Row
-      title='How often'
+      title={t('settings.weighInFrequencyRow.howOften')}
       sub={
         settings.weighInFrequency === Frequency.Daily
-          ? 'Today asks for a weight every day'
-          : 'Today asks once a week'
+          ? t('settings.weighInFrequencyRow.todayAsksForA')
+          : t('settings.weighInFrequencyRow.todayAsksOnceA')
       }
       right={
         <PillToggle
           options={FREQUENCIES}
           value={settings.weighInFrequency}
           onChange={(f) => updateSettings({ weighInFrequency: f })}
-          label={(f) => (f === Frequency.Daily ? 'Daily' : 'Weekly')}
+          label={(f) =>
+            f === Frequency.Daily
+              ? t('settings.weighInFrequencyRow.daily')
+              : t('settings.weighInFrequencyRow.weekly')
+          }
         />
       }
     />

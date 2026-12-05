@@ -4,6 +4,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { MealCheckInNote } from '@/domain/meal-check-ins/models/mealCheckIn';
+import { t } from '@shared/i18n/i18n';
 
 /** The optional note on a meal check-in: a few lines of free text, with how much room is left. */
 export function NoteField({
@@ -22,19 +23,21 @@ export function NoteField({
         <TextInput
           value={value}
           onChangeText={onChange}
-          placeholder='Where you were, who with, how it tasted…'
+          placeholder={t('checkIn.noteField.whereYouWereWho')}
           placeholderTextColor={colors.ink3}
           maxLength={MealCheckInNote.MAX_LENGTH}
           multiline
           textAlignVertical='top'
-          accessibilityLabel='Note about this meal'
-          accessibilityHint='Optional'
+          accessibilityLabel={t('checkIn.noteField.noteAboutThisMeal')}
+          accessibilityHint={t('checkIn.noteField.optional')}
           style={s.input}
         />
       </View>
       {/* Only once the end is in sight, so an empty note isn't counting at you. */}
       {left <= 40 ? (
-        <Text style={s.count}>{`${left} characters left`}</Text>
+        <Text style={s.count}>
+          {t('checkIn.noteField.charactersLeft', { left })}
+        </Text>
       ) : null}
     </>
   );

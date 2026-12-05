@@ -7,6 +7,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
 import { space } from '@/shared/theme';
+import { t } from '@shared/i18n/i18n';
 
 /** Turning calories on here also shows the counts, since that's what was asked for. */
 export default function FoodStyleScreen() {
@@ -16,13 +17,13 @@ export default function FoodStyleScreen() {
   return (
     <WizardStep
       step={Step.FoodStyle}
-      title='Food logging options'
-      body='Pick what to track. Targets are for reference and never affect your waypoints.'
+      title={t('welcome.foodStyle.foodLoggingOptions')}
+      body={t('welcome.foodStyle.pickWhatToTrack')}
     >
       <Group style={s.group}>
         <ToggleRow
-          title='Track calories'
-          sub='A daily calorie target and calorie counts'
+          title={t('welcome.foodStyle.trackCalories')}
+          sub={t('welcome.foodStyle.aDailyCalorieTarget')}
           on={calories}
           onToggle={(v) =>
             updateSettings(
@@ -33,15 +34,15 @@ export default function FoodStyleScreen() {
           }
         />
         <ToggleRow
-          title='Track macros'
-          sub='Protein, carb and fat targets'
+          title={t('welcome.foodStyle.trackMacros')}
+          sub={t('welcome.foodStyle.proteinCarbAndFat')}
           on={settings.trackMacros}
           onToggle={(v) => updateSettings({ trackMacros: v })}
         />
         <MealCheckInToggleRow />
       </Group>
       {calories || settings.trackMacros ? null : (
-        <FootNote>Just what you ate and when, with no numbers.</FootNote>
+        <FootNote>{t('welcome.foodStyle.justWhatYouAte')}</FootNote>
       )}
     </WizardStep>
   );

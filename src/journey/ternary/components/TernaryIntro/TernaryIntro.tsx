@@ -8,6 +8,7 @@ import { useTernaryNavigation } from '@/navigation/useAppNavigation';
 import { Bullet } from '../Bullet/Bullet';
 import { TernaryButton } from '../TernaryButton/TernaryButton';
 import { FlockDrift } from './components/FlockDrift/FlockDrift';
+import { t } from '@shared/i18n/i18n';
 
 /** Out of a ternary: what one is and why you'd want one, then start one or join a friend's. */
 export function TernaryIntro() {
@@ -17,20 +18,19 @@ export function TernaryIntro() {
     <View>
       <FlockDrift />
 
-      <GroupLabel>What’s a ternary?</GroupLabel>
+      <GroupLabel>{t('journey.ternaryIntro.whatsATernary')}</GroupLabel>
       <Card>
         <Text style={s.pitch}>
-          Accountability buddies, without sharing the details. Friends see that
-          you showed up, never what you ate, weighed or walked.
+          {t('journey.ternaryIntro.accountabilityBuddiesWithoutSharing')}
         </Text>
-        <Bullet>Carry one shared bird further together</Bullet>
-        <Bullet>Cheer each other on with fish and postcards</Bullet>
-        <Bullet>Swap recipes, ready to log</Bullet>
+        <Bullet>{t('journey.ternaryIntro.carryOneSharedBird')}</Bullet>
+        <Bullet>{t('journey.ternaryIntro.cheerEachOtherOn')}</Bullet>
+        <Bullet>{t('journey.ternaryIntro.swapRecipesReadyTo')}</Bullet>
       </Card>
       <Group style={s.about}>
         <Row
-          title='How does it work?'
-          sub='What you can do together, and what friends see'
+          title={t('journey.ternaryIntro.howDoesItWork')}
+          sub={t('journey.ternaryIntro.whatYouCanDo')}
           chevron
           onPress={() => navigation.navigate('AboutTernary')}
         />
@@ -38,19 +38,16 @@ export function TernaryIntro() {
 
       <View style={s.actions}>
         <TernaryButton
-          label='Start a ternary'
+          label={t('journey.ternaryIntro.startATernary')}
           onPress={() => navigation.navigate('StartTernary')}
         />
         <TernaryButton
-          label='Join with a code'
+          label={t('journey.ternaryIntro.joinWithACode')}
           outline
           onPress={() => navigation.navigate('JoinTernary')}
         />
       </View>
-      <FootNote>
-        Everyone in a ternary has Tern Plus, and anyone can leave whenever they
-        like.
-      </FootNote>
+      <FootNote>{t('journey.ternaryIntro.everyoneInATernary')}</FootNote>
     </View>
   );
 }

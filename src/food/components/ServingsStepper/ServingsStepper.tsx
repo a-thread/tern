@@ -7,13 +7,14 @@ import {
   stepServings,
   typedServings,
 } from '@/domain/food/models/servings';
+import { t } from '@shared/i18n/i18n';
 
 /** Typing past `max` shows `max`, so the field always says what will be logged. */
 export function ServingsStepper({
   value,
   onChange,
   max = Servings.MAX,
-  valueLabel = 'Servings',
+  valueLabel = t('food.servingsStepper.servings'),
 }: {
   value: number;
   onChange: (servings: number) => void;
@@ -31,8 +32,8 @@ export function ServingsStepper({
       value={typed ?? formatCount(value)}
       onDecrement={() => step(-Servings.STEP)}
       onIncrement={() => step(Servings.STEP)}
-      decrementLabel='Fewer servings'
-      incrementLabel='More servings'
+      decrementLabel={t('food.servingsStepper.fewerServings')}
+      incrementLabel={t('food.servingsStepper.moreServings')}
       onChangeValue={(v) => {
         const text = v.replace(/[^0-9.,]/g, '');
         const n = typedServings(text);

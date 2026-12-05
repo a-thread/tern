@@ -8,36 +8,44 @@ import {
   WaypointSource,
   type LedgerEvent,
 } from '../../domain/waypoints/models/waypoint';
+import { t } from '@shared/i18n/i18n';
+import { listText } from '@shared/i18n/listText';
+import { Meal } from '@/domain/food/models/foodEntry';
+import { mealWord } from '@/domain/food/models/meals';
 
 /** One line of "today" on the waypoints card: what was earned, and for how much. */
 export type EarnedLine = { label: string; points: number };
 
 const LABELS: Partial<Record<WaypointSource, string>> = {
   // Steps or movement minutes: either makes a goal day.
-  [WaypointSource.Steps]: 'Goal day',
-  [WaypointSource.Meals]: 'All meals logged',
-  [WaypointSource.Water]: 'Water goal',
-  [WaypointSource.Movement]: 'Movement',
-  [WaypointSource.Mood]: 'Check-in',
-  [WaypointSource.Medication]: 'Medication',
-  [WaypointSource.Weight]: 'Weigh-in',
-  [WaypointSource.Rest]: 'Rest day',
-  [WaypointSource.Streak]: 'Streak bonus',
-  [WaypointSource.Arrival]: 'Arrived together',
+  [WaypointSource.Steps]: t('journey.waypointSummary.goalDay'),
+  [WaypointSource.Meals]: t('journey.waypointSummary.allMealsLogged'),
+  [WaypointSource.Water]: t('journey.waypointSummary.waterGoal'),
+  [WaypointSource.Movement]: t('journey.waypointSummary.movement'),
+  [WaypointSource.Mood]: t('journey.waypointSummary.checkInLine'),
+  [WaypointSource.Medication]: t('journey.waypointSummary.medication'),
+  [WaypointSource.Weight]: t('journey.waypointSummary.weighIn'),
+  [WaypointSource.Rest]: t('journey.waypointSummary.restDay'),
+  [WaypointSource.Streak]: t('journey.waypointSummary.streakBonus'),
+  [WaypointSource.Arrival]: t('journey.waypointSummary.arrivedTogether'),
 };
 
-const MEALS: { source: WaypointSource; name: string }[] = [
-  { source: WaypointSource.Breakfast, name: 'breakfast' },
-  { source: WaypointSource.Lunch, name: 'lunch' },
-  { source: WaypointSource.Dinner, name: 'dinner' },
+// `name` is the stored meal (`Tracking.skippedMeals` holds those); `mealWord` says it.
+const MEALS: { source: WaypointSource; name: Meal }[] = [
+  { source: WaypointSource.Breakfast, name: Meal.Breakfast },
+  { source: WaypointSource.Lunch, name: Meal.Lunch },
+  { source: WaypointSource.Dinner, name: Meal.Dinner },
 ];
 
 /** "breakfast", "breakfast and lunch", "breakfast, lunch and dinner" — capitalised. */
 function listOf(names: string[]): string {
   const text =
     names.length <= 2
-      ? names.join(' and ')
-      : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+      ? listText(names, 'and')
+      : t('journey.waypointSummary.and', {
+          names: names.slice(0, -1).join(', '),
+          last: names[names.length - 1],
+        });
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
@@ -63,7 +71,7 @@ export function earnedOn(
   const meals = MEALS.filter((m) => has(m.source));
   if (meals.length) {
     lines.push({
-      label: listOf(meals.map((m) => m.name)),
+      label: listOf(meals.map((m) => mealWord(m.name))),
       points: meals.reduce((sum, m) => sum + pointsOf(m.source), 0),
     });
   }
@@ -112,18 +120,30 @@ export function stillOpen(
       (m) => !done.has(m.source) && !tracking.skippedMeals?.includes(m.name),
     );
   if (meal)
-    open.push({ label: `Log ${meal.name}`, points: pointsFor(meal.source) });
+    open.push({
+      label: t('journey.waypointSummary.log', { name: mealWord(meal.name) }),
+      points: pointsFor(meal.source),
+    });
   if (tracking.mood && !done.has(WaypointSource.Mood)) {
-    open.push({ label: 'Check in', points: pointsFor(WaypointSource.Mood) });
+    open.push({
+      label: t('journey.waypointSummary.checkIn'),
+      points: pointsFor(WaypointSource.Mood),
+    });
   }
   if (tracking.water && !done.has(WaypointSource.Water)) {
-    open.push({ label: 'Water goal', points: pointsFor(WaypointSource.Water) });
+    open.push({
+      label: t('journey.waypointSummary.waterGoal'),
+      points: pointsFor(WaypointSource.Water),
+    });
   }
   if (tracking.goal && !done.has(WaypointSource.Steps))
-    open.push({ label: 'Daily goal', points: pointsFor(WaypointSource.Steps) });
+    open.push({
+      label: t('journey.waypointSummary.dailyGoal'),
+      points: pointsFor(WaypointSource.Steps),
+    });
   if (tracking.movement && !done.has(WaypointSource.Movement)) {
     open.push({
-      label: 'Log movement',
+      label: t('journey.waypointSummary.logMovement'),
       points: pointsFor(WaypointSource.Movement),
     });
   }
@@ -148,7 +168,9 @@ export function legFor(total: number, events: LedgerEvent[]): Leg {
   // At a migration's first stop, the leg starts at the colony.
   const fromSameLap = prev && prev.waypoints > lapStart ? prev : null;
   return {
-    fromName: fromSameLap ? fromSameLap.name : 'Greenland',
+    fromName: fromSameLap
+      ? fromSameLap.name
+      : t('journey.waypointSummary.greenland'),
     from: fromSameLap ? fromSameLap.waypoints : lapStart,
     next,
   };

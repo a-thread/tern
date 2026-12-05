@@ -3,6 +3,7 @@ import { View, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { useTheme } from '@shared/theme/useTheme';
 import { TabHeader } from '@shared/components/TabHeader/TabHeader';
 import { FootNote, SegmentedControl } from '@shared/components/ui';
@@ -37,7 +38,7 @@ export default function TrendsScreen() {
     <View
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
-      <TabHeader eyebrow={monthName(todayKey)} title='Trends' />
+      <TabHeader eyebrow={monthName(todayKey)} title={t('trends.title')} />
 
       <ScrollView
         refreshControl={refreshControl}
@@ -48,6 +49,7 @@ export default function TrendsScreen() {
       >
         <SegmentedControl
           options={TrendRanges.ALL}
+          label={TrendRanges.tab}
           value={range}
           onChange={setRange}
           style={s.seg}
@@ -76,8 +78,8 @@ export default function TrendsScreen() {
 
         <FootNote>
           {settings.trackWeight
-            ? 'Averages smooth out day-to-day noise. Single-day weight changes are mostly water and rarely meaningful.'
-            : 'Averages smooth out day-to-day noise.'}
+            ? t('trends.noiseWithWeight')
+            : t('trends.noise')}
         </FootNote>
       </ScrollView>
     </View>

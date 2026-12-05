@@ -7,6 +7,8 @@ import { useSliderValue } from '../../hooks/useSliderValue';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { CalorieTarget } from '@/domain/food/models/calorieTarget';
 import { rescaleMacros } from '@/domain/food/models/macroSplit';
+import { t } from '../../i18n/i18n';
+import { formatNumber } from '../../i18n/formatNumber';
 
 /** Macro grams move with it so the split holds. */
 export function CalorieTargetPicker() {
@@ -34,8 +36,10 @@ export function CalorieTargetPicker() {
   return (
     <>
       <View style={s.display}>
-        <Text style={s.num}>{slider.shown.toLocaleString()}</Text>
-        <Text style={s.unit}>calories per day</Text>
+        <Text style={s.num}>{formatNumber(slider.shown)}</Text>
+        <Text style={s.unit}>
+          {t('shared.calorieTargetPicker.caloriesPerDay')}
+        </Text>
       </View>
 
       <View style={s.chips}>
@@ -60,12 +64,8 @@ export function CalorieTargetPicker() {
         <View style={[s.sliderKnob, { left: `${slider.fillPct}%` }]} />
       </View>
       <View style={s.sliderEnds}>
-        <Text style={s.sliderEndText}>
-          {CalorieTarget.MIN.toLocaleString()}
-        </Text>
-        <Text style={s.sliderEndText}>
-          {CalorieTarget.MAX.toLocaleString()}
-        </Text>
+        <Text style={s.sliderEndText}>{formatNumber(CalorieTarget.MIN)}</Text>
+        <Text style={s.sliderEndText}>{formatNumber(CalorieTarget.MAX)}</Text>
       </View>
     </>
   );

@@ -8,6 +8,7 @@ import {
   Reminders,
   ReminderKey,
 } from '../../domain/settings/models/reminderPlan';
+import { t } from '@shared/i18n/i18n';
 
 const LAST_HOUR = 23 * 60;
 const clampMinutes = (minutes: number) =>
@@ -20,13 +21,13 @@ export function WaterReminderRows() {
   if (!settings.trackWater) return null;
   return (
     <ReminderBlock
-      title='Water reminder'
+      title={t('settings.waterReminderRows.waterReminder')}
       sub={text.water}
       on={water.on}
       onToggle={(on) => patch(ReminderKey.Water, { on })}
     >
       <TimeStepperRow
-        label='From'
+        label={t('settings.waterReminderRows.from')}
         value={formatMinutes(water.start)}
         onStep={(d) => {
           const start = clampMinutes(water.start + d * 60);
@@ -34,7 +35,7 @@ export function WaterReminderRows() {
         }}
       />
       <TimeStepperRow
-        label='Until'
+        label={t('settings.waterReminderRows.until')}
         value={formatMinutes(water.end)}
         onStep={(d) => {
           const end = clampMinutes(water.end + d * 60);
@@ -42,8 +43,14 @@ export function WaterReminderRows() {
         }}
       />
       <TimeStepperRow
-        label='Every'
-        value={water.everyHours === 1 ? '1 hour' : `${water.everyHours} hours`}
+        label={t('settings.waterReminderRows.every')}
+        value={
+          water.everyHours === 1
+            ? '1 hour'
+            : t('settings.waterReminderRows.hours', {
+                everyHours: water.everyHours,
+              })
+        }
         onStep={(d) =>
           patch(ReminderKey.Water, {
             everyHours: Math.min(

@@ -4,14 +4,15 @@ import { StyleSheet, Text, View } from 'react-native';
 import { radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { ServingsStepper } from '../ServingsStepper/ServingsStepper';
+import { t } from '@shared/i18n/i18n';
 
 /** "How many servings?" for a recipe: quarter steps, or tap the number and type it. */
 export function RecipeServings({
   value,
   makes,
   onChange,
-  title = 'How many servings?',
-  sub = `This makes ${makes}`,
+  title = t('food.recipeServings.howManyServings'),
+  sub = t('food.recipeServings.thisMakes', { makes }),
 }: {
   value: number;
   /** How many servings the whole recipe makes. */
@@ -33,7 +34,7 @@ export function RecipeServings({
         value={value}
         onChange={onChange}
         max={makes}
-        valueLabel='Servings eaten'
+        valueLabel={t('food.recipeServings.servingsEaten')}
       />
     </View>
   );

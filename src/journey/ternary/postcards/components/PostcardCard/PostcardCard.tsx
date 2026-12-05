@@ -14,6 +14,7 @@ import { stopNamed } from '@/domain/ternary/models/stopover';
 import type { Postcard } from '@/domain/ternary/models/ternary';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { photoFor } from '@/journey/models/destinationPhotos';
+import { t } from '@shared/i18n/i18n';
 
 /** Each card sits a little askew, the way postcards land on a table; the tilt repeats. */
 class Tilt {
@@ -40,11 +41,13 @@ export function PostcardCard({
   const navigation = useRootNavigation();
   const stop = stopNamed(card.stopId);
   if (!stop) return null;
-  const from = card.yours ? 'You sent this' : `From ${card.fromName}`;
+  const from = card.yours
+    ? t('journey.postcardCard.youSentThis')
+    : t('journey.postcardCard.from', { fromName: card.fromName });
   const photo = photoFor(stop.id);
   const words = (
     <View style={s.words}>
-      <Text style={s.greetings}>Greetings from</Text>
+      <Text style={s.greetings}>{t('journey.postcardCard.greetingsFrom')}</Text>
       <Text style={s.place} numberOfLines={2}>
         {stop.name}
       </Text>
@@ -60,8 +63,17 @@ export function PostcardCard({
       ]}
       onPress={() => navigation.navigate('Postcard', { id: card.id })}
       accessibilityRole='button'
-      accessibilityLabel={`Postcard ${card.yours ? 'you sent' : `from ${card.fromName}`}: greetings from ${stop.name}`}
-      accessibilityHint='Opens the postcard'
+      accessibilityLabel={
+        card.yours
+          ? t('journey.postcardCard.postcardYouSentGreetings', {
+              name: stop.name,
+            })
+          : t('journey.postcardCard.postcardFromGreetingsFrom', {
+              fromName: card.fromName,
+              name: stop.name,
+            })
+      }
+      accessibilityHint={t('journey.postcardCard.opensThePostcard')}
     >
       {photo ? (
         <ImageBackground
@@ -91,7 +103,9 @@ export function PostcardCard({
         <Text style={s.from} numberOfLines={1}>
           {from}
         </Text>
-        <Text style={typography.small}>Tap to open</Text>
+        <Text style={typography.small}>
+          {t('journey.postcardCard.tapToOpen')}
+        </Text>
       </View>
     </Pressable>
   );

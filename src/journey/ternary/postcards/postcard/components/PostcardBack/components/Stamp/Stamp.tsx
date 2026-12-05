@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import { font, gradients, postcardColors, space } from '@shared/theme';
 import { FlockLooks } from '@/journey/models/flockLooks';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * A postcard's stamp: the sender's own tern, in the colour they fly as in the flock, on a
@@ -14,7 +15,7 @@ export function Stamp({ look }: { look: number }) {
     <View
       style={s.edge}
       accessible
-      accessibilityLabel='Stamp: the sender’s tern'
+      accessibilityLabel={t('journey.stamp.stampTheSendersTern')}
     >
       <LinearGradient colors={[...gradients.journey]} style={s.sky}>
         <Image

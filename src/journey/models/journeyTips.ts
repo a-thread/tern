@@ -1,22 +1,23 @@
 import { Tip } from '@/domain/settings/models/onboarding';
+import { t } from '@shared/i18n/i18n';
 
 /** What each tip on Journey says: a bold opening, then the rest. */
 export function journeyTipText(tip: Tip): { lead: string; rest: string } {
   switch (tip) {
     case Tip.MapZoom:
       return {
-        lead: 'See the whole route.',
-        rest: 'Tap here, or double-tap the map, to zoom out. Do it again to come back to your tern.',
+        lead: t('journey.journeyTips.seeTheWholeRoute'),
+        rest: t('journey.journeyTips.tapHereOrDouble'),
       };
     case Tip.MapView:
       return {
-        lead: 'Flat map or globe.',
-        rest: 'Switch how the Atlantic is drawn. Tern remembers which you pick.',
+        lead: t('journey.journeyTips.flatMapOrGlobe'),
+        rest: t('journey.journeyTips.switchHowTheAtlantic'),
       };
     default:
       return {
-        lead: 'Tap a stop to see where it is.',
-        rest: 'Its name shows on the map. Pinch to zoom in, and drag to look around.',
+        lead: t('journey.journeyTips.tapAStopTo'),
+        rest: t('journey.journeyTips.itsNameShowsOn'),
       };
   }
 }

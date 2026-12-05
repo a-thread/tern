@@ -1,5 +1,6 @@
 import { round1 } from '@shared/utils/number';
 import type { Portion } from '../sources/searchResult';
+import { t } from '@shared/i18n/i18n';
 
 /** "100 g" or "1.5 cup (237 g)"; null for "1 bar". */
 export function gramsOf(label: string): number | null {
@@ -63,7 +64,10 @@ export class Servings {
 /** "1.5 servings", "2 × 1 cup", or the size alone for one. */
 export function servingsText(servings: number, label: string): string {
   if (label.trim().toLowerCase() === Servings.PLAIN)
-    return `${formatCount(servings)} ${servings === 1 ? 'serving' : 'servings'}`;
+    return t('domain.servings.servings', {
+      count: servings,
+      servings: formatCount(servings),
+    });
   return servings === 1 ? label : `${formatCount(servings)} × ${label}`;
 }
 

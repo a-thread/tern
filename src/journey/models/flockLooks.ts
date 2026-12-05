@@ -1,4 +1,5 @@
 import { flockColors } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * How each friend looks in a ternary's flock: one of eight tern poses from design's Arctic
@@ -10,19 +11,21 @@ import { flockColors } from '@shared/theme';
 export class FlockLooks {
   /** Each look's colour, for its name ("Mint tern"); in `flockColors` order. */
   static readonly NAMES = [
-    'White',
-    'Mint',
-    'Gold',
-    'Salmon',
-    'Lavender',
-    'Sky',
-    'Lime',
-    'Steel',
+    t('journey.flockLooks.white'),
+    t('journey.flockLooks.mint'),
+    t('journey.flockLooks.gold'),
+    t('journey.flockLooks.salmon'),
+    t('journey.flockLooks.lavender'),
+    t('journey.flockLooks.sky'),
+    t('journey.flockLooks.lime'),
+    t('journey.flockLooks.steel'),
   ];
 
   /** What a look is called, for choosing it and for a screen reader: "Mint tern". */
   static nameOf(look: number) {
-    return `${FlockLooks.NAMES[look % FlockLooks.NAMES.length]} tern`;
+    return t('journey.flockLooks.tern', {
+      look: FlockLooks.NAMES[look % FlockLooks.NAMES.length],
+    });
   }
 
   static readonly SOURCES = [

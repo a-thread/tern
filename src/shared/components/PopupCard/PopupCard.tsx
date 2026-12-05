@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { font } from '@shared/theme';
 import { lightColors } from '@shared/theme/palette';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
+import { t } from '../../i18n/i18n';
 
 /** The card's width; the confetti and route are laid out against it. */
 export const CARD_WIDTH = 280;
@@ -57,7 +58,7 @@ export function PopupCard({
               style={s.close}
               onPress={close}
               hitSlop={10}
-              accessibilityLabel='Close'
+              accessibilityLabel={t('shared.popupCard.close')}
             >
               <Text style={s.closeText}>✕</Text>
             </Pressable>
@@ -68,7 +69,9 @@ export function PopupCard({
                 hitSlop={8}
                 accessibilityRole='link'
               >
-                <Text style={s.link}>See your journey ›</Text>
+                <Text style={s.link}>
+                  {t('shared.popupCard.seeYourJourney')}
+                </Text>
               </Pressable>
             ) : null}
           </LinearGradient>

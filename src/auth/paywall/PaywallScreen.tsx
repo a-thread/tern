@@ -21,20 +21,20 @@ import { SubmitButton } from '../components/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';
 import { LegalLinks } from '../components/LegalLinks/LegalLinks';
 import { PlanChoice } from './components/PlanChoice/PlanChoice';
+import { t } from '@shared/i18n/i18n';
 
 const STORE = storeName();
 /** What Supporter adds, said plainly under its name. */
-const SUPPORTER_THANKS =
-  "Everything in Plus, with a thank-you: a color of your choosing for your tern's trail on Journey.";
+const SUPPORTER_THANKS = t('auth.paywall.everythingInPlusWith');
 
 // Honest about what's free: the phone's own backup and export already keep a log safe, so
 // Plus is the log on every phone, and keeping Tern going.
 const WHAT_PLUS_ADDS = [
-  'Your log on every phone you sign in to, kept on Tern’s server',
-  'Tern kept going, with no ads and nothing sold',
+  t('auth.paywall.yourLogOnEvery'),
+  t('auth.paywall.ternKeptGoingWith'),
 ];
 
-const FOUNDING_NOTE = 'Founding price, kept while you stay subscribed';
+const FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
 
 /**
  * Tern Plus, before making an account. Everything else in Tern stays free, and leaving here
@@ -46,7 +46,7 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
   const [chosen, setChosen] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const { busy, error, run } = useSubmit(
-    `Couldn't reach ${STORE}. Please try again.`,
+    t('auth.paywall.couldntReachPleaseTry', { store: STORE }),
   );
 
   // The first plan (yearly when there is one) starts out chosen.
@@ -70,7 +70,7 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
       found = await restore();
     });
     if (ok && !found) {
-      setInfo(`No Tern Plus purchase was found on this ${STORE} account.`);
+      setInfo(t('auth.paywall.noTernPlusPurchase', { store: STORE }));
     }
   };
 
@@ -89,18 +89,14 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
   return (
     <AuthLayout
       showMark
-      title='Tern Plus'
-      subtitle='Everything in Tern stays free. Plus adds an account that keeps your data safe.'
+      title={t('auth.paywall.ternPlus')}
+      subtitle={t('auth.paywall.everythingInTernStays')}
       onBack={onBack}
     >
       <AuthBanner variant='error' message={error || null} />
       <AuthBanner
         variant='info'
-        message={
-          unavailable
-            ? "Tern Plus can't be bought right now. Please try again later."
-            : info
-        }
+        message={unavailable ? t('auth.paywall.ternPlusCantBe') : info}
       />
 
       <BulletList items={WHAT_PLUS_ADDS.map((text) => ({ text }))} />
@@ -119,20 +115,23 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
       ))}
 
       <SubmitButton
-        label='Continue'
-        busyLabel='Waiting for the store…'
+        label={t('auth.paywall.continue')}
+        busyLabel={t('auth.paywall.waitingForTheStore')}
         busy={busy}
         disabled={!chosen}
         onPress={buy}
       />
       <Text style={s.fine}>
-        {`Paid through ${STORE}. Renews until you cancel in ${STORE}. If Plus ever ends, nothing is deleted: Tern keeps working on this phone.`}
+        {t('auth.paywall.paidThroughRenewsUntil', { store: STORE })}
       </Text>
       <LegalLinks />
 
       <LinkColumn>
-        <LinkButton label='Restore a purchase' onPress={restorePurchase} />
-        <LinkButton label='Not now' onPress={onBack} />
+        <LinkButton
+          label={t('auth.paywall.restoreAPurchase')}
+          onPress={restorePurchase}
+        />
+        <LinkButton label={t('shared.action.notNow')} onPress={onBack} />
       </LinkColumn>
     </AuthLayout>
   );

@@ -8,6 +8,7 @@ import { Icon } from '@shared/components/ui';
 import { TRAIL_PALETTE } from '@shared/models/trailPalette';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { TrailColors } from '@/domain/settings/models/trailColor';
+import { t } from '@shared/i18n/i18n';
 
 /** Stacked so each name fits. */
 export function TrailPicker() {
@@ -27,7 +28,7 @@ export function TrailPicker() {
             onPress={() => updateSettings({ trailColor: trail })}
             accessibilityRole='radio'
             accessibilityState={{ checked: chosen }}
-            accessibilityLabel={`${name} trail`}
+            accessibilityLabel={t('journey.trailPicker.trail', { name })}
           >
             <View
               style={[s.stroke, { backgroundColor: TRAIL_PALETTE[trail] }]}

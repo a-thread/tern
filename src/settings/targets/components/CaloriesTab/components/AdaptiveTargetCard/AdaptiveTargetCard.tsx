@@ -17,6 +17,8 @@ import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
 import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 const AIMS = Object.values(Aim);
 
@@ -31,14 +33,14 @@ export function AdaptiveTargetCard() {
 
   return (
     <>
-      <GroupLabel>Adaptive target</GroupLabel>
+      <GroupLabel>{t('settings.adaptiveTargetCard.adaptiveTarget')}</GroupLabel>
       <Group>
         <ToggleRow
-          title='Adapt my target'
+          title={t('settings.adaptiveTargetCard.adaptMyTarget')}
           sub={
             adaptive.available
-              ? 'Learns how much energy you use from your log and weight trend'
-              : 'Needs weight tracked'
+              ? t('settings.adaptiveTargetCard.learnsHowMuchEnergy')
+              : t('settings.adaptiveTargetCard.needsWeightTracked')
           }
           on={adaptive.available && settings.adaptTarget}
           onToggle={(v) =>
@@ -49,7 +51,9 @@ export function AdaptiveTargetCard() {
 
       {adaptive.on ? (
         <>
-          <Text style={s.label}>Aiming to</Text>
+          <Text style={s.label}>
+            {t('settings.adaptiveTargetCard.aimingTo')}
+          </Text>
           <SegmentedControl
             options={AIMS}
             value={settings.aim}
@@ -59,12 +63,22 @@ export function AdaptiveTargetCard() {
 
           <View style={s.card}>
             {e === null ? (
-              <Text style={s.sub}>Working it out…</Text>
+              <Text style={s.sub}>
+                {t('settings.adaptiveTargetCard.workingItOut')}
+              </Text>
             ) : e.status === 'learning' ? (
               <>
-                <Text style={s.title}>Learning your energy use</Text>
+                <Text style={s.title}>
+                  {t('settings.adaptiveTargetCard.learningYourEnergyUse')}
+                </Text>
                 <Text style={s.sub}>
-                  {`${e.loggedDays} of ${e.neededDays} days logged · ${e.weighIns} of ${e.neededWeighIns} weigh-ins, over the last ${AdaptiveTarget.WINDOW_DAYS} days`}
+                  {t('settings.adaptiveTargetCard.ofDaysLoggedOf', {
+                    loggedDays: e.loggedDays,
+                    neededDays: e.neededDays,
+                    weighIns: e.weighIns,
+                    neededWeighIns: e.neededWeighIns,
+                    windowDays: AdaptiveTarget.WINDOW_DAYS,
+                  })}
                 </Text>
                 <View style={{ marginTop: space.sm }}>
                   <ProgressBar
@@ -77,48 +91,73 @@ export function AdaptiveTargetCard() {
                   />
                 </View>
                 <Text style={[s.sub, { marginTop: space.sm }]}>
-                  Until then, your target stays as you set it.
+                  {t('settings.adaptiveTargetCard.untilThenYourTarget')}
                 </Text>
               </>
             ) : (
               <>
-                <Text
-                  style={s.title}
-                >{`You use about ${e.kcal.toLocaleString()} a day`}</Text>
+                <Text style={s.title}>
+                  {t('settings.adaptiveTargetCard.youUseAboutA', {
+                    kcal: formatNumber(e.kcal),
+                  })}
+                </Text>
                 <Text style={s.sub}>
-                  {`Last ${AdaptiveTarget.WINDOW_DAYS} days: logged ${e.meanIntake.toLocaleString()} a day on average, trend weight ${
-                    e.trendChangeLb === 0
-                      ? 'steady'
-                      : `${e.trendChangeLb < 0 ? 'down' : 'up'} ${formatWeight(Math.abs(e.trendChangeLb), 1)}`
-                  }. Likely between ${e.low.toLocaleString()} and ${e.high.toLocaleString()}.`}
+                  {e.trendChangeLb === 0
+                    ? t('settings.adaptiveTargetCard.lastDaysLoggedA', {
+                        windowDays: AdaptiveTarget.WINDOW_DAYS,
+                        meanIntake: formatNumber(e.meanIntake),
+                        low: formatNumber(e.low),
+                        high: formatNumber(e.high),
+                      })
+                    : e.trendChangeLb < 0
+                      ? t('settings.adaptiveTargetCard.lastDaysLoggedA2', {
+                          windowDays: AdaptiveTarget.WINDOW_DAYS,
+                          meanIntake: formatNumber(e.meanIntake),
+                          weight: formatWeight(Math.abs(e.trendChangeLb), 1),
+                          low: formatNumber(e.low),
+                          high: formatNumber(e.high),
+                        })
+                      : t('settings.adaptiveTargetCard.lastDaysLoggedA3', {
+                          windowDays: AdaptiveTarget.WINDOW_DAYS,
+                          meanIntake: formatNumber(e.meanIntake),
+                          weight: formatWeight(Math.abs(e.trendChangeLb), 1),
+                          low: formatNumber(e.low),
+                          high: formatNumber(e.high),
+                        })}
                 </Text>
                 {adaptive.offer && adaptive.suggestion !== null ? (
                   <View style={s.suggest}>
-                    <Text
-                      style={s.title}
-                    >{`Suggested target: ${adaptive.suggestion.toLocaleString()}`}</Text>
+                    <Text style={s.title}>
+                      {t('settings.adaptiveTargetCard.suggestedTarget', {
+                        suggestion: formatNumber(adaptive.suggestion),
+                      })}
+                    </Text>
                     <View style={s.actions}>
                       <Pressable
                         style={s.use}
                         onPress={adaptive.apply}
                         accessibilityRole='button'
                       >
-                        <Text
-                          style={s.useText}
-                        >{`Use ${adaptive.suggestion.toLocaleString()}`}</Text>
+                        <Text style={s.useText}>
+                          {t('settings.adaptiveTargetCard.use', {
+                            suggestion: formatNumber(adaptive.suggestion),
+                          })}
+                        </Text>
                       </Pressable>
                       <Pressable
                         onPress={adaptive.dismiss}
                         hitSlop={8}
                         accessibilityRole='button'
                       >
-                        <Text style={s.notNow}>Not now</Text>
+                        <Text style={s.notNow}>
+                          {t('shared.action.notNow')}
+                        </Text>
                       </Pressable>
                     </View>
                   </View>
                 ) : (
                   <Text style={[s.sub, { marginTop: space.sm }]}>
-                    Your target fits your aim for now.
+                    {t('settings.adaptiveTargetCard.yourTargetFitsYour')}
                   </Text>
                 )}
               </>
@@ -128,37 +167,44 @@ export function AdaptiveTargetCard() {
               hitSlop={8}
               accessibilityRole='button'
             >
-              <Text style={s.how}>How this works</Text>
+              <Text style={s.how}>
+                {t('settings.adaptiveTargetCard.howThisWorks')}
+              </Text>
             </Pressable>
           </View>
           <FootNote>
-            Suggestions change your target by at most 100 a week and never apply
-            on their own. Exercise is already in here, so workouts never add
-            calories by themselves.
+            {t('settings.adaptiveTargetCard.suggestionsChangeYourTarget')}
           </FootNote>
         </>
       ) : null}
 
       <BottomSheet visible={info} onClose={() => setInfo(false)}>
         <View style={s.sheetTop}>
-          <Text style={s.sheetTitle}>How the adaptive target works</Text>
+          <Text style={s.sheetTitle}>
+            {t('settings.adaptiveTargetCard.howTheAdaptiveTarget')}
+          </Text>
           <Pressable
             onPress={() => setInfo(false)}
             hitSlop={10}
-            accessibilityLabel='Close'
+            accessibilityLabel={t('shared.action.close')}
           >
             <Text style={s.close}>×</Text>
           </Pressable>
         </View>
         <Text style={s.point}>
-          {`Tern compares what you've logged over the last ${AdaptiveTarget.WINDOW_DAYS} days with how your trend weight moved, to work out how much you actually use.`}
+          {t('settings.adaptiveTargetCard.ternComparesWhatYouve', {
+            windowDays: AdaptiveTarget.WINDOW_DAYS,
+          })}
         </Text>
         <Text style={s.point}>
-          That includes everything you do, from workouts to walking, so it's
-          often closer than an estimate for any single activity.
+          {t('settings.adaptiveTargetCard.thatIncludesEverythingYou')}
         </Text>
         <Text style={s.point}>
-          {`It needs ${AdaptiveTarget.MIN_LOGGED_DAYS} fully logged days out of the last ${AdaptiveTarget.WINDOW_DAYS}, and at least ${AdaptiveTarget.MIN_WEIGH_INS} weigh-ins. Days with nothing logged are skipped. It never suggests below 1,200, or losing more than 1% of your weight a week.`}
+          {t('settings.adaptiveTargetCard.itNeedsFullyLogged', {
+            minLoggedDays: AdaptiveTarget.MIN_LOGGED_DAYS,
+            windowDays: AdaptiveTarget.WINDOW_DAYS,
+            minWeighIns: AdaptiveTarget.MIN_WEIGH_INS,
+          })}
         </Text>
       </BottomSheet>
     </>

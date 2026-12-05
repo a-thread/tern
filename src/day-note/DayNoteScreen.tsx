@@ -13,6 +13,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { useDayNotes } from '@/domain/day-notes/DayNotesContext';
 import { cleanDayNote } from '@/domain/day-notes/models/dayNote';
 import { DayNoteField } from './components/DayNoteField/DayNoteField';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'DayNote'>;
 
@@ -28,7 +29,7 @@ export default function DayNoteScreen({ navigation }: Props) {
 
   // The day can stop being editable while the sheet is open (yesterday, at midnight). The
   // text stays on screen, so nothing typed is lost without the person seeing why.
-  const closedNote = `${dayLabel} can no longer be changed. Copy your note if you want to keep it.`;
+  const closedNote = t('dayNote.dayNote.canNoLongerBe', { dayLabel });
 
   const onSave = () => {
     // Emptying a saved note deletes it, so it asks first, as Remove does.
@@ -42,9 +43,9 @@ export default function DayNoteScreen({ navigation }: Props) {
 
   const remove = () =>
     confirm({
-      title: 'Remove this note?',
-      message: `${dayLabel}’s note will be deleted.`,
-      action: 'Remove',
+      title: t('dayNote.dayNote.removeThisNote'),
+      message: t('dayNote.dayNote.sNoteWillBe', { dayLabel }),
+      action: t('shared.action.remove'),
       onConfirm: () => {
         clearDay();
         navigation.goBack();
@@ -56,10 +57,10 @@ export default function DayNoteScreen({ navigation }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='Note'
-        leftLabel='Cancel'
+        title={t('dayNote.dayNote.note')}
+        leftLabel={t('shared.action.cancel')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel='Save'
+        rightLabel={t('shared.action.save')}
         onRightPress={onSave}
         // A blank note with nothing saved has nothing to save; with one saved, Save asks to clear it.
         rightDisabled={!editable || (blank && !onDay)}
@@ -75,7 +76,9 @@ export default function DayNoteScreen({ navigation }: Props) {
       >
         <View style={s.head}>
           <Text style={s.title}>
-            {day === today ? 'How is your body today?' : 'How was your body?'}
+            {day === today
+              ? t('dayNote.dayNote.howIsYourBody')
+              : t('dayNote.dayNote.howWasYourBody')}
           </Text>
           <Text style={s.sub}>{dayLabel}</Text>
         </View>
@@ -93,9 +96,11 @@ export default function DayNoteScreen({ navigation }: Props) {
               onPress={remove}
               accessibilityRole='button'
             >
-              <Text
-                style={s.danger}
-              >{`Remove ${dayLabel.toLowerCase()}’s note`}</Text>
+              <Text style={s.danger}>
+                {t('dayNote.dayNote.removeSNote', {
+                  dayLabel: dayLabel.toLowerCase(),
+                })}
+              </Text>
             </Pressable>
           </Group>
         ) : null}

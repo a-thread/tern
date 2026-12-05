@@ -9,6 +9,7 @@ import {
   ReminderKey,
 } from '../../domain/settings/models/reminderPlan';
 import { Frequency } from '@shared/models/frequency';
+import { t } from '@shared/i18n/i18n';
 
 /** The weigh-in reminder, on the day and time it fires. Only offered while weight is tracked. */
 export function WeightReminderRows() {
@@ -17,7 +18,7 @@ export function WeightReminderRows() {
   if (!settings.trackWeight) return null;
   return (
     <ReminderBlock
-      title='Weigh-in reminder'
+      title={t('settings.weightReminderRows.weighInReminder')}
       sub={text.weighIn}
       on={weighIn.on}
       onToggle={(on) => patch(ReminderKey.WeighIn, { on })}
@@ -25,7 +26,7 @@ export function WeightReminderRows() {
       {settings.weighInFrequency === Frequency.Weekly ? (
         <TimeStepperRow
           key='day'
-          label='Day'
+          label={t('settings.weightReminderRows.day')}
           value={weekdayPlural(weighIn.weekday)}
           onStep={(d) =>
             patch(ReminderKey.WeighIn, {
@@ -36,7 +37,7 @@ export function WeightReminderRows() {
       ) : null}
       <ReminderTimeRow
         key='time'
-        label='Time'
+        label={t('settings.weightReminderRows.time')}
         minutes={weighIn.at}
         onChange={(at) => patch(ReminderKey.WeighIn, { at })}
       />

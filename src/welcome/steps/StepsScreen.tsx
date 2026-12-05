@@ -12,6 +12,7 @@ import { useActivity } from '@/domain/activity/ActivityContext';
 import { StepsStatus } from '@/domain/activity/models/stepsStatus';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
+import { t } from '@shared/i18n/i18n';
 
 /** Connecting the phone's health app, and a daily step goal (the same slider as Settings). */
 export default function StepsScreen() {
@@ -26,17 +27,21 @@ export default function StepsScreen() {
   return (
     <WizardStep
       step={Step.Steps}
-      title='Steps come from your phone'
+      title={t('welcome.steps.stepsComeFromYour')}
       body={
         settings.trackMovement
-          ? `Tern reads your steps and workouts from ${healthApp}, and never shares them.`
-          : `Tern reads your steps from ${healthApp}, and never shares them.`
+          ? t('welcome.steps.ternReadsYourSteps', { healthApp })
+          : t('welcome.steps.ternReadsYourSteps2', { healthApp })
       }
     >
       <Group style={s.group}>
         <Row
           title={healthApp}
-          sub={connected ? 'Connected' : 'Count steps without typing them in'}
+          sub={
+            connected
+              ? t('welcome.steps.connected')
+              : t('welcome.steps.countStepsWithoutTyping')
+          }
           icon={
             <IconBadge bg={colors.glacierTint}>
               <Icon name='heart-pulse' size={16} color={colors.glacierDeep} />
@@ -49,16 +54,16 @@ export default function StepsScreen() {
                 disabled={busy}
                 hitSlop={8}
                 accessibilityRole='button'
-                accessibilityLabel={`Connect ${healthApp}`}
+                accessibilityLabel={t('welcome.steps.connect', { healthApp })}
               >
-                <Text style={s.connect}>Connect</Text>
+                <Text style={s.connect}>{t('welcome.steps.connect2')}</Text>
               </Pressable>
             )
           }
         />
       </Group>
 
-      <GroupLabel>Daily step goal</GroupLabel>
+      <GroupLabel>{t('welcome.steps.dailyStepGoal')}</GroupLabel>
       <StepGoalSlider />
     </WizardStep>
   );

@@ -8,6 +8,7 @@ import {
   clampSteps,
   MovementLimits,
 } from '@/domain/movement/models/movementEntry';
+import { t } from '@shared/i18n/i18n';
 
 /** Steps taken without the phone, typed or stepped by the hundred. */
 export function StepsRow({
@@ -33,14 +34,14 @@ export function StepsRow({
   return (
     <View style={s.row}>
       <View style={{ flex: 1 }}>
-        <Text style={s.title}>Steps</Text>
-        <Text style={s.sub}>The ones your phone missed</Text>
+        <Text style={s.title}>{t('movement.stepsRow.steps')}</Text>
+        <Text style={s.sub}>{t('movement.stepsRow.theOnesYourPhone')}</Text>
       </View>
       <Stepper
         value={typed ?? String(value)}
         valueMinWidth={64}
-        decrementLabel='Fewer steps'
-        incrementLabel='More steps'
+        decrementLabel={t('movement.stepsRow.fewerSteps')}
+        incrementLabel={t('movement.stepsRow.moreSteps')}
         onDecrement={() => step(-1)}
         onIncrement={() => step(1)}
         onChangeValue={(v) => {
@@ -51,7 +52,7 @@ export function StepsRow({
         }}
         onEndEditing={() => setTyped(null)}
         keyboardType='number-pad'
-        valueLabel='Steps taken'
+        valueLabel={t('movement.stepsRow.stepsTaken')}
       />
     </View>
   );

@@ -7,6 +7,7 @@ import { useToast } from '@shared/state/ToastContext';
 import { confirm } from '@shared/utils/confirm';
 import { dayKey, formatLongDate } from '@shared/utils/date';
 import { useHealthConsent } from '@/domain/consent/HealthConsentContext';
+import { t } from '@shared/i18n/i18n';
 
 /** For an account with Plus: withdrawing is as easy as agreeing was, and agreeing can come later. */
 export function ConsentSection() {
@@ -23,13 +24,14 @@ export function ConsentSection() {
           style={s.row}
           onPress={consent.ask}
           accessibilityRole='button'
-          accessibilityLabel='Health data consent, not given. Turn on sync'
+          accessibilityLabel={t('settings.consentSection.healthDataConsentNot')}
         >
           <View style={s.text}>
-            <Text style={s.title}>Turn on sync</Text>
+            <Text style={s.title}>
+              {t('settings.consentSection.turnOnSync')}
+            </Text>
             <Text style={s.sub}>
-              Your log is only on this phone. Agree to keep it in your account
-              and sync it to every phone you sign in to.
+              {t('settings.consentSection.yourLogIsOnly')}
             </Text>
           </View>
         </Pressable>
@@ -41,17 +43,16 @@ export function ConsentSection() {
   const withdraw = () => {
     if (busy) return;
     confirm({
-      title: 'Withdraw consent?',
-      message:
-        "Tern stops syncing and keeps your log on this phone. Your account's copy on the server is erased. Your account and Tern Plus stay, and you can agree again later.",
-      action: 'Withdraw',
+      title: t('settings.consentSection.withdrawConsent'),
+      message: t('settings.consentSection.ternStopsSyncingAnd'),
+      action: t('settings.consentSection.withdraw'),
       onConfirm: async () => {
         setBusy(true);
         try {
           await consent.withdraw();
         } catch (e) {
           console.warn('Could not withdraw health data consent', e);
-          toast.show("Couldn't withdraw consent — please try again.");
+          toast.show(t('settings.consentSection.couldntWithdrawConsentPlease'));
           setBusy(false);
         }
       },
@@ -65,12 +66,17 @@ export function ConsentSection() {
         onPress={withdraw}
         disabled={busy}
         accessibilityRole='button'
-        accessibilityLabel={`Health data consent, given ${since}. Withdraw`}
+        accessibilityLabel={t(
+          'settings.consentSection.healthDataConsentGiven',
+          { since },
+        )}
       >
         <View style={s.text}>
-          <Text style={[s.title, s.danger]}>Withdraw consent</Text>
+          <Text style={[s.title, s.danger]}>
+            {t('settings.consentSection.withdrawConsent2')}
+          </Text>
           <Text style={s.sub}>
-            {`You agreed on ${since} to keep your health data in your account`}
+            {t('settings.consentSection.youAgreedOnTo', { since })}
           </Text>
         </View>
       </Pressable>

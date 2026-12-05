@@ -22,6 +22,8 @@ import { PopupCard, popup } from '@shared/components/PopupCard/PopupCard';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
 import { gradients } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Waypoints'>;
 
@@ -72,20 +74,23 @@ export default function WaypointsScreen({ route }: Props) {
 
   return (
     <PopupCard colors={gradients.waypoints}>
-      <Text style={popup.label}>Waypoints so far</Text>
+      <Text style={popup.label}>{t('journey.waypoints.waypointsSoFar')}</Text>
       {start === null ? (
-        <Text style={popup.big}>{waypoints.toLocaleString()}</Text>
+        <Text style={popup.big}>{formatNumber(waypoints)}</Text>
       ) : (
         <CountTo from={start} to={waypoints} />
       )}
       <Text style={popup.label}>
-        {streak > 0 ? `☀ ${streak}-day streak` : 'Every step counts'}
+        {streak > 0
+          ? t('journey.waypoints.dayStreak', { streak })
+          : t('journey.waypoints.everyStepCounts')}
       </Text>
 
       {lines.length ? (
         <View style={popup.section}>
           <Text style={popup.sectionTitle}>
-            Today · <Text style={popup.gold}>+{todayTotal}</Text>
+            {t('journey.waypoints.today')}
+            <Text style={popup.gold}>+{todayTotal}</Text>
           </Text>
           {lines.map((l, i) => (
             <FadeIn
@@ -102,7 +107,9 @@ export default function WaypointsScreen({ route }: Props) {
 
       {open.length ? (
         <View style={popup.section}>
-          <Text style={popup.sectionTitle}>Still open today</Text>
+          <Text style={popup.sectionTitle}>
+            {t('journey.waypoints.stillOpenToday')}
+          </Text>
           <View style={s.pills}>
             {open.map((o) => (
               <Text
@@ -134,7 +141,7 @@ function CountTo({ from, to }: { from: number; to: number }) {
     return () => clearTimeout(t);
   }, [to, still]);
   const shown = useAnimatedNumber(target, COUNT_MS);
-  return <Text style={popup.big}>{shown.toLocaleString()}</Text>;
+  return <Text style={popup.big}>{formatNumber(shown)}</Text>;
 }
 
 /** The next stop, and a bar that fills from where it stood last time (the paler part). */
@@ -173,12 +180,14 @@ function Leg({
   const gained = to - from;
   return (
     <View style={popup.section}>
-      <Text style={popup.sectionTitle}>Next stop</Text>
+      <Text style={popup.sectionTitle}>{t('journey.waypoints.nextStop')}</Text>
       <View style={popup.line}>
         <Text style={popup.lineText}>{leg.next.name}</Text>
-        <Text
-          style={popup.soft}
-        >{`${(leg.next.waypoints - to).toLocaleString()} to go`}</Text>
+        <Text style={popup.soft}>
+          {t('journey.waypoints.toGo', {
+            waypoints: formatNumber(leg.next.waypoints - to),
+          })}
+        </Text>
       </View>
       <View style={s.bar}>
         <View style={[s.barWas, { width: `${was * 100}%` }]} />
@@ -197,8 +206,8 @@ function Leg({
       <Text style={popup.soft}>
         {gained > 0 ? (
           <>
-            Since you last looked:{' '}
-            <Text style={popup.gold}>+{gained.toLocaleString()}</Text>
+            {t('journey.waypoints.sinceYouLastLooked')}{' '}
+            <Text style={popup.gold}>+{formatNumber(gained)}</Text>
           </>
         ) : (
           `${leg.fromName} → ${leg.next.name}`

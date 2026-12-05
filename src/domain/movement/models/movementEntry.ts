@@ -1,5 +1,8 @@
 import { isTodayOrYesterday } from '@shared/utils/date';
 import { Units } from '@shared/utils/units';
+import { t } from '@shared/i18n/i18n';
+import { listText } from '@shared/i18n/listText';
+import { formatDecimal, formatNumber } from '@shared/i18n/formatNumber';
 
 /** Stored by id: never change one in use. Unknown ids read back as Other. */
 export enum Activity {
@@ -57,38 +60,55 @@ type ActivityInfo = {
 
 /** Every activity, in the order the list shows them: the everyday ones first. */
 export const ACTIVITY_INFO: Record<Activity, ActivityInfo> = {
-  [Activity.Walk]: { label: 'Walking', inSteps: true, distance: true },
-  [Activity.Run]: { label: 'Running', inSteps: true, distance: true },
-  [Activity.Hike]: { label: 'Hiking', inSteps: true, distance: true },
-  [Activity.Bike]: { label: 'Biking', distance: true },
-  [Activity.Swim]: { label: 'Swimming' },
-  [Activity.Strength]: { label: 'Strength training' },
-  [Activity.Cleaning]: { label: 'Cleaning' },
-  [Activity.Shoveling]: { label: 'Shoveling snow' },
-  [Activity.Gardening]: { label: 'Gardening' },
-  [Activity.Dancing]: { label: 'Dancing' },
-  [Activity.Rowing]: { label: 'Rowing' },
-  [Activity.Kayaking]: { label: 'Kayaking', distance: true },
-  [Activity.Elliptical]: { label: 'Elliptical' },
-  [Activity.Hiit]: { label: 'HIIT' },
-  [Activity.Circuit]: { label: 'Circuit training' },
-  [Activity.Yoga]: { label: 'Yoga' },
-  [Activity.Pilates]: { label: 'Pilates' },
-  [Activity.Stretching]: { label: 'Stretching' },
-  [Activity.PhysicalTherapy]: { label: 'Physical therapy' },
-  [Activity.Aerobics]: { label: 'Aerobics' },
-  [Activity.Boxing]: { label: 'Boxing' },
-  [Activity.MartialArts]: { label: 'Martial arts' },
-  [Activity.Basketball]: { label: 'Basketball' },
-  [Activity.Soccer]: { label: 'Soccer' },
-  [Activity.Tennis]: { label: 'Tennis' },
-  [Activity.Pickleball]: { label: 'Pickleball' },
-  [Activity.Volleyball]: { label: 'Volleyball' },
-  [Activity.Golf]: { label: 'Golf' },
-  [Activity.Climbing]: { label: 'Climbing' },
-  [Activity.Skiing]: { label: 'Skiing' },
-  [Activity.Skating]: { label: 'Skating' },
-  [Activity.Other]: { label: 'Other' },
+  [Activity.Walk]: {
+    label: t('domain.movementEntry.walking'),
+    inSteps: true,
+    distance: true,
+  },
+  [Activity.Run]: {
+    label: t('domain.movementEntry.running'),
+    inSteps: true,
+    distance: true,
+  },
+  [Activity.Hike]: {
+    label: t('domain.movementEntry.hiking'),
+    inSteps: true,
+    distance: true,
+  },
+  [Activity.Bike]: { label: t('domain.movementEntry.biking'), distance: true },
+  [Activity.Swim]: { label: t('domain.movementEntry.swimming') },
+  [Activity.Strength]: { label: t('domain.movementEntry.strengthTraining') },
+  [Activity.Cleaning]: { label: t('domain.movementEntry.cleaning') },
+  [Activity.Shoveling]: { label: t('domain.movementEntry.shovelingSnow') },
+  [Activity.Gardening]: { label: t('domain.movementEntry.gardening') },
+  [Activity.Dancing]: { label: t('domain.movementEntry.dancing') },
+  [Activity.Rowing]: { label: t('domain.movementEntry.rowing') },
+  [Activity.Kayaking]: {
+    label: t('domain.movementEntry.kayaking'),
+    distance: true,
+  },
+  [Activity.Elliptical]: { label: t('domain.movementEntry.elliptical') },
+  [Activity.Hiit]: { label: t('domain.movementEntry.hiit') },
+  [Activity.Circuit]: { label: t('domain.movementEntry.circuitTraining') },
+  [Activity.Yoga]: { label: t('domain.movementEntry.yoga') },
+  [Activity.Pilates]: { label: t('domain.movementEntry.pilates') },
+  [Activity.Stretching]: { label: t('domain.movementEntry.stretching') },
+  [Activity.PhysicalTherapy]: {
+    label: t('domain.movementEntry.physicalTherapy'),
+  },
+  [Activity.Aerobics]: { label: t('domain.movementEntry.aerobics') },
+  [Activity.Boxing]: { label: t('domain.movementEntry.boxing') },
+  [Activity.MartialArts]: { label: t('domain.movementEntry.martialArts') },
+  [Activity.Basketball]: { label: t('domain.movementEntry.basketball') },
+  [Activity.Soccer]: { label: t('domain.movementEntry.soccer') },
+  [Activity.Tennis]: { label: t('domain.movementEntry.tennis') },
+  [Activity.Pickleball]: { label: t('domain.movementEntry.pickleball') },
+  [Activity.Volleyball]: { label: t('domain.movementEntry.volleyball') },
+  [Activity.Golf]: { label: t('domain.movementEntry.golf') },
+  [Activity.Climbing]: { label: t('domain.movementEntry.climbing') },
+  [Activity.Skiing]: { label: t('domain.movementEntry.skiing') },
+  [Activity.Skating]: { label: t('domain.movementEntry.skating') },
+  [Activity.Other]: { label: t('domain.movementEntry.other') },
 };
 
 /** Activities in list order. */
@@ -159,8 +179,8 @@ export enum MovementMeasure {
 }
 
 export const MEASURE_LABEL: Record<MovementMeasure, string> = {
-  [MovementMeasure.Minutes]: 'Time',
-  [MovementMeasure.Steps]: 'Steps',
+  [MovementMeasure.Minutes]: t('domain.movementEntry.time'),
+  [MovementMeasure.Steps]: t('domain.movementEntry.steps'),
 };
 
 export const isValidSteps = (s: number) =>
@@ -195,12 +215,13 @@ export function stepsByDay(
 }
 
 /** "600 steps" or "1,200 steps". */
-export const formatSteps = (n: number) => `${n.toLocaleString('en-US')} steps`;
+export const formatSteps = (n: number) =>
+  t('domain.movementEntry.steps2', { n: formatNumber(n) });
 
 export const EFFORT_LABEL: Record<Effort, string> = {
-  [Effort.Easy]: 'Low',
-  [Effort.Moderate]: 'Medium',
-  [Effort.Hard]: 'High',
+  [Effort.Easy]: t('domain.movementEntry.low'),
+  [Effort.Moderate]: t('domain.movementEntry.medium'),
+  [Effort.Hard]: t('domain.movementEntry.high'),
 };
 
 export const isValidMinutes = (m: number) =>
@@ -279,12 +300,18 @@ export function movementSummary(entries: readonly MovementEntry[]): string {
   ];
   if (!kinds.length) return '';
   const amounts = [
-    total > 0 ? `${total} min` : null,
+    total > 0 ? t('domain.movementEntry.min', { total }) : null,
     steps > 0 ? formatSteps(steps) : null,
   ].filter(Boolean);
   return kinds.length === 1 && amounts.length === 1
-    ? `${amounts[0]} ${kinds[0]}`
-    : `${amounts.join(' · ')} · ${kinds.join(' and ')}`;
+    ? t('domain.movementEntry.amountKind', {
+        amount: amounts[0]!,
+        kind: kinds[0],
+      })
+    : t('domain.movementEntry.amountsKinds', {
+        amounts: amounts.join(' · '),
+        kinds: listText(kinds, 'and'),
+      });
 }
 
 const METERS_PER_MILE = 1609.344;
@@ -301,4 +328,4 @@ export const distanceUnit = (units: Units) =>
 
 /** "2.5 mi", "4 km". */
 export const formatDistance = (m: number, units: Units) =>
-  `${Number(distanceToDisplay(m, units).toFixed(1))} ${distanceUnit(units)}`;
+  `${formatDecimal(Number(distanceToDisplay(m, units).toFixed(1)))} ${distanceUnit(units)}`;

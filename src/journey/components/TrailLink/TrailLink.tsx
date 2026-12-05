@@ -9,6 +9,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { trailFor } from '@/domain/settings/models/trailColor';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 /** Supporters only. */
 export function TrailLink() {
@@ -25,7 +26,7 @@ export function TrailLink() {
       onPress={() => navigation.navigate('Trail')}
       hitSlop={8}
       accessibilityRole='button'
-      accessibilityLabel='Choose your trail color'
+      accessibilityLabel={t('journey.trailLink.chooseYourTrailColor')}
     >
       <View
         style={[
@@ -36,7 +37,7 @@ export function TrailLink() {
           },
         ]}
       />
-      <Text style={s.text}>Choose your trail color</Text>
+      <Text style={s.text}>{t('journey.trailLink.chooseYourTrailColor')}</Text>
       <Icon name='chevron-right' size={14} color={colors.onDarkSoft} />
     </Pressable>
   );
