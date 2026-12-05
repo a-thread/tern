@@ -1,34 +1,33 @@
 import type { app as en } from '../en/app';
 import type { Messages } from '../messages';
 
-// STILL IN ENGLISH: replace every value with the Spanish.
 export const app: Messages<typeof en> = {
   authGate: {
     syncIsOffSo:
-      'Sync is off, so your log is kept on this phone. Turn it on any time in Settings › Account and data.',
+      'La sincronización está desactivada, así que tu registro se guarda en este teléfono. Actívala cuando quieras en Ajustes › Cuenta y datos.',
     syncIsOffSo2:
-      "Sync is off, so Tern is saving to this phone. Your account's log couldn't be copied here yet; Tern will try again.",
+      'La sincronización está desactivada, así que Tern guarda en este teléfono. Aún no se pudo copiar aquí el registro de tu cuenta; Tern lo volverá a intentar.',
     consentWithdrawnYourLog:
-      "Consent withdrawn. Your log is on this phone, and your account's copy is erased.",
+      'Consentimiento retirado. Tu registro está en este teléfono y la copia de tu cuenta se borró.',
     consentWithdrawnAndYour:
-      "Consent withdrawn and your log is on this phone, but your account's copy couldn't be erased yet. Use Delete my data to try again.",
+      'Consentimiento retirado y tu registro está en este teléfono, pero aún no se pudo borrar la copia de tu cuenta. Usa Borrar mis datos para intentarlo de nuevo.',
     yourAccountCantSync:
-      "Your account can't sync yet, so Tern is saving to this phone for now. It moves into your account once Tern Plus is confirmed.",
+      'Tu cuenta aún no puede sincronizar, así que por ahora Tern guarda en este teléfono. Todo pasará a tu cuenta cuando se confirme Tern Plus.',
     movedEntriesFromThis_one:
-      'Moved {{count}} entry from this phone into your account.',
+      'Se pasó {{count}} entrada de este teléfono a tu cuenta.',
     movedEntriesFromThis_other:
-      'Moved {{count}} entries from this phone into your account.',
+      'Se pasaron {{count}} entradas de este teléfono a tu cuenta.',
     couldntMoveThisPhones:
-      "Couldn't move this phone's data into your account yet. It's safe on the phone, and Tern will try again.",
+      'Aún no se pudieron pasar los datos de este teléfono a tu cuenta. Están seguros en el teléfono, y Tern lo volverá a intentar.',
     ternPlusHasEnded:
-      'Tern Plus has ended, so your data is kept on this phone now. Renew in Settings › Account and data to sync it again.',
+      'Tern Plus terminó, así que ahora tus datos se guardan en este teléfono. Renuévalo en Ajustes › Cuenta y datos para volver a sincronizarlos.',
     ternPlusHasEnded2:
-      "Tern Plus has ended, and your account's data couldn't be copied onto this phone yet. Tern will try again.",
+      'Tern Plus terminó, y aún no se pudieron copiar los datos de tu cuenta a este teléfono. Tern lo volverá a intentar.',
     couldntOpenTernsStorage:
-      "Couldn't open Tern's storage on this phone. Nothing will be saved for now.",
+      'No se pudo abrir el almacenamiento de Tern en este teléfono. Por ahora no se guardará nada.',
   },
   remindersSync: {
     notificationsAreOffFor:
-      'Notifications are off for Tern — turn them on in system settings.',
+      'Las notificaciones de Tern están desactivadas. Actívalas en los ajustes del sistema.',
   },
 };

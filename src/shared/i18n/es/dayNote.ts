@@ -1,22 +1,21 @@
 import type { dayNote as en } from '../en/dayNote';
 import type { Messages } from '../messages';
 
-// STILL IN ENGLISH: replace every value with the Spanish.
 export const dayNote: Messages<typeof en> = {
   dayNoteField: {
     energyAchesSleepAnything:
-      'Energy, aches, sleep, anything that shaped the day…',
-    noteAboutYourDay: 'Note about your day',
-    charactersLeft: '{{left}} characters left',
+      'Energía, molestias, sueño, lo que haya marcado el día…',
+    noteAboutYourDay: 'Nota sobre tu día',
+    charactersLeft: 'Quedan {{left}} caracteres',
   },
   dayNote: {
     canNoLongerBe:
-      '{{dayLabel}} can no longer be changed. Copy your note if you want to keep it.',
-    removeThisNote: 'Remove this note?',
-    sNoteWillBe: '{{dayLabel}}’s note will be deleted.',
-    note: 'Note',
-    howIsYourBody: 'How is your body today?',
-    howWasYourBody: 'How was your body?',
-    removeSNote: 'Remove {{dayLabel}}’s note',
+      '{{dayLabel}} ya no se puede cambiar. Copia tu nota si quieres conservarla.',
+    removeThisNote: '¿Quitar esta nota?',
+    sNoteWillBe: 'Se borrará la nota ({{dayLabel}}).',
+    note: 'Nota',
+    howIsYourBody: '¿Cómo está tu cuerpo hoy?',
+    howWasYourBody: '¿Cómo estuvo tu cuerpo?',
+    removeSNote: 'Quitar la nota de {{dayLabel}}',
   },
 };

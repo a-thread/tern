@@ -1,13 +1,12 @@
 import type { crash as en } from '../en/crash';
 import type { Messages } from '../messages';
 
-// STILL IN ENGLISH: replace every value with the Portuguese.
 export const crash: Messages<typeof en> = {
   crash: {
-    somethingWentWrong: 'Something went wrong',
+    somethingWentWrong: 'Algo deu errado',
     ternRanIntoAn:
-      'Tern ran into an error. Anything you had already saved is still there. Sending the details helps get it fixed.',
-    tryAgain: 'Try again',
-    sendDetails: 'Send details',
+      'O Tern encontrou um erro. Tudo o que você já tinha salvo continua lá. Enviar os detalhes ajuda a corrigir o problema.',
+    tryAgain: 'Tentar de novo',
+    sendDetails: 'Enviar detalhes',
   },
 };

@@ -1,24 +1,23 @@
 import type { logWeight as en } from '../en/logWeight';
 import type { Messages } from '../messages';
 
-// STILL IN ENGLISH: replace every value with the Portuguese.
 export const logWeight: Messages<typeof en> = {
   logWeight: {
-    editWeight: 'Edit weight',
-    logWeight: 'Log weight',
-    weight: 'Weight',
-    add: 'Add {{amount}} {{weightLabel}}',
-    subtract: 'Subtract {{amount}} {{weightLabel}}',
+    editWeight: 'Editar peso',
+    logWeight: 'Registrar peso',
+    weight: 'Peso',
+    add: 'Adicionar {{amount}} {{weightLabel}}',
+    subtract: 'Subtrair {{amount}} {{weightLabel}}',
     dayToDayChanges:
-      'Day-to-day changes are mostly water. Tern shows a smoothed trend instead.',
-    skipWeighingIn: 'Skip weighing in {{dayWord}}',
-    skip: 'Skip {{dayWord}}',
-    thisWeek: 'This week',
-    n7DayAverage: '7-day average',
-    details: 'Details',
-    date: 'Date',
-    units: 'Units',
-    pounds: 'Pounds',
-    kilograms: 'Kilograms',
+      'As mudanças de um dia para o outro são quase todas água. Por isso o Tern mostra uma tendência suavizada.',
+    skipWeighingIn: 'Pular a pesagem de {{dayWord}}',
+    skip: 'Pular: {{dayWord}}',
+    thisWeek: 'Esta semana',
+    n7DayAverage: 'Média de 7 dias',
+    details: 'Detalhes',
+    date: 'Data',
+    units: 'Unidades',
+    pounds: 'Libras',
+    kilograms: 'Quilos',
   },
 };
