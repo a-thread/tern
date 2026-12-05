@@ -1,3 +1,5 @@
+import { t } from '@shared/i18n/i18n';
+
 export type MacroGrams = { protein: number; carbs: number; fat: number };
 
 /** A split of calories between the three macros, in whole percents. */
@@ -27,20 +29,20 @@ export class MacroSplits {
   static readonly PRESETS: readonly MacroPreset[] = [
     {
       key: 'balanced',
-      name: 'Balanced',
-      sub: 'Steady energy and fullness',
+      name: t('domain.macroSplit.balanced'),
+      sub: t('domain.macroSplit.steadyEnergyAndFullness'),
       split: { protein: 25, carbs: 50, fat: 25 },
     },
     {
       key: 'higherProtein',
-      name: 'Higher protein',
-      sub: 'Helps you feel fuller for longer',
+      name: t('domain.macroSplit.higherProtein'),
+      sub: t('domain.macroSplit.helpsYouFeelFuller'),
       split: { protein: 30, carbs: 40, fat: 30 },
     },
     {
       key: 'lowerCarb',
-      name: 'Lower carb',
-      sub: 'Steadier meal satisfaction',
+      name: t('domain.macroSplit.lowerCarb'),
+      sub: t('domain.macroSplit.steadierMealSatisfaction'),
       split: { protein: 30, carbs: 25, fat: 45 },
     },
   ];

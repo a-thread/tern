@@ -5,19 +5,20 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { SettingsPage } from '../components/SettingsPage';
 import { MoodSettingsRows } from './components/MoodSettingsRows';
 import { MoodReminderRows } from '../components/MoodReminderRows';
+import { t } from '@shared/i18n/i18n';
 
 /** Settings › Mood and stress: the daily check-in, and its reminder. */
 export default function MoodSettingsScreen() {
   const { settings } = useSettings();
   return (
-    <SettingsPage title='Mood and stress'>
+    <SettingsPage title={t('settings.moodSettings.moodAndStress')}>
       <Group>
         <MoodSettingsRows />
       </Group>
 
       {settings.trackMood ? (
         <>
-          <GroupLabel>Reminder</GroupLabel>
+          <GroupLabel>{t('settings.moodSettings.reminder')}</GroupLabel>
           <Group>
             <MoodReminderRows />
           </Group>

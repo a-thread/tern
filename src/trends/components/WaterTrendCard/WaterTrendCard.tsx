@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+import { t } from '@shared/i18n/i18n';
 import { StepBars } from '../StepBars';
 import { TrendCard, TrendFigure } from '../TrendCard';
 import { useDayKey } from '@shared/hooks/useDayKey';
@@ -38,13 +39,16 @@ export default function WaterTrendCard({
   const bars = bucketWater(byDay, settings.waterGoalOz, range, today);
 
   return (
-    <TrendCard title='Water'>
+    <TrendCard title={t('trends.water.title')}>
       <TrendFigure
         value={average === null ? '—' : formatVolume(average)}
         sub={
           average === null
-            ? 'no water logged yet'
-            : `daily average ${TrendRanges.LABEL[range]} · goal ${formatVolume(settings.waterGoalOz)}`
+            ? t('trends.water.none')
+            : t('trends.water.average', {
+                range: TrendRanges.inWords(range),
+                goal: formatVolume(settings.waterGoalOz),
+              })
         }
       />
       {/* Nothing logged: the line above says so, without an empty chart under it. */}
@@ -55,7 +59,9 @@ export default function WaterTrendCard({
           showLegend={false}
           showLabels={range !== TrendRange.Month}
           formatValue={(bar) =>
-            `${formatVolume(bar.value)}${bar.week ? ' a day' : ''}`
+            bar.week
+              ? t('trends.water.valueADay', { amount: formatVolume(bar.value) })
+              : formatVolume(bar.value)
           }
         />
       )}

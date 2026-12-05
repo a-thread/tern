@@ -8,6 +8,7 @@ import {
   type HostInstance,
 } from 'react-native';
 
+import { t } from '../../i18n/i18n';
 import { space } from '../../theme';
 import { themedStyles, useTheme } from '../../theme/useTheme';
 import { Icon } from '../ui';
@@ -73,7 +74,7 @@ export function TabHeader({
           hitSlop={8}
           style={s.gear}
           accessibilityRole='button'
-          accessibilityLabel='Settings'
+          accessibilityLabel={t('shared.tabHeader.settings')}
         >
           <Icon name='cog-outline' size={21} color={ink.gear} />
         </Pressable>

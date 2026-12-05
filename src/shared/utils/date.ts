@@ -1,3 +1,5 @@
+import { t } from '../i18n/i18n';
+
 /** Local calendar date as YYYY-MM-DD — the "day" a log entry or award belongs to. */
 export function dayKey(d: Date = new Date()): string {
   const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -30,43 +32,66 @@ export function msUntilMidnight(now: Date = new Date()): number {
   return next.getTime() - now.getTime();
 }
 
+/** Sunday first, as `Date.getDay()` counts. */
 const WEEKDAYS = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-];
+  'sunday',
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+] as const;
 const MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+] as const;
 
-export const weekdayName = (key: string) => WEEKDAYS[parseDayKey(key).getDay()];
+const looked = new Map<string, string>();
+/** The language is set at launch, so a date reads the same every time. */
+const once = (key: string, write: () => string) => {
+  let text = looked.get(key);
+  if (text === undefined) looked.set(key, (text = write()));
+  return text;
+};
+
+const shortMonth = (d: Date) =>
+  once(`m${d.getMonth()}`, () => t(`date.monthShort.${MONTHS[d.getMonth()]}`));
+
+export const weekdayName = (key: string) =>
+  t(`date.weekday.${WEEKDAYS[parseDayKey(key).getDay()]}`);
 export const weekdayLetter = (key: string) => weekdayName(key)[0];
+
+/** "Thu" */
+export const weekdayShort = (key: string) =>
+  t(`date.weekdayShort.${WEEKDAYS[parseDayKey(key).getDay()]}`);
 
 /** "Saturday, Sep 13" */
 export function formatLongDate(key: string): string {
   const d = parseDayKey(key);
-  return `${WEEKDAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`;
+  return t('date.long', {
+    weekday: weekdayName(key),
+    month: shortMonth(d),
+    day: d.getDate(),
+  });
 }
 
 /** "Aug 2" */
 export function formatShortDate(key: string): string {
-  const d = parseDayKey(key);
-  return `${MONTHS[d.getMonth()]} ${d.getDate()}`;
+  return once(`s${key}`, () => {
+    const d = parseDayKey(key);
+    return t('date.short', { month: shortMonth(d), day: d.getDate() });
+  });
 }
 
 /** "Aug 2 – 8", or "Jul 29 – Aug 4" across a month end; one day reads as "Aug 2". */
@@ -74,30 +99,18 @@ export function formatDayRange(from: string, to: string): string {
   if (from === to) return formatShortDate(from);
   const a = parseDayKey(from);
   const b = parseDayKey(to);
-  const end =
-    a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
-      ? String(b.getDate())
-      : formatShortDate(to);
-  return `${formatShortDate(from)} – ${end}`;
+  return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
+    ? t('date.rangeInMonth', {
+        month: shortMonth(a),
+        from: a.getDate(),
+        to: b.getDate(),
+      })
+    : t('date.range', { from: formatShortDate(from), to: formatShortDate(to) });
 }
 
 /** "March" */
 export function monthName(key: string): string {
-  const d = parseDayKey(key);
-  return [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ][d.getMonth()];
+  return t(`date.month.${MONTHS[parseDayKey(key).getMonth()]}`);
 }
 
 /** Whether `day` is `today` or the day before: the days that can still be filled in. */
@@ -106,9 +119,18 @@ export const isTodayOrYesterday = (day: string, today: string) =>
 
 /** "Today", "Yesterday", or the weekday ("Tuesday") for an earlier day. */
 export function dayWord(day: string, today: string): string {
-  if (day === today) return 'Today';
-  if (day === addDays(today, -1)) return 'Yesterday';
+  if (day === today) return t('date.today');
+  if (day === addDays(today, -1)) return t('date.yesterday');
   return weekdayName(day);
+}
+
+/** "7:02 am", from minutes since midnight. */
+export function clockTime(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  return t(h < 12 ? 'date.am' : 'date.pm', {
+    hour: h % 12 || 12,
+    minute: String(minutes % 60).padStart(2, '0'),
+  });
 }
 
 /** `now`'s clock time on `day`, as an ISO timestamp: when something logged after the fact is dated. */

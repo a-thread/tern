@@ -1,6 +1,8 @@
 import { formatLongDate } from '@shared/utils/date';
 import { DayState } from '@shared/models/dayState';
 import type { DayRecord } from '@/domain/activity/models/dayRecord';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** The ring is only colour and a letter, so this says how the day went. */
 export function dayRingLabel(
@@ -19,7 +21,9 @@ export function dayRingLabel(
   >,
   movementGoalMinutes: number,
 ): string {
-  const date = `${d.isToday ? 'Today, ' : ''}${formatLongDate(d.day)}`;
+  const date = d.isToday
+    ? t('today.dayRingLabel.today', { longDate: formatLongDate(d.day) })
+    : `${formatLongDate(d.day)}`;
   return `${date}, ${dayStatus(d, movementGoalMinutes)}`;
 }
 
@@ -37,21 +41,32 @@ function dayStatus(
   >,
   movementGoalMinutes: number,
 ): string {
-  if (d.future) return 'not yet';
+  if (d.future) return t('today.dayRingLabel.notYet');
   switch (d.state) {
     case DayState.Rest:
       // A rest day stays one even if the goal is reached; say so, since the ring can't.
-      if (d.reachedGoal) return 'rest day, goal reached';
+      if (d.reachedGoal) return t('today.dayRingLabel.restDayGoalReached');
       // One set by auto-detect says so: it wasn't taken.
-      return d.chosenRest ? 'rest day' : 'rest day, set automatically';
+      return d.chosenRest
+        ? t('today.dayRingLabel.restDay')
+        : t('today.dayRingLabel.restDaySetAutomatically');
     case DayState.Frozen:
-      return 'covered by a streak freeze';
+      return t('today.dayRingLabel.coveredByAStreak');
     case DayState.Goal:
-      return d.movedToGoal ? 'goal reached by movement' : 'goal reached';
+      return d.movedToGoal
+        ? t('today.dayRingLabel.goalReachedByMovement')
+        : t('today.dayRingLabel.goalReached');
     default: {
-      const steps = `${d.steps.toLocaleString()} of ${d.goal.toLocaleString()} steps`;
+      const steps = t('today.dayRingLabel.ofSteps', {
+        steps: formatNumber(d.steps),
+        goal: formatNumber(d.goal),
+      });
       return movementGoalMinutes > 0 && d.minutes > 0
-        ? `${steps}, ${d.minutes} of ${movementGoalMinutes} minutes moved`
+        ? t('today.dayRingLabel.ofMinutesMoved', {
+            steps,
+            minutes: d.minutes,
+            movementGoalMinutes,
+          })
         : steps;
     }
   }

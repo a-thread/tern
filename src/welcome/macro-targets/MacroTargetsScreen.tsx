@@ -5,6 +5,7 @@ import { MacroSplitPicker } from '@shared/components/MacroSplitPicker/MacroSplit
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
+import { t } from '@shared/i18n/i18n';
 
 /** Offers intake bars when the calorie screen was skipped. */
 export default function MacroTargetsScreen() {
@@ -14,27 +15,27 @@ export default function MacroTargetsScreen() {
   return (
     <WizardStep
       step={Step.MacroTargets}
-      title='Your macro targets'
-      body='A starting point. You can change it any time.'
+      title={t('welcome.macroTargets.yourMacroTargets')}
+      body={t('welcome.macroTargets.aStartingPointYou')}
     >
       <MacroSplitPicker />
 
       {askedWithCalories && !settings.showIntakeBars ? null : (
         <>
-          <GroupLabel>Show it</GroupLabel>
+          <GroupLabel>{t('welcome.macroTargets.showIt')}</GroupLabel>
           <Group>
             {askedWithCalories ? null : (
               <ToggleRow
-                title='Show intake bars'
-                sub='Protein, carbs and fat against your targets on Food and Today'
+                title={t('welcome.macroTargets.showIntakeBars')}
+                sub={t('welcome.macroTargets.proteinCarbsAndFat')}
                 on={settings.showIntakeBars}
                 onToggle={(v) => updateSettings({ showIntakeBars: v })}
               />
             )}
             {settings.showIntakeBars ? (
               <ToggleRow
-                title='Protein as a minimum'
-                sub='Something to reach, not a limit'
+                title={t('welcome.macroTargets.proteinAsAMinimum')}
+                sub={t('welcome.macroTargets.somethingToReachNot')}
                 on={settings.proteinAsMinimum}
                 onToggle={(v) => updateSettings({ proteinAsMinimum: v })}
               />

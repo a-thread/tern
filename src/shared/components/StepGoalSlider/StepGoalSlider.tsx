@@ -6,6 +6,8 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { useSliderValue } from '@shared/hooks/useSliderValue';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { StepGoal } from '@/domain/settings/models/stepGoalHistory';
+import { t } from '../../i18n/i18n';
+import { formatNumber } from '../../i18n/formatNumber';
 
 /** One tap to a common goal, under the slider. */
 const PRESETS = [4800, 6000, 8000, 10000];
@@ -32,8 +34,8 @@ export function StepGoalSlider() {
   return (
     <View>
       <View style={s.display}>
-        <Text style={s.num}>{slider.shown.toLocaleString()}</Text>
-        <Text style={s.unit}>steps per day</Text>
+        <Text style={s.num}>{formatNumber(slider.shown)}</Text>
+        <Text style={s.unit}>{t('shared.stepGoalSlider.stepsPerDay')}</Text>
       </View>
 
       <View
@@ -41,8 +43,12 @@ export function StepGoalSlider() {
         onLayout={slider.onLayout}
         accessible
         accessibilityRole='adjustable'
-        accessibilityLabel='Daily step goal'
-        accessibilityValue={{ text: `${slider.shown.toLocaleString()} steps` }}
+        accessibilityLabel={t('shared.stepGoalSlider.dailyStepGoal')}
+        accessibilityValue={{
+          text: t('shared.stepGoalSlider.steps', {
+            shown: formatNumber(slider.shown),
+          }),
+        }}
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={(e) =>
           setGoal(
@@ -56,8 +62,8 @@ export function StepGoalSlider() {
         <View style={[s.sliderKnob, { left: `${slider.fillPct}%` }]} />
       </View>
       <View style={s.sliderEnds}>
-        <Text style={s.sliderEndText}>{StepGoal.MIN.toLocaleString()}</Text>
-        <Text style={s.sliderEndText}>{StepGoal.MAX.toLocaleString()}</Text>
+        <Text style={s.sliderEndText}>{formatNumber(StepGoal.MIN)}</Text>
+        <Text style={s.sliderEndText}>{formatNumber(StepGoal.MAX)}</Text>
       </View>
 
       <View style={s.presetRow}>
@@ -67,10 +73,12 @@ export function StepGoalSlider() {
             onPress={() => setGoal(p)}
             style={[s.preset, slider.shown === p && s.presetSel]}
             accessibilityRole='button'
-            accessibilityLabel={`${p.toLocaleString()} steps`}
+            accessibilityLabel={t('shared.stepGoalSlider.steps2', {
+              steps: formatNumber(p),
+            })}
             accessibilityState={{ selected: slider.shown === p }}
           >
-            {p.toLocaleString()}
+            {formatNumber(p)}
           </Text>
         ))}
       </View>

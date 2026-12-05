@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { font, postcardColors, radius, space } from '@shared/theme';
 import { Stamp } from './components/Stamp/Stamp';
 import { PostmarkStamp } from './components/PostmarkStamp/PostmarkStamp';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * A postcard's message side: the stop's note and a fact about it in handwriting, signed by
@@ -34,7 +35,7 @@ export function PostcardBack({
   return (
     <View style={[s.card, { width, height }]}>
       <View style={s.top}>
-        <Text style={s.heading}>Post card</Text>
+        <Text style={s.heading}>{t('journey.postcardBack.postCard')}</Text>
         <View style={s.marks}>
           <PostmarkStamp place={place} />
           <Stamp look={look} />
@@ -52,7 +53,9 @@ export function PostcardBack({
         </View>
         <View style={s.divider} />
         <View style={s.address}>
-          <Text style={[s.hand, s.rule]} numberOfLines={2}>{`To: ${to}`}</Text>
+          <Text style={[s.hand, s.rule]} numberOfLines={2}>
+            {t('journey.postcardBack.to', { to })}
+          </Text>
           <View style={[s.rule, s.blank]} />
           <View style={[s.rule, s.blank]} />
         </View>

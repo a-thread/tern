@@ -1,3 +1,5 @@
+import { t } from '@shared/i18n/i18n';
+
 /** Which waypoint rule an award came from (matches `waypointRules` ids). */
 export enum WaypointSource {
   Steps = 'steps',
@@ -46,39 +48,67 @@ export class WaypointRules {
       {
         id: WaypointSource.Steps,
         // Steps or movement minutes: either makes a goal day.
-        label: 'Reaching your daily goal',
+        label: t('domain.waypoint.reachingYourDailyGoal'),
         points: 40,
       },
-      { id: WaypointSource.Meals, label: 'Logging all meals', points: 15 },
-      { id: WaypointSource.Breakfast, label: 'Logging breakfast', points: 5 },
-      { id: WaypointSource.Lunch, label: 'Logging lunch', points: 5 },
-      { id: WaypointSource.Dinner, label: 'Logging dinner', points: 5 },
-      { id: WaypointSource.Rest, label: 'Taking a rest day', points: 10 },
       {
-        id: WaypointSource.Water,
-        label: 'Reaching your water goal',
+        id: WaypointSource.Meals,
+        label: t('domain.waypoint.loggingAllMeals'),
+        points: 15,
+      },
+      {
+        id: WaypointSource.Breakfast,
+        label: t('domain.waypoint.loggingBreakfast'),
+        points: 5,
+      },
+      {
+        id: WaypointSource.Lunch,
+        label: t('domain.waypoint.loggingLunch'),
+        points: 5,
+      },
+      {
+        id: WaypointSource.Dinner,
+        label: t('domain.waypoint.loggingDinner'),
+        points: 5,
+      },
+      {
+        id: WaypointSource.Rest,
+        label: t('domain.waypoint.takingARestDay'),
         points: 10,
       },
-      { id: WaypointSource.Movement, label: 'Logging movement', points: 10 },
+      {
+        id: WaypointSource.Water,
+        label: t('domain.waypoint.reachingYourWaterGoal'),
+        points: 10,
+      },
+      {
+        id: WaypointSource.Movement,
+        label: t('domain.waypoint.loggingMovement'),
+        points: 10,
+      },
       {
         id: WaypointSource.Mood,
-        label: 'Checking in on mood and stress',
+        label: t('domain.waypoint.checkingInOnMood'),
         points: 10,
       },
       {
         id: WaypointSource.Medication,
-        label: 'Taking all your medication',
+        label: t('domain.waypoint.takingAllYourMedication'),
         points: 10,
       },
-      { id: WaypointSource.Weight, label: 'Logging a weigh-in', points: 5 },
+      {
+        id: WaypointSource.Weight,
+        label: t('domain.waypoint.loggingAWeighIn'),
+        points: 5,
+      },
       {
         id: WaypointSource.Streak,
-        label: 'Reaching a streak milestone',
+        label: t('domain.waypoint.reachingAStreakMilestone'),
         points: 25,
       },
       {
         id: WaypointSource.Arrival,
-        label: 'Arriving at a stop with your ternary',
+        label: t('domain.waypoint.arrivingAtAStop'),
         points: 25,
       },
     ];
@@ -97,7 +127,7 @@ export const listedRules = () =>
     (r) => r.id !== WaypointSource.Lunch && r.id !== WaypointSource.Dinner,
   ).map((r) =>
     r.id === WaypointSource.Breakfast
-      ? { ...r, label: 'Logging each meal' }
+      ? { ...r, label: t('domain.waypoint.loggingEachMeal') }
       : r,
   );
 

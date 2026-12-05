@@ -26,6 +26,8 @@ import {
   movementSummary,
 } from '@/domain/movement/models/movementEntry';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** A past day shows its date in place of the greeting. */
 export function StepsHero({
@@ -65,7 +67,7 @@ export function StepsHero({
       ? `${greeting}, ${settings.firstName}`
       : greeting
     : day === addDays(today, -1)
-      ? 'Yesterday'
+      ? t('today.stepsHero.yesterday')
       : formatLongDate(day);
   const reached = stepsReadable && stepsProgress >= 1;
   const noSteps = stepsReadable
@@ -94,11 +96,13 @@ export function StepsHero({
                 onPress={() => navigation.navigate('Streak')}
                 hitSlop={6}
                 accessibilityRole='button'
-                accessibilityLabel={`${streak}-day streak`}
-                accessibilityHint='Explains streaks and freezes'
+                accessibilityLabel={t('today.stepsHero.dayStreak', { streak })}
+                accessibilityHint={t(
+                  'today.stepsHero.explainsStreaksAndFreezes',
+                )}
               >
                 <Text style={s.streakText}>
-                  ☀ {streak} {streak === 1 ? 'day' : 'days'}
+                  {t('today.stepsHero.days', { count: streak })}
                 </Text>
               </Pressable>
             ) : null}
@@ -108,8 +112,12 @@ export function StepsHero({
                 onPress={() => navigation.navigate('Streak')}
                 hitSlop={6}
                 accessibilityRole='button'
-                accessibilityLabel={`${freezes} streak ${freezes === 1 ? 'freeze' : 'freezes'}`}
-                accessibilityHint='Explains streaks and freezes'
+                accessibilityLabel={t('today.stepsHero.streakFreezes', {
+                  count: freezes,
+                })}
+                accessibilityHint={t(
+                  'today.stepsHero.explainsStreaksAndFreezes',
+                )}
               >
                 <Text style={s.streakText}>❄ {freezes}</Text>
               </Pressable>
@@ -121,13 +129,17 @@ export function StepsHero({
 
         <CountUp target={steps} replayKey={replayKey} style={s.stepBig} />
         {movedToGoal ? (
-          <Text
-            style={s.stepSub}
-          >{`Goal reached · ${movementSummary(movedOnDay)}`}</Text>
+          <Text style={s.stepSub}>
+            {t('today.stepsHero.goalReached', {
+              movementSummary: movementSummary(movedOnDay),
+            })}
+          </Text>
         ) : !isToday && record?.state === DayState.Rest ? (
-          <Text style={s.stepSub}>Rest day</Text>
+          <Text style={s.stepSub}>{t('today.stepsHero.restDay')}</Text>
         ) : !isToday && record?.state === DayState.Frozen ? (
-          <Text style={s.stepSub}>A streak freeze covered this day</Text>
+          <Text style={s.stepSub}>
+            {t('today.stepsHero.aStreakFreezeCovered')}
+          </Text>
         ) : !stepsReadable ? (
           noSteps?.opensHealthData ? (
             <Pressable
@@ -145,10 +157,16 @@ export function StepsHero({
         ) : (
           <Text style={s.stepSub}>
             {reached
-              ? `Goal reached · ${stepGoal.toLocaleString()} steps`
+              ? t('today.stepsHero.goalReachedSteps', {
+                  stepGoal: formatNumber(stepGoal),
+                })
               : isToday
-                ? `${remaining.toLocaleString()} to go`
-                : `of ${stepGoal.toLocaleString()} steps`}
+                ? t('today.stepsHero.toGo', {
+                    remaining: formatNumber(remaining),
+                  })
+                : t('today.stepsHero.ofSteps', {
+                    stepGoal: formatNumber(stepGoal),
+                  })}
           </Text>
         )}
         {/* Movement is the other way to a goal day, so it's logged from here (today and yesterday). */}
@@ -158,10 +176,12 @@ export function StepsHero({
             hitSlop={8}
             style={s.moveChip}
             accessibilityRole='button'
-            accessibilityLabel='Log movement'
+            accessibilityLabel={t('today.stepsHero.logMovement')}
           >
             <Text style={s.streakText}>
-              {movedOnDay.length > 0 ? '+ More movement' : '+ Log movement'}
+              {movedOnDay.length > 0
+                ? t('today.stepsHero.moreMovement')
+                : t('today.stepsHero.logMovement2')}
             </Text>
           </Pressable>
         ) : null}

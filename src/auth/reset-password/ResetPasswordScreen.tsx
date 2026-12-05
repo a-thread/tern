@@ -11,6 +11,7 @@ import {
   passwordsMatch,
   AccountLimits,
 } from '../../domain/auth/validation';
+import { t } from '@shared/i18n/i18n';
 
 /** Shown when a password-reset link brings someone back into the app. */
 export default function ResetPasswordScreen() {
@@ -18,7 +19,7 @@ export default function ResetPasswordScreen() {
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const { busy, error, run } = useSubmit(
-    'Unable to update password. Please try again.',
+    t('auth.resetPassword.unableToUpdatePassword'),
   );
 
   const canSubmit =
@@ -30,34 +31,36 @@ export default function ResetPasswordScreen() {
 
   return (
     <AuthLayout
-      title='Set new password'
-      subtitle='Choose a new password for your account.'
+      title={t('auth.resetPassword.setNewPassword')}
+      subtitle={t('auth.resetPassword.chooseANewPassword')}
     >
       <AuthBanner variant='error' message={error || null} />
 
       <FormField
-        label='New password'
+        label={t('auth.resetPassword.newPassword')}
         kind='password'
         autoComplete='new-password'
         value={password}
         onChangeText={setPassword}
         invalid={!isValidPassword(password)}
-        errorMessage={`Password must be at least ${AccountLimits.MIN_PASSWORD_LENGTH} characters`}
+        errorMessage={t('auth.resetPassword.passwordMustBeAt', {
+          minPasswordLength: AccountLimits.MIN_PASSWORD_LENGTH,
+        })}
       />
       <FormField
-        label='Confirm password'
+        label={t('auth.resetPassword.confirmPassword')}
         kind='password'
         autoComplete='new-password'
         value={confirm}
         onChangeText={setConfirm}
         invalid={!passwordsMatch(password, confirm)}
-        errorMessage='Passwords do not match'
+        errorMessage={t('auth.resetPassword.passwordsDoNotMatch')}
         onSubmitEditing={submit}
       />
 
       <SubmitButton
-        label='Update password'
-        busyLabel='Updating…'
+        label={t('auth.resetPassword.updatePassword')}
+        busyLabel={t('auth.resetPassword.updating')}
         busy={busy}
         disabled={!canSubmit}
         onPress={submit}

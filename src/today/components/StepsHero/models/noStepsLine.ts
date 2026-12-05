@@ -1,4 +1,5 @@
 import { StepsStatus } from '@/domain/activity/models/stepsStatus';
+import { t } from '@shared/i18n/i18n';
 
 export type NoStepsLine = {
   text: string;
@@ -20,26 +21,38 @@ export function noStepsLine({
   movementGoal: number;
 }): NoStepsLine | null {
   if (!isToday) return null;
-  const orMovement =
-    movementGoal > 0 ? `, or move ${movementGoal} min for a goal day` : '';
   switch (status) {
     case StepsStatus.Connected:
       return readSteps
         ? null
         : {
-            text: `Reading steps is off${orMovement} ›`,
+            text:
+              movementGoal > 0
+                ? t('today.noStepsLine.readingStepsIsOffOrMove', {
+                    movementGoal,
+                  })
+                : t('today.noStepsLine.readingStepsIsOff'),
             opensHealthData: true,
           };
     case StepsStatus.NeedsPermission:
       return movementGoal > 0
-        ? { text: `Connect steps${orMovement} ›`, opensHealthData: true }
-        : { text: 'Connect steps to start a streak ›', opensHealthData: true };
+        ? {
+            text: t('today.noStepsLine.connectStepsOrMove', { movementGoal }),
+            opensHealthData: true,
+          }
+        : {
+            text: t('today.noStepsLine.connectStepsToStart'),
+            opensHealthData: true,
+          };
     default:
       return movementGoal > 0
         ? {
-            text: `${movementGoal} min of movement makes a goal day`,
+            text: t('today.noStepsLine.minOfMovementMakes', { movementGoal }),
             opensHealthData: false,
           }
-        : { text: "Steps can't be read on this phone", opensHealthData: false };
+        : {
+            text: t('today.noStepsLine.stepsCantBeRead'),
+            opensHealthData: false,
+          };
   }
 }

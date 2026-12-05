@@ -1,3 +1,5 @@
+import { t } from '@shared/i18n/i18n';
+
 export enum IntakeInfoKind {
   Calories = 'calories',
   Macros = 'macros',
@@ -17,22 +19,22 @@ export function intakeInfoCopy(
 ): IntakeInfoCopy {
   if (kind === IntakeInfoKind.Calories)
     return {
-      title: 'About your target zone',
-      lead: 'A range to land in over the day, not a line to stay under.',
+      title: t('shared.intakeInfoCopy.aboutYourTargetZone'),
+      lead: t('shared.intakeInfoCopy.aRangeToLand'),
       points: [
-        'The zone starts around your calorie target, about 15% either side. You can set your own under Calorie & macro targets.',
-        'Being below or above it is just information. Tern never warns you and it never affects your streak or waypoints.',
+        t('shared.intakeInfoCopy.theZoneStartsAround'),
+        t('shared.intakeInfoCopy.beingBelowOrAbove'),
       ],
-      action: 'Change the zone',
+      action: t('shared.intakeInfoCopy.changeTheZone'),
     };
   return {
-    title: 'About your macro targets',
-    lead: 'Targets are a reference point, not a limit.',
+    title: t('shared.intakeInfoCopy.aboutYourMacroTargets'),
+    lead: t('shared.intakeInfoCopy.targetsAreAReference'),
     points: [
       proteinAsMinimum
-        ? 'Protein is a minimum to reach, so its bar has a mark at your target and keeps filling past it. Carbs and fat are guides to fill toward.'
-        : 'Protein, carbs and fat are all guides to fill toward.',
-      "The percentages are your split: each macro's share of the energy in your targets. Change the split, or pick a preset, under Settings, then Calorie & macro targets.",
+        ? t('shared.intakeInfoCopy.proteinIsAMinimum')
+        : t('shared.intakeInfoCopy.proteinCarbsAndFat'),
+      t('shared.intakeInfoCopy.thePercentagesAreYour'),
     ],
   };
 }

@@ -1,4 +1,5 @@
 import { Alert } from 'react-native';
+import { t } from '../i18n/i18n';
 
 /** Red unless `destructive` is false; `also` adds a middle choice ("Open Google Play"). */
 export function confirm({
@@ -7,7 +8,7 @@ export function confirm({
   action,
   onConfirm,
   destructive = true,
-  cancel = 'Cancel',
+  cancel = t('shared.confirm.cancel'),
   also,
 }: {
   title: string;

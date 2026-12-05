@@ -33,11 +33,13 @@ import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { IntakePage } from './models/intakePage';
 import { useViewedDay } from '@/shared/state/ViewedDayContext';
 import { dayWord } from '@/shared/utils/date';
+import { t } from '../../i18n/i18n';
+import { formatNumber } from '../../i18n/formatNumber';
 
 const MACROS = [
-  { key: 'protein', label: 'Protein', color: 'kelp' },
-  { key: 'carbs', label: 'Carbs', color: 'glacierDeep' },
-  { key: 'fat', label: 'Fat', color: 'sunDeep' },
+  { key: 'protein', label: t('shared.intakeBars.protein'), color: 'kelp' },
+  { key: 'carbs', label: t('shared.intakeBars.carbs'), color: 'glacierDeep' },
+  { key: 'fat', label: t('shared.intakeBars.fat'), color: 'sunDeep' },
 ] as const;
 
 /** Neutral by design: nothing turns red and going past a target is never flagged. */
@@ -88,7 +90,9 @@ export function IntakeBars() {
 
   return (
     <>
-      <GroupLabel>{dayWord(day, today) + "'s Nutrition"}</GroupLabel>
+      <GroupLabel>
+        {t('shared.intakeBars.sNutrition', { dayWord: dayWord(day, today) })}
+      </GroupLabel>
       <View style={s.card}>
         {/* Measured on the scroller itself (inside the card padding), so each page is exactly one viewport wide. */}
         <ScrollView
@@ -116,9 +120,11 @@ export function IntakeBars() {
               {p === IntakePage.Calories ? (
                 <View>
                   <View style={s.titleRow}>
-                    <Text style={s.title}>Calories</Text>
+                    <Text style={s.title}>
+                      {t('shared.intakeBars.calories')}
+                    </Text>
                     <InfoDot
-                      label='About your target zone'
+                      label={t('shared.intakeBars.aboutYourTargetZone')}
                       onPress={() => setInfo(IntakeInfoKind.Calories)}
                     />
                   </View>
@@ -144,31 +150,35 @@ export function IntakeBars() {
                         { left: `${scale.zoneStart * 100}%` },
                       ]}
                     >
-                      Target zone
+                      {t('shared.intakeBars.targetZone')}
                     </Text>
                   </View>
                   <View style={s.ends}>
                     <Text style={s.now}>
-                      {Math.round(totals.calories).toLocaleString()} cal
+                      {t('shared.intakeBars.cal', {
+                        calories: formatNumber(Math.round(totals.calories)),
+                      })}
                     </Text>
                     <Text style={s.end}>
-                      {zone.min.toLocaleString()} – {zone.max.toLocaleString()}
+                      {formatNumber(zone.min)} – {formatNumber(zone.max)}
                     </Text>
                   </View>
                   <Text style={s.status}>
                     {status.kind === 'in'
-                      ? 'Within your zone'
+                      ? t('shared.intakeBars.withinYourZone')
                       : status.kind === 'below'
-                        ? 'Below your zone so far'
-                        : 'Above your zone'}
+                        ? t('shared.intakeBars.belowYourZoneSo')
+                        : t('shared.intakeBars.aboveYourZone')}
                   </Text>
                 </View>
               ) : p === IntakePage.Processing ? (
                 <View>
                   <View style={s.titleRow}>
-                    <Text style={s.title}>Processing levels</Text>
+                    <Text style={s.title}>
+                      {t('shared.intakeBars.processingLevels')}
+                    </Text>
                     <InfoDot
-                      label='About NOVA processing levels'
+                      label={t('shared.intakeBars.aboutNovaProcessingLevels')}
                       onPress={() => setNovaOpen(true)}
                     />
                   </View>
@@ -178,7 +188,10 @@ export function IntakeBars() {
                         <Text style={s.macroLabel}>{g.label}</Text>
                         <Text style={s.macroSub}>
                           {showCalories
-                            ? `${Math.round(g.calories).toLocaleString()} cal · ${Math.round(g.share * 100)}%`
+                            ? t('shared.intakeBars.cal2', {
+                                calories: formatNumber(Math.round(g.calories)),
+                                percent: Math.round(g.share * 100),
+                              })
                             : `${Math.round(g.share * 100)}%`}
                         </Text>
                       </View>
@@ -193,9 +206,9 @@ export function IntakeBars() {
               ) : (
                 <View>
                   <View style={s.titleRow}>
-                    <Text style={s.title}>Macros</Text>
+                    <Text style={s.title}>{t('shared.intakeBars.macros')}</Text>
                     <InfoDot
-                      label='About your macro targets'
+                      label={t('shared.intakeBars.aboutYourMacroTargets')}
                       onPress={() => setInfo(IntakeInfoKind.Macros)}
                     />
                   </View>
@@ -208,7 +221,7 @@ export function IntakeBars() {
                         <View style={s.macroTop}>
                           <Text style={s.macroLabel}>
                             {label}
-                            {minimum ? ' (min)' : ''}
+                            {minimum ? t('shared.intakeBars.min') : ''}
                             <Text style={s.pct}>{`  ${splitPct[key]}%`}</Text>
                           </Text>
                           <Text style={s.macroSub}>
@@ -254,7 +267,7 @@ export function IntakeBars() {
         <NovaInfoSheet
           visible={novaOpen}
           onClose={() => setNovaOpen(false)}
-          footnote="The bars show each group's share of the day's food, weighted by energy (or by servings when you don't track calories). There is no target. Levels come from Open Food Facts, and you can change one on any food."
+          footnote={t('shared.intakeBars.theBarsShowEach')}
         />
         <IntakeInfoSheet
           kind={info ?? IntakeInfoKind.Calories}

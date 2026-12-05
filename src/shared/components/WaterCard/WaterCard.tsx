@@ -20,6 +20,7 @@ import { waterMessage } from './models/waterMessage';
 import WaterGlass from './components/WaterGlass';
 import { useDrinkCelebration } from '../../hooks/useDrinkCelebration';
 import { WaterSplashLayer } from '../WaterSplashLayer/WaterSplashLayer';
+import { t } from '../../i18n/i18n';
 
 /** Today's water on the Food screen: progress toward the goal, quick-add drink sizes and an undo. */
 export default function WaterCard({ bare = false }: { bare?: boolean }) {
@@ -65,7 +66,10 @@ function WaterCardBody({ bare }: { bare: boolean }) {
     const oz = Number.isFinite(typed) ? fromDisplayVolume(typed) : NaN;
     if (!add(oz, customRef.current)) {
       toast.show(
-        `Enter an amount up to ${toDisplayVolume(WaterLimits.MAX_DRINK_OZ)} ${volumeLabel}.`,
+        t('shared.waterCard.enterAnAmountUp', {
+          toDisplayVolume: toDisplayVolume(WaterLimits.MAX_DRINK_OZ),
+          volumeLabel,
+        }),
       );
       return;
     }
@@ -83,8 +87,14 @@ function WaterCardBody({ bare }: { bare: boolean }) {
           {/* Past the goal the glass stays full and the count keeps going, with no warning. */}
           <Text style={s.bigSub}>
             {totalOz > goalOz
-              ? `of ${formatVolume(goalOz)} · ${formatVolume(totalOz - goalOz)} past your goal`
-              : `of ${formatVolume(goalOz)} · ${waterMessage(progress, totalOz > 0 ? 1 : 0)}`}
+              ? t('shared.waterCard.ofPastYourGoal', {
+                  volume: formatVolume(goalOz),
+                  volume2: formatVolume(totalOz - goalOz),
+                })
+              : t('shared.waterCard.of', {
+                  volume: formatVolume(goalOz),
+                  waterMessage: waterMessage(progress, totalOz > 0 ? 1 : 0),
+                })}
           </Text>
         </View>
       ) : (
@@ -92,17 +102,22 @@ function WaterCardBody({ bare }: { bare: boolean }) {
           <View style={s.top}>
             <View style={s.title}>
               <Icon name='water-outline' size={17} color={colors.water} />
-              <Text style={s.name}>Water</Text>
+              <Text style={s.name}>{t('shared.waterCard.water')}</Text>
             </View>
             <Text style={s.amount}>
-              {`${formatVolume(totalOz)} of ${formatVolume(goalOz)}`}
+              {t('shared.waterCard.of2', {
+                volume: formatVolume(totalOz),
+                volume2: formatVolume(goalOz),
+              })}
             </Text>
           </View>
           <View style={{ marginTop: space.sm }}>
             <ProgressBar value={progress} color={colors.water} height={7} />
           </View>
           {reached ? (
-            <Text style={s.done}>Goal reached. Nicely done.</Text>
+            <Text style={s.done}>
+              {t('shared.waterCard.goalReachedNicelyDone')}
+            </Text>
           ) : null}
         </>
       )}
@@ -119,7 +134,9 @@ function WaterCardBody({ bare }: { bare: boolean }) {
                 onPress={() => add(oz, quickRefs.current[oz] ?? null)}
                 style={({ pressed }) => [s.quick, pressed && s.quickPressed]}
                 accessibilityRole='button'
-                accessibilityLabel={`Add ${formatVolume(oz)} of water`}
+                accessibilityLabel={t('shared.waterCard.addOfWater', {
+                  volume: formatVolume(oz),
+                })}
               >
                 <Text
                   style={s.quickText}
@@ -130,9 +147,9 @@ function WaterCardBody({ bare }: { bare: boolean }) {
               onPress={() => setCustom(custom === null ? '' : null)}
               style={[s.quick, custom !== null && s.quickOn]}
               accessibilityRole='button'
-              accessibilityLabel='Add another amount of water'
+              accessibilityLabel={t('shared.waterCard.addAnotherAmountOf')}
             >
-              <Text style={s.quickText}>Other</Text>
+              <Text style={s.quickText}>{t('shared.waterCard.other')}</Text>
             </Pressable>
           </View>
 
@@ -143,11 +160,13 @@ function WaterCardBody({ bare }: { bare: boolean }) {
                 onChangeText={setCustom}
                 onSubmitEditing={addCustom}
                 keyboardType='decimal-pad'
-                placeholder={`Amount in ${volumeLabel}`}
+                placeholder={t('shared.waterCard.amountIn', { volumeLabel })}
                 placeholderTextColor={colors.ink3}
                 maxLength={6}
                 autoFocus
-                accessibilityLabel={`Amount of water in ${volumeLabel}`}
+                accessibilityLabel={t('shared.waterCard.amountOfWaterIn', {
+                  volumeLabel,
+                })}
                 style={s.input}
               />
               <Pressable
@@ -156,7 +175,7 @@ function WaterCardBody({ bare }: { bare: boolean }) {
                 style={s.addBtn}
                 accessibilityRole='button'
               >
-                <Text style={s.addText}>Add</Text>
+                <Text style={s.addText}>{t('shared.waterCard.add')}</Text>
               </Pressable>
             </View>
           ) : null}
@@ -167,9 +186,11 @@ function WaterCardBody({ bare }: { bare: boolean }) {
               hitSlop={8}
               accessibilityRole='button'
             >
-              <Text
-                style={s.undo}
-              >{`Undo last (${formatVolume(lastOz)})`}</Text>
+              <Text style={s.undo}>
+                {t('shared.waterCard.undoLast', {
+                  volume: formatVolume(lastOz),
+                })}
+              </Text>
             </Pressable>
           ) : null}
         </>

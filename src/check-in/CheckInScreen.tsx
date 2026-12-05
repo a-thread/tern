@@ -35,6 +35,8 @@ import {
 import { scoreColor, scoreTint, smile } from './utils/scoreColor';
 import MoodFace from './components/MoodFace/MoodFace';
 import { useMood } from '../domain/mood/MoodContext';
+import { t } from '@shared/i18n/i18n';
+import { formatDecimal } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'CheckIn'>;
 
@@ -43,11 +45,15 @@ const TICKS_EACH_SIDE = 10;
 const RULER_H = 64;
 
 const METRICS: { id: MoodMetric; label: string; hint: string }[] = [
-  { id: MoodMetric.Mood, label: 'Mood', hint: '1 is very low, 10 is great.' },
+  {
+    id: MoodMetric.Mood,
+    label: t('checkIn.checkIn.mood'),
+    hint: t('checkIn.checkIn.n1IsVeryLow'),
+  },
   {
     id: MoodMetric.Stress,
-    label: 'Stress',
-    hint: '1 is calm, 10 is very high.',
+    label: t('checkIn.checkIn.stress'),
+    hint: t('checkIn.checkIn.n1IsCalm10'),
   },
 ];
 
@@ -158,10 +164,12 @@ export default function CheckInScreen({ navigation }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='Check in'
-        leftLabel='Cancel'
+        title={t('checkIn.checkIn.checkIn')}
+        leftLabel={t('shared.action.cancel')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel={stressSet ? 'Save' : 'Next'}
+        rightLabel={
+          stressSet ? t('shared.action.save') : t('checkIn.checkIn.next')
+        }
         onRightPress={save}
       />
 
@@ -189,7 +197,7 @@ export default function CheckInScreen({ navigation }: Props) {
                 accessibilityState={{ selected: on }}
                 accessibilityLabel={
                   m.id === MoodMetric.Stress && !stressSet
-                    ? `${m.label}, not set`
+                    ? t('checkIn.checkIn.notSet', { label: m.label })
                     : m.label
                 }
               >
@@ -212,7 +220,11 @@ export default function CheckInScreen({ navigation }: Props) {
           <Animated.View style={[s.display, { transform: [{ scale: pop }] }]}>
             <Text
               style={[s.val, { color }]}
-              accessibilityLabel={`${meta.label} ${value} out of ${MoodScale.MAX}`}
+              accessibilityLabel={t('checkIn.checkIn.outOf', {
+                label: meta.label,
+                score: value,
+                max: MoodScale.MAX,
+              })}
             >
               {value}
             </Text>
@@ -260,7 +272,9 @@ export default function CheckInScreen({ navigation }: Props) {
 
         <View
           style={s.pips}
-          accessibilityLabel={`${meta.label} scale, tap a segment to set it`}
+          accessibilityLabel={t('checkIn.checkIn.scaleTapASegment', {
+            label: meta.label,
+          })}
         >
           {PIPS.map((n) => (
             <Pressable
@@ -278,7 +292,10 @@ export default function CheckInScreen({ navigation }: Props) {
                 n === value && s.pipCurrent,
               ]}
               accessibilityRole='button'
-              accessibilityLabel={`Set ${meta.label.toLowerCase()} to ${n}`}
+              accessibilityLabel={t('checkIn.checkIn.setTo', {
+                label: meta.label.toLowerCase(),
+                score: n,
+              })}
             />
           ))}
         </View>
@@ -293,7 +310,15 @@ export default function CheckInScreen({ navigation }: Props) {
                 { backgroundColor: scoreTint(active, value, colors) },
               ]}
               accessibilityRole='button'
-              accessibilityLabel={`${d > 0 ? 'Raise' : 'Lower'} ${meta.label.toLowerCase()} by 1`}
+              accessibilityLabel={
+                d > 0
+                  ? t('checkIn.checkIn.raiseBy1', {
+                      label: meta.label.toLowerCase(),
+                    })
+                  : t('checkIn.checkIn.lowerBy1', {
+                      label: meta.label.toLowerCase(),
+                    })
+              }
             >
               <Text style={[s.stepText, { color }]}>{d > 0 ? '+1' : '−1'}</Text>
             </Pressable>
@@ -301,19 +326,20 @@ export default function CheckInScreen({ navigation }: Props) {
         </View>
 
         <Text style={s.hint}>
-          {meta.hint} There are no right answers. Tern only shows you the
-          pattern over time.
+          {t('checkIn.checkIn.thereAreNoRight', { hint: meta.hint })}
         </Text>
 
         {weekAvg !== null ? (
           <>
-            <GroupLabel>This week</GroupLabel>
+            <GroupLabel>{t('checkIn.checkIn.thisWeek')}</GroupLabel>
             <View style={s.weekCard}>
               <View style={s.weekTop}>
                 <Text
                   style={s.weekVal}
-                >{`${meta.label} ${weekAvg.toFixed(1)}`}</Text>
-                <Text style={s.weekSub}>7-day average</Text>
+                >{`${meta.label} ${formatDecimal(weekAvg.toFixed(1))}`}</Text>
+                <Text style={s.weekSub}>
+                  {t('checkIn.checkIn.n7DayAverage')}
+                </Text>
               </View>
               <WeightTrend
                 trend={seriesOf(week, active)}
@@ -324,14 +350,14 @@ export default function CheckInScreen({ navigation }: Props) {
           </>
         ) : null}
 
-        <GroupLabel>Details</GroupLabel>
+        <GroupLabel>{t('checkIn.checkIn.details')}</GroupLabel>
         <Group>
           <View style={s.row}>
-            <Text style={s.rowTitle}>Date</Text>
+            <Text style={s.rowTitle}>{t('checkIn.checkIn.date')}</Text>
             <Text style={s.rowSub}>{dayLabel}</Text>
           </View>
           <View style={s.row}>
-            <Text style={s.rowTitle}>Mood</Text>
+            <Text style={s.rowTitle}>{t('checkIn.checkIn.mood')}</Text>
             <Text
               style={[
                 s.rowSub,
@@ -342,7 +368,7 @@ export default function CheckInScreen({ navigation }: Props) {
             </Text>
           </View>
           <View style={s.row}>
-            <Text style={s.rowTitle}>Stress</Text>
+            <Text style={s.rowTitle}>{t('checkIn.checkIn.stress')}</Text>
             {stressSet ? (
               <Text
                 style={[
@@ -355,7 +381,7 @@ export default function CheckInScreen({ navigation }: Props) {
                 {`${scores.stress} · ${scoreWord(MoodMetric.Stress, scores.stress)}`}
               </Text>
             ) : (
-              <Text style={s.rowSub}>Not set</Text>
+              <Text style={s.rowSub}>{t('checkIn.checkIn.notSet2')}</Text>
             )}
           </View>
           {todays ? (
@@ -364,9 +390,11 @@ export default function CheckInScreen({ navigation }: Props) {
               onPress={remove}
               accessibilityRole='button'
             >
-              <Text
-                style={[s.rowTitle, s.danger]}
-              >{`Remove ${dayLabel.toLowerCase()}’s check-in`}</Text>
+              <Text style={[s.rowTitle, s.danger]}>
+                {t('checkIn.checkIn.removeSCheckIn', {
+                  dayLabel: dayLabel.toLowerCase(),
+                })}
+              </Text>
             </Pressable>
           ) : null}
         </Group>

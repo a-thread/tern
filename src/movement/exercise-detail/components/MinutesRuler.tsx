@@ -4,6 +4,7 @@ import { PanResponder, StyleSheet, Text, View } from 'react-native';
 import { font } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { MovementLimits } from '@/domain/movement/models/movementEntry';
+import { t } from '@shared/i18n/i18n';
 
 /** Drag distance for one minute. */
 const PX_PER_MINUTE = 10;
@@ -53,8 +54,10 @@ export function MinutesRuler({
       {...pan.panHandlers}
       accessible
       accessibilityRole='adjustable'
-      accessibilityLabel='Duration'
-      accessibilityValue={{ text: `${value} minutes` }}
+      accessibilityLabel={t('movement.minutesRuler.duration')}
+      accessibilityValue={{
+        text: t('movement.minutesRuler.minutes', { minutes: value }),
+      }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) =>
         onChange(

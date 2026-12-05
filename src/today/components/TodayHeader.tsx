@@ -18,6 +18,8 @@ import { dayWord, formatLongDate } from '@shared/utils/date';
 import { useWaypoints } from '../../domain/waypoints/WaypointsContext';
 import { useActivity } from '../../domain/activity/ActivityContext';
 import { useRootNavigation } from '../../navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** The chip holds back uncelebrated awards so it ticks up as the feathers land. */
 export function TodayHeader({
@@ -47,8 +49,10 @@ export function TodayHeader({
           onPress={() => navigation.navigate('Waypoints', { streak })}
           hitSlop={8}
           accessibilityRole='button'
-          accessibilityLabel={`${shownWaypoints.toLocaleString()} waypoints`}
-          accessibilityHint='Shows your waypoints and streak'
+          accessibilityLabel={t('today.todayHeader.waypoints', {
+            shownWaypoints: formatNumber(shownWaypoints),
+          })}
+          accessibilityHint={t('today.todayHeader.showsYourWaypointsAnd')}
         >
           <Animated.View
             ref={chipRef}

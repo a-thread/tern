@@ -14,7 +14,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
-import { Meals } from '@/domain/food/models/meals';
+import { Meals, mealWord } from '@/domain/food/models/meals';
 import type { Tier } from '@/domain/food/models/foodEntry';
 import { useFood } from '@/domain/food/FoodContext';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
@@ -41,6 +41,7 @@ import {
 } from '@/domain/food/sources/foodApiLog';
 import { useFoodSizes } from '../hooks/useFoodSizes';
 import type { LogFoodStackParamList } from '../navigation';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'FoodDetail'>;
 
@@ -147,10 +148,10 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='Details'
-        leftLabel='Back'
+        title={t('food.foodDetail.details')}
+        leftLabel={t('shared.action.back')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel='Add'
+        rightLabel={t('shared.action.add')}
         onRightPress={blocked ? undefined : add}
       />
 
@@ -176,34 +177,36 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
                 <Text style={s.calBig}>
                   {sizesLoading ? '–' : Math.round(shown.calories)}
                 </Text>
-                <Text style={s.calLabel}>calories</Text>
+                <Text style={s.calLabel}>{t('food.foodDetail.calories')}</Text>
               </View>
             ) : null}
             {showMacros ? (
               <View style={s.macroMini}>
                 <MacroMini
                   value={sizesLoading ? null : shown.protein}
-                  label='protein'
+                  label={t('food.foodDetail.protein')}
                 />
                 <MacroMini
                   value={sizesLoading ? null : shown.carbs}
-                  label='carbs'
+                  label={t('food.foodDetail.carbs')}
                 />
                 <MacroMini
                   value={sizesLoading ? null : shown.fat}
-                  label='fat'
+                  label={t('food.foodDetail.fat')}
                 />
               </View>
             ) : null}
           </View>
         ) : null}
 
-        <GroupLabel>Portion</GroupLabel>
+        <GroupLabel>{t('food.foodDetail.portion')}</GroupLabel>
         {sizesLoading ? (
           <Group>
             <View style={s.row} accessibilityLiveRegion='polite'>
               <ActivityIndicator size='small' color={colors.ink3} />
-              <Text style={s.loadingText}>Finding serving sizes…</Text>
+              <Text style={s.loadingText}>
+                {t('food.foodDetail.findingServingSizes')}
+              </Text>
             </View>
           </Group>
         ) : measure ? (
@@ -216,7 +219,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
         ) : (
           <Group>
             <View style={s.row}>
-              <Text style={s.rowTitle}>Serving size</Text>
+              <Text style={s.rowTitle}>{t('food.foodDetail.servingSize')}</Text>
               <TextInput
                 value={servingLabel}
                 onChangeText={setServingLabel}
@@ -226,7 +229,9 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
               />
             </View>
             <View style={s.row}>
-              <Text style={[s.rowTitle, { flex: 1 }]}>Servings</Text>
+              <Text style={[s.rowTitle, { flex: 1 }]}>
+                {t('food.foodDetail.servings')}
+              </Text>
               <ServingsStepper value={servings} onChange={setServings} />
             </View>
           </Group>
@@ -234,7 +239,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
 
         {pick ? null : (
           <>
-            <GroupLabel>Meal</GroupLabel>
+            <GroupLabel>{t('food.foodDetail.meal')}</GroupLabel>
             <View style={s.card}>
               <MealPicker
                 value={meal}
@@ -267,12 +272,23 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
         >
           <Text style={s.bigBtnText}>
             {sizesLoading
-              ? 'Finding serving sizes…'
+              ? t('food.foodDetail.findingServingSizes')
               : needsAmount
-                ? 'Enter an amount to add'
+                ? t('food.foodDetail.enterAnAmountTo')
                 : needsTier
-                  ? 'Choose a food type to add'
-                  : `Add ${measure ? `${amountText(measure)} ` : ''}to ${pick ? 'meal' : meal}`}
+                  ? t('food.foodDetail.chooseAFoodType')
+                  : measure
+                    ? t('food.foodDetail.addTo', {
+                        amountText: amountText(measure),
+                        meal: pick
+                          ? t('food.foodDetail.aMeal')
+                          : mealWord(meal),
+                      })
+                    : t('food.foodDetail.addTo2', {
+                        meal: pick
+                          ? t('food.foodDetail.aMeal')
+                          : mealWord(meal),
+                      })}
           </Text>
         </Pressable>
       </ScrollView>

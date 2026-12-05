@@ -39,6 +39,7 @@ import {
   weekdayPlural,
 } from '../../domain/settings/models/reminderPlan';
 import { confirm } from '@shared/utils/confirm';
+import { t } from '@shared/i18n/i18n';
 
 export default function MedicationScreen() {
   const { colors } = useTheme();
@@ -68,9 +69,9 @@ export default function MedicationScreen() {
 
   const confirmRemove = (m: Medication) =>
     confirm({
-      title: `Stop tracking ${m.name}?`,
-      message: 'Its history is removed too. This can’t be undone.',
-      action: 'Remove',
+      title: t('settings.medication.stopTracking', { name: m.name }),
+      message: t('settings.medication.itsHistoryIsRemoved'),
+      action: t('shared.action.remove'),
       onConfirm: () => removeMedication(m.id),
     });
 
@@ -79,8 +80,8 @@ export default function MedicationScreen() {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Medication'
-        backLabel='Settings'
+        title={t('settings.medication.medication')}
+        backLabel={t('settings.medication.settings')}
         onBack={() => navigation.goBack()}
       />
 
@@ -91,11 +92,7 @@ export default function MedicationScreen() {
           paddingBottom: 40,
         }}
       >
-        <FootNote>
-          Optional. Tern only keeps whether you took each one, nothing about
-          doses or why. Tap a medication on Today to mark it taken. Take one
-          more than once a day? Add it again for each time.
-        </FootNote>
+        <FootNote>{t('settings.medication.optionalTernOnlyKeeps')}</FootNote>
 
         {meds.map((m) => (
           <MedicationCard
@@ -110,19 +107,21 @@ export default function MedicationScreen() {
         {meds.length < MedicationLimits.MAX_COUNT ? (
           <>
             <GroupLabel>
-              {meds.length ? 'Add another' : 'Add a medication'}
+              {meds.length
+                ? t('settings.medication.addAnother')
+                : t('settings.medication.addAMedication')}
             </GroupLabel>
             <View style={s.addRow}>
               <TextInput
                 value={newName}
                 onChangeText={setNewName}
                 onSubmitEditing={add}
-                placeholder='Name, e.g. Vitamin D'
+                placeholder={t('settings.medication.nameEGVitamin')}
                 placeholderTextColor={colors.ink3}
                 maxLength={MedicationLimits.MAX_NAME_LENGTH}
                 autoCapitalize='sentences'
                 returnKeyType='done'
-                accessibilityLabel='Medication name'
+                accessibilityLabel={t('settings.medication.medicationName')}
                 style={s.input}
               />
               <Pressable
@@ -131,12 +130,16 @@ export default function MedicationScreen() {
                 style={[s.addBtn, !cleanMedName(newName) && { opacity: 0.4 }]}
                 accessibilityRole='button'
               >
-                <Text style={s.addText}>Add</Text>
+                <Text style={s.addText}>{t('shared.action.add')}</Text>
               </Pressable>
             </View>
           </>
         ) : (
-          <FootNote>{`You’re tracking the most Tern can hold (${MedicationLimits.MAX_COUNT}).`}</FootNote>
+          <FootNote>
+            {t('settings.medication.youreTrackingTheMost', {
+              maxCount: MedicationLimits.MAX_COUNT,
+            })}
+          </FootNote>
         )}
       </ScrollView>
     </View>
@@ -183,12 +186,14 @@ function MedicationCard({
             onSubmitEditing={saveName}
             maxLength={MedicationLimits.MAX_NAME_LENGTH}
             returnKeyType='done'
-            accessibilityLabel={`Name of ${med.name}`}
+            accessibilityLabel={t('settings.medication.nameOf', {
+              name: med.name,
+            })}
             style={s.nameInput}
           />
         </View>
         <View style={s.freqRow}>
-          <Text style={s.freqLabel}>Take it</Text>
+          <Text style={s.freqLabel}>{t('settings.medication.takeIt')}</Text>
           <View style={s.freqSeg}>
             {[Frequency.Daily, Frequency.Weekly].map((f) => (
               <Pressable
@@ -199,7 +204,9 @@ function MedicationCard({
                 accessibilityState={{ selected: med.frequency === f }}
               >
                 <Text style={[s.freqText, med.frequency === f && s.freqTextOn]}>
-                  {f === Frequency.Daily ? 'Daily' : 'Weekly'}
+                  {f === Frequency.Daily
+                    ? t('settings.medication.daily')
+                    : t('settings.medication.weekly')}
                 </Text>
               </Pressable>
             ))}
@@ -208,25 +215,30 @@ function MedicationCard({
         {med.frequency === Frequency.Weekly ? (
           <TimeStepperRow
             nested={false}
-            label='Day'
+            label={t('settings.medication.day')}
             value={weekdayPlural(med.weekday)}
             onStep={(d) => onChange({ weekday: stepWeekday(med.weekday, d) })}
           />
         ) : null}
         <ReminderTimeRow
           nested={false}
-          label='Due'
+          label={t('settings.medication.due')}
           minutes={med.at}
           onChange={(at) => onChange({ at })}
         />
         <ToggleRow
-          title='Remind me'
+          title={t('settings.medication.remindMe')}
           sub={
             med.remind
               ? med.frequency === Frequency.Weekly
-                ? `${weekdayPlural(med.weekday)} at ${formatMinutes(med.at)}`
-                : `Every day at ${formatMinutes(med.at)}`
-              : 'No reminder'
+                ? t('settings.medication.at', {
+                    weekdayPlural: weekdayPlural(med.weekday),
+                    minutes: formatMinutes(med.at),
+                  })
+                : t('settings.medication.everyDayAt', {
+                    minutes: formatMinutes(med.at),
+                  })
+              : t('settings.medication.noReminder')
           }
           on={med.remind}
           onToggle={(v) => onChange({ remind: v })}
@@ -236,7 +248,9 @@ function MedicationCard({
           onPress={onRemove}
           accessibilityRole='button'
         >
-          <Text style={s.removeText}>Stop tracking</Text>
+          <Text style={s.removeText}>
+            {t('settings.medication.stopTracking2')}
+          </Text>
         </Pressable>
       </Group>
     </>

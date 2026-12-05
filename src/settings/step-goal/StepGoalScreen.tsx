@@ -16,6 +16,8 @@ import { suggestGoal } from '../../domain/activity/models/stepGoal';
 import { StepGoal } from '../../domain/settings/models/stepGoalHistory';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { StepGoalSlider } from '@shared/components/StepGoalSlider/StepGoalSlider';
+import { Language, t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 const MIN = StepGoal.MIN;
 const MAX = StepGoal.MAX;
@@ -38,6 +40,13 @@ export default function StepGoalScreen() {
     ? suggestGoal(days, settings.stepGoal)
     : null;
 
+  const counts = { steps: Language.SLOT, days: recent.length, goalDays };
+  const history = (
+    movedDays > 0
+      ? t('settings.stepGoal.historyWithMovement', { ...counts, movedDays })
+      : t('settings.stepGoal.history', counts)
+  ).split(Language.SLOT);
+
   const setGoal = (v: number) =>
     updateSettings({
       stepGoal: Math.round(Math.min(Math.max(v, MIN), MAX) / 100) * 100,
@@ -48,8 +57,8 @@ export default function StepGoalScreen() {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Step goal'
-        backLabel='Back'
+        title={t('settings.stepGoal.stepGoal')}
+        backLabel={t('shared.action.back')}
         onBack={() => navigation.goBack()}
       />
 
@@ -61,30 +70,30 @@ export default function StepGoalScreen() {
       >
         <StepGoalSlider />
 
-        <GroupLabel>Based on your history</GroupLabel>
+        <GroupLabel>{t('settings.stepGoal.basedOnYourHistory')}</GroupLabel>
         <View style={s.card}>
           {average !== null && recent.length >= 3 ? (
             <Text style={s.historyText}>
-              You've averaged{' '}
-              <Text style={s.bold}>{average.toLocaleString()} steps</Text> over
-              the last {recent.length} days with step data, and reached your
-              goal on {goalDays} of them
-              {movedDays > 0
-                ? `, with ${movedDays} more made goal days by movement.`
-                : '.'}
+              {history[0]}
+              <Text style={s.bold}>
+                {t('settings.stepGoal.steps', {
+                  average: formatNumber(average),
+                })}
+              </Text>
+              {history[1]}
             </Text>
           ) : (
             <Text style={s.historyText}>
-              Once Tern has a few days of steps, your history shows up here.
+              {t('settings.stepGoal.onceTernHasA')}
             </Text>
           )}
         </View>
 
-        <GroupLabel>Adjusting</GroupLabel>
+        <GroupLabel>{t('settings.stepGoal.adjusting')}</GroupLabel>
         <Group>
           <ToggleRow
-            title='Suggest adjustments'
-            sub='Tern can suggest a new goal from your last 30 days of steps'
+            title={t('settings.stepGoal.suggestAdjustments')}
+            sub={t('settings.stepGoal.ternCanSuggestA')}
             on={settings.suggestStepAdjustments}
             onToggle={(v) => updateSettings({ suggestStepAdjustments: v })}
           />
@@ -94,18 +103,24 @@ export default function StepGoalScreen() {
           <View style={[s.card, { marginTop: space.md }]}>
             <Text style={s.historyText}>
               {suggestion < settings.stepGoal
-                ? `Most days land below ${settings.stepGoal.toLocaleString()}. A goal of ${suggestion.toLocaleString()} might feel more reachable.`
-                : `You've reached your goal on nearly every day lately. ${suggestion.toLocaleString()} is there if you want a bit more. Staying put is fine too.`}
+                ? t('settings.stepGoal.mostDaysLandBelow', {
+                    stepGoal: formatNumber(settings.stepGoal),
+                    suggestion: formatNumber(suggestion),
+                  })
+                : t('settings.stepGoal.youveReachedYourGoal', {
+                    suggestion: formatNumber(suggestion),
+                  })}
             </Text>
             <Text style={s.suggestLink} onPress={() => setGoal(suggestion)}>
-              Use {suggestion.toLocaleString()}
+              {t('settings.stepGoal.use', {
+                suggestion: formatNumber(suggestion),
+              })}
             </Text>
           </View>
         ) : null}
 
         <Text style={s.footNote}>
-          Changing your goal never changes past days. Pick one you can hit most
-          days.
+          {t('settings.stepGoal.changingYourGoalNever')}
         </Text>
       </ScrollView>
     </View>

@@ -6,6 +6,7 @@ import type { FoodEntry } from '@/domain/food/models/foodEntry';
 import { TierDot } from '@shared/components/TierDot';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { servingsText } from '@/domain/food/models/servings';
+import { t } from '@shared/i18n/i18n';
 
 type Item = Pick<
   FoodEntry,
@@ -48,7 +49,7 @@ export default function ItemRow({
       onPress={onPress}
       android_ripple={{ color: colors.doveTint }}
       accessibilityRole='button'
-      accessibilityLabel={`Add ${item.name}`}
+      accessibilityLabel={t('food.itemRow.add', { name: item.name })}
     >
       {row}
     </Pressable>

@@ -5,6 +5,7 @@ import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
+import { t } from '@shared/i18n/i18n';
 
 export function TipTile({
   price,
@@ -56,7 +57,7 @@ export function TipTile({
       onPressOut={() => give(0)}
       disabled={disabled}
       accessibilityRole='button'
-      accessibilityLabel={`Tip ${price}: a ${fish}`}
+      accessibilityLabel={t('settings.tipTile.tipA', { price, fish })}
       accessibilityState={{ busy, disabled }}
       style={s.press}
     >

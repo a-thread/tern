@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { font } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { WeightTrend } from '@shared/components/WeightTrend';
@@ -14,6 +15,7 @@ import { signedChange } from '../../domain/weight/models/weightEntry';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useUnits } from '../../domain/settings/hooks/useUnits';
 import { Frequency } from '@shared/models/frequency';
+import { formatDecimal } from '@shared/i18n/formatNumber';
 
 /** The smoothed weight line for the range and how far it moved. Tapping opens the weight detail. */
 export function WeightTrendCard({ range }: { range: TrendRange }) {
@@ -29,7 +31,9 @@ export function WeightTrendCard({ range }: { range: TrendRange }) {
   const rangeDays = TrendRanges.DAYS[widened ? TrendRange.Month : range];
   const rangeTrend = weightTrendFor(weightEntries, rangeDays);
   const trendDays = weightTrendDaysFor(weightEntries, rangeDays);
-  const trendLabel = widened ? 'Trend · last month' : 'Trend';
+  const trendLabel = widened
+    ? t('trends.weight.trendLastMonth')
+    : t('trends.weight.trend');
   const latest = weightTrend[weightTrend.length - 1];
   const delta =
     rangeTrend.length > 1
@@ -41,12 +45,12 @@ export function WeightTrendCard({ range }: { range: TrendRange }) {
       {rangeTrend.length >= 2 ? (
         <>
           <TrendHeader
-            title='Weight'
+            title={t('trends.weight.title')}
             value={formatWeight(latest)}
             sub={
               settings.weightGoalLb === null
                 ? trendLabel
-                : `${trendLabel} · ${Math.abs(toDisplay(latest - settings.weightGoalLb)).toFixed(1)} ${weightLabel} from goal`
+                : `${trendLabel} · ${t('trends.weight.fromGoal', { amount: `${formatDecimal(Math.abs(toDisplay(latest - settings.weightGoalLb)).toFixed(1))} ${weightLabel}` })}`
             }
             delta={{
               text: signedChange(toDisplay(delta)),
@@ -57,7 +61,11 @@ export function WeightTrendCard({ range }: { range: TrendRange }) {
           <WeightTrend
             trend={rangeTrend.map(toDisplay)}
             days={trendDays}
-            formatValue={(v) => `${v.toFixed(1)} ${weightLabel} trend`}
+            formatValue={(v) =>
+              t('trends.weight.point', {
+                weight: `${formatDecimal(v.toFixed(1))} ${weightLabel}`,
+              })
+            }
             spread={toDisplay(1.3)}
             goal={
               settings.weightGoalLb === null
@@ -65,20 +73,16 @@ export function WeightTrendCard({ range }: { range: TrendRange }) {
                 : toDisplay(settings.weightGoalLb)
             }
           />
-          <Text style={s.legendNote}>
-            The shaded band shows a typical day-to-day swing: normal
-            fluctuation, not change.
-          </Text>
+          <Text style={s.legendNote}>{t('trends.weight.band')}</Text>
         </>
       ) : (
         <View style={s.empty}>
           <Icon name='chart-bar' size={36} color={colors.dove} />
-          <Text style={s.emptyTitle}>Not enough weigh-ins here yet</Text>
+          <Text style={s.emptyTitle}>{t('trends.weight.emptyTitle')}</Text>
           <Text style={s.emptyBody}>
-            {'Log at least two weigh-ins in this range to see a trend.'}
             {weightEntries.length > rangeTrend.length
-              ? ' Try a longer range.'
-              : ' Tern can then draw a line that filters out daily noise.'}
+              ? t('trends.weight.emptyLongerRange')
+              : t('trends.weight.emptyLogMore')}
           </Text>
         </View>
       )}

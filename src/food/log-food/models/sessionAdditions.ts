@@ -1,5 +1,6 @@
 import { Meals } from '@/domain/food/models/meals';
 import type { FoodEntry } from '@/domain/food/models/foodEntry';
+import { t } from '@shared/i18n/i18n';
 
 /** Log entries that weren't there when `baseline` (a set of entry ids) was taken. */
 export const additionsSince = (
@@ -16,13 +17,15 @@ export function describeAdditions(
   const names = added.slice(0, maxNames).map((f) => f.name);
   const more = added.length - names.length;
   const list =
-    more > 0 ? `${names.join(', ')} (+${more} more)` : names.join(', ');
+    more > 0
+      ? t('food.sessionAdditions.andMore', { names: names.join(', '), more })
+      : names.join(', ');
 
   const meals = new Set(added.map((f) => f.meal));
   if (meals.size === 1) {
     const meal = added[0].meal;
     const label = Meals.OPTIONS.find((m) => m.key === meal)?.label ?? meal;
-    return `Added to ${label}: ${list}`;
+    return t('food.sessionAdditions.addedTo', { label, list });
   }
-  return `Added ${added.length} ${added.length === 1 ? 'food' : 'foods'}: ${list}`;
+  return t('food.sessionAdditions.addedFoods', { count: added.length, list });
 }

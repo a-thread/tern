@@ -8,6 +8,7 @@ import { useDrinkCelebration } from '@shared/hooks/useDrinkCelebration';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useWater } from '@/domain/water/WaterContext';
 import { useOpenWaterSheet } from '../../hooks/useWaterSheet';
+import { t } from '@shared/i18n/i18n';
 
 /** Water in the "Left to do" list: today's total, and a quick-add button that splashes when it logs a drink. */
 export function WaterTodoRow() {
@@ -29,8 +30,11 @@ export function WaterTodoRow() {
 
   return (
     <Row
-      title='Water'
-      sub={`${formatVolume(totalOz)} of ${formatVolume(goalOz)}`}
+      title={t('today.waterTodoRow.water')}
+      sub={t('today.waterTodoRow.of', {
+        volume: formatVolume(totalOz),
+        volume2: formatVolume(goalOz),
+      })}
       onPress={openWaterSheet}
       icon={
         <IconBadge bg={colors.waterTint}>
@@ -45,7 +49,9 @@ export function WaterTodoRow() {
           hitSlop={8}
           style={({ pressed }) => [s.addBtn, pressed && s.addBtnPressed]}
           accessibilityRole='button'
-          accessibilityLabel={`Add ${formatVolume(oz)} of water`}
+          accessibilityLabel={t('today.waterTodoRow.addOfWater', {
+            volume: formatVolume(oz),
+          })}
         >
           <Text style={s.addText}>{`+${formatVolume(oz)}`}</Text>
         </Pressable>

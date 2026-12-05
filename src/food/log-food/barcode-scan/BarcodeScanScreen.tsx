@@ -21,6 +21,7 @@ import { isValidBarcode } from '../sources/openFoodFacts';
 import { useBarcodeLookup } from './hooks/useBarcodeLookup';
 import { ScanPhaseKind } from './models/scanPhase';
 import type { LogFoodStackParamList } from '../navigation';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'BarcodeScan'>;
 
@@ -53,9 +54,11 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
           }
           hitSlop={8}
         >
-          <Text style={s.cancel}>{addedMessage ? 'Done' : 'Cancel'}</Text>
+          <Text style={s.cancel}>
+            {addedMessage ? t('shared.action.done') : t('shared.action.cancel')}
+          </Text>
         </Pressable>
-        <Text style={s.title}>Scan barcode</Text>
+        <Text style={s.title}>{t('food.barcodeScan.scanBarcode')}</Text>
         <View style={{ width: 44 }} />
       </View>
 
@@ -84,7 +87,7 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
               <LoadingBird
                 size={48}
                 color='#F2F6F7'
-                label='Looking up the barcode'
+                label={t('food.barcodeScan.lookingUpTheBarcode')}
               />
             </View>
           ) : null}
@@ -100,10 +103,11 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
           />
         ) : !granted ? (
           <View style={s.card}>
-            <Text style={s.cardTitle}>Camera access needed</Text>
+            <Text style={s.cardTitle}>
+              {t('food.barcodeScan.cameraAccessNeeded')}
+            </Text>
             <Text style={s.cardBody}>
-              Tern only uses the camera to read a barcode. Nothing is recorded
-              or saved.
+              {t('food.barcodeScan.ternOnlyUsesThe')}
             </Text>
             <Pressable
               onPress={() =>
@@ -114,7 +118,9 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
               hitSlop={8}
             >
               <Text style={s.action}>
-                {permission.canAskAgain ? 'Allow camera' : 'Open settings'}
+                {permission.canAskAgain
+                  ? t('food.barcodeScan.allowCamera')
+                  : t('food.barcodeScan.openSettings')}
               </Text>
             </Pressable>
           </View>
@@ -122,12 +128,11 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
           <View style={s.card}>
             <Text style={s.cardTitle}>
               {phase.name
-                ? `${phase.name} has no nutrition info`
-                : "We couldn't find that product"}
+                ? t('food.barcodeScan.hasNoNutritionInfo', { name: phase.name })
+                : t('food.barcodeScan.weCouldntFindThat')}
             </Text>
             <Text style={s.cardBody}>
-              Not every product is in Open Food Facts. You can add it yourself
-              in a few taps.
+              {t('food.barcodeScan.notEveryProductIs')}
             </Text>
             <View style={s.cardActions}>
               <Pressable
@@ -136,23 +141,31 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
                 }
                 hitSlop={8}
               >
-                <Text style={s.action}>Add it yourself</Text>
+                <Text style={s.action}>
+                  {t('food.barcodeScan.addItYourself')}
+                </Text>
               </Pressable>
               <Pressable onPress={scanAgain} hitSlop={8}>
-                <Text style={s.altAction}>Scan again</Text>
+                <Text style={s.altAction}>
+                  {t('food.barcodeScan.scanAgain')}
+                </Text>
               </Pressable>
             </View>
           </View>
         ) : phase.kind === ScanPhaseKind.Error ? (
           <View style={s.card}>
-            <Text style={s.cardTitle}>Couldn't reach Open Food Facts</Text>
-            <Text style={s.cardBody}>Check your connection and try again.</Text>
+            <Text style={s.cardTitle}>
+              {t('food.barcodeScan.couldntReachOpenFood')}
+            </Text>
+            <Text style={s.cardBody}>
+              {t('food.barcodeScan.checkYourConnectionAnd')}
+            </Text>
             <Pressable onPress={scanAgain} hitSlop={8}>
-              <Text style={s.action}>Try again</Text>
+              <Text style={s.action}>{t('food.barcodeScan.tryAgain')}</Text>
             </Pressable>
           </View>
         ) : (
-          <Text style={s.hint}>Point at the barcode on the package</Text>
+          <Text style={s.hint}>{t('food.barcodeScan.pointAtTheBarcode')}</Text>
         )}
 
         {typing ? (
@@ -160,14 +173,14 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
             <TextInput
               value={code}
               onChangeText={(v) => setCode(v.replace(/\D/g, ''))}
-              placeholder='Barcode number'
+              placeholder={t('food.barcodeScan.barcodeNumber')}
               placeholderTextColor='#7C8B93'
               keyboardType='number-pad'
               maxLength={14}
               autoFocus
               onSubmitEditing={() => isValidBarcode(code) && lookup(code)}
               style={s.input}
-              accessibilityLabel='Barcode number'
+              accessibilityLabel={t('food.barcodeScan.barcodeNumber')}
             />
             <Pressable
               onPress={() => lookup(code)}
@@ -176,23 +189,20 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
               }
               style={[s.go, !isValidBarcode(code) && { opacity: 0.4 }]}
             >
-              <Text style={s.goText}>Look up</Text>
+              <Text style={s.goText}>{t('food.barcodeScan.lookUp')}</Text>
             </Pressable>
           </View>
         ) : (
           <Pressable onPress={() => setTyping(true)} hitSlop={8}>
-            <Text style={s.alt}>Enter code manually</Text>
+            <Text style={s.alt}>{t('food.barcodeScan.enterCodeManually')}</Text>
           </Pressable>
         )}
 
         <Pressable onPress={() => addByHand()} hitSlop={8}>
-          <Text style={s.altPlain}>Or create a food manually</Text>
+          <Text style={s.altPlain}>{t('food.barcodeScan.orCreateAFood')}</Text>
         </Pressable>
 
-        <Text style={s.foot}>
-          Barcodes are looked up on Open Food Facts. Not every product is in the
-          database.
-        </Text>
+        <Text style={s.foot}>{t('food.barcodeScan.barcodesAreLookedUp')}</Text>
       </View>
     </View>
   );

@@ -6,6 +6,7 @@ import { useMovement } from '@/domain/movement/MovementContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useToast } from '../state/ToastContext';
 import { healthAppName } from '../utils/healthApp';
+import { t } from '../i18n/i18n';
 
 /** Steps, plus workouts when they count as movement. */
 export function useConnectHealth() {
@@ -32,15 +33,17 @@ export function useConnectHealth() {
       toast.show(
         result === StepsStatus.Connected
           ? workoutsAllowed
-            ? `${healthApp} is connected.`
-            : `${healthApp} is connected. Allow Tern to read workouts in ${healthApp} to count them.`
+            ? t('shared.useConnectHealth.isConnected', { healthApp })
+            : t('shared.useConnectHealth.isConnectedAllowTern', { healthApp })
           : result === StepsStatus.Unavailable
-            ? `${healthApp} isn't available on this device.`
-            : 'Tern still needs permission to read your steps.',
+            ? t('shared.useConnectHealth.isntAvailableOnThis', { healthApp })
+            : t('shared.useConnectHealth.ternStillNeedsPermission'),
       );
     } catch (e) {
       console.warn(`Could not connect ${healthApp}`, e);
-      toast.show(`Couldn't connect ${healthApp} — please try again.`);
+      toast.show(
+        t('shared.useConnectHealth.couldntConnectPleaseTry', { healthApp }),
+      );
     } finally {
       setBusy(false);
     }

@@ -18,6 +18,7 @@ import { SavedMealLimits } from '@/domain/saved-meals/models/savedMeals';
 import type { LogFoodStackParamList } from '../navigation';
 import { MealAdder, useMealAdder } from '../components/MealAdder/MealAdder';
 import { confirm } from '@shared/utils/confirm';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'SavedMeal'>;
 
@@ -49,11 +50,11 @@ export default function SavedMealScreen({ navigation, route }: Props) {
         }}
       >
         <SheetNav
-          title='Saved meal'
-          leftLabel='Back'
+          title={t('food.savedMeal.savedMeal')}
+          leftLabel={t('shared.action.back')}
           onLeftPress={() => navigation.goBack()}
         />
-        <Text style={s.gone}>This meal is no longer saved.</Text>
+        <Text style={s.gone}>{t('food.savedMeal.thisMealIsNo')}</Text>
       </View>
     );
   }
@@ -71,9 +72,9 @@ export default function SavedMealScreen({ navigation, route }: Props) {
 
   const confirmDelete = () =>
     confirm({
-      title: 'Delete saved meal?',
-      message: `“${saved.name}” will be removed. Foods already logged stay.`,
-      action: 'Delete',
+      title: t('food.savedMeal.deleteSavedMeal'),
+      message: t('food.savedMeal.willBeRemovedFoods', { name: saved.name }),
+      action: t('food.savedMeal.delete'),
       onConfirm: () => {
         deleteMeal(saved.id);
         navigation.goBack();
@@ -85,10 +86,10 @@ export default function SavedMealScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='Saved meal'
-        leftLabel='Back'
+        title={t('food.savedMeal.savedMeal')}
+        leftLabel={t('shared.action.back')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel='Add'
+        rightLabel={t('shared.action.add')}
         onRightPress={adder.add}
       />
 
@@ -110,7 +111,7 @@ export default function SavedMealScreen({ navigation, route }: Props) {
             onSubmitEditing={saveName}
             maxLength={SavedMealLimits.MAX_NAME_LENGTH}
             returnKeyType='done'
-            accessibilityLabel='Meal name'
+            accessibilityLabel={t('food.savedMeal.mealName')}
             style={s.name}
           />
           {nameError ? <Text style={s.error}>{nameError}</Text> : null}
@@ -120,16 +121,18 @@ export default function SavedMealScreen({ navigation, route }: Props) {
         <MealAdder
           items={items}
           adder={adder}
-          itemsLabel='In this meal'
-          scaleNoun='saved'
+          itemsLabel={t('food.savedMeal.inThisMeal')}
+          scaleNoun={t('food.savedMeal.saved')}
         />
 
         <Pressable onPress={editMeal} hitSlop={8} style={s.editBtn}>
-          <Text style={s.editText}>Edit meal</Text>
+          <Text style={s.editText}>{t('food.savedMeal.editMeal')}</Text>
         </Pressable>
 
         <Pressable onPress={confirmDelete} hitSlop={8} style={s.deleteBtn}>
-          <Text style={s.deleteText}>Delete saved meal</Text>
+          <Text style={s.deleteText}>
+            {t('food.savedMeal.deleteSavedMeal2')}
+          </Text>
         </Pressable>
       </ScrollView>
     </View>

@@ -1,12 +1,13 @@
 import { TipResult } from '@/domain/subscription/models/subscription';
+import { t } from '@shared/i18n/i18n';
 
 /** What the card says after a tip, or null when the person backed out. */
 export function tipThanks(result: TipResult, fish: string): string | null {
   switch (result) {
     case TipResult.Paid:
-      return `Thank you for the ${fish}. It keeps Tern flying.`;
+      return t('settings.tipThanks.thankYouForThe', { fish });
     case TipResult.Pending:
-      return 'Thank you. Your tip will go through once the payment does.';
+      return t('settings.tipThanks.thankYouYourTip');
     case TipResult.Cancelled:
       return null;
   }

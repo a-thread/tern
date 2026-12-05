@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import { space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays, formatShortDate } from '@shared/utils/date';
@@ -25,21 +26,24 @@ export default function NotesTrendCard({ range }: { range: TrendRange }) {
   const latest = inRange[0];
 
   return (
-    <TrendCard title='Notes' onPress={() => navigation.navigate('Notes')}>
+    <TrendCard
+      title={t('trends.notes.title')}
+      onPress={() => navigation.navigate('Notes')}
+    >
       {latest ? (
         <>
           <TrendFigure
-            value={`${inRange.length} ${inRange.length === 1 ? 'day' : 'days'}`}
-            sub={`with a note ${TrendRanges.LABEL[range]}`}
+            value={t('trends.notes.days', { count: inRange.length })}
+            sub={t('trends.notes.withNote', {
+              range: TrendRanges.inWords(range),
+            })}
           />
           <Text style={s.latest} numberOfLines={2}>
             {`${formatShortDate(latest.day)} · ${latest.text}`}
           </Text>
         </>
       ) : (
-        <Text style={s.sub}>
-          No notes in this range yet. Add one from Today.
-        </Text>
+        <Text style={s.sub}>{t('trends.notes.noneInRange')}</Text>
       )}
     </TrendCard>
   );

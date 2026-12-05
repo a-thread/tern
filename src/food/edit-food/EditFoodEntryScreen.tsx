@@ -31,6 +31,7 @@ import {
   type Measure,
 } from '../../domain/food/models/measure';
 import { confirm } from '@shared/utils/confirm';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'EditFood'>;
 
@@ -65,11 +66,11 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
         }}
       >
         <SheetNav
-          title='Food'
-          leftLabel='Close'
+          title={t('food.editFoodEntry.food')}
+          leftLabel={t('shared.action.close')}
           onLeftPress={() => navigation.goBack()}
         />
-        <Text style={s.gone}>This item is no longer in your log.</Text>
+        <Text style={s.gone}>{t('food.editFoodEntry.thisItemIsNo')}</Text>
       </View>
     );
   }
@@ -93,9 +94,11 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
 
   const confirmDelete = () => {
     confirm({
-      title: 'Remove food?',
-      message: `Remove "${entry.name}" from ${isToday ? "today's" : "yesterday's"} log.`,
-      action: 'Remove',
+      title: t('food.editFoodEntry.removeFood'),
+      message: isToday
+        ? t('food.editFoodEntry.removeFromTodaysLog', { name: entry.name })
+        : t('food.editFoodEntry.removeFromYesterdaysLog', { name: entry.name }),
+      action: t('shared.action.remove'),
       onConfirm: () => {
         removeFoodEntry(entry.id);
         navigation.goBack();
@@ -108,10 +111,10 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='Edit food'
-        leftLabel='Cancel'
+        title={t('food.editFoodEntry.editFood')}
+        leftLabel={t('shared.action.cancel')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel='Save'
+        rightLabel={t('shared.action.save')}
         onRightPress={needsAmount ? undefined : save}
       />
 
@@ -136,19 +139,28 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
             </Text>
             <Text style={s.calLabel}>
               {amountText
-                ? `calories in ${amountText.servingLabel}`
-                : `calories in ${servingsText(servings, servingLabel || entry.servingLabel)}`}
+                ? t('food.editFoodEntry.caloriesIn', {
+                    servingLabel: amountText.servingLabel,
+                  })
+                : t('food.editFoodEntry.caloriesIn2', {
+                    servingsText: servingsText(
+                      servings,
+                      servingLabel || entry.servingLabel,
+                    ),
+                  })}
             </Text>
           </View>
         ) : null}
 
-        <GroupLabel>Portion</GroupLabel>
+        <GroupLabel>{t('food.editFoodEntry.portion')}</GroupLabel>
         {measure ? (
           <MeasurePicker measure={measure} onChange={setMeasure} />
         ) : (
           <Group>
             <View style={s.row}>
-              <Text style={s.rowTitle}>Serving size</Text>
+              <Text style={s.rowTitle}>
+                {t('food.editFoodEntry.servingSize')}
+              </Text>
               <TextInput
                 value={servingLabel}
                 onChangeText={setServingLabel}
@@ -158,13 +170,15 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
               />
             </View>
             <View style={s.row}>
-              <Text style={[s.rowTitle, { flex: 1 }]}>Servings</Text>
+              <Text style={[s.rowTitle, { flex: 1 }]}>
+                {t('food.editFoodEntry.servings')}
+              </Text>
               <ServingsStepper value={servings} onChange={setServings} />
             </View>
           </Group>
         )}
 
-        <GroupLabel>Meal</GroupLabel>
+        <GroupLabel>{t('food.editFoodEntry.meal')}</GroupLabel>
         <View style={s.card}>
           <MealPicker value={meal} onChange={setMeal} options={Meals.OPTIONS} />
         </View>
@@ -187,10 +201,14 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
           onPress={save}
           disabled={needsAmount}
         >
-          <Text style={s.bigBtnText}>Save changes</Text>
+          <Text style={s.bigBtnText}>
+            {t('food.editFoodEntry.saveChanges')}
+          </Text>
         </Pressable>
         <Pressable style={s.deleteBtn} onPress={confirmDelete}>
-          <Text style={s.deleteText}>Remove from log</Text>
+          <Text style={s.deleteText}>
+            {t('food.editFoodEntry.removeFromLog')}
+          </Text>
         </Pressable>
       </ScrollView>
     </View>

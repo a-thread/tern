@@ -15,6 +15,7 @@ import { Units } from '@shared/utils/units';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
+import { t } from '@shared/i18n/i18n';
 
 const UNITS: readonly Units[] = [Units.Imperial, Units.Metric];
 
@@ -43,14 +44,14 @@ export default function TrackScreen() {
   return (
     <WizardStep
       step={Step.Track}
-      title='What to keep track of'
-      body='Pick a few. You can change all of this in Settings.'
+      title={t('welcome.track.whatToKeepTrack')}
+      body={t('welcome.track.pickAFewYou')}
     >
-      <GroupLabel>Alongside your steps</GroupLabel>
+      <GroupLabel>{t('welcome.track.alongsideYourSteps')}</GroupLabel>
       <Group>
         <ToggleRow
-          title='Food'
-          sub='Meals, with calories and macros or without'
+          title={t('welcome.track.food')}
+          sub={t('welcome.track.mealsWithCaloriesAnd')}
           icon={
             <Badge
               name='silverware-fork-knife'
@@ -62,8 +63,8 @@ export default function TrackScreen() {
           onToggle={(v) => updateSettings({ trackFood: v })}
         />
         <ToggleRow
-          title='Weight'
-          sub='Shown as a weekly trend'
+          title={t('welcome.track.weight')}
+          sub={t('welcome.track.shownAsAWeekly')}
           icon={
             <Badge
               name='scale-bathroom'
@@ -75,8 +76,8 @@ export default function TrackScreen() {
           onToggle={(v) => updateSettings({ trackWeight: v })}
         />
         <ToggleRow
-          title='Water'
-          sub='Glasses through the day'
+          title={t('welcome.track.water')}
+          sub={t('welcome.track.glassesThroughTheDay')}
           icon={
             <Badge
               name='water-outline'
@@ -88,8 +89,8 @@ export default function TrackScreen() {
           onToggle={(v) => updateSettings({ trackWater: v })}
         />
         <ToggleRow
-          title='Mood and stress'
-          sub='A short daily check-in'
+          title={t('welcome.track.moodAndStress')}
+          sub={t('welcome.track.aShortDailyCheck')}
           icon={
             <Badge
               name='emoticon-happy-outline'
@@ -101,8 +102,8 @@ export default function TrackScreen() {
           onToggle={(v) => updateSettings({ trackMood: v })}
         />
         <ToggleRow
-          title='Movement'
-          sub='Swims, rides, lifting and classes steps miss'
+          title={t('welcome.track.movement')}
+          sub={t('welcome.track.swimsRidesLiftingAnd')}
           icon={
             <Badge name='bike' color={colors.sunDeep} tint={colors.sunTint} />
           }
@@ -110,17 +111,17 @@ export default function TrackScreen() {
           onToggle={(v) => updateSettings({ trackMovement: v })}
         />
       </Group>
-      <FootNote>
-        Steps are always part of Tern. Movement is a second way to a goal day.
-      </FootNote>
+      <FootNote>{t('welcome.track.stepsAreAlwaysPart')}</FootNote>
 
-      <GroupLabel>Units</GroupLabel>
+      <GroupLabel>{t('welcome.track.units')}</GroupLabel>
       <SegmentedControl
         options={UNITS}
         value={settings.units}
         onChange={(units) => updateSettings({ units })}
         label={(u) =>
-          u === Units.Imperial ? 'Pounds, ounces' : 'Kilograms, ml'
+          u === Units.Imperial
+            ? t('welcome.track.poundsOunces')
+            : t('welcome.track.kilogramsMl')
         }
       />
     </WizardStep>

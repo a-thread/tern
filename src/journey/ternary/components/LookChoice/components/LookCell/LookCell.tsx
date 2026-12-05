@@ -6,6 +6,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { FlockLooks } from '@/journey/models/flockLooks';
 import { FlockBadge } from '@/journey/ternary/components/FlockBadge/FlockBadge';
+import { t } from '@shared/i18n/i18n';
 
 class CellSizes {
   static readonly BADGE = 48;
@@ -59,7 +60,9 @@ export function LookCell({
       disabled={off}
       accessibilityRole='radio'
       accessibilityState={{ checked: chosen, disabled: off }}
-      accessibilityLabel={off ? `${name}, a friend flies it` : name}
+      accessibilityLabel={
+        off ? t('journey.lookCell.aFriendFliesIt', { name }) : name
+      }
     >
       <Animated.View
         style={[

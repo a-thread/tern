@@ -16,11 +16,24 @@ import { TierDot } from '@shared/components/TierDot';
 import { useFoodDisplay } from '../../domain/food/hooks/useFoodDisplay';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { intakeBarsNote } from './models/intakeBarsNote';
+import { t } from '@shared/i18n/i18n';
 
 const PREVIEW_ITEMS = [
-  { tier: 1 as const, name: 'Greek yogurt with berries', calories: 210 },
-  { tier: 3 as const, name: 'Turkey sandwich', calories: 460 },
-  { tier: 4 as const, name: 'Graham crackers', calories: 130 },
+  {
+    tier: 1 as const,
+    name: t('settings.foodDisplay.greekYogurtWithBerries'),
+    calories: 210,
+  },
+  {
+    tier: 3 as const,
+    name: t('settings.foodDisplay.turkeySandwich'),
+    calories: 460,
+  },
+  {
+    tier: 4 as const,
+    name: t('settings.foodDisplay.grahamCrackers'),
+    calories: 130,
+  },
 ];
 
 export default function FoodDisplayScreen() {
@@ -37,8 +50,8 @@ export default function FoodDisplayScreen() {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Food display'
-        backLabel='Food'
+        title={t('settings.foodDisplay.foodDisplay')}
+        backLabel={t('settings.foodDisplay.food')}
         onBack={() => navigation.goBack()}
       />
 
@@ -48,41 +61,37 @@ export default function FoodDisplayScreen() {
           paddingBottom: 40,
         }}
       >
-        <GroupLabel>Friends’ food</GroupLabel>
+        <GroupLabel>{t('settings.foodDisplay.friendsFood')}</GroupLabel>
         <Group>
           <ToggleRow
-            title='Hide friends’ food'
-            sub='Hides the recipes friends share in a ternary'
+            title={t('settings.foodDisplay.hideFriendsFood')}
+            sub={t('settings.foodDisplay.hidesTheRecipesFriends')}
             on={settings.hideFriendsFood}
             onToggle={(v) => updateSettings({ hideFriendsFood: v })}
           />
         </Group>
-        <FootNote>For when seeing what friends eat isn’t helping.</FootNote>
+        <FootNote>{t('settings.foodDisplay.forWhenSeeingWhat')}</FootNote>
 
-        <GroupLabel>Processing labels</GroupLabel>
+        <GroupLabel>{t('settings.foodDisplay.processingLabels')}</GroupLabel>
         <Group>
           <ToggleRow
-            title='Show processing level'
-            sub='Color and NOVA number on each food, and a slide on the intake bars'
+            title={t('settings.foodDisplay.showProcessingLevel')}
+            sub={t('settings.foodDisplay.colorAndNovaNumber')}
             on={settings.showTiers}
             onToggle={(v) => updateSettings({ showTiers: v })}
           />
           {showTiers ? (
             <ToggleRow
-              title='Show number as well as color'
-              sub='Recommended — readable without color vision'
+              title={t('settings.foodDisplay.showNumberAsWell')}
+              sub={t('settings.foodDisplay.recommendedReadableWithoutColor')}
               on={settings.showTierNumber}
               onToggle={(v) => updateSettings({ showTierNumber: v })}
             />
           ) : null}
         </Group>
-        <FootNote>
-          NOVA is a food-science scale for how processed something is — not a
-          measure of how "good" it is. Turn it off entirely if it isn't useful
-          to you.
-        </FootNote>
+        <FootNote>{t('settings.foodDisplay.novaIsAFood')}</FootNote>
 
-        <Text style={s.previewLabel}>Preview</Text>
+        <Text style={s.previewLabel}>{t('settings.foodDisplay.preview')}</Text>
         <View style={s.previewCard}>
           {PREVIEW_ITEMS.map((item) => (
             <View key={item.name} style={s.previewRow}>
@@ -101,32 +110,29 @@ export default function FoodDisplayScreen() {
           ))}
         </View>
 
-        <GroupLabel>Calories</GroupLabel>
+        <GroupLabel>{t('settings.foodDisplay.calories')}</GroupLabel>
         {settings.trackCalories ? (
           <Group>
             <ToggleRow
-              title='Show calorie counts'
-              sub="Hide if you'd rather track meals without numbers"
+              title={t('settings.foodDisplay.showCalorieCounts')}
+              sub={t('settings.foodDisplay.hideIfYoudRather')}
               on={settings.showCalories}
               onToggle={(v) => updateSettings({ showCalories: v })}
             />
           </Group>
         ) : (
-          <FootNote>
-            Calorie tracking is off, so no calorie numbers are shown. Turn it on
-            under Settings → Food → Calorie & macro targets.
-          </FootNote>
+          <FootNote>{t('settings.foodDisplay.calorieTrackingIsOff')}</FootNote>
         )}
         {hasIntakeSummary ? (
           <>
-            <GroupLabel>Intake bars</GroupLabel>
+            <GroupLabel>{t('settings.foodDisplay.intakeBars')}</GroupLabel>
             <Group>
               <ToggleRow
-                title='Show intake bars'
+                title={t('settings.foodDisplay.showIntakeBars')}
                 sub={
                   tracksNutrients
-                    ? 'Nutrient totals at the top of the Food page.'
-                    : 'Your processing-level split at the top of the Food page.'
+                    ? t('settings.foodDisplay.nutrientTotalsAtThe')
+                    : t('settings.foodDisplay.yourProcessingLevelSplit')
                 }
                 on={settings.showIntakeBars}
                 onToggle={(v) => updateSettings({ showIntakeBars: v })}
@@ -135,8 +141,7 @@ export default function FoodDisplayScreen() {
             <FootNote>{intakeBarsNote(settings)}</FootNote>
             {tracksNutrients ? (
               <FootNote>
-                Tern never shows exercise as "earning back" calories, and won't
-                warn you for going over a target.
+                {t('settings.foodDisplay.ternNeverShowsExercise')}
               </FootNote>
             ) : null}
           </>

@@ -16,6 +16,7 @@ import {
   type MacroSplit,
 } from '@/domain/food/models/macroSplit';
 import { MACRO_LABEL } from '../../models/macroLabel';
+import { t } from '@shared/i18n/i18n';
 
 /** Sets the macro split by hand, a few percent at a time, until it adds up to 100%. */
 export function CustomSplitSheet({
@@ -53,8 +54,14 @@ export function CustomSplitSheet({
     <BottomSheet visible={visible} onClose={onClose}>
       <View>
         <View style={s.sheetTop}>
-          <Text style={s.sheetTitle}>Custom split</Text>
-          <Pressable onPress={onClose} hitSlop={10} accessibilityLabel='Close'>
+          <Text style={s.sheetTitle}>
+            {t('shared.customSplitSheet.customSplit')}
+          </Text>
+          <Pressable
+            onPress={onClose}
+            hitSlop={10}
+            accessibilityLabel={t('shared.customSplitSheet.close')}
+          >
             <Text style={s.close}>×</Text>
           </Pressable>
         </View>
@@ -72,8 +79,12 @@ export function CustomSplitSheet({
                   style={{ marginTop: 10 }}
                   value={`${draft[key]}%`}
                   valueMinWidth={46}
-                  decrementLabel={`Lower ${MACRO_LABEL[key]}`}
-                  incrementLabel={`Raise ${MACRO_LABEL[key]}`}
+                  decrementLabel={t('shared.customSplitSheet.lower', {
+                    macro: MACRO_LABEL[key],
+                  })}
+                  incrementLabel={t('shared.customSplitSheet.raise', {
+                    macro: MACRO_LABEL[key],
+                  })}
                   onDecrement={() => nudgeDraft(key, -1)}
                   onIncrement={() => nudgeDraft(key, 1)}
                 />
@@ -83,12 +94,16 @@ export function CustomSplitSheet({
         </View>
 
         <View style={s.totalRow}>
-          <Text style={s.rowTitle}>Total</Text>
+          <Text style={s.rowTitle}>{t('shared.customSplitSheet.total')}</Text>
           <Text style={[s.total, valid && { color: colors.kelp }]}>
             {total}%
           </Text>
         </View>
-        {!valid ? <Text style={s.hint}>Total must equal 100%</Text> : null}
+        {!valid ? (
+          <Text style={s.hint}>
+            {t('shared.customSplitSheet.totalMustEqual100')}
+          </Text>
+        ) : null}
 
         <Pressable
           style={[s.update, !valid && s.updateOff]}
@@ -102,7 +117,9 @@ export function CustomSplitSheet({
           accessibilityRole='button'
           accessibilityState={{ disabled: !valid }}
         >
-          <Text style={s.updateText}>Update</Text>
+          <Text style={s.updateText}>
+            {t('shared.customSplitSheet.update')}
+          </Text>
         </Pressable>
       </View>
     </BottomSheet>

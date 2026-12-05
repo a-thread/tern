@@ -20,6 +20,7 @@ import {
   TernaryRules,
 } from '../../domain/ternary/models/ternary';
 import { keptJoin, rememberJoin } from '../../navigation/pendingJoin';
+import { t } from '@shared/i18n/i18n';
 
 export default function CreateAccountScreen({
   email,
@@ -44,7 +45,7 @@ export default function CreateAccountScreen({
   const inviteOk =
     !invite.trim() || inviteCode.length === TernaryRules.INVITE_LENGTH;
   const { busy, error, run } = useSubmit(
-    'Unable to create account. Please try again.',
+    t('auth.createAccount.unableToCreateAccount'),
   );
 
   const canSubmit =
@@ -67,81 +68,88 @@ export default function CreateAccountScreen({
 
   return (
     <AuthLayout
-      title="Let's get started"
-      subtitle='Your account keeps your data synced and backed up.'
+      title={t('auth.createAccount.letsGetStarted')}
+      subtitle={t('auth.createAccount.yourAccountKeepsYour')}
       onBack={onBack}
-      backLabel='Sign in'
+      backLabel={t('auth.createAccount.signIn')}
     >
       <AuthBanner variant='error' message={error || null} />
 
       <FormField
-        label='First name'
+        label={t('auth.createAccount.firstName')}
         kind='name'
         autoComplete='given-name'
         value={firstName}
         onChangeText={setFirstName}
         invalid={!isValidName(firstName)}
-        errorMessage='Enter your first name'
+        errorMessage={t('auth.createAccount.enterYourFirstName')}
       />
       <FormField
-        label='Email address'
+        label={t('auth.createAccount.emailAddress')}
         kind='email'
         autoComplete='email'
         value={email}
         onChangeText={onEmailChange}
         invalid={!isValidEmail(email)}
-        errorMessage='Enter a valid email address'
+        errorMessage={t('auth.createAccount.enterAValidEmail')}
       />
       <FormField
-        label='Password'
+        label={t('auth.createAccount.password')}
         kind='password'
         autoComplete='new-password'
         value={password}
         onChangeText={setPassword}
         invalid={!isValidPassword(password)}
-        errorMessage={`Password must be at least ${AccountLimits.MIN_PASSWORD_LENGTH} characters`}
+        errorMessage={t('auth.createAccount.passwordMustBeAt', {
+          minPasswordLength: AccountLimits.MIN_PASSWORD_LENGTH,
+        })}
       />
       <FormField
-        label='Confirm password'
+        label={t('auth.createAccount.confirmPassword')}
         kind='password'
         autoComplete='new-password'
         value={confirm}
         onChangeText={setConfirm}
         invalid={!passwordsMatch(password, confirm)}
-        errorMessage='Passwords do not match'
+        errorMessage={t('auth.createAccount.passwordsDoNotMatch')}
         onSubmitEditing={submit}
       />
 
       {showInvite ? (
         <FormField
-          label='Invite code (optional)'
+          label={t('auth.createAccount.inviteCodeOptional')}
           kind='code'
           autoComplete='off'
           value={invite}
           onChangeText={setInvite}
           invalid={!inviteOk}
-          errorMessage={`Invite codes are ${TernaryRules.INVITE_LENGTH} letters and numbers`}
+          errorMessage={t('auth.createAccount.inviteCodesAreLetters', {
+            inviteLength: TernaryRules.INVITE_LENGTH,
+          })}
           onSubmitEditing={submit}
         />
       ) : (
         <LinkColumn>
           <LinkButton
-            label='Have an invite code from a friend?'
+            label={t('auth.createAccount.haveAnInviteCode')}
             onPress={() => setShowInvite(true)}
           />
         </LinkColumn>
       )}
 
       <SubmitButton
-        label='Create account'
-        busyLabel='Creating account…'
+        label={t('auth.createAccount.createAccount')}
+        busyLabel={t('auth.createAccount.creatingAccount')}
         busy={busy}
         disabled={!canSubmit}
         onPress={submit}
       />
 
       <LinkColumn>
-        <LinkButton label='Back to sign in' onPress={onBack} />
+        <LinkButton
+          label={t('auth.createAccount.backToSignIn')}
+          onPress={onBack}
+        />
       </LinkColumn>
     </AuthLayout>
   );

@@ -14,6 +14,7 @@ import {
   withTypedHour,
   withTypedMinute,
 } from './utils/timeOfDay';
+import { t } from '@shared/i18n/i18n';
 
 const MERIDIEMS: readonly Meridiem[] = [Meridiem.Am, Meridiem.Pm];
 
@@ -70,9 +71,9 @@ export default function TimeOfDayRow({
           value={hourText ?? String(hour)}
           onDecrement={() => change(stepHour(minutes, -1))}
           onIncrement={() => change(stepHour(minutes, 1))}
-          decrementLabel={`${label} an hour earlier`}
-          incrementLabel={`${label} an hour later`}
-          valueLabel={`${label} hour`}
+          decrementLabel={t('settings.timeOfDayRow.anHourEarlier', { label })}
+          incrementLabel={t('settings.timeOfDayRow.anHourLater', { label })}
+          valueLabel={t('settings.timeOfDayRow.hour', { label })}
           keyboardType='number-pad'
           valueMinWidth={20}
           onChangeValue={type(setHourText)}
@@ -84,9 +85,15 @@ export default function TimeOfDayRow({
           value={minuteText ?? String(minute).padStart(2, '0')}
           onDecrement={() => change(stepMinute(minutes, -1, minuteStep))}
           onIncrement={() => change(stepMinute(minutes, 1, minuteStep))}
-          decrementLabel={`${label} ${minuteStep} minutes earlier`}
-          incrementLabel={`${label} ${minuteStep} minutes later`}
-          valueLabel={`${label} minutes`}
+          decrementLabel={t('settings.timeOfDayRow.minutesEarlier', {
+            label,
+            minuteStep,
+          })}
+          incrementLabel={t('settings.timeOfDayRow.minutesLater', {
+            label,
+            minuteStep,
+          })}
+          valueLabel={t('settings.timeOfDayRow.minutes', { label })}
           keyboardType='number-pad'
           valueMinWidth={22}
           onChangeValue={type(setMinuteText)}

@@ -11,6 +11,7 @@ import { useDayKey } from '@shared/hooks/useDayKey';
 import { useToast } from '@shared/state/ToastContext';
 import { addDays, isTodayOrYesterday } from '@shared/utils/date';
 import type { LedgerEvent, WaypointSource } from './models/waypoint';
+import { t } from '@shared/i18n/i18n';
 
 export type { WaypointSource };
 
@@ -136,7 +137,7 @@ export function WaypointsProvider({
       enqueue(points, source, on);
       ledger.award(source, points, on).catch((e) => {
         console.warn('Could not save waypoints', e);
-        toast.show("Couldn't save your waypoints — please try again.");
+        toast.show(t('domain.waypointsContext.couldntSaveYourWaypoints'));
       });
     },
     [ledger, day, enqueue, toast],
@@ -159,7 +160,7 @@ export function WaypointsProvider({
       });
       ledger.revoke(source, on).catch((e) => {
         console.warn('Could not save waypoints', e);
-        toast.show("Couldn't save your waypoints — please try again.");
+        toast.show(t('domain.waypointsContext.couldntSaveYourWaypoints'));
       });
     },
     [ledger, day, toast],

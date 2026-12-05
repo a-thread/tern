@@ -44,6 +44,7 @@ import { TierPicker } from '../../components/TierPicker/TierPicker';
 import { FoodTypeLabel } from '../../components/FoodTypeLabel/FoodTypeLabel';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import type { LogFoodStackParamList } from '../navigation';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'ManualFoodEntry'>;
 
@@ -85,13 +86,15 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
     !pick &&
     makes.trim() &&
     !(typedMakes >= 1 && typedMakes <= SavedMealLimits.MAX_SERVINGS)
-      ? `Enter a whole number from 1 to ${SavedMealLimits.MAX_SERVINGS}.`
+      ? t('food.manualFoodEntry.enterAWholeNumber', {
+          maxServings: SavedMealLimits.MAX_SERVINGS,
+        })
       : null;
   const makesN = pick || makesError ? 1 : (typedYield(makes) ?? 1);
   const servingGrams = typedServingGrams(weighs, gramsPerUnit);
   const weighsError =
     weighs.trim() && servingGrams === null
-      ? 'Enter what one serving weighs.'
+      ? t('food.manualFoodEntry.enterWhatOneServing')
       : null;
   const batch = makesN > 1;
   const homemade: Homemade = {
@@ -110,9 +113,15 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
   };
   const each = perServing(homemade);
   const eachLine = [
-    tracksCalories ? `${each.calories} cal` : null,
+    tracksCalories
+      ? t('food.manualFoodEntry.cal', { calories: each.calories })
+      : null,
     ...(showMacros
-      ? [`${each.protein}g protein`, `${each.carbs}g carbs`, `${each.fat}g fat`]
+      ? [
+          t('food.manualFoodEntry.gProtein', { protein: each.protein }),
+          t('food.manualFoodEntry.gCarbs', { carbs: each.carbs }),
+          t('food.manualFoodEntry.gFat', { fat: each.fat }),
+        ]
       : []),
   ]
     .filter(Boolean)
@@ -149,12 +158,12 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='New food'
-        leftLabel='Cancel'
+        title={t('food.manualFoodEntry.newFood')}
+        leftLabel={t('shared.action.cancel')}
         onLeftPress={() =>
           pick ? navigation.goBack() : navigation.getParent()?.goBack()
         }
-        rightLabel={pick ? 'Add' : 'Save'}
+        rightLabel={pick ? t('shared.action.add') : t('shared.action.save')}
         onRightPress={save}
         rightDisabled={!canSave}
       />
@@ -168,54 +177,57 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
       >
         {tracksNumbers ? (
           <Text style={s.intro}>
-            Homemade or missing from the database? Add what you know — you can
-            leave the numbers blank and still log it.
+            {t('food.manualFoodEntry.homemadeOrMissingFrom')}
           </Text>
         ) : null}
 
-        <GroupLabel>Basics</GroupLabel>
+        <GroupLabel>{t('food.manualFoodEntry.basics')}</GroupLabel>
         <Group>
           <FieldRow
-            label='Name'
+            label={t('food.manualFoodEntry.name')}
             value={name}
             onChangeText={(v) => {
               setName(v);
               setNameError(null);
             }}
-            placeholder='Required'
+            placeholder={t('food.manualFoodEntry.required')}
             error={nameError}
           />
           {/* What one serving is, as on a nutrition label: "1 bowl", "2 cups". */}
           <FieldRow
-            label='Serving size'
+            label={t('food.manualFoodEntry.servingSize')}
             value={serving}
             onChangeText={setServing}
-            placeholder='1 bowl'
+            placeholder={t('food.manualFoodEntry.n1Bowl')}
           />
           {/* A weight is for logging by the ounce or gram, which only matters with numbers. */}
           {tracksNumbers ? (
             <FieldRow
-              label='Serving weighs'
+              label={t('food.manualFoodEntry.servingWeighs')}
               value={weighs}
               onChangeText={(v) => setWeighs(numberChars(v))}
               keyboardType='numeric'
-              placeholder='optional'
+              placeholder={t('food.manualFoodEntry.optional')}
               suffix={weightUnit ?? 'g'}
               suffixAlways
-              accessibilityLabel={`What one serving weighs, in ${weightUnit ? 'ounces' : 'grams'}`}
+              accessibilityLabel={
+                weightUnit
+                  ? t('food.manualFoodEntry.whatOneServingWeighs')
+                  : t('food.manualFoodEntry.whatOneServingWeighs2')
+              }
               error={weighsError}
             />
           ) : null}
           {pick ? null : (
             <FieldRow
-              label='Recipe makes'
+              label={t('food.manualFoodEntry.recipeMakes')}
               value={makes}
               onChangeText={(v) => setMakes(v.replace(/[^0-9]/g, ''))}
               keyboardType='numeric'
-              placeholder='optional'
-              suffix={makesN === 1 ? 'serving' : 'servings'}
+              placeholder={t('food.manualFoodEntry.optional')}
+              suffix={t('food.manualFoodEntry.servingWord', { count: makesN })}
               suffixAlways
-              accessibilityLabel='How many servings it makes'
+              accessibilityLabel={t('food.manualFoodEntry.howManyServingsIt')}
               error={makesError}
             />
           )}
@@ -223,8 +235,8 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
         {tracksNumbers ? (
           <FootNote>
             {batch
-              ? 'For a pot of chili or a tray of bars: enter the numbers for the whole batch and it works out a serving.'
-              : 'With its weight, you can log it by the ounce or gram later.'}
+              ? t('food.manualFoodEntry.forAPotOf')
+              : t('food.manualFoodEntry.withItsWeightYou')}
           </FootNote>
         ) : null}
 
@@ -234,14 +246,14 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
           <>
             <GroupLabel>
               {batch
-                ? 'Nutrition for the whole batch (optional)'
-                : 'Nutrition (optional)'}
+                ? t('food.manualFoodEntry.nutritionForTheWhole')
+                : t('food.manualFoodEntry.nutritionOptional')}
             </GroupLabel>
             <Group>
               {tracksCalories ? (
                 <FieldRow
                   key='calories'
-                  label='Calories'
+                  label={t('food.manualFoodEntry.calories')}
                   value={calories}
                   onChangeText={(v) => setCalories(numberChars(v))}
                   keyboardType='numeric'
@@ -251,7 +263,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
               {showMacros ? (
                 <FieldRow
                   key='protein'
-                  label='Protein'
+                  label={t('food.manualFoodEntry.protein')}
                   value={protein}
                   onChangeText={(v) => setProtein(numberChars(v))}
                   keyboardType='numeric'
@@ -263,7 +275,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
               {showMacros ? (
                 <FieldRow
                   key='carbs'
-                  label='Carbs'
+                  label={t('food.manualFoodEntry.carbs')}
                   value={carbs}
                   onChangeText={(v) => setCarbs(numberChars(v))}
                   keyboardType='numeric'
@@ -275,7 +287,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
               {showMacros ? (
                 <FieldRow
                   key='fat'
-                  label='Fat'
+                  label={t('food.manualFoodEntry.fat')}
                   value={fat}
                   onChangeText={(v) => setFat(numberChars(v))}
                   keyboardType='numeric'
@@ -286,18 +298,20 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
               ) : null}
             </Group>
             {batch && eachLine ? (
-              <FootNote>{`One serving: ${eachLine}`}</FootNote>
+              <FootNote>
+                {t('food.manualFoodEntry.oneServing', { eachLine })}
+              </FootNote>
             ) : null}
           </>
         ) : null}
 
         {batch ? (
           <>
-            <GroupLabel>Recipe</GroupLabel>
+            <GroupLabel>{t('food.manualFoodEntry.recipe')}</GroupLabel>
             <Group>
               <ToggleRow
-                title='Save as a recipe'
-                sub={`Keeps it in Meals, so the rest of the ${makesN} servings can be logged later.`}
+                title={t('food.manualFoodEntry.saveAsARecipe')}
+                sub={t('food.manualFoodEntry.keepsItInMeals', { makesN })}
                 on={asRecipe}
                 onToggle={setAsRecipe}
               />
@@ -325,12 +339,12 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
         >
           <Text style={s.bigBtnText}>
             {needsTier && name.trim()
-              ? 'Choose a food type to save'
+              ? t('food.manualFoodEntry.chooseAFoodType')
               : batch
                 ? asRecipe
-                  ? 'Save recipe and log 1 serving'
-                  : 'Log 1 serving'
-                : 'Save and log'}
+                  ? t('food.manualFoodEntry.saveRecipeAndLog')
+                  : t('food.manualFoodEntry.log1Serving')
+                : t('food.manualFoodEntry.saveAndLog')}
           </Text>
         </Pressable>
       </ScrollView>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text } from 'react-native';
 
+import { t } from '@shared/i18n/i18n';
 import { useTheme } from '@shared/theme/useTheme';
 import { TrendRanges, TrendRange } from '../models/trendRange';
 import { TrendCard, TrendHeader } from './TrendCard';
@@ -11,6 +12,7 @@ import { noStepsNote } from '../models/noStepsNote';
 import { bucketSteps, stepsValue } from '../models/stepBars';
 import { summarizeSteps } from '../models/stepsSummary';
 import { useTrendsNavigation } from '@/navigation/useAppNavigation';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** Average steps for the range with the change since the range before, and a bar per day (or week). */
 export function StepsTrendCard({ range }: { range: TrendRange }) {
@@ -25,13 +27,11 @@ export function StepsTrendCard({ range }: { range: TrendRange }) {
   return (
     <TrendCard onPress={() => navigation.navigate('StepsDetail')}>
       <TrendHeader
-        title='Steps'
+        title={t('trends.steps.title')}
         value={
-          rangeSteps.average === null
-            ? '—'
-            : rangeSteps.average.toLocaleString()
+          rangeSteps.average === null ? '—' : formatNumber(rangeSteps.average)
         }
-        sub={`daily average ${TrendRanges.LABEL[range]}`}
+        sub={t('trends.dailyAverage', { range: TrendRanges.inWords(range) })}
         delta={
           changePct === null
             ? null

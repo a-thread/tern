@@ -5,6 +5,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import TimeStepperRow from '../../components/TimeStepperRow';
 import { clampWaterGoal } from '@/domain/settings/models/waterGoal';
+import { t } from '@shared/i18n/i18n';
 
 /** Whether water is tracked, and the daily goal. */
 export function WaterSettingsRows() {
@@ -13,11 +14,11 @@ export function WaterSettingsRows() {
   return (
     <>
       <ToggleRow
-        title='Track water'
+        title={t('settings.waterSettingsRows.trackWater')}
         sub={
           settings.trackFood
-            ? 'Log drinks from Today or the Food tab'
-            : 'Log drinks from Today'
+            ? t('settings.waterSettingsRows.logDrinksFromToday')
+            : t('settings.waterSettingsRows.logDrinksFromToday2')
         }
         on={settings.trackWater}
         onToggle={(v) => updateSettings({ trackWater: v })}
@@ -26,7 +27,7 @@ export function WaterSettingsRows() {
         <>
           <Divider />
           <TimeStepperRow
-            label='Daily goal'
+            label={t('settings.waterSettingsRows.dailyGoal')}
             value={formatVolume(settings.waterGoalOz)}
             onStep={(d) =>
               updateSettings({

@@ -1,4 +1,6 @@
 import type { Tier } from './foodEntry';
+import { t } from '@shared/i18n/i18n';
+import { listText } from '@shared/i18n/listText';
 
 export type TierGroup = {
   key: 'whole' | 'processed' | 'ultra';
@@ -12,16 +14,21 @@ export type TierGroup = {
 /** The food types a NOVA tier is shown and picked as: Whole (1–2), Processed (3), Ultra-processed (4). */
 export class TierGroups {
   static readonly ALL: readonly TierGroup[] = [
-    { key: 'whole', label: 'Whole', shortLabel: 'Whole', tiers: [1, 2] },
+    {
+      key: 'whole',
+      label: t('domain.tierGroups.whole'),
+      shortLabel: t('domain.tierGroups.whole'),
+      tiers: [1, 2],
+    },
     {
       key: 'processed',
-      label: 'Processed',
-      shortLabel: 'Processed',
+      label: t('domain.tierGroups.processed'),
+      shortLabel: t('domain.tierGroups.processed'),
       tiers: [3],
     },
     {
       key: 'ultra',
-      label: 'Ultra-processed',
+      label: t('domain.tierGroups.ultraProcessed'),
       shortLabel: 'Ultra-proc.',
       tiers: [4],
     },
@@ -35,5 +42,8 @@ export function tierGroupOf(tier: Tier): TierGroup {
 
 /** "Whole, NOVA 1 or 2": the group with its tiers, for screen readers. */
 export function tierGroupA11yLabel(group: TierGroup): string {
-  return `${group.label}, NOVA ${group.tiers.join(' or ')}`;
+  return t('domain.tierGroups.nova', {
+    label: group.label,
+    levels: listText(group.tiers, 'or'),
+  });
 }

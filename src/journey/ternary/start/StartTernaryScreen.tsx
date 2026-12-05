@@ -18,6 +18,7 @@ import { TernaryButton } from '../components/TernaryButton/TernaryButton';
 import { YouFields } from '../components/YouFields/YouFields';
 import { useYou } from '../hooks/useYou';
 import { RouteChoice } from './components/RouteChoice/RouteChoice';
+import { t } from '@shared/i18n/i18n';
 
 /** Starting a ternary: its name first, then you, then which migration it flies. */
 export default function StartTernaryScreen() {
@@ -34,8 +35,9 @@ export default function StartTernaryScreen() {
   const start = async () => {
     const ternaryName = cleanTernaryName(name);
     const yourName = cleanTernaryName(you.name);
-    if (!ternaryName) return setError('Give your ternary a name.');
-    if (!yourName) return setError('Add your name.');
+    if (!ternaryName)
+      return setError(t('journey.startTernary.giveYourTernaryA'));
+    if (!yourName) return setError(t('journey.startTernary.addYourName'));
     setError(null);
     setBusy(true);
     try {
@@ -43,16 +45,16 @@ export default function StartTernaryScreen() {
       navigation.popTo('TernaryHome', { arrived: true });
     } catch (e) {
       console.warn('Could not start a ternary', e);
-      toast.show('Couldn’t reach Tern just now. Please try again.');
+      toast.show(t('journey.startTernary.couldntReachTernJust'));
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <TernaryPage title='Start a ternary'>
+    <TernaryPage title={t('journey.startTernary.startATernary')}>
       <TernaryField
-        label='Ternary name'
+        label={t('journey.startTernary.ternaryName')}
         value={name}
         onChangeText={(v) => {
           setName(v);
@@ -69,7 +71,7 @@ export default function StartTernaryScreen() {
         look={you.look}
         onLook={you.setLook}
       />
-      <Text style={s.label}>Migration</Text>
+      <Text style={s.label}>{t('journey.startTernary.migration')}</Text>
       <RouteChoice value={route} onChange={setRoute} />
       {error ? (
         <Text style={s.error} accessibilityLiveRegion='polite'>
@@ -77,12 +79,14 @@ export default function StartTernaryScreen() {
         </Text>
       ) : null}
       <TernaryButton
-        label='Start the ternary'
+        label={t('journey.startTernary.startTheTernary')}
         onPress={start}
         disabled={busy}
       />
       <FootNote>
-        {`Up to ${TernaryRules.MAX_MEMBERS} people, you included. You’ll get a code to share.`}
+        {t('journey.startTernary.upToPeopleYou', {
+          maxMembers: TernaryRules.MAX_MEMBERS,
+        })}
       </FootNote>
     </TernaryPage>
   );

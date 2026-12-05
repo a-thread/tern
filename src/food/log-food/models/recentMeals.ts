@@ -5,6 +5,7 @@ import {
   snapshotItems,
   type SavedMealItem,
 } from '@/domain/saved-meals/models/savedMeals';
+import { t } from '@shared/i18n/i18n';
 
 /** A meal you've already logged on some day, ready to log again. */
 export type RecentMeal = {
@@ -30,8 +31,8 @@ const mealLabel = (meal: Meal) =>
 
 /** "Today" / "Yesterday" / a weekday for the past week; null for anything older. */
 function namedDay(day: string, today: string): string | null {
-  if (day === today) return 'Today';
-  if (day === addDays(today, -1)) return 'Yesterday';
+  if (day === today) return t('food.recentMeals.today');
+  if (day === addDays(today, -1)) return t('food.recentMeals.yesterday');
   if (day > addDays(today, -7)) return weekdayName(day);
   return null;
 }
@@ -48,7 +49,10 @@ export function recentMealTitle(
 ): string {
   const named = namedDay(day, today);
   return named
-    ? `${named}’s ${mealLabel(meal).toLowerCase()}`
+    ? t('food.recentMeals.dayMeal', {
+        day: named,
+        meal: mealLabel(meal).toLowerCase(),
+      })
     : `${mealLabel(meal)} · ${formatShortDate(day)}`;
 }
 

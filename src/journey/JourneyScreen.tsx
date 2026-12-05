@@ -52,6 +52,8 @@ import { useSettings } from '../domain/settings/SettingsContext';
 import { useWaypoints } from '../domain/waypoints/WaypointsContext';
 import { useTernary } from '../domain/ternary/TernaryContext';
 import { TernaryCard } from './components/TernaryCard/TernaryCard';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 const MILESTONE_COLORS = ['glacierFill', 'violetFill', 'auroraFill'] as const;
 
@@ -121,12 +123,12 @@ export default function JourneyScreen() {
         <TabHeader
           eyebrow={
             migration.lap > 1
-              ? `Migration ${migration.lap}`
+              ? t('journey.journey.migration', { lap: migration.lap })
               : firstDay
-                ? `Since ${monthName(firstDay)}`
-                : 'Your route'
+                ? t('journey.journey.since', { monthName: monthName(firstDay) })
+                : t('journey.journey.yourRoute')
           }
-          title='Journey'
+          title={t('journey.journey.journey')}
           tone={TabHeaderTone.OnDark}
           style={s.heroHeader}
         />
@@ -146,8 +148,11 @@ export default function JourneyScreen() {
             onPress={() => navigation.navigate('WaypointsInfo')}
             hitSlop={8}
             accessibilityRole='button'
-            accessibilityLabel={`${waypoints.toLocaleString()} waypoints, earned on ${days} ${days === 1 ? 'day' : 'days'}`}
-            accessibilityHint='Explains waypoints and how days are counted'
+            accessibilityLabel={t('journey.journey.waypointsEarnedOnDays', {
+              count: days,
+              waypoints: formatNumber(waypoints),
+            })}
+            accessibilityHint={t('journey.journey.explainsWaypointsAndHow')}
           >
             <AnimatedNumber
               value={waypoints}
@@ -155,7 +160,7 @@ export default function JourneyScreen() {
               style={s.heroNumber}
             />
             <Text style={s.heroLabel}>
-              {`waypoints · earned on ${days} ${days === 1 ? 'day' : 'days'}`}
+              {t('journey.journey.waypointsEarnedOnDays2', { count: days })}
             </Text>
           </Pressable>
           <TrailLink />
@@ -179,21 +184,23 @@ export default function JourneyScreen() {
         >
           {next ? (
             <>
-              <GroupLabel>Next milestone</GroupLabel>
+              <GroupLabel>{t('journey.journey.nextMilestone')}</GroupLabel>
               <Card>
                 <View style={s.nextTop}>
                   <Text style={s.nextName}>{next.name}</Text>
                   <Text style={s.nextCount}>
-                    {waypoints.toLocaleString()} /{' '}
-                    {next.waypoints.toLocaleString()}
+                    {formatNumber(waypoints)} / {formatNumber(next.waypoints)}
                   </Text>
                 </View>
                 <View style={{ marginTop: 7 }}>
                   <ProgressBar value={progress} color={colors.aurora} />
                 </View>
                 <Text style={s.nextSub}>
-                  {Math.max(next.waypoints - waypoints, 0).toLocaleString()} to
-                  go
+                  {t('journey.journey.toGo', {
+                    waypoints: formatNumber(
+                      Math.max(next.waypoints - waypoints, 0),
+                    ),
+                  })}
                 </Text>
               </Card>
             </>
@@ -205,12 +212,12 @@ export default function JourneyScreen() {
           <GroupLabel
             accessory={
               <InfoDot
-                label='Where the route comes from'
+                label={t('journey.journey.whereTheRouteComes')}
                 onPress={() => navigation.navigate('RouteInfo')}
               />
             }
           >
-            Stops
+            {t('journey.journey.stops')}
           </GroupLabel>
           <Group>
             {[
@@ -219,7 +226,9 @@ export default function JourneyScreen() {
                     <Row
                       key={next.id}
                       title={next.name}
-                      sub={`Next · ${next.waypoints.toLocaleString()}`}
+                      sub={t('journey.journey.next', {
+                        waypoints: formatNumber(next.waypoints),
+                      })}
                       icon={
                         <View style={[s.msDot, s.msPending]}>
                           <Text style={s.msPendingText}>—</Text>
@@ -233,8 +242,10 @@ export default function JourneyScreen() {
                   key={m.id}
                   title={m.name}
                   sub={[
-                    m.lap > 1 ? `Migration ${m.lap}` : null,
-                    m.waypoints.toLocaleString(),
+                    m.lap > 1
+                      ? t('journey.journey.migration', { lap: m.lap })
+                      : null,
+                    formatNumber(m.waypoints),
                     m.reachedOn ? formatShortDate(m.reachedOn) : null,
                   ]
                     .filter(Boolean)
@@ -272,7 +283,7 @@ export default function JourneyScreen() {
             ]}
           </Group>
 
-          <GroupLabel>How waypoints are earned</GroupLabel>
+          <GroupLabel>{t('journey.journey.howWaypointsAreEarned')}</GroupLabel>
           <Group>
             {earnableRules({
               food: settings.trackFood,

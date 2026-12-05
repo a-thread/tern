@@ -15,6 +15,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { Contact } from '@shared/models/contact';
 import { crashEmailUrl, crashReport } from './utils/crashReport';
 import RestingTern from './components/RestingTern/RestingTern';
+import { t } from '@shared/i18n/i18n';
 
 /** Drawn outside every provider, since one of them may be what broke. */
 export default function CrashScreen({
@@ -56,12 +57,9 @@ export default function CrashScreen({
           <RestingTern />
         </View>
         <Text style={s.title} accessibilityRole='header'>
-          Something went wrong
+          {t('crash.crash.somethingWentWrong')}
         </Text>
-        <Text style={s.text}>
-          Tern ran into an error. Anything you had already saved is still there.
-          Sending the details helps get it fixed.
-        </Text>
+        <Text style={s.text}>{t('crash.crash.ternRanIntoAn')}</Text>
         {error?.message?.length > 0 && (
           <Text style={s.detail} numberOfLines={3}>
             {error?.message}
@@ -69,7 +67,7 @@ export default function CrashScreen({
         )}
       </View>
       <Pressable onPress={onRetry} style={s.primary} accessibilityRole='button'>
-        <Text style={s.primaryText}>Try again</Text>
+        <Text style={s.primaryText}>{t('crash.crash.tryAgain')}</Text>
       </Pressable>
       <Pressable
         onPress={send}
@@ -77,7 +75,7 @@ export default function CrashScreen({
         style={s.secondary}
         accessibilityRole='button'
       >
-        <Text style={s.secondaryText}>Send details</Text>
+        <Text style={s.secondaryText}>{t('crash.crash.sendDetails')}</Text>
       </Pressable>
     </View>
   );

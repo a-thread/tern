@@ -5,6 +5,7 @@ import { font } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import { useTernaryNavigation } from '@/navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * Words inside a sentence that open Ternary settings, where the thing they name is turned
@@ -20,7 +21,7 @@ export function SettingsLink({ children }: { children: string }) {
       style={s.link}
       onPress={() => navigation.navigate('TernarySettings')}
       accessibilityRole='link'
-      accessibilityHint='Opens Ternary settings'
+      accessibilityHint={t('journey.settingsLink.opensTernarySettings')}
       suppressHighlighting
     >
       {children}

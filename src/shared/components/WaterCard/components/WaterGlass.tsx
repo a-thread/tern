@@ -3,6 +3,7 @@ import { Animated, Easing } from 'react-native';
 import Svg, { ClipPath, Circle, Defs, Path } from 'react-native-svg';
 
 import { useTheme } from '@shared/theme/useTheme';
+import { t } from '@shared/i18n/i18n';
 
 const W = 200;
 const H = 190;
@@ -65,11 +66,11 @@ export default function WaterGlass({
   const pour = useRef(new Animated.Value(1)).current;
   const first = useRef(true);
   const [shownLevel, setShownLevel] = useState(target);
-  const [t, setT] = useState(1);
+  const [time, setTime] = useState(1);
 
   useEffect(() => {
     const levelId = level.addListener(({ value }) => setShownLevel(value));
-    const pourId = pour.addListener(({ value }) => setT(value));
+    const pourId = pour.addListener(({ value }) => setTime(value));
     return () => {
       level.removeListener(levelId);
       pour.removeListener(pourId);
@@ -100,11 +101,11 @@ export default function WaterGlass({
   }, [target, pourKey, level, pour]);
 
   // Energy fades to zero, so the surface is perfectly flat at rest.
-  const energy = Math.pow(1 - t, 1.6);
+  const energy = Math.pow(1 - time, 1.6);
   const amplitude = energy * MAX_AMPLITUDE;
-  const tilt = energy * MAX_TILT * Math.sin(t * Math.PI * 5);
+  const tilt = energy * MAX_TILT * Math.sin(time * Math.PI * 5);
   // Scroll fast at first, then ease to a stop.
-  const phase = (1 - Math.pow(1 - t, 3)) * SCROLL_TURNS;
+  const phase = (1 - Math.pow(1 - time, 3)) * SCROLL_TURNS;
 
   const surface = BOTTOM - shownLevel * (BOTTOM - TOP - 6);
   const hasWater = shownLevel >= 0.02;
@@ -115,7 +116,9 @@ export default function WaterGlass({
       width='100%'
       height={170}
       accessibilityRole='image'
-      accessibilityLabel={`Glass ${Math.round(target * 100)} percent full`}
+      accessibilityLabel={t('shared.waterGlass.glassPercentFull', {
+        percent: Math.round(target * 100),
+      })}
     >
       <Defs>
         <ClipPath id='glassClip'>
@@ -137,7 +140,8 @@ export default function WaterGlass({
           />
           {BUBBLES.map((b, i) => {
             // Bubbles swing with the slosh, lift a little as the water churns, then settle back.
-            const x = b.x + Math.sin(t * Math.PI * 5 + i * 1.3) * energy * 11;
+            const x =
+              b.x + Math.sin(time * Math.PI * 5 + i * 1.3) * energy * 11;
             const y = b.y - energy * (6 + i * 4);
             // Never above the surface: a bubble only exists in the water.
             if (y - b.r < surface + 4) return null;
@@ -147,9 +151,9 @@ export default function WaterGlass({
           })}
           {RISERS.map((b, i) => {
             // Extra bubbles that only appear while pouring, streaming up from the base.
-            const rise = Math.min(1, t * 1.4 + i * 0.18);
+            const rise = Math.min(1, time * 1.4 + i * 0.18);
             const y = BOTTOM - 14 - rise * (BOTTOM - 14 - surface - 8);
-            const x = b.x + Math.sin(t * Math.PI * 6 + i * 2) * 6 * energy;
+            const x = b.x + Math.sin(time * Math.PI * 6 + i * 2) * 6 * energy;
             if (y < surface + 6 || energy < 0.03) return null;
             return (
               <Circle

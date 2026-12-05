@@ -28,6 +28,7 @@ import { findMealByName } from '@/domain/saved-meals/models/savedMeals';
 import { servingsText } from '@/domain/food/models/servings';
 import { cleanFoodName } from '@/domain/food/models/foodName';
 import { QuietLink } from './components/QuietLink/QuietLink';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<TernaryStackParamList, 'Recipe'>;
 
@@ -50,15 +51,15 @@ export default function RecipeScreen({ route }: Props) {
   const recipe = dish ?? keptOne;
   if (!recipe) {
     return (
-      <TernaryPage title='Recipe'>
-        <FootNote>This recipe isn’t shared any more.</FootNote>
+      <TernaryPage title={t('journey.recipe.recipe')}>
+        <FootNote>{t('journey.recipe.thisRecipeIsntShared')}</FootNote>
       </TernaryPage>
     );
   }
 
   const yours = Boolean(dish?.yours);
   const kept = isKept(settings.keptRecipes, id);
-  const from = yours ? 'You' : recipe.fromName;
+  const from = yours ? t('journey.recipe.you') : recipe.fromName;
   const where = dish ? stopNamed(dish.stop)?.name : undefined;
 
   // A recipe with amounts saves straight to your meals, ready to log; older shares only list foods.
@@ -73,7 +74,7 @@ export default function RecipeScreen({ route }: Props) {
       return;
     }
     updateSettings({ keptRecipes: keepRecipe(settings.keptRecipes, dish) });
-    toast.show('Saved to your meals. Log it from Food.');
+    toast.show(t('journey.recipe.savedToYourMeals'));
   };
 
   const toggleKeep = () => {
@@ -83,52 +84,59 @@ export default function RecipeScreen({ route }: Props) {
     }
     if (!dish) return;
     updateSettings({ keptRecipes: keepRecipe(settings.keptRecipes, dish) });
-    toast.show('Kept. It’s under Kept to cook.');
+    toast.show(t('journey.recipe.keptItsUnderKept'));
   };
 
   const askRemove = () =>
     confirm({
-      title: 'Stop sharing this meal?',
-      message: `Friends won’t see “${recipe.name}” any more. Anyone who kept it still has it.`,
-      action: 'Stop sharing',
+      title: t('journey.recipe.stopSharingThisMeal'),
+      message: t('journey.recipe.friendsWontSeeAny', { name: recipe.name }),
+      action: t('journey.recipe.stopSharing'),
       onConfirm: async () => {
         try {
           await removeDish(id);
           navigation.goBack();
         } catch (e) {
           console.warn('Could not stop sharing a recipe', e);
-          toast.show('Couldn’t do that just now. Please try again.');
+          toast.show(t('journey.recipe.couldntDoThatJust'));
         }
       },
     });
 
   const askReport = () =>
     confirm({
-      title: 'Report this recipe?',
-      message: `“${recipe.name}” will be sent to Tern to look at. ${recipe.fromName} isn’t told.`,
-      action: 'Report',
+      title: t('journey.recipe.reportThisRecipe'),
+      message: t('journey.recipe.willBeSentTo', {
+        name: recipe.name,
+        fromName: recipe.fromName,
+      }),
+      action: t('journey.recipe.report'),
       onConfirm: async () => {
         try {
           await report(ReportKind.Dish, id);
-          toast.show('Thanks. It’s been reported.');
+          toast.show(t('journey.recipe.thanksItsBeenReported'));
         } catch (e) {
           console.warn('Could not report a recipe', e);
-          toast.show('Couldn’t report that just now. Please try again.');
+          toast.show(t('journey.recipe.couldntReportThatJust'));
         }
       },
     });
 
   return (
-    <TernaryPage title='Recipe'>
+    <TernaryPage title={t('journey.recipe.recipe')}>
       <Text style={s.from}>
-        {where ? `Shared by ${from} at ${where}` : `Shared by ${from}`}
+        {where
+          ? t('journey.recipe.sharedByAt', { from, where })
+          : t('journey.recipe.sharedBy', { from })}
       </Text>
       <Text style={s.name}>{recipe.name}</Text>
 
       <GroupLabel>
         {items && (dish?.servings ?? 1) > 1
-          ? `What’s in it · makes ${dish?.servings}`
-          : 'What’s in it'}
+          ? t('journey.recipe.whatsInItMakes', {
+              servings: dish?.servings ?? 1,
+            })
+          : t('journey.recipe.whatsInIt')}
       </GroupLabel>
       <Group>
         {items
@@ -145,10 +153,18 @@ export default function RecipeScreen({ route }: Props) {
       </Group>
 
       {yours ? (
-        <TernaryButton label='Stop sharing' outline onPress={askRemove} />
+        <TernaryButton
+          label={t('journey.recipe.stopSharing')}
+          outline
+          onPress={askRemove}
+        />
       ) : items ? (
         <TernaryButton
-          label={inMeals ? 'In your meals' : 'Save to my meals'}
+          label={
+            inMeals
+              ? t('journey.recipe.inYourMeals')
+              : t('journey.recipe.saveToMyMeals')
+          }
           tone={ButtonTone.Aurora}
           outline={inMeals}
           disabled={inMeals}
@@ -156,7 +172,11 @@ export default function RecipeScreen({ route }: Props) {
         />
       ) : (
         <TernaryButton
-          label={kept ? 'Kept to cook · remove' : 'Keep this recipe'}
+          label={
+            kept
+              ? t('journey.recipe.keptToCookRemove')
+              : t('journey.recipe.keepThisRecipe')
+          }
           outline={kept}
           onPress={toggleKeep}
         />
@@ -166,10 +186,16 @@ export default function RecipeScreen({ route }: Props) {
         <View style={s.more}>
           {/* A saved recipe stays kept until taken off the list here. */}
           {items && kept ? (
-            <QuietLink label='Remove from Kept to cook' onPress={toggleKeep} />
+            <QuietLink
+              label={t('journey.recipe.removeFromKeptTo')}
+              onPress={toggleKeep}
+            />
           ) : null}
           {dish ? (
-            <QuietLink label='Report this recipe' onPress={askReport} />
+            <QuietLink
+              label={t('journey.recipe.reportThisRecipe2')}
+              onPress={askReport}
+            />
           ) : null}
         </View>
       ) : null}

@@ -23,6 +23,7 @@ import { dayRingLabel } from './utils/dayRingLabel';
 import { DayState } from '@shared/models/dayState';
 import { showsRestLink } from '../../models/restLink';
 import { confirm } from '@shared/utils/confirm';
+import { t } from '@shared/i18n/i18n';
 
 /** Tapping a past day views it on Today and Food (`useViewedDay`). */
 export function WeekStrip({
@@ -77,11 +78,11 @@ export function WeekStrip({
     (viewed.reachedGoal || !settings.autoDetectRestDays);
   const undoYesterday = () =>
     confirm({
-      title: "Undo yesterday's rest day?",
+      title: t('today.weekStrip.undoYesterdaysRestDay'),
       message: viewed?.reachedGoal
-        ? 'You reached your goal anyway, so the day still counts, and the rest day it used is free again.'
-        : "Yesterday becomes a missed day, which can end your streak. It can't be taken as a rest day again.",
-      action: 'Undo',
+        ? t('today.weekStrip.youReachedYourGoal')
+        : t('today.weekStrip.yesterdayBecomesAMissed'),
+      action: t('shared.action.undo'),
       destructive: !viewed?.reachedGoal,
       onConfirm: () => {
         easeLayout(); // the page glides to its new shape
@@ -97,7 +98,7 @@ export function WeekStrip({
       <View ref={stripRef} collapsable={false} style={s.weekRow}>
         <WeekArrow
           name='chevron-left'
-          label='Previous week'
+          label={t('today.weekStrip.previousWeek')}
           onPress={prev ? () => onSelect(prev) : undefined}
         />
         {week.map((d, i) => (
@@ -135,7 +136,7 @@ export function WeekStrip({
         ))}
         <WeekArrow
           name='chevron-right'
-          label='Next week'
+          label={t('today.weekStrip.nextWeek')}
           onPress={next ? () => onSelect(next) : undefined}
         />
       </View>
@@ -154,11 +155,15 @@ export function WeekStrip({
               hitSlop={8}
               accessibilityRole='button'
             >
-              <Text style={s.restLink}>Undo yesterday's rest day</Text>
+              <Text style={s.restLink}>
+                {t('today.weekStrip.undoYesterdaysRestDay2')}
+              </Text>
             </Pressable>
           ) : null}
           <Pressable onPress={showToday} hitSlop={8} accessibilityRole='button'>
-            <Text style={[s.restLink, s.backLink]}>Back to today</Text>
+            <Text style={[s.restLink, s.backLink]}>
+              {t('today.weekStrip.backToToday')}
+            </Text>
           </Pressable>
         </View>
       ) : restLink && todayIsRest ? (
@@ -173,7 +178,9 @@ export function WeekStrip({
             hitSlop={8}
             accessibilityRole='button'
           >
-            <Text style={[s.restLink, s.anchored]}>Undo today's rest day</Text>
+            <Text style={[s.restLink, s.anchored]}>
+              {t('today.weekStrip.undoTodaysRestDay')}
+            </Text>
           </Pressable>
         </View>
       ) : restLink ? (
@@ -187,14 +194,14 @@ export function WeekStrip({
             accessibilityRole='button'
           >
             <Text style={[s.restLink, s.anchored]}>
-              Take today as a rest day · {restLeft} left this week
+              {t('today.weekStrip.takeTodayAsA', { restLeft })}
             </Text>
           </Pressable>
         </View>
       ) : !reached && stepsReadable && settings.restDaysPerWeek > 0 ? (
         // Only once a week's allowance is spent: with none allowed there's nothing "used".
         <Text style={[s.restLink, s.restNote]}>
-          This week's rest days are used · more on Monday
+          {t('today.weekStrip.thisWeeksRestDays')}
         </Text>
       ) : null}
     </>

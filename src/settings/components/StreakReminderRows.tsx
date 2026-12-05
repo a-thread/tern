@@ -4,6 +4,7 @@ import { ToggleRow } from '@shared/components/ui';
 import { healthAppName } from '@shared/utils/healthApp';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useReminders } from '../hooks/useReminders';
+import { t } from '@shared/i18n/i18n';
 
 /** Says so when reading steps is off, since they follow steps. */
 export function StreakReminderRows() {
@@ -11,11 +12,13 @@ export function StreakReminderRows() {
   const { settings } = useSettings();
   return (
     <ToggleRow
-      title='Streak reminders'
+      title={t('settings.streakReminderRows.streakReminders')}
       sub={
         settings.healthData.readSteps
           ? text.streak
-          : `Needs steps from ${healthAppName()}, which are off in Health data`
+          : t('settings.streakReminderRows.needsStepsFromWhich', {
+              healthAppName: healthAppName(),
+            })
       }
       on={reminders.streak.on}
       onToggle={(on) => patch('streak', { on })}

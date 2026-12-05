@@ -3,6 +3,7 @@ import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
 
 import { font, postcardColors } from '@shared/theme';
 import { postmarkLines } from './utils/postmark';
+import { t } from '@shared/i18n/i18n';
 
 const SIZE = 78;
 const C = SIZE / 2;
@@ -21,7 +22,7 @@ export function PostmarkStamp({ place }: { place: string }) {
       height={SIZE}
       viewBox={`0 0 ${SIZE + 22} ${SIZE}`}
       style={{ marginRight: -26, marginTop: 14, zIndex: 2 }}
-      accessibilityLabel={`Postmark: ${place}`}
+      accessibilityLabel={t('journey.postmarkStamp.postmark', { place })}
     >
       <Circle
         cx={C}

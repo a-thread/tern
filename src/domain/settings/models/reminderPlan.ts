@@ -7,6 +7,8 @@ import {
   LUNCH_MESSAGES,
   type ReminderText,
 } from './mealMessages';
+import { t } from '@shared/i18n/i18n';
+import { clockTime } from '@shared/utils/date';
 
 /** Reminder schedule; times are minutes since midnight, weekdays 1–7 (Sunday–Saturday). */
 export type ReminderConfig = {
@@ -314,22 +316,24 @@ export function planReminders(
     plan.push({
       id: Reminders.WEIGH_IN_ID,
       key: ReminderKey.WeighIn,
-      title: daily ? 'Daily weigh-in' : 'Weekly weigh-in',
+      title: daily
+        ? t('domain.reminderPlan.dailyWeighIn')
+        : t('domain.reminderPlan.weeklyWeighIn'),
       body: daily
-        ? 'Today’s weigh-in, whenever you’d like.'
-        : 'This week’s weigh-in, whenever you’d like.',
+        ? t('domain.reminderPlan.todaysWeighInWhenever')
+        : t('domain.reminderPlan.thisWeeksWeighIn'),
       ...(daily ? {} : { weekday: c.weighIn.weekday }),
       ...at(c.weighIn.at),
     });
   }
   if (trackWater && c.water.on) {
-    waterTimes(c.water).forEach((t, i) => {
+    waterTimes(c.water).forEach((minutes, i) => {
       plan.push({
         id: waterReminderId(i),
         key: ReminderKey.Water,
-        title: 'Water',
-        body: 'A glass of water, if you feel like one.',
-        ...at(t),
+        title: t('domain.reminderPlan.water'),
+        body: t('domain.reminderPlan.aGlassOfWater'),
+        ...at(minutes),
       });
     });
   }
@@ -337,8 +341,8 @@ export function planReminders(
     plan.push({
       id: Reminders.MOOD_ID,
       key: ReminderKey.Mood,
-      title: 'Mood check-in',
-      body: 'How are you feeling today? A quick check-in, if you like.',
+      title: t('domain.reminderPlan.moodCheckIn'),
+      body: t('domain.reminderPlan.howAreYouFeeling'),
       ...at(c.mood.at),
     });
   }
@@ -347,8 +351,8 @@ export function planReminders(
     plan.push({
       id: medicationReminderId(m.id),
       key: 'medication',
-      title: 'Medication',
-      body: `Time for ${m.name}, whenever you’re ready.`,
+      title: t('domain.reminderPlan.medication'),
+      body: t('domain.reminderPlan.timeForWheneverYoure', { name: m.name }),
       ...(m.frequency === Frequency.Weekly ? { weekday: m.weekday } : {}),
       ...at(m.at),
     });
@@ -367,20 +371,16 @@ export function stepWeekday(weekday: number, delta: number): number {
 }
 
 /** "12:30 pm" */
-export function formatMinutes(minutes: number): string {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
-}
+export const formatMinutes = clockTime;
 
 const WEEKDAYS_PLURAL = [
-  'Sundays',
-  'Mondays',
-  'Tuesdays',
-  'Wednesdays',
-  'Thursdays',
-  'Fridays',
-  'Saturdays',
+  t('domain.reminderPlan.sundays'),
+  t('domain.reminderPlan.mondays'),
+  t('domain.reminderPlan.tuesdays'),
+  t('domain.reminderPlan.wednesdays'),
+  t('domain.reminderPlan.thursdays'),
+  t('domain.reminderPlan.fridays'),
+  t('domain.reminderPlan.saturdays'),
 ];
 export const weekdayPlural = (weekday: number) => WEEKDAYS_PLURAL[weekday - 1];
 
@@ -390,16 +390,29 @@ export function describeReminders(
   weighInFrequency: Frequency = Reminders.DEFAULT_WEIGH_IN_FREQUENCY,
 ): Record<ReminderKey, string> {
   return {
-    meals: `${formatMinutes(c.mealLog.midday)} and ${formatMinutes(c.mealLog.evening)}`,
-    eat: `${formatMinutes(c.eat.midday)} and ${formatMinutes(c.eat.evening)}`,
+    meals: t('domain.reminderPlan.and', {
+      minutes: formatMinutes(c.mealLog.midday),
+      minutes2: formatMinutes(c.mealLog.evening),
+    }),
+    eat: t('domain.reminderPlan.and', {
+      minutes: formatMinutes(c.eat.midday),
+      minutes2: formatMinutes(c.eat.evening),
+    }),
     weighIn:
       weighInFrequency === Frequency.Daily
-        ? `Every day, ${formatMinutes(c.weighIn.at)}`
+        ? t('domain.reminderPlan.everyDay', {
+            minutes: formatMinutes(c.weighIn.at),
+          })
         : `${weekdayPlural(c.weighIn.weekday)}, ${formatMinutes(c.weighIn.at)}`,
-    mood: `Every day, ${formatMinutes(c.mood.at)}`,
-    streak:
-      'An evening nudge if today’s goal isn’t met yet, and a morning note when a freeze was used',
-    water: `Every ${c.water.everyHours === 1 ? 'hour' : `${c.water.everyHours} hours`}, ${formatMinutes(c.water.start)} to ${formatMinutes(c.water.end)}`,
+    mood: t('domain.reminderPlan.everyDay', {
+      minutes: formatMinutes(c.mood.at),
+    }),
+    streak: t('domain.reminderPlan.anEveningNudgeIf'),
+    water: t('domain.reminderPlan.everyHoursTo', {
+      count: c.water.everyHours,
+      minutes: formatMinutes(c.water.start),
+      minutes2: formatMinutes(c.water.end),
+    }),
   };
 }
 

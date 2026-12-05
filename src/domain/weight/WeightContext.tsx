@@ -12,6 +12,7 @@ import { useSettings } from '../settings/SettingsContext';
 import { useAward } from '../waypoints/hooks/useAward';
 import { WaypointSource } from '../waypoints/models/waypoint';
 import { useDayKey } from '@shared/hooks/useDayKey';
+import { t } from '@shared/i18n/i18n';
 
 type WeightContextValue = {
   /** Newest first. */
@@ -80,7 +81,7 @@ export function WeightProvider({
       });
       persistSkipped(weight.setSkipped(day, skipped), {
         log: 'Could not save skipped weigh-in',
-        toast: "Couldn't save that change — please try again.",
+        toast: t('domain.weightContext.couldntSaveThatChange'),
       });
     },
     [weight, persistSkipped],
@@ -116,7 +117,7 @@ export function WeightProvider({
         weight.add(entry),
         {
           log: 'Could not save weight entry',
-          toast: "Couldn't save that weigh-in — please try again.",
+          toast: t('domain.weightContext.couldntSaveThatWeigh'),
         },
       );
     },
@@ -130,7 +131,7 @@ export function WeightProvider({
         weight.update(id, lb),
         {
           log: 'Could not update weight entry',
-          toast: "Couldn't save that change — please try again.",
+          toast: t('domain.weightContext.couldntSaveThatChange'),
         },
       );
     },

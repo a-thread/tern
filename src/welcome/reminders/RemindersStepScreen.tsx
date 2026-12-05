@@ -8,6 +8,7 @@ import { useWizard } from '../hooks/useWizard';
 import { WizardStep as Step } from '../models/wizardSteps';
 import { space } from '@shared/theme';
 import { StyleSheet } from 'react-native';
+import { t } from '@shared/i18n/i18n';
 
 /** Asks for notifications here, once it's clear why. */
 export default function RemindersStepScreen() {
@@ -20,20 +21,23 @@ export default function RemindersStepScreen() {
   return (
     <WizardStep
       step={Step.Reminders}
-      title='A nudge now and then?'
-      body='Reminders go quiet once something is done, and on rest days.'
+      title={t('welcome.remindersStep.aNudgeNowAnd')}
+      body={t('welcome.remindersStep.remindersGoQuietOnce')}
       skip={null}
       primary={{
-        label: 'Turn on reminders',
+        label: t('welcome.remindersStep.turnOnReminders'),
         onPress: () => wizard.finish(true),
       }}
-      secondary={{ label: 'Not now', onPress: () => wizard.finish() }}
+      secondary={{
+        label: t('shared.action.notNow'),
+        onPress: () => wizard.finish(),
+      }}
     >
       <Group style={s.body}>
         {settings.trackFood ? (
           <ToggleRow
-            title='Meal reminders'
-            sub={`${when.meals}, if a meal is still open`}
+            title={t('welcome.remindersStep.mealReminders')}
+            sub={t('welcome.remindersStep.ifAMealIs', { meals: when.meals })}
             on={reminders.mealLog.on}
             onToggle={(on) =>
               updateSettings({
@@ -46,8 +50,8 @@ export default function RemindersStepScreen() {
           />
         ) : (
           <ToggleRow
-            title='Reminders to eat'
-            sub={`${when.eat}, with nothing to log`}
+            title={t('welcome.remindersStep.remindersToEat')}
+            sub={t('welcome.remindersStep.withNothingToLog', { eat: when.eat })}
             on={reminders.eat.on}
             onToggle={(on) =>
               updateSettings({
@@ -58,7 +62,7 @@ export default function RemindersStepScreen() {
         )}
         {settings.trackWeight ? (
           <ToggleRow
-            title='Weigh-in reminder'
+            title={t('welcome.remindersStep.weighInReminder')}
             sub={when.weighIn}
             on={reminders.weighIn.on}
             onToggle={(on) =>

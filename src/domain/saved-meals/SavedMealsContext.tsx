@@ -28,6 +28,7 @@ import {
   type SavedMeal,
   type SavedMealItem,
 } from './models/savedMeals';
+import { t } from '@shared/i18n/i18n';
 
 type SaveOutcome =
   | { ok: true; replaced: boolean; meal: SavedMeal }
@@ -122,7 +123,7 @@ export function SavedMealsProvider({
     (write: Promise<unknown>) =>
       persistWith(write, {
         log: 'Could not save meal change',
-        toast: "Couldn't save that meal — your list was refreshed.",
+        toast: t('domain.savedMealsContext.couldntSaveThatMeal'),
       }),
     [persistWith],
   );
@@ -132,7 +133,10 @@ export function SavedMealsProvider({
       const problem = validateMealName(name);
       if (problem) return { ok: false, error: problem };
       if (!entries.length)
-        return { ok: false, error: 'Add some foods to this meal first.' };
+        return {
+          ok: false,
+          error: t('domain.savedMealsContext.addSomeFoodsTo'),
+        };
 
       const clean = cleanName(name);
       const items = snapshotItems(entries);
@@ -174,7 +178,9 @@ export function SavedMealsProvider({
       if (clash)
         return {
           ok: false,
-          error: `You already have a meal called “${clash.name}”. Pick another name, or turn off saving as a recipe.`,
+          error: t('domain.savedMealsContext.youAlreadyHaveA', {
+            name: clash.name,
+          }),
         };
       const meal: SavedMeal = {
         id: newId(),
@@ -195,13 +201,18 @@ export function SavedMealsProvider({
       const problem = validateMealName(name);
       if (problem) return { ok: false, error: problem };
       if (!items.length)
-        return { ok: false, error: 'This recipe has no foods to save.' };
+        return {
+          ok: false,
+          error: t('domain.savedMealsContext.thisRecipeHasNo'),
+        };
       const clean = cleanName(name);
       const clash = findMealByName(latest.current, clean);
       if (clash)
         return {
           ok: false,
-          error: `You already have a meal called “${clash.name}”.`,
+          error: t('domain.savedMealsContext.youAlreadyHaveA2', {
+            name: clash.name,
+          }),
         };
       const meal: SavedMeal = {
         id: newId(),
@@ -223,10 +234,12 @@ export function SavedMealsProvider({
       if (problem) return problem;
       const clean = cleanName(name);
       const meal = latest.current.find((m) => m.id === id);
-      if (!meal) return 'That meal no longer exists.';
+      if (!meal) return t('domain.savedMealsContext.thatMealNoLonger');
       const clash = findMealByName(latest.current, clean);
       if (clash && clash.id !== id)
-        return `You already have a meal called “${clash.name}”.`;
+        return t('domain.savedMealsContext.youAlreadyHaveA2', {
+          name: clash.name,
+        });
       if (meal.name === clean) return null;
 
       const renamed = { ...meal, name: clean };
@@ -309,7 +322,8 @@ export function SavedMealsProvider({
 
   const commitDraft = useCallback((): CommitOutcome => {
     const d = draftRef.current;
-    if (!d) return { ok: false, error: 'There is no meal open.' };
+    if (!d)
+      return { ok: false, error: t('domain.savedMealsContext.thereIsNoMeal') };
     const problem = validateDraft(d, latest.current);
     if (problem) return { ok: false, error: problem };
 

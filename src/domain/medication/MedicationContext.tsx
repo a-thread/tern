@@ -12,6 +12,7 @@ import { useAward } from '../waypoints/hooks/useAward';
 import { WaypointSource } from '../waypoints/models/waypoint';
 import { dueMeds, takenMeds, trackedOn } from './models/schedule';
 import { type Medication } from '../settings/models/medication';
+import { t } from '@shared/i18n/i18n';
 
 type MedicationContextValue = {
   /** False until the doses have loaded once. */
@@ -102,7 +103,7 @@ export function MedicationProvider({
         taken ? repo.take(medicationId, day) : repo.untake(medicationId, day),
         {
           log: 'Could not save medication dose',
-          toast: "Couldn't save that — please try again.",
+          toast: t('domain.medicationContext.couldntSaveThatPlease'),
         },
       );
     },

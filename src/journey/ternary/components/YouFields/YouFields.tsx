@@ -8,6 +8,7 @@ import { TernaryRules } from '@/domain/ternary/models/ternary';
 import { FlockLooks } from '@/journey/models/flockLooks';
 import { TernaryField } from '../TernaryField/TernaryField';
 import { LookChoice } from '../LookChoice/LookChoice';
+import { t } from '@shared/i18n/i18n';
 
 /** Your name in the ternary and the bird you fly as, the same on Start and Join. */
 export function YouFields({
@@ -29,21 +30,21 @@ export function YouFields({
   return (
     <View>
       <TernaryField
-        label='Your name'
+        label={t('journey.youFields.yourName')}
         value={name}
         onChangeText={onName}
         maxLength={TernaryRules.MAX_NAME_LENGTH}
       />
       <View style={s.label}>
-        <Text style={typography.label}>Your bird · </Text>
+        <Text style={typography.label}>{t('journey.youFields.yourBird')}</Text>
         <FadeIn key={look}>
           <Text style={typography.label}>{FlockLooks.NAMES[look]}</Text>
         </FadeIn>
       </View>
       <Text style={s.note}>
         {taken?.size
-          ? 'How you fly on the map. Greyed-out birds are already flown by friends; you can change yours later.'
-          : 'How you fly on the map. If a friend already flies it, you’ll get the next free one; you can change it later.'}
+          ? t('journey.youFields.howYouFlyOn')
+          : t('journey.youFields.howYouFlyOn2')}
       </Text>
       <LookChoice value={look} onChange={onLook} taken={taken} />
     </View>

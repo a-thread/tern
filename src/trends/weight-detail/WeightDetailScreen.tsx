@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
   Card,
@@ -29,14 +30,14 @@ import type { TrendsStackParamList } from '../navigation';
 
 type Props = NativeStackScreenProps<TrendsStackParamList, 'WeightDetail'>;
 
-const RANGES = ['Month', '6 months', 'All'] as const;
-const RANGE_DAYS = { Month: 30, '6 months': 180, All: Infinity } as const;
+const RANGES = ['month', 'sixMonths', 'all'] as const;
+const RANGE_DAYS = { month: 30, sixMonths: 180, all: Infinity } as const;
 
 export default function WeightDetailScreen({ navigation }: Props) {
   const { colors } = useTheme();
   const s = useStyles();
   const insets = useSafeAreaInsets();
-  const [range, setRange] = useState<(typeof RANGES)[number]>('6 months');
+  const [range, setRange] = useState<(typeof RANGES)[number]>('sixMonths');
   const { weightEntries, weightTrend: overallTrend } = useWeight();
   const { settings } = useSettings();
   const { formatWeight, formatGoal, toDisplay } = useUnits();
@@ -58,8 +59,8 @@ export default function WeightDetailScreen({ navigation }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Weight'
-        backLabel='Trends'
+        title={t('trends.weight.title')}
+        backLabel={t('trends.title')}
         onBack={() => navigation.goBack()}
       />
 
@@ -71,6 +72,7 @@ export default function WeightDetailScreen({ navigation }: Props) {
       >
         <SegmentedControl
           options={RANGES}
+          label={(option) => t(`trends.range.tab.${option}`)}
           value={range}
           onChange={setRange}
           style={s.seg}
@@ -84,14 +86,16 @@ export default function WeightDetailScreen({ navigation }: Props) {
                   <Text style={s.metricValue}>{formatWeight(latest)}</Text>
                   <Text style={s.metricSub}>
                     {goal === null
-                      ? 'Trend'
-                      : `Trend · goal ${formatGoal(goal)}`}
+                      ? t('trends.weight.trend')
+                      : t('trends.weight.trendWithGoal', {
+                          goal: formatGoal(goal),
+                        })}
                   </Text>
                 </View>
                 <View style={s.delta}>
                   <Text style={s.deltaText}>
                     {change === signedChange(0)
-                      ? 'No change'
+                      ? t('trends.weight.noChange')
                       : `${change[0]}${formatWeight(Math.abs(delta))}`}
                   </Text>
                 </View>
@@ -103,22 +107,30 @@ export default function WeightDetailScreen({ navigation }: Props) {
                 goal={goal === null ? undefined : toDisplay(goal)}
               />
               <View style={s.legend}>
-                <LegendDot color={colors.water} label='trend' />
-                <LegendDot color={colors.doveTint} label='daily range' />
+                <LegendDot
+                  color={colors.water}
+                  label={t('trends.legend.trend')}
+                />
+                <LegendDot
+                  color={colors.doveTint}
+                  label={t('trends.legend.dailyRange')}
+                />
                 {goal === null ? null : (
-                  <LegendDot color={colors.kelp} label='goal' />
+                  <LegendDot
+                    color={colors.kelp}
+                    label={t('trends.legend.goal')}
+                  />
                 )}
               </View>
             </>
           ) : (
             <View style={s.emptyWeight}>
               <Icon name='chart-bar' size={36} color={colors.dove} />
-              <Text style={s.emptyTitle}>Not enough weigh-ins here yet</Text>
+              <Text style={s.emptyTitle}>{t('trends.weight.emptyTitle')}</Text>
               <Text style={s.emptyBody}>
-                {'Log at least two weigh-ins in this range to see a trend.'}
                 {weightEntries.length > weightTrend.length
-                  ? ' Try a longer range.'
-                  : ' Tern can then draw a line that filters out daily noise.'}
+                  ? t('trends.weight.emptyLongerRange')
+                  : t('trends.weight.emptyLogMore')}
               </Text>
             </View>
           )}
@@ -128,11 +140,11 @@ export default function WeightDetailScreen({ navigation }: Props) {
           <Insight
             icon={<Icon name='trending-up' size={15} color={colors.water} />}
           >
-            {`The shaded band shows a typical day-to-day swing, about ${formatWeight(spread * 2)} wide. That's normal fluctuation, not change.`}
+            {t('trends.weight.bandWidth', { width: formatWeight(spread * 2) })}
           </Insight>
         ) : null}
 
-        <GroupLabel>Entries</GroupLabel>
+        <GroupLabel>{t('trends.weight.entries')}</GroupLabel>
         <Card style={{ padding: 0 }}>
           {weightEntries.length ? (
             weightEntries.map((entry) => (
@@ -144,16 +156,13 @@ export default function WeightDetailScreen({ navigation }: Props) {
             ))
           ) : (
             <Row
-              title='No entries yet'
-              sub='Log your first weight from Today'
+              title={t('trends.weight.noEntries')}
+              sub={t('trends.weight.logFirst')}
             />
           )}
         </Card>
 
-        <FootNote>
-          Weight moves for many reasons — sleep, salt, hydration, time of day.
-          The trend line is the part worth watching.
-        </FootNote>
+        <FootNote>{t('trends.weight.note')}</FootNote>
       </ScrollView>
     </View>
   );

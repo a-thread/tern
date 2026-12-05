@@ -1,5 +1,6 @@
 import { dayKey, formatShortDate } from '@shared/utils/date';
 import type { SubscriptionStatus } from '@/domain/subscription/models/subscription';
+import { t } from '@shared/i18n/i18n';
 
 /** What tapping the Tern Plus row in Your data does. */
 export enum PlusAction {
@@ -37,8 +38,8 @@ export type PlusSectionText = {
   action: PlusAction;
 };
 
-const SYNCED = 'Synced to your account';
-const ON_PHONE = 'Kept on this phone';
+const SYNCED = t('settings.plusSummary.syncedToYourAccount');
+const ON_PHONE = t('settings.plusSummary.keptOnThisPhone');
 
 /** Hand-granted Plus has no end date or billing, so it just says it's included. */
 export function plusSummary(state: PlusSectionState): PlusSectionText {
@@ -47,13 +48,13 @@ export function plusSummary(state: PlusSectionState): PlusSectionText {
     return status.active
       ? {
           title: ON_PHONE,
-          summary: 'Tern Plus is on · make your account',
+          summary: t('settings.plusSummary.ternPlusIsOn'),
           link: true,
           action: PlusAction.MakeAccount,
         }
       : {
           title: ON_PHONE,
-          summary: 'Learn about Tern Plus',
+          summary: t('settings.plusSummary.learnAboutTernPlus'),
           link: true,
           action: PlusAction.Subscribe,
         };
@@ -61,7 +62,7 @@ export function plusSummary(state: PlusSectionState): PlusSectionText {
   if (lapsed) {
     return {
       title: ON_PHONE,
-      summary: 'Renew Tern Plus to sync again',
+      summary: t('settings.plusSummary.renewTernPlusTo'),
       link: true,
       action: PlusAction.Renew,
     };
@@ -69,7 +70,7 @@ export function plusSummary(state: PlusSectionState): PlusSectionText {
   if (!known) {
     return {
       title: SYNCED,
-      summary: "Couldn't check Tern Plus just now",
+      summary: t('settings.plusSummary.couldntCheckTernPlus'),
       link: false,
       action: PlusAction.None,
     };
@@ -77,24 +78,26 @@ export function plusSummary(state: PlusSectionState): PlusSectionText {
   if (!status.expiresAt) {
     return {
       title: SYNCED,
-      summary: 'Tern Plus · included with your account',
+      summary: t('settings.plusSummary.ternPlusIncludedWith'),
       link: false,
       action: PlusAction.None,
     };
   }
   const date = formatShortDate(dayKey(new Date(status.expiresAt)));
-  const name = status.supporter ? 'Tern Plus Supporter' : 'Tern Plus';
+  const name = status.supporter
+    ? t('settings.plusSummary.ternPlusSupporter')
+    : t('settings.plusSummary.ternPlus');
   // A Supporter's thank-you is chosen where it's drawn, so this says where to find it.
   const thanks = status.supporter
-    ? 'Thank you for supporting Tern. Choose your trail color on Journey, under the map. '
+    ? t('settings.plusSummary.thankYouForSupporting')
     : '';
   return {
     title: SYNCED,
     summary: status.renews
-      ? `${name} · renews ${date}`
-      : `${name} until ${date} · won't renew`,
+      ? t('settings.plusSummary.renews', { name, date })
+      : t('settings.plusSummary.untilWontRenew', { name, date }),
     link: false,
-    footnote: `${thanks}Change plan or cancel in ${store}. If Plus ends, your data is kept on this phone.`,
+    footnote: t('settings.plusSummary.changePlanOrCancel', { thanks, store }),
     action: PlusAction.Manage,
   };
 }

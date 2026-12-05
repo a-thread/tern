@@ -1,4 +1,5 @@
 import type { Fish } from '@/domain/ternary/models/ternary';
+import { t } from '@shared/i18n/i18n';
 
 export type FishFrom = { fromId: string; fromName: string; ids: string[] };
 
@@ -23,5 +24,8 @@ export const fishFromTitle = ({
   ids,
 }: Pick<FishFrom, 'fromName' | 'ids'>) =>
   ids.length === 1
-    ? `${fromName} brought you a fish`
-    : `${fromName} brought you ${ids.length} fish`;
+    ? t('journey.fishBySender.broughtYouAFish', { fromName })
+    : t('journey.fishBySender.broughtYouFish', {
+        fromName,
+        fish: ids.length,
+      });

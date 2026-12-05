@@ -7,6 +7,7 @@ import {
   exportFileName,
   type TernExport,
 } from '@/domain/settings/models/ternExport';
+import { t } from '@shared/i18n/i18n';
 
 /** How an export left the app. */
 export enum ExportOutcome {
@@ -37,7 +38,10 @@ export async function saveExport(
   }
 
   if (!(await Sharing.isAvailableAsync())) {
-    await Share.share({ title: 'Tern data', message: json });
+    await Share.share({
+      title: t('settings.backupFile.ternData'),
+      message: json,
+    });
     return { outcome: ExportOutcome.Shared };
   }
   const file = new File(Paths.cache, name);
@@ -48,7 +52,7 @@ export async function saveExport(
     await Sharing.shareAsync(file.uri, {
       mimeType: 'application/json',
       UTI: 'public.json',
-      dialogTitle: 'Save your Tern data',
+      dialogTitle: t('settings.backupFile.saveYourTernData'),
     });
   } finally {
     // The whole log in plain text: don't leave it in the cache once it's been handed over.

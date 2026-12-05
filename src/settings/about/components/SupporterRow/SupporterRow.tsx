@@ -8,6 +8,7 @@ import { useAuth } from '@/domain/auth/AuthContext';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { usePlusLapsed } from '@/settings/hooks/usePlusLapsed';
 import { SupportOffer, supportOffer } from '../../models/supportOffer';
+import { t } from '@shared/i18n/i18n';
 
 /** Only without Plus; subscribers see their plan under Your data. */
 export function SupporterRow() {
@@ -31,8 +32,8 @@ export function SupporterRow() {
   return (
     <Group style={s.apart}>
       <Row
-        title='Become a Supporter'
-        sub='Tern Plus every year, with a trail color for your tern'
+        title={t('settings.supporterRow.becomeASupporter')}
+        sub={t('settings.supporterRow.ternPlusEveryYear')}
         icon={
           <IconBadge bg={colors.sunTint}>
             <Icon name='feather' size={16} color={colors.sunDeep} />

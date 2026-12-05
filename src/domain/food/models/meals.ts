@@ -1,4 +1,8 @@
 import { type FoodEntry, Meal } from './foodEntry';
+import { t } from '@shared/i18n/i18n';
+
+/** "lunch", as it reads inside a sentence. */
+export const mealWord = (meal: Meal) => t(`domain.mealWord.${meal}`);
 
 export class Meals {
   /** The meals that count toward the "logging all meals" rule. */
@@ -12,10 +16,10 @@ export class Meals {
   ];
 
   static readonly OPTIONS: { key: Meal; label: string }[] = [
-    { key: Meal.Breakfast, label: 'Breakfast' },
-    { key: Meal.Lunch, label: 'Lunch' },
-    { key: Meal.Dinner, label: 'Dinner' },
-    { key: Meal.Snack, label: 'Snacks' },
+    { key: Meal.Breakfast, label: t('domain.meals.breakfast') },
+    { key: Meal.Lunch, label: t('domain.meals.lunch') },
+    { key: Meal.Dinner, label: t('domain.meals.dinner') },
+    { key: Meal.Snack, label: t('domain.meals.snacks') },
   ];
 }
 

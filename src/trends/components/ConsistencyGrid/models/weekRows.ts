@@ -43,15 +43,10 @@ export const byWeekday = (rows: readonly WeekRow[]): WeekRow[] =>
 
 export class GridLabels {
   /** Monday first, as Today's week strip. */
-  static readonly WEEKDAY_LETTERS: readonly string[] = [
-    'M',
-    'T',
-    'W',
-    'T',
-    'F',
-    'S',
-    'S',
-  ];
+  static readonly WEEKDAY_LETTERS: readonly string[] = Array.from(
+    { length: 7 },
+    (_, i) => weekdayLetter(addDays('2024-01-01', i)), // a Monday
+  );
 }
 
 export type GridShape = {

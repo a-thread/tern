@@ -15,6 +15,7 @@ import { useBringFish } from './hooks/useBringFish';
 import { FishGift } from './components/FishGift/FishGift';
 import { FriendTile } from './components/FriendTile/FriendTile';
 import { LeapingFish } from './components/LeapingFish/LeapingFish';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * Fish brought to you, and bringing one to a friend: terns court and feed each other with
@@ -55,7 +56,7 @@ export function BringFish() {
         />
       ))}
 
-      <GroupLabel>Bring someone a fish</GroupLabel>
+      <GroupLabel>{t('journey.bringFish.bringSomeoneAFish')}</GroupLabel>
       <View style={s.grid}>
         {friends.map((m) => (
           <FriendTile
@@ -79,10 +80,10 @@ export function BringFish() {
       </View>
       <FootNote>
         {!friends.length
-          ? 'Once friends join, you can bring them a fish here.'
+          ? t('journey.bringFish.onceFriendsJoinYou')
           : left
-            ? `A fish waits in their tern’s bill until they next open Tern. You can bring ${left} more today.`
-            : 'That’s all the fish for today. You can bring more tomorrow.'}
+            ? t('journey.bringFish.aFishWaitsIn', { left })
+            : t('journey.bringFish.thatsAllTheFish')}
       </FootNote>
       {leap ? (
         <LeapingFish

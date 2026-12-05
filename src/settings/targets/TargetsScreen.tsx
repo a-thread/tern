@@ -15,6 +15,7 @@ import {
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { CaloriesTab } from './components/CaloriesTab/CaloriesTab';
 import { MacrosTab } from './components/MacrosTab/MacrosTab';
+import { t } from '@shared/i18n/i18n';
 
 enum Tab {
   Calories = 'calories',
@@ -22,8 +23,8 @@ enum Tab {
 }
 const TABS = Object.values(Tab);
 const TAB_LABEL: Record<Tab, string> = {
-  [Tab.Calories]: 'Calories',
-  [Tab.Macros]: 'Macros',
+  [Tab.Calories]: t('settings.targets.calories'),
+  [Tab.Macros]: t('settings.targets.macros'),
 };
 
 /** Settings › Targets: calories and macros, each tracked on its own switch, and their targets. */
@@ -47,8 +48,8 @@ export default function TargetsScreen() {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Targets'
-        backLabel='Back'
+        title={t('settings.targets.targets')}
+        backLabel={t('shared.action.back')}
         onBack={() => navigation.goBack()}
       />
 
@@ -60,14 +61,14 @@ export default function TargetsScreen() {
       >
         <Group style={{ marginTop: 6 }}>
           <ToggleRow
-            title='Track calories'
-            sub='A daily calorie target and calorie counts'
+            title={t('settings.targets.trackCalories')}
+            sub={t('settings.targets.aDailyCalorieTarget')}
             on={trackCalories}
             onToggle={(v) => updateSettings({ trackCalories: v })}
           />
           <ToggleRow
-            title='Track macros'
-            sub='Protein, carb and fat targets'
+            title={t('settings.targets.trackMacros')}
+            sub={t('settings.targets.proteinCarbAndFat')}
             on={trackMacros}
             onToggle={(v) => updateSettings({ trackMacros: v })}
           />
@@ -87,17 +88,10 @@ export default function TargetsScreen() {
 
             {tab === Tab.Calories ? <CaloriesTab /> : <MacrosTab />}
 
-            <FootNote>
-              Targets are a reference point, not a limit. Tern won't alert you
-              for going over, and going over never affects your streak or
-              waypoints.
-            </FootNote>
+            <FootNote>{t('settings.targets.targetsAreAReference')}</FootNote>
           </>
         ) : (
-          <FootNote>
-            Meals still log calories and macros in the background — they're just
-            not shown as a target.
-          </FootNote>
+          <FootNote>{t('settings.targets.mealsStillLogCalories')}</FootNote>
         )}
       </ScrollView>
     </View>

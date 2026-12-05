@@ -9,6 +9,7 @@ import { useTernary } from '@/domain/ternary/TernaryContext';
 import { fishBroughtTo } from '@/domain/ternary/models/ternary';
 import type { Point } from '../components/LeapingFish/LeapingFish';
 import { launchPoint } from '../components/LeapingFish/models/launchPoint';
+import { t } from '@shared/i18n/i18n';
 
 type Friend = { userId: string; name: string };
 export type Leap = Friend & { from: Point; to: Point };
@@ -64,7 +65,7 @@ export function useBringFish() {
       () => {},
     );
     if (!still) splash?.splash(badges.current.get(userId) ?? null, false);
-    toast.show(`You brought ${name} a fish.`);
+    toast.show(t('journey.useBringFish.youBroughtAFish', { name }));
   };
 
   const bring = async (friend: Friend) => {
@@ -79,7 +80,7 @@ export function useBringFish() {
     } catch (e) {
       setInFlight(null);
       console.warn('Could not bring a fish', e);
-      toast.show('Couldn’t bring that fish just now. Please try again.');
+      toast.show(t('journey.useBringFish.couldntBringThatFish'));
       return;
     } finally {
       setBusy(false);

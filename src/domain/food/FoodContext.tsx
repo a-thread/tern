@@ -9,6 +9,7 @@ import { newId } from '@shared/utils/id';
 import { type FoodEntry, Meal, type NewFoodEntry } from './models/foodEntry';
 import type { FoodRepository } from './food.repository';
 import { WaypointSource } from '../waypoints/models/waypoint';
+import { t } from '@shared/i18n/i18n';
 
 type FoodContextValue = {
   /** The viewed day's entries; empty until `loadedDay` matches it. */
@@ -85,7 +86,7 @@ export function FoodProvider({
     (write: Promise<unknown>) =>
       persistWith(write, {
         log: 'Could not save food change',
-        toast: "Couldn't save that change — your log was refreshed.",
+        toast: t('domain.foodContext.couldntSaveThatChange'),
       }),
     [persistWith],
   );

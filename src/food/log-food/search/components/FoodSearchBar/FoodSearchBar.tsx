@@ -11,6 +11,7 @@ import {
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
+import { t } from '@shared/i18n/i18n';
 
 /** The `busy` line sits inside the field so nothing below moves. */
 export function FoodSearchBar({
@@ -32,7 +33,7 @@ export function FoodSearchBar({
       <TextInput
         value={value}
         onChangeText={onChange}
-        placeholder='Search foods'
+        placeholder={t('food.foodSearchBar.searchFoods')}
         placeholderTextColor={colors.ink3}
         style={s.input}
         autoFocus
@@ -40,7 +41,7 @@ export function FoodSearchBar({
       <Pressable
         style={s.scan}
         onPress={onScan}
-        accessibilityLabel='Scan a barcode'
+        accessibilityLabel={t('food.foodSearchBar.scanABarcode')}
       >
         <Icon name='barcode-scan' size={17} color={colors.onAction} />
       </Pressable>
@@ -53,10 +54,10 @@ export function FoodSearchBar({
 function ProgressLine() {
   const s = useStyles();
   const [width, setWidth] = useState(0);
-  const t = useRef(new Animated.Value(0)).current;
+  const sweep = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     const loop = Animated.loop(
-      Animated.timing(t, {
+      Animated.timing(sweep, {
         toValue: 1,
         duration: 1100,
         easing: Easing.inOut(Easing.quad),
@@ -65,7 +66,7 @@ function ProgressLine() {
     );
     loop.start();
     return () => loop.stop();
-  }, [t]);
+  }, [sweep]);
   const segment = width * 0.3;
   return (
     <View
@@ -73,7 +74,7 @@ function ProgressLine() {
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       accessible
       accessibilityRole='progressbar'
-      accessibilityLabel='Searching foods'
+      accessibilityLabel={t('food.foodSearchBar.searchingFoods')}
     >
       <Animated.View
         style={[
@@ -82,7 +83,7 @@ function ProgressLine() {
             width: segment,
             transform: [
               {
-                translateX: t.interpolate({
+                translateX: sweep.interpolate({
                   inputRange: [0, 1],
                   outputRange: [-segment, width],
                 }),

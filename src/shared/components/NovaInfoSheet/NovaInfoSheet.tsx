@@ -14,6 +14,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { TierGroups } from '@/domain/food/models/tierGroups';
 import { TierDot } from '../TierDot';
 import { FoodTypeInfos } from './models/foodTypeInfo';
+import { t } from '../../i18n/i18n';
 
 /** `footnote` says what the scale means on the screen that opened it. */
 export function NovaInfoSheet({
@@ -31,22 +32,20 @@ export function NovaInfoSheet({
   return (
     <BottomSheet visible={visible} onClose={onClose}>
       <View style={s.top}>
-        <Text style={s.title}>About processing levels</Text>
+        <Text style={s.title}>
+          {t('shared.novaInfoSheet.aboutProcessingLevels')}
+        </Text>
         <Pressable
           onPress={onClose}
           hitSlop={10}
           accessibilityRole='button'
-          accessibilityLabel='Close'
+          accessibilityLabel={t('shared.novaInfoSheet.close')}
         >
           <Text style={s.close}>×</Text>
         </Pressable>
       </View>
       <ScrollView style={{ maxHeight: height * 0.7 }}>
-        <Text style={s.lead}>
-          NOVA is a food-science scale for how processed something is. Tern
-          groups it into three food types. They describe the food, not whether
-          you should eat it.
-        </Text>
+        <Text style={s.lead}>{t('shared.novaInfoSheet.novaIsAFood')}</Text>
         {TierGroups.ALL.map((g) => {
           const info = FoodTypeInfos.BY_KEY[g.key];
           return (
@@ -57,12 +56,17 @@ export function NovaInfoSheet({
                 showNumber={false}
               />
               <View style={{ flex: 1 }}>
-                <Text
-                  style={s.name}
-                >{`${g.label} · NOVA ${g.tiers.join('–')}`}</Text>
+                <Text style={s.name}>
+                  {t('shared.novaInfoSheet.nova', {
+                    label: g.label,
+                    levels: g.tiers.join('–'),
+                  })}
+                </Text>
                 <Text style={s.body}>{info.body}</Text>
                 <Text style={s.body}>
-                  <Text style={s.examplesLabel}>For example: </Text>
+                  <Text style={s.examplesLabel}>
+                    {t('shared.novaInfoSheet.forExample')}
+                  </Text>
                   {info.examples}
                 </Text>
               </View>

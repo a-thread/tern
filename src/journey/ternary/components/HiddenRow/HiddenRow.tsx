@@ -5,6 +5,7 @@ import { useToast } from '@shared/state/ToastContext';
 import { confirm } from '@shared/utils/confirm';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import { FlockBadge } from '../FlockBadge/FlockBadge';
+import { t } from '@shared/i18n/i18n';
 
 /** You in Flying today while you fly privately: listed as hidden, and a tap to unhide. */
 export function HiddenRow() {
@@ -15,10 +16,9 @@ export function HiddenRow() {
 
   const unhide = () =>
     confirm({
-      title: 'Stop flying privately?',
-      message:
-        'Friends will see you on the map and in Flying today on the days you show up.',
-      action: 'Unhide me',
+      title: t('journey.hiddenRow.stopFlyingPrivately'),
+      message: t('journey.hiddenRow.friendsWillSeeYou'),
+      action: t('journey.hiddenRow.unhideMe'),
       destructive: false,
       onConfirm: () =>
         setPrivacy({
@@ -26,17 +26,17 @@ export function HiddenRow() {
           shareResting: ternary.shareResting,
         }).catch((e) => {
           console.warn('Could not save ternary privacy', e);
-          toast.show('Couldn’t save that just now. Please try again.');
+          toast.show(t('journey.hiddenRow.couldntSaveThatJust'));
         }),
     });
 
   return (
     <Row
       icon={<FlockBadge look={look} faint />}
-      title='You'
-      sub='Friends don’t see you. Tap to unhide'
+      title={t('journey.hiddenRow.you')}
+      sub={t('journey.hiddenRow.friendsDontSeeYou')}
       subLink
-      value='Hidden'
+      value={t('journey.hiddenRow.hidden')}
       onPress={unhide}
     />
   );

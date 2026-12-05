@@ -1,3 +1,5 @@
+import { formatDecimal, formatNumber } from '../i18n/formatNumber';
+
 export enum Units {
   Imperial = 'imperial',
   Metric = 'metric',
@@ -25,7 +27,7 @@ export function fromDisplayWeight(value: number, units: Units): number {
 
 /** e.g. "172.4 lb" or "78.2 kg", from stored pounds. */
 export function formatWeight(lb: number, units: Units, digits = 1): string {
-  return `${toDisplayWeight(lb, units).toFixed(digits)} ${weightUnitLabel(units)}`;
+  return `${formatDecimal(toDisplayWeight(lb, units).toFixed(digits))} ${weightUnitLabel(units)}`;
 }
 
 const ML_PER_FL_OZ = 29.5735295625;
@@ -50,7 +52,7 @@ export const fromDisplayVolume = (value: number, units: Units): number =>
 
 /** e.g. "64 oz" or "1,890 ml", from stored ounces. */
 export function formatVolume(oz: number, units: Units): string {
-  return `${toDisplayVolume(oz, units).toLocaleString('en-US')} ${volumeUnitLabel(units)}`;
+  return `${formatNumber(toDisplayVolume(oz, units))} ${volumeUnitLabel(units)}`;
 }
 
 /** The quick-add drink sizes, in stored ounces: 8 / 12 / 16 oz, or 250 / 350 / 500 ml. */

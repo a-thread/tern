@@ -1,4 +1,5 @@
 import type { Meal } from '../../food/models/foodEntry';
+import { t } from '@shared/i18n/i18n';
 
 /** Fullness and feeling, 1 to 5. One per meal per day; a repeat replaces it. */
 export type MealCheckIn = {
@@ -33,14 +34,20 @@ export class MealCheckInScale {
   static readonly MAX = 5;
 
   static readonly FULLNESS_WORDS = [
-    'Still hungry',
-    'A little hungry',
-    'Satisfied',
-    'Full',
-    'Too full',
+    t('domain.mealCheckIn.stillHungry'),
+    t('domain.mealCheckIn.aLittleHungry'),
+    t('domain.mealCheckIn.satisfied'),
+    t('domain.mealCheckIn.full'),
+    t('domain.mealCheckIn.tooFull'),
   ];
 
-  static readonly FEELING_WORDS = ['Rough', 'Low', 'Okay', 'Good', 'Great'];
+  static readonly FEELING_WORDS = [
+    t('domain.mealCheckIn.rough'),
+    t('domain.mealCheckIn.low'),
+    t('domain.mealCheckIn.okay'),
+    t('domain.mealCheckIn.good'),
+    t('domain.mealCheckIn.great'),
+  ];
 }
 
 /** Every score on the scale, lowest first. */
@@ -70,7 +77,13 @@ export function mealScoreWord(
 
 /** One line for a check-in: "Satisfied · feeling good". */
 export function describeMealCheckIn(c: MealCheckIn): string {
-  return `${mealScoreWord(MealCheckInMetric.Fullness, c.fullness)} · feeling ${mealScoreWord(MealCheckInMetric.Feeling, c.feeling).toLowerCase()}`;
+  return t('domain.mealCheckIn.feeling', {
+    mealScoreWord: mealScoreWord(MealCheckInMetric.Fullness, c.fullness),
+    mealScoreWord2: mealScoreWord(
+      MealCheckInMetric.Feeling,
+      c.feeling,
+    ).toLowerCase(),
+  });
 }
 
 /** The check-in for one meal on one day, if there is one. */

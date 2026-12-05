@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, radius, space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { TrendRanges, TrendRange } from '../models/trendRange';
 import {
@@ -29,6 +30,7 @@ import type { TrendsStackParamList } from '../navigation';
 import { noStepsNote } from '../models/noStepsNote';
 import { dayHighlights } from './models/dayHighlights';
 import { DayState } from '@shared/models/dayState';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<TrendsStackParamList, 'StepsDetail'>;
 
@@ -53,15 +55,14 @@ export default function StepsDetailScreen({ navigation }: Props) {
   const last7 = days.slice(-7);
   const bars = bucketSteps(days, range);
   const { strongest: best, quietest } = dayHighlights(last7);
-  const rangeLabel = TrendRanges.LABEL[range];
 
   return (
     <View
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Steps'
-        backLabel='Trends'
+        title={t('trends.steps.title')}
+        backLabel={t('trends.title')}
         onBack={() => navigation.goBack()}
       />
 
@@ -73,6 +74,7 @@ export default function StepsDetailScreen({ navigation }: Props) {
       >
         <SegmentedControl
           options={TrendRanges.ALL}
+          label={TrendRanges.tab}
           value={range}
           onChange={setRange}
           style={s.seg}
@@ -80,9 +82,11 @@ export default function StepsDetailScreen({ navigation }: Props) {
 
         <Card style={{ marginBottom: space.md }}>
           <Text style={s.metricValue}>
-            {average === null ? '—' : average.toLocaleString()}
+            {average === null ? '—' : formatNumber(average)}
           </Text>
-          <Text style={s.metricSub}>daily average {rangeLabel}</Text>
+          <Text style={s.metricSub}>
+            {t('trends.dailyAverage', { range: TrendRanges.inWords(range) })}
+          </Text>
           {stepsReadable ? (
             <StepBars
               days={bars}
@@ -98,19 +102,15 @@ export default function StepsDetailScreen({ navigation }: Props) {
           )}
 
           <View style={s.statGrid}>
-            <StatBox value={goalDays} label='goal days' />
-            <StatBox value={restDays} label='rest days' />
-            <StatBox value={streak} label='longest streak' />
+            <StatBox value={goalDays} label={t('trends.steps.goalDays')} />
+            <StatBox value={restDays} label={t('trends.steps.restDays')} />
+            <StatBox value={streak} label={t('trends.steps.longestStreak')} />
           </View>
         </Card>
 
-        <GroupLabel>Consistency</GroupLabel>
+        <GroupLabel>{t('trends.consistency.title')}</GroupLabel>
         <Card>
-          <Text style={s.metricSub}>
-            {range === TrendRange.SixMonths
-              ? 'Last 6 months'
-              : `Last ${TrendRanges.DAYS[range]} days`}
-          </Text>
+          <Text style={s.metricSub}>{TrendRanges.heading(range)}</Text>
           <ConsistencyGrid days={inRange} />
           <DayStateLegend
             frozen={inRange.some((d) => d.state === DayState.Frozen)}
@@ -121,26 +121,27 @@ export default function StepsDetailScreen({ navigation }: Props) {
         {best ? (
           <>
             {/* The seven days up to today, not Monday to Sunday like Today's week strip. */}
-            <GroupLabel>Last 7 days</GroupLabel>
+            <GroupLabel>{TrendRanges.heading(TrendRange.Week)}</GroupLabel>
             <Card style={{ padding: 0 }}>
               <Row
                 title={weekdayName(best.day)}
-                sub={`${best.steps.toLocaleString()} steps — your strongest day`}
+                sub={t('trends.steps.strongest', {
+                  steps: formatNumber(best.steps),
+                })}
               />
               {quietest ? (
                 <Row
                   title={weekdayName(quietest.day)}
-                  sub={`${quietest.steps.toLocaleString()} steps — your quietest`}
+                  sub={t('trends.steps.quietest', {
+                    steps: formatNumber(quietest.steps),
+                  })}
                 />
               ) : null}
             </Card>
           </>
         ) : null}
 
-        <FootNote>
-          Patterns like these are just information — useful for planning, not a
-          reason to push harder on a slow day.
-        </FootNote>
+        <FootNote>{t('trends.steps.note')}</FootNote>
       </ScrollView>
     </View>
   );

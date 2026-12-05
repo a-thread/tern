@@ -7,12 +7,13 @@ import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { TierDot } from '@shared/components/TierDot';
 import { FoodSource } from '@/domain/food/models/foodSource';
+import { t } from '@shared/i18n/i18n';
 
 const SOURCE_TAG: Record<FoodSource, string> = {
-  [FoodSource.Mine]: 'Your food',
-  [FoodSource.Common]: 'Common',
+  [FoodSource.Mine]: t('food.foodResultRow.yourFood'),
+  [FoodSource.Common]: t('food.foodResultRow.common'),
   [FoodSource.Usda]: 'USDA',
-  [FoodSource.Off]: 'Packaged',
+  [FoodSource.Off]: t('food.foodResultRow.packaged'),
 };
 
 /** No amount: the list shouldn't promise a serving the details screen may not open on. */

@@ -8,6 +8,7 @@ import {
   type SavedMeal,
 } from '@/domain/saved-meals/models/savedMeals';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
+import { t } from '@shared/i18n/i18n';
 
 /** A saved meal: its name, how many foods it holds and, if shown, its calories. */
 export function SavedMealRow({
@@ -30,7 +31,13 @@ export function SavedMealRow({
         </IconBadge>
       }
       title={meal.name}
-      sub={`${n} ${n === 1 ? 'food' : 'foods'}${showCalories ? ` · ${cals} cal${isRecipe(meal) ? ' per serving' : ''}` : ''}`}
+      sub={
+        showCalories
+          ? isRecipe(meal)
+            ? t('food.savedMealRow.foodsCalPerServing', { count: n, cals })
+            : t('food.savedMealRow.foodsCal', { count: n, cals })
+          : t('food.savedMealRow.foods', { count: n })
+      }
       chevron
       onPress={onPress}
     />

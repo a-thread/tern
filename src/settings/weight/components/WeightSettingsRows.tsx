@@ -8,6 +8,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useWeight } from '@/domain/weight/WeightContext';
 import { Units } from '@shared/utils/units';
+import { t } from '@shared/i18n/i18n';
 
 /** Whether weight is tracked at all, and the optional goal weight that draws a line on the trend. */
 export function WeightSettingsRows() {
@@ -34,19 +35,19 @@ export function WeightSettingsRows() {
   return (
     <>
       <ToggleRow
-        title='Track weight'
-        sub='Today asks you to weigh in'
+        title={t('settings.weightSettingsRows.trackWeight')}
+        sub={t('settings.weightSettingsRows.todayAsksYouTo')}
         on={settings.trackWeight}
         onToggle={(v) => updateSettings({ trackWeight: v })}
       />
       {settings.trackWeight ? <Divider /> : null}
       {settings.trackWeight ? (
         <Row
-          title='Goal weight'
+          title={t('settings.weightSettingsRows.goalWeight')}
           sub={
             settings.weightGoalLb === null
-              ? 'Optional. No goal line is shown without one'
-              : 'Shown as a line on your trend'
+              ? t('settings.weightSettingsRows.optionalNoGoalLine')
+              : t('settings.weightSettingsRows.shownAsALine')
           }
           right={
             settings.weightGoalLb === null ? (
@@ -55,7 +56,9 @@ export function WeightSettingsRows() {
                 hitSlop={8}
                 accessibilityRole='button'
               >
-                <Text style={s.link}>Set a goal</Text>
+                <Text style={s.link}>
+                  {t('settings.weightSettingsRows.setAGoal')}
+                </Text>
               </Pressable>
             ) : (
               <>
@@ -69,9 +72,11 @@ export function WeightSettingsRows() {
                   onPress={() => updateSettings({ weightGoalLb: null })}
                   hitSlop={8}
                   accessibilityRole='button'
-                  accessibilityLabel='Remove goal weight'
+                  accessibilityLabel={t(
+                    'settings.weightSettingsRows.removeGoalWeight',
+                  )}
                 >
-                  <Text style={s.link}>Remove</Text>
+                  <Text style={s.link}>{t('shared.action.remove')}</Text>
                 </Pressable>
               </>
             )

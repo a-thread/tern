@@ -1,10 +1,14 @@
 import type { RemindersOn } from '@/domain/settings/models/reminderPlan';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** No steps (null) while unreadable, rather than a misleading "0 steps". */
 export function restDetail(steps: number | null, streak: number): string {
   return [
-    ...(steps !== null ? [`${steps.toLocaleString()} steps`] : []),
-    ...(streak > 0 ? [`☀ ${streak} ${streak === 1 ? 'day' : 'days'}`] : []),
+    ...(steps !== null
+      ? [t('today.restDetail.steps', { steps: formatNumber(steps) })]
+      : []),
+    ...(streak > 0 ? [t('today.restDetail.days', { count: streak })] : []),
   ].join(' · ');
 }
 
@@ -14,8 +18,8 @@ export function restReminderNote(on: RemindersOn): string | undefined {
     on.meals || on.eat || on.weighIn || on.water || on.mood || on.streak;
   if (!quieted) return undefined;
   return on.medication
-    ? 'Reminders are quiet until tomorrow, except medication'
-    : 'Reminders are quiet until tomorrow';
+    ? t('today.restDetail.remindersAreQuietUntil')
+    : t('today.restDetail.remindersAreQuietUntil2');
 }
 
 export type PastRestCopy = {
@@ -27,10 +31,10 @@ export type PastRestCopy = {
 
 /** An auto-detected one says so and links to the setting. "A lighter day", never "under your goal". */
 export function pastRestCopy(chosen: boolean): PastRestCopy {
-  if (chosen) return { line: 'A day off. Your streak carried on.' };
+  if (chosen) return { line: t('today.restDetail.aDayOffYour') };
   return {
-    line: 'A lighter day became a rest day. Your streak carried on.',
-    note: 'Set automatically',
+    line: t('today.restDetail.aLighterDayBecame'),
+    note: t('today.restDetail.setAutomatically'),
     linksToSettings: true,
   };
 }

@@ -7,6 +7,7 @@ import LoginScreen from './login/LoginScreen';
 import CreateAccountScreen from './create-account/CreateAccountScreen';
 import ForgotPasswordScreen from './forgot-password/ForgotPasswordScreen';
 import PaywallScreen from './paywall/PaywallScreen';
+import { t } from '@shared/i18n/i18n';
 
 enum Screen {
   Login = 'login',
@@ -56,17 +57,14 @@ export default function AuthFlow() {
         {...emailProps}
         onBack={() => goTo(Screen.Login)}
         onCreated={() =>
-          goTo(Screen.Login, 'Check your email to confirm your account.')
+          goTo(Screen.Login, t('auth.authFlow.checkYourEmailTo'))
         }
       />
     );
   }
   if (screen === Screen.ForgotPassword) {
     return (
-      <ForgotPasswordScreen
-        {...emailProps}
-        onBack={() => goTo(Screen.Login)}
-      />
+      <ForgotPasswordScreen {...emailProps} onBack={() => goTo(Screen.Login)} />
     );
   }
   return (

@@ -6,6 +6,7 @@ import {
 } from '../../waypoints/models/milestone';
 import { RouteId, Routes } from '../../waypoints/models/routes';
 import { TernaryRules } from './ternary';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * What to bring to each stopover table. Warm, social and about the place or the people,
@@ -13,14 +14,14 @@ import { TernaryRules } from './ternary';
  */
 export class StopoverPrompts {
   static readonly ALL: readonly string[] = [
-    'Bring something warming',
-    'Bring something you’d make for a friend',
-    'Bring something from where you grew up',
-    'Bring something that travels well',
-    'Bring something you learned from someone',
-    'Bring something for a slow evening',
-    'Bring something bright',
-    'Bring something you could eat every week',
+    t('domain.stopover.bringSomethingWarming'),
+    t('domain.stopover.bringSomethingYoudMake'),
+    t('domain.stopover.bringSomethingFromWhere'),
+    t('domain.stopover.bringSomethingThatTravels'),
+    t('domain.stopover.bringSomethingYouLearned'),
+    t('domain.stopover.bringSomethingForA'),
+    t('domain.stopover.bringSomethingBright'),
+    t('domain.stopover.bringSomethingYouCould'),
   ];
 
   /** Words that never appear in a prompt: a test holds the list to it. */

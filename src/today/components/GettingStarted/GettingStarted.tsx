@@ -11,6 +11,7 @@ import { useActivity } from '@/domain/activity/ActivityContext';
 import { StepsStatus } from '@/domain/activity/models/stepsStatus';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { startItems, StartItem } from '../../models/gettingStarted';
+import { t } from '@shared/i18n/i18n';
 
 /** Rows tick off from what really happened. Pays no waypoints. */
 export function GettingStarted() {
@@ -53,23 +54,27 @@ export function GettingStarted() {
   };
 
   const title: Record<StartItem, string> = {
-    [StartItem.ConnectHealth]: `Connect ${healthAppName()}`,
-    [StartItem.StepGoal]: 'Set your step goal',
-    [StartItem.Reminders]: 'Review reminders',
+    [StartItem.ConnectHealth]: t('today.gettingStarted.connect', {
+      healthAppName: healthAppName(),
+    }),
+    [StartItem.StepGoal]: t('today.gettingStarted.setYourStepGoal'),
+    [StartItem.Reminders]: t('today.gettingStarted.reviewReminders'),
   };
 
   return (
     <View style={s.wrap}>
       <View style={s.head}>
         <Text style={s.heading} accessibilityRole='header'>
-          Getting started{' '}
-          <Text style={s.count}>{`· ${done} of ${rows.length} done`}</Text>
+          {t('today.gettingStarted.gettingStarted')}{' '}
+          <Text style={s.count}>
+            {t('today.gettingStarted.ofDone', { done, total: rows.length })}
+          </Text>
         </Text>
         <Pressable
           onPress={hide}
           hitSlop={10}
           accessibilityRole='button'
-          accessibilityLabel='Hide getting started'
+          accessibilityLabel={t('today.gettingStarted.hideGettingStarted')}
         >
           <Icon name='close' size={18} color={colors.ink3} />
         </Pressable>

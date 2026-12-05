@@ -6,6 +6,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useTernary } from '@/domain/ternary/TernaryContext';
 import { flock } from '@/domain/ternary/models/ternary';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * Your ternary on Journey: who's flying with the shared bird today, and any fish waiting.
@@ -23,11 +24,11 @@ export function TernaryCard() {
   if (!ternary) {
     return (
       <>
-        <GroupLabel>Fly with friends</GroupLabel>
+        <GroupLabel>{t('journey.ternaryCard.flyWithFriends')}</GroupLabel>
         <Group>
           <Row
-            title='Start or join a ternary'
-            sub='A few friends, one shared bird'
+            title={t('journey.ternaryCard.startOrJoinA')}
+            sub={t('journey.ternaryCard.aFewFriendsOne')}
             icon={
               <IconBadge bg={colors.auroraTint}>
                 <Icon name='feather' size={17} color={colors.aurora} />
@@ -44,11 +45,11 @@ export function TernaryCard() {
   if (hidden) {
     return (
       <>
-        <GroupLabel>Your Ternary</GroupLabel>
+        <GroupLabel>{t('journey.ternaryCard.yourTernary')}</GroupLabel>
         <Group>
           <Row
-            title='Your ternary is hidden'
-            sub='Show it on Journey again'
+            title={t('journey.ternaryCard.yourTernaryIsHidden')}
+            sub={t('journey.ternaryCard.showItOnJourney')}
             subLink
             onPress={() => updateSettings({ hideTernary: false })}
           />
@@ -57,19 +58,23 @@ export function TernaryCard() {
     );
   }
 
-  const flying = flock(ternary.members).map((m) => (m.you ? 'you' : m.name));
+  const flying = flock(ternary.members).map((m) =>
+    m.you ? t('journey.ternaryCard.you') : m.name,
+  );
   const fish = ternary.fish.length;
   return (
     <>
-      <GroupLabel>Your ternary</GroupLabel>
+      <GroupLabel>{t('journey.ternaryCard.yourTernary2')}</GroupLabel>
       <Group>
         <Row
           title={ternary.name}
           sub={[
             flying.length
-              ? `Flying today: ${flying.join(', ')}`
-              : 'Your shared bird',
-            fish ? `${fish} fish for you` : null,
+              ? t('journey.ternaryCard.flyingToday', {
+                  names: flying.join(', '),
+                })
+              : t('journey.ternaryCard.yourSharedBird'),
+            fish ? t('journey.ternaryCard.fishForYou', { fish }) : null,
           ]
             .filter(Boolean)
             .join(' · ')}

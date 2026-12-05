@@ -12,6 +12,7 @@ import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
+import { t } from '@shared/i18n/i18n';
 
 /** A friend to bring a fish to. Their initial hops each time `catches` goes up, as a fish lands. */
 export function FriendTile({
@@ -58,7 +59,7 @@ export function FriendTile({
       onPress={onPress}
       disabled={disabled}
       accessibilityRole='button'
-      accessibilityLabel={`Bring ${name} a fish`}
+      accessibilityLabel={t('journey.friendTile.bringAFish', { name })}
       accessibilityHint={broughtHint(brought)}
     >
       <Animated.View
@@ -93,7 +94,7 @@ export function FriendTile({
         <View style={s.brought}>
           <Icon name='fish' size={11} color={colors.sunDeep} />
           <Text style={s.broughtText}>
-            {brought > 1 ? `×${brought}` : 'brought'}
+            {brought > 1 ? `×${brought}` : t('journey.friendTile.brought')}
           </Text>
         </View>
       ) : null}
@@ -105,8 +106,8 @@ const broughtHint = (n: number) =>
   !n
     ? undefined
     : n === 1
-      ? 'You brought them a fish today'
-      : `You brought them ${n} fish today`;
+      ? t('journey.friendTile.youBroughtThemA')
+      : t('journey.friendTile.youBroughtThemFish', { n });
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({

@@ -1,3 +1,5 @@
+import { Language, t } from '@shared/i18n/i18n';
+
 /** How a plan is billed. Tern Plus is a subscription only: there is no one-time purchase. */
 export enum Plan {
   Monthly = 'monthly',
@@ -101,9 +103,9 @@ export const sortPlans = (plans: PlanOption[]) =>
 export function priceLabel(option: PlanOption): string {
   switch (option.plan) {
     case Plan.Annual:
-      return `${option.price} a year`;
+      return t('domain.subscription.aYear', { price: option.price });
     case Plan.Monthly:
-      return `${option.price} a month`;
+      return t('domain.subscription.aMonth', { price: option.price });
     case Plan.Other:
       return option.price;
   }
@@ -134,25 +136,25 @@ export function savingsLabel(savings: {
   currency: string;
 }): string {
   try {
-    const money = new Intl.NumberFormat(undefined, {
+    const money = new Intl.NumberFormat(Language.NUMBER_LOCALE, {
       style: 'currency',
       currency: savings.currency,
     }).format(savings.amount);
-    return `Save ${money} a year`;
+    return t('domain.subscription.saveAYear', { money });
   } catch {
-    return `Save ${savings.percent}%`;
+    return t('domain.subscription.save', { percent: savings.percent });
   }
 }
 
 export function planName(option: Pick<PlanOption, 'plan' | 'tier'>): string {
-  if (option.tier === Tier.Supporter) return 'Supporter';
+  if (option.tier === Tier.Supporter) return t('domain.subscription.supporter');
   switch (option.plan) {
     case Plan.Annual:
-      return 'Yearly';
+      return t('domain.subscription.yearly');
     case Plan.Monthly:
-      return 'Monthly';
+      return t('domain.subscription.monthly');
     case Plan.Other:
-      return 'Tern Plus';
+      return t('domain.subscription.ternPlus');
   }
 }
 

@@ -6,6 +6,8 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import type { RootStackParamList } from '../../navigation/types';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RestDay'>;
 
@@ -30,18 +32,17 @@ export default function RestDayScreen({ navigation, route }: Props) {
             <Icon name='weather-sunset' size={19} color={colors.driftwood} />
           </View>
           <View>
-            <Text style={s.title}>Rest day</Text>
+            <Text style={s.title}>{t('today.restDay.restDay')}</Text>
             <Text style={s.sub}>
-              {steps.toLocaleString()} steps · +{waypoints} waypoints
+              {t('today.restDay.stepsWaypoints', {
+                steps: formatNumber(steps),
+                waypoints,
+              })}
             </Text>
           </View>
         </View>
 
-        <Text style={s.body}>
-          Terns spend hours resting between flights — digesting, preening,
-          waiting out weather. It's a documented part of migration, not a gap in
-          it. Your streak carries through.
-        </Text>
+        <Text style={s.body}>{t('today.restDay.ternsSpendHoursResting')}</Text>
 
         <Text style={s.dayName}>{dayName}</Text>
       </Pressable>

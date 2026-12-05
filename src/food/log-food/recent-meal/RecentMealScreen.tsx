@@ -10,6 +10,7 @@ import { SheetNav } from '@shared/components/ui';
 import { useLoggedFoods } from '../hooks/useLoggedFoods';
 import type { LogFoodStackParamList } from '../navigation';
 import { MealAdder, useMealAdder } from '../components/MealAdder/MealAdder';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'RecentMeal'>;
 
@@ -34,12 +35,12 @@ export default function RecentMealScreen({ navigation, route }: Props) {
         }}
       >
         <SheetNav
-          title='Recent meal'
-          leftLabel='Back'
+          title={t('food.recentMeal.recentMeal')}
+          leftLabel={t('shared.action.back')}
           onLeftPress={() => navigation.goBack()}
         />
         {loaded ? (
-          <Text style={s.gone}>This meal isn’t in your log any more.</Text>
+          <Text style={s.gone}>{t('food.recentMeal.thisMealIsntIn')}</Text>
         ) : (
           <LoadingBird
             size={48}
@@ -56,10 +57,10 @@ export default function RecentMealScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='Recent meal'
-        leftLabel='Back'
+        title={t('food.recentMeal.recentMeal')}
+        leftLabel={t('shared.action.back')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel='Add'
+        rightLabel={t('shared.action.add')}
         onRightPress={adder.add}
       />
 
@@ -78,12 +79,12 @@ export default function RecentMealScreen({ navigation, route }: Props) {
         <MealAdder
           items={items}
           adder={adder}
-          itemsLabel='What you had'
-          scaleNoun='logged'
+          itemsLabel={t('food.recentMeal.whatYouHad')}
+          scaleNoun={t('food.recentMeal.logged')}
         />
 
         <Text style={s.note}>
-          Adding this doesn’t change the day it came from.
+          {t('food.recentMeal.addingThisDoesntChange')}
         </Text>
       </ScrollView>
     </View>

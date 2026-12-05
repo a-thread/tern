@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { space } from '@shared/theme';
+import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { DayState } from '@shared/models/dayState';
 import { useChartSelection } from '@shared/hooks/useChartSelection';
@@ -8,15 +9,6 @@ import { formatShortDate } from '@shared/utils/date';
 import { ChartTip } from '@shared/components/ChartTip/ChartTip';
 import { DayStateLook } from '../../utils/dayStateStyle';
 import { GridLayout, gridShape, type WeekRow } from './models/weekRows';
-
-/** How each kind of day reads once a square is tapped. */
-const STATE_WORD: Readonly<Record<DayState, string>> = {
-  [DayState.Goal]: 'goal met',
-  [DayState.Partial]: 'partial',
-  [DayState.Rest]: 'rest day',
-  [DayState.Frozen]: 'covered by a streak freeze',
-  [DayState.None]: 'no steps',
-};
 
 type Day = { day: string; state: DayState };
 
@@ -27,7 +19,7 @@ export function ConsistencyGrid({ days }: { days: readonly Day[] }) {
   const cs = useCs();
   const { selected, toggle } = useChartSelection(days.map((d) => d.day));
   const describe = (d: Day) =>
-    `${formatShortDate(d.day)} · ${STATE_WORD[d.state]}`;
+    `${formatShortDate(d.day)} · ${t(`trends.tappedDay.${d.state}`)}`;
   const { layout, letters, rows } = gridShape(days);
   const calendar = layout === GridLayout.Calendar;
   // Where the tapped day sits, so its label can hang over it.

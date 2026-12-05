@@ -1,5 +1,6 @@
 import { MigrationRoute, type RouteStop } from './migrationRoute';
 import { NetherlandsRoute } from './netherlandsRoute';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * Which tracked migration a bird flies. Your own journey is always Greenland's; a ternary's
@@ -24,16 +25,14 @@ export class Routes {
   static readonly ALL: readonly RouteInfo[] = [
     {
       id: RouteId.Greenland,
-      name: 'The Greenland route',
-      summary:
-        'Down the Atlantic to the Weddell Sea and back, about 71,000 km. The same route as your own journey.',
+      name: t('domain.routes.theGreenlandRoute'),
+      summary: t('domain.routes.downTheAtlanticTo'),
       stops: MigrationRoute.STOPS,
     },
     {
       id: RouteId.Netherlands,
-      name: 'The Dutch route',
-      summary:
-        'Across three oceans to East Antarctica and back, about 90,000 km: the longest bird migration recorded.',
+      name: t('domain.routes.theDutchRoute'),
+      summary: t('domain.routes.acrossThreeOceansTo'),
       stops: NetherlandsRoute.STOPS,
     },
   ];

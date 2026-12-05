@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 
 import { GroupLabel, InfoDot } from '@shared/components/ui';
 import { NovaInfoSheet } from '@shared/components/NovaInfoSheet/NovaInfoSheet';
+import { t } from '@shared/i18n/i18n';
 
 export function FoodTypeLabel() {
   const [open, setOpen] = useState(false);
@@ -10,17 +11,17 @@ export function FoodTypeLabel() {
       <GroupLabel
         accessory={
           <InfoDot
-            label='About processing levels'
+            label={t('food.foodTypeLabel.aboutProcessingLevels')}
             onPress={() => setOpen(true)}
           />
         }
       >
-        Food type
+        {t('food.foodTypeLabel.foodType')}
       </GroupLabel>
       <NovaInfoSheet
         visible={open}
         onClose={() => setOpen(false)}
-        footnote='A suggested type comes from Open Food Facts or the kind of food; your choice always wins and is remembered for this food.'
+        footnote={t('food.foodTypeLabel.aSuggestedTypeComes')}
       />
     </>
   );

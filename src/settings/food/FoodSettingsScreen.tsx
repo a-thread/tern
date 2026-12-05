@@ -9,35 +9,30 @@ import { MealCheckInToggleRow } from '@shared/components/MealCheckInToggleRow/Me
 import { MealReminderRows } from '../components/MealReminderRows';
 import { EatReminderRows } from '../components/EatReminderRows';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
+import { t } from '@shared/i18n/i18n';
 
 export default function FoodSettingsScreen() {
   const navigation = useSettingsNavigation();
   const { settings, updateSettings } = useSettings();
   return (
-    <SettingsPage title='Food'>
+    <SettingsPage title={t('settings.foodSettings.food')}>
       <Group>
         <ToggleRow
-          title='Track food'
-          sub='The Food tab, meals on Today and meal reminders'
+          title={t('settings.foodSettings.trackFood')}
+          sub={t('settings.foodSettings.theFoodTabMeals')}
           on={settings.trackFood}
           onToggle={(v) => updateSettings({ trackFood: v })}
         />
       </Group>
       {settings.trackFood ? null : (
         <>
-          <FootNote>
-            Meals you've logged are kept, and come back if you turn this on
-            again.
-          </FootNote>
+          <FootNote>{t('settings.foodSettings.mealsYouveLoggedAre')}</FootNote>
 
-          <GroupLabel>Reminders</GroupLabel>
+          <GroupLabel>{t('settings.foodSettings.reminders')}</GroupLabel>
           <Group>
             <EatReminderRows />
           </Group>
-          <FootNote>
-            Just a nudge so meals don't slip by, with nothing to log. Like other
-            reminders, they're quiet on rest days.
-          </FootNote>
+          <FootNote>{t('settings.foodSettings.justANudgeSo')}</FootNote>
         </>
       )}
 
@@ -50,16 +45,13 @@ export default function FoodSettingsScreen() {
             />
           </Group>
 
-          <GroupLabel>After meals</GroupLabel>
+          <GroupLabel>{t('settings.foodSettings.afterMeals')}</GroupLabel>
           <Group>
             <MealCheckInToggleRow />
           </Group>
-          <FootNote>
-            Each meal on the Food page gets a "How was it?" once it has food in
-            it. It is only for you to look back on, and never affects waypoints.
-          </FootNote>
+          <FootNote>{t('settings.foodSettings.eachMealOnThe')}</FootNote>
 
-          <GroupLabel>Reminders</GroupLabel>
+          <GroupLabel>{t('settings.foodSettings.reminders')}</GroupLabel>
           <Group>
             <MealReminderRows />
           </Group>

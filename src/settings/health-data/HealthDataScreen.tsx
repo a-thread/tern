@@ -35,6 +35,7 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { StepsStatus } from '../../domain/activity/models/stepsStatus';
 import { noStepsThisWeek } from '../../domain/activity/models/dayRecord';
 import { useMovement } from '../../domain/movement/MovementContext';
+import { t } from '@shared/i18n/i18n';
 
 export default function HealthDataScreen() {
   const { colors } = useTheme();
@@ -63,10 +64,10 @@ export default function HealthDataScreen() {
       const result = await refresh();
       toast.show(
         result === 'failed'
-          ? "Couldn't sync your steps — please try again."
+          ? t('settings.healthData.couldntSyncYourSteps')
           : result === StepsStatus.Connected
-            ? 'Steps synced.'
-            : "Steps aren't connected — tap Off to allow access.",
+            ? t('settings.healthData.stepsSynced')
+            : t('settings.healthData.stepsArentConnectedTap'),
       );
     } finally {
       setSyncing(false);
@@ -81,8 +82,8 @@ export default function HealthDataScreen() {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <PushHeader
-        title='Health data'
-        backLabel='Settings'
+        title={t('settings.healthData.healthData')}
+        backLabel={t('settings.healthData.settings')}
         onBack={() => navigation.goBack()}
       />
 
@@ -101,18 +102,20 @@ export default function HealthDataScreen() {
             <Text style={s.rowSub}>
               {status === StepsStatus.Connected
                 ? lastSynced
-                  ? `Last synced ${formatLoggedAt(lastSynced.toISOString())}`
-                  : 'Connected'
+                  ? t('settings.healthData.lastSynced', {
+                      loggedAt: formatLoggedAt(lastSynced.toISOString()),
+                    })
+                  : t('settings.healthData.connected')
                 : status === StepsStatus.NeedsPermission
-                  ? 'Allow Tern to read your steps'
+                  ? t('settings.healthData.allowTernToRead')
                   : unavailable
-                    ? 'Not available on this phone'
+                    ? t('settings.healthData.notAvailableOnThis')
                     : ''}
             </Text>
           </View>
           {unavailable ? null : status === StepsStatus.Connected ? (
             <Chip bg={colors.doneTint} color={colors.done}>
-              On
+              {t('settings.healthData.on')}
             </Chip>
           ) : (
             <Pressable
@@ -120,10 +123,10 @@ export default function HealthDataScreen() {
               disabled={busy}
               hitSlop={8}
               accessibilityRole='button'
-              accessibilityLabel='Off. Tap to allow access to steps'
+              accessibilityLabel={t('settings.healthData.offTapToAllow')}
             >
               <Chip bg={colors.doneTint} color={colors.done}>
-                Off
+                {t('settings.healthData.off')}
               </Chip>
             </Pressable>
           )}
@@ -138,7 +141,9 @@ export default function HealthDataScreen() {
             accessibilityRole='link'
           >
             <Text style={s.hintText}>
-              {`No steps in the past week. If Tern was refused access, turn Steps on under ${healthAccessPath()}. Tap to open Settings.`}
+              {t('settings.healthData.noStepsInThe', {
+                healthAccessPath: healthAccessPath(),
+              })}
             </Text>
           </Pressable>
         ) : null}
@@ -146,29 +151,35 @@ export default function HealthDataScreen() {
         {unavailable ? (
           <FootNote>
             {settings.trackMovement
-              ? 'Without steps, movement you log is how a day becomes a goal day.'
-              : 'No steps? Turn on movement in Steps and activity to count logged workouts toward your goal.'}
+              ? t('settings.healthData.withoutStepsMovementYou')
+              : t('settings.healthData.noStepsTurnOn')}
           </FootNote>
         ) : (
           <>
-            <GroupLabel>{`Reading from ${healthApp}`}</GroupLabel>
+            <GroupLabel>
+              {t('settings.healthData.readingFrom', { healthApp })}
+            </GroupLabel>
             <Group>
               <ToggleRow
-                title='Steps'
-                sub='Used for your daily goal. Off hides steps without deleting anything'
+                title={t('settings.healthData.steps')}
+                sub={t('settings.healthData.usedForYourDaily')}
                 on={hd.readSteps}
                 onToggle={(v) => patchHealthData({ readSteps: v })}
               />
               {settings.trackMovement && movement.workoutsAvailable ? (
                 <ToggleRow
-                  title='Workouts'
-                  sub={`Count as movement. Read-only: they stay in ${healthApp}`}
+                  title={t('settings.healthData.workouts')}
+                  sub={t('settings.healthData.countAsMovementRead', {
+                    healthApp,
+                  })}
                   on={hd.readWorkouts}
                   onToggle={async (v) => {
                     patchHealthData({ readWorkouts: v });
                     if (v && !(await movement.connectWorkouts())) {
                       toast.show(
-                        `Allow Tern to read workouts in ${healthApp} to count them.`,
+                        t('settings.healthData.allowTernToRead2', {
+                          healthApp,
+                        }),
                       );
                     }
                   }}
@@ -178,8 +189,8 @@ export default function HealthDataScreen() {
 
             <GroupLabel>
               {status === StepsStatus.NeedsPermission
-                ? 'Get started'
-                : "If steps aren't syncing"}
+                ? t('settings.healthData.getStarted')
+                : t('settings.healthData.ifStepsArentSyncing')}
             </GroupLabel>
             <Group>
               {status === StepsStatus.NeedsPermission ? (
@@ -189,13 +200,13 @@ export default function HealthDataScreen() {
                   disabled={busy}
                 >
                   <Text style={[s.rowTitle, s.link, { flex: 1 }]}>
-                    {`Connect ${healthApp}`}
+                    {t('settings.healthData.connect', { healthApp })}
                   </Text>
                 </Pressable>
               ) : (
                 <Pressable style={s.row} onPress={syncNow} disabled={busy}>
                   <Text style={[s.rowTitle, s.link, { flex: 1 }]}>
-                    Sync now
+                    {t('settings.healthData.syncNow')}
                   </Text>
                 </Pressable>
               )}
@@ -204,7 +215,9 @@ export default function HealthDataScreen() {
         )}
 
         <FootNote>
-          {`Tern only reads your steps, and your workouts when movement is on, and never shares your health data with anyone. To disconnect, remove Tern's access in ${healthAccessPath()}; everything you've logged stays.`}
+          {t('settings.healthData.ternOnlyReadsYour', {
+            healthAccessPath: healthAccessPath(),
+          })}
         </FootNote>
       </ScrollView>
     </View>

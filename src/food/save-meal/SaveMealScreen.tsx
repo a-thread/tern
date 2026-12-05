@@ -26,6 +26,7 @@ import {
 import { useFoodDisplay } from '../../domain/food/hooks/useFoodDisplay';
 import ItemRow from '../components/ItemRow/ItemRow';
 import { confirm } from '@shared/utils/confirm';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SaveMeal'>;
 
@@ -61,17 +62,25 @@ export default function SaveMealScreen({ navigation, route }: Props) {
       const result = saveMeal(name, items, servings);
       if (!result.ok) return setError(result.error);
       const saved = result.replaced
-        ? `Updated “${result.meal.name}”`
-        : `Saved “${result.meal.name}”`;
+        ? t('food.saveMeal.updated', { name: result.meal.name })
+        : t('food.saveMeal.saved', { name: result.meal.name });
       const undo =
         recipe && logShare ? replaceWithShare(items, result.meal, eaten) : null;
       const share = Math.min(eaten, servings);
       if (undo)
         toast.show(
-          `${saved} · ${mealLabel} now shows ${formatCount(share)} ${share === 1 ? 'serving' : 'servings'}`,
-          { label: 'Undo', onPress: undo },
+          t('food.saveMeal.nowShowsServings', {
+            count: share,
+            saved,
+            mealLabel,
+            total: formatCount(share),
+          }),
+          { label: t('shared.action.undo'), onPress: undo },
         );
-      else toast.show(recipe ? `${saved} · ${servings} servings` : saved);
+      else
+        toast.show(
+          recipe ? t('food.saveMeal.servings', { saved, servings }) : saved,
+        );
       navigation.goBack();
     };
 
@@ -81,11 +90,11 @@ export default function SaveMealScreen({ navigation, route }: Props) {
       return setError(recipeClash(existing.name));
     if (existing) {
       confirm({
-        title: `Replace “${existing.name}”?`,
+        title: t('food.saveMeal.replace', { name: existing.name }),
         message: recipe
-          ? `The saved meal will be updated with the foods shown here, making ${servings} servings.`
-          : 'The saved meal will be updated with the foods shown here.',
-        action: 'Replace',
+          ? t('food.saveMeal.theSavedMealWill', { servings })
+          : t('food.saveMeal.theSavedMealWill2'),
+        action: t('food.saveMeal.replace2'),
         destructive: false,
         onConfirm: save,
       });
@@ -99,10 +108,10 @@ export default function SaveMealScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title='Save as meal'
-        leftLabel='Cancel'
+        title={t('food.saveMeal.saveAsMeal')}
+        leftLabel={t('shared.action.cancel')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel='Save'
+        rightLabel={t('shared.action.save')}
         onRightPress={items.length ? submit : undefined}
       />
 
@@ -113,23 +122,31 @@ export default function SaveMealScreen({ navigation, route }: Props) {
         }}
         keyboardShouldPersistTaps='handled'
       >
-        <GroupLabel>Name</GroupLabel>
+        <GroupLabel>{t('food.saveMeal.name')}</GroupLabel>
         <TextField
           value={name}
           onChangeText={(v) => {
             setName(v);
             setError(null);
           }}
-          placeholder={`e.g. Usual ${mealLabel.toLowerCase()}`}
+          placeholder={t('food.saveMeal.eGUsual', {
+            mealLabel: mealLabel.toLowerCase(),
+          })}
           maxLength={SavedMealLimits.MAX_NAME_LENGTH}
           autoFocus
           onSubmitEditing={submit}
-          accessibilityLabel='Meal name'
+          accessibilityLabel={t('food.saveMeal.mealName')}
           error={error}
         />
 
         <GroupLabel>
-          {`${items.length} ${items.length === 1 ? 'food' : 'foods'} from ${mealLabel}${showCalories ? ` · ${calories} cal` : ''}`}
+          {showCalories
+            ? t('food.saveMeal.foodsFromCal', {
+                count: items.length,
+                mealLabel,
+                calories,
+              })
+            : t('food.saveMeal.foodsFrom', { count: items.length, mealLabel })}
         </GroupLabel>
         {items.length ? (
           <Group>
@@ -139,35 +156,38 @@ export default function SaveMealScreen({ navigation, route }: Props) {
           </Group>
         ) : (
           <Text style={s.empty}>
-            Nothing is logged in {mealLabel.toLowerCase()} yet.
+            {t('food.saveMeal.nothingIsLoggedIn', {
+              mealLabel: mealLabel.toLowerCase(),
+            })}
           </Text>
         )}
-        <Text style={s.note}>
-          The foods are saved with the portions you logged. Later changes to
-          this day's log won't change the saved meal.
-        </Text>
+        <Text style={s.note}>{t('food.saveMeal.theFoodsAreSaved')}</Text>
 
-        <GroupLabel>Batch size</GroupLabel>
+        <GroupLabel>{t('food.saveMeal.batchSize')}</GroupLabel>
         <MealServingsRow
           value={servings}
           onChange={setServings}
-          title='Whole batch makes'
+          title={t('food.saveMeal.wholeBatchMakes')}
           sub={
             recipe
-              ? 'Logged by the serving from now on'
-              : 'Leave at 1 for a single meal'
+              ? t('food.saveMeal.loggedByTheServing')
+              : t('food.saveMeal.leaveAt1For')
           }
         />
         {recipe ? (
           <>
-            <GroupLabel>{`Today's ${mealLabel.toLowerCase()}`}</GroupLabel>
+            <GroupLabel>
+              {t('food.saveMeal.todays', {
+                mealLabel: mealLabel.toLowerCase(),
+              })}
+            </GroupLabel>
             <Group>
               <ToggleRow
-                title='Log only what I ate'
+                title={t('food.saveMeal.logOnlyWhatI')}
                 sub={
                   logShare
-                    ? 'Instead of the whole batch'
-                    : 'The whole batch stays logged'
+                    ? t('food.saveMeal.insteadOfTheWhole')
+                    : t('food.saveMeal.theWholeBatchStays')
                 }
                 on={logShare}
                 onToggle={setLogShare}
@@ -179,8 +199,8 @@ export default function SaveMealScreen({ navigation, route }: Props) {
                   value={Math.min(eaten, servings)}
                   makes={servings}
                   onChange={setEaten}
-                  title='I ate'
-                  sub={`of the ${servings} servings`}
+                  title={t('food.saveMeal.iAte')}
+                  sub={t('food.saveMeal.ofTheServings', { servings })}
                 />
               </View>
             ) : null}
@@ -192,7 +212,7 @@ export default function SaveMealScreen({ navigation, route }: Props) {
           onPress={submit}
           disabled={!items.length}
         >
-          <Text style={s.bigBtnText}>Save meal</Text>
+          <Text style={s.bigBtnText}>{t('food.saveMeal.saveMeal')}</Text>
         </Pressable>
       </ScrollView>
     </View>

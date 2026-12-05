@@ -16,6 +16,7 @@ import { AnchoredTabButton } from './AnchoredTabButton';
 import { TabPill } from './TabPill';
 import { FishBadge } from './FishBadge';
 import { useTernary } from '@/domain/ternary/TernaryContext';
+import { t } from '@shared/i18n/i18n';
 
 class TabBarLayout {
   static readonly CONTENT_HEIGHT = 54;
@@ -43,8 +44,8 @@ export default function Tabs() {
   const journeyLabel = !waiting
     ? undefined
     : waiting === 1
-      ? 'Journey, a fish is waiting for you'
-      : `Journey, ${waiting} fish are waiting for you`;
+      ? t('navigation.tabs.journeyAFishIs')
+      : t('navigation.tabs.journeyFishAreWaiting', { waiting });
   return (
     // Each tab's button sits in a view the tips on Today can measure and point at.
     <TabAnchorsProvider>
@@ -74,6 +75,7 @@ export default function Tabs() {
             name='Today'
             component={TodayScreen}
             options={{
+              tabBarLabel: t('navigation.tabs.today'),
               tabBarIcon: ({ color, focused }) => (
                 <TabPill focused={focused}>
                   <HomeIcon color={color} />
@@ -89,6 +91,7 @@ export default function Tabs() {
               name='Food'
               component={FoodScreen}
               options={{
+                tabBarLabel: t('navigation.tabs.food'),
                 tabBarIcon: ({ color, focused }) => (
                   <TabPill focused={focused}>
                     <FoodIcon color={color} />
@@ -104,6 +107,7 @@ export default function Tabs() {
             name='Trends'
             component={TrendsStack}
             options={{
+              tabBarLabel: t('navigation.tabs.trends'),
               tabBarIcon: ({ color, focused }) => (
                 <TabPill focused={focused}>
                   <ChartIcon color={color} />
@@ -118,6 +122,7 @@ export default function Tabs() {
             name='Journey'
             component={JourneyScreen}
             options={{
+              tabBarLabel: t('navigation.tabs.journey'),
               tabBarIcon: ({ color, focused }) => (
                 <TabPill focused={focused}>
                   <TernMark size={21} color={color} />

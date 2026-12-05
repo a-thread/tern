@@ -4,6 +4,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { DayNoteText } from '@/domain/day-notes/models/dayNote';
+import { t } from '@shared/i18n/i18n';
 
 /** Shows the remaining room near the limit, and `error` right under it. */
 export function DayNoteField({
@@ -24,19 +25,21 @@ export function DayNoteField({
         <TextInput
           value={value}
           onChangeText={onChange}
-          placeholder='Energy, aches, sleep, anything that shaped the day…'
+          placeholder={t('dayNote.dayNoteField.energyAchesSleepAnything')}
           placeholderTextColor={colors.ink3}
           maxLength={DayNoteText.MAX_LENGTH}
           multiline
           autoFocus
           textAlignVertical='top'
-          accessibilityLabel='Note about your day'
+          accessibilityLabel={t('dayNote.dayNoteField.noteAboutYourDay')}
           style={s.input}
         />
       </View>
       {/* Only once the end is in sight, so an empty note isn't counting at you. */}
       {left <= 50 ? (
-        <Text style={s.count}>{`${left} characters left`}</Text>
+        <Text style={s.count}>
+          {t('dayNote.dayNoteField.charactersLeft', { left })}
+        </Text>
       ) : null}
       {error ? (
         <Text style={s.error} accessibilityLiveRegion='polite'>

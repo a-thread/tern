@@ -15,6 +15,7 @@ import { font, radius, space } from '../../theme';
 import { themedStyles } from '../../theme/useTheme';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import type { Rect } from '../../utils/measureInWindow';
+import { t } from '../../i18n/i18n';
 
 /** Room the card needs below its anchor before it flips above it instead. */
 const CARD_ROOM = 170;
@@ -146,16 +147,18 @@ export function TipOverlay({
           </Text>
           <View style={s.actions}>
             {last ? (
-              <Text style={s.count}>{`${position} of ${total}`}</Text>
+              <Text style={s.count}>
+                {t('shared.tipOverlay.of', { position, total })}
+              </Text>
             ) : (
               <Pressable
                 onPress={onSkip}
                 hitSlop={10}
                 accessibilityRole='button'
               >
-                <Text
-                  style={s.count}
-                >{`${position} of ${total} · Skip tips`}</Text>
+                <Text style={s.count}>
+                  {t('shared.tipOverlay.ofSkipTips', { position, total })}
+                </Text>
               </Pressable>
             )}
             <Pressable
@@ -163,7 +166,7 @@ export function TipOverlay({
               hitSlop={10}
               accessibilityRole='button'
             >
-              <Text style={s.gotIt}>Got it</Text>
+              <Text style={s.gotIt}>{t('shared.tipOverlay.gotIt')}</Text>
             </Pressable>
           </View>
         </Animated.View>

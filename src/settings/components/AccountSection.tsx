@@ -5,12 +5,15 @@ import Constants from 'expo-constants';
 import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useAuth } from '../../domain/auth/AuthContext';
+import { t } from '@shared/i18n/i18n';
 
 /** A release build's version comes from its tag (app.config.ts). */
 export function AccountSection() {
   const s = useStyles();
   const auth = useAuth();
-  const name = `Tern ${Constants.expoConfig?.version ?? ''}`.trim();
+  const name = t('settings.accountSection.tern', {
+    version: Constants.expoConfig?.version ?? '',
+  }).trim();
   return (
     <>
       {auth?.session ? (
@@ -20,7 +23,9 @@ export function AccountSection() {
             hitSlop={8}
             accessibilityRole='button'
           >
-            <Text style={s.signOutText}>Sign out</Text>
+            <Text style={s.signOutText}>
+              {t('settings.accountSection.signOut')}
+            </Text>
           </Pressable>
         </View>
       ) : null}

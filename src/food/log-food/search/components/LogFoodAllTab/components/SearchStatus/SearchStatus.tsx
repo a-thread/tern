@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
+import { t } from '@shared/i18n/i18n';
+import { listText } from '@shared/i18n/listText';
 
 /** Errors only; loading is the search bar's, so nothing here flickers. */
 export function SearchStatus({
@@ -20,13 +22,15 @@ export function SearchStatus({
   if (!failedLabels.length) return null;
   const text =
     failedAll && !anyResults
-      ? "Couldn't reach the food databases. Check your connection, or create the food below."
-      : `Couldn't load ${failedLabels.join(' or ')}.`;
+      ? t('food.searchStatus.couldntReachTheFood')
+      : t('food.searchStatus.couldntLoad', {
+          sources: listText(failedLabels, 'or'),
+        });
   return (
     <View style={s.note}>
       <Text style={s.text}>{text}</Text>
       <Pressable onPress={onRetry} hitSlop={8} accessibilityRole='button'>
-        <Text style={s.retry}>Try again</Text>
+        <Text style={s.retry}>{t('food.searchStatus.tryAgain')}</Text>
       </Pressable>
     </View>
   );

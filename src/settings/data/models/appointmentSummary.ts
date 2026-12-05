@@ -11,6 +11,8 @@ import {
   MoodScale,
   scoreWord,
 } from '@/domain/mood/models/moodEntry';
+import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** How far back a summary for an appointment reaches. */
 export enum SummarySpan {
@@ -61,8 +63,12 @@ export function appointmentSummary(
   const days = Array.from({ length: span }, (_, i) => addDays(from, i));
 
   const lines: string[] = [
-    `Tern summary: ${formatShortDate(from)} to ${formatShortDate(today)} (${span} days)`,
-    'Made on my phone and shared by me. Tern is a tracking tool, not medical advice.',
+    t('settings.appointmentSummary.ternSummaryToDays', {
+      shortDate: formatShortDate(from),
+      shortDate2: formatShortDate(today),
+      span,
+    }),
+    t('settings.appointmentSummary.madeOnMyPhone'),
   ];
 
   if (choices.trackFood) {
@@ -84,8 +90,11 @@ export function appointmentSummary(
 
     lines.push(
       '',
-      'MEALS',
-      `Days with meals logged: ${logged.length} of ${span}`,
+      t('settings.appointmentSummary.meals'),
+      t('settings.appointmentSummary.mealDays', {
+        logged: logged.length,
+        days: span,
+      }),
     );
     for (const day of logged) {
       lines.push('', formatLongDate(day));
@@ -105,9 +114,20 @@ export function appointmentSummary(
           checkIn &&
           num(checkIn, 'fullness') !== null &&
           num(checkIn, 'feeling') !== null
-            ? ` (${mealScoreWord(MealCheckInMetric.Fullness, num(checkIn, 'fullness')!)}, feeling ${mealScoreWord(MealCheckInMetric.Feeling, num(checkIn, 'feeling')!).toLowerCase()})`
+            ? t('settings.appointmentSummary.feeling', {
+                mealScoreWord: mealScoreWord(
+                  MealCheckInMetric.Fullness,
+                  num(checkIn, 'fullness')!,
+                ),
+                mealScoreWord2: mealScoreWord(
+                  MealCheckInMetric.Feeling,
+                  num(checkIn, 'feeling')!,
+                ).toLowerCase(),
+              })
             : '';
-        const what = names.length ? names.join(', ') : 'nothing today';
+        const what = names.length
+          ? names.join(', ')
+          : t('settings.appointmentSummary.nothingToday');
         lines.push(`  ${MEAL_NAMES[meal] ?? meal}: ${what}${how}`);
       }
       if (showCalories) {
@@ -116,7 +136,9 @@ export function appointmentSummary(
           .reduce((sum, r) => sum + (num(r, 'calories') ?? 0), 0);
         if (total > 0)
           lines.push(
-            `  About ${Math.round(total).toLocaleString('en-US')} calories`,
+            t('settings.appointmentSummary.calories', {
+              calories: formatNumber(Math.round(total)),
+            }),
           );
       }
     }
@@ -130,14 +152,14 @@ export function appointmentSummary(
           w.at !== null && w.lb !== null && inSpan(dayOf(w.at)),
       )
       .sort((a, b) => a.at.localeCompare(b.at));
-    lines.push('', 'WEIGHT');
+    lines.push('', t('settings.appointmentSummary.weight'));
     lines.push(
       ...(weights.length
         ? weights.map(
             (w) =>
               `  ${formatShortDate(dayOf(w.at))}: ${formatWeight(w.lb, choices.units)}`,
           )
-        : ['  No weigh-ins']),
+        : [t('settings.appointmentSummary.noWeighIns')]),
     );
   }
 
@@ -145,15 +167,22 @@ export function appointmentSummary(
     const moods = (data.moodCheckins as Row[])
       .filter((r) => inSpan(str(r, 'day')))
       .sort((a, b) => str(a, 'day')!.localeCompare(str(b, 'day')!));
-    lines.push('', 'MOOD AND STRESS');
+    lines.push('', t('settings.appointmentSummary.mood'));
     lines.push(
       ...(moods.length
         ? moods.map((r) => {
             const mood = num(r, 'mood') ?? MoodScale.DEFAULT;
             const stress = num(r, 'stress') ?? MoodScale.DEFAULT;
-            return `  ${formatShortDate(str(r, 'day')!)}: mood ${mood}/${MoodScale.MAX} (${scoreWord(MoodMetric.Mood, mood).toLowerCase()}), stress ${stress}/${MoodScale.MAX} (${scoreWord(MoodMetric.Stress, stress).toLowerCase()})`;
+            return t('settings.appointmentSummary.moodStress', {
+              shortDate: formatShortDate(str(r, 'day')!),
+              mood,
+              max: MoodScale.MAX,
+              scoreWord: scoreWord(MoodMetric.Mood, mood).toLowerCase(),
+              stress,
+              scoreWord2: scoreWord(MoodMetric.Stress, stress).toLowerCase(),
+            });
           })
-        : ['  No check-ins']),
+        : [t('settings.appointmentSummary.noCheckIns')]),
     );
   }
 
@@ -162,10 +191,17 @@ export function appointmentSummary(
       inSpan(str(r, 'day')),
     );
     const rest = (data.restDays as Row[]).filter((r) => inSpan(str(r, 'day')));
-    lines.push('', 'MOVEMENT AND REST');
+    lines.push('', t('settings.appointmentSummary.movement'));
     const active = days.filter((d) => moves.some((r) => str(r, 'day') === d));
-    lines.push(`  Days with movement logged: ${active.length} of ${span}`);
-    lines.push(`  Rest days taken: ${rest.length}`);
+    lines.push(
+      t('settings.appointmentSummary.movementDays', {
+        logged: active.length,
+        days: span,
+      }),
+    );
+    lines.push(
+      t('settings.appointmentSummary.restDays', { rest: rest.length }),
+    );
   }
 
   return lines.join('\n');

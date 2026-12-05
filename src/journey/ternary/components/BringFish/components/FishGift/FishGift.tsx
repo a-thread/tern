@@ -6,6 +6,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { fishFromTitle, type FishFrom } from '../../utils/fishBySender';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * The fish a friend brought you, stacked into one card. A card with a fish you haven't seen
@@ -60,7 +61,7 @@ export function FishGift({ gift, fresh }: { gift: FishFrom; fresh: boolean }) {
       <View style={{ flex: 1 }}>
         <Text style={typography.heading}>{fishFromTitle(gift)}</Text>
         <Text style={typography.meta}>
-          Terns bring each other fish to say they care.
+          {t('journey.fishGift.ternsBringEachOther')}
         </Text>
       </View>
     </View>

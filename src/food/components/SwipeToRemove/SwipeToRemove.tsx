@@ -10,6 +10,7 @@ import {
 
 import { font } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
+import { t } from '@shared/i18n/i18n';
 
 /** How far a row slides to show its Remove button. */
 const ACTION_WIDTH = 88;
@@ -20,7 +21,7 @@ const SIDEWAYS = { MIN: 8, RATIO: 1.5 };
 export function SwipeToRemove({
   children,
   onRemove,
-  label = 'Remove',
+  label = t('shared.action.remove'),
 }: {
   children: React.ReactNode;
   onRemove: () => void;
@@ -93,7 +94,7 @@ export function SwipeToRemove({
           <Pressable
             style={StyleSheet.absoluteFill}
             onPress={() => settle(0)}
-            accessibilityLabel='Close'
+            accessibilityLabel={t('shared.action.close')}
           />
         ) : null}
       </Animated.View>

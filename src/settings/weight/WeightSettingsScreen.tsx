@@ -6,12 +6,13 @@ import { SettingsPage } from '../components/SettingsPage';
 import { WeightSettingsRows } from './components/WeightSettingsRows';
 import { WeighInFrequencyRow } from './components/WeighInFrequencyRow';
 import { WeightReminderRows } from '../components/WeightReminderRows';
+import { t } from '@shared/i18n/i18n';
 
 /** Settings › Weight: tracking, the goal, how often to weigh in, and the reminder. */
 export default function WeightSettingsScreen() {
   const { settings } = useSettings();
   return (
-    <SettingsPage title='Weight'>
+    <SettingsPage title={t('settings.weightSettings.weight')}>
       <Group>
         <WeightSettingsRows />
         {settings.trackWeight ? <WeighInFrequencyRow /> : null}
@@ -19,7 +20,7 @@ export default function WeightSettingsScreen() {
 
       {settings.trackWeight ? (
         <>
-          <GroupLabel>Reminder</GroupLabel>
+          <GroupLabel>{t('settings.weightSettings.reminder')}</GroupLabel>
           <Group>
             <WeightReminderRows />
           </Group>

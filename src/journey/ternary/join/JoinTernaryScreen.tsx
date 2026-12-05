@@ -23,13 +23,13 @@ import { YouFields } from '../components/YouFields/YouFields';
 import { useYou } from '../hooks/useYou';
 import { useTakenLooks } from './hooks/useTakenLooks';
 import { NeedsPlus } from './components/NeedsPlus/NeedsPlus';
+import { t } from '@shared/i18n/i18n';
 
 const JOIN_MESSAGES: Record<JoinOutcome, string | null> = {
   [JoinOutcome.Joined]: null,
-  [JoinOutcome.NotFound]:
-    'No ternary has that code. Check it with whoever sent it.',
-  [JoinOutcome.Full]: 'That ternary is full.',
-  [JoinOutcome.Already]: 'You’re already in a ternary.',
+  [JoinOutcome.NotFound]: t('journey.joinTernary.noTernaryHasThat'),
+  [JoinOutcome.Full]: t('journey.joinTernary.thatTernaryIsFull'),
+  [JoinOutcome.Already]: t('journey.joinTernary.youreAlreadyInA'),
 };
 
 /** Joining a friend's ternary: its code first (filled in from a join link), then you. */
@@ -61,10 +61,12 @@ export default function JoinTernaryScreen({
     const yourName = cleanTernaryName(you.name);
     if (cleaned.length !== TernaryRules.INVITE_LENGTH) {
       return setError(
-        `Invite codes are ${TernaryRules.INVITE_LENGTH} letters and numbers.`,
+        t('journey.joinTernary.inviteCodesAreLetters', {
+          inviteLength: TernaryRules.INVITE_LENGTH,
+        }),
       );
     }
-    if (!yourName) return setError('Add your name.');
+    if (!yourName) return setError(t('journey.joinTernary.addYourName'));
     setError(null);
     setBusy(true);
     try {
@@ -76,7 +78,7 @@ export default function JoinTernaryScreen({
       }
     } catch (e) {
       console.warn('Could not join a ternary', e);
-      toast.show('Couldn’t reach Tern just now. Please try again.');
+      toast.show(t('journey.joinTernary.couldntReachTernJust'));
     } finally {
       setBusy(false);
     }
@@ -85,16 +87,16 @@ export default function JoinTernaryScreen({
   // No account with Plus (from a join link, say): the way to it, keeping the code.
   if (!available) {
     return (
-      <TernaryPage title='Join a ternary'>
+      <TernaryPage title={t('journey.joinTernary.joinATernary')}>
         <NeedsPlus code={cleanInviteCode(code)} />
       </TernaryPage>
     );
   }
 
   return (
-    <TernaryPage title='Join a ternary'>
+    <TernaryPage title={t('journey.joinTernary.joinATernary')}>
       <TernaryField
-        label='Invite code'
+        label={t('journey.joinTernary.inviteCode')}
         value={code}
         onChangeText={(v) => {
           setCode(v);
@@ -103,7 +105,7 @@ export default function JoinTernaryScreen({
         code
         maxLength={TernaryRules.INVITE_LENGTH + 2}
       />
-      <FootNote>Ask whoever started the ternary for its code.</FootNote>
+      <FootNote>{t('journey.joinTernary.askWhoeverStartedThe')}</FootNote>
       <YouFields
         name={you.name}
         onName={(v) => {
@@ -119,7 +121,11 @@ export default function JoinTernaryScreen({
           {error}
         </Text>
       ) : null}
-      <TernaryButton label='Join' onPress={joinIt} disabled={busy} />
+      <TernaryButton
+        label={t('journey.joinTernary.join')}
+        onPress={joinIt}
+        disabled={busy}
+      />
     </TernaryPage>
   );
 }

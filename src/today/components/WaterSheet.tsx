@@ -5,6 +5,7 @@ import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { BottomSheet } from '@shared/components/ui';
 import WaterCard from '@shared/components/WaterCard/WaterCard';
+import { t } from '@shared/i18n/i18n';
 
 /** Today's water as a sheet that slides up from the bottom: the same quick-add, custom amount and undo as the Food card. */
 export default function WaterSheet({
@@ -20,7 +21,11 @@ export default function WaterSheet({
   return (
     <BottomSheet visible={visible} onClose={onClose} onHidden={onHidden}>
       <View style={s.top}>
-        <Pressable onPress={onClose} hitSlop={10} accessibilityLabel='Close'>
+        <Pressable
+          onPress={onClose}
+          hitSlop={10}
+          accessibilityLabel={t('shared.action.close')}
+        >
           <Text style={s.close}>×</Text>
         </Pressable>
       </View>

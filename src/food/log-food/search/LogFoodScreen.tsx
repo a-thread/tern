@@ -27,6 +27,8 @@ import { ListNote } from '../components/ListNote/ListNote';
 import { LogFoodAllTab } from './components/LogFoodAllTab/LogFoodAllTab';
 import { LogFoodMealsTab } from './components/LogFoodMealsTab/LogFoodMealsTab';
 import type { LogFoodStackParamList } from '../navigation';
+import { mealWord } from '@/domain/food/models/meals';
+import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'Search'>;
 
@@ -105,12 +107,20 @@ export default function LogFoodScreen({ navigation, route }: Props) {
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
       <SheetNav
-        title={pickMode ? 'Add food to meal' : `Add to ${meal}`}
-        leftLabel={addedMessage ? 'Done' : 'Cancel'}
+        title={
+          pickMode
+            ? t('food.logFood.addFoodToMeal')
+            : t('food.logFood.addTo', { meal: mealWord(meal) })
+        }
+        leftLabel={
+          addedMessage ? t('shared.action.done') : t('shared.action.cancel')
+        }
         onLeftPress={() =>
           pickMode ? navigation.goBack() : navigation.getParent()?.goBack()
         }
-        rightLabel={inMealCount ? `Review (${inMealCount})` : undefined}
+        rightLabel={
+          inMealCount ? t('food.logFood.review', { inMealCount }) : undefined
+        }
         onRightPress={reviewMeal}
       />
 
@@ -127,6 +137,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
         options={filters}
         value={filter}
         onChange={setFilter}
+        label={(f) => t(`food.filter.${f}`)}
         style={s.seg}
       />
 
@@ -138,7 +149,9 @@ export default function LogFoodScreen({ navigation, route }: Props) {
           style={s.checkIn}
           accessibilityRole='button'
         >
-          <Text style={s.ghostText}>{`Done eating? How was ${meal}?`}</Text>
+          <Text style={s.ghostText}>
+            {t('food.logFood.doneEatingHowWas', { meal: mealWord(meal) })}
+          </Text>
         </Pressable>
       ) : null}
 
@@ -170,15 +183,15 @@ export default function LogFoodScreen({ navigation, route }: Props) {
         {filter === 'Recent' ? (
           recent.length ? (
             <FoodGroup
-              label='Logged recently'
+              label={t('food.logFood.loggedRecently')}
               foods={recent}
               onPick={pickFood}
             />
           ) : (
             <ListNote>
               {trimmed
-                ? `Nothing recent matches “${trimmed}”.`
-                : 'Nothing logged in the last two weeks.'}
+                ? t('food.logFood.nothingRecentMatches', { trimmed })
+                : t('food.logFood.nothingLoggedInThe')}
             </ListNote>
           )
         ) : null}
@@ -189,13 +202,12 @@ export default function LogFoodScreen({ navigation, route }: Props) {
           }
           style={s.ghostBtn}
         >
-          <Text style={s.ghostText}>+ Create a food manually</Text>
+          <Text style={s.ghostText}>
+            {t('food.logFood.createAFoodManually')}
+          </Text>
         </Pressable>
 
-        <FootNote>
-          Nutrition data from USDA FoodData Central (public domain) and Open
-          Food Facts (ODbL).
-        </FootNote>
+        <FootNote>{t('food.logFood.nutritionDataFromUsda')}</FootNote>
       </ScrollView>
     </View>
   );

@@ -8,51 +8,43 @@ import { SettingsPage } from '../components/SettingsPage';
 import { TipJar } from './components/TipJar/TipJar';
 import { SupporterRow } from './components/SupporterRow/SupporterRow';
 import { Letter } from './components/Letter/Letter';
+import { t } from '@shared/i18n/i18n';
 
 export default function AboutScreen() {
   const { colors, typography } = useTheme();
   const s = useStyles();
   return (
-    <SettingsPage title='About Tern'>
+    <SettingsPage title={t('settings.about.aboutTern')}>
       <Card>
         <Text style={typography.heading}>
-          A kinder tracker, built for the long haul
+          {t('settings.about.aKinderTrackerBuilt')}
         </Text>
-        <Text style={s.para}>
-          Tern is named for the Arctic tern, the bird with the longest migration
-          on Earth. Each day you show up, yours flies a little further.
-        </Text>
+        <Text style={s.para}>{t('settings.about.ternIsNamedFor')}</Text>
       </Card>
 
-      <GroupLabel>What Tern promises</GroupLabel>
+      <GroupLabel>{t('settings.about.whatTernPromises')}</GroupLabel>
       <Card>
-        <Text style={s.line}>
-          • Rewarded for what you do, never for the scale or a calorie count.
-        </Text>
-        <Text style={s.line}>• Rest days count as showing up.</Text>
-        <Text style={s.line}>
-          • Hide the numbers, or turn weight, streaks and goals off, free.
-        </Text>
-        <Text style={s.line}>
-          • No ads, no account needed, your data never sold.
-        </Text>
-        <Text style={s.line}>• A tracking tool, not medical advice.</Text>
+        <Text style={s.line}>{t('settings.about.rewardedForWhatYou')}</Text>
+        <Text style={s.line}>{t('settings.about.restDaysCountAs')}</Text>
+        <Text style={s.line}>{t('settings.about.hideTheNumbersOr')}</Text>
+        <Text style={s.line}>{t('settings.about.noAdsNoAccount')}</Text>
+        <Text style={s.line}>{t('settings.about.aTrackingToolNot')}</Text>
       </Card>
 
-      <GroupLabel>A letter from Aiden</GroupLabel>
+      <GroupLabel>{t('settings.about.aLetterFromAiden')}</GroupLabel>
       <Letter />
 
-      <GroupLabel>Support Tern</GroupLabel>
+      <GroupLabel>{t('settings.about.supportTern')}</GroupLabel>
       <Card>
         <View style={s.maker}>
           <IconBadge bg={colors.sunTint}>
             <Icon name='feather' size={16} color={colors.sunDeep} />
           </IconBadge>
-          <Text style={typography.heading}>Bring Tern a fish</Text>
+          <Text style={typography.heading}>
+            {t('settings.about.bringTernAFish')}
+          </Text>
         </View>
-        <Text style={s.para}>
-          If Tern has helped, you can leave a tip. A tip unlocks nothing.
-        </Text>
+        <Text style={s.para}>{t('settings.about.ifTernHasHelped')}</Text>
         <TipJar />
       </Card>
       <SupporterRow />

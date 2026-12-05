@@ -7,6 +7,7 @@ import { useWaypoints } from '@/domain/waypoints/WaypointsContext';
 import { sendableStops } from '@/domain/ternary/models/postcards';
 import { TernaryPage } from '../components/TernaryPage/TernaryPage';
 import { PostcardCard } from './components/PostcardCard/PostcardCard';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * Postcards: from any stop your own tern has reached on this migration, you can choose to
@@ -19,7 +20,10 @@ export default function PostcardsScreen() {
   const { waypoints, events } = useWaypoints();
   const toast = useToast();
   const [sending, setSending] = useState<string | null>(null);
-  if (!ternary) return <TernaryPage title='Postcards'>{null}</TernaryPage>;
+  if (!ternary)
+    return (
+      <TernaryPage title={t('journey.postcards.postcards')}>{null}</TernaryPage>
+    );
 
   const sendable = sendableStops(waypoints, events, ternary.postcards);
 
@@ -28,50 +32,46 @@ export default function PostcardsScreen() {
     setSending(stopId);
     try {
       await sendPostcard(stopId);
-      toast.show(`Your postcard from ${name} is on its way.`);
+      toast.show(t('journey.postcards.yourPostcardFromIs', { name }));
     } catch (e) {
       console.warn('Could not send a postcard', e);
-      toast.show('Couldn’t send that just now. Please try again.');
+      toast.show(t('journey.postcards.couldntSendThatJust'));
     } finally {
       setSending(null);
     }
   };
 
   return (
-    <TernaryPage title='Postcards'>
+    <TernaryPage title={t('journey.postcards.postcards')}>
       {sendable.length ? (
         <>
-          <GroupLabel>Send one from your journey</GroupLabel>
+          <GroupLabel>{t('journey.postcards.sendOneFromYour')}</GroupLabel>
           <Group>
             {sendable.map((stop) => (
               <Row
                 key={stop.id}
                 title={stop.name}
                 sub={
-                  sending === stop.id ? 'Sending…' : 'Send a postcard from here'
+                  sending === stop.id
+                    ? t('journey.postcards.sending')
+                    : t('journey.postcards.sendAPostcardFrom')
                 }
                 chevron
                 onPress={() => send(stop.id, stop.name)}
               />
             ))}
           </Group>
-          <FootNote>
-            Stops your own tern has reached on this migration. Only the place is
-            sent, once per stop.
-          </FootNote>
+          <FootNote>{t('journey.postcards.stopsYourOwnTern')}</FootNote>
         </>
       ) : null}
 
-      <GroupLabel>Received</GroupLabel>
+      <GroupLabel>{t('journey.postcards.received')}</GroupLabel>
       {ternary.postcards.length ? (
         ternary.postcards.map((p, i) => (
           <PostcardCard key={p.id} card={p} index={i} />
         ))
       ) : (
-        <FootNote>
-          No postcards yet. When a friend’s tern reaches a stop, they can send
-          one here.
-        </FootNote>
+        <FootNote>{t('journey.postcards.noPostcardsYetWhen')}</FootNote>
       )}
     </TernaryPage>
   );

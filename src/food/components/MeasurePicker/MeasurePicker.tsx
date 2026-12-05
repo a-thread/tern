@@ -25,6 +25,7 @@ import {
   typedAmount,
   type Measure,
 } from '@/domain/food/models/measure';
+import { t } from '@shared/i18n/i18n';
 
 /** A unit an amount is typed in, besides grams. */
 type TypedUnit = WeightUnit | VolumeUnit;
@@ -35,21 +36,21 @@ const asTypedUnit = (unit: string | null): TypedUnit | null =>
   isWeightUnit(unit) || isVolumeUnit(unit) ? unit : null;
 
 const TYPED_LABEL: Record<TypedUnit, string> = {
-  [VolumeUnit.Ml]: 'Amount in millilitres',
-  [VolumeUnit.FlOz]: 'Amount in fluid ounces',
-  [WeightUnit.Oz]: 'Amount in ounces',
-  [WeightUnit.Lb]: 'Amount in pounds',
+  [VolumeUnit.Ml]: t('food.measurePicker.amountInMillilitres'),
+  [VolumeUnit.FlOz]: t('food.measurePicker.amountInFluidOunces'),
+  [WeightUnit.Oz]: t('food.measurePicker.amountInOunces'),
+  [WeightUnit.Lb]: t('food.measurePicker.amountInPounds'),
 };
 
-const GRAMS_LABEL = 'Amount in grams';
+const GRAMS_LABEL = t('food.measurePicker.amountInGrams');
 
-const GRAMS_NAME = 'Grams';
+const GRAMS_NAME = t('food.measurePicker.grams');
 
 const UNIT_NAME: Record<TypedUnit, string> = {
-  [WeightUnit.Oz]: 'Ounces',
-  [WeightUnit.Lb]: 'Pounds',
-  [VolumeUnit.Ml]: 'Millilitres',
-  [VolumeUnit.FlOz]: 'Fluid ounces',
+  [WeightUnit.Oz]: t('food.measurePicker.ounces'),
+  [WeightUnit.Lb]: t('food.measurePicker.pounds'),
+  [VolumeUnit.Ml]: t('food.measurePicker.millilitres'),
+  [VolumeUnit.FlOz]: t('food.measurePicker.fluidOunces'),
 };
 
 // The order weights and volumes are offered in: the user's own system first.
@@ -112,7 +113,7 @@ export function MeasurePicker({
         <View
           style={s.list}
           accessibilityRole='radiogroup'
-          accessibilityLabel='Unit'
+          accessibilityLabel={t('food.measurePicker.unit')}
         >
           {unitList.map((unit) => {
             const on = measure.unit === unit;
@@ -139,7 +140,7 @@ export function MeasurePicker({
       </View>
       <View style={s.row}>
         <View style={{ flex: 1 }}>
-          <Text style={s.rowTitle}>How much</Text>
+          <Text style={s.rowTitle}>{t('food.measurePicker.howMuch')}</Text>
           {note.length ? (
             <Text style={s.caption}>{note.filter(Boolean).join(' · ')}</Text>
           ) : null}
@@ -155,8 +156,8 @@ export function MeasurePicker({
               setTypedCountText(null);
               onChange(stepMeasure(measure, 1));
             }}
-            decrementLabel='Less'
-            incrementLabel='More'
+            decrementLabel={t('shared.action.less')}
+            incrementLabel={t('shared.action.more')}
             onChangeValue={(v) => {
               const text = v.replace(/[^0-9.,]/g, '');
               setTypedCountText(text);
@@ -165,7 +166,9 @@ export function MeasurePicker({
               if (n !== null) onChange({ ...measure, quantity: n });
             }}
             onEndEditing={() => setTypedCountText(null)}
-            valueLabel={`How many, in ${pluralize(measure.unit ?? '', 2)}`}
+            valueLabel={t('food.measurePicker.howManyIn', {
+              pluralize: pluralize(measure.unit ?? '', 2),
+            })}
             valueMinWidth={44}
           />
         ) : (

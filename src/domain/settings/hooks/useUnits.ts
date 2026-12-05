@@ -13,6 +13,7 @@ import {
   weightUnitLabel,
 } from '@shared/utils/units';
 import { useSettings } from '../SettingsContext';
+import { formatDecimal } from '@shared/i18n/formatNumber';
 
 /** Weight helpers bound to the user's unit setting. Stored weight is always pounds. */
 export function useUnits() {
@@ -31,7 +32,7 @@ export function useUnits() {
         formatWeight(lb, units, digits),
       /** A goal, without a trailing ".0": "163 lb", "74.5 kg" */
       formatGoal: (lb: number) =>
-        `${Number(toDisplayWeight(lb, units).toFixed(1))} ${weightUnitLabel(units)}`,
+        `${formatDecimal(Number(toDisplayWeight(lb, units).toFixed(1)))} ${weightUnitLabel(units)}`,
       /** Water: stored ounces are shown as oz or oz. */
       volumeLabel: volumeUnitLabel(units),
       toDisplayVolume: (oz: number) => toDisplayVolume(oz, units),

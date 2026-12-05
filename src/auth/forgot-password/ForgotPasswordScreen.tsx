@@ -9,6 +9,7 @@ import { LinkColumn } from '../components/LinkColumn';
 import { SubmitButton } from '../components/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';
 import { isValidEmail } from '../../domain/auth/validation';
+import { t } from '@shared/i18n/i18n';
 
 export default function ForgotPasswordScreen({
   email,
@@ -22,7 +23,7 @@ export default function ForgotPasswordScreen({
   const auth = useAuth()!;
   const [sent, setSent] = useState(false);
   const { busy, error, run } = useSubmit(
-    'Unable to send reset email. Please try again.',
+    t('auth.forgotPassword.unableToSendReset'),
   );
 
   const canSubmit = isValidEmail(email);
@@ -35,38 +36,41 @@ export default function ForgotPasswordScreen({
 
   return (
     <AuthLayout
-      title='Forgot your password?'
-      subtitle="Enter the email address associated with your account and we'll send you instructions for resetting your password."
+      title={t('auth.forgotPassword.forgotYourPassword')}
+      subtitle={t('auth.forgotPassword.enterTheEmailAddress')}
       onBack={onBack}
-      backLabel='Sign in'
+      backLabel={t('auth.forgotPassword.signIn')}
     >
       <AuthBanner variant='error' message={error || null} />
       <AuthBanner
         variant='info'
-        message={sent ? 'Check your email for a password reset link.' : null}
+        message={sent ? t('auth.forgotPassword.checkYourEmailFor') : null}
       />
 
       <FormField
-        label='Email address'
+        label={t('auth.forgotPassword.emailAddress')}
         kind='email'
         autoComplete='email'
         value={email}
         onChangeText={onEmailChange}
         invalid={!isValidEmail(email)}
-        errorMessage='Enter a valid email address'
+        errorMessage={t('auth.forgotPassword.enterAValidEmail')}
         onSubmitEditing={submit}
       />
 
       <SubmitButton
-        label='Send reset link'
-        busyLabel='Sending…'
+        label={t('auth.forgotPassword.sendResetLink')}
+        busyLabel={t('auth.forgotPassword.sending')}
         busy={busy}
         disabled={!canSubmit}
         onPress={submit}
       />
 
       <LinkColumn>
-        <LinkButton label='Back to sign in' onPress={onBack} />
+        <LinkButton
+          label={t('auth.forgotPassword.backToSignIn')}
+          onPress={onBack}
+        />
       </LinkColumn>
     </AuthLayout>
   );

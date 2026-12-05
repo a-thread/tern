@@ -3,12 +3,13 @@ import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Icon } from './Icon';
 import { font, space } from '../../theme';
 import { themedStyles, useTheme } from '../../theme/useTheme';
+import { t } from '../../i18n/i18n';
 
 /** Nav bar for logging sheets: Cancel/Back on the left, an optional bold action on the right. */
 export function SheetNav({
   title,
   onLeftPress,
-  leftLabel = 'Cancel',
+  leftLabel = t('shared.sheetChrome.cancel'),
   rightLabel,
   onRightPress,
   rightDisabled,
@@ -52,7 +53,7 @@ export function SheetNav({
 /** Push-screen nav bar: a coral back chevron + label, centered title. */
 export function PushHeader({
   title,
-  backLabel = 'Back',
+  backLabel = t('shared.sheetChrome.back'),
   onBack,
 }: {
   title: string;

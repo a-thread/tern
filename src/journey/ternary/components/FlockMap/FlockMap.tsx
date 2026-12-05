@@ -15,6 +15,7 @@ import { restingAt } from '@/domain/ternary/models/stopover';
 import { migrationProgress } from '@/domain/waypoints/models/milestone';
 import { JourneyMap } from '@/journey/components/JourneyMap/JourneyMap';
 import { ArrivalBird } from './components/ArrivalBird/ArrivalBird';
+import { t } from '@shared/i18n/i18n';
 
 /**
  * The shared bird on its route, with whoever showed up today flying around it. Starts fresh
@@ -43,7 +44,7 @@ export function FlockMap({
           lap={lap}
           route={route}
           flock={flockWithLooks(ternary.members).map(({ member, look }) => ({
-            name: member.you ? 'You' : member.name,
+            name: member.you ? t('journey.flockMap.you') : member.name,
             // Drawn faint, as a rest day is: friends don't see you.
             resting:
               hiddenFromFriends(ternary, member) ||
@@ -57,9 +58,9 @@ export function FlockMap({
       </View>
       <Text style={s.caption}>
         {stop
-          ? `Your shared bird, last stopped at ${stop.name}. Whoever shows up today flies beside it.`
-          : 'Your shared bird, on its way to the first stop. Whoever shows up today flies beside it.'}
-        {ternary.flyPrivately ? ' Only you see your own bird.' : ''}
+          ? t('journey.flockMap.yourSharedBirdLast', { name: stop.name })
+          : t('journey.flockMap.yourSharedBirdOn')}
+        {ternary.flyPrivately ? t('journey.flockMap.onlyYouSeeYour') : ''}
       </Text>
     </LinearGradient>
   );

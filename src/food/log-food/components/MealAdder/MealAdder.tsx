@@ -22,6 +22,7 @@ import { scaledTotals, stepScale } from '@/domain/saved-meals/models/mealDraft';
 import type { LogFoodStackParamList } from '../../navigation';
 import ItemRow from '@/food/components/ItemRow/ItemRow';
 import { RecipeServings } from '@/food/components/RecipeServings/RecipeServings';
+import { t } from '@shared/i18n/i18n';
 
 type Nav = NativeStackNavigationProp<LogFoodStackParamList>;
 
@@ -43,11 +44,23 @@ export function useMealAdder(
   const totals = batch
     ? recipeEntry({ ...batch, items }, 1, target)
     : scaledTotals(items, scale);
-  const per = batch ? ' per serving' : '';
   const summary =
-    `${items.length} ${items.length === 1 ? 'food' : 'foods'}` +
-    (showCalories ? ` · ${Math.round(totals.calories)} cal${per}` : '') +
-    (showMacros ? ` · ${Math.round(totals.protein)}g protein${per}` : '');
+    (showCalories
+      ? t(
+          batch
+            ? 'food.mealAdder.foodsCalPerServing'
+            : 'food.mealAdder.foodsCal',
+          { count: items.length, calories: Math.round(totals.calories) },
+        )
+      : t('food.mealAdder.foods', { count: items.length })) +
+    (showMacros
+      ? t(
+          batch
+            ? 'food.mealAdder.gProteinPerServing'
+            : 'food.mealAdder.gProtein',
+          { protein: Math.round(totals.protein) },
+        )
+      : '');
 
   const add = () => {
     addFoodEntries(
@@ -120,7 +133,9 @@ export function MealAdder({
     <>
       {makes === null ? (
         <>
-          <GroupLabel>{`${itemsLabel} · tap a food to add just that`}</GroupLabel>
+          <GroupLabel>
+            {t('food.mealAdder.tapAFoodTo', { itemsLabel })}
+          </GroupLabel>
           <Group>
             {items.map((item, i) => (
               <ItemRow
@@ -134,39 +149,45 @@ export function MealAdder({
             ))}
           </Group>
 
-          <GroupLabel>Portion</GroupLabel>
+          <GroupLabel>{t('food.mealAdder.portion')}</GroupLabel>
           <View style={[s.card, s.scaleRow]}>
             <View style={{ flex: 1 }}>
               <Text style={s.scaleTitle}>
-                {scale === 1 ? `As ${scaleNoun}` : `${scale}× as ${scaleNoun}`}
+                {scale === 1
+                  ? t('food.mealAdder.as', { scaleNoun })
+                  : t('food.mealAdder.as2', { scale, scaleNoun })}
               </Text>
-              <Text style={s.scaleSub}>Scales every food in this meal</Text>
+              <Text style={s.scaleSub}>
+                {t('food.mealAdder.scalesEveryFoodIn')}
+              </Text>
             </View>
             <Stepper
               value={`${scale}×`}
               onDecrement={() => setScale((v) => stepScale(v, -1))}
               onIncrement={() => setScale((v) => stepScale(v, 1))}
-              decrementLabel='Smaller portion'
-              incrementLabel='Larger portion'
+              decrementLabel={t('food.mealAdder.smallerPortion')}
+              incrementLabel={t('food.mealAdder.largerPortion')}
               valueMinWidth={44}
             />
           </View>
         </>
       ) : (
         <>
-          <GroupLabel>{`${itemsLabel} · the whole batch, ${makes} servings`}</GroupLabel>
+          <GroupLabel>
+            {t('food.mealAdder.theWholeBatchServings', { itemsLabel, makes })}
+          </GroupLabel>
           <Group>
             {items.map((item, i) => (
               <ItemRow key={`${item.name}-${i}`} item={item} />
             ))}
           </Group>
 
-          <GroupLabel>Portion</GroupLabel>
+          <GroupLabel>{t('food.mealAdder.portion')}</GroupLabel>
           <RecipeServings value={eaten} makes={makes} onChange={setEaten} />
         </>
       )}
 
-      <GroupLabel>Add to</GroupLabel>
+      <GroupLabel>{t('food.mealAdder.addTo')}</GroupLabel>
       <View style={s.card}>
         <MealPicker
           value={target}
@@ -177,7 +198,12 @@ export function MealAdder({
 
       <Pressable style={s.bigBtn} onPress={add}>
         <Text style={s.bigBtnText}>
-          {makes === null ? 'Add all to' : 'Add to'} {targetLabel.toLowerCase()}
+          {t(
+            makes === null
+              ? 'food.mealAdder.addAllToMeal'
+              : 'food.mealAdder.addToMeal',
+            { meal: targetLabel.toLowerCase() },
+          )}
         </Text>
       </Pressable>
     </>

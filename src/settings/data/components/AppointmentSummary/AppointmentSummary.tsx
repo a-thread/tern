@@ -11,6 +11,7 @@ import {
   appointmentSummary,
   SummarySpan,
 } from '../../models/appointmentSummary';
+import { t } from '@shared/i18n/i18n';
 
 /** Free, like every safeguard: nobody pays to show their care team their log. */
 export function AppointmentSummary() {
@@ -36,10 +37,13 @@ export function AppointmentSummary() {
         span,
         dayKey(),
       );
-      await Share.share({ title: 'Tern summary', message: text });
+      await Share.share({
+        title: t('settings.appointmentSummary.ternSummary'),
+        message: text,
+      });
     } catch (e) {
       console.warn('Could not share a summary', e);
-      toast.show("Couldn't make the summary — please try again.");
+      toast.show(t('settings.appointmentSummary.couldntMakeTheSummary'));
     } finally {
       setBusy(false);
     }
@@ -48,14 +52,13 @@ export function AppointmentSummary() {
   const choose = () => {
     if (busy) return;
     confirm({
-      title: 'Share a summary',
-      message:
-        'A plain summary of your meals and how they sat, with weight, mood and movement if you track them. It follows your display settings, and leaves out notes you wrote. You choose who it goes to.',
-      action: 'Last 4 weeks',
+      title: t('settings.appointmentSummary.shareASummary'),
+      message: t('settings.appointmentSummary.aPlainSummaryOf'),
+      action: t('settings.appointmentSummary.last4Weeks'),
       destructive: false,
-      cancel: 'Not now',
+      cancel: t('shared.action.notNow'),
       also: {
-        text: 'Last 2 weeks',
+        text: t('settings.appointmentSummary.last2Weeks'),
         onPress: () => share(SummarySpan.TwoWeeks),
       },
       onConfirm: () => share(SummarySpan.FourWeeks),
@@ -66,15 +69,13 @@ export function AppointmentSummary() {
     <>
       <Group>
         <Row
-          title='Share a summary'
-          sub='For a dietitian, therapist or doctor'
+          title={t('settings.appointmentSummary.shareASummary')}
+          sub={t('settings.appointmentSummary.forADietitianTherapist')}
           chevron
           onPress={choose}
         />
       </Group>
-      <FootNote>
-        Made on this phone and sent only where you choose. Nothing is uploaded.
-      </FootNote>
+      <FootNote>{t('settings.appointmentSummary.madeOnThisPhone')}</FootNote>
     </>
   );
 }

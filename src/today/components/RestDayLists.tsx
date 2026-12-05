@@ -8,6 +8,7 @@ import { IntakeBars } from '@shared/components/IntakeBars/IntakeBars';
 import { useFood } from '@/domain/food/FoodContext';
 import { DoneList } from './DoneList/DoneList';
 import { DayNoteCard } from './DayNoteCard/DayNoteCard';
+import { t } from '@shared/i18n/i18n';
 
 /** "Log something" brings back the usual lists (not while the tern is flying off). */
 export function RestDayLists({
@@ -30,7 +31,9 @@ export function RestDayLists({
           style={s.anyway}
           accessibilityRole='button'
         >
-          <Text style={s.anywayText}>Log something</Text>
+          <Text style={s.anywayText}>
+            {t('today.restDayLists.logSomething')}
+          </Text>
         </Pressable>
       ) : null}
       <DoneList quietWhenEmpty />

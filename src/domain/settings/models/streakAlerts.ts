@@ -1,5 +1,6 @@
 import { addDays, dayKey, parseDayKey } from '@shared/utils/date';
 import { dayNumber, variantFor, type ReminderText } from './mealMessages';
+import { t } from '@shared/i18n/i18n';
 
 /** When streak notifications fire, and the ids they're scheduled under. */
 export class StreakAlerts {
@@ -32,14 +33,10 @@ export type PlannedStreakAlert = ReminderText & { id: string; at: Date };
 
 /** "Reaching your goal, or taking a rest day, keeps it going." */
 function keepsItGoing(input: StreakAlertInput): string {
-  const goal = input.movement
-    ? 'Reaching your step or movement goal'
-    : 'Reaching your step goal';
-  if (input.restCovers)
-    return `${goal} adds a day. If not, a rest day holds it.`;
-  if ((input.restLeft ?? 0) > 0)
-    return `${goal}, or taking a rest day, keeps it going.`;
-  return `${goal} keeps it going.`;
+  const how = input.movement ? 'StepsOrMovement' : 'Steps';
+  if (input.restCovers) return t(`domain.streakAlerts.restCovers${how}`);
+  if ((input.restLeft ?? 0) > 0) return t(`domain.streakAlerts.restLeft${how}`);
+  return t(`domain.streakAlerts.keepsItGoing${how}`);
 }
 
 /** Neutral: where the streak stands and what keeps it, never what would be lost. */
@@ -48,32 +45,32 @@ const evening = (input: StreakAlertInput): ReminderText[] => {
   const keep = keepsItGoing(input);
   const freezeLine =
     !input.restCovers && input.freezes > 0
-      ? ' A streak freeze has your back if not.'
+      ? t('domain.streakAlerts.aStreakFreezeHas')
       : '';
   return [
     {
-      title: 'Today so far',
-      body: `You’re ${n} days in. ${keep}${freezeLine}`,
+      title: t('domain.streakAlerts.todaySoFar'),
+      body: t('domain.streakAlerts.youreDaysIn', { n, keep, freezeLine }),
     },
     {
-      title: 'Your streak',
-      body: `${n} days and counting. ${keep}${freezeLine}`,
+      title: t('domain.streakAlerts.yourStreak'),
+      body: t('domain.streakAlerts.daysAndCounting', { n, keep, freezeLine }),
     },
     {
-      title: 'This evening',
-      body: `Your ${n}-day streak is waiting on today's goal.${freezeLine}`,
+      title: t('domain.streakAlerts.thisEvening'),
+      body: t('domain.streakAlerts.yourDayStreakIs', { n, freezeLine }),
     },
   ];
 };
 
 const frozen = (n: number): ReminderText[] => [
   {
-    title: 'Freeze used',
-    body: `A streak freeze covered yesterday, so your ${n}-day streak still stands.`,
+    title: t('domain.streakAlerts.freezeUsed'),
+    body: t('domain.streakAlerts.aStreakFreezeCovered', { n }),
   },
   {
-    title: 'Streak protected',
-    body: `Yesterday was covered by a freeze and your ${n} days still stand.`,
+    title: t('domain.streakAlerts.streakProtected'),
+    body: t('domain.streakAlerts.yesterdayWasCoveredBy', { n }),
   },
 ];
 
