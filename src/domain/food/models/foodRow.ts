@@ -1,5 +1,6 @@
 import type { SqlValue } from '@shared/backend/localDb';
 import type { FoodEntry, Meal, NewFoodEntry, Tier } from './foodEntry';
+import { brandName } from './foodName';
 import { MeasureShape, parseMeasure } from './measure';
 
 /** A `food_entries` row, as synced with the account. */
@@ -30,7 +31,8 @@ export function rowToFood(row: FoodRow): FoodEntry {
   return {
     id: row.id,
     name: row.name,
-    brand: row.brand ?? undefined,
+    // Earlier versions saved some brands as tags.
+    brand: row.brand ? brandName(row.brand) : undefined,
     meal: row.meal,
     servings: Number(row.servings),
     servingLabel: row.serving_label,

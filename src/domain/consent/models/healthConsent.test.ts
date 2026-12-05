@@ -37,6 +37,15 @@ describe('hasCurrentConsent', () => {
     ).toBe(true);
   });
 
+  it('accepts a newer version, agreed to on a phone already updated', () => {
+    expect(
+      hasCurrentConsent({
+        policyVersion: '2099-01',
+        consentedAt: '2099-01-01T00:00:00Z',
+      }),
+    ).toBe(true);
+  });
+
   it('asks again for an older version or none', () => {
     expect(
       hasCurrentConsent({

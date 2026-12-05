@@ -6,6 +6,7 @@ import {
   type NewFoodEntry,
   type Tier,
 } from '../../food/models/foodEntry';
+import { brandName } from '../../food/models/foodName';
 import { Servings } from '../../food/models/servings';
 import {
   amountOf,
@@ -212,6 +213,8 @@ export function readItems(raw: unknown): SavedMealItem[] {
   if (!Array.isArray(raw)) return [];
   return raw.flatMap((r) => {
     const item = ItemShape.read(r) as SavedMealItem | null;
-    return item ? [{ ...item, measure: parseMeasure(item.measure) }] : [];
+    if (!item) return [];
+    const brand = item.brand ? brandName(item.brand) : item.brand;
+    return [{ ...item, brand, measure: parseMeasure(item.measure) }];
   });
 }

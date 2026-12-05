@@ -1,5 +1,11 @@
 import type { SearchResult } from '../sources/searchResult';
-import { allWordsPrefix, normalizeText, wordsOf } from './foodQuery';
+import {
+  allWordsPrefix,
+  keyWords,
+  normalizeText,
+  withoutFillers,
+  wordsOf,
+} from './foodQuery';
 import { FoodSource } from './foodSource';
 import { isTypedUnit } from './measure';
 
@@ -9,6 +15,8 @@ export type RankedFood = SearchResult & { from: FoodSource; score: number };
 /** How results are scored and merged. */
 export class FoodRanking {
   static readonly EXACT = 1000;
+  /** "Scrambled eggs" for "Egg" · "scrambled": near exact, so packaged namesakes don't bury it. */
+  static readonly NAME_AND_DETAIL = 900;
   static readonly NAME_PREFIX = 800;
   static readonly NAME_WORDS = 600;
   static readonly WITH_DETAIL = 400;
@@ -39,13 +47,21 @@ const DISH_WORDS = new Set([
   'sauce',
 ]);
 
+/** As typed, for "starts with": singular words would make "eggs" start "Eggplant". */
+const phraseOf = (text: string) =>
+  withoutFillers(normalizeText(text).split(' ')).join(' ');
+
+/** "Mac & Cheese" and "mac and cheese", or "Egg" and "eggs", are the same name. */
+const sameName = (a: string, b: string) =>
+  keyWords(a).join(' ') === keyWords(b).join(' ');
+
 /** Every word of the query starts a word of the food's name, detail, brand or aliases. */
 export function matchesQuery(
   r: SearchResult,
   query: string,
   aliases: string[] = [],
 ): boolean {
-  const q = wordsOf(query);
+  const q = keyWords(query);
   if (!q.length) return true;
   return allWordsPrefix(q, [
     ...wordsOf(r.name),
@@ -62,19 +78,30 @@ export function scoreResult(
   from: FoodSource,
   aliases: string[] = [],
 ): number {
-  const q = wordsOf(query);
+  const q = keyWords(query);
   if (!q.length) return 0;
-  const nq = normalizeText(query);
-  const name = normalizeText(r.name);
+  const typed = wordsOf(query.replace(/&/g, ' and '));
   const nameWords = wordsOf(r.name);
   const detailWords = wordsOf(r.detail ?? '');
   const brandWords = wordsOf(r.brand ?? '');
   const aliasWords = aliases.flatMap(wordsOf);
 
   let score: number;
-  if (name === nq || aliases.some((a) => normalizeText(a) === nq))
+  if ([r.name, ...aliases].some((n) => sameName(n, query)))
     score = FoodRanking.EXACT;
-  else if (name.startsWith(nq)) score = FoodRanking.NAME_PREFIX;
+  else if (
+    // The detail has to add a word: "Chocolate milk" isn't "milk chocolate".
+    q.some((w) => !nameWords.includes(w)) &&
+    // Whole words, so "chicken br" isn't "Chicken" · "broth" before "Chicken breast".
+    keyWords(r.name).every((n) => q.includes(n)) &&
+    q.every((w) => nameWords.includes(w) || detailWords.includes(w))
+  )
+    // "Milk chocolate" is more likely the bar than "Milk" · "chocolate".
+    score = q.join(' ').startsWith(keyWords(r.name).join(' '))
+      ? FoodRanking.NAME_PREFIX
+      : FoodRanking.NAME_AND_DETAIL;
+  else if (phraseOf(r.name).startsWith(phraseOf(query)))
+    score = FoodRanking.NAME_PREFIX;
   else if (allWordsPrefix(q, nameWords))
     score = FoodRanking.NAME_WORDS + (nameWords[0]?.startsWith(q[0]) ? 50 : 0);
   else if (allWordsPrefix(q, [...nameWords, ...detailWords, ...aliasWords]))
@@ -97,13 +124,18 @@ export function scoreResult(
 
   score -= Math.min(nameWords.length, 8) * 10;
   // Someone typing "white rice" wants the rice, not a dish made with it.
-  if (nameWords.some((w) => DISH_WORDS.has(w) && !q.includes(w)))
+  if (nameWords.some((w) => DISH_WORDS.has(w) && !typed.includes(w)))
     score -= FoodRanking.DISH_PENALTY;
   score += FoodRanking.SOURCE_BONUS[from];
   if (r.rank !== undefined) score += Math.max(0, 100 - r.rank / 30);
   if (r.tier !== null) score += 10;
   if (from === FoodSource.Off) {
-    if (q.some((w) => brandWords.some((b) => b.startsWith(w)))) score += 80;
+    // A half-typed brand counts unless it's in the name: "eggs" doesn't name Eggland's Best.
+    const last = q[q.length - 1];
+    const typingBrand =
+      brandWords.some((b) => b.startsWith(last)) &&
+      !nameWords.some((n) => n.startsWith(last));
+    if (typingBrand || q.some((w) => brandWords.includes(w))) score += 80;
     if (r.calories > 0 && r.protein === 0 && r.carbs === 0 && r.fat === 0)
       score -= 150;
     if (!r.brand) score -= 40;

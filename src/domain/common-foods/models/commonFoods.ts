@@ -1,6 +1,6 @@
 import type { Portion, SearchResult } from '../../food/sources/searchResult';
 import type { Tier } from '../../food/models/foodEntry';
-import { allWordsPrefix, wordsOf } from '../../food/models/foodQuery';
+import { allWordsPrefix, keyWords, wordsOf } from '../../food/models/foodQuery';
 import { scoreResult } from '../../food/models/foodRanking';
 import { FoodSource } from '../../food/models/foodSource';
 
@@ -80,7 +80,7 @@ export function searchCommonFoods(
   query: string,
   limit = 25,
 ): SearchResult[] {
-  const q = wordsOf(query);
+  const q = keyWords(query);
   if (!q.length) return [];
   return index.entries
     .filter((e) => allWordsPrefix(q, e.words))

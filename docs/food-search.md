@@ -33,13 +33,15 @@ npx tsx scripts/buildCommonFoods.ts --fndds <surveyDownload.json> --foundation <
 SUPABASE_URL=... SUPABASE_SECRET_KEY=... npx tsx scripts/publishCommonFoods.ts
 ```
 
-The list lives in `tern.common_foods`, readable by signed-in users
-(`20261007000000_common_foods.sql`). `tern.common_foods_meta` holds a version: a hash of the
+The list ships in the app ([`commonFoods.json`](../src/domain/common-foods/commonFoods.json)), which is
+what people without an account search, offline. After a rebuild, set `BUNDLED_VERSION` (a test
+checks it). It's also in `tern.common_foods`, readable by signed-in users, so accounts get a new
+list without an app update (`20261007000000_common_foods.sql`). `tern.common_foods_meta` holds a version: a hash of the
 list.
 
 [`CommonFoodsProvider`](../src/domain/common-foods/CommonFoodsContext.tsx) uses the copy saved on the phone
 straight away, asks for the version, and downloads only when it changed. It never holds the
-app back. Until the first download, search has no common foods. Local mode uses a small seed
+app back. With no Supabase keys, the app uses a small seed
 ([`commonFoods.seed.ts`](../src/domain/common-foods/commonFoods.seed.ts)).
 
 ## Open Food Facts
@@ -72,8 +74,9 @@ packaged products come from Open Food Facts.
 
 One list: [`rankFoods`](../src/domain/food/models/foodRanking.ts) scores every row.
 
-- Name matches come first: exact, then the name starting with the query, then word matches,
-  then detail-only matches.
+- Name matches come first: exact, then a name plus its detail ("scrambled eggs" for "Egg" ·
+  "scrambled"), then the name starting with the query, then word matches, then detail-only matches.
+- "And", "with" and similar words, and apostrophes, don't decide a match.
 - Shorter, more common names and your own foods rank higher.
 - Packaged rows sink when their macros are missing, and rise when the query names their brand.
 - Repeats are removed.

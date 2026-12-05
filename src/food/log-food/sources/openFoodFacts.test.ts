@@ -139,6 +139,14 @@ describe('productToResult', () => {
     ).toBeUndefined();
   });
 
+  it('reads a brand sent as a tag', () => {
+    const brand = (b: string) =>
+      productToResult({ ...rolledOats, brands: [b] })?.brand;
+    expect(brand('xx:trader-joe-s')).toBe("Trader Joe's");
+    expect(brand('xx:General Mills')).toBe('General Mills');
+    expect(brand('xx:chobani')).toBe('Chobani');
+  });
+
   it('falls back to kilojoules when kcal is missing', () => {
     const r = productToResult({
       product_name: 'Thing',

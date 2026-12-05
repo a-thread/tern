@@ -1,3 +1,4 @@
+import { Contact } from '@shared/models/contact';
 import { round1, toFiniteNumber } from '@shared/utils/number';
 import type { Tier } from '@/domain/food/models/foodEntry';
 import { servingPortion } from '@/domain/food/models/servingText';
@@ -5,7 +6,7 @@ import { isVolumeAmount } from '@/domain/food/models/volume';
 import { FoodApiError, getJson } from '@/domain/food/sources/http';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { FoodSource } from '@/domain/food/models/foodSource';
-import { cleanFoodName } from '@/domain/food/models/foodName';
+import { brandName, cleanFoodName } from '@/domain/food/models/foodName';
 import {
   isFoodApiLogOn,
   logFoodApi,
@@ -17,7 +18,7 @@ const SEARCH_URL = 'https://search.openfoodfacts.org/search';
 const PRODUCT_URL = 'https://world.openfoodfacts.org/api/v2/product';
 const FIELDS =
   'code,product_name,brands,quantity,serving_size,serving_quantity,nutriments,nova_group';
-const USER_AGENT = 'Tern/0.1 (aiden.threadgoode@gmail.com)';
+const USER_AGENT = `Tern/0.1 (${Contact.EMAIL})`;
 const PAGE_SIZE = 25;
 // Search is a typing aid: past this, the rest of the list is more useful than waiting.
 const SEARCH_TIMEOUT_MS = 6000;
@@ -37,7 +38,7 @@ export type OffProduct = {
 function firstBrand(brands: OffProduct['brands']): string | undefined {
   const first = Array.isArray(brands) ? brands[0] : brands?.split(',')[0];
   const trimmed = first?.trim();
-  return trimmed ? trimmed : undefined;
+  return trimmed ? brandName(trimmed) : undefined;
 }
 
 /** Null without a name or calories. Per 100 g; a declared gram serving becomes a portion. */

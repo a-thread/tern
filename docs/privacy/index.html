@@ -58,12 +58,14 @@
         </li>
         <li>
           your food log (what you log, the meal, and its nutrition values), any
-          meals you mark as &ldquo;nothing today&rdquo;, and the meals you save
-          (named groups of foods),
+          meals you mark as &ldquo;nothing today&rdquo;, the meals you save
+          (named groups of foods), and the foods you add for a barcode (the
+          barcode number and what you entered),
         </li>
         <li>
           if you track weight: your weigh-ins (stored in pounds, shown in pounds
-          or kilograms as you choose), and a goal weight if you set one,
+          or kilograms as you choose), days you mark as not weighing in, and a
+          goal weight if you set one,
         </li>
         <li>
           your waypoints, rest days and settings (goals, units, reminder times),
@@ -86,10 +88,19 @@
           (each a score from 1 to 5), and a short note if you write one,
         </li>
         <li>
-          if you track movement: the activities you log (the kind, minutes, how
-          hard it felt, and a distance if you give one),
+          if you track movement: the activities you log (the kind, minutes or
+          steps you enter by hand, how hard it felt, and a distance if you give
+          one),
         </li>
-        <li>a note on a day, if you write one.</li>
+        <li>a note on a day, if you write one,</li>
+        <li>
+          with an account: whether it has Tern Plus, and when you agreed to keep
+          your log on Tern's server,
+        </li>
+        <li>
+          if you join a <a href="#ternaries">ternary</a>: your name and choices
+          there, what you send, and anyone you block or anything you report.
+        </li>
       </ul>
 
       <h2>Where it's kept</h2>
@@ -97,7 +108,7 @@
         <strong>Without an account</strong>, everything stays on your phone, in
         Tern's own storage. Your phone encrypts it, and it's included in your
         phone's backup (Google on Android, iCloud on iPhone) if you have backups
-        on. Nothing is sent to Purlieus.
+        on. None of it is sent to Purlieus.
       </p>
       <p>
         <strong>With Tern Plus</strong>, an account keeps your log on every
@@ -139,9 +150,20 @@
           scan (see <a href="#food">Food information</a>).
         </li>
         <li>
-          <strong>Resend</strong> sends Tern's emails. It receives your email
-          address and first name for sign-in emails, and anything you report in
-          a ternary, which is sent to Purlieus. It doesn't receive your log.
+          <strong>Resend</strong> sends Tern's emails. For account emails, such
+          as confirming your address or resetting your password, it receives
+          your email address, your first name and the email itself. It also
+          emails us the reports made in a ternary: who reported, the name or
+          meal they reported (with its foods), who it belongs to, and the
+          ternary's name.
+        </li>
+        <li>
+          <strong>Expo</strong> provides app updates. When Tern opens, with or
+          without an account, it asks Expo whether there's a newer version. Expo
+          receives your IP address, whether the phone is Android or iPhone,
+          which version of Tern it has, a random ID for that install and, if
+          Tern failed to start last time, the error. It doesn't receive your log
+          or your account.
         </li>
       </ul>
 

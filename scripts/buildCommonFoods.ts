@@ -9,7 +9,7 @@
  *     --fndds path/to/surveyDownload.json \
  *     --foundation path/to/foundationDownload.json \
  *     --sr path/to/srLegacyDownload.json \
- *     [--out build/commonFoods.json] [--limit 3000]
+ *     [--out src/domain/common-foods/commonFoods.json] [--limit 3000]
  *
  * Hand corrections live in scripts/commonFoods/overrides.json. Check the
  * output (and the overrides it couldn't match), then publish it with
@@ -58,7 +58,7 @@ const overrides = JSON.parse(
 const candidates = [...load('fndds'), ...load('foundation'), ...load('sr')];
 const { foods, unmatched } = selectCommonFoods(candidates, overrides, Number(arg('limit') ?? 3000));
 
-const out = arg('out') ?? 'build/commonFoods.json';
+const out = arg('out') ?? 'src/domain/common-foods/commonFoods.json';
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(foods));
 
