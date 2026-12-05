@@ -1,5 +1,29 @@
 /** Sign-in, accounts and Tern Plus. */
 export const auth = {
+  healthConsent: {
+    saving: 'Saving…',
+    who: 'Who:',
+    purlieusLlcTheMaine:
+      'Purlieus LLC, the Maine company that makes Tern, is responsible for your data.',
+    what: 'What:',
+    foodWeighInsWater:
+      'food, weigh-ins, water, movement, medication, mood and stress, after-meal check-ins, and notes.',
+    where: 'Where:',
+    ternsServerSupabaseEncrypted:
+      'Tern’s server (Supabase), encrypted. Other accounts can’t see it.',
+    why: 'Why:',
+    onlyToSyncYour: 'only to sync your log. Never sold, never used for ads.',
+    changingYourMind: 'Changing your mind:',
+    anyTimeInSettings:
+      'any time, in Settings › Account and data. Your log moves back to this phone and is erased from the server.',
+    couldntReachTernsServer: "Couldn't reach Tern's server. Please try again.",
+    healthDataConsent: 'Health data consent',
+    ternPlusKeepsYour:
+      'Tern Plus keeps your log on every phone you sign in to. To do that, Tern stores your health data on its server, and needs your consent first.',
+    agreeAndSync: 'Agree and sync',
+    ifYouChooseNot:
+      'If you choose Not now, your log stays on this phone and nothing is uploaded. You can turn on sync later in Settings › Account and data.',
+  },
   authFlow: {
     checkYourEmailTo: 'Check your email to confirm your account.',
   },

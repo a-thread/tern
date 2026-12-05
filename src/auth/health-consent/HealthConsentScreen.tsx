@@ -10,28 +10,29 @@ import { LegalLinks } from '../components/LegalLinks/LegalLinks';
 import { SubmitButton } from '../components/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';
 import { SecondaryButton } from './components/SecondaryButton/SecondaryButton';
+import { t } from '@shared/i18n/i18n';
 
 // Every kind of health data Tern stores must be named here, or the consent doesn't cover it.
 const WHAT_IT_MEANS: Bullet[] = [
   {
-    lead: 'Who:',
-    text: 'Purlieus LLC, the Maine company that makes Tern, is responsible for your data.',
+    lead: t('auth.healthConsent.who'),
+    text: t('auth.healthConsent.purlieusLlcTheMaine'),
   },
   {
-    lead: 'What:',
-    text: 'food, weigh-ins, water, movement, medication, mood and stress, after-meal check-ins, and notes.',
+    lead: t('auth.healthConsent.what'),
+    text: t('auth.healthConsent.foodWeighInsWater'),
   },
   {
-    lead: 'Where:',
-    text: 'Tern’s server (Supabase), encrypted. Other accounts can’t see it.',
+    lead: t('auth.healthConsent.where'),
+    text: t('auth.healthConsent.ternsServerSupabaseEncrypted'),
   },
   {
-    lead: 'Why:',
-    text: 'only to sync your log. Never sold, never used for ads.',
+    lead: t('auth.healthConsent.why'),
+    text: t('auth.healthConsent.onlyToSyncYour'),
   },
   {
-    lead: 'Changing your mind:',
-    text: 'any time, in Settings › Account and data. Your log moves back to this phone and is erased from the server.',
+    lead: t('auth.healthConsent.changingYourMind'),
+    text: t('auth.healthConsent.anyTimeInSettings'),
   },
 ];
 
@@ -48,29 +49,30 @@ export default function HealthConsentScreen({
 }) {
   const s = useStyles();
   const { busy, error, run } = useSubmit(
-    "Couldn't reach Tern's server. Please try again.",
+    t('auth.healthConsent.couldntReachTernsServer'),
   );
 
   return (
     <AuthLayout
       showMark
-      title='Health data consent'
-      subtitle='Tern Plus keeps your log on every phone you sign in to. To do that, Tern stores your health data on its server, and needs your consent first.'
+      title={t('auth.healthConsent.healthDataConsent')}
+      subtitle={t('auth.healthConsent.ternPlusKeepsYour')}
     >
       <AuthBanner variant='error' message={error || null} />
       <BulletList items={WHAT_IT_MEANS} />
       <SubmitButton
-        label='Agree and sync'
-        busyLabel='Saving…'
+        label={t('auth.healthConsent.agreeAndSync')}
+        busyLabel={t('auth.healthConsent.saving')}
         busy={busy}
         disabled={false}
         onPress={() => run(onAgree)}
       />
-      <SecondaryButton label='Not now' disabled={busy} onPress={onDecline} />
-      <Text style={s.fine}>
-        If you choose Not now, your log stays on this phone and nothing is
-        uploaded. You can turn on sync later in Settings › Account and data.
-      </Text>
+      <SecondaryButton
+        label={t('shared.action.notNow')}
+        disabled={busy}
+        onPress={onDecline}
+      />
+      <Text style={s.fine}>{t('auth.healthConsent.ifYouChooseNot')}</Text>
       <LegalLinks />
     </AuthLayout>
   );

@@ -44,4 +44,28 @@ module.exports = [
       'react-hooks/use-memo': 'off',
     },
   },
+  {
+    // Words people read come from src/shared/i18n/en, so every screen can be translated.
+    files: ['src/**/*.tsx'],
+    ignores: ['**/*.test.tsx'],
+    rules: {
+      // Marks, and names that stay as they are in every language.
+      'react/jsx-no-literals': ['error', {
+        allowedStrings: ['·', '—', '–', '-', ':', '›', '×', '+', '%', '/', '•', '✓', '✕', 'i', '☀', '❄', '━', '┅', 'g', '−', 'TERN', '– Aiden'],
+      }],
+      'no-restricted-syntax': ['error', ...[
+        // A text prop written as a word: title='Done', or title={'Done'}.
+        ...[
+          '> Literal',
+          '> JSXExpressionContainer > Literal',
+          '> JSXExpressionContainer > TemplateLiteral > TemplateElement',
+        ].map(
+          (via) => `JSXAttribute[name.name=/^(title|subtitle|sub|label|placeholder|accessibilityLabel|accessibilityHint|leftLabel|rightLabel|backLabel|busyLabel|incrementLabel|decrementLabel|valueLabel|eyebrow|message|value)$/] ${via}[value=/[A-Za-z]{2}/][value!="Tern"], JSXAttribute[name.name=/^(title|subtitle|sub|label|placeholder|accessibilityLabel|accessibilityHint|leftLabel|rightLabel|backLabel|busyLabel|incrementLabel|decrementLabel|valueLabel|eyebrow|message|value)$/] ${via}[value.raw=/[A-Za-z]{2}/]`,
+        ),
+        // Words written inside {'…'} or a template as JSX text.
+        'JSXElement > JSXExpressionContainer > Literal[value=/[A-Za-z]{2}/]',
+        'JSXElement > JSXExpressionContainer > TemplateLiteral > TemplateElement[value.raw=/[A-Za-z]{2}/]',
+      ].map((selector) => ({ selector, message: "Read the words from src/shared/i18n/en with t('…')." }))],
+    },
+  },
 ];

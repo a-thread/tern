@@ -105,7 +105,9 @@ export function TipTile({
         >
           <Icon name='fish' size={fishSize} color={colors.sunDeep} />
         </Animated.View>
-        <Text style={typography.caption}>A {fish}</Text>
+        <Text style={typography.caption}>
+          {t('settings.tipTile.aFish', { fish })}
+        </Text>
         <Text style={typography.heading}>{price}</Text>
       </Animated.View>
     </Pressable>
