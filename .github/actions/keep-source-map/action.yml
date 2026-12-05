@@ -1,9 +1,7 @@
 name: Keep source map
 description: >-
-  Saves the Hermes source map of the bundle that ships, encrypted because this repository's
-  artifacts and release assets are public, as the artifact
-  `source-map-<platform>-<version>-<run>-<attempt>`. The publish job also attaches it to the GitHub
-  release. Never fails the release.
+  Uploads the shipped bundle's Hermes source map, encrypted since this repo is public, as the
+  artifact `source-map-<platform>-<version>-<run>-<attempt>`. Never fails the release.
 
 inputs:
   map:
