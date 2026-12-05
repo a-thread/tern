@@ -4,6 +4,7 @@ import {
   ENTITLEMENT,
   isWebhookAuthorized,
   plusFrom,
+  serverKey,
   stillCounts,
 } from './entitlement';
 
@@ -13,6 +14,22 @@ const OTHER = '0a1b2c3d-4e5f-4a6b-9c7d-8e9f0a1b2c3d';
 describe('the plus function', () => {
   it('names the same entitlement as the app', () => {
     expect(ENTITLEMENT).toBe(SubscriptionConfig.ENTITLEMENT);
+  });
+
+  describe('serverKey', () => {
+    it("uses the project's default secret key", () => {
+      expect(serverKey('{"default":"sb_secret_new","other":"x"}', 'legacy')).toBe('sb_secret_new');
+    });
+
+    it('falls back to the service-role key without secret keys', () => {
+      expect(serverKey(undefined, 'legacy')).toBe('legacy');
+      expect(serverKey('{}', 'legacy')).toBe('legacy');
+      expect(serverKey('not json', 'legacy')).toBe('legacy');
+    });
+
+    it('fails clearly with neither', () => {
+      expect(() => serverKey(undefined, undefined)).toThrow('No server key');
+    });
   });
 
   describe('accountsIn', () => {

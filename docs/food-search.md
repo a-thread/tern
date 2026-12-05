@@ -30,7 +30,7 @@ To update the list:
 
 ```
 npx tsx scripts/buildCommonFoods.ts --fndds <surveyDownload.json> --foundation <foundation.json> --sr <srLegacy.json>
-SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npx tsx scripts/publishCommonFoods.ts
+SUPABASE_URL=... SUPABASE_SECRET_KEY=... npx tsx scripts/publishCommonFoods.ts
 ```
 
 The list lives in `tern.common_foods`, readable by signed-in users

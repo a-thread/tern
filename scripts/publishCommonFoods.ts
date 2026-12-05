@@ -1,12 +1,13 @@
 /**
  * Publishes a built common-foods list to Supabase, so apps download it.
  *
- *   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... \
+ *   SUPABASE_URL=... SUPABASE_SECRET_KEY=... \
  *     npx tsx scripts/publishCommonFoods.ts [build/commonFoods.json]
  *
- * The service-role key bypasses row-level security; keep it in your own
- * environment, never in the app or the repo. The version is a hash of the
- * list, so publishing the same list again doesn't make apps re-download it.
+ * A secret key (or the legacy service-role key, as SUPABASE_SERVICE_ROLE_KEY) bypasses
+ * row-level security; keep it in your own environment, never in the app or the repo. The
+ * version is a hash of the list, so publishing the same list again doesn't make apps
+ * re-download it.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -18,8 +19,8 @@ const BATCH = 500;
 
 async function main() {
   const url = process.env.SUPABASE_URL ?? process.env.EXPO_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.');
+  const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error('Set SUPABASE_URL and SUPABASE_SECRET_KEY.');
 
   const file = process.argv[2] ?? 'build/commonFoods.json';
   const raw = readFileSync(file, 'utf8');
