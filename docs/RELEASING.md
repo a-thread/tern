@@ -17,6 +17,7 @@ What it relies on, if a key ever needs replacing:
   write. The release job tags with it, because the default `GITHUB_TOKEN` is refused (HTTP 403)
   when the release commit changes a file in `.github/workflows/`. Without it those releases
   upload but don't tag; tag them by hand. It expires, so renew it when GitHub emails.
+  `SOURCE_MAP_KEY` encrypts the source maps ([below](#looking-up-a-stack-position)).
 - EAS: the Android keystore (back it up with `npx eas-cli credentials`) and the environment
   variables `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`,
   `EXPO_PUBLIC_USDA_API_KEY`.
@@ -102,6 +103,22 @@ The version comes from the tag, through `APP_VERSION` in [app.config.ts](../app.
 
 What stays with you: promoting a build from internal testing to production in the Play Console,
 after trying it on a phone.
+
+## Looking up a stack position
+
+Each release keeps its source maps on the GitHub release, encrypted with `SOURCE_MAP_KEY` (keep
+every key you've used in your password manager). In Git Bash, with the report's version and platform:
+
+```bash
+gh release download v0.23.0 --pattern 'source-map-android-*'
+read -rsp 'SOURCE_MAP_KEY: ' SOURCE_MAP_KEY && export SOURCE_MAP_KEY
+openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -pass env:SOURCE_MAP_KEY \
+  -in source-map-android-0.23.0-*.gz.enc | gunzip > android.map
+npx metro-symbolicate android.map 1 12345   # the numbers after the bundle's name
+```
+
+If the line isn't in the reported function, the report came from a failed release that reused the
+version: get that run's map with `gh run download` (kept 90 days).
 
 ## Testers and Tern Plus
 

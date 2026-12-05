@@ -11,6 +11,9 @@ inputs:
   expo-token:
     description: EXPO_TOKEN, for the signing credentials and build number
     required: true
+  source-map-key:
+    description: SOURCE_MAP_KEY, which encrypts the saved source map
+    default: ''
   linux-runtime:
     description: The iOS runtime the version job worked out on Linux, to warn if this one differs
     default: ''
@@ -66,6 +69,8 @@ runs:
         if [ -n "$LINUX_RUNTIME" ] && [ "$runtime" != "$LINUX_RUNTIME" ]; then
           echo "::warning::iOS runtime is $runtime here but $LINUX_RUNTIME on Linux, so iOS releases can't ship as updates"
         fi
+        # React Native's Xcode script only writes a source map when this is set.
+        export SOURCEMAP_FILE="$RUNNER_TEMP/main.jsbundle.map"
         npx -y eas-cli@25.3.0 build --platform ios --profile production --local --non-interactive \
           --output "$RUNNER_TEMP/tern-ios.ipa"
         after="$(du -sm "$XCODE_CAS_PATH" | cut -f1)"
@@ -98,3 +103,9 @@ runs:
         path: ${{ runner.temp }}/runtime-ios.txt
         retention-days: 5
         if-no-files-found: error
+    - uses: ./.github/actions/keep-source-map
+      with:
+        map: ${{ runner.temp }}/main.jsbundle.map
+        platform: ios
+        app-version: ${{ inputs.app-version }}
+        key: ${{ inputs.source-map-key }}
