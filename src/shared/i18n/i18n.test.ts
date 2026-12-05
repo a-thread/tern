@@ -1,4 +1,9 @@
-import { t } from './i18n';
+import { Meal } from '@/domain/food/models/foodEntry';
+import { mealWord } from '@/domain/food/models/meals';
+import { clockTime, formatShortDate } from '@shared/utils/date';
+import { formatDecimal, formatNumber } from './formatNumber';
+import { Language, t } from './i18n';
+import { listText } from './listText';
 
 describe('t', () => {
   it('picks the plural for the count', () => {
@@ -10,5 +15,52 @@ describe('t', () => {
     expect(t('trends.water.valueADay', { amount: `Ben & Jerry's` })).toBe(
       `Ben & Jerry's a day`,
     );
+  });
+});
+
+describe('listText', () => {
+  it('joins every item with the word', () => {
+    expect(listText(['walk', 'swim', 'yoga'], 'and')).toBe(
+      'walk and swim and yoga',
+    );
+    expect(listText([1, 2], 'or')).toBe('1 or 2');
+  });
+
+  it('leaves one item alone', () => {
+    expect(listText(['walk'], 'and')).toBe('walk');
+  });
+});
+
+describe('numbers', () => {
+  it('groups thousands and keeps the decimals given', () => {
+    expect(formatNumber(8410)).toBe('8,410');
+    expect(formatDecimal('78.2')).toBe('78.2');
+    expect(formatDecimal(0)).toBe('0');
+  });
+});
+
+describe('clockTime', () => {
+  it('writes minutes since midnight on a 12-hour clock', () => {
+    expect(clockTime(5)).toBe('12:05 am');
+    expect(clockTime(12 * 60 + 30)).toBe('12:30 pm');
+    expect(clockTime(23 * 60 + 59)).toBe('11:59 pm');
+  });
+});
+
+describe('mealWord', () => {
+  it('says a meal the way a sentence does', () => {
+    expect(mealWord(Meal.Lunch)).toBe('lunch');
+    expect(mealWord(Meal.Snack)).toBe('snack');
+  });
+});
+
+describe('Language.change', () => {
+  it('tells listeners, so remembered dates are written again', async () => {
+    const heard = jest.fn();
+    Language.onChange(heard);
+    expect(formatShortDate('2026-08-02')).toBe('Aug 2');
+    await Language.change('en');
+    expect(heard).toHaveBeenCalled();
+    expect(formatShortDate('2026-08-02')).toBe('Aug 2');
   });
 });

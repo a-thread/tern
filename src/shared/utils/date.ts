@@ -1,4 +1,4 @@
-import { t } from '../i18n/i18n';
+import { Language, t } from '../i18n/i18n';
 
 /** Local calendar date as YYYY-MM-DD — the "day" a log entry or award belongs to. */
 export function dayKey(d: Date = new Date()): string {
@@ -58,7 +58,8 @@ const MONTHS = [
 ] as const;
 
 const looked = new Map<string, string>();
-/** The language is set at launch, so a date reads the same every time. */
+Language.onChange(() => looked.clear());
+/** A date reads the same every time until the language changes. */
 const once = (key: string, write: () => string) => {
   let text = looked.get(key);
   if (text === undefined) looked.set(key, (text = write()));

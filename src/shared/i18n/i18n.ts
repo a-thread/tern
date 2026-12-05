@@ -56,7 +56,7 @@ void i18n.init({
   interpolation: { escapeValue: false },
 });
 
-/** Text in the app's language: `t('trends.title')`. The language is set once, at launch. */
+/** Text in the app's language: `t('trends.title')`. */
 export const t = i18n.t;
 
 export class Language {
@@ -64,4 +64,13 @@ export class Language {
   static readonly NUMBER_LOCALE = 'en-US';
   /** Stands where a link or bold words go in a sentence: `t(key, { link: SLOT }).split(SLOT)`. */
   static readonly SLOT = '\u0000';
+
+  /** Switches the language; text remembered in the old one is told to go. */
+  static change(lng: string) {
+    return i18n.changeLanguage(lng);
+  }
+
+  static onChange(listener: () => void) {
+    i18n.on('languageChanged', listener);
+  }
 }

@@ -1,14 +1,13 @@
 # Translation
 
-Tern launches in English. Spanish, Portuguese and French come after the first release. This is
-the plan for getting there in small PRs, with English unchanged until a language ships.
+Tern launches in English, with every screen already reading its words from language files. Spanish,
+Portuguese and French come after the first release, each as a second set of files.
 
 ## Choices
 
 | Choice             | Decided                                                                       |
 | ------------------ | ----------------------------------------------------------------------------- |
 | Library            | `i18next`                                                                     |
-| First tab          | Trends: the smallest tab, with plurals, numbers and accessibility labels      |
 | Order of languages | Spanish, then Portuguese, then French                                         |
 | Regions            | Latin American Spanish, Brazilian Portuguese, one French for every country    |
 | How Tern speaks    | Informal: _tú_, _você_, _tu_                                                  |
@@ -130,11 +129,11 @@ keeps the nutrition, portions, ranking and NOVA types we already have.
 **Open Food Facts.** `lang:en` and `langs=en` follow the app's language. Trial searches returned
 good matches in all three languages, but accents matter:
 
-| Typed         | Products | Typed            | Products |
-| ------------- | -------- | ---------------- | -------- |
-| piña          | 2,091    | pina             | 27       |
-| pão de queijo | 169      | pao de queijo    | 21       |
-| œufs          | 3,364    | oeufs            | 6,292    |
+| Typed         | Products | Typed         | Products |
+| ------------- | -------- | ------------- | -------- |
+| piña          | 2,091    | pina          | 27       |
+| pão de queijo | 169      | pao de queijo | 21       |
+| œufs          | 3,364    | oeufs         | 6,292    |
 
 People often skip accents, so before sending a search, Tern restores them from the everyday foods
 list ("pina" → "piña") and writes "œ" as "oe". Portuguese has far fewer products than the others
