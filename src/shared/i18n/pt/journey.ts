@@ -33,7 +33,8 @@ export const journey: Messages<typeof en> = {
     yourTernary2: 'Seu bando',
     flyingToday: 'Voando hoje: {{names}}',
     yourSharedBird: 'Seu pássaro compartilhado',
-    fishForYou: 'Peixes para você: {{fish}}',
+    fishForYou_one: '{{count}} peixe para você',
+    fishForYou_other: '{{count}} peixes para você',
   },
   trailLink: {
     chooseYourTrailColor: 'Escolha a cor do seu rastro',
@@ -165,7 +166,8 @@ export const journey: Messages<typeof en> = {
     whatFriendsCanSee: 'O que os amigos podem ver',
     thatYouShowedUp: 'Que você marcou presença hoje',
     turnThatOn: 'ativar essa opção',
-    theFishPostcardsAnd: 'Os peixes, cartões-postais e refeições que você envia',
+    theFishPostcardsAnd:
+      'Os peixes, cartões-postais e refeições que você envia',
     whatFriendsNeverSee: 'O que os amigos nunca veem',
     whatYouEatOr: 'O que você come ou quanto pesa',
     howMuchYouWalk: 'Quanto você caminha ou se exercita',
@@ -184,8 +186,7 @@ export const journey: Messages<typeof en> = {
       'Quando seus amigos entrarem, você pode levar um peixe para eles aqui.',
     aFishWaitsIn:
       'O peixe espera no bico do trinta-réis da pessoa até ela abrir o Tern de novo. Hoje você ainda pode levar mais {{left}}.',
-    thatsAllTheFish:
-      'Os peixes de hoje acabaram. Amanhã você pode levar mais.',
+    thatsAllTheFish: 'Os peixes de hoje acabaram. Amanhã você pode levar mais.',
   },
   fishGift: {
     ternsBringEachOther:
@@ -199,8 +200,7 @@ export const journey: Messages<typeof en> = {
   },
   useBringFish: {
     youBroughtAFish: 'Você levou um peixe para {{name}}.',
-    couldntBringThatFish:
-      'Não deu para levar esse peixe agora. Tente de novo.',
+    couldntBringThatFish: 'Não deu para levar esse peixe agora. Tente de novo.',
   },
   fishBySender: {
     broughtYouAFish: '{{fromName}} trouxe um peixe para você',
@@ -271,15 +271,13 @@ export const journey: Messages<typeof en> = {
     getTernPlus: 'Assinar o Tern Plus',
   },
   joinTernary: {
-    noTernaryHasThat:
-      'Nenhum bando tem esse código. Confira com quem enviou.',
+    noTernaryHasThat: 'Nenhum bando tem esse código. Confira com quem enviou.',
     thatTernaryIsFull: 'Esse bando está cheio.',
     youreAlreadyInA: 'Você já está em um bando.',
     inviteCodesAreLetters:
       'Os códigos de convite têm {{inviteLength}} letras e números.',
     addYourName: 'Coloque seu nome.',
-    couldntReachTernJust:
-      'Não deu para falar com o Tern agora. Tente de novo.',
+    couldntReachTernJust: 'Não deu para falar com o Tern agora. Tente de novo.',
     joinATernary: 'Entrar em um bando',
     inviteCode: 'Código de convite',
     askWhoeverStartedThe: 'Peça o código para quem criou o bando.',
@@ -373,8 +371,7 @@ export const journey: Messages<typeof en> = {
     recipeSwap: 'Troca de receitas',
     youShared: 'Você compartilhou {{name}}.',
     couldntShareThatJust: 'Não deu para compartilhar agora. Tente de novo.',
-    opensAtYourShared:
-      'Abre na primeira parada do seu pássaro compartilhado.',
+    opensAtYourShared: 'Abre na primeira parada do seu pássaro compartilhado.',
     sharedHere: 'Compartilhadas aqui',
     yourSavedMeals: 'Suas refeições salvas',
     allSharedHere: 'Todas compartilhadas aqui',
@@ -386,12 +383,10 @@ export const journey: Messages<typeof en> = {
     friendsRecipesAreHidden: 'As receitas dos amigos estão ocultas.',
   },
   leaveRow: {
-    deletesTheTernarySince:
-      'Apaga o bando, já que você é a única pessoa nele',
+    deletesTheTernarySince: 'Apaga o bando, já que você é a única pessoa nele',
     leaveAndDelete: 'Sair e apagar {{name}}',
     leave: 'Sair de {{name}}',
-    youreTheOnlyOne:
-      'Só tem você nele. Você mantém seus pontos de rota.',
+    youreTheOnlyOne: 'Só tem você nele. Você mantém seus pontos de rota.',
     youKeepEveryWaypoint: 'Você mantém todos os pontos de rota que ganhou',
   },
   ternarySettings: {
@@ -424,7 +419,8 @@ export const journey: Messages<typeof en> = {
     yourBird: 'Seu pássaro',
     whatYouShare: 'O que você compartilha',
     shareThatImResting: 'Mostrar que estou descansando',
-    otherwiseARestDay: 'Se estiver desligado, um dia de descanso aparece só como “Aqui”',
+    otherwiseARestDay:
+      'Se estiver desligado, um dia de descanso aparece só como “Aqui”',
     flyPrivately: 'Voar em modo privado',
     friendsNeverSeeYou:
       'Seus amigos nunca veem você no mapa nem em Voando hoje. Seus dias continuam levando o pássaro compartilhado',
@@ -445,8 +441,7 @@ export const journey: Messages<typeof en> = {
   startTernary: {
     giveYourTernaryA: 'Dê um nome ao seu bando.',
     addYourName: 'Coloque seu nome.',
-    couldntReachTernJust:
-      'Não deu para falar com o Tern agora. Tente de novo.',
+    couldntReachTernJust: 'Não deu para falar com o Tern agora. Tente de novo.',
     startATernary: 'Criar um bando',
     ternaryName: 'Nome do bando',
     migration: 'Migração',
@@ -489,7 +484,8 @@ export const journey: Messages<typeof en> = {
   },
   waypoints: {
     waypointsSoFar: 'Pontos de rota até aqui',
-    dayStreak: '☀ Dias seguidos: {{streak}}',
+    dayStreak_one: '☀ Sequência de {{count}} dia',
+    dayStreak_other: '☀ Sequência de {{count}} dias',
     everyStepCounts: 'Cada passo conta',
     today: 'Hoje · ',
     stillOpenToday: 'Ainda dá tempo hoje',

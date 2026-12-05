@@ -8,7 +8,6 @@ export const navigation: Messages<typeof en> = {
     trends: 'Tendências',
     journey: 'Jornada',
     journeyAFishIs: 'Jornada, tem um peixe esperando por você',
-    journeyFishAreWaiting:
-      'Jornada, tem {{waiting}} peixes esperando por você',
+    journeyFishAreWaiting: 'Jornada, tem {{waiting}} peixes esperando por você',
   },
 };

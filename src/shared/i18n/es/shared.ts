@@ -177,8 +177,10 @@ export const shared: Messages<typeof en> = {
     isConnected: 'Ya hay conexión con {{healthApp}}.',
     isConnectedAllowTern:
       'Ya hay conexión con {{healthApp}}. Permite que Tern lea los entrenamientos de {{healthApp}} para contarlos.',
-    isntAvailableOnThis: '{{healthApp}} no está disponible en este dispositivo.',
-    ternStillNeedsPermission: 'Tern todavía necesita permiso para leer tus pasos.',
+    isntAvailableOnThis:
+      '{{healthApp}} no está disponible en este dispositivo.',
+    ternStillNeedsPermission:
+      'Tern todavía necesita permiso para leer tus pasos.',
     couldntConnectPleaseTry:
       'No se pudo conectar con {{healthApp}} — inténtalo de nuevo.',
   },

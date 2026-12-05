@@ -54,7 +54,8 @@ export const trends: Messages<typeof en> = {
     valueADay: '{{steps}} passos por dia',
     readingOff:
       'A leitura de passos está desligada. Ative em Ajustes → Dados de saúde para ver isto.',
-    connect: 'Conecte os dados de passos em Ajustes → Dados de saúde para ver isto.',
+    connect:
+      'Conecte os dados de passos em Ajustes → Dados de saúde para ver isto.',
     unavailable: 'Não dá para ler os passos neste celular.',
     goalDays: 'dias de meta',
     restDays: 'dias de descanso',

@@ -13,7 +13,7 @@ export const today: Messages<typeof en> = {
     nothingLoggedThisDay: 'Nada registrado neste dia.',
     todaySoFar: 'Hoje até agora',
     mealsLogged: 'Refeições registradas',
-    cal: ' · {{calories}} cal',
+    cal: ' · {{calories}} kcal',
     weighedIn: 'Pesagem feita',
     skippedWeighIn: 'Pesagem pulada',
     moodCheckIn: 'Registro de humor',
@@ -79,7 +79,8 @@ export const today: Messages<typeof en> = {
   },
   stepsHero: {
     yesterday: 'Ontem',
-    dayStreak: 'Sequência de {{streak}} dias',
+    dayStreak_one: 'Sequência de {{count}} dia',
+    dayStreak_other: 'Sequência de {{count}} dias',
     explainsStreaksAndFreezes: 'Explica sequências e protetores',
     days_one: '☀ {{count}} dia',
     days_other: '☀ {{count}} dias',

@@ -31,7 +31,8 @@ export const journey = {
     yourTernary2: 'Your ternary',
     flyingToday: 'Flying today: {{names}}',
     yourSharedBird: 'Your shared bird',
-    fishForYou: '{{fish}} fish for you',
+    fishForYou_one: '{{count}} fish for you',
+    fishForYou_other: '{{count}} fish for you',
   },
   trailLink: {
     chooseYourTrailColor: 'Choose your trail color',
@@ -477,7 +478,8 @@ export const journey = {
   },
   waypoints: {
     waypointsSoFar: 'Waypoints so far',
-    dayStreak: '☀ {{streak}}-day streak',
+    dayStreak_one: '☀ {{count}}-day streak',
+    dayStreak_other: '☀ {{count}}-day streak',
     everyStepCounts: 'Every step counts',
     today: 'Today · ',
     stillOpenToday: 'Still open today',

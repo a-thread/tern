@@ -24,7 +24,7 @@ export const welcome: Messages<typeof en> = {
     adaptMyTarget: 'Adaptar mi objetivo',
     learnsHowMuchEnergy:
       'Aprende cuánta energía usas a partir de tu registro y la tendencia de tu peso',
-    aimingTo: 'Lo que buscas',
+    aimingTo: 'Quiero',
   },
   wizardStep: {
     skip: 'Omitir',

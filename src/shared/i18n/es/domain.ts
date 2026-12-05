@@ -146,7 +146,8 @@ export const domain: Messages<typeof en> = {
   movementContext: {
     couldntSaveThatMovement:
       'No se pudo guardar esa actividad — inténtalo de nuevo.',
-    couldntSaveThatChange: 'No se pudo guardar ese cambio — inténtalo de nuevo.',
+    couldntSaveThatChange:
+      'No se pudo guardar ese cambio — inténtalo de nuevo.',
     couldntRemoveThatPlease: 'No se pudo quitar — inténtalo de nuevo.',
   },
   mealDraft: {
@@ -212,7 +213,8 @@ export const domain: Messages<typeof en> = {
       '¿Ya comiste esta noche? Algo ahora te ayuda más tarde.',
     aGoodMomentFor2: 'Un buen momento para cenar, si aún no lo has hecho.',
     somethingToEatNow: 'Algo de comer ahora, para no irte a dormir con hambre.',
-    dinnerOrEvenA: 'La cena, o aunque sea un snack, antes de que se haga tarde.',
+    dinnerOrEvenA:
+      'La cena, o aunque sea un snack, antes de que se haga tarde.',
     evening: 'Noche',
     haveSomethingToEat: 'Algo de comer, mientras todavía hay tiempo.',
   },
@@ -341,7 +343,8 @@ export const domain: Messages<typeof en> = {
       'No se pudieron guardar tus puntos de ruta — inténtalo de nuevo.',
   },
   weightContext: {
-    couldntSaveThatChange: 'No se pudo guardar ese cambio — inténtalo de nuevo.',
+    couldntSaveThatChange:
+      'No se pudo guardar ese cambio — inténtalo de nuevo.',
     couldntSaveThatWeigh: 'No se pudo guardar ese pesaje — inténtalo de nuevo.',
   },
 };

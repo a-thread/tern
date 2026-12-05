@@ -82,7 +82,7 @@ export default function WaypointsScreen({ route }: Props) {
       )}
       <Text style={popup.label}>
         {streak > 0
-          ? t('journey.waypoints.dayStreak', { streak })
+          ? t('journey.waypoints.dayStreak', { count: streak })
           : t('journey.waypoints.everyStepCounts')}
       </Text>
 

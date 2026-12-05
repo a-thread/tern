@@ -197,7 +197,8 @@ export const domain: Messages<typeof en> = {
     thisEvening: 'Esta noite',
     anythingFromTonightYoud: 'Algo de hoje à noite que você queira lembrar?',
     supper: 'Janta',
-    hopeDinnerWasA: 'Tomara que o jantar tenha sido bom. Adicione quando quiser.',
+    hopeDinnerWasA:
+      'Tomara que o jantar tenha sido bom. Adicione quando quiser.',
     timeToEat: 'Hora de comer',
     aLittleSomethingNow: 'Um lanchinho agora, se você ainda não comeu.',
     haveYouHadA: 'Você já teve um tempinho para comer hoje?',
@@ -310,7 +311,8 @@ export const domain: Messages<typeof en> = {
     bringSomethingYouCould: 'Traga algo que você comeria toda semana',
   },
   waterContext: {
-    couldntSaveThatDrink: 'Não foi possível salvar essa bebida — tente de novo.',
+    couldntSaveThatDrink:
+      'Não foi possível salvar essa bebida — tente de novo.',
     couldntUndoThatPlease: 'Não foi possível desfazer — tente de novo.',
   },
   routes: {
@@ -344,6 +346,7 @@ export const domain: Messages<typeof en> = {
   weightContext: {
     couldntSaveThatChange:
       'Não foi possível salvar essa mudança — tente de novo.',
-    couldntSaveThatWeigh: 'Não foi possível salvar essa pesagem — tente de novo.',
+    couldntSaveThatWeigh:
+      'Não foi possível salvar essa pesagem — tente de novo.',
   },
 };

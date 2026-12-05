@@ -43,7 +43,8 @@ export const settings: Messages<typeof en> = {
   },
   supporterRow: {
     becomeASupporter: 'Hazte Supporter',
-    ternPlusEveryYear: 'Tern Plus cada año, con un color de estela para tu charrán',
+    ternPlusEveryYear:
+      'Tern Plus cada año, con un color de estela para tu charrán',
   },
   tipTile: {
     aFish: 'Un {{fish}}',
@@ -99,8 +100,7 @@ export const settings: Messages<typeof en> = {
   },
   eatReminderRows: {
     remindersToEat: 'Recordatorios para comer',
-    aGentleNudgeTo:
-      'Un recordatorio amable para comer, sin nada que registrar',
+    aGentleNudgeTo: 'Un recordatorio amable para comer, sin nada que registrar',
     midday: 'Mediodía',
     evening: 'Noche',
   },

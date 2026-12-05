@@ -93,8 +93,7 @@ export const auth: Messages<typeof en> = {
     ternKeptGoingWith: 'O Tern segue de pé, sem anúncios e sem vender nada',
     foundingPriceKeptWhile:
       'Preço de lançamento, mantido enquanto sua assinatura estiver ativa',
-    couldntReachPleaseTry:
-      'Não foi possível acessar {{store}}. Tente de novo.',
+    couldntReachPleaseTry: 'Não foi possível acessar {{store}}. Tente de novo.',
     noTernPlusPurchase:
       'Nenhuma compra do Tern Plus foi encontrada nesta conta {{store}}.',
     ternPlus: 'Tern Plus',
@@ -110,7 +109,8 @@ export const auth: Messages<typeof en> = {
   },
   resetPassword: {
     updating: 'Atualizando…',
-    unableToUpdatePassword: 'Não foi possível atualizar a senha. Tente de novo.',
+    unableToUpdatePassword:
+      'Não foi possível atualizar a senha. Tente de novo.',
     setNewPassword: 'Definir nova senha',
     chooseANewPassword: 'Escolha uma nova senha para sua conta.',
     newPassword: 'Nova senha',

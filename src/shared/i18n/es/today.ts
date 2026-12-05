@@ -78,7 +78,8 @@ export const today: Messages<typeof en> = {
   },
   stepsHero: {
     yesterday: 'Ayer',
-    dayStreak: 'Racha de {{streak}} días',
+    dayStreak_one: 'Racha de {{count}} día',
+    dayStreak_other: 'Racha de {{count}} días',
     explainsStreaksAndFreezes: 'Explica las rachas y los protectores',
     days_one: '☀ {{count}} día',
     days_other: '☀ {{count}} días',

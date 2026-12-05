@@ -33,7 +33,8 @@ export const journey: Messages<typeof en> = {
     yourTernary2: 'Tu terna',
     flyingToday: 'Hoy en vuelo: {{names}}',
     yourSharedBird: 'Tu ave compartida',
-    fishForYou: 'Peces para ti: {{fish}}',
+    fishForYou_one: '{{count}} pez para ti',
+    fishForYou_other: '{{count}} peces para ti',
   },
   trailLink: {
     chooseYourTrailColor: 'Elige el color de tu estela',
@@ -58,7 +59,8 @@ export const journey: Messages<typeof en> = {
       '{{waypoints}} puntos de ruta, ganados en {{count}} día',
     waypointsEarnedOnDays_other:
       '{{waypoints}} puntos de ruta, ganados en {{count}} días',
-    explainsWaypointsAndHow: 'Explica los puntos de ruta y cómo se cuentan los días',
+    explainsWaypointsAndHow:
+      'Explica los puntos de ruta y cómo se cuentan los días',
     waypointsEarnedOnDays2_one: 'puntos de ruta · ganados en {{count}} día',
     waypointsEarnedOnDays2_other: 'puntos de ruta · ganados en {{count}} días',
     nextMilestone: 'Próximo hito',
@@ -180,14 +182,15 @@ export const journey: Messages<typeof en> = {
   },
   bringFish: {
     bringSomeoneAFish: 'Llévale un pez a alguien',
-    onceFriendsJoinYou: 'Cuando tus amigos se unan, aquí podrás llevarles un pez.',
+    onceFriendsJoinYou:
+      'Cuando tus amigos se unan, aquí podrás llevarles un pez.',
     aFishWaitsIn:
       'El pez espera en el pico de su charrán hasta la próxima vez que abran Tern. Hoy puedes llevar {{left}} más.',
-    thatsAllTheFish:
-      'Eso es todo por hoy. Mañana puedes llevar más peces.',
+    thatsAllTheFish: 'Eso es todo por hoy. Mañana puedes llevar más peces.',
   },
   fishGift: {
-    ternsBringEachOther: 'Los charranes se llevan peces entre sí para mostrar cariño.',
+    ternsBringEachOther:
+      'Los charranes se llevan peces entre sí para mostrar cariño.',
   },
   friendTile: {
     bringAFish: 'Llevarle un pez a {{name}}',
@@ -276,7 +279,8 @@ export const journey: Messages<typeof en> = {
     inviteCodesAreLetters:
       'Los códigos de invitación tienen {{inviteLength}} letras y números.',
     addYourName: 'Agrega tu nombre.',
-    couldntReachTernJust: 'No se pudo conectar con Tern ahora. Inténtalo de nuevo.',
+    couldntReachTernJust:
+      'No se pudo conectar con Tern ahora. Inténtalo de nuevo.',
     joinATernary: 'Unirme a una terna',
     inviteCode: 'Código de invitación',
     askWhoeverStartedThe: 'Pídele el código a quien creó la terna.',
@@ -287,8 +291,7 @@ export const journey: Messages<typeof en> = {
     from: 'De {{fromName}}',
     greetingsFrom: 'Saludos desde',
     postcardYouSentGreetings: 'Postal que enviaste: saludos desde {{name}}',
-    postcardFromGreetingsFrom:
-      'Postal de {{fromName}}: saludos desde {{name}}',
+    postcardFromGreetingsFrom: 'Postal de {{fromName}}: saludos desde {{name}}',
     opensThePostcard: 'Abre la postal',
     tapToOpen: 'Toca para abrir',
   },
@@ -313,8 +316,7 @@ export const journey: Messages<typeof en> = {
     you: 'Tú',
     closeThePostcard: 'Cerrar la postal',
     postcardFromMessageSide: 'Postal de {{signed}}, lado del mensaje. {{note}}',
-    postcardFromGreetingsFrom:
-      'Postal de {{signed}}: saludos desde {{name}}',
+    postcardFromGreetingsFrom: 'Postal de {{signed}}: saludos desde {{name}}',
     turnsItToThe: 'La voltea al lado de la foto',
     turnsItOverTo: 'La voltea para leerla',
     youSentThis: 'Enviada por ti',
@@ -437,7 +439,8 @@ export const journey: Messages<typeof en> = {
   startTernary: {
     giveYourTernaryA: 'Ponle un nombre a tu terna.',
     addYourName: 'Agrega tu nombre.',
-    couldntReachTernJust: 'No se pudo conectar con Tern ahora. Inténtalo de nuevo.',
+    couldntReachTernJust:
+      'No se pudo conectar con Tern ahora. Inténtalo de nuevo.',
     startATernary: 'Crear una terna',
     ternaryName: 'Nombre de la terna',
     migration: 'Migración',
@@ -459,7 +462,8 @@ export const journey: Messages<typeof en> = {
     together: 'En grupo',
     recipeSwap: 'Intercambio de recetas',
     shareAMealYou: 'Comparte una comida que te encante · {{promptFor}}',
-    opensWhenYourShared: 'Se abre cuando tu ave compartida llegue a su primera parada',
+    opensWhenYourShared:
+      'Se abre cuando tu ave compartida llegue a su primera parada',
     postcards: 'Postales',
     fromTheStopsOn: 'De las paradas del viaje de cada quien',
     ternarySettings: 'Ajustes de la terna',
@@ -479,7 +483,8 @@ export const journey: Messages<typeof en> = {
   },
   waypoints: {
     waypointsSoFar: 'Puntos de ruta hasta ahora',
-    dayStreak: '☀ Racha: {{streak}}',
+    dayStreak_one: '☀ Racha de {{count}} día',
+    dayStreak_other: '☀ Racha de {{count}} días',
     everyStepCounts: 'Cada paso cuenta',
     today: 'Hoy · ',
     stillOpenToday: 'Aún disponible hoy',
@@ -494,7 +499,8 @@ export const journey: Messages<typeof en> = {
     howItWorks: 'Cómo funciona',
     youEarnWaypointsFor:
       'Ganas puntos de ruta por estar presente: registrar, moverte, descansar y alcanzar tus metas.',
-    aDayCountsOnce: 'Un día cuenta en cuanto ganas al menos un punto de ruta en él.',
+    aDayCountsOnce:
+      'Un día cuenta en cuanto ganas al menos un punto de ruta en él.',
     yourDayStreakCan:
       'Tu racha de {{streak}} días puede ser más larga. Cuenta cada día en que tu teléfono registró que alcanzaste tu meta, incluso días antes de Tern y días en que no lo abriste.',
     soFar: 'Hasta ahora',

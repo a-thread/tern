@@ -44,7 +44,8 @@ export const settings: Messages<typeof en> = {
   },
   supporterRow: {
     becomeASupporter: 'Seja Supporter',
-    ternPlusEveryYear: 'Tern Plus todo ano, com uma cor de rastro para o seu tern',
+    ternPlusEveryYear:
+      'Tern Plus todo ano, com uma cor de rastro para o seu tern',
   },
   tipTile: {
     aFish: '{{fish}}',
@@ -56,8 +57,7 @@ export const settings: Messages<typeof en> = {
     sandEel: 'galeota',
   },
   tipThanks: {
-    thankYouForThe:
-      'Obrigado pelo peixe ({{fish}}). Ele mantém o Tern voando.',
+    thankYouForThe: 'Obrigado pelo peixe ({{fish}}). Ele mantém o Tern voando.',
     thankYouYourTip:
       'Obrigado. Sua gorjeta será concluída assim que o pagamento for confirmado.',
   },
@@ -88,7 +88,8 @@ export const settings: Messages<typeof en> = {
   },
   restDaysRow: {
     restDays: 'Dias de descanso',
-    perWeekStreakProtected: '{{restDaysPerWeek}} por semana, sequência protegida',
+    perWeekStreakProtected:
+      '{{restDaysPerWeek}} por semana, sequência protegida',
     none: 'Nenhum',
   },
   stepGoalRow: {
@@ -170,8 +171,7 @@ export const settings: Messages<typeof en> = {
     movementDays: '  Dias com movimento registrado: {{logged}} de {{days}}',
     restDays: '  Dias de descanso tirados: {{rest}}',
     ternSummary: 'Resumo do Tern',
-    couldntMakeTheSummary:
-      'Não foi possível montar o resumo — tente de novo.',
+    couldntMakeTheSummary: 'Não foi possível montar o resumo — tente de novo.',
     shareASummary: 'Compartilhar um resumo',
     aPlainSummaryOf:
       'Um resumo simples das suas refeições e de como caíram, com peso, humor e movimento se você registra esses dados. Ele segue suas preferências de exibição e deixa de fora as notas que você escreveu. Você escolhe para quem enviar.',
@@ -235,7 +235,8 @@ export const settings: Messages<typeof en> = {
     thisErasesYourFood4:
       'Isso apaga deste celular seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. O Tern recomeça do zero.',
     delete: 'Apagar',
-    couldntDeleteYourData: 'Não foi possível apagar seus dados — tente de novo.',
+    couldntDeleteYourData:
+      'Não foi possível apagar seus dados — tente de novo.',
     couldntOpenCancelTern:
       'Não foi possível abrir {{storeName}} — cancele o Tern Plus na página de assinaturas.',
     deleteYourAccount: 'Excluir sua conta?',
@@ -328,8 +329,10 @@ export const settings: Messages<typeof en> = {
     food: 'Comida',
     friendsFood: 'Comida de amigos',
     hideFriendsFood: 'Esconder comida de amigos',
-    hidesTheRecipesFriends: 'Esconde as receitas que amigos compartilham num bando',
-    forWhenSeeingWhat: 'Para quando ver o que amigos comem não estiver ajudando.',
+    hidesTheRecipesFriends:
+      'Esconde as receitas que amigos compartilham num bando',
+    forWhenSeeingWhat:
+      'Para quando ver o que amigos comem não estiver ajudando.',
     processingLabels: 'Rótulos de processamento',
     showProcessingLevel: 'Mostrar nível de processamento',
     colorAndNovaNumber:
@@ -342,8 +345,7 @@ export const settings: Messages<typeof en> = {
     preview: 'Prévia',
     calories: 'Calorias',
     showCalorieCounts: 'Mostrar calorias',
-    hideIfYoudRather:
-      'Esconda se preferir registrar refeições sem números',
+    hideIfYoudRather: 'Esconda se preferir registrar refeições sem números',
     calorieTrackingIsOff:
       'O registro de calorias está desligado, então nenhum número de calorias aparece. Ligue em Ajustes → Comida → Metas de calorias e macros.',
     intakeBars: 'Barras de consumo',
@@ -537,8 +539,7 @@ export const settings: Messages<typeof en> = {
     restingCountsAsShowing2:
       'Descansar conta como marcar presença. Continua sendo dia de descanso mesmo se você atingir a meta de passos, e você ganha também os pontos de rota da meta.',
     showsInDriftwood: 'Aparece em tom de madeira',
-    distinctFromADay:
-      'Diferente de um dia abaixo da meta nos seus gráficos',
+    distinctFromADay: 'Diferente de um dia abaixo da meta nos seus gráficos',
     streakFreezes: 'Protetores de sequência',
     noFreezesRightNow: 'Nenhum protetor no momento',
     freezesReady_one: '{{count}} protetor pronto',

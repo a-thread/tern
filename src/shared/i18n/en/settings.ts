@@ -255,7 +255,7 @@ export const settings = {
     couldntLogOutPlease: "Couldn't log out — please try again.",
     notEverythingHasSynced: 'Not everything has synced',
     changesHaventReachedYour_one:
-      '{{count}} change hasn’t reached your account yet. They stay on this phone and sync when you log back in.',
+      '{{count}} change hasn’t reached your account yet. It stays on this phone and sync when you log back in.',
     changesHaventReachedYour_other:
       '{{count}} changes haven’t reached your account yet. They stay on this phone and sync when you log back in.',
     logOut: 'Log out',

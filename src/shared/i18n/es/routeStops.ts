@@ -224,7 +224,7 @@ export const routeStops: StopTexts = {
     name: 'De vuelta a Groenlandia',
     note: 'De regreso en la colonia, adonde los charranes vuelven a anidar año tras año, muchas veces en el mismo lugar.',
     facts: [
-      'Los charranes rastreados de Groenlandia volaron unos 70 900 km en un año, la migración más larga registrada hasta entonces en un animal.',
+      'Los charranes rastreados de Groenlandia volaron unos 70,900 km en un año, la migración más larga registrada hasta entonces en un animal.',
       'El charrán ártico puede vivir más de 30 años, y las migraciones de toda una vida suman unos tres viajes de ida y vuelta a la Luna.',
     ],
   },
@@ -271,7 +271,7 @@ export const routeStops: StopTexts = {
     name: 'El cabo de las Agujas',
     note: 'Alrededor de la punta sur de África, fuera del Atlántico y hacia un segundo océano.',
     facts: [
-      'Los charranes árticos de los Países Bajos volaron unos 90 000 km en un año, casi 20 000 km más que los de Groenlandia: la migración de aves más larga registrada.',
+      'Los charranes árticos de los Países Bajos volaron unos 90,000 km en un año, casi 20,000 km más que los de Groenlandia: la migración de aves más larga registrada.',
     ],
   },
   'nl-southwest-indian': {
@@ -300,7 +300,7 @@ export const routeStops: StopTexts = {
     name: 'La Tierra de Wilkes',
     note: 'Por fin, aguas antárticas, al otro lado del mundo de casa.',
     facts: [
-      'Los charranes neerlandeses llegaron a aguas antárticas hacia el 12 de noviembre, tras unos 110 días y 29 700 km de viaje.',
+      'Los charranes neerlandeses llegaron a aguas antárticas hacia el 12 de noviembre, tras unos 110 días y 29,700 km de viaje.',
       'La colonia de cría de un charrán neerlandés y su punto de invierno más lejano están casi exactamente en lados opuestos del planeta.',
       'Un charrán danés anillado se recuperó en la Tierra de Wilkes, en la Antártida Oriental, mucho antes de que los rastreadores confirmaran que los charranes pasan el invierno allí.',
     ],
@@ -414,7 +414,7 @@ export const routeStops: StopTexts = {
   },
   'nl-colony': {
     name: 'Países Bajos',
-    note: 'De vuelta a la costa neerlandesa, unos 90 000 km después.',
+    note: 'De vuelta a la costa neerlandesa, unos 90,000 km después.',
     facts: [
       'El charrán ártico llega a sus colonias desde finales de abril en los Países Bajos hasta finales de junio en la bahía de Hudson.',
     ],
