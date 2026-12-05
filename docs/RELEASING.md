@@ -17,6 +17,7 @@ What it relies on, if a key ever needs replacing:
   write. The release job tags with it, because the default `GITHUB_TOKEN` is refused (HTTP 403)
   when the release commit changes a file in `.github/workflows/`. Without it those releases
   upload but don't tag; tag them by hand. It expires, so renew it when GitHub emails.
+  `SOURCE_MAP_KEY` encrypts the source maps ([below](#looking-up-a-stack-position)).
 - EAS: the Android keystore (back it up with `npx eas-cli credentials`) and the environment
   variables `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`,
   `EXPO_PUBLIC_USDA_API_KEY`.
@@ -102,6 +103,42 @@ The version comes from the tag, through `APP_VERSION` in [app.config.ts](../app.
 
 What stays with you: promoting a build from internal testing to production in the Play Console,
 after trying it on a phone.
+
+## Looking up a stack position
+
+Error reports have positions like `FoodRow (index.android.bundle:1:12345)`, which only that exact
+bundle's source map can read. Every store build and update keeps its map, encrypted because this
+repository is public: on the GitHub release for good, and on the workflow run for 90 days.
+
+Once, before the first release that keeps maps: run `openssl rand -base64 32`, save the result in
+your password manager (GitHub won't show it again) and run `gh secret set SOURCE_MAP_KEY`. Without
+it, releases still ship but log an error and keep no map. If you ever replace it, keep the old one
+too: maps saved before then still need it.
+
+To look one up, in Git Bash from the repository, with the report's version and platform:
+
+```bash
+gh release download v0.23.0 --pattern 'source-map-android-*'
+read -rsp 'SOURCE_MAP_KEY: ' SOURCE_MAP_KEY && export SOURCE_MAP_KEY
+openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -pass env:SOURCE_MAP_KEY \
+  -in source-map-android-0.23.0-*.gz.enc | gunzip > android.map
+npx metro-symbolicate android.map 1 12345
+```
+
+The last line takes the two numbers after the bundle's name. To read a whole stack, use
+`npx metro-symbolicate android.map < stack.txt`. Delete the files afterwards.
+
+If the line isn't in the function the report names, the report may come from a release that
+uploaded a build and then failed: the next release reuses its version. Find that run's map, then
+decrypt it the same way:
+
+```bash
+gh api --paginate 'repos/{owner}/{repo}/actions/artifacts?per_page=100' \
+  --jq '.artifacts[].name | select(startswith("source-map-android-0.23.0-"))'
+gh run download <run> --name source-map-android-0.23.0-<run>-<attempt>
+```
+
+A release with several maps for one platform had a job re-run; try each.
 
 ## Testers and Tern Plus
 

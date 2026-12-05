@@ -1,0 +1,53 @@
+name: Keep source map
+description: >-
+  Saves the Hermes source map of the bundle that ships, encrypted because this repository's
+  artifacts and release assets are public, as the artifact
+  `source-map-<platform>-<version>-<run>-<attempt>`. The publish job also attaches it to the GitHub
+  release. Never fails the release.
+
+inputs:
+  map:
+    description: Path (or glob) of the one source map to keep
+    required: true
+  platform:
+    description: android or ios
+    required: true
+  app-version:
+    description: Release version (X.Y.Z) the map belongs to
+    required: true
+  key:
+    description: SOURCE_MAP_KEY, the passphrase to encrypt with
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - id: encrypt
+      continue-on-error: true
+      shell: bash
+      env:
+        MAP: ${{ inputs.map }}
+        KEY: ${{ inputs.key }}
+        # A failed release's version is used again, so the run tells the two bundles apart.
+        NAME: source-map-${{ inputs.platform }}-${{ inputs.app-version }}-${{ github.run_id }}-${{ github.run_attempt }}
+      run: |
+        if [ -z "$KEY" ]; then
+          echo "::error::$NAME not kept: add the SOURCE_MAP_KEY secret (docs/RELEASING.md)"
+          exit 1
+        fi
+        shopt -s nullglob
+        maps=($MAP)
+        if [ "${#maps[@]}" -ne 1 ] || [ ! -s "${maps[0]}" ]; then
+          echo "::error::$NAME not kept: expected one source map at $MAP"
+          exit 1
+        fi
+        gzip -c "${maps[0]}" |
+          openssl enc -aes-256-cbc -pbkdf2 -md sha256 -pass env:KEY -out "$RUNNER_TEMP/$NAME.gz.enc"
+        echo "name=$NAME" >> "$GITHUB_OUTPUT"
+    - if: steps.encrypt.outputs.name != ''
+      continue-on-error: true
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ steps.encrypt.outputs.name }}
+        path: ${{ runner.temp }}/${{ steps.encrypt.outputs.name }}.gz.enc
+        retention-days: 90

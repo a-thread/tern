@@ -11,6 +11,9 @@ inputs:
   expo-token:
     description: EXPO_TOKEN, for an Expo account that can publish updates
     required: true
+  source-map-key:
+    description: SOURCE_MAP_KEY, which encrypts the saved source map
+    default: ''
 
 runs:
   using: composite
@@ -29,3 +32,18 @@ runs:
       run: |
         npx -y eas-cli@25.3.0 update --channel production --environment production \
           --platform "$PLATFORM" --message "v$APP_VERSION" --non-interactive
+    # `eas update` leaves what it published in dist/, source maps included.
+    - if: inputs.platform != 'ios'
+      uses: ./.github/actions/keep-source-map
+      with:
+        map: dist/_expo/static/js/android/*.hbc.map
+        platform: android
+        app-version: ${{ inputs.app-version }}
+        key: ${{ inputs.source-map-key }}
+    - if: inputs.platform != 'android'
+      uses: ./.github/actions/keep-source-map
+      with:
+        map: dist/_expo/static/js/ios/*.hbc.map
+        platform: ios
+        app-version: ${{ inputs.app-version }}
+        key: ${{ inputs.source-map-key }}
