@@ -1,3 +1,5 @@
+import { ternFactsFor } from '@shared/i18n/content';
+
 /** Short facts about Arctic terns, one shown per day on Today. Keep each to a sentence or two. */
 export const TERN_FACTS: readonly string[] = [
   'An Arctic tern flies about 44,000 miles (70,000 km) every year, the longest migration of any animal.',
@@ -236,6 +238,7 @@ function dayNumber(day: string): number {
 
 /** The fact for a day: the same one all day, the next one tomorrow, cycling through the list. */
 export function factForDay(day: string): string {
-  const n = TERN_FACTS.length;
-  return TERN_FACTS[((dayNumber(day) % n) + n) % n];
+  const facts = ternFactsFor(TERN_FACTS);
+  const n = facts.length;
+  return facts[((dayNumber(day) % n) + n) % n];
 }

@@ -1,6 +1,5 @@
 import 'intl-pluralrules';
 import { createInstance } from 'i18next';
-import { getLocales } from 'expo-localization';
 
 import { en, resources } from './resources';
 
@@ -24,9 +23,23 @@ const NUMBERS: Record<Lang, string> = {
   [Lang.Pt]: 'pt-BR',
 };
 
+/** The phone's languages, most preferred first; none where there's no phone (build scripts). */
+function phoneLocales(): {
+  languageTag: string;
+  languageCode: string | null;
+}[] {
+  try {
+    // Required here, not imported: in plain Node the native module isn't there and importing it throws.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return require('expo-localization').getLocales();
+  } catch {
+    return [];
+  }
+}
+
 /** The phone's first language Tern speaks, and its region's way of writing numbers. */
 function phoneLanguage(): { lang: Lang; numbers: string } {
-  for (const locale of getLocales()) {
+  for (const locale of phoneLocales()) {
     const lang = Object.values(Lang).find((l) => l === locale.languageCode);
     if (!lang) continue;
     // English keeps one style everywhere; other languages follow the region ("es-MX", "es-AR").

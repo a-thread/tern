@@ -1,3 +1,5 @@
+import { inAppLanguage } from '@shared/i18n/content';
+
 /** A place on the globe, in degrees: north and east are positive. */
 export type GeoPoint = { lat: number; lon: number };
 
@@ -56,7 +58,7 @@ export class MigrationRoute {
   /** Where the trip starts and ends: the colony on Sand Island, northeast Greenland. */
   static readonly COLONY: GeoPoint = { lat: 74.3, lon: -20 };
 
-  static readonly STOPS: RouteStop[] = [
+  static readonly STOPS: RouteStop[] = inAppLanguage([
     {
       id: 'iceland',
       name: 'Iceland',
@@ -387,5 +389,5 @@ export class MigrationRoute {
         'Arctic terns can live for more than 30 years, and a lifetime of migrations adds up to about three trips to the Moon and back.',
       ],
     },
-  ];
+  ]);
 }
