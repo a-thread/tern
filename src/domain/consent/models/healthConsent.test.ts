@@ -65,4 +65,11 @@ describe('hasCurrentConsent', () => {
     ).toBe(false);
     expect(hasCurrentConsent(null)).toBe(false);
   });
+
+  it('asks again, without throwing, when the record or its version is missing', () => {
+    expect(hasCurrentConsent(undefined)).toBe(false);
+    expect(
+      hasCurrentConsent({ consentedAt: '2026-12-01T00:00:00Z' } as never),
+    ).toBe(false);
+  });
 });

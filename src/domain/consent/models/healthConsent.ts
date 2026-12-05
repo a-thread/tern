@@ -38,9 +38,9 @@ export function readRememberedConsent(
 
 /** Agreed to this policy or a newer one (from a phone already updated); otherwise asks again. */
 export const hasCurrentConsent = (
-  record: HealthConsentRecord | null,
+  record: HealthConsentRecord | null | undefined,
 ): boolean =>
-  record !== null &&
+  !!record &&
   // YYYY-MM sorts as text; anything else is asked about again.
-  /^\d{4}-\d{2}$/.test(record.policyVersion) &&
+  /^\d{4}-\d{2}$/.test(record.policyVersion ?? '') &&
   record.policyVersion >= HealthConsent.POLICY_VERSION;
