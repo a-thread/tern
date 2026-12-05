@@ -12,6 +12,7 @@ documents.
 | [food-search.md](food-search.md)               | Open Food Facts and USDA, caching, attribution                      |
 | [ternaries.md](ternaries.md)                   | friends who fly together: the design, earning, what must never happen |
 | [RELEASING.md](RELEASING.md)                   | EAS builds, the GitHub workflow, submitting to Play                 |
+| [supabase-launch.md](supabase-launch.md)       | limits to raise and fixes to make in Supabase before the public launch |
 | [store-listing.md](store-listing.md)           | the Play Store copy, kept in step with the app                      |
 | [../supabase/README.md](../supabase/README.md) | setting up a Supabase project, migrations, what each table holds    |
 
