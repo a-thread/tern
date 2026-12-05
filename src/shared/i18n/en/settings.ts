@@ -43,6 +43,7 @@ export const settings = {
     ternPlusEveryYear: 'Tern Plus every year, with a trail color for your tern',
   },
   tipTile: {
+    aFish: 'A {{fish}}',
     tipA: 'Tip {{price}}: a {{fish}}',
   },
   tipFish: {

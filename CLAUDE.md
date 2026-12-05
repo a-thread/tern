@@ -69,6 +69,10 @@ src/
 - **Keep import lists short**: one import line per module (lint enforces it), and when a screen pulls
   in many Contexts just to wire one behaviour (pull to refresh across six of them), put that in a hook
   beside the screen (`useTodayRefresh`) so the screen imports one thing.
+- **Words come from language files**: anything a person reads or hears is a key in
+  `src/shared/i18n/en/`, read with `t('tab.group.key', { value })`; lint rejects words written into
+  JSX. Whole sentences, `_one`/`_other` for plurals, and never a stored value on screen
+  (`mealWord(meal)`). Numbers go through `formatNumber`. See `docs/translation.md`.
 - **Light and dark**: colors and typography come from `useTheme()`, and a stylesheet that uses them
   from `themedStyles(({ colors }) => StyleSheet.create({…}))` (`@shared/theme/useTheme`). Outside a
   component, store a `ColorToken` name and look it up when rendering.

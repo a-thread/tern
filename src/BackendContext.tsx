@@ -52,6 +52,7 @@ import {
   createMemoryCommonFoodsRepository,
   type CommonFoodsRepository,
 } from './domain/common-foods/commonFoods.repository';
+import { createBundledCommonFoodsRepository } from './domain/common-foods/commonFoods.repository.bundled';
 import { createSupabaseCommonFoodsRepository } from './domain/common-foods/commonFoods.repository.supabase';
 import {
   createMemoryMovementRepository,
@@ -192,7 +193,7 @@ export function createBlankMemoryBackend(): Backend {
   };
 }
 
-/** Common foods are the bundled seed, since the shared table needs a sign-in. */
+/** Everything on the phone, with nothing from the server. */
 export function createLocalBackend(db: LocalDb): Backend {
   return {
     food: createLocalFoodRepository(db),
@@ -206,7 +207,7 @@ export function createLocalBackend(db: LocalDb): Backend {
     water: createLocalWaterRepository(db),
     mood: createLocalMoodRepository(db),
     mealCheckIns: createLocalMealCheckInsRepository(db),
-    commonFoods: createMemoryCommonFoodsRepository(),
+    commonFoods: createBundledCommonFoodsRepository(),
     movement: createLocalMovementRepository(db),
     dayNotes: createLocalDayNotesRepository(db),
     barcodeFoods: createLocalBarcodeFoodsRepository(db),

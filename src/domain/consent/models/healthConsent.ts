@@ -6,8 +6,8 @@ export type HealthConsentRecord = {
 };
 
 export class HealthConsent {
-  /** Bump when the privacy policy changes what's stored or who sees it, so everyone is asked again. */
-  static readonly POLICY_VERSION = '2026-11';
+  /** Bump when the privacy policy changes what's stored or who sees it, so everyone is asked again. Always YYYY-MM. */
+  static readonly POLICY_VERSION = '2026-12';
 }
 
 /** The phone's note of what an account last agreed to, read when the server can't be. */
@@ -36,7 +36,11 @@ export function readRememberedConsent(
   }
 }
 
-/** Agreed to the current policy; an older version or none means asking again. */
+/** Agreed to this policy or a newer one (from a phone already updated); otherwise asks again. */
 export const hasCurrentConsent = (
-  record: HealthConsentRecord | null,
-): boolean => record?.policyVersion === HealthConsent.POLICY_VERSION;
+  record: HealthConsentRecord | null | undefined,
+): boolean =>
+  !!record &&
+  // YYYY-MM sorts as text; anything else is asked about again.
+  /^\d{4}-\d{2}$/.test(record.policyVersion ?? '') &&
+  record.policyVersion >= HealthConsent.POLICY_VERSION;

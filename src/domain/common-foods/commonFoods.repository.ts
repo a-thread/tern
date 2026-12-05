@@ -6,6 +6,8 @@ export interface CommonFoodsRepository {
   /** An opaque version of the list; null when there is no list yet. */
   version(): Promise<string | null>;
   loadAll(): Promise<CommonFood[]>;
+  /** The list ships in the app, so there is no copy to keep. */
+  inApp?: boolean;
 }
 
 export function createMemoryCommonFoodsRepository(

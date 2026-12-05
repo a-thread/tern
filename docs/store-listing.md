@@ -26,14 +26,13 @@ MOVEMENT
 • Set a daily step goal and connect Health Connect. Your steps and workouts are read on your phone and never uploaded.
 • Log workouts and how hard they felt.
 • Take rest days that keep your momentum. A rest day counts as showing up, so your streak carries right through it.
-• Walking part of the way is never counted as worse than not walking at all.
 • Raise your goal whenever you're ready, or add rest days when you need a longer break.
 
 FOOD (OPTIONAL)
 • Track calories, macros or neither, and hide calorie counts whenever the numbers get in the way. Nothing warns you for going over, and exercise never earns food back.
 • Foods get a NOVA processing level as information, never a judgment, and you decide whether to show NOVA numbers, colors or neither.
 • Search everyday foods and packaged products, or scan a barcode.
-• Log the way you'd say it: a packet, a slice, a cup or a spoonful, in ounces, pounds or grams, and drinks in fl oz or ml.
+• Log the way you'd say it: a packet, a slice, a cup or a spoonful, or by weight or volume.
 • Add your own foods, or cook a batch: log the whole pot once, say how many servings it makes, then log a bowl at a time.
 • Save meals, or re-log yesterday's dinner in a tap.
 • Didn't have lunch? Mark it "nothing today" and your log still counts as complete.
@@ -48,10 +47,10 @@ WEIGHT (OPTIONAL)
 • Pounds or kilograms, your choice.
 
 WATER (OPTIONAL)
-• Set a daily goal and watch it fill up, with reminders on a schedule that suits you, or none at all.
+• Set a daily goal and watch it fill up, with reminders if you want them.
 
 MOOD, STRESS AND NOTES (OPTIONAL)
-• A quick daily check-in to see how you're doing over time, and a few words about your day if you want them.
+• A quick daily check-in, and a few words about your day if you want them.
 
 MEDICATION (OPTIONAL)
 • Add as many as you need, each daily or weekly, with its own reminder if you want one.
@@ -63,13 +62,16 @@ A JOURNEY FOR SHOWING UP
 • Your tern flies the route real Arctic terns were tracked flying: 26 stops and 71,200 km from Greenland down to the Weddell Sea and home again.
 • Waypoints are earned by showing up for the habits you choose. Reach home and your tern sets off again, so the journey never ends.
 
+TERNARIES (WITH TERN PLUS)
+• Fly one shared bird with a small, invite-only group of friends. Bring each other fish, send postcards and swap recipes. Nothing is ranked, and friends never see your log.
+
 GENTLE REMINDERS
 • Every reminder is optional, goes quiet once you've done the thing, and never scolds.
 
 YOUR DATA IS YOURS
 • No ads, nothing sold.
 • No account required: stay anonymous and keep everything on your phone, free.
-• Tern Plus is the one paid part: an account that keeps your log on every phone you sign in to, on a secure server. Supporter is the same, with a thank-you.
+• Tern Plus is the one paid part: an account that keeps your log on every phone you sign in to, plus ternaries with friends. Supporter is the same, with a thank-you.
 • Export everything and restore it on a new phone, or delete your data or your account any time, right from Settings.
 • Seeing a dietitian, therapist or doctor? Share a plain summary of the last 2 or 4 weeks, with only what you track and show and none of your notes. Nothing is uploaded.
 
@@ -109,7 +111,6 @@ MOVEMENT
 • Set a daily step goal and connect Apple Health. Your steps and workouts are read on your iPhone and never uploaded.
 • Log workouts and how hard they felt.
 • Take rest days that keep your momentum. A rest day counts as showing up, so your streak carries right through it.
-• Walking part of the way is never counted as worse than not walking at all.
 
 FOOD (OPTIONAL)
 • Track calories, macros or neither, and hide calorie counts whenever the numbers get in the way. Nothing warns you for going over, and exercise never earns food back.
@@ -126,10 +127,10 @@ WEIGHT (OPTIONAL)
 • Gain, lose or hold steady: your log is there for whatever goal you set. Follow the trend, so a single morning never decides how you feel.
 
 WATER (OPTIONAL)
-• Set a daily goal and watch it fill up, with reminders on a schedule that suits you, or none at all.
+• Set a daily goal and watch it fill up, with reminders if you want them.
 
 MOOD, STRESS AND NOTES (OPTIONAL)
-• A quick daily check-in to see how you're doing over time, and a few words about your day if you want them.
+• A quick daily check-in, and a few words about your day if you want them.
 
 MEDICATION (OPTIONAL)
 • Add as many as you need, each daily or weekly, with its own reminder if you want one.
@@ -141,14 +142,17 @@ A JOURNEY FOR SHOWING UP
 • Your tern flies the route real Arctic terns were tracked flying: 26 stops and 71,200 km from Greenland down to the Weddell Sea and home again.
 • Waypoints are earned by showing up for the habits you choose. Reach home and your tern sets off again, so the journey never ends.
 
+TERNARIES (WITH TERN PLUS)
+• Fly one shared bird with a small, invite-only group of friends. Bring each other fish, send postcards and swap recipes. Nothing is ranked, and friends never see your log.
+
 GENTLE REMINDERS
 • Every reminder is optional, goes quiet once you've done the thing, and never scolds.
 
 YOUR DATA IS YOURS
 • No ads, nothing sold.
 • No account required: stay anonymous and keep everything on your iPhone, free.
-• Tern Plus is the one paid part: an account that keeps your log on every iPhone you sign in to, on a secure server. Supporter is the same, with a thank-you.
-• Export and restore your log, share a summary with your dietitian, therapist or doctor, or delete your data or account, all from Settings.
+• Tern Plus is the one paid part: an account that keeps your log on every iPhone you sign in to, plus ternaries with friends. Supporter is the same, with a thank-you.
+• Export, restore or delete your data, or share a summary with your doctor, all from Settings.
 
 TERN PLUS
 Tern Plus is an optional auto-renewing subscription, monthly or yearly; Tern Plus Supporter is yearly. Payment is charged to your Apple Account when you confirm the purchase. It renews automatically unless you turn it off at least 24 hours before the end of the current period, and you can manage or cancel it in your Apple Account settings.

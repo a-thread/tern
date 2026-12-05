@@ -1,5 +1,11 @@
 /** Names, labels and messages that come with the data itself: meals, activities, reminders. */
 export const domain = {
+  savedMeals: {
+    giveTheMealA: 'Give the meal a name.',
+    keepTheNameUnder: 'Keep the name under {{maxNameLength}} characters.',
+    isARecipePick:
+      '“{{name}}” is a recipe. Pick another name to save these foods as a meal.',
+  },
   /** What Android's settings call Tern's notifications. */
   reminders: { channel: 'Reminders' },
   /** A meal inside a sentence: "Log lunch". */

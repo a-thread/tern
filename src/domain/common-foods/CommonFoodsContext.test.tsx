@@ -25,6 +25,14 @@ const setup = (r: CommonFoodsRepository) =>
 beforeEach(() => AsyncStorage.clear());
 
 describe('CommonFoodsProvider', () => {
+  it('uses a list shipped in the app as it is, without keeping a copy', async () => {
+    const r = { ...repo('bundled'), inApp: true };
+    const { result } = setup(r);
+    await waitFor(() => expect(result.current.version).toBe('bundled'));
+    expect(result.current.index.entries.length).toBe(commonFoodsSeed.length);
+    expect(await AsyncStorage.getItem(COMMON_FOODS_KEY)).toBeNull();
+  });
+
   it('downloads the list the first time and keeps a copy', async () => {
     const r = repo('v1');
     const { result } = setup(r);

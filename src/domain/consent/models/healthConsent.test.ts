@@ -37,6 +37,25 @@ describe('hasCurrentConsent', () => {
     ).toBe(true);
   });
 
+  it('accepts a newer version, agreed to on a phone already updated', () => {
+    expect(
+      hasCurrentConsent({
+        policyVersion: '2099-01',
+        consentedAt: '2099-01-01T00:00:00Z',
+      }),
+    ).toBe(true);
+  });
+
+  it('asks again for a version not written as YYYY-MM', () => {
+    for (const policyVersion of ['2026-9', 'v3', ''])
+      expect(
+        hasCurrentConsent({
+          policyVersion,
+          consentedAt: '2026-12-01T00:00:00Z',
+        }),
+      ).toBe(false);
+  });
+
   it('asks again for an older version or none', () => {
     expect(
       hasCurrentConsent({
@@ -45,5 +64,12 @@ describe('hasCurrentConsent', () => {
       }),
     ).toBe(false);
     expect(hasCurrentConsent(null)).toBe(false);
+  });
+
+  it('asks again, without throwing, when the record or its version is missing', () => {
+    expect(hasCurrentConsent(undefined)).toBe(false);
+    expect(
+      hasCurrentConsent({ consentedAt: '2026-12-01T00:00:00Z' } as never),
+    ).toBe(false);
   });
 });

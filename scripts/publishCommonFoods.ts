@@ -2,7 +2,7 @@
  * Publishes a built common-foods list to Supabase, so apps download it.
  *
  *   SUPABASE_URL=... SUPABASE_SECRET_KEY=... \
- *     npx tsx scripts/publishCommonFoods.ts [build/commonFoods.json]
+ *     npx tsx scripts/publishCommonFoods.ts [src/domain/common-foods/commonFoods.json]
  *
  * A secret key (or the legacy service-role key, as SUPABASE_SERVICE_ROLE_KEY) bypasses
  * row-level security; keep it in your own environment, never in the app or the repo. The
@@ -22,7 +22,7 @@ async function main() {
   const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error('Set SUPABASE_URL and SUPABASE_SECRET_KEY.');
 
-  const file = process.argv[2] ?? 'build/commonFoods.json';
+  const file = process.argv[2] ?? 'src/domain/common-foods/commonFoods.json';
   const raw = readFileSync(file, 'utf8');
   const foods = JSON.parse(raw) as CommonFood[];
   if (!foods.length) throw new Error(`${file} has no foods.`);

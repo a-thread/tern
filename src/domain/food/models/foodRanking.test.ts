@@ -1,6 +1,7 @@
 import type { SearchResult } from '../sources/searchResult';
 import {
   dedupeFoods,
+  FoodRanking,
   matchesQuery,
   rankFoods,
   scoreResult,
@@ -49,6 +50,87 @@ describe('scoreResult', () => {
     expect(exact).toBeGreaterThan(prefix);
     expect(prefix).toBeGreaterThan(words);
     expect(words).toBeGreaterThan(detail);
+  });
+
+  it('puts an everyday food named with its detail above packaged namesakes', () => {
+    const egg = food('Egg', { detail: 'whole, cooked, scrambled', rank: 600 });
+    const packaged = food('Scrambled Eggs', { brand: "Eggland's Best" });
+    expect(
+      scoreResult('scrambled eggs', egg, FoodSource.Common),
+    ).toBeGreaterThan(scoreResult('scrambled eggs', packaged, FoodSource.Off));
+  });
+
+  it('keeps your own food first when the search is plural', () => {
+    expect(scoreResult('eggs', food('Egg'), FoodSource.Mine)).toBeGreaterThan(
+      scoreResult(
+        'eggs',
+        food('Egg', { detail: 'raw', rank: 1 }),
+        FoodSource.Common,
+      ),
+    );
+  });
+
+  it('puts a product with the exact name above a food that only starts it', () => {
+    expect(
+      scoreResult(
+        'milk chocolate',
+        food('Milk Chocolate', { brand: 'X' }),
+        FoodSource.Off,
+      ),
+    ).toBeGreaterThan(
+      scoreResult(
+        'milk chocolate',
+        food('Milk', { detail: 'chocolate, fluid', rank: 1 }),
+        FoodSource.Common,
+      ),
+    );
+    expect(
+      scoreResult(
+        'milk chocolate',
+        food('Milk Chocolate', { brand: 'X' }),
+        FoodSource.Off,
+      ),
+    ).toBeGreaterThan(
+      scoreResult(
+        'milk chocolate',
+        food('Chocolate milk', { detail: 'whole', rank: 1 }),
+        FoodSource.Common,
+      ),
+    );
+  });
+
+  it('does not mark down "and" in a name when "&" was typed', () => {
+    const name = food('Peanut butter and jelly');
+    expect(scoreResult('peanut butter & jelly', name, FoodSource.Usda)).toBe(
+      scoreResult('peanut butter and jelly', name, FoodSource.Usda),
+    );
+  });
+
+  it('lifts a product while its brand is being typed', () => {
+    const score = (brand: string) =>
+      scoreResult('yogurt chob', food('Yogurt', { brand }), FoodSource.Off);
+    expect(score('Chobani')).toBeGreaterThan(score('Store') + 80);
+  });
+
+  it('waits for whole words before counting the detail, so a half-typed name still leads', () => {
+    expect(
+      scoreResult('chicken br', food('Chicken breast'), FoodSource.Common),
+    ).toBeGreaterThan(
+      scoreResult(
+        'chicken br',
+        food('Chicken', { detail: 'broth' }),
+        FoodSource.Common,
+      ),
+    );
+  });
+
+  it('reads "and" and "&", and a missing apostrophe, as the same name', () => {
+    expect(
+      scoreResult('mac and cheese', food('Mac & Cheese'), FoodSource.Usda),
+    ).toBeGreaterThan(FoodRanking.NAME_AND_DETAIL);
+    expect(
+      scoreResult('ben and jerrys', food("Ben & Jerry's"), FoodSource.Usda),
+    ).toBeGreaterThan(FoodRanking.NAME_AND_DETAIL);
   });
 
   it('prefers shorter, more general names', () => {

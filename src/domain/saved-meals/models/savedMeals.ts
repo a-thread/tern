@@ -6,6 +6,7 @@ import {
   type NewFoodEntry,
   type Tier,
 } from '../../food/models/foodEntry';
+import { brandName } from '../../food/models/foodName';
 import { Servings } from '../../food/models/servings';
 import {
   amountOf,
@@ -13,6 +14,7 @@ import {
   scaleMeasure,
 } from '../../food/models/measure';
 import { StoredShape } from '@shared/models/storedJson';
+import { t } from '@shared/i18n/i18n';
 
 /** One food in a saved meal: a log entry without its id or which meal it was in. */
 export type SavedMealItem = Omit<FoodEntry, 'id' | 'meal'> & {
@@ -75,9 +77,11 @@ export const cleanName = cleanSpaces;
 /** A message for the user, or null when the name is fine. */
 export function validateMealName(name: string): string | null {
   const n = cleanName(name);
-  if (!n) return 'Give the meal a name.';
+  if (!n) return t('domain.savedMeals.giveTheMealA');
   if (n.length > SavedMealLimits.MAX_NAME_LENGTH)
-    return `Keep the name under ${SavedMealLimits.MAX_NAME_LENGTH} characters.`;
+    return t('domain.savedMeals.keepTheNameUnder', {
+      maxNameLength: SavedMealLimits.MAX_NAME_LENGTH,
+    });
   return null;
 }
 
@@ -180,7 +184,7 @@ export function recipeEntry(
 
 /** Why a meal can't be saved over the recipe called `name`. */
 export const recipeClash = (name: string) =>
-  `“${name}” is a recipe. Pick another name to save these foods as a meal.`;
+  t('domain.savedMeals.isARecipePick', { name });
 
 export const findMealByName = (meals: SavedMeal[], name: string) =>
   meals.find((m) => sameName(m.name, name));
@@ -212,6 +216,8 @@ export function readItems(raw: unknown): SavedMealItem[] {
   if (!Array.isArray(raw)) return [];
   return raw.flatMap((r) => {
     const item = ItemShape.read(r) as SavedMealItem | null;
-    return item ? [{ ...item, measure: parseMeasure(item.measure) }] : [];
+    if (!item) return [];
+    const brand = item.brand ? brandName(item.brand) : item.brand;
+    return [{ ...item, brand, measure: parseMeasure(item.measure) }];
   });
 }
