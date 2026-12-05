@@ -128,8 +128,10 @@ export function dayWord(day: string, today: string): string {
 /** "7:02 am", from minutes since midnight. */
 export function clockTime(minutes: number): string {
   const h = Math.floor(minutes / 60);
+  // A language on a 24-hour clock writes both as `{{hour24}}:{{minute}}`.
   return t(h < 12 ? 'date.am' : 'date.pm', {
     hour: h % 12 || 12,
+    hour24: String(h).padStart(2, '0'),
     minute: String(minutes % 60).padStart(2, '0'),
   });
 }

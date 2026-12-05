@@ -26,11 +26,13 @@ import { SideInsets } from '@/SideInsets';
 import { ToastProvider } from '@shared/state/ToastContext';
 import CrashBoundary from '@/crash/components/CrashBoundary/CrashBoundary';
 import { installFatalHandler } from '@/crash/fatalErrors';
+import { useLanguageReload } from '@shared/hooks/useLanguageReload';
 
 enableFreeze(true);
 installFatalHandler();
 
 export default function App() {
+  useLanguageReload();
   const [loaded] = useFonts({
     Fraunces_500Medium,
     Fraunces_600SemiBold,

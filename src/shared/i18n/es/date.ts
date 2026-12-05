@@ -1,0 +1,63 @@
+import type { date as en } from '../en/date';
+import type { Messages } from '../messages';
+
+// STILL IN ENGLISH: replace every value with the Spanish.
+export const date: Messages<typeof en> = {
+  weekday: {
+    sunday: 'Sunday',
+    monday: 'Monday',
+    tuesday: 'Tuesday',
+    wednesday: 'Wednesday',
+    thursday: 'Thursday',
+    friday: 'Friday',
+    saturday: 'Saturday',
+  },
+  weekdayShort: {
+    sunday: 'Sun',
+    monday: 'Mon',
+    tuesday: 'Tue',
+    wednesday: 'Wed',
+    thursday: 'Thu',
+    friday: 'Fri',
+    saturday: 'Sat',
+  },
+  month: {
+    january: 'January',
+    february: 'February',
+    march: 'March',
+    april: 'April',
+    may: 'May',
+    june: 'June',
+    july: 'July',
+    august: 'August',
+    september: 'September',
+    october: 'October',
+    november: 'November',
+    december: 'December',
+  },
+  monthShort: {
+    january: 'Jan',
+    february: 'Feb',
+    march: 'Mar',
+    april: 'Apr',
+    may: 'May',
+    june: 'Jun',
+    july: 'Jul',
+    august: 'Aug',
+    september: 'Sep',
+    october: 'Oct',
+    november: 'Nov',
+    december: 'Dec',
+  },
+  today: 'Today',
+  yesterday: 'Yesterday',
+  long: '{{weekday}}, {{month}} {{day}}',
+  short: '{{month}} {{day}}',
+  range: '{{from}} – {{to}}',
+  rangeInMonth: '{{month}} {{from}} – {{to}}',
+  dayAndTime: '{{day}}, {{time}}',
+  am: '{{hour}}:{{minute}} am',
+  pm: '{{hour}}:{{minute}} pm',
+  /** The switch between the two halves of a 12-hour clock. */
+  meridiem: { am: 'am', pm: 'pm' },
+};

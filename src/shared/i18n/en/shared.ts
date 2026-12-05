@@ -182,10 +182,14 @@ export const shared = {
     cancel: 'Cancel',
   },
   healthApp: {
+    /** What the phone's health app is called: Apple's is "Salud" in Spanish, "Saúde" in Portuguese. */
+    apple: 'Apple Health',
+    google: 'Health Connect',
     settingsHealthDataAccess:
       'Settings > Health > Data Access & Devices > Tern',
   },
   storeApp: {
+    googlePlay: 'Google Play',
     theAppStore: 'the App Store',
   },
 } as const;

@@ -53,8 +53,9 @@ export const date = {
   range: '{{from}} – {{to}}',
   rangeInMonth: '{{month}} {{from}} – {{to}}',
   dayAndTime: '{{day}}, {{time}}',
+  /** `{{hour24}}` is 00–23, for a language that uses a 24-hour clock. */
   am: '{{hour}}:{{minute}} am',
   pm: '{{hour}}:{{minute}} pm',
-  /** Between the whole number and the decimals: "78.2". */
-  decimal: '.',
+  /** The switch between the two halves of a 12-hour clock. */
+  meridiem: { am: 'am', pm: 'pm' },
 } as const;

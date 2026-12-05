@@ -1,42 +1,8 @@
+import 'intl-pluralrules';
 import { createInstance } from 'i18next';
+import { getLocales } from 'expo-localization';
 
-import { app } from './en/app';
-import { auth } from './en/auth';
-import { checkIn } from './en/checkIn';
-import { crash } from './en/crash';
-import { date } from './en/date';
-import { dayNote } from './en/dayNote';
-import { domain } from './en/domain';
-import { food } from './en/food';
-import { journey } from './en/journey';
-import { logWeight } from './en/logWeight';
-import { movement } from './en/movement';
-import { navigation } from './en/navigation';
-import { settings } from './en/settings';
-import { shared } from './en/shared';
-import { today } from './en/today';
-import { trends } from './en/trends';
-import { welcome } from './en/welcome';
-
-const en = {
-  app,
-  auth,
-  checkIn,
-  crash,
-  date,
-  dayNote,
-  domain,
-  food,
-  journey,
-  logWeight,
-  movement,
-  navigation,
-  settings,
-  shared,
-  today,
-  trends,
-  welcome,
-} as const;
+import { en, resources } from './resources';
 
 declare module 'i18next' {
   interface CustomTypeOptions {
@@ -44,14 +10,44 @@ declare module 'i18next' {
   }
 }
 
+/** The languages Tern speaks; anything else gets English. */
+export enum Lang {
+  En = 'en',
+  Es = 'es',
+  Pt = 'pt',
+}
+
+/** How each language writes numbers when the phone's region doesn't say: Latin American Spanish, Brazilian Portuguese. */
+const NUMBERS: Record<Lang, string> = {
+  [Lang.En]: 'en-US',
+  [Lang.Es]: 'es-419',
+  [Lang.Pt]: 'pt-BR',
+};
+
+/** The phone's first language Tern speaks, and its region's way of writing numbers. */
+function phoneLanguage(): { lang: Lang; numbers: string } {
+  for (const locale of getLocales()) {
+    const lang = Object.values(Lang).find((l) => l === locale.languageCode);
+    if (!lang) continue;
+    // English keeps one style everywhere; other languages follow the region ("es-MX", "es-AR").
+    const numbers =
+      lang !== Lang.En && locale.languageTag.startsWith(`${lang}-`)
+        ? locale.languageTag
+        : NUMBERS[lang];
+    return { lang, numbers };
+  }
+  return { lang: Lang.En, numbers: NUMBERS[Lang.En] };
+}
+
+const phone = phoneLanguage();
 const i18n = createInstance();
 
 // Not awaited: with the text already loaded, `t` works as soon as this file is imported.
 void i18n.init({
-  lng: 'en',
-  fallbackLng: 'en',
+  lng: phone.lang,
+  fallbackLng: Lang.En,
   initAsync: false,
-  resources: { en: { translation: en } },
+  resources,
   // React Native shows text as it is; escaping would turn "Ben & Jerry's" into "Ben &amp; Jerry&#39;s".
   interpolation: { escapeValue: false },
 });
@@ -60,13 +56,28 @@ void i18n.init({
 export const t = i18n.t;
 
 export class Language {
-  /** How the language writes numbers: "8,410". */
-  static readonly NUMBER_LOCALE = 'en-US';
+  private static numbers = phone.numbers;
+
+  /** How the language writes numbers: "8,410", or "8.410" in Brazil. */
+  static get NUMBER_LOCALE() {
+    return Language.numbers;
+  }
+
   /** Stands where a link or bold words go in a sentence: `t(key, { link: SLOT }).split(SLOT)`. */
   static readonly SLOT = '\u0000';
 
+  static get current(): Lang {
+    return i18n.language as Lang;
+  }
+
+  /** The language the phone asks for now, which can change while Tern is in the background. */
+  static phone(): Lang {
+    return phoneLanguage().lang;
+  }
+
   /** Switches the language; text remembered in the old one is told to go. */
-  static change(lng: string) {
+  static change(lng: Lang) {
+    Language.numbers = NUMBERS[lng];
     return i18n.changeLanguage(lng);
   }
 

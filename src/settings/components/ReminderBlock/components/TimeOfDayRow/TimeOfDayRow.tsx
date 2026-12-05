@@ -103,6 +103,7 @@ export default function TimeOfDayRow({
           options={MERIDIEMS}
           value={meridiem}
           onChange={(m) => change(withMeridiem(minutes, m))}
+          label={(m) => t(`date.meridiem.${m}`)}
           style={s.meridiem}
         />
       </View>

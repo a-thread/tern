@@ -2,7 +2,7 @@ import { Meal } from '@/domain/food/models/foodEntry';
 import { mealWord } from '@/domain/food/models/meals';
 import { clockTime, formatShortDate } from '@shared/utils/date';
 import { formatDecimal, formatNumber } from './formatNumber';
-import { Language, t } from './i18n';
+import { Lang, Language, t } from './i18n';
 import { listText } from './listText';
 
 describe('t', () => {
@@ -59,7 +59,7 @@ describe('Language.change', () => {
     const heard = jest.fn();
     Language.onChange(heard);
     expect(formatShortDate('2026-08-02')).toBe('Aug 2');
-    await Language.change('en');
+    await Language.change(Lang.En);
     expect(heard).toHaveBeenCalled();
     expect(formatShortDate('2026-08-02')).toBe('Aug 2');
   });

@@ -1,4 +1,4 @@
-import { Language, t } from './i18n';
+import { Language } from './i18n';
 
 /** "8,410" */
 export const formatNumber = (n: number) =>
@@ -6,4 +6,7 @@ export const formatNumber = (n: number) =>
 
 /** A number already rounded for display, with the language's decimal mark: "78.2", or "78,2". */
 export const formatDecimal = (n: number | string) =>
-  String(n).replace('.', t('date.decimal'));
+  String(n).replace(
+    '.',
+    (1.5).toLocaleString(Language.NUMBER_LOCALE).charAt(1),
+  );
