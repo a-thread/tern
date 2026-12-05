@@ -106,44 +106,19 @@ after trying it on a phone.
 
 ## Looking up a stack position
 
-Error reports have positions like `FoodRow (index.android.bundle:1:12345)`, which only that exact
-bundle's source map can read. Every store build and update keeps its map, encrypted because this
-repository is public: on the GitHub release for good, and on the workflow run for 90 days.
-
-Once, before the first release that keeps maps, make a key in PowerShell:
-
-```powershell
-[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
-```
-
-Save it in your password manager (GitHub won't show it again), then run
-`gh secret set SOURCE_MAP_KEY` and paste it. Without it, releases still ship but log an error and
-keep no map. If you ever replace it, keep the old one too: maps saved before then still need it.
-
-To look one up, in Git Bash from the repository, with the report's version and platform:
+Each release keeps its source maps on the GitHub release, encrypted with `SOURCE_MAP_KEY` (keep
+every key you've used in your password manager). In Git Bash, with the report's version and platform:
 
 ```bash
 gh release download v0.23.0 --pattern 'source-map-android-*'
 read -rsp 'SOURCE_MAP_KEY: ' SOURCE_MAP_KEY && export SOURCE_MAP_KEY
 openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -pass env:SOURCE_MAP_KEY \
   -in source-map-android-0.23.0-*.gz.enc | gunzip > android.map
-npx metro-symbolicate android.map 1 12345
+npx metro-symbolicate android.map 1 12345   # the numbers after the bundle's name
 ```
 
-The last line takes the two numbers after the bundle's name. To read a whole stack, use
-`npx metro-symbolicate android.map < stack.txt`. Delete the files afterwards.
-
-If the line isn't in the function the report names, the report may come from a release that
-uploaded a build and then failed: the next release reuses its version. Find that run's map, then
-decrypt it the same way:
-
-```bash
-gh api --paginate 'repos/{owner}/{repo}/actions/artifacts?per_page=100' \
-  --jq '.artifacts[].name | select(startswith("source-map-android-0.23.0-"))'
-gh run download <run> --name source-map-android-0.23.0-<run>-<attempt>
-```
-
-A release with several maps for one platform had a job re-run; try each.
+If the line isn't in the reported function, the report came from a failed release that reused the
+version: get that run's map with `gh run download` (kept 90 days).
 
 ## Testers and Tern Plus
 
