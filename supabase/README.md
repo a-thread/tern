@@ -7,10 +7,11 @@ tables. With no keys configured, the app runs on local mock data instead.
 ## Setup
 
 1. **Run the migrations.** Every file in [`migrations/`](migrations/), in filename
-   order, through _SQL Editor_ in the Supabase dashboard (or `supabase db push` if
-   you use the CLI). They're cumulative: a new project needs all of them, an
-   existing one needs whatever is newer than its last. Two are worth knowing
-   before you run them.
+   order, through _SQL Editor_ in the Supabase dashboard. They're cumulative: a new
+   project needs all of them, an existing one needs whatever is newer than its last.
+   `supabase db push` works for a new, empty project, but **never use it on the live
+   one**: its tables weren't made with it, so it would run every migration again. Two
+   are worth knowing before you run them.
    [`20260926000000_skipped_meals_and_ledger_checks.sql`](migrations/20260926000000_skipped_meals_and_ledger_checks.sql)
    adds the `skipped_meals` table the Food tab reads on **every** load — without
    it a day's food comes back empty instead of failing, which reads as data loss.

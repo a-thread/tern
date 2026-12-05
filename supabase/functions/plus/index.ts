@@ -12,7 +12,8 @@
 //
 // Deploy with `supabase functions deploy plus --no-verify-jwt` (RevenueCat sends no JWT;
 // the app's token is checked here). Secrets: REVENUECAT_WEBHOOK_SECRET and
-// REVENUECAT_SECRET_KEY. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided.
+// REVENUECAT_SECRET_KEY. SUPABASE_URL and SUPABASE_SECRET_KEYS (or, on older projects,
+// SUPABASE_SERVICE_ROLE_KEY) are provided.
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import {
@@ -20,6 +21,7 @@ import {
   isAccountId,
   isWebhookAuthorized,
   plusFrom,
+  serverKey,
   stillCounts,
   type Subscriber,
   type WebhookEvent,
@@ -27,7 +29,7 @@ import {
 
 const db = createClient(
   Deno.env.get('SUPABASE_URL')!,
-  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  serverKey(Deno.env.get('SUPABASE_SECRET_KEYS'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')),
   { db: { schema: 'tern' }, auth: { persistSession: false } },
 );
 
