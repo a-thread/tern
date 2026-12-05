@@ -13,5 +13,6 @@ export function createBundledCommonFoodsRepository(): CommonFoodsRepository {
     version: async () => BUNDLED_VERSION,
     // Required here, not imported, so launches that don't need it don't load it.
     loadAll: async () => require('./commonFoods.json') as CommonFood[],
+    inApp: true,
   };
 }

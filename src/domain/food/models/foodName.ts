@@ -28,9 +28,9 @@ const TAGGED_BRANDS: Record<string, string> = {
   'm-m-s': "M&M's",
 };
 
-/** Open Food Facts search sends brands as tags: "xx:trader-joe-s" is "Trader Joe's". */
+/** Open Food Facts search sends brands as tags: "xx:trader-joe-s" is "Trader Joe's". Nothing else changes. */
 export function brandName(brand: string): string {
-  const tag = /^[a-z]{2}:(.+)$/.exec(brand)?.[1].trim();
+  const tag = /^xx:(.+)$/.exec(brand)?.[1].trim();
   if (!tag) return brand;
   if (TAGGED_BRANDS[tag]) return TAGGED_BRANDS[tag];
   if (/[A-Z\s]/.test(tag)) return tag;

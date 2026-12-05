@@ -46,6 +46,16 @@ describe('hasCurrentConsent', () => {
     ).toBe(true);
   });
 
+  it('asks again for a version not written as YYYY-MM', () => {
+    for (const policyVersion of ['2026-9', 'v3', ''])
+      expect(
+        hasCurrentConsent({
+          policyVersion,
+          consentedAt: '2026-12-01T00:00:00Z',
+        }),
+      ).toBe(false);
+  });
+
   it('asks again for an older version or none', () => {
     expect(
       hasCurrentConsent({

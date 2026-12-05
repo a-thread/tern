@@ -7,6 +7,7 @@ describe('brandName', () => {
     expect(brandName('xx:m-m-s')).toBe("M&M's");
     expect(brandName('xx:General Mills')).toBe('General Mills');
     expect(brandName('Eco valley')).toBe('Eco valley');
+    expect(brandName('re:fresh')).toBe('re:fresh');
   });
 });
 

@@ -6,7 +6,7 @@ export type HealthConsentRecord = {
 };
 
 export class HealthConsent {
-  /** Bump when the privacy policy changes what's stored or who sees it, so everyone is asked again. */
+  /** Bump when the privacy policy changes what's stored or who sees it, so everyone is asked again. Always YYYY-MM. */
   static readonly POLICY_VERSION = '2026-12';
 }
 
@@ -40,4 +40,7 @@ export function readRememberedConsent(
 export const hasCurrentConsent = (
   record: HealthConsentRecord | null,
 ): boolean =>
-  record !== null && record.policyVersion >= HealthConsent.POLICY_VERSION;
+  record !== null &&
+  // YYYY-MM sorts as text; anything else is asked about again.
+  /^\d{4}-\d{2}$/.test(record.policyVersion) &&
+  record.policyVersion >= HealthConsent.POLICY_VERSION;

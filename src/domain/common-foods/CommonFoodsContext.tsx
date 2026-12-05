@@ -50,6 +50,18 @@ export function CommonFoodsProvider({
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      if (repo.inApp) {
+        try {
+          const [version, foods] = await Promise.all([
+            repo.version(),
+            repo.loadAll(),
+          ]);
+          if (!cancelled) setState({ version, index: buildCommonIndex(foods) });
+        } catch (e) {
+          console.warn('Could not load the common foods', e);
+        }
+        return;
+      }
       let have: string | null = null;
       try {
         const raw = await AsyncStorage.getItem(COMMON_FOODS_KEY);
