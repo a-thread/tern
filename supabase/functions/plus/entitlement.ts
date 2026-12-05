@@ -81,6 +81,23 @@ export function stillCounts(expiresAt: string | null, now: Date = new Date()): b
   return Date.parse(expiresAt) > now.getTime() - 86_400_000;
 }
 
+/**
+ * The key the function writes with: the project's `default` secret key, or the legacy
+ * service-role key while the project has no secret keys yet.
+ */
+export function serverKey(secretKeys: string | undefined, serviceRoleKey: string | undefined): string {
+  let parsed: unknown = null;
+  try {
+    parsed = JSON.parse(secretKeys ?? 'null');
+  } catch {
+    parsed = null;
+  }
+  const key = (parsed as { default?: unknown } | null)?.default;
+  if (typeof key === 'string' && key) return key;
+  if (serviceRoleKey) return serviceRoleKey;
+  throw new Error('No server key: SUPABASE_SECRET_KEYS and SUPABASE_SERVICE_ROLE_KEY are both empty');
+}
+
 /** Compares a request's Authorization header with the webhook secret, in constant time. */
 export function isWebhookAuthorized(header: string | null, secret: string): boolean {
   if (!header || !secret) return false;
