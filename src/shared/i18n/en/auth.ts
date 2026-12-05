@@ -22,7 +22,7 @@ export const auth = {
       'Tern Plus keeps your log on every phone you sign in to. To do that, Tern stores your health data on its server, and needs your consent first.',
     agreeAndSync: 'Agree and sync',
     ifYouChooseNot:
-      'If you choose Not now, your log stays on this phone and isn't uploaded. You can turn on sync later in Settings › Account and data.',
+      "If you choose Not now, your log stays on this phone and isn't uploaded. You can turn on sync later in Settings › Account and data.",
   },
   authFlow: {
     checkYourEmailTo: 'Check your email to confirm your account.',
