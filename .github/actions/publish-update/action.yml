@@ -33,14 +33,14 @@ runs:
         npx -y eas-cli@25.3.0 update --channel production --environment production \
           --platform "$PLATFORM" --message "v$APP_VERSION" --non-interactive
     # `eas update` leaves what it published in dist/, source maps included.
-    - if: inputs.platform != 'ios'
+    - if: inputs.platform == 'android' || inputs.platform == 'all'
       uses: ./.github/actions/keep-source-map
       with:
         map: dist/_expo/static/js/android/*.hbc.map
         platform: android
         app-version: ${{ inputs.app-version }}
         key: ${{ inputs.source-map-key }}
-    - if: inputs.platform != 'android'
+    - if: inputs.platform == 'ios' || inputs.platform == 'all'
       uses: ./.github/actions/keep-source-map
       with:
         map: dist/_expo/static/js/ios/*.hbc.map
