@@ -110,10 +110,15 @@ Error reports have positions like `FoodRow (index.android.bundle:1:12345)`, whic
 bundle's source map can read. Every store build and update keeps its map, encrypted because this
 repository is public: on the GitHub release for good, and on the workflow run for 90 days.
 
-Once, before the first release that keeps maps: run `openssl rand -base64 32`, save the result in
-your password manager (GitHub won't show it again) and run `gh secret set SOURCE_MAP_KEY`. Without
-it, releases still ship but log an error and keep no map. If you ever replace it, keep the old one
-too: maps saved before then still need it.
+Once, before the first release that keeps maps, make a key in PowerShell:
+
+```powershell
+[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+```
+
+Save it in your password manager (GitHub won't show it again), then run
+`gh secret set SOURCE_MAP_KEY` and paste it. Without it, releases still ship but log an error and
+keep no map. If you ever replace it, keep the old one too: maps saved before then still need it.
 
 To look one up, in Git Bash from the repository, with the report's version and platform:
 
