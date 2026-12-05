@@ -11,6 +11,9 @@ inputs:
   expo-token:
     description: EXPO_TOKEN, for the signing credentials and build number
     required: true
+  source-map-key:
+    description: SOURCE_MAP_KEY, which encrypts the saved source map
+    default: ''
 
 runs:
   using: composite
@@ -40,7 +43,7 @@ runs:
         EXPO_TOKEN: ${{ inputs.expo-token }}
         APP_VERSION: ${{ inputs.app-version }}
       run: |
-        # Keep the build folder for R8's mapping.txt.
+        # Keep the build folder for R8's mapping.txt and the Hermes source map.
         export EAS_LOCAL_BUILD_WORKINGDIR="$RUNNER_TEMP/eas-build"
         export EAS_LOCAL_BUILD_SKIP_CLEANUP=1
         # Phone ABIs only; skipping emulator targets speeds up C++ compilation.
@@ -57,6 +60,8 @@ runs:
           exit 1
         fi
         cp "$mapping" "$RUNNER_TEMP/mapping.txt"
+        find "$EAS_LOCAL_BUILD_WORKINGDIR" -path '*/sourcemaps/react/release/index.android.bundle.map' \
+          -exec cp {} "$RUNNER_TEMP/index.android.bundle.map" \;
         # Play doesn't read the symbols inside the .aab, so they're uploaded as a separate zip.
         symbols="$RUNNER_TEMP/symbols"
         meta=BUNDLE-METADATA/com.android.tools.build.debugsymbols
@@ -87,3 +92,9 @@ runs:
         path: ${{ runner.temp }}/runtime-android.txt
         retention-days: 5
         if-no-files-found: error
+    - uses: ./.github/actions/keep-source-map
+      with:
+        map: ${{ runner.temp }}/index.android.bundle.map
+        platform: android
+        app-version: ${{ inputs.app-version }}
+        key: ${{ inputs.source-map-key }}
