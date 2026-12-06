@@ -1,7 +1,4 @@
-/**
- * Reads docs/store-listing.md into the fields each store takes, per language. Pure: no network,
- * so it tests without the stores.
- */
+/** docs/store-listing.md as each store's fields, per language. */
 
 export enum Store {
   Play = 'play',
@@ -32,7 +29,7 @@ export type StoreListings = {
   appStore: Record<string, AppStoreListing>;
 };
 
-/** Which store and language each top-level heading is, in the store's own locale codes. */
+/** Each top-level heading's store and locale code. */
 export class ListingSections {
   static readonly BY_HEADING: Record<string, { store: Store; locale: string }> =
     {
@@ -100,10 +97,10 @@ const APP_STORE_REQUIRED: (keyof AppStoreListing)[] = [
 const fieldName = (heading: string) =>
   heading.replace(/\s*\(.*\)\s*$/, '').trim();
 
-/** A body that's one italic line, like "_Leave blank for now._", is a note, not a value. */
+/** One italic line ("_Leave blank for now._") is a note, never sent. */
 const isNote = (body: string) => /^_[^\n]+_$/.test(body);
 
-/** Characters as the stores count them: an emoji or accented letter is one. */
+/** As the stores count: an accented letter or emoji is one. */
 export const lengthOf = (text: string) => [...text].length;
 
 export function parseStoreListings(markdown: string): StoreListings {
@@ -156,7 +153,7 @@ function setField(
   }
 }
 
-/** Everything wrong with the listings: a missing field, or one over its store's limit. */
+/** Missing fields and fields over their store's limit. */
 export function listingProblems(listings: StoreListings): string[] {
   const problems: string[] = [];
   const check = (

@@ -1,6 +1,5 @@
 /**
- * Sends docs/store-listing.md to Google Play and App Store Connect. CI runs it on each merge that
- * changes the listing (.github/workflows/store-listing.yml).
+ * Sends docs/store-listing.md to the stores (run by .github/workflows/store-listing.yml).
  *
  *   npx tsx scripts/pushStoreListing.ts --check          parse and check limits only
  *   PLAY_SERVICE_ACCOUNT_JSON=... npx tsx scripts/pushStoreListing.ts --play

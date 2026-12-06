@@ -1,6 +1,6 @@
 # Store listing
 
-The store copy, kept here so it changes when the app does. A merge to `main` that changes this file sends it to Google Play and App Store Connect ([store-listing.yml](../.github/workflows/store-listing.yml)); the headings below match the consoles' fields. Each paragraph and bullet is one line, so it pastes without stray line breaks. A field whose text is in italics, like _Leave blank for now._, is a note and is never sent.
+The store copy. Merging a change here sends it to both stores ([store-listing.yml](../.github/workflows/store-listing.yml)). Headings match the consoles' fields; keep each paragraph and bullet on one line. Italic text is a note and is never sent.
 
 # Google Play
 

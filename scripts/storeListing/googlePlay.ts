@@ -37,7 +37,7 @@ async function accessToken(account: ServiceAccount): Promise<string> {
   return ((await res.json()) as { access_token: string }).access_token;
 }
 
-/** Writes every language's listing in one edit, so Play gets all of them or none. */
+/** One edit for every language, so Play gets all or none. */
 export async function pushPlayListings(
   packageName: string,
   serviceAccountJson: string,

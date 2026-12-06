@@ -14,7 +14,7 @@ type Resource = {
   attributes: Record<string, string | null | undefined>;
 };
 
-/** States where Apple no longer lets the listing change (in review, live, or replaced). */
+/** States where Apple no longer lets the listing change. */
 const LOCKED = new Set([
   'ACCEPTED',
   'IN_REVIEW',
@@ -37,7 +37,7 @@ const stateOf = (r: Resource) =>
 const editable = (resources: Resource[]) =>
   resources.find((r) => !LOCKED.has(stateOf(r)));
 
-/** Drops fields with no value, so an unset field is left as it is in App Store Connect. */
+/** Leaves unset fields as they are in App Store Connect. */
 const only = <T extends object>(fields: T) =>
   Object.fromEntries(
     Object.entries(fields).filter(([, v]) => v !== undefined && v !== ''),
@@ -75,7 +75,7 @@ export async function pushAppStoreListings(
   const list = async (path: string) =>
     (await call('GET', path)).data as Resource[];
 
-  /** Updates each language's localization of `parent`, adding the ones that don't exist yet. */
+  /** Updates or adds each language's localization of `parent`. */
   const localize = async (
     type: 'appInfoLocalizations' | 'appStoreVersionLocalizations',
     parent: { type: 'appInfo' | 'appStoreVersion'; plural: string; id: string },
@@ -119,7 +119,7 @@ export async function pushAppStoreListings(
     );
   } else {
     console.log(
-      '::notice::App Store: no editable app info, so name and subtitle are unchanged',
+      '::notice::App Store: app info is locked; name and subtitle unchanged',
     );
   }
 
@@ -128,7 +128,7 @@ export async function pushAppStoreListings(
   );
   if (!version) {
     console.log(
-      '::notice::App Store: no version being prepared, so description and keywords are unchanged. Create the next version in App Store Connect, then run this again.',
+      '::notice::App Store: no version in preparation; description and keywords unchanged',
     );
     return;
   }
