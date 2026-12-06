@@ -19,6 +19,18 @@ it, so a missing or extra key fails typecheck. Tern reloads when the phone's lan
 Tern facts and route stops have their own lists, `ternFacts.ts` and `routeStops.ts` per language. A
 test keeps them the same length and order as the English.
 
+## Server text
+
+- **Auth emails** come from the `send-auth-email` hook in the sibling `supabase-auth-emails`
+  repository, which writes Tern's in English, Spanish or Portuguese. Tern adds `lang=` to every
+  email link beside `app=tern` (`emailLinkParams`) and saves `lang` on a new account.
+- **Server errors** are English, so they never reach the screen. `serverErrorMessage` maps the
+  known ones (Supabase Auth's error codes, an unreachable server) to `auth.serverError`, and
+  anything else shows the screen's own translated fallback. A new form that shows a server
+  error goes through `useSubmit` or `serverErrorMessage`, never `error.message`.
+- The `plus` and `report-email` functions' replies never reach a person: the app only checks
+  whether `plus` answered, and report emails go to Tern's own inbox.
+
 ## Glossary
 
 | English             | Spanish                       | Portuguese                        |
@@ -40,7 +52,5 @@ Translations avoid gendered words about the person, and never judge food, weight
   matched by id; search Open Food Facts in the app's language, restoring missing accents first ("pina"
   finds 27 products, "piña" 2,091); make singulars and filler words per language. USDA is English
   only. Portion labels are stored ("large egg"), so translate them on screen with a dictionary.
-- **Server text:** auth emails (`supabase-auth-emails`, add `lang=` to the redirect as `app=tern`
-  already is) and server error messages are English.
 - **Outside the app:** store listings, and the privacy and support pages (the privacy policy needs a
   careful translation).

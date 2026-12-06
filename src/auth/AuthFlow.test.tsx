@@ -70,7 +70,12 @@ describe('the email typed while signing in', () => {
   it('shows only the error when a resend fails, not the last "check your email"', async () => {
     mockAuth.sendPasswordReset
       .mockResolvedValueOnce(undefined)
-      .mockRejectedValueOnce(new Error('email rate limit exceeded'));
+      .mockRejectedValueOnce(
+        Object.assign(new Error('email rate limit exceeded'), {
+          code: 'over_email_send_rate_limit',
+          status: 429,
+        }),
+      );
     app();
     fireEvent.changeText(
       await screen.findByLabelText('Email address'),
@@ -82,7 +87,12 @@ describe('the email typed while signing in', () => {
       screen.getByText('Check your email for a password reset link.'),
     ).toBeTruthy();
     await act(async () => fireEvent.press(screen.getByText('Send reset link')));
-    expect(screen.getByText('email rate limit exceeded')).toBeTruthy();
+    expect(
+      screen.getByText(
+        'Too many tries. Please wait a few minutes and try again.',
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText('email rate limit exceeded')).toBeNull();
     expect(
       screen.queryByText('Check your email for a password reset link.'),
     ).toBeNull();

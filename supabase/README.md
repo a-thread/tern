@@ -108,9 +108,9 @@ the two Vault secrets below exist, reports are saved and nothing is sent.
 
 Auth emails (confirm, reset, …) for every app in this Supabase project are sent by the
 `send-auth-email` hook in the sibling `supabase-auth-emails` repository, in each app's
-branding; its README covers setup. Tern's part is the `app=tern` it adds to every email link
-(`AuthContext`) and the `app: 'tern'` it saves on a new account, which is how the hook knows
-an email is Tern's.
+branding; its README covers setup. Tern's part is the `app=tern` and `lang=` it adds to every
+email link (`AuthContext`) and the `app: 'tern'` and `lang` it saves on a new account, which is
+how the hook knows an email is Tern's and which language to write it in.
 
 ## What's stored
 
