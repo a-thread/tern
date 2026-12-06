@@ -64,3 +64,22 @@ describe('Language.change', () => {
     expect(formatShortDate('2026-08-02')).toBe('Aug 2');
   });
 });
+
+describe('another language', () => {
+  afterEach(() => Language.change(Lang.En));
+
+  it('reads Spanish and Portuguese, plurals and numbers included', async () => {
+    await Language.change(Lang.Es);
+    expect(t('trends.title')).toBe('Tendencias');
+    expect(t('today.stepsHero.dayStreak', { count: 1 })).toBe('Racha de 1 día');
+    expect(formatNumber(8410)).toBe('8,410');
+    await Language.change(Lang.Pt);
+    expect(t('trends.title')).toBe('Tendências');
+    expect(t('today.stepsHero.dayStreak', { count: 2 })).toBe(
+      'Sequência de 2 dias',
+    );
+    expect(formatNumber(8410)).toBe('8.410');
+    expect(formatDecimal('78.2')).toBe('78,2');
+    expect(clockTime(19 * 60 + 5)).toBe('19:05');
+  });
+});

@@ -6,7 +6,7 @@ export const routeStops: StopTexts = {
     name: 'Islandia',
     note: 'Rumbo al sur, la ruta pasa por Islandia, hogar de una de las colonias de charrán ártico más grandes del mundo.',
     facts: [
-      'En Islandia al charrán ártico le dicen kría, por el sonido de su canto.',
+      'En Islandia al charrán ártico le dicen kría, por el sonido de su llamado.',
       'Los charranes que anidan se lanzan en picada contra quien se acerque demasiado, así que quienes caminan cerca de las colonias a veces llevan un palo sobre la cabeza.',
       'A mitad del verano el sol apenas se pone aquí, así que los charranes pueden pescar casi a toda hora.',
     ],
@@ -24,7 +24,7 @@ export const routeStops: StopTexts = {
     name: 'Las Azores',
     note: 'Islas en medio del océano, un raro pedazo de tierra junto al que pasan los charranes camino al sur.',
     facts: [
-      'Las Azores son nueve islas volcánicas, a unos 1400 km al oeste de Portugal.',
+      'Las Azores son nueve islas volcánicas, a unos 1,400 km al oeste de Portugal.',
       'Aquí anidan el charrán común y el charrán rosado, y las islas son uno de los lugares más importantes de Europa para el charrán rosado.',
     ],
   },
@@ -33,7 +33,7 @@ export const routeStops: StopTexts = {
     note: 'Frente al noroeste de África, la fresca corriente de Canarias corre hacia el sur, y los charranes la siguen hacia los trópicos.',
     facts: [
       'La isla más cercana está a solo unos 100 km de la costa de Marruecos.',
-      'El Teide, en Tenerife, con 3715 m, es la montaña más alta de España.',
+      'El Teide, en Tenerife, con 3,715 m, es la montaña más alta de España.',
       'Las islas deben su nombre a los perros (canis en latín), no a las aves. El canario recibió su nombre por las islas.',
     ],
   },
@@ -50,7 +50,7 @@ export const routeStops: StopTexts = {
     note: 'Por aquí las rutas se separan: la mayoría de los charranes rastreados siguió la costa africana, y algunos cruzaron el océano hasta Brasil.',
     facts: [
       'El archipiélago, frente a Guinea-Bisáu, tiene 88 islas e islotes, y solo unos 20 están habitados.',
-      'Sus planicies de marea reciben a cientos de miles de aves playeras en invierno, de las mayores concentraciones de África Occidental.',
+      'Sus planicies de marea reciben a cientos de miles de aves playeras en invierno, una de las mayores concentraciones de África Occidental.',
       'Los hipopótamos de aquí nadan en el mar entre las islas, algo que casi no hacen en ningún otro lugar.',
     ],
   },
@@ -93,7 +93,7 @@ export const routeStops: StopTexts = {
     name: 'Ciudad del Cabo',
     note: 'En la punta de África, la ruta gira hacia el océano Austral.',
     facts: [
-      'Mucha gente dice que los océanos Atlántico e Índico se juntan en el cabo Point, aunque el límite oficial está en el cabo de las Agujas, más al este.',
+      'Mucha gente dice que los océanos Atlántico e Índico se juntan en Cape Point, aunque el límite oficial está en el cabo de las Agujas, más al este.',
       'El charrán antártico, pariente cercano del charrán ártico, pasa el invierno austral en estas costas.',
     ],
   },
@@ -120,7 +120,7 @@ export const routeStops: StopTexts = {
     facts: [
       'La estación Halley, del British Antarctic Survey, se alza sobre este hielo flotante con patas y esquís, para poder remolcarla a un lugar más seguro.',
       'En 1985, científicos de Halley publicaron el descubrimiento del agujero en la capa de ozono.',
-      'En 2023 se desprendió de la barrera un trozo de unos 1550 km², que se convirtió en un nuevo iceberg.',
+      'En 2023 se desprendió de la barrera un trozo de unos 1,550 km², que se convirtió en un nuevo iceberg.',
     ],
   },
   weddell: {
@@ -128,7 +128,7 @@ export const routeStops: StopTexts = {
     note: 'Los charranes pasan aquí el verano austral, junto al hielo, con luz de día casi constante.',
     facts: [
       'El mar lleva el nombre de James Weddell, un cazador de focas británico que navegó por él en 1823.',
-      'Su hielo aplastó el barco de Shackleton, el Endurance, en 1915. Los restos se encontraron en 2022, a unos 3000 m de profundidad.',
+      'Su hielo aplastó el barco de Shackleton, el Endurance, en 1915. Los restos se encontraron en 2022, a unos 3,000 m de profundidad.',
       'Con verano en los dos extremos del viaje, el charrán ártico ve más luz de día que cualquier otro animal.',
     ],
   },
@@ -145,7 +145,7 @@ export const routeStops: StopTexts = {
     name: 'Las islas Orcadas del Sur',
     note: 'La última parada junto al hielo. Los charranes rastreados partieron al norte desde estas aguas a mediados de abril.',
     facts: [
-      'La base argentina Orcadas, en la isla Laurie, tiene personal desde 1904, más que cualquier otra estación de la Antártida.',
+      'La base argentina Orcadas, en la isla Laurie, tiene personal desde 1904, más tiempo que cualquier otra estación de la Antártida.',
       'Los cazadores de focas George Powell y Nathaniel Palmer descubrieron las islas en 1821.',
       'En 2009, el mar al sur de las islas se convirtió en la primera área marina protegida creada por completo en alta mar.',
     ],
@@ -162,7 +162,7 @@ export const routeStops: StopTexts = {
     name: 'Tristán de Acuña',
     note: 'De regreso a casa, los charranes dan la vuelta al Atlántico Sur en sentido antihorario, junto a la isla habitada más remota de la Tierra.',
     facts: [
-      'Unas 250 personas viven aquí, a unos 2400 km de Ciudad del Cabo, todas en un solo pueblo, Edimburgo de los Siete Mares.',
+      'Unas 250 personas viven aquí, a unos 2,400 km de Ciudad del Cabo, todas en un solo pueblo, Edimburgo de los Siete Mares.',
       'En 1961 una erupción volcánica obligó a toda la isla a irse a Inglaterra durante dos años.',
       'La cercana isla Gough es una de las islas de aves marinas más importantes del mundo.',
     ],
@@ -181,7 +181,7 @@ export const routeStops: StopTexts = {
     note: 'Una isla volcánica en medio del océano y una de las grandes colonias de charranes de los trópicos.',
     facts: [
       'El charrán sombrío anida aquí en enormes cantidades. Por su canto lo llaman “wideawake” en la isla, y el aeródromo lleva ese nombre por él.',
-      'Las tortugas verdes nadan más de 2000 km desde Brasil para poner sus huevos en sus playas.',
+      'Las tortugas verdes nadan más de 2,000 km desde Brasil para poner sus huevos en sus playas.',
       'El bosque nuboso de Green Mountain lo plantó la gente, desde la década de 1840, por consejo del botánico Joseph Hooker.',
     ],
   },
@@ -208,14 +208,14 @@ export const routeStops: StopTexts = {
     note: 'Tras rodear el giro, la ruta sube al norte junto a Terranova, de vuelta a la zona del océano donde los charranes se detuvieron camino al sur.',
     facts: [
       'El charrán ártico y el charrán común anidan en estas costas.',
-      'En primavera, icebergs de Groenlandia pasan flotando por aquí, por lo que la gente local llama el Callejón de los Icebergs.',
+      'En primavera, icebergs de Groenlandia pasan flotando por aquí, por el tramo que la gente local llama el Callejón de los Icebergs.',
     ],
   },
   scoresby: {
     name: 'El fiordo Scoresby',
     note: 'Casi en casa: el último tramo sube por la costa este de Groenlandia.',
     facts: [
-      'Es uno de los sistemas de fiordos más grandes del mundo, con brazos que se adentran unos 350 km tierra adentro.',
+      'Es uno de los sistemas de fiordos más grandes del mundo, con brazos que penetran unos 350 km tierra adentro.',
       'Ittoqqortoormiit, en su entrada, es uno de los pueblos más remotos de la Tierra, con unos 330 habitantes.',
       'El ballenero y científico William Scoresby cartografió esta costa en 1822.',
     ],
@@ -285,7 +285,7 @@ export const routeStops: StopTexts = {
     name: 'La isla Ámsterdam',
     note: 'Una escala en medio del océano Índico que nadie conocía hasta que se rastreó a estos charranes.',
     facts: [
-      'Los charranes árticos neerlandeses revelaron una escala desconocida en el océano Índico, cerca de la isla Ámsterdam, entre los 20 y los 40 °S.',
+      'Los charranes árticos neerlandeses revelaron una escala desconocida en el océano Índico, cerca de la isla Ámsterdam, entre los 20 y los 40°S.',
     ],
   },
   'nl-great-australian-bight': {
@@ -351,7 +351,7 @@ export const routeStops: StopTexts = {
     name: 'La Tierra de Mac. Robertson',
     note: 'El avance hacia el oeste sigue, entre el hielo y el océano Austral abierto.',
     facts: [
-      'Los charranes neerlandeses pasaron la mayor parte del verano austral en el océano Austral, más o menos entre los 35 °E y los 150 °E.',
+      'Los charranes neerlandeses pasaron la mayor parte del verano austral en el océano Austral, más o menos entre los 35°E y los 150°E.',
       'Hubo investigadores que plantearon que los charranes rodean la Antártida antes de volar al norte, pero el rastreo de los charranes neerlandeses no encontró señales de eso.',
     ],
   },
@@ -402,7 +402,7 @@ export const routeStops: StopTexts = {
     name: 'Más allá de las Azores',
     note: 'El Atlántico Norte una vez más, con Europa por delante.',
     facts: [
-      'La primera gran revisión de adónde migra el charrán ártico, en 1967, se armó a partir de recuperaciones de anillas y avistamientos.',
+      'La primera gran revisión de adónde migra el charrán ártico, en 1967, se armó a partir de recuperaciones de anillos y avistamientos.',
     ],
   },
   'nl-biscay': {
