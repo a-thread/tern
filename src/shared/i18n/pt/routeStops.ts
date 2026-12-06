@@ -99,7 +99,7 @@ export const routeStops: StopTexts = {
   },
   'polar-front': {
     name: 'A Frente Polar Antártica',
-    note: 'Aqui o frio Oceano Austral desliza por baixo da água mais quente que vem do norte, e o mar esfria em pouca distância.',
+    note: 'Aqui o frio Oceano Austral desliza por baixo da água mais quente que vem do norte, e o mar esfria de repente.',
     facts: [
       'Os marinheiros chamaram estas latitudes de Quarenta Rugidores e Cinquenta Furiosos, por causa dos ventos que sopram quase sem parar ao redor do globo.',
       'A frente circunda toda a Antártida sem interrupção, entre cerca de 50 e 60 graus sul.',
@@ -256,7 +256,7 @@ export const routeStops: StopTexts = {
     name: 'O Atlântico equatorial',
     note: 'Cruzando o Equador, rumo à metade sul do mundo.',
     facts: [
-      'Em um ano, um trinta-réis-do-ártico voa mais do que a volta da Terra pela linha do Equador.',
+      'Em um ano, um trinta-réis-do-ártico voa mais do que uma volta inteira na Terra pela linha do Equador.',
       'Os trinta-réis-do-ártico costumam migrar em grupos pequenos, de menos de 15 aves, mas as aves rastreadas cruzaram a linha do Equador com poucos dias de diferença.',
     ],
   },
@@ -283,7 +283,7 @@ export const routeStops: StopTexts = {
   },
   'nl-amsterdam-island': {
     name: 'Ilha Amsterdã',
-    note: 'Uma parada no meio do Oceano Índico que ninguém conhecia até estes trinta-réis serem rastreados.',
+    note: 'Uma parada no meio do Oceano Índico que ninguém conhecia até o rastreamento destes trinta-réis.',
     facts: [
       'Os trinta-réis-do-ártico holandeses revelaram uma parada que ninguém conhecia, no Oceano Índico, perto da ilha Amsterdã, entre 20 e 40°S.',
     ],
@@ -335,7 +335,7 @@ export const routeStops: StopTexts = {
   },
   'nl-prydz-bay': {
     name: 'Baía de Prydz',
-    note: 'Ainda na borda do gelo, já com meses de longo verão antártico.',
+    note: 'Ainda na borda do gelo, já há meses no longo verão antártico.',
     facts: [
       'Os trinta-réis rastreados dos Países Baixos passaram cerca de 273 dias longe da colônia, quase nove meses, incluindo uns 128 dias na zona de gelo da Antártida.',
     ],
@@ -357,7 +357,7 @@ export const routeStops: StopTexts = {
   },
   'nl-kemp-land': {
     name: 'Terra de Kemp',
-    note: 'Enxames de krill na água fria alimentam o longo verão inteiro.',
+    note: 'Enxames de krill na água fria garantem comida o longo verão inteiro.',
     facts: [
       'No extremo sul, os trinta-réis se alimentam de krill, animaizinhos parecidos com camarão que formam enxames no oceano frio.',
       'Na Antártida, os trinta-réis-do-ártico podem procurar comida junto com baleias-minke-antárticas, em águas abertas ao norte da banquisa.',

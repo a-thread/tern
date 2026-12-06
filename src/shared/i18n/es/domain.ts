@@ -5,7 +5,7 @@ export const domain: Messages<typeof en> = {
   savedMeals: {
     giveTheMealA: 'Ponle un nombre a la comida.',
     keepTheNameUnder:
-      'Usa menos de {{maxNameLength}} caracteres para el nombre.',
+      'El nombre debe tener menos de {{maxNameLength}} caracteres.',
     isARecipePick:
       '“{{name}}” es una receta. Elige otro nombre para guardar estos alimentos como comida.',
   },
@@ -20,18 +20,18 @@ export const domain: Messages<typeof en> = {
   },
   activityContext: {
     couldntSaveThatRest:
-      'No se pudo guardar ese día de descanso — inténtalo de nuevo.',
+      'No se pudo guardar ese día de descanso. Inténtalo de nuevo.',
   },
   barcodeFoodsContext: {
     couldntRememberThatBarcode: 'No se pudo guardar ese código de barras.',
   },
   dayNotesContext: {
-    couldntRemoveYourNote: 'No se pudo quitar tu nota — inténtalo de nuevo.',
-    couldntSaveYourNote: 'No se pudo guardar tu nota — inténtalo de nuevo.',
+    couldntRemoveYourNote: 'No se pudo quitar tu nota. Inténtalo de nuevo.',
+    couldntSaveYourNote: 'No se pudo guardar tu nota. Inténtalo de nuevo.',
   },
   foodContext: {
     couldntSaveThatChange:
-      'No se pudo guardar ese cambio — se actualizó tu registro.',
+      'No se pudo guardar ese cambio. Se actualizó tu registro.',
   },
   macroSplit: {
     balanced: 'Equilibrada',
@@ -59,8 +59,8 @@ export const domain: Messages<typeof en> = {
   },
   mealCheckInsContext: {
     couldntSaveHowThe:
-      'No se pudo guardar cómo fue la comida — inténtalo de nuevo.',
-    couldntUndoThatPlease: 'No se pudo deshacer — inténtalo de nuevo.',
+      'No se pudo guardar cómo fue la comida. Inténtalo de nuevo.',
+    couldntUndoThatPlease: 'No se pudo deshacer. Inténtalo de nuevo.',
   },
   mealCheckIn: {
     stillHungry: 'Aún con hambre',
@@ -76,7 +76,7 @@ export const domain: Messages<typeof en> = {
     feeling: '{{mealScoreWord}} · sensación: {{mealScoreWord2}}',
   },
   medicationContext: {
-    couldntSaveThatPlease: 'No se pudo guardar — inténtalo de nuevo.',
+    couldntSaveThatPlease: 'No se pudo guardar. Inténtalo de nuevo.',
   },
   moodEntry: {
     veryLow: 'Muy bajo',
@@ -95,8 +95,8 @@ export const domain: Messages<typeof en> = {
   },
   moodContext: {
     couldntSaveYourCheck:
-      'No se pudo guardar tu registro de ánimo — inténtalo de nuevo.',
-    couldntUndoThatPlease: 'No se pudo deshacer — inténtalo de nuevo.',
+      'No se pudo guardar tu registro de ánimo. Inténtalo de nuevo.',
+    couldntUndoThatPlease: 'No se pudo deshacer. Inténtalo de nuevo.',
   },
   movementEntry: {
     /** "35 min swim" */
@@ -146,10 +146,9 @@ export const domain: Messages<typeof en> = {
   },
   movementContext: {
     couldntSaveThatMovement:
-      'No se pudo guardar esa actividad — inténtalo de nuevo.',
-    couldntSaveThatChange:
-      'No se pudo guardar ese cambio — inténtalo de nuevo.',
-    couldntRemoveThatPlease: 'No se pudo quitar — inténtalo de nuevo.',
+      'No se pudo guardar esa actividad. Inténtalo de nuevo.',
+    couldntSaveThatChange: 'No se pudo guardar ese cambio. Inténtalo de nuevo.',
+    couldntRemoveThatPlease: 'No se pudo quitar. Inténtalo de nuevo.',
   },
   mealDraft: {
     addAtLeastOne: 'Agrega al menos un alimento.',
@@ -157,7 +156,7 @@ export const domain: Messages<typeof en> = {
   },
   savedMealsContext: {
     couldntSaveThatMeal:
-      'No se pudo guardar esa comida — se actualizó tu lista.',
+      'No se pudo guardar esa comida. Se actualizó tu lista.',
     addSomeFoodsTo: 'Primero agrega algunos alimentos a esta comida.',
     youAlreadyHaveA:
       'Ya tienes una comida llamada “{{name}}”. Elige otro nombre o desactiva la opción de guardarla como receta.',
@@ -179,14 +178,14 @@ export const domain: Messages<typeof en> = {
     hadSomethingToEat: '¿Ya comiste algo? Puedes agregarlo aquí.',
     whatDidLunchLook: '¿Qué hubo de almuerzo hoy?',
     takeYourTimeAdd:
-      'Tómate tu tiempo. Agrega el almuerzo cuando te parezca bien.',
+      'Tómate tu tiempo. Agrega el almuerzo cuando te venga bien.',
     midday: 'Mediodía',
     aLittleNoteAbout: 'Una notita sobre el almuerzo, si quieres.',
     lunchBreak: 'Pausa para almorzar',
     enjoyYourLunchYou: 'Disfruta tu almuerzo. Puedes agregarlo después.',
     noonIsh: 'Casi mediodía',
     whatsOnThePlate: '¿Qué hay en el plato hoy?',
-    ifYouveEatenTheres: 'Si ya comiste, aquí tienes un lugar para anotarlo.',
+    ifYouveEatenTheres: 'Si ya comiste, puedes anotarlo aquí.',
     dinner: 'Cena',
     wheneverYoureReadyAdd: 'Cuando quieras, agrega lo que comiste.',
     dinnerTime: 'Hora de la cena',
@@ -202,27 +201,26 @@ export const domain: Messages<typeof en> = {
     hopeDinnerWasA: 'Ojalá hayas disfrutado la cena. Agrégala cuando quieras.',
     timeToEat: 'Hora de comer',
     aLittleSomethingNow: 'Un bocado ahora, si todavía no has comido.',
-    haveYouHadA: '¿Has tenido un momento para comer hoy?',
+    haveYouHadA: '¿Ya tuviste un momento para comer hoy?',
     aGoodMomentFor: 'Un buen momento para comer algo.',
     aGentleNudge: 'Un recordatorio amable',
     somethingToEatWould: 'Comer algo ahora te caería bien.',
     takeALittleBreak: 'Tómate una pausa y come algo.',
-    lunchWheneverYouCan: 'El almuerzo, cuando puedas hacerle un espacio.',
+    lunchWheneverYouCan: 'Un espacio para el almuerzo, cuando puedas.',
     timeForSomethingTo: 'Un momento para comer algo antes de que acabe el día.',
     beforeBed: 'Antes de dormir',
-    haveYouEatenTonight:
-      '¿Ya comiste esta noche? Algo ahora te ayuda más tarde.',
-    aGoodMomentFor2: 'Un buen momento para cenar, si aún no lo has hecho.',
-    somethingToEatNow: 'Algo de comer ahora, para no irte a dormir con hambre.',
+    haveYouEatenTonight: '¿Ya cenaste? Comer algo ahora te ayudará más tarde.',
+    aGoodMomentFor2: 'Un buen momento para la cena, si todavía no has cenado.',
+    somethingToEatNow: 'Un bocadito ahora, para no irte a dormir con hambre.',
     dinnerOrEvenA:
       'La cena, o aunque sea un snack, antes de que se haga tarde.',
     evening: 'Noche',
-    haveSomethingToEat: 'Algo de comer, mientras todavía hay tiempo.',
+    haveSomethingToEat: 'Come algo, que todavía hay tiempo.',
   },
   medication: {
     giveTheMedicationA: 'Ponle un nombre al medicamento.',
     keepTheNameUnder:
-      'Usa menos de {{maxNameLength}} caracteres para el nombre.',
+      'El nombre debe tener menos de {{maxNameLength}} caracteres.',
   },
   reminderPlan: {
     dailyWeighIn: 'Pesaje diario',
@@ -245,7 +243,7 @@ export const domain: Messages<typeof en> = {
     and: '{{minutes}} y {{minutes2}}',
     everyDay: 'Todos los días, {{minutes}}',
     anEveningNudgeIf:
-      'Un aviso por la noche si la meta de hoy aún no se cumple, y una nota por la mañana cuando se usó un protector',
+      'Un aviso por la noche si aún no cumples la meta de hoy, y una nota por la mañana si se usó un protector',
     everyHoursTo_one: 'Cada hora, de {{minutes}} a {{minutes2}}',
     everyHoursTo_other: 'Cada {{count}} horas, de {{minutes}} a {{minutes2}}',
   },
@@ -262,13 +260,13 @@ export const domain: Messages<typeof en> = {
     keepsItGoingStepsOrMovement:
       'Llegar a tu meta de pasos o de movimiento mantiene tu racha.',
     aStreakFreezeHas: ' Si no, un protector de racha te cubre.',
-    todaySoFar: 'Hoy hasta ahora',
+    todaySoFar: 'Así va tu día',
     youreDaysIn: 'Llevas {{n}} días. {{keep}}{{freezeLine}}',
     yourStreak: 'Tu racha',
     daysAndCounting: 'Ya van {{n}} días. {{keep}}{{freezeLine}}',
     thisEvening: 'Esta noche',
     yourDayStreakIs:
-      'Tu racha de {{n}} días espera la meta de hoy.{{freezeLine}}',
+      'Tu racha de {{n}} días está esperando la meta de hoy.{{freezeLine}}',
     freezeUsed: 'Protector usado',
     aStreakFreezeCovered:
       'Un protector de racha cubrió el día de ayer, así que tu racha de {{n}} días sigue en pie.',
@@ -289,7 +287,7 @@ export const domain: Messages<typeof en> = {
   },
   settingsContext: {
     couldntSaveYourSettings:
-      'No se pudieron guardar tus ajustes — puede que no se conserven.',
+      'No se pudieron guardar tus ajustes. Es posible que no se mantengan.',
   },
   subscription: {
     aYear: '{{price}} al año',
@@ -312,8 +310,8 @@ export const domain: Messages<typeof en> = {
     bringSomethingYouCould: 'Trae algo que podrías comer cada semana',
   },
   waterContext: {
-    couldntSaveThatDrink: 'No se pudo guardar esa bebida — inténtalo de nuevo.',
-    couldntUndoThatPlease: 'No se pudo deshacer — inténtalo de nuevo.',
+    couldntSaveThatDrink: 'No se pudo guardar esa bebida. Inténtalo de nuevo.',
+    couldntUndoThatPlease: 'No se pudo deshacer. Inténtalo de nuevo.',
   },
   routes: {
     theGreenlandRoute: 'La ruta de Groenlandia',
@@ -341,11 +339,10 @@ export const domain: Messages<typeof en> = {
   },
   waypointsContext: {
     couldntSaveYourWaypoints:
-      'No se pudieron guardar tus puntos de ruta — inténtalo de nuevo.',
+      'No se pudieron guardar tus puntos de ruta. Inténtalo de nuevo.',
   },
   weightContext: {
-    couldntSaveThatChange:
-      'No se pudo guardar ese cambio — inténtalo de nuevo.',
-    couldntSaveThatWeigh: 'No se pudo guardar ese pesaje — inténtalo de nuevo.',
+    couldntSaveThatChange: 'No se pudo guardar ese cambio. Inténtalo de nuevo.',
+    couldntSaveThatWeigh: 'No se pudo guardar ese pesaje. Inténtalo de nuevo.',
   },
 };

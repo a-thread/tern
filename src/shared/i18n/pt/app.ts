@@ -4,15 +4,15 @@ import type { Messages } from '../messages';
 export const app: Messages<typeof en> = {
   authGate: {
     syncIsOffSo:
-      'A sincronização está desligada, então seu registro fica neste celular. Ligue quando quiser em Ajustes › Conta e dados.',
+      'A sincronização está desligada, então seu registro fica neste celular. Ative quando quiser em Ajustes › Conta e dados.',
     syncIsOffSo2:
       'A sincronização está desligada, então o Tern está salvando neste celular. Ainda não deu para copiar para cá o registro da sua conta; o Tern vai tentar de novo.',
     consentWithdrawnYourLog:
       'Consentimento retirado. Seu registro está neste celular, e a cópia da sua conta foi apagada.',
     consentWithdrawnAndYour:
-      'Consentimento retirado e seu registro está neste celular, mas ainda não deu para apagar a cópia da sua conta. Use Apagar meus dados para tentar de novo.',
+      'Consentimento retirado. Seu registro está neste celular, mas ainda não deu para apagar a cópia da sua conta. Toque em Apagar meus dados para tentar de novo.',
     yourAccountCantSync:
-      'Sua conta ainda não pode sincronizar, então por enquanto o Tern está salvando neste celular. Tudo vai para a sua conta assim que o Tern Plus for confirmado.',
+      'Sua conta ainda não sincroniza, então por enquanto o Tern está salvando neste celular. Tudo passa para a sua conta assim que o Tern Plus for confirmado.',
     movedEntriesFromThis_one:
       '{{count}} registro foi movido deste celular para a sua conta.',
     movedEntriesFromThis_other:
@@ -28,6 +28,6 @@ export const app: Messages<typeof en> = {
   },
   remindersSync: {
     notificationsAreOffFor:
-      'As notificações do Tern estão desligadas — ative nos ajustes do sistema.',
+      'As notificações do Tern estão desativadas — ative nos ajustes do celular.',
   },
 };

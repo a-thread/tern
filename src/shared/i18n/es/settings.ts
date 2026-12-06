@@ -4,7 +4,8 @@ import type { Messages } from '../messages';
 export const settings: Messages<typeof en> = {
   about: {
     aboutTern: 'Acerca de Tern',
-    aKinderTrackerBuilt: 'Un registro más amable, hecho para ir lejos',
+    aKinderTrackerBuilt:
+      'Un seguimiento más amable, pensado para el largo plazo',
     ternIsNamedFor:
       'Tern lleva el nombre del charrán ártico, el ave con la migración más larga del planeta. Cada día que estás presente, el tuyo vuela un poco más lejos.',
     whatTernPromises: 'Lo que Tern promete',
@@ -14,13 +15,13 @@ export const settings: Messages<typeof en> = {
     hideTheNumbersOr:
       '• Oculta los números o desactiva el peso, las rachas y las metas, gratis.',
     noAdsNoAccount:
-      '• Sin anuncios, sin necesidad de cuenta, y tus datos nunca se venden.',
+      '• Sin anuncios, sin cuenta obligatoria y sin vender nunca tus datos.',
     aTrackingToolNot: '• Una herramienta de seguimiento, no consejo médico.',
     aLetterFromAiden: 'Una carta de Aiden',
     supportTern: 'Apoya a Tern',
     bringTernAFish: 'Llévale un pez a Tern',
     ifTernHasHelped:
-      'Si Tern te ha ayudado, puedes dejar una propina. Una propina no desbloquea nada.',
+      'Si Tern te ha ayudado, puedes dejar una propina. No desbloquea nada.',
   },
   letterRest: {
     couldntOpen: 'No se pudo abrir {{what}}.',
@@ -29,7 +30,7 @@ export const settings: Messages<typeof en> = {
     myHopeIsThat:
       'Mi deseo es que Tern siga siendo gratis, y que Tern Plus cubra la cuenta y la sincronización, para que personas como nosotros sigamos volando hacia nuestras metas, y más allá.',
     ifYoureAFellow:
-      'Si también programas (o solo te da curiosidad), puedes ver el código fuente en GitHub. Y si Tern te dice algo, ¡me encantaría saber de ti!',
+      'Si también programas (o solo te da curiosidad), puedes ver el código fuente en GitHub. Y si Tern conecta contigo, ¡me encantaría saber de ti!',
     iHopeYouGet:
       'Ojalá este proyecto te dé un poco de la alegría que me ha dado a mí.',
     sourceCodeOnGithub: 'Código fuente en GitHub',
@@ -65,7 +66,7 @@ export const settings: Messages<typeof en> = {
       'No se pudo conectar con la tienda. Inténtalo de nuevo.',
   },
   aboutSummary: {
-    whyTernExistsAnd: 'Por qué existe Tern, y un frasco de propinas',
+    whyTernExistsAnd: 'Por qué existe Tern, y cómo dejar una propina',
     whyTernExists: 'Por qué existe Tern',
   },
   activitySettings: {
@@ -82,7 +83,7 @@ export const settings: Messages<typeof en> = {
       'Natación, bici, pesas, clases: sin calorías, solo minutos',
     countsAsAGoal: 'Cuenta como día de meta',
     minutesOfMovementMakes:
-      '{{movementGoalMinutes}} minutos de movimiento lo convierten en día de meta, aunque no llegues a tus pasos. Caminar y correr ya cuentan como pasos.',
+      '{{movementGoalMinutes}} minutos de movimiento lo convierten en día de meta, aunque no completes tus pasos. Caminar y correr ya cuentan como pasos.',
     fewerMinutes: 'Menos minutos',
     moreMinutes: 'Más minutos',
   },
@@ -171,7 +172,7 @@ export const settings: Messages<typeof en> = {
     movementDays: '  Días con movimiento registrado: {{logged}} de {{days}}',
     restDays: '  Días de descanso tomados: {{rest}}',
     ternSummary: 'Resumen de Tern',
-    couldntMakeTheSummary: 'No se pudo crear el resumen — inténtalo de nuevo.',
+    couldntMakeTheSummary: 'No se pudo crear el resumen. Inténtalo de nuevo.',
     shareASummary: 'Compartir un resumen',
     aPlainSummaryOf:
       'Un resumen sencillo de tus comidas y cómo te cayeron, con peso, ánimo y movimiento si los registras. Sigue tus ajustes de visualización y deja fuera las notas que escribiste. Tú eliges a quién se lo envías.',
@@ -202,7 +203,7 @@ export const settings: Messages<typeof en> = {
       'Tern deja de sincronizar y conserva tu registro en este teléfono. Se borra la copia de tu cuenta en el servidor. Tu cuenta y Tern Plus se mantienen, y puedes volver a aceptar más adelante.',
     withdraw: 'Retirar',
     couldntWithdrawConsentPlease:
-      'No se pudo retirar el consentimiento — inténtalo de nuevo.',
+      'No se pudo retirar el consentimiento. Inténtalo de nuevo.',
     healthDataConsentGiven:
       'Consentimiento de datos de salud, otorgado el {{since}}. Retirar',
     withdrawConsent2: 'Retirar consentimiento',
@@ -212,8 +213,8 @@ export const settings: Messages<typeof en> = {
   dataSection: {
     saved: 'Se guardó {{savedAs}}.',
     couldntExportYourData:
-      'No se pudieron exportar tus datos — inténtalo de nuevo.',
-    couldntOpenThatFile: 'No se pudo abrir ese archivo — inténtalo de nuevo.',
+      'No se pudieron exportar tus datos. Inténtalo de nuevo.',
+    couldntOpenThatFile: 'No se pudo abrir ese archivo. Inténtalo de nuevo.',
     restoreFromThisFile: '¿Restaurar desde este archivo?',
     everythingInTheExport:
       'Todo lo que hay en la exportación se agrega a este teléfono. Lo que ya está aquí se queda, y tus ajustes se reemplazan por los del archivo. Si prefieres empezar de cero desde el archivo, primero borra tus datos.',
@@ -224,30 +225,30 @@ export const settings: Messages<typeof en> = {
     restoredEntries_other: 'Se restauraron {{count}} registros.',
     everythingInThatFile: 'Todo lo de ese archivo ya estaba aquí.',
     couldntRestoreThatFile:
-      'No se pudo restaurar ese archivo — no se cambió nada.',
+      'No se pudo restaurar ese archivo. No se cambió nada.',
     deleteAllYourData: '¿Borrar todos tus datos?',
     thisErasesYourFood:
-      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicación y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
+      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
     thisErasesYourFood2:
-      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicación y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
+      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
     thisErasesYourFood3:
-      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicación y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
+      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
     thisErasesYourFood4:
-      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicación y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
+      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
     delete: 'Borrar',
     couldntDeleteYourData:
-      'No se pudieron borrar tus datos — inténtalo de nuevo.',
+      'No se pudieron borrar tus datos. Inténtalo de nuevo.',
     couldntOpenCancelTern:
-      'No se pudo abrir {{storeName}} — cancela Tern Plus desde su página de suscripciones.',
+      'No se pudo abrir {{storeName}}. Cancela Tern Plus desde su página de suscripciones.',
     deleteYourAccount: '¿Borrar tu cuenta?',
     thisPermanentlyDeletesYour:
-      'Esto borra para siempre tu cuenta y todos tus datos: tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicación y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer.\n\nEsto no cancela Tern Plus. Cancélalo primero en {{store}}, o se te seguirá cobrando.',
+      'Esto borra para siempre tu cuenta y todos tus datos: tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer.\n\nEsto no cancela Tern Plus. Cancélalo primero en {{store}}, o te seguirán cobrando.',
     thisPermanentlyDeletesYour2:
-      'Esto borra para siempre tu cuenta y todos tus datos: tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicación y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer.',
+      'Esto borra para siempre tu cuenta y todos tus datos: tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer.',
     deleteAccount: 'Borrar cuenta',
     open: 'Abrir {{store}}',
     couldntDeleteYourAccount:
-      'No se pudo borrar tu cuenta — inténtalo de nuevo.',
+      'No se pudo borrar tu cuenta. Inténtalo de nuevo.',
     exportMyData: 'Exportar mis datos',
     saveAFileOf: 'Guarda un archivo con todo, para restaurarlo más adelante',
     saveAFileOf2: 'Guarda un archivo con todo',
@@ -263,7 +264,7 @@ export const settings: Messages<typeof en> = {
     closeYourAccountAnd: 'Cierra tu cuenta y borra todos tus datos',
   },
   logOutSection: {
-    couldntLogOutPlease: 'No se pudo cerrar sesión — inténtalo de nuevo.',
+    couldntLogOutPlease: 'No se pudo cerrar sesión. Inténtalo de nuevo.',
     notEverythingHasSynced: 'No todo se ha sincronizado',
     changesHaventReachedYour_one:
       '{{count}} cambio aún no llega a tu cuenta. Se queda en este teléfono y se sincroniza cuando vuelvas a iniciar sesión.',
@@ -275,7 +276,7 @@ export const settings: Messages<typeof en> = {
   },
   plusSection: {
     couldntOpenManageTern:
-      'No se pudo abrir {{store}} — administra Tern Plus desde su página de suscripciones.',
+      'No se pudo abrir {{store}}. Administra Tern Plus desde su página de suscripciones.',
     ternPlusIsOn: 'Tern Plus está activo',
     makeYourAccountTo:
       'Crea tu cuenta para empezar a sincronizar tus datos. Para cambiar de plan o cancelar, ve a {{store}}.',
@@ -340,7 +341,7 @@ export const settings: Messages<typeof en> = {
     recommendedReadableWithoutColor:
       'Recomendado — se entiende sin distinguir colores',
     novaIsAFood:
-      'NOVA es una escala de la ciencia de los alimentos sobre qué tan procesado está algo — no mide qué tan “bueno” es. Desactívala por completo si no te sirve.',
+      'NOVA es una escala científica que indica qué tan procesado está un alimento, no qué tan “bueno” es. Desactívala por completo si no te sirve.',
     preview: 'Vista previa',
     calories: 'Calorías',
     showCalorieCounts: 'Mostrar calorías',
@@ -364,10 +365,10 @@ export const settings: Messages<typeof en> = {
   },
   healthData: {
     couldntSyncYourSteps:
-      'No se pudieron sincronizar tus pasos — inténtalo de nuevo.',
+      'No se pudieron sincronizar tus pasos. Inténtalo de nuevo.',
     stepsSynced: 'Pasos sincronizados.',
     stepsArentConnectedTap:
-      'Los pasos no están conectados — toca Desactivado para permitir el acceso.',
+      'Los pasos no están conectados. Toca «Desactivado» para permitir el acceso.',
     healthData: 'Datos de salud',
     settings: 'Ajustes',
     lastSynced: 'Última sincronización: {{loggedAt}}',
@@ -402,14 +403,14 @@ export const settings: Messages<typeof en> = {
   medication: {
     stopTracking: '¿Dejar de registrar {{name}}?',
     itsHistoryIsRemoved: 'Su historial también se borra. No se puede deshacer.',
-    medication: 'Medicación',
+    medication: 'Medicamentos',
     settings: 'Ajustes',
     optionalTernOnlyKeeps:
-      'Opcional. Tern solo guarda si tomaste cada una, nada sobre dosis ni motivos. Toca una medicación en Hoy para marcarla como tomada. ¿Tomas una más de una vez al día? Agrégala otra vez por cada toma.',
-    addAnother: 'Agregar otra',
-    addAMedication: 'Agregar una medicación',
+      'Opcional. Tern solo guarda si tomaste cada uno, nada sobre dosis ni motivos. Toca un medicamento en Hoy para marcarlo como tomado. ¿Tomas alguno más de una vez al día? Agrégalo otra vez por cada toma.',
+    addAnother: 'Agregar otro',
+    addAMedication: 'Agregar un medicamento',
     nameEGVitamin: 'Nombre, p. ej. Vitamina D',
-    medicationName: 'Nombre de la medicación',
+    medicationName: 'Nombre del medicamento',
     youreTrackingTheMost:
       'Ya registras el máximo que Tern admite ({{maxCount}}).',
     nameOf: 'Nombre de {{name}}',
@@ -517,18 +518,18 @@ export const settings: Messages<typeof en> = {
     moodCheckIn: 'Registro de ánimo',
     moodAndStress: 'Ánimo y estrés',
     aReminderStaysQuiet:
-      'Un recordatorio no suena si ya hiciste hoy lo que te recuerda: registrar todas las comidas, pesarte, llegar a tu meta de agua, registrar tu ánimo o tomar una medicación.',
+      'Un recordatorio no suena si ya hiciste hoy lo que te recuerda: registrar todas las comidas, pesarte, llegar a tu meta de agua, registrar tu ánimo o tomar un medicamento.',
   },
   restDays: {
     restDays: 'Días de descanso',
     arcticTernsStopFor:
-      'Los charranes árticos se detienen semanas enteras a mitad de la migración para descansar y reponer fuerzas. Aquí los días de descanso funcionan igual: son parte de la ruta, no una pausa de ella.',
+      'Los charranes árticos se detienen semanas enteras a mitad de la migración para descansar y reponer fuerzas. Aquí los días de descanso funcionan igual: son parte de la ruta, no un desvío.',
     allowance: 'Cupo',
     restDaysPerWeek: 'Días de descanso por semana',
     unusedOnesDontCarry: 'Los que no uses no se acumulan',
     autoDetect: 'Detección automática',
     countAPastDay:
-      'Cuenta un día pasado por debajo de tu meta como descanso, dentro de tu cupo',
+      'Cuenta como descanso un día pasado en que no llegaste a tu meta, dentro de tu cupo',
     whatARestDay: 'Qué hace un día de descanso',
     keepsYourStreak: 'Mantiene tu racha',
     theCountHoldsIt: 'La cuenta se mantiene; no aumenta',
@@ -564,7 +565,7 @@ export const settings: Messages<typeof en> = {
     water: 'Agua',
     moodAndStress: 'Ánimo y estrés',
     notes: 'Notas',
-    medication: 'Medicación',
+    medication: 'Medicamentos',
     app: 'App',
     reminders: 'Recordatorios',
     healthData: 'Datos de salud',
@@ -609,15 +610,15 @@ export const settings: Messages<typeof en> = {
     adaptiveTarget: 'Meta adaptativa',
     adaptMyTarget: 'Adaptar mi meta',
     learnsHowMuchEnergy:
-      'Aprende cuánta energía usas a partir de tu registro y tu tendencia de peso',
+      'Aprende cuánta energía gastas a partir de tu registro y tu tendencia de peso',
     needsWeightTracked: 'Requiere registrar el peso',
     aimingTo: 'Quiero',
     workingItOut: 'Calculando…',
-    learningYourEnergyUse: 'Aprendiendo cuánta energía usas',
+    learningYourEnergyUse: 'Aprendiendo cuánta energía gastas',
     ofDaysLoggedOf:
       '{{loggedDays}} de {{neededDays}} días registrados · {{weighIns}} de {{neededWeighIns}} pesajes, en los últimos {{windowDays}} días',
     untilThenYourTarget: 'Mientras tanto, tu meta se queda como la pusiste.',
-    youUseAboutA: 'Usas unas {{kcal}} al día',
+    youUseAboutA: 'Gastas unas {{kcal}} al día',
     lastDaysLoggedA:
       'Últimos {{windowDays}} días: registraste {{meanIntake}} al día en promedio, y tu tendencia de peso se mantuvo estable. Probablemente entre {{low}} y {{high}}.',
     lastDaysLoggedA2:
@@ -632,7 +633,7 @@ export const settings: Messages<typeof en> = {
       'Las sugerencias cambian tu meta como máximo 100 por semana y nunca se aplican solas. El ejercicio ya está incluido, así que los entrenamientos nunca suman calorías por sí solos.',
     howTheAdaptiveTarget: 'Cómo funciona la meta adaptativa',
     ternComparesWhatYouve:
-      'Tern compara lo que registraste en los últimos {{windowDays}} días con cómo cambió tu tendencia de peso, para calcular cuánto usas en realidad.',
+      'Tern compara lo que registraste en los últimos {{windowDays}} días con cómo cambió tu tendencia de peso, para calcular cuánto gastas en realidad.',
     thatIncludesEverythingYou:
       'Eso incluye todo lo que haces, desde entrenar hasta caminar, así que suele ser más preciso que una estimación de cualquier actividad por separado.',
     itNeedsFullyLogged:
@@ -641,7 +642,7 @@ export const settings: Messages<typeof en> = {
   macrosTab: {
     intakeBars: 'Barras de consumo',
     proteinAsAMinimum: 'Proteína como mínimo',
-    somethingToReachNot: 'Algo a lo que llegar, no un límite',
+    somethingToReachNot: 'Algo que alcanzar, no un límite',
   },
   targets: {
     calories: 'Calorías',
@@ -654,7 +655,7 @@ export const settings: Messages<typeof en> = {
     targetsAreAReference:
       'Las metas son un punto de referencia, no un límite. Tern no te avisa si te pasas, y pasarte nunca afecta tu racha ni tus puntos de ruta.',
     mealsStillLogCalories:
-      'Las comidas siguen registrando calorías y macros en segundo plano — solo que no se muestran como meta.',
+      'Tern sigue registrando las calorías y macros de tus comidas en segundo plano; solo que no se muestran como meta.',
   },
   waterSettingsRows: {
     trackWater: 'Registrar agua',

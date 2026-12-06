@@ -33,7 +33,7 @@ export const shared: Messages<typeof en> = {
     theZoneStartsAround:
       'La zona parte de tu meta de calorías, con un margen de alrededor del 15% hacia cada lado. Puedes definir la tuya en Metas de calorías y macros.',
     beingBelowOrAbove:
-      'Quedar por debajo o por encima es solo información. Tern nunca te advierte y nunca afecta tu racha ni tus puntos de ruta.',
+      'Quedar por debajo o por encima es solo información. Tern no te avisa de nada, y eso nunca afecta tu racha ni tus puntos de ruta.',
     changeTheZone: 'Cambiar la zona',
     aboutYourMacroTargets: 'Sobre tus metas de macros',
     targetsAreAReference: 'Las metas son un punto de referencia, no un límite.',
@@ -97,7 +97,7 @@ export const shared: Messages<typeof en> = {
     foodInItsNatural:
       'Alimentos en su estado natural, o simplemente cocidos, congelados o secos. Los básicos de cocina, como aceite, mantequilla, azúcar y harina, también cuentan como naturales.',
     freshOrFrozenFruit:
-      'Frutas y verduras frescas o congeladas, huevos, carne y pescado sin preparar, leche, yogur natural, arroz, avena, frijoles secos, nueces sin sal, café y té.',
+      'Frutas y verduras frescas o congeladas, huevos, carne y pescado sin procesar, leche, yogur natural, arroz, avena, frijoles secos, nueces sin sal, café y té.',
     wholeFoodsWithSalt:
       'Alimentos naturales con sal, azúcar o aceite añadidos, o enlatados, curados, fermentados u horneados de forma sencilla.',
     freshBakedBreadCheese:
@@ -111,7 +111,7 @@ export const shared: Messages<typeof en> = {
     aboutProcessingLevels: 'Sobre los niveles de procesamiento',
     close: 'Cerrar',
     novaIsAFood:
-      'NOVA es una escala de la ciencia de los alimentos que indica qué tan procesado está algo. Tern la agrupa en tres tipos de alimentos. Describen el alimento, no si deberías comerlo.',
+      'NOVA es una escala científica que indica qué tan procesado está un alimento. Tern la agrupa en tres tipos de alimentos. Describen el alimento, no si deberías comerlo.',
     nova: '{{label}} · NOVA {{levels}}',
     forExample: 'Por ejemplo: ',
   },
@@ -182,7 +182,7 @@ export const shared: Messages<typeof en> = {
     ternStillNeedsPermission:
       'Tern todavía necesita permiso para leer tus pasos.',
     couldntConnectPleaseTry:
-      'No se pudo conectar con {{healthApp}} — inténtalo de nuevo.',
+      'No se pudo conectar con {{healthApp}}. Inténtalo de nuevo.',
   },
   confirm: {
     cancel: 'Cancelar',

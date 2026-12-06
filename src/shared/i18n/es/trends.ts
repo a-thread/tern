@@ -63,7 +63,7 @@ export const trends: Messages<typeof en> = {
     longestStreak: 'racha más larga',
     strongest: '{{steps}} pasos — tu día más activo',
     quietest: '{{steps}} pasos — tu día más tranquilo',
-    note: 'Patrones como estos son solo información — útiles para planear, no una razón para exigirte más en un día tranquilo.',
+    note: 'Estos patrones son solo información: sirven para planear, no para exigirte más en un día tranquilo.',
   },
 
   weight: {
@@ -85,7 +85,7 @@ export const trends: Messages<typeof en> = {
     entries: 'Registros',
     noEntries: 'Aún no hay registros',
     logFirst: 'Registra tu primer peso desde Hoy',
-    note: 'El peso cambia por muchas razones — sueño, sal, hidratación, hora del día. La línea de tendencia es lo que vale la pena mirar.',
+    note: 'El peso cambia por muchas razones: el sueño, la sal, la hidratación, la hora del día. Lo que vale la pena mirar es la línea de tendencia.',
   },
 
   food: {
@@ -102,13 +102,13 @@ export const trends: Messages<typeof en> = {
   energy: {
     title: 'Estimación de energía',
     perDay: '{{calories}} al día',
-    period: 'lo que pareces gastar · últimas {{weeks}} semanas',
+    period: 'lo que parece que gastas · últimas {{weeks}} semanas',
     learning:
       'aún aprendiendo: necesita {{days}} días registrados y {{weighIns}} pesajes',
     chart: 'Gasto de energía estimado y consumo registrado por semana',
     weekUse: 'gasto {{calories}}',
     weekLogged: 'registrado {{calories}}',
-    legendUse: 'lo que pareces gastar',
+    legendUse: 'lo que parece que gastas',
     legendLogged: 'consumo registrado',
   },
 
@@ -142,7 +142,7 @@ export const trends: Messages<typeof en> = {
     days_other: '{{count}} días',
     withNote: 'con una nota {{range}}',
     noneInRange: 'Aún no hay notas en este rango. Agrega una desde Hoy.',
-    none: 'Aún no hay notas. Escribe una desde Hoy: cómo se siente tu cuerpo, qué se interpuso, cualquier cosa que quieras recordar.',
+    none: 'Aún no hay notas. Escribe una desde Hoy: cómo se siente tu cuerpo, qué te lo puso difícil, cualquier cosa que quieras recordar.',
     tapNote:
       'Toca una nota para ver los pasos y la comida de ese día junto a ella.',
   },

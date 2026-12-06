@@ -1,7 +1,7 @@
 /** The tern facts on Today, in the same order as the English list. */
 export const ternFacts: readonly string[] = [
-  'Un charrán ártico vuela unos 70,000 km (44,000 millas) cada año, la migración más larga de cualquier animal.',
-  'Los charranes árticos persiguen el verano: pasan el verano boreal en el Ártico y el verano austral cerca de la Antártida, así que ven más luz de día que cualquier otro animal.',
+  'Un charrán ártico vuela unos 70,000 km (44,000 millas) cada año, la migración más larga del reino animal.',
+  'Los charranes árticos persiguen el verano: pasan el verano boreal en el Ártico y el verano austral cerca de la Antártida, así que ven más horas de luz que cualquier otro animal.',
   'Un charrán ártico longevo puede volar más de 2.4 millones de km (1.5 millones de millas) en su vida, unos tres viajes de ida y vuelta a la Luna.',
   'Pese a toda esa distancia, un charrán ártico pesa solo unos 100 gramos (unas 3½ onzas).',
   'Los charranes no vuelan en línea recta hacia el sur. Siguen una ruta sinuosa, en forma de S, por el Atlántico, y aprovechan los vientos para hacer el viaje más fácil.',
@@ -16,7 +16,7 @@ export const ternFacts: readonly string[] = [
   'Los charranes árticos se reproducen en todo el extremo norte, desde Groenlandia e Islandia hasta Alaska y Siberia.',
   'Un charrán ártico no vuela sin parar. Se detiene en el camino para comer y descansar, y aun así llega al otro extremo.',
   'Los charranes árticos comen sobre todo peces pequeños y crustáceos diminutos parecidos a camarones, que atrapan en la superficie o justo debajo.',
-  'Los charranes árticos son tan ligeros, con cuerpos pequeños y alas estrechas, que pueden planear por el cielo con una brisa.',
+  'Los charranes árticos son tan ligeros, con su cuerpo pequeño y sus alas estrechas, que una simple brisa les basta para planear.',
   'En reposo, las largas plumas de la cola del charrán ártico sobresalen más allá de las alas plegadas, una forma de distinguirlo del charrán común.',
   'En 2016 se registró que un charrán ártico con rastreador voló unos 96,000 km en un solo año de migración.',
   'BirdLife ha identificado 83 Áreas Importantes para la Conservación de las Aves y la Biodiversidad para el charrán ártico, desde Svalbard hasta Irlanda.',
@@ -71,7 +71,7 @@ export const ternFacts: readonly string[] = [
   'Los charranes árticos llegan a sus colonias desde finales de abril en los Países Bajos hasta finales de junio en la bahía de Hudson.',
   'Las colonias de charrán ártico van desde unas pocas parejas hasta decenas de miles.',
   'Los charranes árticos tienen la cola más larga y la cabeza más pequeña que los charranes comunes, con un borde negro más estrecho bajo el ala.',
-  'En las islas de Maine, quienes investigan aves marinas usan sombrero, un colador y una capucha para amortiguar los golpes de los charranes en picada.',
+  'En las islas de Maine, quienes investigan aves marinas se ponen un sombrero, un colador y una capucha para amortiguar los golpes de los charranes en picada.',
   'Los charranes árticos pueden pescar en agua fría, porque sus plumas los mantienen abrigados incluso al zambullirse.',
   'Los charranes tienen el pico delgado y puntiagudo, hecho para atrapar peces cerca de la superficie más que para desgarrar la comida.',
   'Alrededor de la bahía de Hudson, la tierra se eleva unos 12 mm al año y une las islas de anidación con tierra firme, y los charranes abandonan una isla cuando los zorros pueden llegar caminando.',

@@ -29,20 +29,20 @@ export const shared: Messages<typeof en> = {
   intakeInfoCopy: {
     aboutYourTargetZone: 'Sobre sua zona-alvo',
     aRangeToLand:
-      'Uma faixa para alcançar ao longo do dia, não uma linha para ficar abaixo.',
+      'Uma faixa para alcançar ao longo do dia, não um limite a não ultrapassar.',
     theZoneStartsAround:
-      'A zona fica em torno da sua meta de calorias, cerca de 15% para cada lado. Você pode definir a sua em Metas de calorias e macros.',
+      'A zona fica em torno da sua meta de calorias, cerca de 15% para cada lado. Dá para ajustar em Metas de calorias e macros.',
     beingBelowOrAbove:
-      'Ficar abaixo ou acima dela é só uma informação. O Tern nunca dá avisos, e isso não afeta sua sequência nem seus pontos de rota.',
+      'Ficar abaixo ou acima dela é só informação. O Tern nunca dá alertas, e isso não afeta sua sequência nem seus pontos de rota.',
     changeTheZone: 'Mudar a zona',
     aboutYourMacroTargets: 'Sobre suas metas de macros',
     targetsAreAReference: 'As metas são uma referência, não um limite.',
     proteinIsAMinimum:
-      'A proteína é um mínimo a alcançar, então a barra dela tem uma marca na sua meta e continua enchendo depois dela. Carboidratos e gordura são guias para ir enchendo.',
+      'A proteína é um mínimo a alcançar: a barra tem uma marca na sua meta e continua enchendo depois dela. Carboidratos e gordura são guias para ir enchendo.',
     proteinCarbsAndFat:
-      'Proteína, carboidratos e gordura são todos guias para ir enchendo.',
+      'Proteína, carboidratos e gordura são guias para ir enchendo.',
     thePercentagesAreYour:
-      'As porcentagens são a sua divisão: a parte da energia das suas metas que vem de cada macro. Mude a divisão, ou escolha uma predefinida, em Ajustes e depois Metas de calorias e macros.',
+      'As porcentagens são a sua divisão: quanto da energia das suas metas vem de cada macro. Para mudar a divisão ou escolher uma pronta, vá em Ajustes › Metas de calorias e macros.',
   },
   intakeBars: {
     protein: 'Proteína',
@@ -63,7 +63,7 @@ export const shared: Messages<typeof en> = {
     aboutYourMacroTargets: 'Sobre suas metas de macros',
     min: ' (mín.)',
     theBarsShowEach:
-      'As barras mostram a parte de cada grupo na comida do dia, ponderada pela energia (ou pelas porções, quando você não acompanha calorias). Não há meta. Os níveis vêm do Open Food Facts, e você pode mudar o de qualquer alimento.',
+      'As barras mostram a parte de cada grupo na comida do dia, pesada pela energia (ou pelas porções, quando você não acompanha calorias). Não há meta. Os níveis vêm do Open Food Facts, e dá para mudar o de qualquer alimento.',
   },
   loadingBird: {
     loading: 'Carregando',
@@ -74,7 +74,7 @@ export const shared: Messages<typeof en> = {
     lower: 'Diminuir {{macro}}',
     raise: 'Aumentar {{macro}}',
     total: 'Total',
-    totalMustEqual100: 'O total precisa dar 100%',
+    totalMustEqual100: 'O total precisa somar 100%',
     update: 'Atualizar',
   },
   macroSplitPicker: {
@@ -91,7 +91,7 @@ export const shared: Messages<typeof en> = {
   },
   mealCheckInToggleRow: {
     askHowMealsWent: 'Perguntar como foram as refeições',
-    aQuickNoteOn: 'Uma anotação rápida sobre a saciedade e como você se sente',
+    aQuickNoteOn: 'Uma nota rápida sobre a fome e como você se sente',
   },
   foodTypeInfo: {
     foodInItsNatural:
@@ -111,7 +111,7 @@ export const shared: Messages<typeof en> = {
     aboutProcessingLevels: 'Sobre os níveis de processamento',
     close: 'Fechar',
     novaIsAFood:
-      'NOVA é uma escala científica que mostra o quanto um alimento é processado. O Tern agrupa a escala em três tipos de alimento. Eles descrevem o alimento, não dizem se você deve comê-lo.',
+      'NOVA é uma escala científica que mostra o quanto um alimento é processado. O Tern reúne a escala em três tipos de alimento. Eles descrevem o alimento, não dizem se você deve comê-lo.',
     nova: '{{label}} · NOVA {{levels}}',
     forExample: 'Por exemplo: ',
   },
@@ -141,28 +141,28 @@ export const shared: Messages<typeof en> = {
     glassPercentFull: 'Copo {{percent}} por cento cheio',
   },
   waterMessage: {
-    goalReachedNicelyDone: 'Meta alcançada. Muito bem.',
+    goalReachedNicelyDone: 'Meta atingida. Mandou bem.',
     aFreshGlassWhenever: 'Mais um copo, quando você quiser.',
     nearlyThere: 'Quase lá.',
     overHalfway: 'Mais da metade.',
-    offToAGood: 'Um bom começo.',
+    offToAGood: 'Começou bem.',
     theFirstSipsCount: 'Os primeiros goles contam.',
   },
   waterCard: {
     enterAnAmountUp:
       'Digite uma quantidade de até {{toDisplayVolume}} {{volumeLabel}}.',
-    ofPastYourGoal: 'de {{volume}} · {{volume2}} além da sua meta',
+    ofPastYourGoal: 'de {{volume}} · {{volume2}} acima da meta',
     of: 'de {{volume}} · {{waterMessage}}',
     water: 'Água',
     of2: '{{volume}} de {{volume2}}',
-    goalReachedNicelyDone: 'Meta alcançada. Muito bem.',
+    goalReachedNicelyDone: 'Meta atingida. Mandou bem.',
     addOfWater: 'Adicionar {{volume}} de água',
     addAnotherAmountOf: 'Adicionar outra quantidade de água',
     other: 'Outra',
     amountIn: 'Quantidade em {{volumeLabel}}',
     amountOfWaterIn: 'Quantidade de água em {{volumeLabel}}',
     add: 'Adicionar',
-    undoLast: 'Desfazer a última ({{volume}})',
+    undoLast: 'Desfazer o último ({{volume}})',
   },
   weightTrend: {
     goal: 'meta {{number}}',

@@ -6,12 +6,12 @@ export const today: Messages<typeof en> = {
     notes: 'Notas',
     note: 'Nota',
     addANote: 'Agregar una nota',
-    howIsYourBody: '¿Cómo está tu cuerpo hoy?',
-    howWasYourBody: '¿Cómo estuvo tu cuerpo ayer?',
+    howIsYourBody: '¿Cómo se siente tu cuerpo hoy?',
+    howWasYourBody: '¿Cómo se sintió tu cuerpo ayer?',
   },
   doneList: {
     nothingLoggedThisDay: 'No hay nada registrado este día.',
-    todaySoFar: 'Hoy hasta ahora',
+    todaySoFar: 'Así va tu día',
     mealsLogged: 'Comidas registradas',
     cal: ' · {{calories}} cal',
     weighedIn: 'Pesaje registrado',
@@ -22,7 +22,7 @@ export const today: Messages<typeof en> = {
     took: 'Tomaste {{name}}',
     water: 'Agua',
     of: '{{volume}} de {{volume2}}',
-    moved: 'Te moviste {{movementSummary}}',
+    moved: 'Movimiento: {{movementSummary}}',
     includesWorkoutsFrom: 'Incluye entrenamientos de {{healthAppName}}',
     addMoreOrChange: 'Agrega más o cambia uno',
     movementGoalReached: 'Meta de movimiento alcanzada',
@@ -68,12 +68,12 @@ export const today: Messages<typeof en> = {
   noStepsLine: {
     readingStepsIsOff: 'La lectura de pasos está desactivada ›',
     readingStepsIsOffOrMove:
-      'La lectura de pasos está desactivada, o muévete {{movementGoal}} min para un día de meta ›',
+      'Lectura de pasos desactivada; con {{movementGoal}} min de movimiento logras un día de meta ›',
     connectStepsOrMove:
-      'Conecta los pasos, o muévete {{movementGoal}} min para un día de meta ›',
+      'Conecta los pasos o muévete {{movementGoal}} min para lograr un día de meta ›',
     connectStepsToStart: 'Conecta los pasos para empezar una racha ›',
     minOfMovementMakes:
-      '{{movementGoal}} min de movimiento hacen un día de meta',
+      'Con {{movementGoal}} min de movimiento logras un día de meta',
     stepsCantBeRead: 'No se pueden leer los pasos en este teléfono',
   },
   stepsHero: {
@@ -98,9 +98,9 @@ export const today: Messages<typeof en> = {
   targetSuggestionCard: {
     yourCalorieTarget: 'Tu meta de calorías',
     yourTargetCouldBe:
-      'Tu meta podría ser {{suggestion}} (en lugar de {{calorieTarget}})',
+      'Tu meta podría ser {{suggestion}} (ahora es {{calorieTarget}})',
     youveBeenUsingAbout:
-      'Has estado usando unas {{kcal}} al día, según lo que registraste y la tendencia de tu peso.',
+      'Has estado gastando unas {{kcal}} al día, según lo que registraste y la tendencia de tu peso.',
     use: 'Usar {{suggestion}}',
   },
   todayHeader: {
@@ -171,26 +171,26 @@ export const today: Messages<typeof en> = {
     todayIsHome: 'Hoy es tu punto de partida.',
     yourStepsWhatsLeft:
       'Tus pasos, lo que queda por hacer y lo que ya hiciste hoy.',
-    foodIsYourLog: 'Comida es tu registro.',
+    foodIsYourLog: 'En Comida llevas tu registro.',
     addMealsAndSnacks:
       'Agrega comidas y snacks, y mira los nutrientes del día.',
-    trendsShowsPatterns: 'Tendencias muestra patrones.',
+    trendsShowsPatterns: 'En Tendencias ves patrones.',
     whateverYouAreTracking:
-      'Registres lo que registres, las tendencias muestran tu progreso a lo largo de semanas y meses.',
+      'Registres lo que registres, ahí ves cómo avanzas a lo largo de semanas y meses.',
     journeyIsYourMigration: 'Viaje es tu migración.',
     waypointsFlyYourTern:
       'Los puntos de ruta llevan a tu charrán por la ruta real del charrán ártico, una parada a la vez.',
-    waypointsAreForShowing: 'Los puntos de ruta son por estar presente.',
+    waypointsAreForShowing: 'Los puntos de ruta premian estar presente.',
     youEarnThemFor:
       'Los ganas por registrar, moverte, descansar y alcanzar tus metas. Mira cuánto vale cada cosa en Viaje.',
-    tapADayTo: 'Toca un día para mirar atrás.',
+    tapADayTo: 'Toca un día para volver a verlo.',
     yesterdayCanStillBe: 'Todavía puedes completar el día de ayer.',
   },
   restDay: {
     restDay: 'Día de descanso',
     stepsWaypoints: '{{steps}} pasos · +{{waypoints}} puntos de ruta',
     ternsSpendHoursResting:
-      'Los charranes pasan horas descansando entre vuelos — digieren, se acicalan, esperan a que pase el mal tiempo. Es una parte documentada de la migración, no una pausa en ella. Tu racha sigue.',
+      'Los charranes pasan horas descansando entre vuelos: digieren, se acicalan, esperan a que pase el mal tiempo. Es una parte documentada de la migración, no una pausa en ella. Tu racha sigue.',
   },
   streakRules: {
     hitYourStepGoal:

@@ -6,14 +6,14 @@ export const welcome: Messages<typeof en> = {
     syncedAndBackedUp:
       'Sincronizado y respaldado: si pierdes el teléfono, no pierdes nada',
     theSameTernOn: 'El mismo Tern en más de un teléfono',
-    yoursNoAdsAnd: 'Es tuyo: sin anuncios y nada se vende',
+    yoursNoAdsAnd: 'Es tuyo: sin anuncios y sin vender tus datos',
     keepYourDataSafe: 'Protege tus datos',
     youCanUseTern:
       'Puedes usar Tern sin una cuenta. Crea una con Tern Plus para respaldar tus datos y usar Tern en otros teléfonos.',
     createAnAccount: 'Crear una cuenta',
     iAlreadyHaveAn: 'Ya tengo una cuenta',
     skip: 'Omitir',
-    keepOnThisPhone: 'Mantener en este teléfono',
+    keepOnThisPhone: 'Guardar en este teléfono',
   },
   calorieTarget: {
     yourDailyCalorieTarget: 'Tu meta diaria de calorías',
@@ -23,7 +23,7 @@ export const welcome: Messages<typeof en> = {
     caloriesAgainstASoft: 'Calorías frente a una zona flexible en Comida y Hoy',
     adaptMyTarget: 'Adaptar mi meta',
     learnsHowMuchEnergy:
-      'Aprende cuánta energía usas a partir de tu registro y la tendencia de tu peso',
+      'Aprende cuánta energía gastas a partir de tu registro y la tendencia de tu peso',
     aimingTo: 'Quiero',
   },
   wizardStep: {
@@ -94,7 +94,7 @@ export const welcome: Messages<typeof en> = {
     low: 'Mínimo',
     high: 'Máximo',
     itStarts15Either:
-      'Empieza un 15% por debajo y por encima de tu meta. Omite este paso para que siga a tu meta.',
+      'Empieza un 15% por debajo y por encima de tu meta. Si omites este paso, se ajustará sola a tu meta.',
   },
   track: {
     whatToKeepTrack: 'Qué registrar',

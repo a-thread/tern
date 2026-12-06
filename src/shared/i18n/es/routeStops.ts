@@ -254,7 +254,7 @@ export const routeStops: StopTexts = {
   },
   'nl-equatorial-atlantic': {
     name: 'El Atlántico ecuatorial',
-    note: 'Sobre el ecuador y hacia la mitad sur del mundo.',
+    note: 'Cruzando el ecuador, hacia la mitad sur del mundo.',
     facts: [
       'En un año, el charrán ártico vuela más que la vuelta a la Tierra por el ecuador.',
       'El charrán ártico suele migrar en grupos pequeños de menos de 15 aves, y aun así los rastreados cruzaron el ecuador con pocos días de diferencia.',
@@ -298,7 +298,7 @@ export const routeStops: StopTexts = {
   },
   'nl-wilkes-land': {
     name: 'La Tierra de Wilkes',
-    note: 'Por fin, aguas antárticas, al otro lado del mundo de casa.',
+    note: 'Por fin, aguas antárticas, al otro lado del mundo desde casa.',
     facts: [
       'Los charranes neerlandeses llegaron a aguas antárticas hacia el 12 de noviembre, tras unos 110 días y 29,700 km de viaje.',
       'La colonia de cría de un charrán neerlandés y su punto de invierno más lejano están casi exactamente en lados opuestos del planeta.',

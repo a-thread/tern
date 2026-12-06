@@ -94,20 +94,20 @@ export const trends: Messages<typeof en> = {
     carbs: 'carboidratos',
     fat: 'gordura',
     average: 'média diária · últimos {{days}} dias',
-    none: 'nenhuma comida registrada ainda',
+    none: 'nada registrado ainda',
     target: 'meta {{calories}}',
   },
 
   energy: {
     title: 'Estimativa de energia',
     perDay: '{{calories}} por dia',
-    period: 'o que você parece usar · últimas {{weeks}} semanas',
+    period: 'o que você parece gastar · últimas {{weeks}} semanas',
     learning:
       'ainda aprendendo: precisa de {{days}} dias registrados e {{weighIns}} pesagens',
-    chart: 'Uso estimado de energia e consumo registrado por semana',
-    weekUse: 'uso {{calories}}',
+    chart: 'Gasto estimado de energia e consumo registrado por semana',
+    weekUse: 'gasto {{calories}}',
     weekLogged: 'registrado {{calories}}',
-    legendUse: 'o que você parece usar',
+    legendUse: 'o que você parece gastar',
     legendLogged: 'consumo registrado',
   },
 
@@ -142,8 +142,8 @@ export const trends: Messages<typeof en> = {
     days_other: '{{count}} dias',
     withNote: 'com nota {{range}}',
     noneInRange: 'Nenhuma nota neste período ainda. Adicione uma em Hoje.',
-    none: 'Nenhuma nota ainda. Escreva uma em Hoje: como seu corpo está, o que atrapalhou, qualquer coisa que valha lembrar.',
+    none: 'Nenhuma nota ainda. Escreva uma em Hoje: como seu corpo está, o que atrapalhou, o que valer a pena lembrar.',
     tapNote:
-      'Toque em uma nota para ver os passos e a comida daquele dia ao lado.',
+      'Toque em uma nota para ver ao lado os passos e a comida daquele dia.',
   },
 };

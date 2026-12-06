@@ -14,8 +14,8 @@ export const dayNote: Messages<typeof en> = {
     removeThisNote: '¿Quitar esta nota?',
     sNoteWillBe: 'Se borrará la nota de este día ({{dayLabel}}).',
     note: 'Nota',
-    howIsYourBody: '¿Cómo está tu cuerpo hoy?',
-    howWasYourBody: '¿Cómo estuvo tu cuerpo?',
+    howIsYourBody: '¿Cómo se siente tu cuerpo hoy?',
+    howWasYourBody: '¿Cómo se sintió tu cuerpo?',
     removeSNote: 'Quitar la nota ({{dayLabel}})',
   },
 };

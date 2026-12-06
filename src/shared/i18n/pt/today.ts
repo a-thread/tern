@@ -24,14 +24,14 @@ export const today: Messages<typeof en> = {
     of: '{{volume}} de {{volume2}}',
     moved: 'Movimento: {{movementSummary}}',
     includesWorkoutsFrom: 'Inclui treinos de {{healthAppName}}',
-    addMoreOrChange: 'Adicionar mais ou mudar um',
+    addMoreOrChange: 'Adicionar mais ou editar',
     movementGoalReached: 'Meta de movimento atingida',
     stepGoalReached: 'Meta de passos atingida',
     steps: '{{steps}} passos',
   },
   gettingStarted: {
     connect: 'Conectar {{healthAppName}}',
-    setYourStepGoal: 'Definir sua meta de passos',
+    setYourStepGoal: 'Definir a meta de passos',
     reviewReminders: 'Revisar lembretes',
     gettingStarted: 'Primeiros passos',
     ofDone: '· {{done}} de {{total}} feitos',
@@ -69,9 +69,9 @@ export const today: Messages<typeof en> = {
   noStepsLine: {
     readingStepsIsOff: 'A leitura de passos está desligada ›',
     readingStepsIsOffOrMove:
-      'Leitura de passos desligada; ou faça {{movementGoal}} min de movimento para ter um dia de meta ›',
+      'Leitura de passos desligada, mas {{movementGoal}} min de movimento já valem um dia de meta ›',
     connectStepsOrMove:
-      'Conecte os passos, ou faça {{movementGoal}} min de movimento para ter um dia de meta ›',
+      'Conecte os passos ou faça {{movementGoal}} min de movimento para um dia de meta ›',
     connectStepsToStart: 'Conecte os passos para começar uma sequência ›',
     minOfMovementMakes:
       '{{movementGoal}} min de movimento valem um dia de meta',
@@ -99,9 +99,9 @@ export const today: Messages<typeof en> = {
   targetSuggestionCard: {
     yourCalorieTarget: 'Sua meta de calorias',
     yourTargetCouldBe:
-      'Sua meta poderia ser {{suggestion}} (hoje é {{calorieTarget}})',
+      'Sua meta pode ser {{suggestion}} (atual: {{calorieTarget}})',
     youveBeenUsingAbout:
-      'Você tem usado cerca de {{kcal}} por dia, pelo que registrou e pela tendência do seu peso.',
+      'Pelo que você registrou e pela tendência do peso, você tem gastado cerca de {{kcal}} por dia.',
     use: 'Usar {{suggestion}}',
   },
   todayHeader: {
@@ -129,9 +129,9 @@ export const today: Messages<typeof en> = {
   weekStrip: {
     undoYesterdaysRestDay: 'Desfazer o dia de descanso de ontem?',
     youReachedYourGoal:
-      'Você atingiu sua meta mesmo assim, então o dia continua contando, e o dia de descanso usado fica livre de novo.',
+      'Você atingiu a meta mesmo assim, então o dia continua valendo, e o dia de descanso usado fica livre de novo.',
     yesterdayBecomesAMissed:
-      'Ontem vira um dia perdido, o que pode encerrar sua sequência. Ele não poderá virar dia de descanso de novo.',
+      'Ontem vira um dia perdido, o que pode encerrar sua sequência. Depois não dá para transformá-lo em dia de descanso de novo.',
     previousWeek: 'Semana anterior',
     nextWeek: 'Próxima semana',
     undoYesterdaysRestDay2: 'Desfazer o dia de descanso de ontem',
@@ -155,8 +155,8 @@ export const today: Messages<typeof en> = {
     days_one: '☀ {{count}} dia',
     days_other: '☀ {{count}} dias',
     remindersAreQuietUntil:
-      'Lembretes silenciados até amanhã, exceto os de medicação',
-    remindersAreQuietUntil2: 'Lembretes silenciados até amanhã',
+      'Lembretes em silêncio até amanhã, exceto os de medicação',
+    remindersAreQuietUntil2: 'Lembretes em silêncio até amanhã',
     aDayOffYour: 'Um dia de folga. Sua sequência continuou.',
     aLighterDayBecame:
       'Um dia mais leve virou dia de descanso. Sua sequência continuou.',
@@ -168,29 +168,29 @@ export const today: Messages<typeof en> = {
       'Você tem {{restDays}} por semana, e eles também rendem pontos de rota.',
     settingsAreHere: 'Os ajustes ficam aqui.',
     changeYourGoalsWhat:
-      'Mude suas metas, o que você acompanha, seus lembretes e sua conta quando quiser.',
-    todayIsHome: 'Hoje é sua base.',
+      'Mude suas metas, o que você acompanha, os lembretes e a conta quando quiser.',
+    todayIsHome: 'Tudo começa em Hoje.',
     yourStepsWhatsLeft:
       'Seus passos, o que falta fazer e o que você já fez hoje.',
-    foodIsYourLog: 'Em Comida ficam seus registros.',
+    foodIsYourLog: 'Comida é o seu diário.',
     addMealsAndSnacks: 'Adicione refeições e lanches e veja a nutrição do dia.',
     trendsShowsPatterns: 'Tendências mostra padrões.',
     whateverYouAreTracking:
-      'O que quer que você acompanhe, as tendências mostram seu progresso ao longo de semanas e meses.',
-    journeyIsYourMigration: 'Jornada é sua migração.',
+      'Veja seu progresso em tudo o que você acompanha, ao longo de semanas e meses.',
+    journeyIsYourMigration: 'Jornada é a sua migração.',
     waypointsFlyYourTern:
-      'Os pontos de rota levam seu trinta-réis pela rota real do trinta-réis-do-ártico, uma parada de cada vez.',
-    waypointsAreForShowing: 'Pontos de rota vêm de marcar presença.',
+      'Os pontos de rota fazem seu trinta-réis voar pelo caminho real do trinta-réis-do-ártico, uma parada por vez.',
+    waypointsAreForShowing: 'Marcar presença rende pontos de rota.',
     youEarnThemFor:
-      'Você os ganha ao registrar, se movimentar, descansar e atingir suas metas. Veja quanto vale cada um em Jornada.',
-    tapADayTo: 'Toque em um dia para rever.',
-    yesterdayCanStillBe: 'Ontem ainda pode ser preenchido.',
+      'Você ganha pontos ao registrar, se movimentar, descansar e bater suas metas. Veja quanto vale cada um em Jornada.',
+    tapADayTo: 'Toque em um dia para ver como foi.',
+    yesterdayCanStillBe: 'Ainda dá para preencher ontem.',
   },
   restDay: {
     restDay: 'Dia de descanso',
     stepsWaypoints: '{{steps}} passos · +{{waypoints}} pontos de rota',
     ternsSpendHoursResting:
-      'Os trinta-réis passam horas descansando entre os voos — digerindo, ajeitando as penas, esperando o tempo melhorar. É uma parte documentada da migração, não uma lacuna nela. Sua sequência continua.',
+      'Os trinta-réis passam horas descansando entre um voo e outro — fazendo a digestão, arrumando as penas, esperando o tempo melhorar. Isso faz parte da migração, e está bem documentado; não é uma falha no caminho. Sua sequência continua.',
   },
   streakRules: {
     hitYourStepGoal:
@@ -199,12 +199,12 @@ export const today: Messages<typeof en> = {
     restDaysKeepYour:
       'Dias de descanso mantêm sua sequência, mas não a aumentam.',
     missADayAnd:
-      'Se você perder um dia, sua sequência recomeça, a menos que você tenha um protetor. Hoje só conta como perdido quando acabar.',
+      'Se perder um dia, sua sequência recomeça, a não ser que você tenha um protetor. Hoje só conta como perdido depois que acabar.',
     earnOneForEvery:
-      'Você ganha um a cada {{every}} dias seguidos em que atinge sua meta.',
-    holdUpToAt: 'Você pode guardar até {{max}} por vez.',
+      'Você ganha um a cada {{every}} dias seguidos batendo a meta.',
+    holdUpToAt: 'Dá para guardar até {{max}} de cada vez.',
     missADayAnd2:
-      'Se você perder um dia, um protetor é usado automaticamente, e sua sequência continua.',
+      'Se perder um dia, um protetor é usado automaticamente e sua sequência continua.',
     restDaysDontUse: 'Dias de descanso não gastam protetor.',
   },
   streak: {

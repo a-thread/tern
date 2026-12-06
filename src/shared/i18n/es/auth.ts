@@ -6,7 +6,7 @@ export const auth: Messages<typeof en> = {
     saving: 'Guardando…',
     who: 'Quién:',
     purlieusLlcTheMaine:
-      'Purlieus LLC, la empresa de Maine que hace Tern, es responsable de tus datos.',
+      'Purlieus LLC, la empresa de Maine que desarrolla Tern, es responsable de tus datos.',
     what: 'Qué:',
     foodWeighInsWater:
       'comida, pesajes, agua, movimiento, medicamentos, ánimo y estrés, registros después de comer y notas.',
@@ -23,7 +23,7 @@ export const auth: Messages<typeof en> = {
       'No se pudo conectar con el servidor de Tern. Inténtalo de nuevo.',
     healthDataConsent: 'Consentimiento para datos de salud',
     ternPlusKeepsYour:
-      'Tern Plus mantiene tu registro en cada teléfono donde inicies sesión. Para eso, Tern guarda tus datos de salud en su servidor, y primero necesita tu consentimiento.',
+      'Con Tern Plus, tu registro está en cada teléfono donde inicies sesión. Para eso, Tern guarda tus datos de salud en su servidor y antes necesita tu consentimiento.',
     agreeAndSync: 'Aceptar y sincronizar',
     ifYouChooseNot:
       'Si eliges Ahora no, tu registro se queda en este teléfono y no se sube. Puedes activar la sincronización más tarde en Ajustes › Cuenta y datos.',
@@ -57,7 +57,7 @@ export const auth: Messages<typeof en> = {
     haveAnInviteCode: '¿Alguien te dio un código de invitación?',
     createAccount: 'Crear cuenta',
     creatingAccount: 'Creando cuenta…',
-    backToSignIn: 'Volver a iniciar sesión',
+    backToSignIn: 'Volver al inicio de sesión',
   },
   forgotPassword: {
     sending: 'Enviando…',
@@ -72,7 +72,7 @@ export const auth: Messages<typeof en> = {
     emailAddress: 'Correo electrónico',
     enterAValidEmail: 'Escribe un correo electrónico válido',
     sendResetLink: 'Enviar enlace',
-    backToSignIn: 'Volver a iniciar sesión',
+    backToSignIn: 'Volver al inicio de sesión',
   },
   login: {
     incorrectEmailOrPassword: 'Correo o contraseña incorrectos',
@@ -90,9 +90,10 @@ export const auth: Messages<typeof en> = {
       'Todo lo de Plus, con un agradecimiento: el color que elijas para la estela de tu charrán en Viaje.',
     yourLogOnEvery:
       'Tu registro en cada teléfono donde inicies sesión, guardado en el servidor de Tern',
-    ternKeptGoingWith: 'Que Tern siga adelante, sin anuncios y sin vender nada',
+    ternKeptGoingWith:
+      'Que Tern siga en marcha, sin anuncios y sin vender tus datos',
     foundingPriceKeptWhile:
-      'Precio fundador, que se mantiene mientras tu suscripción siga activa',
+      'Precio de fundador, mientras mantengas tu suscripción',
     couldntReachPleaseTry:
       'No se pudo conectar con {{store}}. Inténtalo de nuevo.',
     noTernPlusPurchase:
@@ -105,7 +106,7 @@ export const auth: Messages<typeof en> = {
     continue: 'Continuar',
     waitingForTheStore: 'Esperando a la tienda…',
     paidThroughRenewsUntil:
-      'Pago a través de {{store}}. Se renueva hasta que canceles la suscripción en {{store}}. Si Plus termina algún día, no se borra nada: Tern sigue funcionando en este teléfono.',
+      'Se cobra a través de {{store}}. Se renueva hasta que canceles en {{store}}. Si Plus termina algún día, no se borra nada: Tern sigue funcionando en este teléfono.',
     restoreAPurchase: 'Restaurar una compra',
   },
   resetPassword: {

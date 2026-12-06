@@ -26,7 +26,7 @@ export const journey: Messages<typeof en> = {
     you: 'tú',
     flyWithFriends: 'Vuela con amigos',
     startOrJoinA: 'Crea una terna o únete a una',
-    aFewFriendsOne: 'Unos pocos amigos, un ave compartida',
+    aFewFriendsOne: 'Unos cuantos amigos, un ave compartida',
     yourTernary: 'Tu terna',
     yourTernaryIsHidden: 'Tu terna está oculta',
     showItOnJourney: 'Mostrarla otra vez en Viaje',
@@ -45,8 +45,8 @@ export const journey: Messages<typeof en> = {
     photoByOpensWikimedia:
       'Foto de {{author}}, {{license}}. Abre Wikimedia Commons',
     photo: 'Foto: {{author}} · {{license}}',
-    reached: 'Alcanzada el {{shortDate}}',
-    reached2: 'Alcanzada',
+    reached: 'Llegaste el {{shortDate}}',
+    reached2: 'Ya llegaste',
     migration: 'Migración {{lap}}',
     aboutThisStop: 'Sobre esta parada',
   },
@@ -113,7 +113,7 @@ export const journey: Messages<typeof en> = {
     allMealsLogged: 'Todas las comidas registradas',
     waterGoal: 'Meta de agua',
     movement: 'Movimiento',
-    medication: 'Medicación',
+    medication: 'Medicamentos',
     restDay: 'Día de descanso',
     streakBonus: 'Bono de racha',
     arrivedTogether: 'Llegada en grupo',
@@ -134,9 +134,9 @@ export const journey: Messages<typeof en> = {
     eachPartOfThe:
       'Cada tramo del viaje mide lo que volaron en promedio las aves rastreadas: {{km}} hacia el sur, {{km2}} a lo largo del hielo antártico durante el verano austral y {{km3}} de regreso a casa.',
     eachWaypointCarriesYour:
-      'Cada punto de ruta lleva a tu charrán {{kmPerWaypoint}} km, así que un día típico de estar presente completa la vuelta en más o menos un año, como el ave.',
+      'Cada punto de ruta lleva a tu charrán {{kmPerWaypoint}} km, así que, estando presente con normalidad, das la vuelta en más o menos un año, como el ave.',
     theStopsAreReal:
-      'Las paradas son lugares reales en las rutas rastreadas o junto a ellas. Los charranes pasan sobre la mayoría sin aterrizar.',
+      'Las paradas son lugares reales en las rutas rastreadas o junto a ellas. Los charranes pasan junto a la mayoría sin posarse.',
     sources: 'Fuentes',
     opensThePaper: '{{cite}}: {{title}}. Abre el artículo',
   },
@@ -145,14 +145,14 @@ export const journey: Messages<typeof en> = {
     resting: 'Que estás descansando, si {{link}}',
     /** `{{link}}` is `flyPrivatelyInTernary`. */
     offTheMap:
-      '¿Prefieres no aparecer en el mapa? Activa {{link}}. Puedes tomarte un descanso o salir cuando quieras y conservar todos tus puntos de ruta. Todas las personas de una terna tienen Tern Plus, y puedes estar en una a la vez.',
+      '¿Prefieres no aparecer en el mapa? Activa {{link}}. Puedes tomarte un descanso o salir cuando quieras y conservar todos tus puntos de ruta. Todas las personas de una terna tienen Tern Plus, y solo puedes estar en una a la vez.',
     howDoesItWork: '¿Cómo funciona?',
     whatYouCanDo: 'Lo que pueden hacer en grupo',
     flyOneBirdTogether: 'Volar un ave en grupo',
     eachDayYouShow:
       'Cada día que estás presente, descanses o no, tu ave compartida vuela más lejos.',
     whenYourSharedBird:
-      'Cuando tu ave compartida llega a una parada nueva, ¡todos reciben {{arrivalPoints}} puntos de ruta!',
+      'Cuando tu ave compartida llega a una parada nueva, ¡cada quien recibe {{arrivalPoints}} puntos de ruta!',
     sendFish: 'Enviar peces',
     sendEachOtherUp:
       'Envíense hasta {{maxFishPerDay}} peces al día, para darse ánimo mientras avanzan hacia sus metas.',
@@ -185,12 +185,13 @@ export const journey: Messages<typeof en> = {
     onceFriendsJoinYou:
       'Cuando tus amigos se unan, aquí podrás llevarles un pez.',
     aFishWaitsIn:
-      'El pez espera en el pico de su charrán hasta la próxima vez que abran Tern. Hoy puedes llevar {{left}} más.',
-    thatsAllTheFish: 'Eso es todo por hoy. Mañana puedes llevar más peces.',
+      'El pez espera en el pico de su charrán hasta que vuelva a abrir Tern. Hoy puedes llevar {{left}} más.',
+    thatsAllTheFish:
+      'Ya llevaste todos los peces de hoy. Mañana puedes llevar más.',
   },
   fishGift: {
     ternsBringEachOther:
-      'Los charranes se llevan peces entre sí para mostrar cariño.',
+      'Los charranes se regalan peces para demostrarse cariño.',
   },
   friendTile: {
     bringAFish: 'Llevarle un pez a {{name}}',
@@ -210,7 +211,7 @@ export const journey: Messages<typeof en> = {
   flockMap: {
     you: 'Tú',
     yourSharedBirdLast:
-      'Tu ave compartida, que se detuvo por última vez en {{name}}. Quien esté presente hoy vuela a su lado.',
+      'Tu ave compartida. Su última parada fue {{name}}. Quien esté presente hoy vuela a su lado.',
     yourSharedBirdOn:
       'Tu ave compartida, de camino a la primera parada. Quien esté presente hoy vuela a su lado.',
     onlyYouSeeYour: ' Solo tú ves tu propia ave.',
@@ -239,7 +240,7 @@ export const journey: Messages<typeof en> = {
     whatsATernary: '¿Qué es una terna?',
     accountabilityBuddiesWithoutSharing:
       'Compañía para mantener el rumbo, sin compartir los detalles. Tus amigos ven que estuviste presente, nunca lo que comiste, pesaste o caminaste.',
-    carryOneSharedBird: 'Lleven un ave compartida más lejos, en grupo',
+    carryOneSharedBird: 'Lleven un ave compartida cada vez más lejos',
     cheerEachOtherOn: 'Dense ánimo con peces y postales',
     swapRecipesReadyTo: 'Intercambien recetas, listas para registrar',
     howDoesItWork: '¿Cómo funciona?',
@@ -251,7 +252,7 @@ export const journey: Messages<typeof en> = {
   },
   youFields: {
     yourName: 'Tu nombre',
-    yourBird: 'Tu charrán · ',
+    yourBird: 'Tu ave · ',
     howYouFlyOn:
       'Cómo vuelas en el mapa. Las aves en gris ya las vuelan tus amigos; puedes cambiar la tuya después.',
     howYouFlyOn2:
@@ -264,7 +265,7 @@ export const journey: Messages<typeof en> = {
   needsPlus: {
     ternariesComeWithTern: 'Las ternas vienen con Tern Plus',
     friendsFlyTogetherThrough:
-      'Los amigos vuelan en grupo a través del servidor de Tern, así que todas las personas de una terna tienen una cuenta con Tern Plus. Tu invitación se guarda, y volverás directo aquí para unirte cuando entres.',
+      'Los amigos vuelan en grupo a través del servidor de Tern, así que todas las personas de una terna tienen una cuenta con Tern Plus. Tu invitación queda guardada y, cuando tengas tu cuenta, volverás directo aquí para unirte.',
     friendsFlyTogetherThrough2:
       'Los amigos vuelan en grupo a través del servidor de Tern, así que todas las personas de una terna tienen una cuenta con Tern Plus.',
     inviteCode: 'Código de invitación {{split}}',
@@ -332,7 +333,7 @@ export const journey: Messages<typeof en> = {
     sending: 'Enviando…',
     sendAPostcardFrom: 'Enviar una postal desde aquí',
     stopsYourOwnTern:
-      'Paradas a las que llegó tu propio charrán en esta migración. Solo se envía el lugar, una vez por parada.',
+      'Paradas a las que ya llegó tu charrán en esta migración. Solo se envía el lugar, una vez por parada.',
     received: 'Recibidas',
     noPostcardsYetWhen:
       'Aún no hay postales. Cuando el charrán de alguien de tu terna llegue a una parada, podrá enviarte una aquí.',
@@ -350,7 +351,7 @@ export const journey: Messages<typeof en> = {
     couldntDoThatJust: 'No se pudo hacer ahora. Inténtalo de nuevo.',
     reportThisRecipe: '¿Reportar esta receta?',
     willBeSentTo:
-      '“{{name}}” se enviará a Tern para revisarla. A {{fromName}} no se le avisa.',
+      '“{{name}}” se enviará a Tern para revisarla. {{fromName}} no recibe ningún aviso.',
     report: 'Reportar',
     thanksItsBeenReported: 'Gracias. Ya se reportó.',
     couldntReportThatJust: 'No se pudo reportar ahora. Inténtalo de nuevo.',
@@ -398,7 +399,7 @@ export const journey: Messages<typeof en> = {
     couldntReportThatJust: 'No se pudo reportar ahora. Inténtalo de nuevo.',
     block: '¿Bloquear a {{name}}?',
     youllStopSeeingEach:
-      'Dejarán de verse en {{name}}. A {{name2}} no se le avisa. Para reportar también su nombre a Tern, elige Reportar.',
+      'Dejarán de verse en {{name}}. {{name2}} no recibe ningún aviso. Para reportar también su nombre a Tern, elige Reportar.',
     block2: 'Bloquear',
     report: 'Reportar',
     couldntBlockJustNow: 'No se pudo bloquear ahora.',
@@ -418,13 +419,13 @@ export const journey: Messages<typeof en> = {
     yourBird: 'Tu ave',
     whatYouShare: 'Lo que compartes',
     shareThatImResting: 'Compartir que estoy descansando',
-    otherwiseARestDay: 'Si no, un día de descanso solo muestra “Aquí”',
+    otherwiseARestDay: 'Si no, un día de descanso solo muestra «Aquí»',
     flyPrivately: 'Volar en privado',
     friendsNeverSeeYou:
-      'Tus amigos nunca te ven en el mapa ni en «Hoy en vuelo». Tus días igual llevan el ave compartida',
+      'Tus amigos nunca te ven en el mapa ni en «Hoy en vuelo». Tus días siguen impulsando el ave compartida',
     nobodyEverSeesWhat:
       'Nadie ve nunca lo que comiste, pesaste o caminaste, tu racha ni cuánto ha volado tu propio charrán.',
-    takingABreak: 'Tomarse un descanso',
+    takingABreak: 'Tomar un descanso',
     hideTheTernaryFor: 'Ocultar la terna por ahora',
     journeyKeepsOneRow:
       'Viaje deja una fila para traerla de vuelta. Tus amigos no notan ningún cambio',
@@ -433,7 +434,7 @@ export const journey: Messages<typeof en> = {
     code: 'Código {{inviteCode}}',
     blockOrReport: 'Bloquear o reportar',
     blockingIsSilentThey:
-      'Bloquear es silencioso: simplemente dejan de verte. Un reporte llega a Tern y lo lee una persona.',
+      'Bloquear es discreto: la otra persona simplemente deja de verte. Los reportes llegan a Tern y alguien del equipo los lee.',
     blocked: 'Personas bloqueadas',
   },
   startTernary: {
@@ -457,7 +458,7 @@ export const journey: Messages<typeof en> = {
     you: 'Tú',
     resting: 'Descansando',
     here: 'Aquí',
-    nobodyYetToday: 'Nadie todavía hoy',
+    nobodyYetToday: 'Todavía nadie hoy',
     whoeverShowsUpWill: 'Quien esté presente volará aquí',
     together: 'En grupo',
     recipeSwap: 'Intercambio de recetas',
@@ -467,7 +468,7 @@ export const journey: Messages<typeof en> = {
     postcards: 'Postales',
     fromTheStopsOn: 'De las paradas del viaje de cada quien',
     ternarySettings: 'Ajustes de la terna',
-    whatYouShareInviting: 'Lo que compartes, invitar amigos, salir',
+    whatYouShareInviting: 'Lo que compartes, invitaciones, salir',
     howDoesItWork: '¿Cómo funciona?',
     whatYouCanDo: 'Lo que pueden hacer en grupo y lo que ven tus amigos',
   },
@@ -477,7 +478,7 @@ export const journey: Messages<typeof en> = {
   trail: {
     yourTernsTrail: 'La estela de tu charrán',
     aThankYouFor: 'Un agradecimiento por apoyar a Tern',
-    backToArcticIf: 'Vuelve a Ártico si termina Supporter.',
+    backToArcticIf: 'Si Supporter termina, vuelve a Ártico.',
     supportersChooseTheColor:
       'Quienes apoyan a Tern eligen el color de la estela de su charrán.',
   },
@@ -490,7 +491,7 @@ export const journey: Messages<typeof en> = {
     stillOpenToday: 'Aún disponible hoy',
     nextStop: 'Próxima parada',
     toGo: 'Faltan {{waypoints}}',
-    sinceYouLastLooked: 'Desde la última vez que miraste:',
+    sinceYouLastLooked: 'Desde tu última visita:',
   },
   waypointsInfo: {
     yourWaypoints: 'Tus puntos de ruta',
@@ -499,10 +500,9 @@ export const journey: Messages<typeof en> = {
     howItWorks: 'Cómo funciona',
     youEarnWaypointsFor:
       'Ganas puntos de ruta por estar presente: registrar, moverte, descansar y alcanzar tus metas.',
-    aDayCountsOnce:
-      'Un día cuenta en cuanto ganas al menos un punto de ruta en él.',
+    aDayCountsOnce: 'Un día cuenta en cuanto ganas al menos un punto de ruta.',
     yourDayStreakCan:
-      'Tu racha de {{streak}} días puede ser más larga. Cuenta cada día en que tu teléfono registró que alcanzaste tu meta, incluso días antes de Tern y días en que no lo abriste.',
+      'Tu racha de {{streak}} días puede ser más larga. Cuenta cada día en que tu teléfono registró que alcanzaste tu meta, incluso los de antes de Tern y los días en que no abriste la app.',
     soFar: 'Hasta ahora',
     last7Days: 'Últimos 7 días',
     bestDay: 'Mejor día · {{shortDate}}',

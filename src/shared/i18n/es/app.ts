@@ -14,11 +14,11 @@ export const app: Messages<typeof en> = {
     yourAccountCantSync:
       'Tu cuenta aún no puede sincronizar, así que por ahora Tern guarda todo en este teléfono. Todo pasará a tu cuenta cuando se confirme Tern Plus.',
     movedEntriesFromThis_one:
-      'Se pasó {{count}} entrada de este teléfono a tu cuenta.',
+      'Se pasó {{count}} registro de este teléfono a tu cuenta.',
     movedEntriesFromThis_other:
-      'Se pasaron {{count}} entradas de este teléfono a tu cuenta.',
+      'Se pasaron {{count}} registros de este teléfono a tu cuenta.',
     couldntMoveThisPhones:
-      'Aún no se pudieron pasar los datos de este teléfono a tu cuenta. Están seguros en el teléfono, y Tern lo volverá a intentar.',
+      'Aún no se pudieron pasar los datos de este teléfono a tu cuenta. Siguen a salvo en el teléfono, y Tern lo volverá a intentar.',
     ternPlusHasEnded:
       'Tern Plus terminó, así que ahora tus datos se guardan en este teléfono. Renuévalo en Ajustes › Cuenta y datos para volver a sincronizarlos.',
     ternPlusHasEnded2:

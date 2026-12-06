@@ -4,7 +4,8 @@ import type { Messages } from '../messages';
 export const domain: Messages<typeof en> = {
   savedMeals: {
     giveTheMealA: 'Dê um nome à refeição.',
-    keepTheNameUnder: 'Use menos de {{maxNameLength}} caracteres no nome.',
+    keepTheNameUnder:
+      'O nome precisa ter menos de {{maxNameLength}} caracteres.',
     isARecipePick:
       '“{{name}}” é uma receita. Escolha outro nome para salvar estes alimentos como refeição.',
   },
@@ -34,7 +35,7 @@ export const domain: Messages<typeof en> = {
       'Não foi possível salvar essa mudança — seu registro foi atualizado.',
   },
   macroSplit: {
-    balanced: 'Equilibrado',
+    balanced: 'Equilibrada',
     steadyEnergyAndFullness: 'Energia e saciedade estáveis',
     higherProtein: 'Mais proteína',
     helpsYouFeelFuller: 'Ajuda a saciedade a durar mais',
@@ -73,7 +74,7 @@ export const domain: Messages<typeof en> = {
     okay: 'Ok',
     good: 'Bem',
     great: 'Muito bem',
-    feeling: '{{mealScoreWord}} · sentindo-se {{mealScoreWord2}}',
+    feeling: '{{mealScoreWord}} · se sentindo {{mealScoreWord2}}',
   },
   medicationContext: {
     couldntSaveThatPlease: 'Não foi possível salvar — tente de novo.',
@@ -177,49 +178,49 @@ export const domain: Messages<typeof en> = {
     lunchTime: 'Hora do almoço',
     hadSomethingToEat: 'Comeu alguma coisa? Dá para adicionar aqui.',
     whatDidLunchLook: 'Como foi o almoço hoje?',
-    takeYourTimeAdd: 'Sem pressa. Adicione o almoço quando fizer sentido.',
+    takeYourTimeAdd:
+      'Sem pressa. Adicione o almoço quando for melhor para você.',
     midday: 'Meio-dia',
-    aLittleNoteAbout: 'Uma anotação sobre o almoço, se você quiser.',
+    aLittleNoteAbout: 'Uma notinha sobre o almoço, se quiser.',
     lunchBreak: 'Pausa para o almoço',
     enjoyYourLunchYou: 'Bom almoço. Dá para adicionar depois.',
     noonIsh: 'Lá pelo meio-dia',
     whatsOnThePlate: 'O que tem no prato hoje?',
-    ifYouveEatenTheres: 'Se você já comeu, tem um espaço para isso aqui.',
+    ifYouveEatenTheres: 'Se já comeu, é só anotar aqui.',
     dinner: 'Jantar',
     wheneverYoureReadyAdd: 'Quando quiser, adicione o que você comeu.',
     dinnerTime: 'Hora do jantar',
     hadDinnerYouCan: 'Já jantou? Dá para adicionar aqui.',
-    whatDidDinnerLook: 'Como foi o jantar hoje à noite?',
+    whatDidDinnerLook: 'Como foi o jantar hoje?',
     enjoyYourMealYou: 'Bom apetite. Dá para adicionar depois.',
     windingDown: 'Fim do dia',
-    aLittleNoteAbout2: 'Uma anotação sobre o jantar, se você quiser.',
+    aLittleNoteAbout2: 'Uma notinha sobre o jantar, se quiser.',
     noRushAddIt: 'Sem pressa. Adicione quando quiser.',
-    thisEvening: 'Esta noite',
-    anythingFromTonightYoud: 'Algo de hoje à noite que você queira lembrar?',
+    thisEvening: 'Hoje à noite',
+    anythingFromTonightYoud: 'Algo desta noite que você queira guardar?',
     supper: 'Janta',
     hopeDinnerWasA:
       'Tomara que o jantar tenha sido bom. Adicione quando quiser.',
     timeToEat: 'Hora de comer',
     aLittleSomethingNow: 'Um lanchinho agora, se você ainda não comeu.',
-    haveYouHadA: 'Você já teve um tempinho para comer hoje?',
+    haveYouHadA: 'Já deu tempo de comer hoje?',
     aGoodMomentFor: 'Um bom momento para comer alguma coisa.',
-    aGentleNudge: 'Um lembrete gentil',
+    aGentleNudge: 'Só um lembrete',
     somethingToEatWould: 'Comer alguma coisa agora cairia bem.',
     takeALittleBreak: 'Que tal uma pausa para comer alguma coisa?',
-    lunchWheneverYouCan: 'Almoço, quando você conseguir encaixar.',
-    timeForSomethingTo: 'Hora de comer alguma coisa antes de a noite acabar.',
+    lunchWheneverYouCan: 'Hora do almoço, quando der para encaixar.',
+    timeForSomethingTo: 'Que tal comer alguma coisa antes que a noite acabe?',
     beforeBed: 'Antes de dormir',
     haveYouEatenTonight:
       'Já comeu hoje à noite? Comer um pouco agora ajuda mais tarde.',
     aGoodMomentFor2: 'Um bom momento para jantar, se você ainda não jantou.',
-    somethingToEatNow:
-      'Comer alguma coisa agora, para não sentir fome na hora de dormir.',
+    somethingToEatNow: 'Comer algo agora ajuda a não ir dormir com fome.',
     dinnerOrEvenA: 'Jantar, ou até um lanche, antes que fique tarde.',
     evening: 'Noite',
     haveSomethingToEat: 'Que tal comer alguma coisa enquanto ainda dá tempo?',
   },
   medication: {
-    giveTheMedicationA: 'Dê um nome ao medicamento.',
+    giveTheMedicationA: 'Dê um nome à medicação.',
     keepTheNameUnder: 'Use menos de {{maxNameLength}} caracteres no nome.',
   },
   reminderPlan: {
@@ -231,8 +232,8 @@ export const domain: Messages<typeof en> = {
     aGlassOfWater: 'Um copo de água, se der vontade.',
     moodCheckIn: 'Registro de humor',
     howAreYouFeeling: 'Como você está hoje? Um registro rápido, se quiser.',
-    medication: 'Medicamento',
-    timeForWheneverYoure: 'Hora de tomar {{name}}, quando der.',
+    medication: 'Medicação',
+    timeForWheneverYoure: 'Hora de tomar {{name}}, quando puder.',
     sundays: 'Aos domingos',
     mondays: 'Às segundas',
     tuesdays: 'Às terças',
@@ -244,7 +245,7 @@ export const domain: Messages<typeof en> = {
     everyDay: 'Todo dia às {{minutes}}',
     anEveningNudgeIf:
       'Um lembrete à noite se a meta de hoje ainda não foi atingida, e um aviso de manhã quando um protetor foi usado',
-    everyHoursTo_one: 'A cada hora, das {{minutes}} às {{minutes2}}',
+    everyHoursTo_one: 'De hora em hora, das {{minutes}} às {{minutes2}}',
     everyHoursTo_other:
       'A cada {{count}} horas, das {{minutes}} às {{minutes2}}',
   },
@@ -270,10 +271,10 @@ export const domain: Messages<typeof en> = {
       'Sua sequência de {{n}} dias está esperando a meta de hoje.{{freezeLine}}',
     freezeUsed: 'Protetor usado',
     aStreakFreezeCovered:
-      'Um protetor de sequência cobriu ontem, então sua sequência de {{n}} dias continua de pé.',
+      'Ontem um protetor entrou em ação, e sua sequência de {{n}} dias continua de pé.',
     streakProtected: 'Sequência protegida',
     yesterdayWasCoveredBy:
-      'Ontem foi coberto por um protetor, e seus {{n}} dias continuam de pé.',
+      'Um protetor cobriu ontem, e seus {{n}} dias continuam valendo.',
   },
   ternExport: {
     thisFileIsntA: 'Este arquivo não é uma exportação do Tern.',
@@ -288,7 +289,7 @@ export const domain: Messages<typeof en> = {
   },
   settingsContext: {
     couldntSaveYourSettings:
-      'Não foi possível salvar seus ajustes — eles podem não ser mantidos.',
+      'Não foi possível salvar seus ajustes — talvez eles não fiquem salvos.',
   },
   subscription: {
     aYear: '{{price}} por ano',
@@ -318,10 +319,10 @@ export const domain: Messages<typeof en> = {
   routes: {
     theGreenlandRoute: 'A rota da Groenlândia',
     downTheAtlanticTo:
-      'Descendo o Atlântico até o mar de Weddell e de volta, cerca de 71.000 km. A mesma rota da sua jornada.',
+      'Atlântico abaixo até o mar de Weddell, ida e volta, cerca de 71.000 km. A mesma rota da sua jornada.',
     theDutchRoute: 'A rota holandesa',
     acrossThreeOceansTo:
-      'Por três oceanos até a Antártida Oriental e de volta, cerca de 90.000 km: a maior migração de ave já registrada.',
+      'Por três oceanos até a Antártida Oriental, ida e volta, cerca de 90.000 km: a maior migração de ave já registrada.',
   },
   waypoint: {
     reachingYourDailyGoal: 'Chegar à sua meta diária',
@@ -333,7 +334,7 @@ export const domain: Messages<typeof en> = {
     reachingYourWaterGoal: 'Chegar à sua meta de água',
     loggingMovement: 'Registrar movimento',
     checkingInOnMood: 'Registrar humor e estresse',
-    takingAllYourMedication: 'Tomar todos os seus medicamentos',
+    takingAllYourMedication: 'Tomar toda a medicação do dia',
     loggingAWeighIn: 'Registrar uma pesagem',
     reachingAStreakMilestone: 'Alcançar um marco da sequência',
     arrivingAtAStop: 'Chegar a uma parada com seu bando',

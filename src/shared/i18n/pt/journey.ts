@@ -76,9 +76,9 @@ export const journey: Messages<typeof en> = {
     milestoneReachedMigration: 'Marco alcançado · Migração {{lap}}',
     milestoneReached: 'Marco alcançado',
     waypointsDaysOfShowing_one:
-      '{{waypoints}} pontos de rota · {{count}} dia marcando presença',
+      '{{waypoints}} pontos de rota · {{count}} dia de presença',
     waypointsDaysOfShowing_other:
-      '{{waypoints}} pontos de rota · {{count}} dias marcando presença',
+      '{{waypoints}} pontos de rota · {{count}} dias de presença',
     waypoints: '{{waypoints}} pontos de rota',
     nextStop: 'Próxima parada',
     toGo: '{{name}} · faltam {{waypoints}}',
@@ -100,10 +100,10 @@ export const journey: Messages<typeof en> = {
       'Toque aqui, ou toque duas vezes no mapa, para afastar. Faça de novo para voltar ao seu trinta-réis.',
     flatMapOrGlobe: 'Mapa plano ou globo.',
     switchHowTheAtlantic:
-      'Mude o jeito de desenhar o Atlântico. O Tern lembra o que você escolher.',
+      'Escolha como o Atlântico aparece. O Tern lembra a sua escolha.',
     tapAStopTo: 'Toque em uma parada para ver onde ela fica.',
     itsNameShowsOn:
-      'O nome aparece no mapa. Faça pinça para aproximar e arraste para explorar.',
+      'O nome aparece no mapa. Use dois dedos para aproximar e arraste para explorar.',
   },
   waypointSummary: {
     checkInLine: 'Registro de humor',
@@ -115,7 +115,7 @@ export const journey: Messages<typeof en> = {
     medication: 'Medicação',
     restDay: 'Dia de descanso',
     streakBonus: 'Bônus de sequência',
-    arrivedTogether: 'Chegada em conjunto',
+    arrivedTogether: 'Chegada em bando',
     and: '{{names}} e {{last}}',
     log: 'Registrar {{name}}',
     checkIn: 'Registrar humor',
@@ -131,9 +131,9 @@ export const journey: Messages<typeof en> = {
     in2007ScientistsFitted:
       'Em 2007, cientistas colocaram rastreadores minúsculos em trinta-réis-do-ártico que faziam ninho no nordeste da Groenlândia e os acompanharam por um ano inteiro. Seu trinta-réis voa a rota que eles fizeram.',
     eachPartOfThe:
-      'Cada parte da viagem tem a extensão média que as aves rastreadas voaram: {{km}} para o sul, {{km2}} ao longo do gelo da Antártida durante o verão do sul e {{km3}} de volta para casa.',
+      'Cada parte da viagem tem a extensão média que as aves rastreadas voaram: {{km}} para o sul, {{km2}} ao longo do gelo da Antártida durante o verão austral e {{km3}} de volta para casa.',
     eachWaypointCarriesYour:
-      'Cada ponto de rota leva seu trinta-réis {{kmPerWaypoint}} km adiante, então, com um dia típico de presença, a volta completa leva cerca de um ano, como acontece com a ave.',
+      'Cada ponto de rota leva seu trinta-réis {{kmPerWaypoint}} km adiante. Assim, marcando presença num dia típico, a volta completa leva cerca de um ano, como a da ave.',
     theStopsAreReal:
       'As paradas são lugares reais, nas rotas rastreadas ou perto delas. Os trinta-réis passam pela maioria sem pousar.',
     sources: 'Fontes',
@@ -144,7 +144,7 @@ export const journey: Messages<typeof en> = {
     resting: 'Que você está descansando, se você {{link}}',
     /** `{{link}}` is `flyPrivatelyInTernary`. */
     offTheMap:
-      'Quer ficar fora do mapa? Ative {{link}}. Você pode dar uma pausa ou sair quando quiser e manter todos os seus pontos de rota. Todo mundo em um bando tem Tern Plus, e você pode estar em um bando por vez.',
+      'Quer ficar fora do mapa? Ative {{link}}. Dá para fazer uma pausa ou sair quando quiser, sem perder nenhum ponto de rota. Todo mundo no bando tem Tern Plus, e cada pessoa participa de um bando por vez.',
     howDoesItWork: 'Como funciona?',
     whatYouCanDo: 'O que dá para fazer em grupo',
     flyOneBirdTogether: 'Voem com um pássaro só',
@@ -154,15 +154,15 @@ export const journey: Messages<typeof en> = {
       'Quando o pássaro compartilhado chega a uma nova parada, todo mundo ganha {{arrivalPoints}} pontos de rota!',
     sendFish: 'Enviem peixes',
     sendEachOtherUp:
-      'Enviem até {{maxFishPerDay}} peixes por dia uns aos outros, como incentivo enquanto cada um caminha para as próprias metas.',
+      'Cada pessoa pode enviar até {{maxFishPerDay}} peixes por dia, para incentivar o bando a seguir rumo às metas.',
     sendPostcards: 'Enviem cartões-postais',
     whenYourOwnBird:
-      'Quando o seu próprio pássaro chega a uma nova parada, envie um cartão-postal do lugar onde você chegou.',
+      'Quando o seu pássaro chegar a uma nova parada, mande um cartão-postal de lá.',
     swapMeals: 'Troquem refeições',
     shareYourSavedMeals:
       'Compartilhe suas refeições salvas com as pessoas do seu bando. As receitas vão com as quantidades.',
     saveAFriendsMeal:
-      'Salve a refeição de um amigo entre as suas, pronta para registrar sem calcular quantidades.',
+      'Salve a refeição de outra pessoa do bando entre as suas, pronta para registrar sem calcular quantidades.',
     whatFriendsCanSee: 'O que os amigos podem ver',
     thatYouShowedUp: 'Que você marcou presença hoje',
     turnThatOn: 'ativar essa opção',
@@ -183,7 +183,7 @@ export const journey: Messages<typeof en> = {
   bringFish: {
     bringSomeoneAFish: 'Leve um peixe para alguém',
     onceFriendsJoinYou:
-      'Quando seus amigos entrarem, você pode levar um peixe para eles aqui.',
+      'Quando seus amigos entrarem, dá para levar um peixe para eles aqui.',
     aFishWaitsIn:
       'O peixe espera no bico do trinta-réis da pessoa até ela abrir o Tern de novo. Hoje você ainda pode levar mais {{left}}.',
     thatsAllTheFish: 'Os peixes de hoje acabaram. Amanhã você pode levar mais.',
@@ -195,8 +195,8 @@ export const journey: Messages<typeof en> = {
   friendTile: {
     bringAFish: 'Levar um peixe para {{name}}',
     brought: 'levado',
-    youBroughtThemA: 'Você levou um peixe hoje',
-    youBroughtThemFish: 'Você levou {{n}} peixes hoje',
+    youBroughtThemA: 'Você já levou um peixe hoje',
+    youBroughtThemFish: 'Você já levou {{n}} peixes hoje',
   },
   useBringFish: {
     youBroughtAFish: 'Você levou um peixe para {{name}}.',
@@ -232,14 +232,14 @@ export const journey: Messages<typeof en> = {
     shareInvite: 'Compartilhar convite',
   },
   lookCell: {
-    aFriendFliesIt: '{{name}}, um amigo já voa com ele',
+    aFriendFliesIt: '{{name}}, já escolhido por alguém do bando',
   },
   ternaryIntro: {
     whatsATernary: 'O que é um bando?',
     accountabilityBuddiesWithoutSharing:
-      'Companhia para seguir firme, sem compartilhar os detalhes. Seus amigos veem que você marcou presença, nunca o que você comeu, pesou ou caminhou.',
+      'Parceria para manter o compromisso, sem expor os detalhes. Seus amigos veem que você marcou presença, nunca o que você comeu, pesou ou caminhou.',
     carryOneSharedBird: 'Levem um pássaro compartilhado cada vez mais longe',
-    cheerEachOtherOn: 'Animem uns aos outros com peixes e cartões-postais',
+    cheerEachOtherOn: 'Troquem incentivos com peixes e cartões-postais',
     swapRecipesReadyTo: 'Troquem receitas, prontas para registrar',
     howDoesItWork: 'Como funciona?',
     whatYouCanDo: 'O que dá para fazer em grupo e o que os amigos veem',
@@ -252,9 +252,9 @@ export const journey: Messages<typeof en> = {
     yourName: 'Seu nome',
     yourBird: 'Seu pássaro · ',
     howYouFlyOn:
-      'Como você aparece voando no mapa. Os pássaros em cinza já são de amigos; você pode trocar o seu depois.',
+      'Como você aparece voando no mapa. Os pássaros em cinza já são de alguém do bando; dá para trocar o seu depois.',
     howYouFlyOn2:
-      'Como você aparece voando no mapa. Se um amigo já voa com ele, você fica com o próximo livre; dá para trocar depois.',
+      'Como você aparece voando no mapa. Se alguém do bando já voa com ele, você fica com o próximo livre; dá para trocar depois.',
   },
   useInvite: {
     flyWithMeIn:
@@ -277,7 +277,7 @@ export const journey: Messages<typeof en> = {
     inviteCodesAreLetters:
       'Os códigos de convite têm {{inviteLength}} letras e números.',
     addYourName: 'Coloque seu nome.',
-    couldntReachTernJust: 'Não deu para falar com o Tern agora. Tente de novo.',
+    couldntReachTernJust: 'Não deu para conectar ao Tern agora. Tente de novo.',
     joinATernary: 'Entrar em um bando',
     inviteCode: 'Código de convite',
     askWhoeverStartedThe: 'Peça o código para quem criou o bando.',
@@ -336,7 +336,7 @@ export const journey: Messages<typeof en> = {
       'Paradas que o seu trinta-réis já alcançou nesta migração. Só o lugar é enviado, uma vez por parada.',
     received: 'Recebidos',
     noPostcardsYetWhen:
-      'Nenhum cartão-postal ainda. Quando o trinta-réis de um amigo chegar a uma parada, ele pode enviar um para cá.',
+      'Nenhum cartão-postal ainda. Quando o trinta-réis de alguém do bando chegar a uma parada, essa pessoa pode mandar um para cá.',
   },
   recipe: {
     recipe: 'Receita',
@@ -392,7 +392,7 @@ export const journey: Messages<typeof en> = {
   ternarySettings: {
     ternarySettings: 'Ajustes do bando',
     couldntSaveThatJust: 'Não deu para salvar agora. Tente de novo.',
-    aFriendAlreadyFlies: 'Um amigo já voa com esse pássaro.',
+    aFriendAlreadyFlies: 'Alguém do bando já voa com esse pássaro.',
     couldntChangeYourBird:
       'Não deu para trocar seu pássaro agora. Tente de novo.',
     thanksItsBeenReported: 'Obrigado. A denúncia foi enviada.',
@@ -419,14 +419,13 @@ export const journey: Messages<typeof en> = {
     yourBird: 'Seu pássaro',
     whatYouShare: 'O que você compartilha',
     shareThatImResting: 'Mostrar que estou descansando',
-    otherwiseARestDay:
-      'Se estiver desligado, um dia de descanso aparece só como “Aqui”',
+    otherwiseARestDay: 'Se não, um dia de descanso aparece só como “Aqui”',
     flyPrivately: 'Voar em modo privado',
     friendsNeverSeeYou:
       'Seus amigos nunca veem você no mapa nem em Voando hoje. Seus dias continuam levando o pássaro compartilhado',
     nobodyEverSeesWhat:
       'Ninguém nunca vê o que você comeu, pesou ou caminhou, sua sequência ou até onde o seu próprio trinta-réis voou.',
-    takingABreak: 'Dando uma pausa',
+    takingABreak: 'Dando um tempo',
     hideTheTernaryFor: 'Ocultar o bando por enquanto',
     journeyKeepsOneRow:
       'A Jornada mantém uma linha para trazê-lo de volta. Para seus amigos, nada muda',
@@ -441,7 +440,7 @@ export const journey: Messages<typeof en> = {
   startTernary: {
     giveYourTernaryA: 'Dê um nome ao seu bando.',
     addYourName: 'Coloque seu nome.',
-    couldntReachTernJust: 'Não deu para falar com o Tern agora. Tente de novo.',
+    couldntReachTernJust: 'Não deu para conectar ao Tern agora. Tente de novo.',
     startATernary: 'Criar um bando',
     ternaryName: 'Nome do bando',
     migration: 'Migração',
@@ -478,9 +477,9 @@ export const journey: Messages<typeof en> = {
   trail: {
     yourTernsTrail: 'O rastro do seu trinta-réis',
     aThankYouFor: 'Um agradecimento por apoiar o Tern',
-    backToArcticIf: 'Volta ao Ártico se o Supporter acabar.',
+    backToArcticIf: 'Volta para a cor Ártico se o Supporter acabar.',
     supportersChooseTheColor:
-      'Quem apoia escolhe a cor do rastro do seu trinta-réis.',
+      'Quem apoia escolhe a cor do rastro do próprio trinta-réis.',
   },
   waypoints: {
     waypointsSoFar: 'Pontos de rota até aqui',
@@ -491,7 +490,7 @@ export const journey: Messages<typeof en> = {
     stillOpenToday: 'Ainda dá tempo hoje',
     nextStop: 'Próxima parada',
     toGo: 'Faltam {{waypoints}}',
-    sinceYouLastLooked: 'Desde a última vez que você olhou:',
+    sinceYouLastLooked: 'Desde a sua última visita:',
   },
   waypointsInfo: {
     yourWaypoints: 'Seus pontos de rota',

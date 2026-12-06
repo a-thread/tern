@@ -12,7 +12,7 @@ export const auth: Messages<typeof en> = {
       'comida, pesagens, água, movimento, medicação, humor e estresse, registros depois das refeições e notas.',
     where: 'Onde:',
     ternsServerSupabaseEncrypted:
-      'no servidor do Tern (Supabase), com criptografia. Outras contas não conseguem vê-los.',
+      'no servidor do Tern (Supabase), com criptografia. Outras contas não têm acesso.',
     why: 'Por quê:',
     onlyToSyncYour:
       'só para sincronizar seus registros. Nunca são vendidos nem usados para anúncios.',
@@ -23,10 +23,10 @@ export const auth: Messages<typeof en> = {
       'Não foi possível conectar ao servidor do Tern. Tente de novo.',
     healthDataConsent: 'Consentimento para dados de saúde',
     ternPlusKeepsYour:
-      'O Tern Plus mantém seus registros em todo celular em que você entrar na sua conta. Para isso, o Tern guarda seus dados de saúde no servidor dele e precisa antes do seu consentimento.',
+      'Com o Tern Plus, seus registros ficam em todos os celulares em que você entrar. Para isso, o Tern guarda seus dados de saúde no próprio servidor e, antes, precisa do seu consentimento.',
     agreeAndSync: 'Concordar e sincronizar',
     ifYouChooseNot:
-      'Se você escolher Agora não, seus registros ficam neste celular e não são enviados. Você pode ativar a sincronização depois em Ajustes › Conta e dados.',
+      'Se escolher Agora não, seus registros ficam só neste celular e não são enviados. Dá para ativar a sincronização depois em Ajustes › Conta e dados.',
   },
   authFlow: {
     checkYourEmailTo: 'Confira seu e-mail para confirmar sua conta.',
@@ -90,7 +90,8 @@ export const auth: Messages<typeof en> = {
       'Tudo do Plus, com um agradecimento: uma cor à sua escolha para o rastro do seu trinta-réis na Jornada.',
     yourLogOnEvery:
       'Seus registros em todo celular em que você entrar, guardados no servidor do Tern',
-    ternKeptGoingWith: 'Mantém o Tern de pé, sem anúncios e sem vender nada',
+    ternKeptGoingWith:
+      'Ajuda o Tern a seguir em frente, sem anúncios e sem vender nada',
     foundingPriceKeptWhile:
       'Preço de lançamento, mantido enquanto sua assinatura estiver ativa',
     couldntReachPleaseTry: 'Não foi possível acessar {{store}}. Tente de novo.',
@@ -98,14 +99,14 @@ export const auth: Messages<typeof en> = {
       'Consultamos {{store}}, mas não há compra do Tern Plus nesta conta.',
     ternPlus: 'Tern Plus',
     everythingInTernStays:
-      'Tudo no Tern continua gratuito. O Plus adiciona uma conta que mantém seus dados seguros.',
+      'Tudo no Tern continua grátis. O Plus traz uma conta que guarda seus dados com segurança.',
     ternPlusCantBe:
       'Não é possível comprar o Tern Plus agora. Tente de novo mais tarde.',
     continue: 'Continuar',
     waitingForTheStore: 'Aguardando a loja…',
     paidThroughRenewsUntil:
-      'Pagamento via {{store}}. A assinatura se renova até você cancelar, também via {{store}}. Se o Plus acabar, nada é apagado: o Tern continua funcionando neste celular.',
-    restoreAPurchase: 'Restaurar uma compra',
+      'Pagamento feito com {{store}}. A assinatura se renova até você cancelar; para isso, vá até {{store}}. Se o Plus acabar, nada é apagado: o Tern continua funcionando neste celular.',
+    restoreAPurchase: 'Restaurar compra',
   },
   resetPassword: {
     updating: 'Atualizando…',

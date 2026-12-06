@@ -18,7 +18,7 @@ export const movement: Messages<typeof en> = {
       'Respiras con calma y podrías mantener una conversación completa.',
     breathingPicksUpAnd: 'Respiras más rápido y hablar cuesta un poco.',
     breathingHardAFew:
-      'Respiras agitadamente: solo te salen unas pocas palabras a la vez.',
+      'Respiras fuerte: solo te salen unas cuantas palabras a la vez.',
     exercise: 'Ejercicio',
     exercises: 'Ejercicios',
     logItBy: 'Registrar por',
@@ -30,7 +30,7 @@ export const movement: Messages<typeof en> = {
     lessDistance: 'Menos distancia',
     moreDistance: 'Más distancia',
     addedToYourSteps:
-      'Se suma a tus pasos del día, para cuando no llevabas el teléfono contigo.',
+      'Se suma a tus pasos del día, por si no traías el teléfono contigo.',
     alreadyInYourSteps:
       'Ya está en tus pasos, así que queda registrado pero no cuenta para un día de meta.',
     notSureHowHard: '¿No sabes qué tan intenso fue?',
@@ -46,7 +46,8 @@ export const movement: Messages<typeof en> = {
     remove: 'Quitar {{label}}',
     searchExercises: 'Buscar ejercicios',
     exercise: 'Ejercicio',
-    nothingMatchesTryOther: 'Nada coincide con “{{trim}}”. Prueba con “Otro”.',
+    nothingMatchesTryOther:
+      'No hay resultados para “{{trim}}”. Prueba con «Otro».',
     walkingRunningHikingAnd:
       'Caminar, correr, hacer senderismo y subir escaleras ya están en tus pasos, así que quedan registrados pero no cuentan para un día de meta.',
     movementCanBeLogged: 'Puedes registrar movimiento de hoy y de ayer.',

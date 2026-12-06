@@ -11,7 +11,7 @@ export const food: Messages<typeof en> = {
     aboutProcessingLevels: 'Sobre os níveis de processamento',
     foodType: 'Tipo de alimento',
     aSuggestedTypeComes:
-      'O tipo sugerido vem do Open Food Facts ou do tipo de alimento; a sua escolha sempre vale e fica guardada para este alimento.',
+      'O tipo sugerido vem do Open Food Facts ou do tipo de alimento; a sua escolha sempre prevalece e fica salva para este alimento.',
   },
   itemRow: {
     add: 'Adicionar {{name}}',
@@ -42,7 +42,7 @@ export const food: Messages<typeof en> = {
     millilitres: 'Mililitros',
     fluidOunces: 'Onças fluidas',
     unit: 'Unidade',
-    howMuch: 'Quanto',
+    howMuch: 'Quantidade',
     howManyIn: 'Quantidade, em {{pluralize}}',
   },
   recipeServings: {
@@ -108,8 +108,8 @@ export const food: Messages<typeof en> = {
     hasNoNutritionInfo: '{{name}} não tem informação nutricional',
     weCouldntFindThat: 'Não encontramos esse produto',
     notEveryProductIs:
-      'Nem todo produto está no Open Food Facts. Você pode adicioná-lo em poucos toques.',
-    addItYourself: 'Adicionar por conta própria',
+      'Nem todo produto está no Open Food Facts. Dá para adicionar em poucos toques.',
+    addItYourself: 'Adicionar manualmente',
     scanAgain: 'Ler de novo',
     couldntReachOpenFood: 'Não foi possível acessar o Open Food Facts',
     checkYourConnectionAnd: 'Confira sua conexão e tente de novo.',
@@ -174,7 +174,7 @@ export const food: Messages<typeof en> = {
     gFat: '{{fat}} g de gordura',
     newFood: 'Novo alimento',
     homemadeOrMissingFrom:
-      'Feito em casa ou não está na base de dados? Adicione o que você sabe — pode deixar os números em branco e registrar mesmo assim.',
+      'Feito em casa ou não está na base de dados? Adicione o que você sabe — dá para deixar os números em branco e registrar mesmo assim.',
     basics: 'Básico',
     name: 'Nome',
     required: 'Obrigatório',
@@ -188,8 +188,7 @@ export const food: Messages<typeof en> = {
     howManyServingsIt: 'Quantas porções ela rende',
     forAPotOf:
       'Para uma panela de feijão ou uma forma de bolo: digite os números da receita inteira e o Tern calcula uma porção.',
-    withItsWeightYou:
-      'Com o peso, você pode registrar por onça ou grama depois.',
+    withItsWeightYou: 'Com o peso, dá para registrar por onça ou grama depois.',
     nutritionForTheWhole: 'Nutrição da receita inteira (opcional)',
     nutritionOptional: 'Nutrição (opcional)',
     calories: 'Calorias',

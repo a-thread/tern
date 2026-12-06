@@ -174,7 +174,7 @@ export const food: Messages<typeof en> = {
     gFat: '{{fat}} g de grasa',
     newFood: 'Nuevo alimento',
     homemadeOrMissingFrom:
-      '¿Es casero o no está en la base de datos? Agrega lo que sepas — puedes dejar los números en blanco y registrarlo igual.',
+      '¿Es casero o no está en la base de datos? Agrega lo que sepas. Puedes dejar los números en blanco y registrarlo igual.',
     basics: 'Lo básico',
     name: 'Nombre',
     required: 'Obligatorio',
@@ -200,7 +200,7 @@ export const food: Messages<typeof en> = {
     recipe: 'Receta',
     saveAsARecipe: 'Guardar como receta',
     keepsItInMeals:
-      'La guarda en Comidas, para registrar después el resto de las {{makesN}} porciones.',
+      'Se guarda en Comidas para que registres después el resto de las {{makesN}} porciones.',
     chooseAFoodType: 'Elige un tipo de alimento para guardar',
     saveRecipeAndLog: 'Guardar receta y registrar 1 porción',
     log1Serving: 'Registrar 1 porción',
@@ -255,7 +255,7 @@ export const food: Messages<typeof en> = {
   },
   sessionAdditions: {
     andMore: '{{names}} (+{{more}} más)',
-    addedTo: '{{label}}: agregaste {{list}}',
+    addedTo: 'Se agregó a {{label}}: {{list}}',
     addedFoods_one: 'Agregaste {{count}} alimento: {{list}}',
     addedFoods_other: 'Agregaste {{count}} alimentos: {{list}}',
   },
@@ -264,7 +264,7 @@ export const food: Messages<typeof en> = {
     recentMeal: 'Comida reciente',
     thisMealIsntIn: 'Esta comida ya no está en tu registro.',
     whatYouHad: 'Lo que comiste',
-    addingThisDoesntChange: 'Agregarla no cambia el día del que viene.',
+    addingThisDoesntChange: 'Agregarla no cambia el día original.',
   },
   savedMeal: {
     saved: 'guardado',
@@ -272,7 +272,7 @@ export const food: Messages<typeof en> = {
     thisMealIsNo: 'Esta comida ya no está guardada.',
     deleteSavedMeal: '¿Eliminar la comida guardada?',
     willBeRemovedFoods:
-      '“{{name}}” se eliminará. Los alimentos ya registrados se quedan.',
+      'Se eliminará “{{name}}”. Los alimentos que ya registraste no cambian.',
     delete: 'Eliminar',
     mealName: 'Nombre de la comida',
     inThisMeal: 'En esta comida',
@@ -309,7 +309,7 @@ export const food: Messages<typeof en> = {
     newMeal: 'Nueva comida',
     yourMeals: 'Tus comidas',
     recentMeals: 'Comidas recientes',
-    nothingMatches: 'Nada coincide con “{{trimmed}}”.',
+    nothingMatches: 'No hay resultados para “{{trimmed}}”.',
     mealsYouBuildOr: 'Las comidas que armes o guardes aparecen aquí.',
   },
   recentMealRow: {
@@ -334,7 +334,8 @@ export const food: Messages<typeof en> = {
     review: 'Revisar ({{inMealCount}})',
     doneEatingHowWas: '¿Terminaste de comer? ¿Qué tal estuvo tu {{meal}}?',
     loggedRecently: 'Registrados hace poco',
-    nothingRecentMatches: 'Nada reciente coincide con “{{trimmed}}”.',
+    nothingRecentMatches:
+      'No hay nada reciente que coincida con “{{trimmed}}”.',
     nothingLoggedInThe: 'No hay nada registrado en las últimas dos semanas.',
     createAFoodManually: '+ Crear un alimento a mano',
     nutritionDataFromUsda:
@@ -344,7 +345,7 @@ export const food: Messages<typeof en> = {
     noCountsTowardA:
       '“Sin {{mealName}} {{when}}” cuenta para un registro completo.',
     aFullLogMeans:
-      'Un registro completo significa que registraste todas las comidas de ese día.',
+      'Tu registro está completo cuando anotaste todas las comidas del día.',
     swipeAFoodLeft: 'Desliza un alimento a la izquierda para quitarlo.',
     tapItToEdit:
       'Tócalo para editar la cantidad, la comida a la que pertenece o el tipo de alimento, si sigues los niveles de procesamiento NOVA.',

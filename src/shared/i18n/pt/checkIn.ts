@@ -6,7 +6,7 @@ export const checkIn: Messages<typeof en> = {
     mood: 'Humor',
     n1IsVeryLow: '1 é muito baixo, 10 é ótimo.',
     stress: 'Estresse',
-    n1IsCalm10: '1 é calma, 10 é muito alto.',
+    n1IsCalm10: '1 é calma, 10 é estresse muito alto.',
     checkIn: 'Registrar',
     next: 'Próximo',
     notSet: '{{label}}, sem valor',
@@ -25,7 +25,7 @@ export const checkIn: Messages<typeof en> = {
     removeSCheckIn: 'Remover o registro de humor de {{dayLabel}}',
   },
   noteField: {
-    whereYouWereWho: 'Onde você estava, com quem, como estava o sabor…',
+    whereYouWereWho: 'Onde você estava, com quem, que gosto tinha…',
     noteAboutThisMeal: 'Nota sobre esta refeição',
     optional: 'Opcional',
     charactersLeft: '{{left}} caracteres restantes',
@@ -34,13 +34,13 @@ export const checkIn: Messages<typeof en> = {
     yourSnack: 'seu lanche',
     howWasIt: 'Como foi?',
     howWas: 'Como foi o {{words}}?',
-    howFullAreYou: 'Quanta saciedade você sente?',
+    howFullAreYou: 'Como ficou a fome?',
     fullness: 'Saciedade',
     howDoYouFeel: 'Como você se sente?',
     feeling: 'Sensação',
     noteOptional: 'Nota (opcional)',
     thereAreNoRight:
-      'Não existe resposta certa. O Tern só mostra, ao longo do tempo, como você costuma se sentir com as refeições.',
+      'Não existe resposta certa. Com o tempo, o Tern só mostra como as refeições costumam cair para você.',
     removeThisNote: 'Remover esta nota',
   },
 };

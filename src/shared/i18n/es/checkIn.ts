@@ -6,7 +6,7 @@ export const checkIn: Messages<typeof en> = {
     mood: 'Ánimo',
     n1IsVeryLow: '1 es muy bajo, 10 es excelente.',
     stress: 'Estrés',
-    n1IsCalm10: '1 es calma, 10 es muy alto.',
+    n1IsCalm10: '1 es calma, 10 es mucho estrés.',
     checkIn: 'Registro de ánimo',
     next: 'Siguiente',
     notSet: '{{label}}, sin definir',
