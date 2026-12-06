@@ -66,6 +66,7 @@ describe('serverErrorOf', () => {
     expect(
       serverErrorOf(new Error('Tern Plus is needed to add to an account')),
     ).toBeNull();
+    expect(serverErrorOf({ code: 'constructor', name: 'toString' })).toBeNull();
     expect(serverErrorOf('a string')).toBeNull();
     expect(serverErrorOf(null)).toBeNull();
   });
