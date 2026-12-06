@@ -42,5 +42,8 @@ Translations avoid gendered words about the person, and never judge food, weight
   only. Portion labels are stored ("large egg"), so translate them on screen with a dictionary.
 - **Server text:** auth emails (`supabase-auth-emails`, add `lang=` to the redirect as `app=tern`
   already is) and server error messages are English.
-- **Outside the app:** store listings, and the privacy and support pages (the privacy policy needs a
-  careful translation).
+- **Outside the app:** the store listings (`store-listing.md`) and the privacy and support pages
+  (`privacy/es/`, `privacy/pt/`, `support/es/`, `support/pt/`) are translated, each page with a
+  language switch. The privacy translations still want a human legal check: each says the English
+  governs, and `<!-- Legal check: … -->` comments mark the sentences to look at. The delete-account
+  and delete-data pages are still English only.

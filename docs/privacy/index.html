@@ -8,9 +8,16 @@
     <meta name="theme-color" content="#181a1c" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" sizes="64x64" href="/tern/assets/img/favicon-64.png" />
     <link rel="apple-touch-icon" href="/tern/apple-touch-icon.png" />
+    <link rel="alternate" hreflang="en" href="https://purlieus.dev/tern/privacy/" />
+    <link rel="alternate" hreflang="es" href="https://purlieus.dev/tern/privacy/es/" />
+    <link rel="alternate" hreflang="pt" href="https://purlieus.dev/tern/privacy/pt/" />
     <link rel="preload" href="/assets/fonts/Fraunces_600SemiBold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/assets/fonts/Manrope_400Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .lang-switch { margin: 0 0 1.25rem; font-size: 0.88rem; color: var(--text-muted); }
+      .lang-switch a[aria-current] { color: var(--text); font-weight: 700; text-decoration: none; }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -37,6 +44,11 @@
 
     <div class="doc-page">
     <main id="main" class="doc">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/tern/privacy/" hreflang="en" aria-current="page">English</a> &middot;
+        <a href="/tern/privacy/es/" hreflang="es" lang="es">Español</a> &middot;
+        <a href="/tern/privacy/pt/" hreflang="pt" lang="pt">Português</a>
+      </nav>
       <h1>Tern privacy policy</h1>
       <p class="updated">Last updated: 12/5/2026</p>
 
