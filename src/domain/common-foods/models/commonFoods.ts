@@ -30,13 +30,9 @@ export type CommonFoodName = {
   aliases?: string[];
 };
 
-/** A language's names for the common foods, by id. */
 export type CommonFoodNames = Readonly<Record<string, CommonFoodName>>;
 
-/**
- * The foods with their names in another language. The English name and aliases stay searchable,
- * and a food without a translation stays as it is.
- */
+/** The foods named in another language; the English name stays searchable as an alias. */
 export function inLanguage(
   foods: CommonFood[],
   names: CommonFoodNames | null,

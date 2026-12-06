@@ -1,22 +1,15 @@
 import { Lang } from '@shared/i18n/i18n';
 import { singular } from './measure';
 
-/**
- * A Spanish word cut so its singular and plural meet, for matching only: "limones" and "limón"
- * are "limon", "postres" and "postre" are "postr", "nueces" and "nuez" are "nuez". Takes
- * normalized words (no accents).
- */
+/** Cuts a normalized Spanish word so singular and plural meet: "limones", "limon" → "limon". */
 export function spanishStem(word: string): string {
   const one = word.endsWith('s') ? word.slice(0, -1) : word;
   if (/[aeiou]ce$/.test(one)) return `${one.slice(0, -2)}z`;
-  // The "e" that only a plural adds (limones, panes) goes from the singular too (chile, postre).
+  // Drops the "e" a plural adds (panes), so the singular loses it too (postre).
   return /[lnrdjzh]e$/.test(one) ? one.slice(0, -1) : one;
 }
 
-/**
- * A Portuguese word cut so its singular and plural meet: "pães" → "pao", "limões" → "limao",
- * "pastéis" → "pastel", "pudins" → "pudim", "colheres" → "colher". Takes normalized words.
- */
+/** Cuts a normalized Portuguese word so singular and plural meet: "paes", "pao" → "pao". */
 export function portugueseStem(word: string): string {
   if (/(oe|ae|ao)s$/.test(word)) return `${word.slice(0, -3)}ao`;
   if (/[aeou]is$/.test(word)) return `${word.slice(0, -2)}l`;

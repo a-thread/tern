@@ -31,10 +31,7 @@ function translated(
   return name && said.every(Boolean) ? [name, ...said].join(', ') : null;
 }
 
-/**
- * A portion label, stored in English, as the app's language says it for `count`: "large egg"
- * is "huevos grandes" for 2. Labels the dictionary lacks stay in English.
- */
+/** A stored English portion label in the app's language: "large egg" ×2 is "huevos grandes". */
 export function portionText(
   label: string,
   count: number,

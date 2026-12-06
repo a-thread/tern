@@ -1,12 +1,5 @@
-/**
- * Writes the common foods' Spanish and Portuguese names, by id, from
- * scripts/commonFoods/translations.txt:
- *
- *   npx tsx scripts/translateCommonFoods.ts
- *
- * Run it after rebuilding the list; it lists names and details the dictionary lacks, which stay
- * in English until added.
- */
+// Writes es/pt commonFoodNames.json from translations.txt; run after rebuilding the list.
+// Lists what the dictionary lacks, which stays English until added.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

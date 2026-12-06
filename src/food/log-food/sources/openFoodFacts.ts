@@ -130,9 +130,8 @@ async function runSearch(
 }
 
 /**
- * Products in the app's language (`lang:es`) first, since OFF matches translations and "apple"
- * returns pages of "Pommes…". With none, `fallback` searches everything. Accents left out are
- * put back first: "pina" finds 27 products, "piña" thousands.
+ * Products in the app's language first, since OFF matches translations ("apple" finds "Pommes…");
+ * missing accents are put back first. With none, `fallback` searches everything.
  */
 export async function searchProducts(
   query: string,
