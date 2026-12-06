@@ -91,7 +91,7 @@ export const ternFacts: readonly string[] = [
   'Ao lado de um trinta-réis-boreal, o trinta-réis-do-ártico tem a cabeça menor e a cauda mais longa.',
   'Vistas de baixo, em voo, as asas do trinta-réis-do-ártico parecem claras e quase translúcidas, enquanto as do trinta-réis-boreal parecem mais escuras.',
   'No verão, o bico do trinta-réis-do-ártico é vermelho-sangue e sem ponta preta, o que o diferencia do trinta-réis-boreal.',
-  'Na volta da Antártida para o sul da Groenlândia, os trinta-réis rastreados percorreram cerca de 24.000 km em só 40 dias, aproximadamente 520 km por dia.',
+  'Na volta da Antártida para o sul da Groenlândia, os trinta-réis rastreados levaram só cerca de 40 dias, com uma média de uns 520 km por dia.',
   'Os trinta-réis-do-ártico defendem os ninhos com tanta garra que outras aves fazem ninho por perto para aproveitar a proteção.',
   'Na época dos ninhos, os trinta-réis-do-ártico costumam pescar perto da colônia, a poucos quilômetros, mas podem ir até cerca de 50 km atrás de comida.',
   'Os êideres às vezes fazem ninho em colônias de trinta-réis, protegidos pelo olhar atento dos trinta-réis.',
