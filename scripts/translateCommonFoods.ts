@@ -12,21 +12,15 @@ import { join } from 'node:path';
 
 import type { CommonFood } from '@/domain/common-foods/models/commonFoods';
 import { commonFoodsSeed } from '@/domain/common-foods/commonFoods.seed';
-import {
-  FoodLang,
-  parseDictionary,
-  translateFoods,
-} from './commonFoods/translate';
+import { FoodLang, parseDictionary } from './commonFoods/dictionary';
+import { translateFoods } from './commonFoods/translate';
 
 const root = join(__dirname, '..');
 const dict = parseDictionary(
   readFileSync(join(__dirname, 'commonFoods/translations.txt'), 'utf8'),
 );
 const list = JSON.parse(
-  readFileSync(
-    join(root, 'src/domain/common-foods/commonFoods.json'),
-    'utf8',
-  ),
+  readFileSync(join(root, 'src/domain/common-foods/commonFoods.json'), 'utf8'),
 ) as CommonFood[];
 const foods = [...list, ...commonFoodsSeed];
 
