@@ -62,5 +62,7 @@ Translations avoid gendered words about the person, and never judge food, weight
 
 - **A native speaker reads both languages** in the app, especially food, weight and consent.
 - **Check on phones:** longer words on small screens, and plurals.
-- **Outside the app:** store listings, and the privacy and support pages (the privacy policy needs a
-  careful translation).
+- **Outside the app:** the store listings (`store-listing.md`) and the privacy, support,
+  delete-data and delete-account pages (each with `es/` and `pt/`) are translated, each page with a
+  language switch. The privacy translations still want a human legal check: each says the English
+  governs, and `<!-- Legal check: … -->` comments mark the sentences to look at.
