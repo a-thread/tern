@@ -9,7 +9,7 @@ export const dayNote: Messages<typeof en> = {
   },
   dayNote: {
     canNoLongerBe:
-      'A nota de {{dayLabel}} não pode mais ser alterada. Copie o texto se quiser guardá-lo.',
+      '{{dayLabel}}: a nota não pode mais ser alterada. Copie o texto se quiser guardá-lo.',
     removeThisNote: 'Remover esta nota?',
     sNoteWillBe: '{{dayLabel}}: a nota será apagada.',
     note: 'Nota',
