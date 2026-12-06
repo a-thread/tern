@@ -29,7 +29,7 @@ export const journey: Messages<typeof en> = {
     aFewFriendsOne: 'Alguns amigos, um pássaro só',
     yourTernary: 'Seu bando',
     yourTernaryIsHidden: 'Seu bando está oculto',
-    showItOnJourney: 'Mostrar de novo na Jornada',
+    showItOnJourney: 'Mostrar de novo em Jornada',
     yourTernary2: 'Seu bando',
     flyingToday: 'Voando hoje: {{names}}',
     yourSharedBird: 'Seu pássaro compartilhado',
@@ -146,7 +146,7 @@ export const journey: Messages<typeof en> = {
     offTheMap:
       'Quer ficar fora do mapa? Ative {{link}}. Você pode dar uma pausa ou sair quando quiser e manter todos os seus pontos de rota. Todo mundo em um bando tem Tern Plus, e você pode estar em um bando por vez.',
     howDoesItWork: 'Como funciona?',
-    whatYouCanDo: 'O que vocês podem fazer juntos',
+    whatYouCanDo: 'O que dá para fazer em grupo',
     flyOneBirdTogether: 'Voem com um pássaro só',
     eachDayYouShow:
       'Cada dia em que você marca presença, descansando ou não, o pássaro compartilhado voa mais longe.',
@@ -242,7 +242,7 @@ export const journey: Messages<typeof en> = {
     cheerEachOtherOn: 'Animem uns aos outros com peixes e cartões-postais',
     swapRecipesReadyTo: 'Troquem receitas, prontas para registrar',
     howDoesItWork: 'Como funciona?',
-    whatYouCanDo: 'O que vocês podem fazer juntos e o que os amigos veem',
+    whatYouCanDo: 'O que dá para fazer em grupo e o que os amigos veem',
     startATernary: 'Criar um bando',
     joinWithACode: 'Entrar com um código',
     everyoneInATernary:
@@ -342,7 +342,7 @@ export const journey: Messages<typeof en> = {
     recipe: 'Receita',
     thisRecipeIsntShared: 'Esta receita não está mais compartilhada.',
     you: 'Você',
-    savedToYourMeals: 'Salva nas suas refeições. Registre pela Comida.',
+    savedToYourMeals: 'Salva nas suas refeições. Registre em Comida.',
     keptItsUnderKept: 'Guardada. Está em Para cozinhar.',
     stopSharingThisMeal: 'Parar de compartilhar esta refeição?',
     friendsWontSeeAny:
@@ -376,7 +376,7 @@ export const journey: Messages<typeof en> = {
     yourSavedMeals: 'Suas refeições salvas',
     allSharedHere: 'Todas compartilhadas aqui',
     noSavedMealsYet: 'Nenhuma refeição salva ainda',
-    saveOneInFood: 'Salve uma na Comida primeiro',
+    saveOneInFood: 'Salve uma em Comida primeiro',
     shareAMeal: 'Compartilhar uma refeição',
     keptToCook: 'Para cozinhar',
     earlierStops: 'Paradas anteriores',
@@ -412,7 +412,7 @@ export const journey: Messages<typeof en> = {
     youreTheOnlyOne:
       'Só tem você nele, então sair apaga o bando de vez. Você mantém todos os pontos de rota que ganhou.',
     youKeepEveryWaypoint:
-      'Você mantém todos os pontos de rota que ganhou, e o pássaro compartilhado guarda os dias em que vocês voaram juntos. Os peixes, cartões-postais e refeições que você enviou saem com você, assim como os peixes que trouxeram para você.',
+      'Você mantém todos os pontos de rota que ganhou, e o pássaro compartilhado guarda os dias em que vocês voaram em bando. Os peixes, cartões-postais e refeições que você enviou saem com você, assim como os peixes que trouxeram para você.',
     leaveAndDelete: 'Sair e apagar',
     leave2: 'Sair',
     couldntLeaveJustNow: 'Não deu para sair agora. Tente de novo.',
@@ -436,7 +436,7 @@ export const journey: Messages<typeof en> = {
     blockOrReport: 'Bloquear ou denunciar',
     blockingIsSilentThey:
       'O bloqueio é silencioso: a pessoa só deixa de ver você. Uma denúncia vai para o Tern e é lida por uma pessoa.',
-    blocked: 'Bloqueios',
+    blocked: 'Pessoas bloqueadas',
   },
   startTernary: {
     giveYourTernaryA: 'Dê um nome ao seu bando.',
@@ -460,7 +460,7 @@ export const journey: Messages<typeof en> = {
     here: 'Aqui',
     nobodyYetToday: 'Ninguém ainda hoje',
     whoeverShowsUpWill: 'Quem marcar presença vai voar aqui',
-    together: 'Juntos',
+    together: 'Em grupo',
     recipeSwap: 'Troca de receitas',
     shareAMealYou: 'Compartilhe uma refeição que você adora · {{promptFor}}',
     opensWhenYourShared:
@@ -470,7 +470,7 @@ export const journey: Messages<typeof en> = {
     ternarySettings: 'Ajustes do bando',
     whatYouShareInviting: 'O que você compartilha, convites, sair',
     howDoesItWork: 'Como funciona?',
-    whatYouCanDo: 'O que vocês podem fazer juntos e o que os amigos veem',
+    whatYouCanDo: 'O que dá para fazer em grupo e o que os amigos veem',
   },
   trailPicker: {
     trail: 'Rastro {{name}}',

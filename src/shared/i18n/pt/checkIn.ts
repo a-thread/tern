@@ -40,7 +40,7 @@ export const checkIn: Messages<typeof en> = {
     feeling: 'Sensação',
     noteOptional: 'Nota (opcional)',
     thereAreNoRight:
-      'Não existe resposta certa. O Tern só mostra, ao longo do tempo, como as refeições costumam cair para você.',
+      'Não existe resposta certa. O Tern só mostra, ao longo do tempo, como você costuma se sentir com as refeições.',
     removeThisNote: 'Remover esta nota',
   },
 };

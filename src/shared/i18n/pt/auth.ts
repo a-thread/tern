@@ -90,12 +90,12 @@ export const auth: Messages<typeof en> = {
       'Tudo do Plus, com um agradecimento: uma cor à sua escolha para o rastro do seu trinta-réis na Jornada.',
     yourLogOnEvery:
       'Seus registros em todo celular em que você entrar, guardados no servidor do Tern',
-    ternKeptGoingWith: 'O Tern segue de pé, sem anúncios e sem vender nada',
+    ternKeptGoingWith: 'Mantém o Tern de pé, sem anúncios e sem vender nada',
     foundingPriceKeptWhile:
       'Preço de lançamento, mantido enquanto sua assinatura estiver ativa',
     couldntReachPleaseTry: 'Não foi possível acessar {{store}}. Tente de novo.',
     noTernPlusPurchase:
-      'Nenhuma compra do Tern Plus foi encontrada nesta conta {{store}}.',
+      'Consultamos {{store}}, mas não há compra do Tern Plus nesta conta.',
     ternPlus: 'Tern Plus',
     everythingInTernStays:
       'Tudo no Tern continua gratuito. O Plus adiciona uma conta que mantém seus dados seguros.',
@@ -104,7 +104,7 @@ export const auth: Messages<typeof en> = {
     continue: 'Continuar',
     waitingForTheStore: 'Aguardando a loja…',
     paidThroughRenewsUntil:
-      'Pago via {{store}}. A assinatura renova até você cancelar em {{store}}. Se o Plus acabar, nada é apagado: o Tern continua funcionando neste celular.',
+      'Pagamento via {{store}}. A assinatura se renova até você cancelar, também via {{store}}. Se o Plus acabar, nada é apagado: o Tern continua funcionando neste celular.',
     restoreAPurchase: 'Restaurar uma compra',
   },
   resetPassword: {

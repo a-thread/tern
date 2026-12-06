@@ -69,12 +69,12 @@ export const today: Messages<typeof en> = {
   noStepsLine: {
     readingStepsIsOff: 'A leitura de passos está desligada ›',
     readingStepsIsOffOrMove:
-      'Leitura de passos desligada, ou {{movementGoal}} min de movimento contam como dia de meta ›',
+      'Leitura de passos desligada; ou faça {{movementGoal}} min de movimento para ter um dia de meta ›',
     connectStepsOrMove:
-      'Conecte os passos, ou {{movementGoal}} min de movimento contam como dia de meta ›',
+      'Conecte os passos, ou faça {{movementGoal}} min de movimento para ter um dia de meta ›',
     connectStepsToStart: 'Conecte os passos para começar uma sequência ›',
     minOfMovementMakes:
-      '{{movementGoal}} min de movimento contam como dia de meta',
+      '{{movementGoal}} min de movimento valem um dia de meta',
     stepsCantBeRead: 'Não dá para ler os passos neste celular',
   },
   stepsHero: {
@@ -199,12 +199,12 @@ export const today: Messages<typeof en> = {
     restDaysKeepYour:
       'Dias de descanso mantêm sua sequência, mas não a aumentam.',
     missADayAnd:
-      'Se perder um dia, sua sequência recomeça, a menos que você tenha um protetor. Hoje só conta como perdido quando acabar.',
+      'Se você perder um dia, sua sequência recomeça, a menos que você tenha um protetor. Hoje só conta como perdido quando acabar.',
     earnOneForEvery:
       'Você ganha um a cada {{every}} dias seguidos em que atinge sua meta.',
     holdUpToAt: 'Você pode guardar até {{max}} por vez.',
     missADayAnd2:
-      'Se perder um dia, um é usado automaticamente, e sua sequência continua.',
+      'Se você perder um dia, um protetor é usado automaticamente, e sua sequência continua.',
     restDaysDontUse: 'Dias de descanso não gastam protetor.',
   },
   streak: {

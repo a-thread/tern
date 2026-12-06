@@ -33,7 +33,7 @@ export const shared: Messages<typeof en> = {
     theZoneStartsAround:
       'A zona fica em torno da sua meta de calorias, cerca de 15% para cada lado. Você pode definir a sua em Metas de calorias e macros.',
     beingBelowOrAbove:
-      'Ficar abaixo ou acima dela é só uma informação. O Tern nunca dá avisos sobre isso, e isso nunca afeta sua sequência nem seus pontos de rota.',
+      'Ficar abaixo ou acima dela é só uma informação. O Tern nunca dá avisos, e isso não afeta sua sequência nem seus pontos de rota.',
     changeTheZone: 'Mudar a zona',
     aboutYourMacroTargets: 'Sobre suas metas de macros',
     targetsAreAReference: 'As metas são uma referência, não um limite.',
@@ -63,7 +63,7 @@ export const shared: Messages<typeof en> = {
     aboutYourMacroTargets: 'Sobre suas metas de macros',
     min: ' (mín.)',
     theBarsShowEach:
-      'As barras mostram a parte de cada grupo na comida do dia, pesada pela energia (ou pelas porções, quando você não acompanha calorias). Não há meta. Os níveis vêm do Open Food Facts, e você pode mudar o de qualquer alimento.',
+      'As barras mostram a parte de cada grupo na comida do dia, ponderada pela energia (ou pelas porções, quando você não acompanha calorias). Não há meta. Os níveis vêm do Open Food Facts, e você pode mudar o de qualquer alimento.',
   },
   loadingBird: {
     loading: 'Carregando',
@@ -97,7 +97,7 @@ export const shared: Messages<typeof en> = {
     foodInItsNatural:
       'Alimentos no estado natural, ou só cozidos, congelados ou secos. Ingredientes básicos de cozinha, como óleo, manteiga, açúcar e farinha, também contam como naturais.',
     freshOrFrozenFruit:
-      'Frutas e verduras frescas ou congeladas, ovos, carnes e peixes sem tempero, leite, iogurte natural, arroz, aveia, feijão seco, castanhas sem sal, café e chá.',
+      'Frutas, legumes e verduras frescos ou congelados, ovos, carnes e peixes sem tempero, leite, iogurte natural, arroz, aveia, feijão seco, castanhas sem sal, café e chá.',
     wholeFoodsWithSalt:
       'Alimentos naturais com sal, açúcar ou óleo, ou enlatados, curados, fermentados ou assados de forma simples.',
     freshBakedBreadCheese:
@@ -174,14 +174,15 @@ export const shared: Messages<typeof en> = {
     raiseTheZone: 'Aumentar o {{label}} da zona',
   },
   useConnectHealth: {
-    isConnected: 'A conexão com {{healthApp}} está ativa.',
+    isConnected: 'O app {{healthApp}} está conectado.',
     isConnectedAllowTern:
-      'A conexão com {{healthApp}} está ativa. Para contar os treinos, permita que o Tern os leia em {{healthApp}}.',
-    isntAvailableOnThis: '{{healthApp}} não está disponível neste aparelho.',
+      'O app {{healthApp}} está conectado. Para contar os treinos, permita que o Tern os leia no app {{healthApp}}.',
+    isntAvailableOnThis:
+      'O app {{healthApp}} não está disponível neste aparelho.',
     ternStillNeedsPermission:
       'O Tern ainda precisa de permissão para ler seus passos.',
     couldntConnectPleaseTry:
-      'Não foi possível conectar {{healthApp}} — tente de novo.',
+      'Não foi possível conectar o app {{healthApp}} — tente de novo.',
   },
   confirm: {
     cancel: 'Cancelar',

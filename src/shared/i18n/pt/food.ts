@@ -48,7 +48,7 @@ export const food: Messages<typeof en> = {
   recipeServings: {
     howManyServings: 'Quantas porções?',
     thisMakes: 'Rende {{makes}}',
-    servingsEaten: 'Porções comidas',
+    servingsEaten: 'Porções que você comeu',
   },
   servingsStepper: {
     servings: 'Porções',
@@ -109,7 +109,7 @@ export const food: Messages<typeof en> = {
     weCouldntFindThat: 'Não encontramos esse produto',
     notEveryProductIs:
       'Nem todo produto está no Open Food Facts. Você pode adicioná-lo em poucos toques.',
-    addItYourself: 'Adicionar você mesmo',
+    addItYourself: 'Adicionar por conta própria',
     scanAgain: 'Ler de novo',
     couldntReachOpenFood: 'Não foi possível acessar o Open Food Facts',
     checkYourConnectionAnd: 'Confira sua conexão e tente de novo.',
@@ -134,19 +134,19 @@ export const food: Messages<typeof en> = {
     gProteinPerServing: ' · {{protein}} g de proteína por porção',
     tapAFoodTo: '{{itemsLabel}} · toque em um alimento para adicionar só ele',
     portion: 'Porção',
-    as: 'Igual ao {{scaleNoun}}',
-    as2: '{{scale}}× o {{scaleNoun}}',
+    as: 'Como foi {{scaleNoun}}',
+    as2: '{{scale}}× o que foi {{scaleNoun}}',
     scalesEveryFoodIn: 'Ajusta todos os alimentos desta refeição',
     smallerPortion: 'Porção menor',
     largerPortion: 'Porção maior',
     theWholeBatchServings:
       '{{itemsLabel}} · a receita inteira, {{makes}} porções',
     addTo: 'Adicionar em',
-    addAllToMeal: 'Adicionar tudo em {{meal}}',
-    addToMeal: 'Adicionar em {{meal}}',
+    addAllToMeal: 'Adicionar tudo ao {{meal}}',
+    addToMeal: 'Adicionar ao {{meal}}',
   },
   foodDetail: {
-    aMeal: 'prato',
+    aMeal: 'registro',
     details: 'Detalhes',
     calories: 'calorias',
     protein: 'proteína',

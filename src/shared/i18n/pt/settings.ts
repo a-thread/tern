@@ -45,7 +45,7 @@ export const settings: Messages<typeof en> = {
   supporterRow: {
     becomeASupporter: 'Seja Supporter',
     ternPlusEveryYear:
-      'Tern Plus todo ano, com uma cor de rastro para o seu tern',
+      'Tern Plus todo ano, com uma cor de rastro para o seu trinta-réis',
   },
   tipTile: {
     aFish: '{{fish}}',
@@ -76,7 +76,7 @@ export const settings: Messages<typeof en> = {
   },
   movementSettingsRows: {
     allowTernToRead:
-      'Permita que o Tern leia os treinos no {{healthAppName}} para contá-los.',
+      'Permita que o Tern leia os treinos no app {{healthAppName}} para contá-los.',
     trackMovement: 'Registrar movimento',
     swimsRidesLiftingClasses:
       'Natação, pedal, musculação, aulas: sem calorias, só minutos',
@@ -122,7 +122,7 @@ export const settings: Messages<typeof en> = {
     savedOnPhoneOnly: 'Salvo só no celular. Entre ou crie uma conta',
     savedOnPhoneOnly2: 'Salvo só no celular',
     signInOrCreate: 'Entre ou crie uma conta',
-    firstName: 'Primeiro nome',
+    firstName: 'Nome',
     sampleDataNothingIs: 'Dados de exemplo · nada é salvo',
     accountAndData: 'Conta e dados',
   },
@@ -140,7 +140,7 @@ export const settings: Messages<typeof en> = {
   streakReminderRows: {
     streakReminders: 'Lembretes de sequência',
     needsStepsFromWhich:
-      'Precisa dos passos do {{healthAppName}}, que estão desligados em Dados de saúde',
+      'Precisa dos passos do app {{healthAppName}}, que estão desligados em Dados de saúde',
   },
   timeStepperRow: {
     earlier: '{{label}} mais cedo',
@@ -174,7 +174,7 @@ export const settings: Messages<typeof en> = {
     couldntMakeTheSummary: 'Não foi possível montar o resumo — tente de novo.',
     shareASummary: 'Compartilhar um resumo',
     aPlainSummaryOf:
-      'Um resumo simples das suas refeições e de como caíram, com peso, humor e movimento se você registra esses dados. Ele segue suas preferências de exibição e deixa de fora as notas que você escreveu. Você escolhe para quem enviar.',
+      'Um resumo simples das suas refeições e de como você se sentiu com elas, com peso, humor e movimento se você registra esses dados. Ele segue suas preferências de exibição e deixa de fora as notas que você escreveu. Você escolhe para quem enviar.',
     last4Weeks: 'Últimas 4 semanas',
     last2Weeks: 'Últimas 2 semanas',
     forADietitianTherapist: 'Para nutricionista, terapeuta ou médico',
@@ -241,7 +241,7 @@ export const settings: Messages<typeof en> = {
       'Não foi possível abrir {{storeName}} — cancele o Tern Plus na página de assinaturas.',
     deleteYourAccount: 'Excluir sua conta?',
     thisPermanentlyDeletesYour:
-      'Isso exclui para sempre sua conta e todos os seus dados: registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer.\n\nIsso não cancela o Tern Plus. Cancele antes em {{store}}, ou a cobrança vai continuar.',
+      'Isso exclui para sempre sua conta e todos os seus dados: registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer.\n\nIsso não cancela o Tern Plus. Cancele antes via {{store}}, ou a cobrança vai continuar.',
     thisPermanentlyDeletesYour2:
       'Isso exclui para sempre sua conta e todos os seus dados: registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer.',
     deleteAccount: 'Excluir conta',
@@ -283,7 +283,7 @@ export const settings: Messages<typeof en> = {
     open: 'Abrir {{store}}',
     manageTernPlus: 'Gerenciar Tern Plus',
     changePlanOrCancel:
-      'Mude de plano ou cancele em {{store}}. Seus dados ficam de qualquer jeito: se o Plus acabar, eles continuam neste celular.',
+      'Mude de plano ou cancele via {{store}}. Seus dados ficam de qualquer jeito: se o Plus acabar, eles continuam neste celular.',
     ternPlus: 'Tern Plus',
   },
   dataSettings: {
@@ -347,7 +347,7 @@ export const settings: Messages<typeof en> = {
     showCalorieCounts: 'Mostrar calorias',
     hideIfYoudRather: 'Esconda se preferir registrar refeições sem números',
     calorieTrackingIsOff:
-      'O registro de calorias está desligado, então nenhum número de calorias aparece. Ligue em Ajustes → Comida → Metas de calorias e macros.',
+      'O acompanhamento de calorias está desligado, então nenhum número de calorias aparece. Ligue em Ajustes → Comida → Metas de calorias e macros.',
     intakeBars: 'Barras de consumo',
     showIntakeBars: 'Mostrar barras de consumo',
     nutrientTotalsAtThe: 'Totais de nutrientes no topo da página Comida.',
@@ -381,18 +381,18 @@ export const settings: Messages<typeof en> = {
     noStepsInThe:
       'Nenhum passo na última semana. Se o Tern teve o acesso negado, ligue Passos em {{healthAccessPath}}. Toque para abrir os Ajustes.',
     withoutStepsMovementYou:
-      'Sem passos, é o movimento que você registra que torna um dia em dia de meta.',
+      'Sem passos, é o movimento que você registra que faz de um dia um dia de meta.',
     noStepsTurnOn:
       'Sem passos? Ligue o movimento em Passos e atividade para os treinos registrados contarem para a sua meta.',
-    readingFrom: 'Lendo do {{healthApp}}',
+    readingFrom: 'Lendo do app {{healthApp}}',
     steps: 'Passos',
     usedForYourDaily:
       'Usados para a sua meta diária. Desligar esconde os passos sem apagar nada',
     workouts: 'Treinos',
     countAsMovementRead:
-      'Contam como movimento. Só leitura: eles continuam no {{healthApp}}',
+      'Contam como movimento. Só leitura: eles continuam no app {{healthApp}}',
     allowTernToRead2:
-      'Permita que o Tern leia os treinos no {{healthApp}} para contá-los.',
+      'Permita que o Tern leia os treinos no app {{healthApp}} para contá-los.',
     getStarted: 'Começar',
     ifStepsArentSyncing: 'Se os passos não estiverem sincronizando',
     connect: 'Conectar {{healthApp}}',
@@ -472,7 +472,7 @@ export const settings: Messages<typeof en> = {
     renews: '{{name}} · renova em {{date}}',
     untilWontRenew: '{{name}} até {{date}} · sem renovação',
     changePlanOrCancel:
-      '{{thanks}}Mude de plano ou cancele em {{store}}. Se o Plus acabar, seus dados continuam neste celular.',
+      '{{thanks}}Mude de plano ou cancele via {{store}}. Se o Plus acabar, seus dados continuam neste celular.',
   },
   settingsSummary: {
     on: 'Ativos: {{reminders}}',
@@ -647,9 +647,9 @@ export const settings: Messages<typeof en> = {
     calories: 'Calorias',
     macros: 'Macros',
     targets: 'Metas',
-    trackCalories: 'Registrar calorias',
+    trackCalories: 'Acompanhar calorias',
     aDailyCalorieTarget: 'Uma meta diária de calorias e a contagem de calorias',
-    trackMacros: 'Registrar macros',
+    trackMacros: 'Acompanhar macros',
     proteinCarbAndFat: 'Metas de proteína, carboidrato e gordura',
     targetsAreAReference:
       'As metas são um ponto de referência, não um limite. O Tern não avisa quando você passa delas, e passar nunca afeta sua sequência nem seus pontos de rota.',

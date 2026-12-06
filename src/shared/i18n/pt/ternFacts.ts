@@ -201,7 +201,7 @@ export const ternFacts: readonly string[] = [
   'Coletores inuítes contam que um peixe fino, novo por ali, a galeota, começou a aparecer na baía de Hudson e na dieta dos trinta-réis-do-ártico locais.',
   'Nos casais de trinta-réis-do-ártico, a fêmea choca os ovos e aquece os filhotes mais vezes, enquanto o macho traz mais comida.',
   'Ao nascer, o filhote usa um pequeno dente de ovo no bico para quebrar a casca. Depois, esse dente cai.',
-  'Depois da reprodução, os trinta-réis holandeses ficam primeiro no mar, perto do mar do Norte, e depois seguem para oeste pelo canal da Mancha ou pelo mar da Irlanda.',
+  'Depois da reprodução, os trinta-réis holandeses ficam primeiro no mar, perto do mar do Norte, e depois seguem para o oeste pelo canal da Mancha ou pelo mar da Irlanda.',
   'As colônias de trinta-réis-do-ártico são barulhentas, com centenas de vozes chamando ao mesmo tempo.',
   'Coletores inuítes perto de Kuujjuaraapik dizem que os trinta-réis fazem ninho no cascalho aquecido pelo sol, e também em areia, musgo, troncos trazidos pelo mar e grandes rochas planas.',
   'O capelim é a principal presa do trinta-réis-do-ártico tanto perto de Kuujjuaraapik, na baía de Hudson, quanto em Kitsissunnguit, no oeste da Groenlândia.',

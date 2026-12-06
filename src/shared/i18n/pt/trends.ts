@@ -117,7 +117,8 @@ export const trends: Messages<typeof en> = {
     minutesInAll: '{{minutes}} min no total',
     distanceInAll: '{{distance}} no total',
     none: 'nenhum movimento registrado ainda',
-    average: 'por dia em média {{range}} · dia de meta com {{goal}} min',
+    average:
+      'por dia, em média, {{range}} · dia de meta a partir de {{goal}} min',
   },
 
   water: {

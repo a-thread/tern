@@ -39,7 +39,7 @@ export const domain: Messages<typeof en> = {
     higherProtein: 'Mais proteína',
     helpsYouFeelFuller: 'Ajuda a saciedade a durar mais',
     lowerCarb: 'Menos carboidrato',
-    steadierMealSatisfaction: 'Refeições que satisfazem de forma mais estável',
+    steadierMealSatisfaction: 'Satisfação mais constante nas refeições',
   },
   meals: {
     breakfast: 'Café da manhã',
@@ -110,7 +110,7 @@ export const domain: Messages<typeof en> = {
     swimming: 'Natação',
     strengthTraining: 'Musculação',
     cleaning: 'Limpeza',
-    shovelingSnow: 'Remover neve',
+    shovelingSnow: 'Remoção de neve',
     gardening: 'Jardinagem',
     dancing: 'Dança',
     rowing: 'Remo',
@@ -262,9 +262,9 @@ export const domain: Messages<typeof en> = {
       'Chegar à meta de passos ou de movimento mantém a sequência.',
     aStreakFreezeHas: ' Se não der, um protetor de sequência segura as pontas.',
     todaySoFar: 'Hoje até agora',
-    youreDaysIn: '{{n}} dias até aqui. {{keep}}{{freezeLine}}',
+    youreDaysIn: 'Já são {{n}} dias. {{keep}}{{freezeLine}}',
     yourStreak: 'Sua sequência',
-    daysAndCounting: '{{n}} dias e contando. {{keep}}{{freezeLine}}',
+    daysAndCounting: '{{n}} dias seguidos até agora. {{keep}}{{freezeLine}}',
     thisEvening: 'Esta noite',
     yourDayStreakIs:
       'Sua sequência de {{n}} dias está esperando a meta de hoje.{{freezeLine}}',
@@ -288,7 +288,7 @@ export const domain: Messages<typeof en> = {
   },
   settingsContext: {
     couldntSaveYourSettings:
-      'Não foi possível salvar seus ajustes — talvez eles não fiquem.',
+      'Não foi possível salvar seus ajustes — eles podem não ser mantidos.',
   },
   subscription: {
     aYear: '{{price}} por ano',

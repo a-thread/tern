@@ -24,7 +24,7 @@ export const welcome: Messages<typeof en> = {
       'Calorias em relação a uma zona flexível em Comida e Hoje',
     adaptMyTarget: 'Adaptar minha meta',
     learnsHowMuchEnergy:
-      'Aprende quanta energia você usa pelos seus registros e pela tendência do peso',
+      'Aprende quanta energia você gasta a partir do seu registro e da tendência de peso',
     aimingTo: 'Objetivo',
   },
   wizardStep: {
@@ -92,8 +92,8 @@ export const welcome: Messages<typeof en> = {
     theRangeShownOn:
       'A faixa mostrada nas suas barras de consumo. Ficar acima ou abaixo dela é só informação, e nunca é sinalizado.',
     zoneFromToCalories: 'Zona de {{min}} a {{max}} calorias',
-    low: 'Baixo',
-    high: 'Alto',
+    low: 'Mínimo',
+    high: 'Máximo',
     itStarts15Either:
       'Começa 15% abaixo e 15% acima da sua meta. Pule para que ela continue acompanhando sua meta.',
   },
