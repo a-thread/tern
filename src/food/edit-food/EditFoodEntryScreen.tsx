@@ -30,6 +30,7 @@ import {
   withTypedUnits,
   type Measure,
 } from '../../domain/food/models/measure';
+import { servingLabelText } from '../../domain/food/models/portionText';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
 
@@ -164,7 +165,7 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
               <TextInput
                 value={servingLabel}
                 onChangeText={setServingLabel}
-                placeholder={entry.servingLabel}
+                placeholder={servingLabelText(entry.servingLabel)}
                 placeholderTextColor={colors.ink3}
                 style={s.rowInput}
               />

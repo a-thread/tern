@@ -74,7 +74,7 @@ export function TernaryCard() {
                   names: flying.join(', '),
                 })
               : t('journey.ternaryCard.yourSharedBird'),
-            fish ? t('journey.ternaryCard.fishForYou', { fish }) : null,
+            fish ? t('journey.ternaryCard.fishForYou', { count: fish }) : null,
           ]
             .filter(Boolean)
             .join(' · ')}

@@ -53,7 +53,8 @@ https://search.openfoodfacts.org/search?q=...&langs=en&fields=...   (search)
 https://world.openfoodfacts.org/api/v2/product/{barcode}.json        (barcode)
 ```
 
-Search asks for English-language products (`lang:en`). It retries in every language only when
+Search asks for products in the app's language (`lang:en`, `lang:es`, `lang:pt`), putting back
+accents left out of Spanish and Portuguese words first. It retries in every language only when
 nothing came back and the phone had nothing either, since that second request is slow. A
 search gives up after 6 s; a barcode lookup waits 10 s.
 

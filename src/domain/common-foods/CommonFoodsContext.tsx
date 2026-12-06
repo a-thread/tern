@@ -2,13 +2,20 @@ import React, { useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { createRequiredContext } from '@shared/state/createRequiredContext';
+import { commonFoodNamesFor } from '@shared/i18n/content';
+import { Language } from '@shared/i18n/i18n';
 import type { CommonFoodsRepository } from './commonFoods.repository';
 import {
   buildCommonIndex,
   emptyCommonIndex,
+  inLanguage,
   type CommonFood,
   type CommonFoodIndex,
 } from './models/commonFoods';
+
+/** The list in the app's language, ready to search; it's stored in English. */
+const indexOf = (foods: CommonFood[]) =>
+  buildCommonIndex(inLanguage(foods, commonFoodNamesFor(Language.current)));
 
 type CommonFoodsContextValue = {
   /** The list, ready to search. Empty until a copy is loaded. */
@@ -56,7 +63,7 @@ export function CommonFoodsProvider({
             repo.version(),
             repo.loadAll(),
           ]);
-          if (!cancelled) setState({ version, index: buildCommonIndex(foods) });
+          if (!cancelled) setState({ version, index: indexOf(foods) });
         } catch (e) {
           console.warn('Could not load the common foods', e);
         }
@@ -71,7 +78,7 @@ export function CommonFoodsProvider({
           if (!cancelled)
             setState({
               version: stored.version,
-              index: buildCommonIndex(stored.foods),
+              index: indexOf(stored.foods),
             });
         }
       } catch (e) {
@@ -82,7 +89,7 @@ export function CommonFoodsProvider({
         if (cancelled || !version || version === have) return;
         const foods = await repo.loadAll();
         if (cancelled) return;
-        setState({ version, index: buildCommonIndex(foods) });
+        setState({ version, index: indexOf(foods) });
         await AsyncStorage.setItem(
           COMMON_FOODS_KEY,
           JSON.stringify({ version, foods } satisfies Stored),

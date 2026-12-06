@@ -18,6 +18,7 @@ import {
   withVolumes,
 } from './volume';
 import { isWeightUnit, WeightSteps, WeightUnit, withWeights } from './weight';
+import { portionText } from './portionText';
 
 /** Kept with the entry so an edit stays in the same unit ("3 large eggs" stays eggs). */
 export type Measure = {
@@ -107,7 +108,7 @@ export function quantityText(m: Measure): string {
 /** The amount in words, with its unit: "2 packets", "0.5 cup", "6 oz", "150 g". */
 export function amountText(m: Measure): string {
   if (isTypedUnit(m.unit)) return quantityText(m);
-  return `${formatCount(m.quantity)} ${pluralize(m.unit ?? '', m.quantity)}`;
+  return `${formatCount(m.quantity)} ${portionText(m.unit ?? '', m.quantity)}`;
 }
 
 /** One serving of exactly what was eaten, plus the measure. */

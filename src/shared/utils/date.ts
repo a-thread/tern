@@ -69,9 +69,16 @@ const once = (key: string, write: () => string) => {
 const shortMonth = (d: Date) =>
   once(`m${d.getMonth()}`, () => t(`date.monthShort.${MONTHS[d.getMonth()]}`));
 
-export const weekdayName = (key: string) =>
-  t(`date.weekday.${WEEKDAYS[parseDayKey(key).getDay()]}`);
-export const weekdayLetter = (key: string) => weekdayName(key)[0];
+/** "Tuesday", capitalized as a label even where the language writes it lowercase ("martes"). */
+export const weekdayName = (key: string) => {
+  const name = t(`date.weekday.${WEEKDAYS[parseDayKey(key).getDay()]}`);
+  return name.charAt(0).toUpperCase() + name.slice(1);
+};
+export const weekdayLetter = (key: string) =>
+  t(`date.weekdayLetter.${WEEKDAYS[parseDayKey(key).getDay()]}`);
+
+/** Whether the language reads time on a 24-hour clock ("19:05"), with no am/pm. */
+export const uses24HourClock = () => (t('date.hourCycle') as string) === '24';
 
 /** "Thu" */
 export const weekdayShort = (key: string) =>
@@ -128,8 +135,10 @@ export function dayWord(day: string, today: string): string {
 /** "7:02 am", from minutes since midnight. */
 export function clockTime(minutes: number): string {
   const h = Math.floor(minutes / 60);
+  // A language on a 24-hour clock writes both as `{{hour24}}:{{minute}}`.
   return t(h < 12 ? 'date.am' : 'date.pm', {
     hour: h % 12 || 12,
+    hour24: String(h).padStart(2, '0'),
     minute: String(minutes % 60).padStart(2, '0'),
   });
 }

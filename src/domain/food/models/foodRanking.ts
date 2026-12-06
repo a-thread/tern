@@ -8,6 +8,8 @@ import {
 } from './foodQuery';
 import { FoodSource } from './foodSource';
 import { isTypedUnit } from './measure';
+import { SearchLanguage } from './searchLanguage';
+import { Language, type Lang } from '@shared/i18n/i18n';
 
 /** A food in the one search list, with where it came from. */
 export type RankedFood = SearchResult & { from: FoodSource; score: number };
@@ -35,17 +37,18 @@ export class FoodRanking {
   static readonly LIMIT = 30;
 }
 
-// Words that make a name a dish or a mix rather than the food itself (singular, as wordsOf gives them).
-const DISH_WORDS = new Set([
-  'and',
-  'with',
-  'sandwich',
-  'salad',
-  'soup',
-  'stew',
-  'casserole',
-  'sauce',
-]);
+// Each language's dish words as wordsOf gives them, worked out once.
+const dishWords = new Map<Lang, ReadonlySet<string>>();
+function dishWordsIn(lang: Lang): ReadonlySet<string> {
+  let set = dishWords.get(lang);
+  if (!set) {
+    set = new Set(
+      SearchLanguage.DISH_WORDS[lang].flatMap((w) => wordsOf(w, lang)),
+    );
+    dishWords.set(lang, set);
+  }
+  return set;
+}
 
 /** As typed, for "starts with": singular words would make "eggs" start "Eggplant". */
 const phraseOf = (text: string) =>
@@ -67,7 +70,7 @@ export function matchesQuery(
     ...wordsOf(r.name),
     ...wordsOf(r.detail ?? ''),
     ...wordsOf(r.brand ?? ''),
-    ...aliases.flatMap(wordsOf),
+    ...aliases.flatMap((a) => wordsOf(a)),
   ]);
 }
 
@@ -80,11 +83,14 @@ export function scoreResult(
 ): number {
   const q = keyWords(query);
   if (!q.length) return 0;
-  const typed = wordsOf(query.replace(/&/g, ' and '));
+  const lang = Language.current;
+  const typed = wordsOf(
+    query.replace(/&/g, ` ${SearchLanguage.AND[lang]} `),
+  );
   const nameWords = wordsOf(r.name);
   const detailWords = wordsOf(r.detail ?? '');
   const brandWords = wordsOf(r.brand ?? '');
-  const aliasWords = aliases.flatMap(wordsOf);
+  const aliasWords = aliases.flatMap((a) => wordsOf(a));
 
   let score: number;
   if ([r.name, ...aliases].some((n) => sameName(n, query)))
@@ -124,7 +130,8 @@ export function scoreResult(
 
   score -= Math.min(nameWords.length, 8) * 10;
   // Someone typing "white rice" wants the rice, not a dish made with it.
-  if (nameWords.some((w) => DISH_WORDS.has(w) && !typed.includes(w)))
+  const dish = dishWordsIn(lang);
+  if (nameWords.some((w) => dish.has(w) && !typed.includes(w)))
     score -= FoodRanking.DISH_PENALTY;
   score += FoodRanking.SOURCE_BONUS[from];
   if (r.rank !== undefined) score += Math.max(0, 100 - r.rank / 30);

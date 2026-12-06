@@ -3,6 +3,7 @@ import {
   MigrationPhase,
   type RouteStop,
 } from './migrationRoute';
+import { inAppLanguage } from '@shared/i18n/content';
 
 const south = MigrationPhase.South;
 const winter = MigrationPhase.Winter;
@@ -47,7 +48,7 @@ export class NetherlandsRoute {
   /** Where the trip starts and ends: the Dutch coast. */
   static readonly COLONY: GeoPoint = { lat: 52.6, lon: 4.6 };
 
-  static readonly STOPS: RouteStop[] = [
+  static readonly STOPS: RouteStop[] = inAppLanguage([
     {
       id: 'nl-channel',
       name: 'The English Channel',
@@ -343,5 +344,5 @@ export class NetherlandsRoute {
         'Arctic terns reach their colonies from late April in the Netherlands to late June around Hudson Bay.',
       ],
     },
-  ];
+  ]);
 }

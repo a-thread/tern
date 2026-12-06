@@ -8,6 +8,7 @@ import {
   type OffProduct,
 } from './openFoodFacts';
 import { FoodSource } from '@/domain/food/models/foodSource';
+import { Lang, Language } from '@shared/i18n/i18n';
 
 // Trimmed copies of real Open Food Facts responses.
 const rolledOats: OffProduct = {
@@ -242,6 +243,30 @@ describe('searchProducts', () => {
   it('does not search for text that is only syntax', async () => {
     expect(await searchProducts(' : " ')).toEqual([]);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  describe('in Spanish', () => {
+    beforeAll(() => Language.change(Lang.Es));
+    afterAll(() => Language.change(Lang.En));
+
+    it('asks for Spanish products, with the accents put back', async () => {
+      fetchMock.mockResolvedValueOnce(respond([hit('Piña en almíbar')]));
+      await searchProducts('pina');
+      expect(queryOf(0)).toBe('piña lang:es');
+      const url = new URL(fetchMock.mock.calls[0][0] as string);
+      expect(url.searchParams.get('langs')).toBe('es');
+    });
+  });
+
+  it('asks for Portuguese products in Portuguese', async () => {
+    await Language.change(Lang.Pt);
+    try {
+      fetchMock.mockResolvedValueOnce(respond([hit('Pão de forma')]));
+      await searchProducts('pao de forma');
+      expect(queryOf(0)).toBe('pão de forma lang:pt');
+    } finally {
+      await Language.change(Lang.En);
+    }
   });
 });
 

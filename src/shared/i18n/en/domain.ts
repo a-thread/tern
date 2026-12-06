@@ -252,18 +252,27 @@ export const domain = {
       'Reaching your step or movement goal keeps it going.',
     aStreakFreezeHas: ' A streak freeze has your back if not.',
     todaySoFar: 'Today so far',
-    youreDaysIn: 'You’re {{n}} days in. {{keep}}{{freezeLine}}',
+    youreDaysIn_one: 'You’re {{count}} day in. {{keep}}{{freezeLine}}',
+    youreDaysIn_other: 'You’re {{count}} days in. {{keep}}{{freezeLine}}',
     yourStreak: 'Your streak',
-    daysAndCounting: '{{n}} days and counting. {{keep}}{{freezeLine}}',
+    daysAndCounting_one: '{{count}} day and counting. {{keep}}{{freezeLine}}',
+    daysAndCounting_other:
+      '{{count}} days and counting. {{keep}}{{freezeLine}}',
     thisEvening: 'This evening',
-    yourDayStreakIs:
-      "Your {{n}}-day streak is waiting on today's goal.{{freezeLine}}",
+    yourDayStreakIs_one:
+      "Your {{count}}-day streak is waiting on today's goal.{{freezeLine}}",
+    yourDayStreakIs_other:
+      "Your {{count}}-day streak is waiting on today's goal.{{freezeLine}}",
     freezeUsed: 'Freeze used',
-    aStreakFreezeCovered:
-      'A streak freeze covered yesterday, so your {{n}}-day streak still stands.',
+    aStreakFreezeCovered_one:
+      'A streak freeze covered yesterday, so your {{count}}-day streak still stands.',
+    aStreakFreezeCovered_other:
+      'A streak freeze covered yesterday, so your {{count}}-day streak still stands.',
     streakProtected: 'Streak protected',
-    yesterdayWasCoveredBy:
-      'Yesterday was covered by a freeze and your {{n}} days still stand.',
+    yesterdayWasCoveredBy_one:
+      'Yesterday was covered by a freeze and your {{count}} day still stands.',
+    yesterdayWasCoveredBy_other:
+      'Yesterday was covered by a freeze and your {{count}} days still stand.',
   },
   ternExport: {
     thisFileIsntA: "This file isn't a Tern export.",

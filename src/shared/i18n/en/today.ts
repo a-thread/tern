@@ -75,7 +75,8 @@ export const today = {
   },
   stepsHero: {
     yesterday: 'Yesterday',
-    dayStreak: '{{streak}}-day streak',
+    dayStreak_one: '{{count}}-day streak',
+    dayStreak_other: '{{count}}-day streak',
     explainsStreaksAndFreezes: 'Explains streaks and freezes',
     days_one: '☀ {{count}} day',
     days_other: '☀ {{count}} days',
