@@ -25,6 +25,7 @@ import {
 import { SavedMealLimits } from '@/domain/saved-meals/models/savedMeals';
 import { Servings } from '@/domain/food/models/servings';
 import { quantityText } from '@/domain/food/models/measure';
+import { servingLabelText } from '@/domain/food/models/portionText';
 import type { LogFoodStackParamList } from '../navigation';
 import { Meal } from '@/domain/food/models/foodEntry';
 import { confirm } from '@shared/utils/confirm';
@@ -169,7 +170,7 @@ export default function MealEditorScreen({ navigation }: Props) {
               <View style={{ flex: 1 }}>
                 <Text style={s.name}>{item.name}</Text>
                 <Text style={s.sub}>
-                  {item.servingLabel}
+                  {servingLabelText(item.servingLabel)}
                   {showCalories
                     ? t('food.mealEditor.cal', {
                         calories: Math.round(item.calories * item.servings),

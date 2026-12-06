@@ -1,0 +1,2257 @@
+# Spanish and Portuguese names for the common foods: English ; Spanish ; Portuguese.
+# A name may end {f} (feminine), {p} (plural) or {fp}, so details agree with it; words after | are other names people search by.
+# In details, word~ agrees with the name (crudo~ → cruda, crudos), and m/f/mp/fp gives the four forms.
+
+[names]
+Egg ; Huevo | blanquillo ; Ovo
+Banana ; Plátano | banana, banano, guineo, cambur ; Banana
+Apple ; Manzana {f} ; Maçã {f}
+Chicken breast ; Pechuga de pollo {f} ; Peito de frango
+Rice ; Arroz ; Arroz
+Oats ; Avena {f} | hojuelas de avena ; Aveia {f}
+Milk ; Leche {f} ; Leite
+Greek yogurt ; Yogur griego | yogurt griego ; Iogurte grego
+Yogurt ; Yogur | yogurt ; Iogurte
+Bread ; Pan ; Pão
+Orange juice ; Jugo de naranja | zumo de naranja ; Suco de laranja
+Coffee ; Café | tinto ; Café
+Tea ; Té ; Chá
+Peanut butter ; Crema de maní {f} | mantequilla de maní, crema de cacahuate ; Pasta de amendoim {f} | manteiga de amendoim
+Avocado ; Aguacate | palta ; Abacate
+Broccoli ; Brócoli | brécol ; Brócolis {p}
+Salmon ; Salmón ; Salmão
+Olive oil ; Aceite de oliva ; Azeite de oliva | azeite
+Butter ; Mantequilla {f} | manteca ; Manteiga {f}
+Cheddar cheese ; Queso cheddar ; Queijo cheddar
+Pasta ; Pasta {f} ; Macarrão | massa
+Spaghetti ; Espagueti | spaghetti, fideos ; Espaguete
+Potato ; Papa {f} | patata ; Batata {f}
+Sweet potato ; Camote | batata, boniato ; Batata-doce {f}
+Strawberries ; Fresas {fp} | frutillas ; Morangos {p}
+Blueberries ; Arándanos {p} | moras azules ; Mirtilos {p} | blueberry
+Grapes ; Uvas {fp} ; Uvas {fp}
+Orange ; Naranja {f} ; Laranja {f}
+Almonds ; Almendras {fp} ; Amêndoas {fp}
+Walnuts ; Nueces {fp} ; Nozes {fp}
+Black beans ; Frijoles negros {p} | porotos negros, caraotas negras ; Feijão-preto
+Chickpeas ; Garbanzos {p} ; Grão-de-bico
+Lentils ; Lentejas {fp} ; Lentilhas {fp}
+Spinach ; Espinaca {f} ; Espinafre
+Carrots ; Zanahorias {fp} ; Cenouras {fp}
+Tomatoes ; Tomates {p} | jitomate ; Tomates {p}
+Cucumber ; Pepino ; Pepino
+Lettuce ; Lechuga {f} ; Alface {f}
+Onions ; Cebollas {fp} ; Cebolas {fp}
+Chicken thigh ; Muslo de pollo | contramuslo ; Sobrecoxa de frango {f} | coxa
+Ground beef ; Carne molida de res {f} | carne picada ; Carne moída {f}
+Turkey breast ; Pechuga de pavo {f} ; Peito de peru
+Tuna ; Atún ; Atum
+Shrimp ; Camarón | camarones, gambas ; Camarão
+Tofu ; Tofu ; Tofu
+Hummus ; Hummus ; Homus | hummus
+Cottage cheese ; Requesón | queso cottage ; Queijo cottage
+Mozzarella cheese ; Queso mozzarella ; Muçarela {f} | mussarela, mozarela
+Honey ; Miel {f} ; Mel
+Sugar ; Azúcar ; Açúcar
+Quinoa ; Quinua {f} | quinoa ; Quinoa {f}
+Tortilla ; Tortilla {f} ; Tortilha {f} | wrap, rap10
+Bagel ; Bagel ; Bagel
+Popcorn ; Palomitas de maíz {fp} | crispetas, cotufas, cancha ; Pipoca {f}
+Pineapple ; Piña {f} | ananá ; Abacaxi | ananás
+Mango ; Mango ; Manga {f}
+Watermelon ; Sandía {f} | patilla ; Melancia {f}
+Raspberries ; Frambuesas {fp} ; Framboesas {fp}
+Fish ; Pescado ; Peixe
+Clams ; Almejas {fp} ; Vôngoles {p} | amêijoas
+Oysters ; Ostras {fp} | ostiones ; Ostras {fp}
+Clementine ; Clementina {f} ; Clementina {f}
+Grapefruit ; Toronja {f} | pomelo ; Toranja {f} | grapefruit
+Kumquat ; Kumquat ; Kumquat
+Lemon ; Limón ; Limão
+Lime ; Lima {f} | limón verde ; Limão-taiti | lima
+Tangerine ; Mandarina {f} ; Tangerina {f} | mexerica, bergamota
+Apricot ; Chabacano | albaricoque, damasco ; Damasco
+Cantaloupe ; Melón cantalupo ; Melão-cantalupo
+Starfruit ; Carambola {f} ; Carambola {f}
+Cherries ; Cerezas {fp} ; Cerejas {fp}
+Fig ; Higo ; Figo
+Guava ; Guayaba {f} ; Goiaba {f}
+Nectarine ; Nectarina {f} ; Nectarina {f}
+Papaya ; Papaya {f} | lechosa ; Mamão | papaia
+Peach ; Durazno | melocotón ; Pêssego
+Pear ; Pera {f} ; Pera {f}
+Persimmon ; Caqui ; Caqui
+Plum ; Ciruela {f} ; Ameixa {f}
+Pomegranate ; Granada {f} ; Romã {f}
+Blackberries ; Moras {fp} | zarzamoras ; Amoras {fp}
+Cranberries ; Arándanos rojos {p} ; Cranberries {p} | oxicoco
+Plantain ; Plátano macho | plátano verde, banano de cocinar ; Banana-da-terra {f}
+Chard ; Acelga {f} ; Acelga {f}
+Collards ; Berza {f} | col rizada ; Couve {f}
+Cress ; Berro ; Agrião
+Kale ; Kale | col rizada ; Couve-crespa {f} | kale
+Radicchio ; Radicchio | achicoria roja ; Radicchio
+Watercress ; Berro ; Agrião
+Asparagus ; Espárragos {p} ; Aspargos {p}
+Beets ; Betabeles {p} | remolacha ; Beterrabas {fp}
+Broccoflower ; Brocoflor ; Brocoflor
+Cactus ; Nopal ; Cacto
+Cauliflower ; Coliflor {f} ; Couve-flor {f}
+Celery ; Apio ; Salsão | aipo
+Basil ; Albahaca {f} ; Manjericão
+Chives ; Cebollín ; Cebolinha {f}
+Cilantro ; Cilantro ; Coentro
+Corn ; Maíz | elote, choclo, jojoto ; Milho
+Eggplant ; Berenjena {f} ; Berinjela {f}
+Garlic ; Ajo ; Alho
+Jicama ; Jícama {f} ; Jicama {f}
+Kohlrabi ; Colinabo ; Couve-rábano
+Mushrooms ; Champiñones {p} | hongos, setas ; Cogumelos {p} | champignon
+Parsley ; Perejil ; Salsinha {f} | salsa
+Rutabaga ; Nabo sueco ; Rutabaga {f}
+Seaweed ; Algas {fp} ; Algas {fp}
+Snowpeas ; Chícharos chinos {p} | arvejas chinas, tirabeques ; Ervilhas-tortas {fp}
+Turnip ; Nabo ; Nabo
+Coconut ; Coco ; Coco
+Muffin ; Panqué | muffin, magdalena ; Muffin | bolinho
+Cheesecake ; Pay de queso | cheesecake, tarta de queso ; Cheesecake
+Fritter ; Buñuelo ; Bolinho frito
+Pancakes ; Hot cakes {p} | panqueques, pancakes ; Panquecas {fp}
+Waffle ; Waffle | wafle ; Waffle
+Crepe ; Crepa {f} | crepe ; Crepe
+Dosa ; Dosa {f} ; Dosa {f}
+Bacon ; Tocino | tocineta, beicon, panceta ; Bacon | toucinho
+Dove ; Paloma {f} ; Pomba {f}
+Quail ; Codorniz {f} ; Codorna {f}
+Pheasant ; Faisán ; Faisão
+Scrapple ; Scrapple ; Scrapple
+Calamari ; Calamares {p} ; Lula {f}
+Crayfish ; Langostino de río | acocil ; Lagostim
+Soybeans ; Soya {f} | soja ; Soja {f}
+Edamame ; Edamame ; Edamame
+Peanuts ; Maní | cacahuates, cacahuetes ; Amendoim
+Noodles ; Fideos {p} ; Macarrão | talharim
+Cassava ; Yuca {f} | mandioca ; Mandioca {f} | aipim, macaxeira
+Taro ; Malanga {f} | taro, ñame ; Inhame | taro
+Escarole ; Escarola {f} ; Escarola {f}
+Greens ; Hojas verdes {fp} ; Folhas verdes {fp}
+Lambsquarter ; Quelite cenizo ; Ançarinha-branca {f}
+Pumpkin ; Calabaza {f} | auyama, zapallo ; Abóbora {f} | jerimum
+Breadfruit ; Fruta de pan {f} ; Fruta-pão {f}
+Burdock ; Bardana {f} ; Bardana {f}
+Christophine ; Chayote ; Chuchu
+Hominy ; Maíz pozolero ; Canjica {f}
+Okra ; Okra {f} | quimbombó ; Quiabo
+Parsnips ; Chirivías {fp} ; Pastinacas {fp}
+Salsify ; Salsifí ; Salsifi
+Applesauce ; Puré de manzana ; Purê de maçã
+Mayonnaise ; Mayonesa {f} ; Maionese {f}
+Buttermilk ; Suero de leche | buttermilk ; Leitelho
+Kefir ; Kéfir ; Kefir
+Eggnog ; Rompope | ponche de huevo ; Gemada {f}
+Creamsicle ; Paleta de crema {f} ; Picolé de creme
+Fudgesicle ; Paleta de chocolate {f} ; Picolé de chocolate
+Custard ; Natilla {f} ; Creme de ovos
+Flan ; Flan ; Pudim
+Mousse ; Mousse ; Musse {f} | mousse
+Trifle ; Trifle ; Pavê
+Tiramisu ; Tiramisú ; Tiramisù
+Steak ; Bistec | filete, bife ; Bife
+Ham ; Jamón ; Presunto
+Lamb ; Cordero ; Cordeiro
+Goat ; Chivo | cabrito, cabra ; Cabrito
+Rabbit ; Conejo ; Coelho
+Moose ; Alce ; Alce
+Bear ; Oso ; Urso
+Caribou ; Caribú ; Caribu
+Bison ; Bisonte ; Bisão
+Groundhog ; Marmota {f} ; Marmota {f}
+Opossum ; Tlacuache | zarigüeya ; Gambá
+Squirrel ; Ardilla {f} ; Esquilo
+Beaver ; Castor ; Castor
+Raccoon ; Mapache ; Guaxinim
+Armadillo ; Armadillo ; Tatu
+Ostrich ; Avestruz ; Avestruz
+Chicken ; Pollo ; Frango
+Heart ; Corazón ; Coração
+Kidney ; Riñón ; Rim
+Sweetbreads ; Mollejas {fp} ; Timo
+Brains ; Sesos {p} ; Miolo
+Tongue ; Lengua {f} ; Língua {f}
+Tripe ; Pancita {f} | mondongo, callos, menudo ; Bucho | dobradinha
+Chitterlings ; Tripas {fp} | chinchulines ; Tripas {fp}
+Gizzard ; Molleja {f} ; Moela {f}
+Bratwurst ; Bratwurst {f} ; Bratwurst
+Bologna ; Mortadela {f} | bolonia ; Mortadela {f}
+Chorizo ; Chorizo ; Chouriço | linguiça
+Knockwurst ; Knockwurst ; Knackwurst
+Mortadella ; Mortadela {f} ; Mortadela {f}
+Thuringer ; Salchicha turingia {f} ; Linguiça turíngia {f}
+Spam ; Spam ; Spam
+Liverwurst ; Paté de hígado ; Patê de fígado
+Stick ; Barrita {f} ; Palito
+Anchovy ; Anchoa {f} | boquerón ; Anchova {f} | aliche
+Carp ; Carpa {f} ; Carpa {f}
+Croaker ; Corvina {f} ; Corvina {f}
+Eel ; Anguila {f} ; Enguia {f}
+Halibut ; Halibut ; Halibute
+Herring ; Arenque ; Arenque
+Pickled ; Encurtido ; Em conserva
+Mullet ; Lisa {f} | mújol ; Tainha {f}
+Pike ; Lucio ; Lúcio
+Snapper ; Huachinango | pargo ; Pargo | vermelho
+Shark ; Tiburón ; Cação | tubarão
+Swordfish ; Pez espada ; Peixe-espada
+Octopus ; Pulpo ; Polvo
+Caviar ; Caviar ; Caviar
+Turtle ; Tortuga {f} ; Tartaruga {f}
+Abalone ; Abulón ; Abalone
+Crab ; Cangrejo | jaiba ; Caranguejo | siri
+Lobster ; Langosta {f} ; Lagosta {f}
+Mussels ; Mejillones {p} ; Mexilhões {p} | mariscos
+Escargot ; Caracoles {p} ; Escargô
+Ceviche ; Ceviche ; Ceviche
+Hash ; Picadillo ; Picadinho
+Cheeseburger ; Hamburguesa con queso {f} | cheeseburger ; X-burguer | cheeseburger
+Mcdouble ; McDouble ; McDouble
+Hamburger ; Hamburguesa {f} ; Hambúrguer
+Whopper ; Whopper ; Whopper
+Meringues ; Merengues {p} ; Suspiros {p} | merengue
+Falafel ; Falafel ; Falafel
+Dal ; Dal ; Dal
+Miso ; Miso ; Missô
+Natto ; Natto ; Natto
+Chestnuts ; Castañas {fp} ; Castanhas portuguesas {fp}
+Hazelnuts ; Avellanas {fp} ; Avelãs {fp}
+Tahini ; Tahini ; Tahine
+Roll ; Bolillo | pancito, panecillo ; Pãozinho
+Bruschetta ; Bruschetta {f} ; Bruschetta {f}
+Croissant ; Cuernito | croissant, medialuna ; Croissant
+Brioche ; Brioche ; Brioche
+Croutons ; Crutones {p} ; Croutons {p}
+Pannetone ; Panetón | panettone ; Panetone
+Scone ; Scone ; Scone
+Johnnycake ; Pan de maíz ; Broa de milho {f}
+Spoonbread ; Pudín de maíz ; Pão de milho de colher
+Popover ; Popover ; Popover
+Pocky ; Pocky ; Pocky
+Baklava ; Baklava {f} ; Baklava {f}
+Basbousa ; Basbousa {f} ; Basbousa {f}
+Churros ; Churros {p} ; Churros {p}
+Beignet ; Buñuelo ; Bolinho frito
+Idli ; Idli ; Idli
+Barley ; Cebada {f} ; Cevada {f}
+Millet ; Mijo ; Painço
+Congee ; Congee | sopa de arroz ; Congee | canja de arroz
+Bulgur ; Bulgur ; Trigo para quibe | bulgur
+Chilaquiles ; Chilaquiles {p} ; Chilaquiles {p}
+Pierogi ; Pierogi {p} ; Pierogi {p}
+Knish ; Knish ; Knish
+Spanakopita ; Spanakopita {f} ; Spanakopita {f}
+Samosa ; Samosa {f} ; Samosa {f}
+Upma ; Upma ; Upma
+Vada ; Vada ; Vada
+Tabbouleh ; Tabule ; Tabule
+Date ; Dátil ; Tâmara {f}
+Raisins ; Pasas {fp} | uvas pasas ; Uvas-passas {fp}
+Lychee ; Lichi ; Lichia {f}
+Rhubarb ; Ruibarbo ; Ruibarbo
+Tamarind ; Tamarindo ; Tamarindo
+Ambrosia ; Ambrosía {f} ; Ambrosia {f}
+Chutney ; Chutney ; Chutney
+Sorbet ; Nieve {f} | sorbete ; Sorbet
+Vinegar ; Vinagre ; Vinagre
+Lefse ; Lefse ; Lefse
+Fufu ; Fufu ; Fufu
+Ketchup ; Cátsup | ketchup, salsa de tomate ; Ketchup
+Artichoke ; Alcachofa {f} ; Alcachofra {f}
+Radish ; Rábano ; Rabanete
+Coleslaw ; Ensalada de col {f} ; Salada de repolho {f}
+Leeks ; Poros {p} | puerro ; Alho-poró
+Pimiento ; Pimiento morrón ; Pimentão vermelho
+Sauerkraut ; Chucrut ; Chucrute
+Yeast ; Levadura {f} ; Fermento
+Ratatouille ; Ratatouille ; Ratatouille
+Pakora ; Pakora {f} ; Pakora {f}
+Kimchi ; Kimchi ; Kimchi
+Horseradish ; Rábano picante ; Raiz-forte {f}
+Mustard ; Mostaza {f} ; Mostarda {f}
+Lard ; Manteca de cerdo {f} ; Banha {f}
+Shortening ; Manteca vegetal {f} ; Gordura vegetal {f}
+Molasses ; Melaza {f} ; Melaço
+Jelly ; Jalea {f} ; Geleia {f}
+Jam ; Mermelada {f} ; Geleia {f}
+Marmalade ; Mermelada de naranja {f} ; Geleia de laranja {f}
+Yokan ; Yokan ; Yokan
+Haupia ; Haupia ; Haupia
+Popsicle ; Paleta helada {f} | paleta de hielo ; Picolé
+Frescavena ; Frescavena ; Frescavena
+Atole ; Atole ; Atole
+Beer ; Cerveza {f} ; Cerveja {f}
+Liqueur ; Licor ; Licor
+Daiquiri ; Daiquirí ; Daiquiri
+Gimlet ; Gimlet ; Gimlet
+Greyhound ; Greyhound ; Greyhound
+Jagerbomb ; Jägerbomb ; Jägerbomb
+Kamikaze ; Kamikaze ; Kamikaze
+Manhattan ; Manhattan ; Manhattan
+Margarita ; Margarita {f} ; Margarita {f}
+Martini ; Martini ; Martini
+Michelada ; Michelada {f} ; Michelada {f}
+Mimosa ; Mimosa {f} ; Mimosa {f}
+Mojito ; Mojito ; Mojito
+Screwdriver ; Destornillador ; Hi-Fi
+Seabreeze ; Sea breeze ; Sea breeze
+Glug ; Glögg ; Glögg
+Brandy ; Brandy ; Conhaque | brandy
+Whiskey ; Whisky ; Uísque | whisky
+Scotch ; Whisky escocés ; Uísque escocês
+Gin ; Ginebra {f} | gin ; Gim | gin
+Rum ; Ron ; Rum
+Vodka ; Vodka {f} ; Vodca {f} | vodka
+Tequila ; Tequila {f} ; Tequila {f}
+Cabbage ; Repollo | col ; Repolho
+Peppers ; Pimientos {p} | chiles, pimentones ; Pimentões {p}
+Cereal ; Cereal ; Cereal
+Crackers ; Galletas saladas {fp} | crackers ; Biscoitos salgados {p} | bolachas
+Beef ; Carne de res {f} | res, vacuno ; Carne bovina {f} | carne de vaca
+Goose ; Ganso ; Ganso
+Couscous ; Cuscús ; Cuscuz marroquino
+Pickled egg ; Huevo encurtido ; Ovo em conserva
+Focaccia ; Focaccia {f} ; Focaccia {f}
+Water ; Agua {f} ; Água {f}
+Quesadilla ; Quesadilla {f} ; Quesadilla {f}
+Taquito ; Taquito | flauta ; Taquito
+Kiwi fruit ; Kiwi ; Kiwi
+Honeydew melon ; Melón verde ; Melão
+Passion fruit ; Maracuyá | parchita, fruta de la pasión ; Maracujá
+Beet greens ; Hojas de betabel {fp} ; Folhas de beterraba {fp}
+Broccoli raab ; Grelos {p} | rapini ; Brócolis-de-rama {p}
+Dandelion greens ; Hojas de diente de león {fp} ; Folhas de dente-de-leão {fp}
+Romaine lettuce ; Lechuga romana {f} ; Alface-romana {f}
+Mustard greens ; Hojas de mostaza {fp} ; Mostarda-folha {f}
+Winter squash ; Calabaza de invierno {f} ; Abóbora-moranga {f}
+Salsa ; Salsa {f} ; Salsa mexicana {f}
+Alfalfa sprouts ; Germinado de alfalfa ; Broto de alfafa
+Bean sprouts ; Germinado de soya | brotes de soja ; Broto de feijão
+Green beans ; Ejotes {p} | judías verdes, vainitas, habichuelas ; Vagem {f}
+Brussels sprouts ; Coles de Bruselas {fp} ; Couve-de-bruxelas {f}
+Fennel bulb ; Hinojo ; Erva-doce {f} | funcho
+Green peas ; Chícharos {p} | arvejas, guisantes ; Ervilhas {fp}
+Margarine ; Margarina {f} ; Margarina {f}
+Wine ; Vino ; Vinho
+Sangria ; Sangría {f} ; Sangria {f}
+Haddock ; Eglefino ; Hadoque
+Pollock ; Abadejo ; Polaca {f} | escamudo
+Brazilnuts ; Nueces de Brasil {fp} ; Castanhas-do-pará {fp}
+Pudding ; Pudín | budín ; Pudim
+Pork ; Cerdo | puerco, chancho ; Carne de porco {f} | porco
+Turkey ; Pavo | guajolote ; Peru
+Liver ; Hígado ; Fígado
+Guisada ; Guisado ; Ensopado
+Stew ; Guiso | estofado ; Ensopado
+Gravy ; Gravy | salsa de carne ; Molho de carne
+Soup ; Sopa {f} ; Sopa {f}
+Pastry ; Pastelito | pan dulce ; Doce folhado
+Chips ; Papitas {fp} | chips ; Salgadinho | chips
+Taco ; Taco ; Taco
+Enchilada ; Enchilada {f} ; Enchilada {f}
+Tamale ; Tamal ; Pamonha {f} | tamale
+Gordita ; Gordita {f} ; Gordita {f}
+Chimichanga ; Chimichanga {f} ; Chimichanga {f}
+Pupusa ; Pupusa {f} ; Pupusa {f}
+Empanada ; Empanada {f} ; Empanada {f} | pastel
+Relish ; Relish | pepinillos picados ; Relish
+Pickles ; Pepinillos {p} ; Picles {p}
+Candy ; Dulce | caramelo, golosina ; Bala {f} | doce
+Chocolate milk ; Leche con chocolate {f} ; Leite com chocolate | achocolatado
+Strawberry milk ; Leche de fresa {f} ; Leite com morango
+Cream ; Crema {f} | nata ; Creme de leite
+Chili ; Chili con carne ; Chili
+Biscuit ; Bísquet | biscuit ; Biscoito amanteigado
+Corn pone ; Pan de maíz ; Broa de milho {f}
+Cake ; Pastel | torta, bizcocho, queque ; Bolo
+Pie ; Pay | pastel, tarta ; Torta {f}
+Cobbler ; Cobbler ; Cobbler
+Crisp ; Crumble ; Crumble
+Strudel ; Strudel ; Strudel
+Turnover ; Empanada dulce {f} ; Pastel doce
+Doughnut ; Dona {f} | rosquilla, donut ; Rosquinha {f} | donut
+Crackers butter ; Galletas de mantequilla {fp} ; Biscoito de manteiga
+Corn chips ; Totopos de maíz {p} | Fritos ; Salgadinho de milho
+Tortilla chips ; Totopos {p} | nachos, chips de tortilla ; Nachos {p} | tortilla chips
+Popcorn chips ; Chips de palomitas {p} ; Chips de pipoca {p}
+Snack mix ; Botana mixta {f} ; Mix de petiscos
+French toast ; Pan francés | torreja, tostada francesa ; Rabanada {f}
+Potato chips ; Papas fritas {fp} | papitas, chips ; Batata frita {f} | batata chips
+Potato sticks ; Papas a la francesa {fp} | papas en palitos ; Batata palha {f}
+Olives ; Aceitunas {fp} ; Azeitonas {fp}
+Topping ; Cobertura {f} ; Cobertura {f}
+Icing ; Glaseado ; Cobertura {f}
+Canadian bacon ; Tocino canadiense ; Lombo canadense
+Fat back ; Tocino de lomo ; Toucinho
+Turkey bacon ; Tocino de pavo ; Bacon de peru
+Duck ; Pato ; Pato
+Egg white ; Clara de huevo {f} ; Clara de ovo {f}
+Duck egg ; Huevo de pato ; Ovo de pata
+Goose egg ; Huevo de ganso ; Ovo de gansa
+Fava beans ; Habas {fp} ; Favas {fp}
+Pink beans ; Frijoles rosados {p} ; Feijão-rosinha
+Mung beans ; Frijoles mungo {p} ; Feijão-mungo
+Cookie ; Galleta {f} ; Biscoito | bolacha, cookie
+Rice noodles ; Fideos de arroz {p} ; Macarrão de arroz
+Masa harina ; Harina de maíz {f} | masa harina ; Farinha de milho nixtamalizada {f}
+Yellow rice ; Arroz amarillo ; Arroz amarelo
+Fajita ; Fajita {f} ; Fajita {f}
+Gnocchi ; Ñoquis {p} ; Nhoque
+Bibimbap ; Bibimbap ; Bibimbap
+Poke greens ; Hojas de hierba carmín {fp} ; Folhas de caruru-de-cacho {fp}
+Taro leaves ; Hojas de malanga {fp} ; Folhas de taioba {fp}
+Turrnip greens ; Hojas de nabo {fp} ; Folhas de nabo {fp}
+Bamboo shoots ; Brotes de bambú {p} ; Broto de bambu
+Bitter melon ; Melón amargo ; Melão-de-são-caetano
+Lotus root ; Raíz de loto {f} ; Raiz de lótus {f}
+Palm hearts ; Palmitos {p} ; Palmito
+Spaghetti squash ; Calabaza espagueti {f} ; Abóbora-espaguete {f}
+Winter melon ; Melón de invierno ; Melão-de-inverno
+Iced coffee ; Café helado ; Café gelado
+Sour cream ; Crema agria {f} ; Creme azedo
+Chipotle dip ; Dip de chipotle ; Pasta de chipotle {f}
+Onion dip ; Dip de cebolla ; Pasta de cebola {f}
+Ranch dip ; Dip ranch ; Molho ranch
+Spinach dip ; Dip de espinaca ; Pasta de espinafre {f}
+Vegetable dip ; Dip de verduras ; Pasta de legumes {f}
+Gelato ; Gelato | helado italiano ; Gelato | sorvete italiano
+Catfish ; Bagre ; Bagre
+Cod ; Bacalao ; Bacalhau
+Flounder ; Lenguado ; Linguado
+Mackerel ; Macarela {f} | caballa ; Cavala {f}
+Perch ; Perca {f} ; Perca {f}
+Pompano ; Pámpano ; Pampo
+Bass ; Lobina {f} | róbalo ; Robalo
+Trout ; Trucha {f} ; Truta {f}
+Whiting ; Merlán ; Pescada-branca {f}
+Tilapia ; Tilapia {f} ; Tilápia {f}
+Scallops ; Callo de hacha | vieiras, ostiones ; Vieiras {fp}
+Nachos ; Nachos {p} ; Nachos {p}
+Fruit ; Fruta {f} ; Fruta {f}
+Radishes ; Rábanos {p} ; Rabanetes {p}
+Vegetables ; Verduras {fp} | vegetales, legumbres ; Legumes {p} | verduras
+Zucchini ; Calabacita {f} | calabacín, zucchini, zapallito ; Abobrinha {f}
+Caramel dip ; Dip de cajeta ; Calda de caramelo {f}
+Meatball ; Albóndiga {f} ; Almôndega {f}
+Cashews ; Nueces de la India {fp} | marañón, anacardos, merey ; Castanhas-de-caju {fp} | caju
+Pecans ; Nueces pecanas {fp} ; Nozes-pecã {fp}
+Lasagna ; Lasaña {f} ; Lasanha {f}
+Oatmeal ; Avena cocida {f} | atole de avena, gachas ; Mingau de aveia
+Egg yolk ; Yema de huevo {f} ; Gema de ovo {f}
+Breadsticks ; Palitos de pan {p} | grisines ; Palitos de pão {p}
+Pretzels ; Pretzels {p} ; Pretzels {p}
+Mirepoix ; Mirepoix ; Mirepoix
+Goat milk ; Leche de cabra {f} ; Leite de cabra
+Rice milk ; Leche de arroz {f} | bebida de arroz ; Leite de arroz
+Oat milk ; Leche de avena {f} | bebida de avena ; Leite de aveia
+Coconut milk ; Leche de coco {f} ; Leite de coco
+Yogurt tube ; Yogur en tubo ; Iogurte de tubo
+Tzatziki dip ; Tzatziki ; Tzatziki
+Whipped topping ; Crema batida {f} ; Chantili
+Banana split ; Banana split ; Banana split
+Creme brulee ; Crème brûlée ; Crème brûlée
+Banana pudding ; Pudín de plátano ; Pudim de banana
+Brick cheese ; Queso brick ; Queijo brick
+Camembert cheese ; Queso camembert ; Queijo camembert
+Brie cheese ; Queso brie ; Queijo brie
+Colby cheese ; Queso colby ; Queijo colby
+Feta cheese ; Queso feta ; Queijo feta
+Fontina cheese ; Queso fontina ; Queijo fontina
+Goat cheese ; Queso de cabra ; Queijo de cabra
+Gruyere cheese ; Queso gruyer ; Queijo gruyère
+Limburger cheese ; Queso limburger ; Queijo limburger
+Monterey cheese ; Queso Monterey Jack ; Queijo Monterey Jack
+Muenster cheese ; Queso munster ; Queijo munster
+Provolone cheese ; Queso provolone ; Queijo provolone
+Swiss cheese ; Queso suizo ; Queijo suíço
+Paneer cheese ; Queso paneer ; Queijo paneer
+Queso asadero ; Queso asadero ; Queijo asadero
+Queso fresco ; Queso fresco ; Queijo fresco | queijo minas
+Queso cotija ; Queso cotija ; Queijo cotija
+Ricotta cheese ; Queso ricota | ricotta ; Ricota {f}
+American cheese ; Queso amarillo | queso americano ; Queijo prato | queijo americano
+Imitation cheese ; Queso de imitación ; Queijo de imitação
+Cheese ball ; Bola de queso {f} ; Bola de queijo {f}
+Artichoke dip ; Dip de alcachofa ; Pasta de alcachofra {f}
+Seafood dip ; Dip de mariscos ; Pasta de frutos do mar {f}
+Cheese dip ; Dip de queso | chile con queso ; Molho de queijo
+Cheese fondue ; Fondue de queso ; Fondue de queijo
+Cheese souffle ; Suflé de queso ; Suflê de queijo
+Welsh rarebit ; Welsh rarebit ; Welsh rarebit
+Cheese sauce ; Salsa de queso {f} ; Molho de queijo
+Alfredo sauce ; Salsa Alfredo {f} ; Molho Alfredo
+Beef jerky ; Carne seca de res {f} | cecina, machaca ; Carne-seca bovina {f} | beef jerky
+Ground pork ; Carne molida de cerdo {f} ; Carne de porco moída {f}
+Pork jerky ; Carne seca de cerdo {f} ; Carne de porco seca {f}
+Pork chop ; Chuleta de cerdo {f} ; Bisteca de porco {f}
+Pork steak ; Bistec de cerdo ; Bife de porco
+Pork tenderloin ; Lomo de cerdo ; Lombo de porco
+Ground ham ; Jamón molido ; Presunto moído
+Pork ribs ; Costillas de cerdo {fp} ; Costela de porco {f}
+Lamb chop ; Chuleta de cordero {f} ; Costeleta de cordeiro {f}
+Ground lamb ; Carne molida de cordero {f} ; Carne de cordeiro moída {f}
+Veal chop ; Chuleta de ternera {f} ; Costeleta de vitela {f}
+Ground veal ; Carne molida de ternera {f} ; Carne de vitela moída {f}
+Venison steak ; Filete de venado ; Bife de cervo
+Venison sausage ; Salchicha de venado {f} ; Linguiça de cervo {f}
+Wild pig ; Jabalí ; Javali
+Chicken wing ; Ala de pollo {f} | alita ; Asa de frango {f}
+Chicken skin ; Piel de pollo {f} ; Pele de frango {f}
+Chicken feet ; Patas de pollo {fp} ; Pés de galinha {p}
+Ground chicken ; Pollo molido ; Frango moído
+Ground turkey ; Pavo molido ; Peru moído
+Hog maws ; Buche de cerdo ; Bucho de porco
+Beef sausage ; Salchicha de res {f} ; Linguiça bovina {f}
+Blood sausage ; Morcilla {f} | moronga, rellena ; Chouriço de sangue | morcela
+Head cheese ; Queso de puerco ; Queijo de porco
+Polish sausage ; Salchicha polaca {f} ; Linguiça polonesa {f}
+Italian sausage ; Salchicha italiana {f} ; Linguiça italiana {f}
+Pork sausage ; Salchicha de cerdo {f} | longaniza ; Linguiça de porco {f}
+Pickled sausage ; Salchicha encurtida {f} ; Linguiça em conserva {f}
+Frog legs ; Ancas de rana {fp} ; Coxas de rã {fp}
+Beef burgundy ; Res a la borgoñona {f} ; Carne à bourguignon {f}
+Beef stroganoff ; Stroganoff de res ; Estrogonofe de carne
+Steak teriyaki ; Bistec teriyaki ; Bife teriyaki
+Beef curry ; Curry de res ; Curry de carne
+Steak tartare ; Steak tártaro ; Steak tartare
+Ham stroganoff ; Stroganoff de jamón ; Estrogonofe de presunto
+Sausage gravy ; Gravy de salchicha ; Molho de linguiça
+Veal scallopini ; Escalopas de ternera {fp} ; Escalope de vitela
+Veal marsala ; Ternera al marsala {f} ; Vitela ao marsala {f}
+Veal parmigiana ; Ternera a la parmesana {f} ; Vitela à parmegiana {f}
+Barbecue chicken ; Pollo a la barbacoa ; Frango barbecue
+Chicken curry ; Pollo al curry ; Frango ao curry
+Orange chicken ; Pollo a la naranja ; Frango com laranja
+Sesame chicken ; Pollo al ajonjolí ; Frango com gergelim
+Chicken kiev ; Pollo Kiev ; Frango à Kiev
+Shrimp cocktail ; Cóctel de camarón ; Coquetel de camarão
+Seafood thermidor ; Mariscos thermidor {p} ; Frutos do mar thermidor {p}
+Seafood sauce ; Salsa para mariscos {f} ; Molho para frutos do mar
+Fish sauce ; Salsa de pescado {f} ; Molho de peixe
+Shrimp scampi ; Camarones al ajillo {p} ; Camarão ao alho
+Fish curry ; Curry de pescado ; Curry de peixe
+Shrimp teriyaki ; Camarón teriyaki ; Camarão teriyaki
+Beef wellington ; Filete Wellington ; Bife Wellington
+Ham croquette ; Croqueta de jamón {f} ; Croquete de presunto
+Gefilte fish ; Gefilte fish ; Gefilte fish
+Clams casino ; Almejas casino {fp} ; Vôngoles gratinados {p}
+Shrimp toast ; Tostada de camarón {f} ; Torrada de camarão {f}
+Seafood souffle ; Suflé de mariscos ; Suflê de frutos do mar
+Meat loaf ; Pastel de carne | rollo de carne ; Bolo de carne
+Swiss steak ; Bistec suizo ; Bife suíço
+Szechuan beef ; Res Sichuan {f} ; Carne Sichuan {f}
+Hunan beef ; Res Hunan {f} ; Carne Hunan {f}
+Pepper steak ; Bistec a la pimienta ; Bife com pimentão
+Beef salad ; Ensalada de res {f} ; Salada de carne {f}
+Pork hash ; Picadillo de cerdo ; Picadinho de porco
+Almond chicken ; Pollo con almendras ; Frango com amêndoas
+Crab salad ; Ensalada de cangrejo {f} ; Salada de caranguejo {f}
+Lobster salad ; Ensalada de langosta {f} ; Salada de lagosta {f}
+Salmon salad ; Ensalada de salmón {f} ; Salada de salmão {f}
+Shrimp salad ; Ensalada de camarón {f} ; Salada de camarão {f}
+Seafood salad ; Ensalada de mariscos {f} ; Salada de frutos do mar {f}
+Oysters rockefeller ; Ostras Rockefeller {fp} ; Ostras Rockefeller {fp}
+Lomi salmon ; Salmón lomi ; Salmão lomi
+Lau lau ; Lau lau ; Lau lau
+Cheeseburger slider ; Mini hamburguesa con queso {f} ; Mini x-burguer
+Quarter pounder ; Cuarto de libra ; Quarterão
+Double cheeseburger ; Hamburguesa doble con queso {f} ; X-burguer duplo
+Big mac ; Big Mac ; Big Mac
+Whopper jr ; Whopper Jr. ; Whopper Jr.
+Hamburger slider ; Mini hamburguesa {f} ; Mini hambúrguer
+Meatloaf sandwich ; Sándwich de pastel de carne ; Sanduíche de bolo de carne
+Reuben sandwich ; Sándwich Reuben ; Sanduíche Reuben
+Gyro sandwich ; Gyro ; Gyro
+Cuban sandwich ; Sándwich cubano | cubano ; Sanduíche cubano
+Pork sandwich ; Sándwich de cerdo | torta de puerco ; Sanduíche de pernil | sanduíche de porco
+Sardine sandwich ; Sándwich de sardina ; Sanduíche de sardinha
+Corn dog ; Banderilla {f} | perro caliente empanizado ; Salsicha empanada {f} | corn dog
+Spam sandwich ; Sándwich de Spam ; Sanduíche de Spam
+Lobster gumbo ; Gumbo de langosta ; Gumbo de lagosta
+Shrimp gumbo ; Gumbo de camarón ; Gumbo de camarão
+Oyster sauce ; Salsa de ostión {f} ; Molho de ostra
+Mole sauce ; Mole ; Mole
+Huevos rancheros ; Huevos rancheros {p} ; Ovos rancheiros {p}
+Egg burrito ; Burrito de huevo ; Burrito de ovo
+Baked beans ; Frijoles horneados {p} ; Feijão cozido ao forno | baked beans
+Refried beans ; Frijoles refritos {p} ; Feijão refrito
+Layer dip ; Dip de capas ; Pasta em camadas {f}
+Bean cake ; Torta de frijol {f} ; Bolinho de feijão
+Wasabi peas ; Chícharos con wasabi {p} ; Ervilhas com wasabi {fp}
+Bean chips ; Chips de frijol {p} ; Chips de feijão {p}
+Lentil curry ; Curry de lentejas ; Curry de lentilha
+Soy nuts ; Soya tostada {f} ; Soja torrada {f}
+Soy chips ; Chips de soya {p} ; Chips de soja {p}
+Soybean curd ; Tofu ; Tofu
+Miso sauce ; Salsa de miso {f} ; Molho de missô
+Hoisin sauce ; Salsa hoisin {f} ; Molho hoisin
+Soy sauce ; Salsa de soya {f} | salsa de soja, sillao ; Molho de soja | shoyu
+Teriyaki sauce ; Salsa teriyaki {f} ; Molho teriyaki
+Worcestershire sauce ; Salsa inglesa {f} | salsa Worcestershire ; Molho inglês
+Bacon bits ; Trocitos de tocino {p} ; Bacon em pedaços
+Vegetarian fillet ; Filete vegetariano ; Filé vegetariano
+Vegetarian stew ; Guiso vegetariano ; Ensopado vegetariano
+Vegetarian stroganoff ; Stroganoff vegetariano ; Estrogonofe vegetariano
+Falafel sandwich ; Sándwich de falafel ; Sanduíche de falafel
+Brazil nuts ; Nueces de Brasil {fp} ; Castanhas-do-pará {fp}
+Macadamia nuts ; Nueces de macadamia {fp} ; Macadâmias {fp}
+Pine nuts ; Piñones {p} ; Pinhões {p} | pinoli
+Almond butter ; Crema de almendra {f} ; Pasta de amêndoa {f}
+Almond paste ; Pasta de almendra {f} | mazapán ; Pasta de amêndoa {f}
+Cashew butter ; Crema de marañón {f} ; Pasta de castanha-de-caju {f}
+Peanut sauce ; Salsa de maní {f} | salsa de cacahuate ; Molho de amendoim
+Sesame seeds ; Ajonjolí | semillas de sésamo ; Gergelim
+Flax seeds ; Linaza {f} ; Linhaça {f}
+Mixed seeds ; Semillas mixtas {fp} ; Mix de sementes
+Chia seeds ; Semillas de chía {fp} ; Chia {f}
+Toasted bread ; Pan tostado | tostada ; Torrada {f}
+Roll bran ; Pancito de salvado ; Pãozinho de farelo
+White bread ; Pan blanco | pan de caja, pan de molde ; Pão branco | pão de forma
+Cuban bread ; Pan cubano ; Pão cubano
+Naan bread ; Pan naan ; Pão naan
+Pita bread ; Pan pita | pan árabe ; Pão sírio | pão pita
+Cheese bread ; Pan de queso ; Pão de queijo
+Cinnamon bread ; Pan de canela ; Pão de canela
+Onion bread ; Pan de cebolla ; Pão de cebola
+Potato bread ; Pan de papa ; Pão de batata
+Raisin bread ; Pan con pasas ; Pão com passas
+Vegetable bread ; Pan de verduras ; Pão de legumes
+Bread stuffing ; Relleno de pan ; Recheio de pão
+Melba toast ; Pan melba ; Torrada melba {f}
+Anisette toast ; Tostada de anís {f} ; Torrada de anis {f}
+Zwieback toast ; Pan tostado zwieback ; Torrada zwieback {f}
+Puri bread ; Puri ; Puri
+Paratha bread ; Paratha ; Paratha
+Rye bread ; Pan de centeno ; Pão de centeio
+Pumpernickel bread ; Pan pumpernickel ; Pão pumpernickel
+Black bread ; Pan negro ; Pão preto
+Oatmeal bread ; Pan de avena ; Pão de aveia
+Multigrain bread ; Pan multigrano ; Pão multigrãos
+Barley bread ; Pan de cebada ; Pão de cevada
+Rice bread ; Pan de arroz ; Pão de arroz
+Cornbread stuffing ; Relleno de pan de maíz ; Recheio de broa de milho
+Hush puppy ; Bolita de maíz frita {f} ; Bolinho de milho frito
+Tortilla flour ; Tortilla de harina {f} ; Tortilha de trigo {f}
+Arepa dominicana ; Arepa dominicana {f} ; Arepa dominicana {f}
+Nut bread ; Pan de nuez ; Pão de nozes
+Pumpkin bread ; Pan de calabaza ; Pão de abóbora
+Zucchini bread ; Pan de calabacita ; Pão de abobrinha
+Marie biscuit ; Galleta María {f} ; Biscoito Maria
+Dessert pizza ; Pizza dulce {f} ; Pizza doce {f}
+Pie shell ; Base para pay {f} ; Massa de torta {f}
+Doughnut holes ; Donitas {fp} ; Bolinhos de rosquinha {p}
+Breakfast tart ; Pop-Tart ; Pop-Tart
+Nutrition bar ; Barra nutritiva {f} ; Barra nutricional {f}
+Graham crackers ; Galletas Graham {fp} ; Biscoito Graham
+Rice cake ; Galleta de arroz {f} | tortita de arroz ; Biscoito de arroz
+Popcorn cake ; Galleta de maíz inflado {f} ; Biscoito de milho
+Rice paper ; Papel de arroz ; Papel de arroz
+Corn nuts ; Maíz tostado | maíz pira, cancha ; Milho torrado
+Pita chips ; Chips de pan pita {p} ; Chips de pão sírio {p}
+Shrimp chips ; Chips de camarón {p} ; Chips de camarão {p}
+Multigrain chips ; Chips multigrano {p} ; Chips multigrãos {p}
+Bagel chips ; Chips de bagel {p} ; Chips de bagel {p}
+Cracker chips ; Chips de galleta {p} ; Chips de biscoito {p}
+Chinese pancake ; Panqueque chino ; Panqueca chinesa {f}
+Buckwheat groats ; Trigo sarraceno | kasha ; Trigo-sarraceno
+Cornmeal mush ; Atole de harina de maíz | polenta ; Angu | polenta
+Wheat germ ; Germen de trigo ; Gérmen de trigo
+Wheat bran ; Salvado de trigo ; Farelo de trigo
+Frito pie ; Frito pie ; Frito pie
+Mexican pizza ; Pizza mexicana {f} ; Pizza mexicana {f}
+Pizza rolls ; Rollitos de pizza {p} ; Rolinhos de pizza {p}
+Bacalaitos fritos ; Bacalaítos fritos {p} ; Bolinhos de bacalhau {p}
+Bao bun ; Bao ; Bao
+Chicken cornbread ; Pan de maíz con pollo ; Broa de milho com frango {f}
+Flavored pasta ; Pasta saborizada {f} ; Macarrão temperado
+Noodle pudding ; Pudín de fideos ; Pudim de macarrão
+Rice croquette ; Croqueta de arroz {f} ; Bolinho de arroz
+Rice pilaf ; Arroz pilaf ; Arroz pilaf
+Dirty rice ; Arroz cajún ; Arroz cajun
+Spanish rice ; Arroz rojo | arroz a la mexicana ; Arroz à espanhola
+Rice dressing ; Relleno de arroz ; Recheio de arroz
+Banana chips ; Chips de plátano {p} | platanitos ; Chips de banana {p}
+Dragon fruit ; Pitahaya {f} | pitaya ; Pitaia {f}
+Cranberry sauce ; Salsa de arándano {f} ; Molho de cranberry
+Lime souffle ; Suflé de limón ; Suflê de limão
+Apple cider ; Sidra de manzana {f} ; Sidra de maçã {f}
+Blueberry juice ; Jugo de arándano ; Suco de mirtilo
+Apricot nectar ; Néctar de chabacano ; Néctar de damasco
+Banana nectar ; Néctar de plátano ; Néctar de banana
+Cantaloupe nectar ; Néctar de melón ; Néctar de melão
+Guava nectar ; Néctar de guayaba ; Néctar de goiaba
+Mango nectar ; Néctar de mango ; Néctar de manga
+Peach nectar ; Néctar de durazno ; Néctar de pêssego
+Papaya nectar ; Néctar de papaya ; Néctar de mamão
+Pear nectar ; Néctar de pera ; Néctar de pera
+Vegetable chips ; Chips de verduras {p} ; Chips de legumes {p}
+Potato patty ; Torta de papa {f} ; Bolinho de batata
+Potato pancake ; Torta de papa {f} | latke ; Panqueca de batata {f} | rösti
+Stewed potatoes ; Papas guisadas {fp} ; Batatas ensopadas {fp}
+Plantain chips ; Chips de plátano {p} | tostones, mariquitas ; Chips de banana-da-terra {p}
+Yuca fries ; Yuca frita {f} ; Mandioca frita {f}
+Taro chips ; Chips de malanga {p} ; Chips de inhame {p}
+Spinach souffle ; Suflé de espinaca ; Suflê de espinafre
+Palak paneer ; Palak paneer ; Palak paneer
+Channa saag ; Chana saag ; Chana saag
+Fried broccoli ; Brócoli frito ; Brócolis frito
+Beet juice ; Jugo de betabel ; Suco de beterraba
+Taco sauce ; Salsa para tacos {f} ; Molho para taco
+Spaghetti sauce ; Salsa para espagueti {f} | salsa de tomate ; Molho de tomate
+Barbecue sauce ; Salsa barbecue {f} | salsa BBQ ; Molho barbecue
+Buffalo sauce ; Salsa búfalo {f} ; Molho buffalo
+Steak sauce ; Salsa para carne {f} ; Molho para carne
+Cocktail sauce ; Salsa cóctel {f} ; Molho rosé
+Celery juice ; Jugo de apio ; Suco de salsão
+Water chesnut ; Castaña de agua {f} ; Castanha-d'água {f}
+Fried cauliflower ; Coliflor frita {f} ; Couve-flor frita {f}
+Fried eggplant ; Berenjena frita {f} ; Berinjela frita {f}
+Eggplant dip ; Dip de berenjena | baba ganoush ; Pasta de berinjela {f} | babaganuche
+Fried mushrooms ; Champiñones fritos {p} ; Cogumelos fritos {p}
+Fried okra ; Okra frita {f} ; Quiabo frito
+Pea salad ; Ensalada de chícharos {f} ; Salada de ervilha {f}
+Vegetable tempura ; Tempura de verduras {f} ; Tempurá de legumes
+Vegetable curry ; Curry de verduras ; Curry de legumes
+Olive tapenade ; Tapenade de aceitunas {f} ; Tapenade de azeitonas {f}
+Wasabi paste ; Pasta de wasabi {f} ; Pasta de wasabi {f}
+Vegetable smoothie ; Licuado de verduras | jugo verde, batido ; Vitamina de legumes {f} | suco verde
+Garlic sauce ; Salsa de ajo {f} ; Molho de alho
+Hollandaise sauce ; Salsa holandesa {f} ; Molho holandês
+Sandwich spread ; Aderezo para sándwich ; Pasta para sanduíche {f}
+Tartar sauce ; Salsa tártara {f} ; Molho tártaro
+Horseradish sauce ; Salsa de rábano picante {f} ; Molho de raiz-forte
+Pesto sauce ; Pesto ; Pesto
+Fry sauce ; Salsa rosada {f} ; Molho rosé
+Curry sauce ; Salsa de curry {f} ; Molho de curry
+Honey butter ; Mantequilla con miel {f} ; Manteiga com mel {f}
+Almond oil ; Aceite de almendra ; Óleo de amêndoa
+Coconut oil ; Aceite de coco ; Óleo de coco
+Corn oil ; Aceite de maíz ; Óleo de milho
+Cottonseed oil ; Aceite de algodón ; Óleo de algodão
+Flaxseed oil ; Aceite de linaza ; Óleo de linhaça
+Peanut oil ; Aceite de maní ; Óleo de amendoim
+Canola oil ; Aceite de canola ; Óleo de canola
+Safflower oil ; Aceite de cártamo ; Óleo de cártamo
+Sesame oil ; Aceite de ajonjolí | aceite de sésamo ; Óleo de gergelim
+Soybean oil ; Aceite de soya ; Óleo de soja
+Sunflower oil ; Aceite de girasol ; Óleo de girassol
+Walnut oil ; Aceite de nuez ; Óleo de nozes
+Caesar dressing ; Aderezo César ; Molho Caesar
+Coleslaw dressing ; Aderezo para ensalada de col ; Molho para salada de repolho
+Vegan mayonnaise ; Mayonesa vegana {f} ; Maionese vegana {f}
+Russian dressing ; Aderezo ruso ; Molho russo
+Avocado dressing ; Aderezo de aguacate ; Molho de abacate
+Sesame dressing ; Aderezo de ajonjolí ; Molho de gergelim
+Ranch dressing ; Aderezo ranch ; Molho ranch
+Fruit dressing ; Aderezo de frutas ; Molho de frutas
+Pancake syrup ; Miel para hot cakes {f} | sirope, jarabe ; Xarope para panqueca
+Corn syrup ; Jarabe de maíz ; Xarope de milho
+Blueberry syrup ; Jarabe de arándano ; Calda de mirtilo {f}
+Chocolate syrup ; Jarabe de chocolate | sirope de chocolate ; Calda de chocolate {f}
+Simple syrup ; Jarabe natural ; Xarope simples
+Chocolate dip ; Dip de chocolate ; Calda de chocolate {f}
+Dessert dip ; Dip dulce ; Pasta doce {f}
+Dessert sauce ; Salsa dulce {f} ; Calda doce {f}
+Duck sauce ; Salsa agridulce {f} ; Molho agridoce
+Fruit butter ; Crema de frutas {f} ; Doce de fruta cremoso
+Guava paste ; Ate de guayaba | bocadillo, dulce de guayaba ; Goiabada {f}
+Gelatin dessert ; Gelatina {f} ; Gelatina {f}
+Italian ice ; Raspado italiano ; Raspadinha italiana {f}
+Freezer pop ; Bolis | congelada, hielito ; Sacolé | geladinho, chup-chup
+Snow cone ; Raspado | raspa, granizado ; Raspadinha {f}
+Chocolate candy ; Chocolate ; Chocolate | bombom
+Chocolate chips ; Chispas de chocolate {fp} ; Gotas de chocolate {fp}
+Cough drops ; Pastillas para la tos {fp} ; Pastilhas para tosse {fp}
+Chewing gum ; Chicle ; Chiclete
+Coffee substitute ; Sustituto de café ; Substituto de café
+Chicory beverage ; Bebida de achicoria {f} ; Bebida de chicória {f}
+Corn beverage ; Bebida de maíz {f} ; Bebida de milho {f}
+Ginger tea ; Té de jengibre ; Chá de gengibre
+Bubble tea ; Té de burbujas | bubble tea ; Bubble tea
+Kombucha tea ; Kombucha {f} ; Kombucha {f}
+Tamarind drink ; Agua de tamarindo {f} ; Suco de tamarindo
+Shirley temple ; Shirley Temple ; Shirley Temple
+Hard cider ; Sidra {f} ; Sidra {f}
+Hard seltzer ; Seltzer con alcohol ; Hard seltzer
+Brandy alexander ; Brandy Alexander ; Brandy Alexander
+Bloody mary ; Bloody Mary ; Bloody Mary
+Cape cod ; Cape Codder ; Cape Codder
+Mint julep ; Mint julep ; Mint julep
+Moscow mule ; Moscow mule ; Moscow mule
+Old fashioned ; Old fashioned ; Old fashioned
+Orange blossom ; Orange blossom ; Orange blossom
+Rob roy ; Rob Roy ; Rob Roy
+Rusty nail ; Rusty nail ; Rusty nail
+Tom collins ; Tom Collins ; Tom Collins
+Whiskey sour ; Whisky sour ; Whisky sour
+Pina colada ; Piña colada {f} ; Piña colada {f}
+Black russian ; Ruso negro ; Black russian
+White russian ; Ruso blanco ; White russian
+Champagne punch ; Ponche de champán ; Ponche de champanhe
+Singapore sling ; Singapore sling ; Singapore sling
+Mai tai ; Mai tai ; Mai tai
+Tequila sunrise ; Tequila sunrise ; Tequila sunrise
+Fuzzy navel ; Fuzzy navel ; Fuzzy navel
+Frozen daiquiri ; Daiquirí frappé ; Daiquiri frozen
+Frozen margarita ; Margarita frappé {f} ; Margarita frozen {f}
+Gin fizz ; Gin fizz ; Gin fizz
+Wine cooler ; Wine cooler | coctel de vino ; Coquetel de vinho
+Wine spritzer ; Spritz de vino ; Spritzer de vinho
+Energy drink ; Bebida energética {f} ; Energético
+Sports drink ; Bebida deportiva {f} | bebida hidratante ; Isotônico
+Gumbo ; Gumbo ; Gumbo
+Dumpling ; Dumpling | empanadilla ; Guioza {f} | dumpling
+Ravioli ; Ravioles {p} | ravioli ; Ravióli
+Tart ; Tarta {f} ; Torta {f}
+Plantains ; Plátanos machos {p} ; Bananas-da-terra {fp}
+Arugula ; Arúgula {f} | rúcula ; Rúcula {f}
+Fennel ; Hinojo ; Erva-doce {f} | funcho
+Whey ; Suero de leche ; Soro de leite | whey
+Summer squash ; Calabacita {f} ; Abobrinha {f}
+Ladoo ; Ladoo ; Ladoo
+Kiwifruit ; Kiwi ; Kiwi
+Sherbet ; Sorbete ; Sherbet
+Pepperoni ; Pepperoni ; Pepperoni
+Pretzel chips ; Chips de pretzel {p} ; Chips de pretzel {p}
+Burrito ; Burrito ; Burrito
+Jai ; Jai ; Jai
+Peaches ; Duraznos {p} | melocotones ; Pêssegos {p}
+Oranges ; Naranjas {fp} ; Laranjas {fp}
+Buckwheat ; Trigo sarraceno ; Trigo-sarraceno
+Casabe ; Casabe ; Beiju
+Pears ; Peras {fp} ; Peras {fp}
+Bananas ; Plátanos {p} | bananas, guineos ; Bananas {fp}
+Melons ; Melones {p} ; Melões {p}
+Firni ; Firni ; Firni
+Cream cheese ; Queso crema ; Cream cheese | requeijão cremoso
+Sambar ; Sambar ; Sambar
+Tomato ; Tomate | jitomate ; Tomate
+Sunflower seeds ; Semillas de girasol {fp} | pepitas de girasol ; Sementes de girassol {fp}
+Injera ; Injera {f} ; Injera {f}
+Squash ; Calabaza {f} ; Abóbora {f}
+Ghee ; Ghee | mantequilla clarificada ; Ghee | manteiga clarificada
+Flour ; Harina {f} ; Farinha {f}
+Sushi roll ; Rollo de sushi | sushi ; Sushi
+Enchilada sauce ; Salsa para enchiladas {f} ; Molho para enchilada
+Mixed salad greens ; Mezcla de hojas verdes {f} ; Mix de folhas
+Cashew nuts ; Nueces de la India {fp} | marañón, anacardos ; Castanhas-de-caju {fp}
+Pistachio nuts ; Pistaches {p} | pistachos ; Pistaches {p}
+Ground bison ; Bisonte molido ; Bisão moído
+Sheefish ; Inconnu ; Inconnu
+Pummelo ; Pomelo ; Pomelo
+Sapodilla ; Chicozapote ; Sapoti
+Soursop ; Guanábana {f} ; Graviola {f}
+Tamarinds ; Tamarindos {p} ; Tamarindos {p}
+Abiyuch ; Abiyuch ; Abiyuch
+Rowal ; Rowal ; Rowal
+Salmonberries ; Moras salmón {fp} ; Amoras-salmão {fp}
+Jujube ; Azufaifa {f} ; Jujuba {f}
+Quinces ; Membrillos {p} ; Marmelos {p}
+Roselle ; Jamaica {f} | flor de jamaica ; Hibisco | vinagreira
+Feijoa ; Feijoa {f} ; Feijoa {f} | goiaba-serrana
+Endive ; Endivia {f} ; Endívia {f}
+Arrowroot ; Arrurruz ; Araruta {f}
+Tomatillos ; Tomates verdes {p} | tomatillo ; Tomatilhos {p}
+Nopales ; Nopales {p} ; Palma {f} | nopal
+Lambsquarters ; Quelites {p} ; Ançarinha-branca {f}
+Litchis ; Lichis {p} ; Lichias {fp}
+Longans ; Longanes {p} ; Longanas {fp}
+Pitanga ; Pitanga {f} ; Pitanga {f}
+Arrowhead ; Sagitaria {f} ; Sagitária {f}
+Artichokes ; Alcachofas {fp} ; Alcachofras {fp}
+Cornsalad ; Canónigos {p} ; Alface-de-cordeiro {f}
+Purslane ; Verdolaga {f} ; Beldroega {f}
+Succotash ; Succotash ; Succotash
+Epazote ; Epazote ; Erva-de-santa-maria {f}
+Yautia ; Yautía {f} | malanga ; Taioba {f}
+Cloudberries ; Moras árticas {fp} ; Amoras-árticas {fp}
+Cockles ; Berberechos {p} ; Berbigões {p}
+Huckleberries ; Arándanos silvestres {p} ; Mirtilos-silvestres {p}
+Agave ; Agave ; Agave
+Loquats ; Nísperos {p} ; Nêsperas {fp}
+Mulberries ; Moras {fp} ; Amoras {fp}
+Oheloberries ; Ohelo ; Ohelo
+Cardoon ; Cardo ; Cardo
+Celtuce ; Lechuga de tallo {f} ; Alface-de-talo {f}
+Waxgourd ; Calabaza china {f} ; Abóbora-d'água {f}
+Yam ; Ñame ; Cará | inhame
+Yambean ; Jícama {f} ; Jacatupé
+Dock ; Romaza {f} ; Labaça {f}
+Eppaw ; Eppaw ; Eppaw
+Acorns ; Bellotas {fp} ; Bolotas {fp}
+Butterbur ; Petasites ; Petasites
+Celeriac ; Apio nabo ; Aipo-rábano
+Vinespinach ; Espinaca de Malabar {f} ; Bertalha {f}
+Borage ; Borraja {f} ; Borragem {f}
+Shallots ; Chalotes {p} ; Chalotas {fp}
+Acerola ; Acerola {f} ; Acerola {f}
+Carambola ; Carambola {f} ; Carambola {f}
+Crabapples ; Manzanas silvestres {fp} ; Maçãs-silvestres {fp}
+Elderberries ; Bayas de saúco {fp} ; Sabugueiro
+Bluefish ; Anjova {f} ; Anchova {f}
+Burbot ; Lota {f} ; Lota {f}
+Butterfish ; Palometa {f} ; Peixe-manteiga
+Cisco ; Cisco ; Cisco
+Cusk ; Brosmio ; Bolota {f}
+Mahimahi ; Dorado | mahi-mahi ; Dourado | mahi-mahi
+Gooseberries ; Grosellas espinosas {fp} ; Groselhas {fp}
+Groundcherries ; Uchuvas {fp} | aguaymanto, physalis ; Physalis
+Ling ; Maruca {f} ; Maruca {f}
+Lingcod ; Lingcod ; Lingcod
+Milkfish ; Sabalote ; Peixe-leite
+Monkfish ; Rape ; Tamboril
+Spot ; Verrugato ; Corvina-pintada {f}
+Tilefish ; Blanquillo ; Peixe-batata
+Carissa ; Carissa {f} ; Carissa {f}
+Cherimoya ; Chirimoya {f} ; Cherimoia {f}
+Flatfish ; Pescado plano ; Peixe chato
+Jackfruit ; Yaca {f} ; Jaca {f}
+Sablefish ; Bacalao negro ; Peixe-carvão
+Scup ; Pargo americano ; Peixe-porco
+Sheepshead ; Sargo ; Sargo
+Parmesan cheese ; Queso parmesano ; Queijo parmesão
+Beef steak ; Bistec de res | filete, bife ; Bife bovino
+Hot dog ; Hot dog | perro caliente, pancho, salchicha ; Cachorro-quente | hot dog
+Pot pie ; Pastel de carne horneado ; Torta salgada {f} | empadão
+Taco shell ; Tortilla para taco dura {f} ; Casca de taco {f}
+Grapefruit juice ; Jugo de toronja ; Suco de toranja
+Lemon juice ; Jugo de limón ; Suco de limão
+Lime juice ; Jugo de lima ; Suco de limão-taiti
+Tangerine juice ; Jugo de mandarina ; Suco de tangerina
+Apple juice ; Jugo de manzana ; Suco de maçã
+Blackberry juice ; Jugo de mora ; Suco de amora
+Grape juice ; Jugo de uva ; Suco de uva
+Papaya juice ; Jugo de papaya ; Suco de mamão
+Pineapple juice ; Jugo de piña ; Suco de abacaxi
+Pomegranate juice ; Jugo de granada ; Suco de romã
+Prune juice ; Jugo de ciruela pasa ; Suco de ameixa-preta
+Strawberry juice ; Jugo de fresa ; Suco de morango
+Watermelon juice ; Jugo de sandía | agua de sandía ; Suco de melancia
+Carrot juice ; Jugo de zanahoria ; Suco de cenoura
+Tomato juice ; Jugo de tomate ; Suco de tomate
+Soft drink ; Refresco | gaseosa, soda ; Refrigerante
+Whole milk yogurt ; Yogur de leche entera ; Iogurte integral
+Nonfat milk yogurt ; Yogur descremado ; Iogurte desnatado
+Snack cake ; Pastelito | panquecito ; Bolinho
+Fruit smoothie ; Licuado de frutas | batido, smoothie ; Vitamina de frutas {f} | smoothie
+Italian dressing ; Aderezo italiano ; Molho italiano
+Mushroom ; Champiñón | hongo ; Cogumelo
+Blackfish ; Tautoga {f} ; Tautoga {f}
+Thyme ; Tomillo ; Tomilho
+Rosemary ; Romero ; Alecrim
+Peppermint ; Menta {f} | hierbabuena ; Hortelã-pimenta {f}
+Spearmint ; Hierbabuena {f} ; Hortelã {f}
+Coffee creamer ; Crema para café {f} | sustituto de crema ; Creme para café
+Whole wheat cereal ; Cereal integral ; Cereal integral
+Oat bran cereal ; Cereal de salvado de avena ; Cereal de farelo de aveia
+Potato tots ; Croquetas de papa {fp} ; Bolinhos de batata {p}
+Peas and carrots ; Chícharos con zanahoria {p} ; Ervilha e cenoura
+Yellow string beans ; Ejotes amarillos {p} ; Vagem amarela {f}
+Classic mixed vegetables ; Verduras mixtas {fp} ; Seleta de legumes {f}
+Butter replacement ; Sustituto de mantequilla ; Substituto de manteiga
+Coffee and chicory ; Café con achicoria ; Café com chicória
+Teff ; Teff ; Teff
+Spelt ; Espelta {f} ; Espelta {f}
+Tempeh ; Tempeh ; Tempeh
+Frozen yogurt ; Yogur helado ; Frozen yogurt | iogurte gelado
+Ice cream ; Helado | nieve ; Sorvete
+Chicken patty ; Hamburguesa de pollo {f} ; Hambúrguer de frango
+Chicken fillet ; Filete de pollo | milanesa de pollo ; Filé de frango
+Fish sandwich ; Sándwich de pescado ; Sanduíche de peixe
+Egg bread ; Pan de huevo ; Pão de ovos
+Snack bar ; Barrita {f} ; Barra de cereal {f} | barrinha
+Burrito bowl ; Bowl de burrito ; Burrito bowl
+Eggplant parmesan casserole ; Berenjena a la parmesana {f} ; Berinjela à parmegiana {f}
+Ginger root ; Jengibre ; Gengibre
+Oil ; Aceite ; Óleo
+Bacon strip ; Tira de tocino {f} ; Fatia de bacon {f}
+Pumpkin seeds ; Pepitas de calabaza {fp} ; Sementes de abóbora {fp}
+Egg roll ; Rollo primavera | rollito de huevo ; Rolinho primavera
+Spinach quiche ; Quiche de espinaca {f} ; Quiche de espinafre {f}
+Cheese quiche ; Quiche de queso {f} ; Quiche de queijo {f}
+Lo mein ; Lo mein ; Lo mein
+Pad thai ; Pad thai ; Pad thai
+Soy milk ; Leche de soya {f} | bebida de soja ; Leite de soja
+Almond milk ; Leche de almendra {f} | bebida de almendra ; Leite de amêndoa
+Frozen dessert ; Postre helado ; Sobremesa gelada {f}
+Mixed nuts ; Nueces mixtas {fp} | frutos secos ; Mix de castanhas
+Gelatin shot ; Gelatina con alcohol {f} ; Shot de gelatina
+Fruit punch ; Ponche de frutas ; Ponche de frutas
+Ramen bowl ; Ramen ; Lámen | ramen
+Sugars ; Azúcares {p} ; Açúcares {p}
+Coconut water ; Agua de coco {f} ; Água de coco {f}
+Margarita mix ; Preparado para margarita ; Mix para margarita
+Cheese ; Queso ; Queijo
+Chiles rellenos ; Chiles rellenos {p} ; Pimentas recheadas {fp}
+Danish pastry ; Danesa {f} | pan danés ; Pão dinamarquês
+Einkorn ; Escaña {f} ; Einkorn
+Fonio ; Fonio ; Fonio
+Khorasan ; Kamut ; Kamut
+Lemonade ; Limonada {f} ; Limonada {f}
+Farro ; Farro ; Farro
+Turkey drumstick ; Pierna de pavo {f} ; Coxa de peru {f}
+Turkey thigh ; Muslo de pavo ; Sobrecoxa de peru {f}
+Turkey wing ; Ala de pavo {f} ; Asa de peru {f}
+Meatballs ; Albóndigas {fp} ; Almôndegas {fp}
+Papad ; Papad ; Papad
+Cookies ; Galletas {fp} ; Biscoitos {p} | bolachas, cookies
+Kibby ; Kibbeh ; Quibe
+Hayacas ; Hallacas {fp} ; Hallacas {fp}
+Seeds ; Semillas {fp} ; Sementes {fp}
+Tortellini ; Tortellini {p} ; Tortellini
+Green pepper ; Pimiento verde ; Pimentão verde
+Red pepper ; Pimiento rojo ; Pimentão vermelho
+Mandarin ; Mandarina {f} ; Mexerica {f} | tangerina
+White ; Blanco ; Branco
+Manicotti ; Manicotti {p} ; Manicotti
+Pizza ; Pizza {f} ; Pizza {f}
+Frozen yogurt sandwich ; Sándwich de yogur helado ; Sanduíche de iogurte gelado
+Licuado or batido ; Licuado | batido ; Vitamina {f}
+Chocolate milk drink ; Bebida de leche con chocolate {f} ; Bebida láctea de chocolate {f}
+Dulce de leche ; Dulce de leche | cajeta, arequipe ; Doce de leite
+Colby jack cheese ; Queso colby jack ; Queijo colby jack
+Mexican blend cheese ; Queso mezcla mexicana ; Mix de queijos mexicanos
+Pork skin rinds ; Chicharrones {p} ; Torresmo
+Mock chicken legs ; Brochetas de cerdo {fp} ; Espetinhos de porco {p}
+Venison/deer jerky ; Carne seca de venado {f} ; Carne-seca de cervo {f}
+Chicken salad spread ; Ensalada de pollo para untar {f} ; Patê de frango
+Ham salad spread ; Ensalada de jamón para untar {f} ; Patê de presunto
+Chili with meat ; Chili con carne ; Chili com carne
+Beef with gravy ; Res con gravy {f} ; Carne com molho {f}
+Veal cordon bleu ; Cordon bleu de ternera ; Cordon bleu de vitela
+Chili with chicken ; Chili con pollo ; Chili com frango
+Chicken with gravy ; Pollo con gravy ; Frango com molho
+Turkey with gravy ; Pavo con gravy ; Peru com molho
+Meat with gravy ; Carne con gravy {f} ; Carne com molho {f}
+Corned beef hash ; Picadillo de carne en conserva ; Picadinho de carne enlatada
+Chili with macaroni ; Chili con macarrones ; Chili com macarrão
+Biryani with meat ; Biryani de carne ; Biryani de carne
+Corned beef patty ; Torta de carne en conserva {f} ; Hambúrguer de carne enlatada
+Biryani with chicken ; Biryani de pollo ; Biryani de frango
+Imitation crab meat ; Surimi | barritas de cangrejo ; Kani | surimi
+Shepherd's pie ; Pastel de papa | pastel del pastor ; Escondidinho | torta de pastor
+Paella with seafood ; Paella de mariscos {f} ; Paella de frutos do mar {f}
+Gumbo with rice ; Gumbo con arroz ; Gumbo com arroz
+Beef and broccoli ; Res con brócoli {f} ; Carne com brócolis {f}
+Kung pao beef ; Res kung pao {f} ; Carne kung pao {f}
+Kung pao pork ; Cerdo kung pao ; Porco kung pao
+General tso chicken ; Pollo General Tso ; Frango General Tso
+Kung pao chicken ; Pollo kung pao ; Frango kung pao
+Kung pao shrimp ; Camarón kung pao ; Camarão kung pao
+Whopper with cheese ; Whopper con queso ; Whopper com queijo
+French dip sandwich ; Sándwich French dip ; Sanduíche French dip
+Ham sandwich wrap ; Wrap de jamón ; Wrap de presunto
+Barbecue rib sandwich ; Sándwich de costilla BBQ ; Sanduíche de costela barbecue
+Turkey sandwich wrap ; Wrap de pavo ; Wrap de peru
+Crab cake sandwich ; Sándwich de torta de cangrejo ; Sanduíche de bolinho de caranguejo
+Salmon cake sandwich ; Sándwich de torta de salmón ; Sanduíche de bolinho de salmão
+Fried seafood sandwich ; Sándwich de mariscos fritos ; Sanduíche de frutos do mar fritos
+Fish wrap sandwich ; Wrap de pescado ; Wrap de peixe
+Seafood salad sandwich ; Sándwich de ensalada de mariscos ; Sanduíche de salada de frutos do mar
+Egg white sandwich ; Sándwich de clara de huevo ; Sanduíche de clara de ovo
+Bacon biscuit sandwich ; Bísquet con tocino ; Biscoito com bacon
+Ham biscuit sandwich ; Bísquet con jamón ; Biscoito com presunto
+Sausage biscuit sandwich ; Bísquet con salchicha ; Biscoito com linguiça
+Black bean salad ; Ensalada de frijol negro {f} ; Salada de feijão-preto {f}
+Black bean sauce ; Salsa de frijol negro {f} ; Molho de feijão-preto
+Beans and franks ; Frijoles con salchicha {p} ; Feijão com salsicha
+Pork and beans ; Frijoles con cerdo {p} ; Feijão com porco
+Beans with meat ; Frijoles con carne {p} ; Feijão com carne
+Soybean curd cheese ; Queso de tofu ; Queijo de tofu
+Soy nut butter ; Crema de soya {f} ; Pasta de soja {f}
+Coconut milk yogurt ; Yogur de coco ; Iogurte de coco
+Almond milk yogurt ; Yogur de almendra ; Iogurte de amêndoa
+Sour dough bread ; Pan de masa madre ; Pão de fermentação natural | pão italiano
+Sweet potato bread ; Pan de camote ; Pão de batata-doce
+Spanish coffee bread ; Pan de café español ; Pão doce espanhol
+Whole wheat bread ; Pan integral ; Pão integral
+Sprouted wheat bread ; Pan de trigo germinado ; Pão de trigo germinado
+Oat bran bread ; Pan de salvado de avena ; Pão de farelo de aveia
+Sunflower meal bread ; Pan de harina de girasol ; Pão de girassol
+Gluten free bread ; Pan sin gluten ; Pão sem glúten
+Biscuit with fruit ; Bísquet con fruta ; Biscoito com fruta
+Boston brown bread ; Pan moreno de Boston ; Pão escuro de Boston
+Irish soda bread ; Pan de soda irlandés ; Pão de soda irlandês
+Ice cream cake ; Pastel de helado ; Bolo de sorvete
+Cheese pastry puffs ; Hojaldres de queso {p} ; Folhados de queijo {p}
+Onion flavored rings ; Aros sabor cebolla {p} ; Anéis sabor cebola {p}
+French toast sticks ; Palitos de pan francés {p} ; Palitos de rabanada {p}
+Cream of rice ; Crema de arroz {f} ; Creme de arroz
+Biscuit with gravy ; Bísquet con gravy ; Biscoito com molho
+Dressing with oysters ; Relleno con ostras ; Recheio com ostras
+Lasagna with meat ; Lasaña de carne {f} ; Lasanha à bolonhesa {f}
+Sushi roll tuna ; Rollo de sushi de atún ; Sushi de atum
+Biryani with vegetables ; Biryani de verduras ; Biryani de legumes
+Flavored rice mixture ; Arroz saborizado ; Arroz temperado
+Rice with raisins ; Arroz con pasas ; Arroz com passas
+Vegetable sandwich wrap ; Wrap de verduras ; Wrap de legumes
+Lemon pie filling ; Relleno de pay de limón ; Recheio de torta de limão
+Apple pie filling ; Relleno de pay de manzana ; Recheio de torta de maçã
+Cherry pie filling ; Relleno de pay de cereza ; Recheio de torta de cereja
+Blueberry pie filling ; Relleno de pay de arándano ; Recheio de torta de mirtilo
+Guacamole with tomatoes ; Guacamole con jitomate ; Guacamole com tomate
+Passion fruit nectar ; Néctar de maracuyá ; Néctar de maracujá
+Sweet potato chips ; Chips de camote {p} ; Chips de batata-doce {p}
+Sweet potato tots ; Croquetas de camote {fp} ; Bolinhos de batata-doce {p}
+Fried green tomatoes ; Tomates verdes fritos {p} ; Tomates verdes fritos {p}
+Sun-dried tomatoes ; Tomates deshidratados {p} | tomates secos ; Tomates secos {p}
+Tomato juice cocktail ; Coctel de jugo de tomate ; Coquetel de suco de tomate
+Tomato chili sauce ; Salsa de tomate picante {f} ; Molho de tomate picante
+Hot thai sauce ; Salsa tailandesa picante {f} ; Molho tailandês picante
+Mixed vegetable juice ; Jugo de verduras ; Suco de legumes
+Broccoli slaw salad ; Ensalada de brócoli rallado {f} ; Salada de brócolis ralado {f}
+Fried green beans ; Ejotes fritos {p} ; Vagem frita {f}
+Yeast extract spread ; Extracto de levadura para untar ; Pasta de extrato de levedura {f}
+Green bean casserole ; Gratinado de ejotes ; Gratinado de vagem
+Stuffed jalapeno pepper ; Chile jalapeño relleno ; Pimenta jalapeño recheada {f}
+Fried onion rings ; Aros de cebolla {p} ; Anéis de cebola {p}
+Honey mustard dip ; Dip de miel y mostaza ; Molho de mostarda e mel
+Hot pepper sauce ; Salsa picante {f} | chile, salsa de chile ; Molho de pimenta
+Puerto rican pasteles ; Pasteles puertorriqueños {p} ; Pastéis porto-riquenhos {p}
+Lemon-butter sauce ; Salsa de limón y mantequilla {f} ; Molho de manteiga e limão
+Wheat germ oil ; Aceite de germen de trigo ; Óleo de gérmen de trigo
+Honey mustard dressing ; Aderezo de miel y mostaza ; Molho de mostarda e mel
+Creamy italian dressing ; Aderezo italiano cremoso ; Molho italiano cremoso
+Poppy seed dressing ; Aderezo de amapola ; Molho de papoula
+Thousand island dressing ; Aderezo mil islas ; Molho rosé | thousand island
+Strawberry drink syrup ; Jarabe de fresa para bebidas ; Xarope de morango
+Agave liquid sweetener ; Miel de agave {f} | jarabe de agave ; Xarope de agave
+Chocolate hazelnut spread ; Crema de avellana y cacao {f} | Nutella ; Creme de avelã com cacau | Nutella
+Sweet potato paste ; Dulce de camote ; Doce de batata-doce
+Dark chocolate candy ; Chocolate amargo ; Chocolate amargo
+White chocolate candy ; Chocolate blanco ; Chocolate branco
+Frozen coffee drink ; Frappé de café ; Café frapê
+Fruit juice drink ; Bebida de jugo de frutas {f} ; Bebida de suco de frutas {f}
+Fruit flavored drink ; Bebida sabor a fruta {f} ; Bebida sabor fruta {f} | refresco
+Slush frozen drink ; Granizado ; Raspadinha {f}
+Atole de avena ; Atole de avena ; Mingau de aveia
+Sugar cane beverage ; Jugo de caña | guarapo ; Caldo de cana | garapa
+Atole de chocolate ; Champurrado | atole de chocolate ; Mingau de chocolate
+Alcoholic malt beverage ; Bebida de malta con alcohol {f} ; Bebida de malte alcoólica {f}
+Gin and tonic ; Gin tonic ; Gim-tônica {f}
+Seven and seven ; Seven and seven ; Seven and seven
+Whiskey and soda ; Whisky con soda ; Uísque com soda
+Whiskey and water ; Whisky con agua ; Uísque com água
+Whiskey and cola ; Whisky con cola ; Uísque com cola
+Rum and cola ; Cuba libre {f} | ron con cola ; Cuba-libre {f}
+Brandy and cola ; Brandy con cola ; Conhaque com cola
+Vodka and soda ; Vodka con soda {f} ; Vodca com soda {f}
+Vodka and lemonade ; Vodka con limonada {f} ; Vodca com limonada {f}
+Vodka and cola ; Vodka con cola {f} ; Vodca com cola {f}
+Vodka and water ; Vodka con agua {f} ; Vodca com água {f}
+Vodka and tonic ; Vodka tonic {f} ; Vodca tônica {f}
+Sloe gin fizz ; Sloe gin fizz ; Sloe gin fizz
+Alcoholic coffee drink ; Café con licor ; Café com licor
+Nutritional powder mix ; Suplemento en polvo ; Suplemento em pó
+Ground flaxseed ; Linaza molida {f} ; Linhaça moída {f}
+Chilchen ; Chilchen ; Chilchen
+Tamales ; Tamales {p} ; Pamonhas {fp} | tamales
+Catsup ; Cátsup | ketchup ; Ketchup
+Ascidians ; Ascidias {fp} ; Ascídias {fp}
+Kanpyo ; Kanpyo ; Kanpyo
+Jellies ; Jaleas {fp} ; Geleias {fp}
+Cornstarch ; Fécula de maíz {f} | maicena ; Amido de milho | maisena
+Triticale ; Triticale ; Triticale
+Poi ; Poi ; Poi
+Wasabi ; Wasabi ; Wasabi
+Okara ; Okara ; Okara
+Surimi ; Surimi ; Surimi | kani
+Sloppy joe ; Sloppy joe ; Sloppy joe
+Veggie burger ; Hamburguesa vegetariana {f} ; Hambúrguer vegetariano
+Shrimp creole ; Camarones a la criolla {p} ; Camarão à crioula
+Barbecue beef ; Res a la barbacoa {f} ; Carne barbecue {f}
+Barbecue pork ; Cerdo a la barbacoa ; Porco barbecue
+Wild rice ; Arroz salvaje ; Arroz selvagem
+Walrus ; Morsa {f} ; Morsa {f}
+Potatoes ; Papas {fp} | patatas ; Batatas {fp}
+Chicken drumstick ; Pierna de pollo {f} | muslo ; Coxa de frango {f}
+Pan dulce ; Pan dulce | concha ; Pão doce
+Coffee cake ; Pastel para café ; Cuca {f} | bolo para café
+Fruit juice ; Jugo de frutas ; Suco de frutas
+Snap beans ; Ejotes {p} ; Vagem {f}
+Deer ; Venado ; Cervo
+Mollusks ; Moluscos {p} ; Moluscos {p}
+Sapote ; Zapote ; Sapota {f}
+Chayote ; Chayote | güisquil ; Chuchu
+Peas ; Chícharos {p} | arvejas, guisantes ; Ervilhas {fp}
+Veal ; Ternera {f} ; Vitela {f}
+Pout ; Faneca {f} ; Faneca {f}
+Sucker ; Matalote ; Catostomídeo
+Greek salad ; Ensalada griega {f} ; Salada grega {f}
+Spinach salad ; Ensalada de espinaca {f} ; Salada de espinafre {f}
+Cobb salad ; Ensalada Cobb {f} ; Salada Cobb {f}
+Chokecherries ; Cerezas silvestres {fp} ; Cerejas-silvestres {fp}
+Persimmons ; Caquis {p} ; Caquis {p}
+Emu ; Emú ; Emu
+Guavas ; Guayabas {fp} ; Goiabas {fp}
+Roughy ; Reloj anaranjado ; Peixe-relógio
+Crustaceans ; Crustáceos {p} ; Crustáceos {p}
+Cheese spread ; Queso para untar ; Requeijão | queijo cremoso
+Cornbread muffin ; Panquecito de maíz ; Bolinho de milho
+Potato salad ; Ensalada de papa {f} ; Salada de batata {f} | maionese de batata
+Oopah ; Oopah ; Oopah
+Jute ; Yute ; Juta {f}
+Chrysanthemum ; Crisantemo ; Crisântemo
+Waterchestnuts ; Castañas de agua {fp} ; Castanhas-d'água {fp}
+Chicory ; Achicoria {f} ; Chicória {f}
+Avocados ; Aguacates {p} | paltas ; Abacates {p}
+Salami ; Salami ; Salame
+Smelt ; Eperlano ; Eperlano
+Pork loin ; Lomo de cerdo ; Lombo de porco
+Shad ; Sábalo ; Sável
+Turbot ; Rodaballo ; Pregado
+Wolffish ; Pez lobo ; Peixe-lobo
+Sugar substitute ; Sustituto de azúcar | endulzante, edulcorante ; Adoçante
+Frankfurter ; Salchicha {f} | vienesa ; Salsicha {f}
+Candies ; Dulces {p} | caramelos ; Balas {fp} | doces
+Gourd ; Calabaza {f} ; Cabaça {f}
+Mutton ; Carnero ; Carneiro
+Drum ; Corvina {f} ; Corvina {f}
+Wheat ; Trigo ; Trigo
+Cocoa powder ; Cacao en polvo ; Cacau em pó
+Italian bread ; Pan italiano ; Pão italiano
+Milk shake ; Malteada {f} | batido, licuado, milkshake ; Milk-shake
+Cornmeal ; Harina de maíz {f} ; Fubá
+Rolls ; Bolillos {p} | panecillos ; Pãezinhos {p}
+Fluid replacement ; Suero oral | electrolitos ; Soro de reidratação
+Sauce ; Salsa {f} ; Molho
+Pork bacon ; Tocino de cerdo ; Bacon de porco
+Nuts ; Nueces {fp} | frutos secos ; Castanhas {fp} | nozes
+Sausage ; Salchicha {f} | embutido, chorizo ; Linguiça {f} | salsicha
+Textured vegetable protein ; Proteína vegetal texturizada {f} | soya texturizada ; Proteína texturizada de soja {f} | PTS
+Cannellini beans ; Alubias {fp} | frijoles blancos ; Feijão-branco
+Blackeye pea ; Frijol de ojo negro ; Feijão-fradinho
+Mashu roots ; Raíz de mashua {f} ; Raiz de mashua {f}
+Lemon peel ; Cáscara de limón {f} ; Casca de limão {f}
+Prickly pears ; Tunas {fp} | higos chumbos ; Figos-da-índia {p}
+Java-plum ; Jambolán ; Jamelão
+Rose-apples ; Pomarrosas {fp} ; Jambos {p}
+Sugar-apples ; Anonas {fp} | saramuyo ; Pinhas {fp} | fruta-do-conde, ata
+Amaranth leaves ; Hojas de amaranto {fp} ; Folhas de amaranto {fp}
+Drumstick leaves ; Hojas de moringa {fp} ; Folhas de moringa {fp}
+Mustard spinach ; Komatsuna {f} ; Komatsuna {f}
+Sesbania flower ; Flor de sesbania {f} ; Flor de sesbânia {f}
+Taro shoots ; Brotes de malanga {p} ; Brotos de inhame {p}
+Chrysanthemum leaves ; Hojas de crisantemo {fp} ; Folhas de crisântemo {fp}
+Lemon grass ; Té de limón | zacate limón, limoncillo ; Capim-limão | capim-santo
+Grape leaves ; Hojas de parra {fp} ; Folhas de uva {fp}
+Oat bran ; Salvado de avena ; Farelo de aveia
+Orange peel ; Cáscara de naranja {f} ; Casca de laranja {f}
+Yardlong bean ; Frijol largo ; Feijão-de-metro
+Jerusalem-artichokes ; Topinambures {p} ; Tupinambos {p}
+Pumpkin flowers ; Flores de calabaza {fp} ; Flores de abóbora {fp}
+Pumpkin leaves ; Hojas de calabaza {fp} ; Folhas de abóbora {fp} | cambuquira
+Water convolvulus ; Espinaca de agua {f} ; Espinafre-d'água
+Broccoli leaves ; Hojas de brócoli {fp} ; Folhas de brócolis {fp}
+Fireweed leaves ; Hojas de epilobio {fp} ; Folhas de epilóbio {fp}
+Fiddlehead ferns ; Brotes de helecho {p} ; Brotos de samambaia {p}
+Prairie turnips ; Nabos de pradera {p} ; Nabos-da-pradaria {p}
+Mammy-apple ; Mamey | mamey de Santo Domingo ; Abricó-do-pará
+Burdock root ; Raíz de bardana {f} ; Raiz de bardana {f}
+Chicory greens ; Hojas de achicoria {fp} ; Folhas de chicória {fp}
+Chicory roots ; Raíces de achicoria {fp} ; Raízes de chicória {fp}
+Coriander   leaves ; Hojas de cilantro {fp} ; Folhas de coentro {fp}
+Turnip greens ; Hojas de nabo {fp} ; Folhas de nabo {fp}
+Coconut meat ; Pulpa de coco {f} ; Polpa de coco {f}
+Pokeberry shoots ; Brotes de hierba carmín {p} ; Brotos de erva-dos-cachos {p}
+Drumstick pods ; Vainas de moringa {fp} ; Vagens de moringa {fp}
+Coconut cream ; Crema de coco {f} ; Creme de coco
+Ginkgo nuts ; Nueces de ginkgo {fp} ; Nozes de ginkgo {fp}
+Acerola juice ; Jugo de acerola ; Suco de acerola
+Custard-apple ; Anona {f} ; Fruta-do-conde {f} | pinha, ata
+Ground emu ; Emú molido ; Emu moído
+Ostrich tenderloin ; Lomo de avestruz ; Lombo de avestruz
+Veal loin ; Lomo de ternera ; Lombo de vitela
+Ground ostrich ; Avestruz molido ; Avestruz moído
+Bagels ; Bagels {p} ; Bagels {p}
+Veal leg ; Pierna de ternera {f} ; Pernil de vitela
+Veal rib ; Costilla de ternera {f} ; Costela de vitela {f}
+Passion fruit juice ; Jugo de maracuyá ; Suco de maracujá
+Whitefish ; Pescado blanco ; Peixe-branco
+Syrup ; Jarabe | sirope, miel ; Xarope | calda
+Devilfish ; Pulpo ; Polvo
+Syrups ; Jarabes {p} ; Xaropes {p}
+Plums ; Ciruelas {fp} ; Ameixas {fp}
+Braunschweiger ; Braunschweiger | paté de hígado ; Patê de fígado
+Headcheese ; Queso de puerco ; Queijo de porco
+Cracker ; Galleta salada {f} ; Biscoito salgado | bolacha
+Lobster with bread stuffing ; Langosta rellena de pan {f} ; Lagosta recheada com pão {f}
+Cake or cupcake ; Pastel o panquecito | cupcake, torta ; Bolo ou cupcake
+Grape juice drink ; Bebida de jugo de uva {f} ; Bebida de suco de uva {f}
+Oaxaca cheese ; Queso Oaxaca | quesillo ; Queijo Oaxaca
+Cotija cheese ; Queso cotija ; Queijo cotija
+Tennis bread ; Pan de tenis ; Pão tênis
+Dill weed ; Eneldo ; Endro | dill
+Taco shells ; Tortillas para taco duras {fp} ; Cascas de taco {fp}
+Salt ; Sal {f} ; Sal
+Fat ; Grasa {f} ; Gordura {f}
+Sticks bread ; Palitos de pan {p} ; Palitos de pão {p}
+Croissants ; Cuernitos {p} | croissants, medialunas ; Croissants {p}
+Dukboki or tteokbokki ; Tteokbokki ; Tteokbokki
+Sweet potato fries ; Camotes fritos {p} ; Batata-doce frita {f}
+Sesame butter ; Pasta de ajonjolí {f} | tahini ; Pasta de gergelim {f} | tahine
+Melon ; Melón ; Melão
+Pectin ; Pectina {f} ; Pectina {f}
+Malabar spinach ; Espinaca de Malabar {f} ; Bertalha {f}
+Amaranth grain ; Amaranto ; Amaranto
+Pastrami ; Pastrami ; Pastrami
+Guava sauce ; Salsa de guayaba {f} ; Calda de goiaba {f}
+Frozen yogurt bar ; Paleta de yogur {f} ; Picolé de iogurte
+Frozen yogurt cone ; Cono de yogur helado ; Casquinha de iogurte gelado {f}
+Ice cream bar ; Paleta de helado {f} ; Picolé de sorvete
+Ice cream sandwich ; Sándwich de helado ; Sanduíche de sorvete
+Light ice cream ; Helado light ; Sorvete light
+High protein bread ; Pan alto en proteína ; Pão proteico
+Dates ; Dátiles {p} ; Tâmaras {fp}
+Pinon nuts ; Piñones {p} ; Pinhões {p}
+Spices ; Especias {fp} ; Especiarias {fp} | temperos
+Semolina ; Sémola {f} ; Semolina {f}
+Soymilk ; Leche de soya {f} ; Leite de soja
+Ice cream soda ; Soda con helado {f} ; Vaca-preta {f}
+Toppings ; Coberturas {fp} ; Coberturas {fp}
+Carrot ; Zanahoria {f} ; Cenoura {f}
+Triticale flour ; Harina de triticale {f} ; Farinha de triticale {f}
+Sorghum flour ; Harina de sorgo {f} ; Farinha de sorgo {f}
+Buckwheat flour ; Harina de trigo sarraceno {f} ; Farinha de trigo-sarraceno {f}
+Agutuk ; Agutuk ; Agutuk
+Flavored rice ; Arroz saborizado ; Arroz temperado
+Jelly sandwich ; Sándwich de mermelada ; Sanduíche de geleia
+Squab ; Pichón ; Pombo
+Cowpeas ; Frijoles de carita {p} ; Feijão-de-corda
+Bockwurst ; Bockwurst ; Bockwurst
+Gordita/sope shell ; Base para sope {f} | gordita ; Base de sope {f}
+Lemons ; Limones {p} ; Limões {p}
+Snacks ; Botanas {fp} | snacks, pasabocas ; Petiscos {p} | salgadinhos
+Fireweed ; Epilobio ; Epilóbio
+Whale ; Ballena {f} ; Baleia {f}
+Apples ; Manzanas {fp} ; Maçãs {fp}
+Lupins ; Altramuces {p} | chochos ; Tremoços {p}
+Mothbeans ; Frijoles polilla {p} ; Feijão-mariposa
+Sunfish ; Pez sol ; Peixe-lua
+Broadbeans ; Habas {fp} ; Favas {fp}
+Cornish game hen ; Gallinita de Cornualles {f} ; Galeto
+Stewed pork ; Cerdo guisado ; Porco ensopado
+Stewed goat ; Chivo guisado | birria ; Cabrito ensopado
+Stewed salmon ; Salmón guisado ; Salmão ensopado
+Stewed rabbit ; Conejo guisado ; Coelho ensopado
+Chicken fricassee ; Fricasé de pollo ; Fricassê de frango
+Biscayne codfish ; Bacalao a la vizcaína ; Bacalhau à biscainha
+Octopus salad ; Ensalada de pulpo {f} ; Salada de polvo {f}
+Stewed chitterlings ; Tripas guisadas {fp} ; Dobradinha {f}
+Stewed gizzards ; Mollejas guisadas {fp} ; Moela ensopada {f}
+Lard bread ; Pan de manteca ; Pão de banha
+White pizza ; Pizza blanca {f} ; Pizza branca {f}
+Cornmeal stick ; Sorullito de maíz ; Palito de fubá
+Seafood paella ; Paella de mariscos {f} ; Paella de frutos do mar {f}
+Stewed rice ; Arroz guisado ; Arroz ensopado
+Seal ; Foca {f} ; Foca {f}
+Owl ; Búho ; Coruja {f}
+Grouper ; Mero ; Garoupa {f}
+Seatrout ; Corvinata {f} ; Pescada-amarela {f}
+Sturgeon ; Esturión ; Esturjão
+Roe ; Hueva {f} ; Ova {f}
+Yellowtail ; Jurel ; Olhete
+Queso anejo ; Queso añejo ; Queijo curado
+Seeds kernel ; Semillas peladas {fp} ; Sementes descascadas {fp}
+Pigeonpeas ; Gandules {p} | frijol de palo ; Feijão-guandu
+Currants ; Grosellas {fp} ; Groselhas {fp}
+Beverages ; Bebidas {fp} ; Bebidas {fp}
+Beans ; Frijoles {p} | porotos, caraotas, habichuelas ; Feijão
+Pepper ; Pimiento | chile, ají ; Pimentão | pimenta
+Kielbasa ; Kielbasa {f} ; Kielbasa {f}
+Stuffed shells ; Conchas rellenas {fp} ; Conchiglione recheado
+Macaroni ; Macarrones {p} | coditos ; Macarrão
+Sorghum ; Sorgo ; Sorgo
+Wonton ; Wonton ; Wonton
+Cannelloni ; Canelones {p} ; Canelone
+Egg noodles ; Fideos de huevo {p} ; Macarrão de ovos
+
+[details]
+raw ; crudo~ ; cru/crua/crus/cruas
+cooked ; cocido~ ; cozido~
+plain ; natural~ ; natural~
+fresh ; fresco~ ; fresco~
+no added fat ; sin grasa añadida ; sem gordura adicionada
+reduced fat ; reducido~ en grasa ; com menos gordura
+green ; verde~ ; verde~
+toasted ; tostado~ ; torrado~
+light ; light ; light
+skin eaten ; con piel ; com pele
+chocolate ; de chocolate ; de chocolate
+white ; blanco~ ; branco~
+decaffeinated ; descafeinado~ ; descafeinado~
+cheese ; con queso ; com queijo
+reduced sodium ; bajo~ en sodio ; com menos sódio
+100% ; 100% ; 100%
+roasted ; asado~ ; assado~
+dry ; seco~ ; seco~
+red ; rojo~ ; vermelho~
+fruit ; de fruta ; de fruta
+pickled ; encurtido~ ; em conserva
+as ingredient ; como ingrediente ; como ingrediente
+regular ; normal~ ; comum~
+beef ; de res ; de carne bovina
+chicken ; de pollo ; de frango
+puerto rican style ; estilo puertorriqueño ; à moda porto-riquenha
+dry heat ; calor seco ; calor seco
+grilled ; asado~ a la parrilla ; grelhado~
+baked or broiled ; horneado~ o asado~ ; assado~ ou gratinado~
+fat free ; sin grasa ; sem gordura
+whole grain ; integral~ ; integral~
+sweet ; dulce~ ; doce~
+steamed ; al vapor ; no vapor
+skin not eaten ; sin piel ; sem pele
+hard ; duro~ ; duro~
+mixed species ; varias especies ; várias espécies
+whole ; entero~ ; inteiro~
+baked ; horneado~ ; assado~
+unsalted ; sin sal ; sem sal
+pork ; de cerdo ; de porco
+multigrain ; multigrano ; multigrãos
+nonfat ; descremado~ ; desnatado~
+brewed ; preparado~ ; coado~
+whole wheat ; integral~ ; integral~
+diet ; de dieta ; diet
+meat ; de carne ; de carne
+yellow ; amarillo~ ; amarelo~
+english ; inglés/inglesa/ingleses/inglesas ; inglês/inglesa/ingleses/inglesas
+wild ; silvestre~ ; selvagem~
+meatless ; sin carne ; sem carne
+unsweetened ; sin azúcar ; sem açúcar
+no sauce ; sin salsa ; sem molho
+iced ; helado~ ; gelado~
+hot ; caliente~ ; quente~
+bottled ; embotellado~ ; engarrafado~
+black ; negro~ ; preto~
+gluten free ; sin gluten ; sem glúten
+boiled ; hervido~ ; cozido~
+ready-to-eat ; listo~ para comer ; pronto~ para comer
+vanilla ; de vainilla ; de baunilha
+turkey ; de pavo ; de peru
+liver ; de hígado ; de fígado
+atlantic ; del Atlántico ; do Atlântico
+low fat ; bajo~ en grasa ; com pouca gordura
+sugar free ; sin azúcar ; sem açúcar
+for use on a sandwich ; para sándwich ; para sanduíche
+wheat ; de trigo ; de trigo
+rice ; de arroz ; de arroz
+liquid ; líquido~ ; líquido~
+school ; escolar~ ; escolar~
+oatmeal ; de avena ; de aveia
+powder ; en polvo ; em pó
+unenriched ; sin enriquecer ; não enriquecido~
+chinese ; chino~ ; chinês/chinesa/chineses/chinesas
+stewed ; guisado~ ; ensopado~
+oyster ; de ostión ; de ostra
+rotisserie ; rostizado~ ; de padaria
+whole grain white ; blanco~ integral ; branco~ integral
+no meat ; sin carne ; sem carne
+cheese only ; solo queso ; só queijo
+reduced sugar ; reducido~ en azúcar ; com menos açúcar
+leaf ; de hoja ; em folha
+peeled ; pelado~ ; descascado~
+simmered ; cocido~ a fuego lento ; cozido~ em fogo baixo
+mature seeds ; semillas maduras ; sementes maduras
+brown ; integral~ ; integral~
+vegetable ; de verduras ; de legumes
+soy ; de soya ; de soja
+apple ; de manzana ; de maçã
+smoked ; ahumado~ ; defumado~
+pumpkin ; de calabaza ; de abóbora
+cheese-filled ; relleno~ de queso ; recheado~ com queijo
+soft ; suave~ ; macio~
+japanese ; japonés/japonesa/japoneses/japonesas ; japonês/japonesa/japoneses/japonesas
+sauteed ; salteado~ ; refogado~
+whole milk ; de leche entera ; de leite integral
+skin ; piel ; pele
+giblets ; menudencias ; miúdos
+corn ; de maíz ; de milho
+baby ; baby ; baby
+shrimp ; de camarón ; de camarão
+zucchini ; de calabacita ; de abobrinha
+sandwich ; sándwich ; sanduíche
+unroasted ; sin tostar ; sem torrar
+vegetarian ; vegetariano~ ; vegetariano~
+winter ; de invierno ; de inverno
+summer ; de verano ; de verão
+cola ; de cola ; de cola
+whole-wheat ; integral~ ; integral~
+beef or pork ; de res o cerdo ; de boi ou porco
+french or vienna ; francés o vienés ; francês ou de viena
+orange ; de naranja ; de laranja
+yogurt based ; a base de yogur ; à base de iogurte
+boneless ; sin hueso ; sem osso
+european ; europeo~ ; europeu/europeia/europeus/europeias
+freshly squeezed ; recién exprimido~ ; espremido~ na hora
+microwave ; para microondas ; de micro-ondas
+evaporated ; evaporado~ ; evaporado~
+rye ; de centeno ; de centeio
+egg ; de huevo ; de ovo
+roast ; asado~ ; assado~
+berry ; de frutos rojos ; de frutas vermelhas
+peach ; de durazno ; de pêssego
+matzo ; matzá ; matzá
+latte ; latte ; latte
+cherry ; de cereza ; de cereja
+brownie ; brownie ; brownie
+coconut ; de coco ; de coco
+saltine ; saladas ; água e sal
+strawberry ; de fresa ; de morango
+cappuccino ; capuchino ; cappuccino
+nonalcoholic ; sin alcohol ; sem álcool
+woven wheat ; de trigo tejido ; de trigo trançado
+lactose free ; sin lactosa ; sem lactose
+oat bran ; de salvado de avena ; de farelo de aveia
+cafe mocha ; café moca ; café mocha
+iced latte ; latte helado ; latte gelado
+chocolate chip ; con chispas de chocolate ; com gotas de chocolate
+hamburger bun ; pan de hamburguesa ; pão de hambúrguer
+sirloin ; solomillo ; contrafilé
+california ; de California ; da Califórnia
+bell ; morrón ; pimentão
+no cheese ; sin queso ; sem queijo
+iced cafe mocha ; café moca helado ; café mocha gelado
+farm raised ; de criadero ; de cativeiro
+seedless ; sin semillas ; sem sementes
+seeded ; con semillas ; com sementes
+low sodium ; bajo~ en sodio ; com pouco sódio
+hot dog bun ; pan de hot dog ; pão de cachorro-quente
+light meat ; carne blanca ; carne branca
+heart ; corazón ; coração
+florida ; de Florida ; da Flórida
+gizzard ; molleja ; moela
+pacific ; del Pacífico ; do Pacífico
+whole-grain ; integral~ ; integral~
+wheat or cracked wheat ; de trigo o trigo partido ; de trigo ou trigo partido
+without skin ; sin piel ; sem pele
+peanut butter filled ; relleno~ de crema de maní ; recheado~ com pasta de amendoim
+enriched ; enriquecido~ ; enriquecido~
+meat only ; solo carne ; só carne
+farmed ; de criadero ; de cativeiro
+soft serve ; suave~ ; de máquina
+banana ; de plátano ; de banana
+other ; otro~ ; outro~
+enhanced ; enriquecido~ ; enriquecido~
+stick ; en barra ; em tablete
+almond ; de almendra ; de amêndoa
+potato ; de papa ; de batata
+alcoholic ; con alcohol ; alcoólico~
+marshmallow ; de malvavisco ; de marshmallow
+pumpernickel ; pumpernickel ; pumpernickel
+cake type ; tipo pastel ; tipo bolo
+steamed or boiled ; al vapor o hervido~ ; no vapor ou cozido~
+ripe ; maduro~ ; maduro~
+wheat bran ; de salvado de trigo ; de farelo de trigo
+sugar wafer ; oblea dulce ; wafer doce
+peanut butter ; de crema de maní ; de pasta de amendoim
+tea ; de té ; de chá
+vanilla sandwich ; sándwich de vainilla ; recheado de baunilha
+chocolate covered ; cubierto~ de chocolate ; coberto~ de chocolate
+low fat milk ; de leche semidescremada ; de leite semidesnatado
+brown and wild ; integral y salvaje ; integral e selvagem
+round ; redondo~ ; redondo~
+lowfat ; bajo~ en grasa ; com pouca gordura
+no sugar added ; sin azúcar añadida ; sem adição de açúcar
+grain ; de grano ; de grão
+pearled ; perlado~ ; perolado~
+grilled without sauce ; a la parrilla sin salsa ; grelhado~ sem molho
+coho ; coho ; coho
+no dressing ; sin aderezo ; sem molho
+pepper type ; tipo pimienta ; tipo pimenta
+common ; común~ ; comum~
+rainbow ; arcoíris ; arco-íris
+thin crust ; masa delgada ; massa fina
+thick crust ; masa gruesa ; massa grossa
+corn tortilla ; tortilla de maíz ; tortilha de milho
+flour tortilla ; tortilla de harina ; tortilha de trigo
+blue ; azul~ ; azul~
+creamy ; cremoso~ ; cremoso~
+uncooked ; sin cocer ; cru/crua/crus/cruas
+crab ; de cangrejo ; de caranguejo
+beluga ; beluga ; beluga
+carcass ; carcasa ; carcaça
+immature seeds ; semillas tiernas ; sementes verdes
+breadfruit seeds ; semillas de fruta de pan ; sementes de fruta-pão
+braised ; estofado~ ; braseado~
+tub ; en tarrina ; em pote
+spinach ; de espinaca ; de espinafre
+halves ; en mitades ; em metades
+o's ; aros ; argolas
+bacon ; de tocino ; de bacon
+savoy ; col rizada ; crespo~
+glazed ; glaseado~ ; glaceado~
+carbonated ; con gas ; com gás
+back ; lomo ; lombo
+tail ; cola ; rabo
+fish ; de pescado ; de peixe
+heavy ; espeso~ ; fresco~
+belly ; panza ; barriga
+cream ; de crema ; de creme
+lemon ; de limón ; de limão
+cuban ; cubano~ ; cubano~
+carrot ; de zanahoria ; de cenoura
+wonton ; wonton ; wonton
+korean ; coreano~ ; coreano~
+barley ; de cebada ; de cevada
+poultry ; de ave ; de aves
+granola ; granola ; granola
+cinnamon ; de canela ; de canela
+espresso ; espresso ; expresso
+shortbread ; de mantequilla ; amanteigado~
+pre-lightened ; ya aclarado~ ; com leite
+glutinous ; glutinoso~ ; glutinoso~
+reconstituted ; reconstituido~ ; reconstituído~
+no rice ; sin arroz ; sem arroz
+all types ; todos los tipos ; todos os tipos
+pig's feet ; patas de cerdo ; pé de porco
+yeast type ; con levadura ; com fermento
+home recipe ; receta casera ; receita caseira
+mature ; maduro~ ; maduro~
+french fries ; papas a la francesa ; batata frita
+vanilla wafer ; galleta de vainilla ; biscoito de baunilha
+hibiscus ; de jamaica ; de hibisco
+overripe ; muy maduro~ ; muito maduro~
+frosted ; escarchado~ ; açucarado~
+souffle ; suflé ; suflê
+kettle ; estilo kettle ; estilo kettle
+chocolate sandwich ; sándwich de chocolate ; recheado de chocolate
+restructured ; reestructurado~ ; reestruturado~
+butterscotch ; de caramelo ; de caramelo
+white and wild ; blanco~ y salvaje ; branco~ e selvagem
+broiled ; asado~ al horno ; gratinado~
+or roasted ; o asado~ ; ou assado~
+chocolate-covered ; cubierto~ de chocolate ; coberto~ de chocolate
+chuck ; espaldilla ; acém
+enoki ; enoki ; enoki
+breaded ; empanizado~ ; empanado~
+challah ; jalá ; chalá
+avocado ; de aguacate ; de abacate
+maitake ; maitake ; maitake
+sorghum ; de sorgo ; de sorgo
+shiitake ; shiitake ; shiitake
+tenderloin ; lomo ; filé-mignon
+portabella ; portobello ; portobello
+half and half ; mitad crema, mitad leche ; meio creme, meio leite
+cafe con leche ; café con leche ; café com leite
+oat ; de avena ; de aveia
+oolong ; oolong ; oolong
+fruit juice drink ; bebida de jugo de frutas ; bebida de suco de frutas
+nonfat milk ; de leche descremada ; de leite desnatado
+no frosting ; sin betún ; sem cobertura
+cheese filled ; relleno~ de queso ; recheado~ com queijo
+serrano ; serrano ; serrano
+cornmeal and molasses ; harina de maíz y melaza ; fubá e melaço
+meat-filled ; relleno~ de carne ; recheado~ com carne
+jalapeno ; jalapeño ; jalapeño
+not reconstituted ; sin reconstituir ; não reconstituído~
+pineapple ; de piña ; de abacaxi
+chocolate covered candy ; dulce cubierto de chocolate ; bala coberta de chocolate
+dark meat ; carne oscura ; carne escura
+powdered ; en polvo ; em pó
+root beer ; root beer ; root beer
+king ; real~ ; real~
+cream soda ; cream soda ; cream soda
+shank ; chamorro ; músculo
+low calorie ; bajo~ en calorías ; com poucas calorias
+indian ; indio~ ; indiano~
+alaska ; de Alaska ; do Alasca
+lower sodium ; con menos sodio ; com menos sódio
+sockeye ; rojo ; vermelho
+striped ; rayado~ ; listrado~
+spanish ; español/española/españoles/españolas ; espanhol/espanhola/espanhóis/espanholas
+chinook ; chinook ; chinook
+veal ; de ternera ; de vitela
+other flavors ; otros sabores ; outros sabores
+sprouted ; germinado~ ; germinado~
+northern ; del norte ; do norte
+stevia ; con stevia ; com estévia
+unheated ; sin calentar ; sem aquecer
+sliced ; rebanado~ ; fatiado~
+prepared ; preparado~ ; preparado~
+grecian ; griego~ ; grego~
+armenian ; armenio~ ; armênio~
+saccharin ; con sacarina ; com sacarina
+extra cheese ; extra queso ; queijo extra
+wild caught ; silvestre~ ; selvagem~
+marble rye and pumpernickel ; centeno marmoleado y pumpernickel ; centeio mesclado e pumpernickel
+no butter added ; sin mantequilla añadida ; sem manteiga
+cinnamon bun ; rol de canela ; rolinho de canela
+solid ; sólido~ ; sólido~
+maple ; de maple ; de bordo
+top loin ; lomo alto ; contrafilé
+sour ; agrio~ ; azedo~
+lean only eaten ; solo la parte magra ; só a parte magra
+inside leg ; pierna interior ; coxão mole
+tip trimmed ; punta recortada ; ponta aparada
+inside strip ; tira interior ; tira interna
+shoulder ; paleta ; paleta
+channel ; de canal ; de canal
+outside strip ; tira exterior ; tira externa
+without salt ; sin sal ; sem sal
+scallop ; de callo de hacha ; de vieira
+choice ; choice ; choice
+total edible ; parte comestible ; parte comestível
+fully cooked ; totalmente cocido~ ; totalmente cozido~
+skinless ; sin piel ; sem pele
+drained ; escurrido~ ; escorrido~
+refrigerated ; refrigerado~ ; refrigerado~
+lettuce ; de lechuga ; de alface
+fresh-refrigerated ; fresco~ refrigerado~ ; fresco~ refrigerado~
+long grain ; grano largo ; agulhinha
+hard-boiled ; cocido~ ; cozido~
+fried ; frito~ ; frito~
+scrambled ; revuelto~ ; mexido~
+poached ; pochado~ ; pochê
+omelet ; en omelet ; omelete
+herbal ; de hierbas ; de ervas
+peel eaten ; con cáscara ; com casca
+meat and skin ; carne y piel ; carne e pele
+and vegetables ; y verduras ; e legumes
+tempura ; tempura ; tempurá
+farmer's ; de granja ; de fazenda
+part skim ; semidescremado~ ; semidesnatado~
+k's ; k ; k
+asian ; asiático~ ; asiático~
+salad ; ensalada ; salada
+plain puffs ; inflado natural ; inflado natural
+boston ; Boston ; Boston
+arugula ; arúgula ; rúcula
+pearl ; perla ; pérola
+italian ; italiano~ ; italiano~
+tap ; de la llave ; da torneira
+ears ; mazorcas ; espigas
+neck ; cuello ; pescoço
+cake ; pastel ; bolo
+lamb ; de cordero ; de cordeiro
+bean ; de frijol ; de feijão
+puff ; inflado~ ; inflado~
+milk ; de leche ; de leite
+dill ; con eneldo ; com endro
+mint ; de menta ; de hortelã
+rose ; rosado~ ; rosé
+bread ; pan ; pão
+bones ; huesos ; ossos
+broth ; caldo ; caldo
+pound ; panqué ; bolo inglês
+torte ; torta ; torta
+pecan ; de nuez ; de noz-pecã
+jelly ; de jalea ; de geleia
+water ; agua ; água
+gummy ; de gomita ; de goma
+taffy ; masticable ; puxa-puxa
+tonic ; tónica ; tônica
+malted ; malteado~ ; maltado~
+corned ; en conserva ; enlatado~
+peking ; pekinés ; de Pequim
+pozole ; pozole ; pozole
+bisque ; bisque ; bisque
+lentil ; de lentejas ; de lentilha
+peanut ; de maní ; de amendoim
+garlic ; de ajo ; de alho
+sponge ; esponjoso ; pão de ló
+raisin ; con pasas ; com passas
+animal ; de animalitos ; de bichinhos
+crunch ; crujiente~ ; crocante~
+tomato ; de tomate ; de tomate
+pickle ; de pepinillo ; de picles
+cotton ; de algodón ; de algodão
+whipped ; batido~ ; batido~
+oxtails ; colas de res ; rabada
+brisket ; pecho de res ; peito bovino
+fortune ; de la fortuna ; da sorte
+custard ; de natilla ; de creme
+seafood ; de mariscos ; de frutos do mar
+borscht ; borsch ; borsch
+seaweed ; de algas ; de algas
+caramel ; de caramelo ; de caramelo
+turkish ; turco~ ; turco~
+carnitas ; carnitas ; carnitas
+meatball ; con albóndigas ; com almôndegas
+packaged ; empaquetado~ ; embalado~
+biscotti ; biscotti ; biscotti
+macaroon ; macarrón de coco ; cocada
+meringue ; merengue ; suspiro
+molasses ; de melaza ; de melaço
+pizzelle ; pizzelle ; pizzelle
+rugelach ; rugelach ; rugelach
+tortilla ; tortilla ; tortilha
+gazpacho ; gazpacho ; gaspacho
+licorice ; regaliz ; alcaçuz
+lollipop ; paleta ; pirulito
+shortribs ; costillas cortas ; costela curta
+pepperpot ; pepperpot ; pepperpot
+lebkuchen ; lebkuchen ; lebkuchen
+blueberry ; de arándano ; de mirtilo
+flatbread ; pan plano ; pão sírio
+scalloped ; gratinado~ ; gratinado~
+jalapenos ; jalapeños ; jalapeños
+sprinkles ; chispitas de colores ; granulado
+macchiato ; macchiato ; macchiato
+sparkling ; espumoso~ ; espumante~
+prosciutto ; prosciutto ; presunto cru
+cracklings ; chicharrones ; torresmo
+applesauce ; puré de manzana ; purê de maçã
+ladyfinger ; soletas ; biscoito champanhe
+crispbread ; pan crujiente ; pão crocante
+maraschino ; marrasquino ; marrasquino
+minestrone ; minestrone ; minestrone
+gingersnaps ; de jengibre ; de gengibre
+pfeffernusse ; pfeffernüsse ; pfeffernüsse
+fruit-filled ; relleno~ de fruta ; recheado~ com fruta
+bouillabaisse ; bullabesa ; bouillabaisse
+mulligatawany ; mulligatawny ; mulligatawny
+custard-filled ; relleno~ de crema ; recheado~ com creme
+corn flakes ; hojuelas de maíz ; flocos de milho
+rice crispy ; arroz inflado ; arroz crocante
+bran flakes ; hojuelas de salvado ; flocos de farelo
+dry roasted ; tostado~ sin aceite ; torrado~ sem óleo
+shredded wheat ; trigo rallado ; trigo ralado
+fig bar ; barra de higo ; barra de figo
+cow head ; cabeza de res ; cabeça de boi
+egg drop ; con huevo ; com ovo
+key lime ; de limón ; de limão
+pot roast ; carne asada ; carne de panela
+stew meat ; carne para guisar ; carne para ensopado
+ham hocks ; codillo de cerdo ; joelho de porco
+split pea ; de chícharo ; de ervilha
+egg bread ; pan de huevo ; pão de ovos
+lemon bar ; barra de limón ; barra de limão
+chow mein ; chow mein ; chow mein
+bulb ; bulbo ; bulbo
+neck bones ; huesos de cuello ; ossos do pescoço
+soft shell ; de caparazón blando ; de casca mole
+sour dough ; masa madre ; fermentação natural
+angel food ; ángel ; bolo anjo
+fruit cake ; de frutas ; de frutas
+tres leche ; tres leches ; três leites
+toffee bar ; barra de toffee ; barra de toffee
+corn puffs ; maíz inflado ; milho inflado
+matzo ball ; bola de matzá ; bolinha de matzá
+round ball ; bolita ; bolinha
+grape ; de uva ; de uva
+all flavors ; todos los sabores ; todos os sabores
+hash ; picadillo ; picadinho
+fruit rings ; aros de fruta ; argolas de fruta
+oat bunches ; racimos de avena ; cachos de aveia
+oat squares ; cuadritos de avena ; quadradinhos de aveia
+monk's food ; comida de monje ; comida de monge
+navels ; ombligo ; baía
+banana cream ; crema de plátano ; creme de banana
+sweet potato ; de camote ; de batata-doce
+fruit filled ; relleno~ de fruta ; recheado~ com fruta
+corn squares ; cuadritos de maíz ; quadradinhos de milho
+fruit crispy ; crujiente de fruta ; crocante de fruta
+rice squares ; cuadritos de arroz ; quadradinhos de arroz
+wheat flakes ; hojuelas de trigo ; flocos de trigo
+french onion ; cebolla francesa ; cebola francesa
+fruit snacks ; gomitas de fruta ; balinhas de fruta
+hot buttered ; caliente con mantequilla ; quente com manteiga
+iceberg ; orejona ; americana
+coconut cream ; crema de coco ; creme de coco
+vanilla cream ; crema de vainilla ; creme de baunilha
+wheat squares ; cuadritos de trigo ; quadradinhos de trigo
+popped ; inflado~ ; estourado~
+cassava bread ; pan de yuca ; pão de mandioca
+homemade ; casero~ ; caseiro~
+fruit leather ; rollo de fruta ; rolinho de fruta
+bartlett ; bartlett ; williams
+honeydew ; melón verde ; melão
+indian pudding ; pudín indio ; pudim indiano
+sandwich steak ; filete para sándwich ; bife para sanduíche
+vegetable stew ; guiso de verduras ; ensopado de legumes
+lemon meringue ; merengue de limón ; torta de limão
+cinnamon toast ; pan tostado con canela ; torrada com canela
+chicken noodle ; pollo con fideos ; frango com macarrão
+ruffled ; ondulado~ ; ondulado~
+peanut brittle ; palanqueta de maní ; pé de moleque
+chamomile ; de manzanilla ; de camomila
+higher alcohol ; con más alcohol ; com mais álcool
+dessert ; postre ; sobremesa
+underripe ; poco maduro~ ; verde~
+italian wedding ; boda italiana ; casamento italiano
+ethiopian bread ; pan etíope ; pão etíope
+chocolate wafer ; oblea de chocolate ; wafer de chocolate
+chocolate cream ; crema de chocolate ; creme de chocolate
+pineapple cream ; crema de piña ; creme de abacaxi
+chocolate puffs ; inflado de chocolate ; bolinhas de chocolate
+broccoli cheese ; brócoli con queso ; brócolis com queijo
+cantaloupe ; melón ; melão
+mexican ; mexicano~ ; mexicano~
+bolillo ; bolillo ; pão francês
+fruit-filled bar ; barra rellena de fruta ; barra recheada com fruta
+chocolate filled ; relleno~ de chocolate ; recheado~ com chocolate
+chocolate crispy ; crujiente de chocolate ; crocante de chocolate
+clarified butter ; mantequilla clarificada ; manteiga clarificada
+breakfast biscuit ; galleta de desayuno ; biscoito de café da manhã
+flourless ; sin harina ; sem farinha
+strawberry shortcake ; tarta de fresa ; torta de morango
+batter or dough ; masa ; massa crua
+tapioca ; tapioca ; tapioca
+peel not eaten ; sin cáscara ; sem casca
+szechuan-style ; estilo Sichuan ; estilo Sichuan
+00 ; 00 ; 00
+eel ; anguila ; enguia
+cube ; en cubo ; em cubo
+roma ; saladet ; italiano
+flank ; falda ; fraldinha
+strip ; tira ; tira
+flour ; de harina ; de trigo
+fudge ; fudge ; fudge
+beech ; haya ; faia
+ribeye ; ribeye ; ancho
+t-bone ; T-bone ; T-bone
+salmon ; de salmón ; de salmão
+quinoa ; de quinua ; de quinoa
+nesquik ; Nesquik ; Nesquik
+crimini ; crimini ; cogumelo-paris
+cassava ; de yuca ; de mandioca
+pioppini ; pioppini ; pioppino
+amaranth ; de amaranto ; de amaranto
+chestnut ; de castaña ; de castanha
+non-dairy ; no lácteo~ ; não lácteo~
+buckwheat ; de trigo sarraceno ; de trigo-sarraceno
+sugar-free ; sin azúcar ; sem açúcar
+granulated ; granulado~ ; granulado~
+pork or ham ; de cerdo o jamón ; de porco ou presunto
+neck or ribs ; cuello o costillas ; pescoço ou costelas
+pho ; pho ; pho
+hot and sour ; agripicante ; agridoce picante
+miso or tofu ; miso o tofu ; missô ou tofu
+gouda or edam ; gouda o edam ; gouda ou edam
+port du salut ; port du salut ; port du salut
+paste or pate ; pasta o paté ; pasta ou patê
+rice and nuts ; arroz y nueces ; arroz e castanhas
+pico de gallo ; pico de gallo ; pico de gallo
+bok choy ; bok choy ; acelga chinesa
+fish or shrimp ; pescado o camarón ; peixe ou camarão
+plain or spice ; natural o con especias ; natural ou com especiarias
+nuts and syrup ; nueces y jarabe ; castanhas e calda
+butter or sugar ; mantequilla o azúcar ; manteiga ou açúcar
+cream of tomato ; crema de tomate ; creme de tomate
+short loin ; lomo corto ; lombo curto
+cream of chicken ; crema de pollo ; creme de frango
+boston cream pie ; pastel Boston ; torta Boston
+blue or roquefort ; azul o roquefort ; gorgonzola ou roquefort
+chappatti or roti ; chapati o roti ; chapati ou roti
+cream of mushroom ; crema de champiñones ; creme de cogumelos
+hass ; Hass ; Hass
+grilled or broiled ; a la parrilla o al horno ; grelhado~ ou gratinado~
+chocolate or fudge ; chocolate o fudge ; chocolate ou fudge
+cream of vegetable ; crema de verduras ; creme de legumes
+spelt ; de espelta ; de espelta
+pumpkin seeds ; pepitas de calabaza ; sementes de abóbora
+acorn ; bellota ; bolota
+peanut butter cream ; crema de maní ; creme de amendoim
+romaine ; romana ; romana
+scalloped or pudding ; gratinado o pudín ; gratinado ou pudim
+ataulfo ; ataulfo ; ataulfo
+poblano ; poblano ; poblano
+processed cheese food ; queso procesado ; queijo processado
+meat / poultry-filled ; relleno~ de carne o pollo ; recheado~ com carne ou frango
+tenderloin steak ; filete de lomo ; filé-mignon
+manhattan clam chowder ; sopa de almejas Manhattan ; sopa de vôngoles Manhattan
+upside down ; volteado~ ; invertido~
+without icing ; sin betún ; sem cobertura
+high fiber ; alto~ en fibra ; rico~ em fibras
+peanut butter sandwich ; sándwich de crema de maní ; recheado de pasta de amendoim
+butternut ; butternut ; abóbora-pescoço
+chocolate chip sandwich ; sándwich con chispas de chocolate ; recheado com gotas de chocolate
+butterscotch or caramel ; caramelo ; caramelo
+hoagie ; submarino ; sanduíche submarino
+submarine ; submarino ; sanduíche submarino
+spinach-filled ; relleno~ de espinaca ; recheado~ com espinafre
+sugar or plain ; azucarado o natural ; com açúcar ou natural
+raisin sandwich ; sándwich de pasas ; recheado de passas
+cream-filled ; relleno~ de crema ; recheado~ com creme
+whole wheat thin crust ; masa delgada integral ; massa fina integral
+whole wheat thick crust ; masa gruesa integral ; massa grossa integral
+confectioner's ; glas ; de confeiteiro
+no bun ; sin pan ; sem pão
+on bun ; en pan ; no pão
+dry curd ; requesón seco ; coalhada seca
+eye ; ojo ; lagarto
+fan ; abanico ; leque
+chum ; keta ; keta
+kelp ; kelp ; kelp
+root ; raíz ; raiz
+agar ; agar ; ágar
+pink ; rosado~ ; rosa
+dry grated ; seco~ rallado~ ; seco~ ralado~
+no topping ; sin cobertura ; sem cobertura
+fry shaped ; en forma de papa frita ; em formato de batata frita
+acai blend ; mezcla de açaí ; mix de açaí
+sitka ; sitka ; sitka
+snail ; caracol ; caracol
+mamey ; mamey ; mamey
+morel ; morilla ; morchella
+laver ; nori ; nori
+swiss ; suizo~ ; suíço~
+welsh ; galés/galesa/galeses/galesas ; galês/galesa/galeses/galesas
+ocean ; de mar ; do mar
+lower sugar ; con menos azúcar ; com menos açúcar
+candy shell ; con cubierta de caramelo ; com cobertura de açúcar
+lion's mane ; melena de león ; juba-de-leão
+king oyster ; seta de cardo ; cogumelo-rei
+pitted ; sin hueso ; sem caroço
+garden ; de huerto ; de horta
+tongue ; lengua ; língua
+casaba ; casaba ; casaba
+stalks ; tallos ; talos
+native ; nativo~ ; nativo~
+wakame ; wakame ; wakame
+cream cheese ; queso crema ; cream cheese
+german style ; estilo alemán ; estilo alemão
+cream filled ; relleno~ de crema ; recheado~ com creme
+white button ; champiñón blanco ; champignon branco
+whole animal ; animal entero ; animal inteiro
+potherb ; hierba de olla ; erva de panela
+napa ; napa ; acelga chinesa
+garland ; corona ; coroa
+witloof ; witloof ; witloof
+feet ; patas ; pés
+walleye ; lucioperca ; lucioperca
+sweet flavors ; sabores dulces ; sabores doces
+cookie filled ; relleno~ de galleta ; recheado~ com biscoito
+nougat filled ; relleno~ de turrón ; recheado~ com nougat
+defatted ; desgrasado~ ; desengordurado~
+full-fat ; entero~ ; integral~
+oriental ; oriental~ ; oriental~
+tahitian ; tahitiano~ ; taitiano~
+valencia ; valencia ; valência
+virginia ; Virginia ; Virgínia
+american ; americano~ ; americano~
+graham cracker ; galleta Graham ; biscoito Graham
+caramel filled ; relleno~ de caramelo ; recheado~ com caramelo
+coconut filled ; relleno~ de coco ; recheado~ com coco
+semolina ; de sémola ; de semolina
+fine ; fino~ ; fino~
+halavah ; halva ; halva
+dishcloth ; esponja vegetal ; bucha
+irishmoss ; musgo irlandés ; musgo-irlandês
+hungarian ; húngaro~ ; húngaro~
+spirulina ; espirulina ; espirulina
+greenland ; de Groenlandia ; da Groenlândia
+muscadine ; muscadina ; muscadínia
+pressurized can ; en lata presurizada ; em lata pressurizada
+butterhead ; mantequilla ; manteiga
+freshwater ; de agua dulce ; de água doce
+chanterelle ; rebozuelo ; cantarelo
+khorasan ; kamut ; kamut
+rum ball ; bolita de ron ; bolinha de rum
+no bake ; sin hornear ; sem forno
+sucralose ; con sucralosa ; com sucralose
+aspartame ; con aspartame ; com aspartame
+edible-podded ; de vaina comestible ; de vagem comestível
+cos or romaine ; romana ; romana
+white-flowered ; de flor blanca ; de flor branca
+dinner ; para la cena ; de jantar
+sopa de fideo aguada ; sopa de fideo aguada ; sopa de macarrão
+electrolyte solution ; solución de electrolitos ; solução de eletrólitos
+dark red ; rojo oscuro ; vermelho-escuro
+egg and cheese filled ; relleno~ de huevo y queso ; recheado~ com ovo e queijo
+salsa ; salsa ; molho
+ready-to-serve ; listo~ para servir ; pronto~ para servir
+steel cut ; cortado~ ; em grãos cortados
+top sirloin steak ; bistec de sirloin ; bife de alcatra
+smoked or cured ; ahumado~ o curado~ ; defumado~ ou curado~
+yellow or green ; amarillo~ o verde ; amarelo~ ou verde
+gold ; dorado~ ; dourado~
+flavors other than fruit ; sabores que no son de fruta ; sabores sem fruta
+new england clam chowder ; sopa de almejas Nueva Inglaterra ; sopa de vôngoles Nova Inglaterra
+rind only ; solo la cáscara ; só a casca
+american and swiss blends ; mezcla americano y suizo ; mistura de americano e suíço
+powdered sugar ; azúcar glas ; açúcar de confeiteiro
+granulated or lump ; granulado~ o en terrón ; granulado~ ou em cubos
+non chocolate ; sin chocolate ; sem chocolate
+russet ; russet ; russet
+tommy atkins ; tommy atkins ; tommy atkins
+chocolate icing ; betún de chocolate ; cobertura de chocolate
+ramen noodles ; fideos ramen ; macarrão lámen
+water added ; con agua añadida ; com água adicionada
+hazelnuts or filberts ; avellanas ; avelãs
+air-popped ; inflado~ con aire ; feito~ na pipoqueira
+chocolate and vanilla sandwich ; sándwich de chocolate y vainilla ; recheado de chocolate e baunilha
+gluten-free thin crust ; masa delgada sin gluten ; massa fina sem glúten
+extra filling ; extra relleno ; recheio extra
+gluten-free thick crust ; masa gruesa sin gluten ; massa grossa sem glúten
+stew type ; tipo guiso ; tipo ensopado
+marshmallow pie ; pay de malvavisco ; torta de marshmallow
+breakfast sausage ; salchicha de desayuno ; linguiça de café da manhã
+pre-cooked ; precocido~ ; pré-cozido~
+buttered ; con mantequilla ; com manteiga
+blend of regular and decaffeinated ; mezcla de normal y descafeinado ; mistura de comum e descafeinado
+eggs ; huevos ; ovos
+cane ; de caña ; de cana
+malt ; de malta ; de malte
+palm ; de palma ; de palma
+meal ; harina ; farinha
+spice ; especiado~ ; com especiarias
+moose ; de alce ; de alce
+durum ; durum ; grano duro
+table ; de mesa ; de mesa
+cider ; de sidra ; de sidra
+goose ; de ganso ; de ganso
+marble ; marmoleado~ ; mesclado~
+grated ; rallado~ ; ralado~
+puffed ; inflado~ ; inflado~
+walrus ; de morsa ; de morsa
+beaked ; picudo~ ; bicudo~
+hulled ; descascarado~ ; descascado~
+kimchi ; kimchi ; kimchi
+walnut ; de nuez ; de nozes
+canola ; de canola ; de canola
+french ; francés/francesa/franceses/francesas ; francês/francesa/franceses/francesas
+minced ; picado~ ; picado~
+medjool ; medjool ; medjool
+saffron ; azafrán ; açafrão
+paprika ; pimentón ; páprica
+teaseed ; de semilla de té ; de semente de chá
+babassu ; de babasú ; de babaçu
+sheanut ; de karité ; de karité
+mustard ; de mostaza ; de mostarda
+flaxseed ; de linaza ; de linhaça
+tamarind ; de tamarindo ; de tamarindo
+blanched ; blanqueado~ ; branqueado~
+cardamom ; cardamomo ; cardamomo
+hazelnut ; de avellana ; de avelã
+balsamic ; balsámico~ ; balsâmico~
+barbecue ; barbecue ; barbecue
+grenadine ; granadina ; groselha
+turbinado ; mascabado ; mascavo
+grapeseed ; de semilla de uva ; de semente de uva
+poppyseed ; de amapola ; de papoula
+distilled ; destilado~ ; destilado~
+jellybeans ; gomitas ; jujubas
+dehydrated ; deshidratado~ ; desidratado~
+tomatoseed ; de semilla de tomate ; de semente de tomate
+gingerbread ; de jengibre ; de gengibre
+whole-groat ; en grano entero ; em grão inteiro
+horseradish ; con rábano picante ; com raiz-forte
+meat-caribou ; carne de caribú ; carne de caribu
+red leaf ; hoja roja ; folha roxa
+home-prepared ; casero~ ; caseiro~
+on white bread ; en pan blanco ; no pão branco
+on wheat bread ; en pan integral ; no pão integral
+full fat ; entero~ ; integral~
+red anjou ; anjou roja ; anjou vermelha
+skin only ; solo piel ; só pele
+worcestershire ; inglesa ; inglês
+full rump ; cadera entera ; alcatra inteira
+used in cooking ; para cocinar ; para cozinhar
+center cut ; corte central ; corte central
+leafy tips ; puntas de hoja ; pontas das folhas
+green leaf ; hoja verde ; folha verde
+bush ; de mata ; de moita
+cinnamon-raisin ; canela y pasas ; canela e passas
+fan fillet ; filete abanico ; filé leque
+meat and poultry ; carne y pollo ; carne e frango
+lotus seeds ; semillas de loto ; sementes de lótus
+polar ; polar~ ; polar~
+bone marrow ; tuétano ; tutano
+skim milk ; de leche descremada ; de leite desnatado
+queen ; reina ; rainha
+inside drum ; muslo interior ; coxa interna
+flat fillet ; filete plano ; filé plano
+outside leg ; pierna exterior ; coxão duro
+swiss cheese base ; base de queso suizo ; base de queijo suíço
+no filling ; sin relleno ; sem recheio
+cool ranch flavor ; sabor ranch ; sabor ranch
+without peel ; sin cáscara ; sem casca
+pork skins ; chicharrones ; torresmo
+young leaves ; hojas tiernas ; folhas novas
+white icicle ; carámbano blanco ; rabanete branco
+outside drum ; muslo exterior ; coxa externa
+mussel ; de mejillón ; de mexilhão
+pumpkin seed ; de pepita de calabaza ; de semente de abóbora
+monk fruit ; con fruta del monje ; com monk fruit
+bearded ; barbudo~ ; barbudo~
+horned ; cornudo~ ; com chifres
+flesh ; pulpa ; polpa
+all varieties ; todas las variedades ; todas as variedades
+separable fat ; grasa separable ; gordura separável
+wafers ; obleas ; wafers
+bagel chips ; chips de bagel ; chips de bagel
+arm ; brazo ; braço
+american type ; tipo americano ; tipo americano
+melba toast ; pan melba ; torrada melba
+aged mexican cheese ; queso mexicano añejo ; queijo mexicano curado
+nacho cheese flavor ; sabor queso nacho ; sabor queijo nacho
+casserole or mashed ; gratinado o en puré ; gratinado ou em purê
+sunflower seed ; de semilla de girasol ; de semente de girassol
+backfat ; tocino de lomo ; toucinho do lombo
+stored ; almacenado~ ; armazenado~
+queso fresco ; queso fresco ; queijo fresco
+bluefin ; de aleta azul ; de barbatana azul
+european black ; negro europeo ; preto europeu
+sopa or caldo de res ; sopa o caldo de res ; sopa ou caldo de carne
+crumbled ; desmoronado~ ; esfarelado~
+backribs ; costillas de lomo ; costela do lombo
+hubbard ; hubbard ; hubbard
+flipper ; aleta ; nadadeira
+flower clusters ; racimos de flores ; cachos de flores
+select ; select ; select
+dungeness ; dungeness ; dungeness
+home prepared ; casero~ ; caseiro~
+octopus ; de pulpo ; de polvo
+capons ; capones ; capões
+skipjack ; bonito ; bonito
+spareribs ; costillas ; costelinha
+saltines ; galletas saladas ; biscoito água e sal
+low salt ; bajo~ en sal ; com pouco sal
+stewing ; para guisar ; para ensopado
+yellowfin ; de aleta amarilla ; de barbatana amarela
+sopa or caldo de pollo ; sopa o caldo de pollo ; sopa ou caldo de galinha
+soba ; soba ; soba
+spaghetti ; espagueti ; espaguete
+soybean ; de soya ; de soja
+roasting ; para asar ; para assar
+lobster ; de langosta ; de lagosta
+or half and half ; o mitad crema, mitad leche ; ou meio creme, meio leite
+lactose reduced ; reducido~ en lactosa ; com pouca lactose
+somen ; somen ; somen
+unpeeled ; con cáscara ; com casca
+whelk ; caracol de mar ; búzio
+unspecified ; sin especificar ; não especificado~
+italian flatbread ; pan plano italiano ; pão chato italiano
+buttermilk ; de suero de leche ; de leitelho
+fluid ; líquido~ ; líquido~
+domesticated ; doméstico~ ; doméstico~
+without peanuts ; sin maní ; sem amendoim
+gluten-free ; sin gluten ; sem glúten
+beef or calves ; de res o ternera ; de boi ou vitela
+and onions ; y cebolla ; e cebola
+traditional varieties ; variedades tradicionales ; variedades tradicionais
+valencias ; valencia ; valência
+ripe and slightly ripe ; maduro~ y semimaduro~ ; maduro~ e meio maduro~
+cottonseed kernels ; semillas de algodón ; sementes de algodão
+standard snack-type ; tipo botana ; tipo petisco
+movie theater ; de cine ; de cinema
+pastry ; repostería ; confeitaria
+unbleached ; sin blanquear ; não branqueado~
+dumpling or pot sticker ; dumpling o empanadilla ; guioza
+tomato sandwich on white ; sándwich de tomate en pan blanco ; sanduíche de tomate no pão branco
+tomato sandwich on wheat ; sándwich de tomate en pan integral ; sanduíche de tomate no pão integral
+breakfast links ; salchichas de desayuno ; linguicinhas de café da manhã
+mild ; suave~ ; suave~
+rolled ; en hojuelas ; em flocos
+old fashioned ; tradicional~ ; tradicional~
+cheese and spinach-filled ; relleno~ de queso y espinaca ; recheado~ com queijo e espinafre
+protein-fortified ; fortificado~ con proteína ; enriquecido~ com proteína
+cheese- and spinach-filled ; relleno~ de queso y espinaca ; recheado~ com queijo e espinafre
+sandwich-type ; tipo sándwich ; tipo sanduíche
+not chocolate or vanilla ; ni chocolate ni vainilla ; nem chocolate nem baunilha
+no butter ; sin mantequilla ; sem manteiga
+light and dark meat ; carne blanca y oscura ; carne branca e escura
+100% juice ; jugo 100% ; suco 100%
+with skin ; con piel ; com pele
+salted ; salado~ ; salgado~
+smooth ; cremoso~ ; cremoso~
+Atlantic ; del Atlántico ; do Atlântico
+ginger ale ; ginger ale ; ginger ale
