@@ -33,6 +33,18 @@ test keeps them the same length and order as the English.
 - **Portion labels** are stored in English ("large egg") and translated on screen from
   `portionWords.ts` per language ("huevo grande"). A label it doesn't know stays in English.
 
+## Server text
+
+- **Auth emails** come from the `send-auth-email` hook in the sibling `supabase-auth-emails`
+  repository, which writes Tern's in English, Spanish or Portuguese. Tern adds `lang=` to every
+  email link beside `app=tern` (`emailLinkParams`) and saves `lang` on a new account.
+- **Server errors** are English, so they never reach the screen. `serverErrorMessage` maps the
+  known ones (Supabase Auth's error codes, an unreachable server) to `auth.serverError`, and
+  anything else shows the screen's own translated fallback. A new form that shows a server
+  error goes through `useSubmit` or `serverErrorMessage`, never `error.message`.
+- The `plus` and `report-email` functions' replies never reach a person: the app only checks
+  whether `plus` answered, and report emails go to Tern's own inbox.
+
 ## Glossary
 
 | English             | Spanish                       | Portuguese                        |
@@ -50,7 +62,5 @@ Translations avoid gendered words about the person, and never judge food, weight
 
 - **A native speaker reads both languages** in the app, especially food, weight and consent.
 - **Check on phones:** longer words on small screens, and plurals.
-- **Server text:** auth emails (`supabase-auth-emails`, add `lang=` to the redirect as `app=tern`
-  already is) and server error messages are English.
 - **Outside the app:** store listings, and the privacy and support pages (the privacy policy needs a
   careful translation).

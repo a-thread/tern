@@ -9,7 +9,8 @@ import React, {
 import * as Linking from 'expo-linking';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '@shared/backend/supabase';
-import { parseAuthLink } from './authUrl';
+import { Language } from '@shared/i18n/i18n';
+import { emailLinkParams, parseAuthLink } from './authUrl';
 
 type AuthContextValue = {
   /** True while the stored session is being restored on launch. */
@@ -74,8 +75,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => sub.remove();
   }, []);
 
-  // `app=tern` tells the shared send-auth-email hook to send Tern's emails, in Expo Go too.
-  const redirectTo = Linking.createURL('/', { queryParams: { app: 'tern' } });
+  const redirectTo = Linking.createURL('/', {
+    queryParams: emailLinkParams(Language.current),
+  });
 
   const openSignIn = useCallback((options?: { toSignUp?: boolean }) => {
     setStartOnSignUp(Boolean(options?.toSignUp));
@@ -105,7 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // write) until the email is confirmed.
         options: {
           emailRedirectTo: redirectTo,
-          data: { first_name: firstName, app: 'tern' },
+          data: { first_name: firstName, app: 'tern', lang: Language.current },
         },
       });
       if (error) throw error;
