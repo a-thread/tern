@@ -27,8 +27,8 @@ footer, so a change to one goes in all of them (and in the Purlieus home and 404
 - `index.html` — Tern's page: who it's for, features, store links
 - `privacy/` — the privacy policy, with Spanish and Portuguese in `privacy/es/` and `privacy/pt/`
 - `support/` — support (the App Store's Support URL), with `support/es/` and `support/pt/`
-- `delete-account/` — how to delete an account, which Google Play requires (Apple wants it in the app, which it is)
-- `delete-data/` — how to delete your data
+- `delete-account/` — how to delete an account, which Google Play requires (Apple wants it in the app, which it is), with `es/` and `pt/`
+- `delete-data/` — how to delete your data, with `es/` and `pt/`
 - `delete-account.html`, `delete-data.html` — redirects from the old addresses
 - `test.html` — how to join the closed test (Android) and TestFlight (iPhone), linked from social posts; its images are in `assets/testers/`
 
