@@ -92,7 +92,16 @@ export const journey: Messages<typeof en> = {
     sky: 'Céu',
     lime: 'Lima',
     steel: 'Aço',
-    tern: 'Trinta-réis {{look}}',
+    terns: {
+      white: 'Trinta-réis branco',
+      mint: 'Trinta-réis menta',
+      gold: 'Trinta-réis dourado',
+      salmon: 'Trinta-réis salmão',
+      lavender: 'Trinta-réis lavanda',
+      sky: 'Trinta-réis céu',
+      lime: 'Trinta-réis lima',
+      steel: 'Trinta-réis aço',
+    },
   },
   journeyTips: {
     seeTheWholeRoute: 'Veja a rota inteira.',
@@ -501,8 +510,10 @@ export const journey: Messages<typeof en> = {
       'Você ganha pontos de rota por marcar presença: registrar, se movimentar, descansar e alcançar suas metas.',
     aDayCountsOnce:
       'Um dia conta quando você ganha pelo menos um ponto de rota nele.',
-    yourDayStreakCan:
-      'Sua sequência de {{streak}} dias pode ser maior que isso. Ela conta cada dia em que o celular registrou que você alcançou sua meta, incluindo dias antes do Tern e dias em que você não abriu o app.',
+    yourDayStreakCan_one:
+      'Sua sequência de {{count}} dia pode ser maior que isso. Ela conta cada dia em que o celular registrou que você alcançou sua meta, incluindo dias antes do Tern e dias em que você não abriu o app.',
+    yourDayStreakCan_other:
+      'Sua sequência de {{count}} dias pode ser maior que isso. Ela conta cada dia em que o celular registrou que você alcançou sua meta, incluindo dias antes do Tern e dias em que você não abriu o app.',
     soFar: 'Até aqui',
     last7Days: 'Últimos 7 dias',
     bestDay: 'Melhor dia · {{shortDate}}',

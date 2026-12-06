@@ -261,18 +261,26 @@ export const domain: Messages<typeof en> = {
       'Llegar a tu meta de pasos o de movimiento mantiene tu racha.',
     aStreakFreezeHas: ' Si no, un protector de racha te cubre.',
     todaySoFar: 'Así va tu día',
-    youreDaysIn: 'Llevas {{n}} días. {{keep}}{{freezeLine}}',
+    youreDaysIn_one: 'Llevas {{count}} día. {{keep}}{{freezeLine}}',
+    youreDaysIn_other: 'Llevas {{count}} días. {{keep}}{{freezeLine}}',
     yourStreak: 'Tu racha',
-    daysAndCounting: 'Ya van {{n}} días. {{keep}}{{freezeLine}}',
+    daysAndCounting_one: 'Ya va {{count}} día. {{keep}}{{freezeLine}}',
+    daysAndCounting_other: 'Ya van {{count}} días. {{keep}}{{freezeLine}}',
     thisEvening: 'Esta noche',
-    yourDayStreakIs:
-      'Tu racha de {{n}} días está esperando la meta de hoy.{{freezeLine}}',
+    yourDayStreakIs_one:
+      'Tu racha de {{count}} día está esperando la meta de hoy.{{freezeLine}}',
+    yourDayStreakIs_other:
+      'Tu racha de {{count}} días está esperando la meta de hoy.{{freezeLine}}',
     freezeUsed: 'Protector usado',
-    aStreakFreezeCovered:
-      'Un protector de racha cubrió el día de ayer, así que tu racha de {{n}} días sigue en pie.',
+    aStreakFreezeCovered_one:
+      'Un protector de racha cubrió el día de ayer, así que tu racha de {{count}} día sigue en pie.',
+    aStreakFreezeCovered_other:
+      'Un protector de racha cubrió el día de ayer, así que tu racha de {{count}} días sigue en pie.',
     streakProtected: 'Racha protegida',
-    yesterdayWasCoveredBy:
-      'Un protector cubrió el día de ayer y tus {{n}} días siguen en pie.',
+    yesterdayWasCoveredBy_one:
+      'Un protector cubrió el día de ayer y tu racha de {{count}} día sigue en pie.',
+    yesterdayWasCoveredBy_other:
+      'Un protector cubrió el día de ayer y tus {{count}} días siguen en pie.',
   },
   ternExport: {
     thisFileIsntA: 'Este archivo no es una exportación de Tern.',

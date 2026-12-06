@@ -263,18 +263,28 @@ export const domain: Messages<typeof en> = {
       'Chegar à meta de passos ou de movimento mantém a sequência.',
     aStreakFreezeHas: ' Se não der, um protetor de sequência segura as pontas.',
     todaySoFar: 'Hoje até agora',
-    youreDaysIn: 'Já são {{n}} dias. {{keep}}{{freezeLine}}',
+    youreDaysIn_one: 'Já é {{count}} dia. {{keep}}{{freezeLine}}',
+    youreDaysIn_other: 'Já são {{count}} dias. {{keep}}{{freezeLine}}',
     yourStreak: 'Sua sequência',
-    daysAndCounting: '{{n}} dias seguidos até agora. {{keep}}{{freezeLine}}',
+    daysAndCounting_one:
+      '{{count}} dia seguido até agora. {{keep}}{{freezeLine}}',
+    daysAndCounting_other:
+      '{{count}} dias seguidos até agora. {{keep}}{{freezeLine}}',
     thisEvening: 'Esta noite',
-    yourDayStreakIs:
-      'Sua sequência de {{n}} dias está esperando a meta de hoje.{{freezeLine}}',
+    yourDayStreakIs_one:
+      'Sua sequência de {{count}} dia está esperando a meta de hoje.{{freezeLine}}',
+    yourDayStreakIs_other:
+      'Sua sequência de {{count}} dias está esperando a meta de hoje.{{freezeLine}}',
     freezeUsed: 'Protetor usado',
-    aStreakFreezeCovered:
-      'Ontem um protetor entrou em ação, e sua sequência de {{n}} dias continua de pé.',
+    aStreakFreezeCovered_one:
+      'Ontem um protetor entrou em ação, e sua sequência de {{count}} dia continua de pé.',
+    aStreakFreezeCovered_other:
+      'Ontem um protetor entrou em ação, e sua sequência de {{count}} dias continua de pé.',
     streakProtected: 'Sequência protegida',
-    yesterdayWasCoveredBy:
-      'Um protetor cobriu ontem, e seus {{n}} dias continuam valendo.',
+    yesterdayWasCoveredBy_one:
+      'Um protetor cobriu ontem, e sua sequência de {{count}} dia continua valendo.',
+    yesterdayWasCoveredBy_other:
+      'Um protetor cobriu ontem, e seus {{count}} dias continuam valendo.',
   },
   ternExport: {
     thisFileIsntA: 'Este arquivo não é uma exportação do Tern.',

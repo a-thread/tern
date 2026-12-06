@@ -93,7 +93,16 @@ export const journey: Messages<typeof en> = {
     sky: 'Cielo',
     lime: 'Lima',
     steel: 'Acero',
-    tern: 'Charrán {{look}}',
+    terns: {
+      white: 'Charrán blanco',
+      mint: 'Charrán menta',
+      gold: 'Charrán dorado',
+      salmon: 'Charrán salmón',
+      lavender: 'Charrán lavanda',
+      sky: 'Charrán cielo',
+      lime: 'Charrán lima',
+      steel: 'Charrán acero',
+    },
   },
   journeyTips: {
     seeTheWholeRoute: 'Mira toda la ruta.',
@@ -501,8 +510,10 @@ export const journey: Messages<typeof en> = {
     youEarnWaypointsFor:
       'Ganas puntos de ruta por estar presente: registrar, moverte, descansar y alcanzar tus metas.',
     aDayCountsOnce: 'Un día cuenta en cuanto ganas al menos un punto de ruta.',
-    yourDayStreakCan:
-      'Tu racha de {{streak}} días puede ser más larga. Cuenta cada día en que tu teléfono registró que alcanzaste tu meta, incluso los de antes de Tern y los días en que no abriste la app.',
+    yourDayStreakCan_one:
+      'Tu racha de {{count}} día puede ser más larga. Cuenta cada día en que tu teléfono registró que alcanzaste tu meta, incluso los de antes de Tern y los días en que no abriste la app.',
+    yourDayStreakCan_other:
+      'Tu racha de {{count}} días puede ser más larga. Cuenta cada día en que tu teléfono registró que alcanzaste tu meta, incluso los de antes de Tern y los días en que no abriste la app.',
     soFar: 'Hasta ahora',
     last7Days: 'Últimos 7 días',
     bestDay: 'Mejor día · {{shortDate}}',

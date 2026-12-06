@@ -11,7 +11,7 @@ export const logWeight: Messages<typeof en> = {
     dayToDayChanges:
       'As mudanças de um dia para o outro são quase todas água. Por isso o Tern mostra uma tendência suavizada.',
     skipWeighingIn: 'Pular a pesagem de {{dayWord}}',
-    skip: 'Pular {{dayWord}}',
+    skip: '{{dayWord}} sem pesagem',
     thisWeek: 'Esta semana',
     n7DayAverage: 'Média de 7 dias',
     details: 'Detalhes',
