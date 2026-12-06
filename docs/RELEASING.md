@@ -104,6 +104,19 @@ The version comes from the tag, through `APP_VERSION` in [app.config.ts](../app.
 What stays with you: promoting a build from internal testing to production in the Play Console,
 after trying it on a phone.
 
+## Store listings
+
+A merge that changes [store-listing.md](store-listing.md) sends it to both stores
+([store-listing.yml](../.github/workflows/store-listing.yml)); Actions > Store listing reruns it. A
+test fails CI if a field is missing or over its limit.
+
+- **Play:** the service account needs the store presence permission (Manage account > Users and
+  permissions).
+- **App Store:** name and subtitle change only while the app info isn't in review; the description
+  and keywords go on the version being prepared, so create it first.
+
+Screenshots, App Privacy and Data safety stay manual.
+
 ## Looking up a stack position
 
 Each release keeps its source maps on the GitHub release, encrypted with `SOURCE_MAP_KEY` (keep
