@@ -63,7 +63,7 @@ export const shared: Messages<typeof en> = {
     aboutYourMacroTargets: 'Sobre suas metas de macros',
     min: ' (mín.)',
     theBarsShowEach:
-      'Cada barra é a parte de um grupo na comida do dia, pela energia (ou pelas porções). Não há meta.',
+      'Cada barra é a parte de um grupo na comida do dia, pela energia (ou pelas porções). Não há meta. Os níveis vêm do Open Food Facts, e dá para mudar o de qualquer alimento.',
   },
   loadingBird: {
     loading: 'Carregando',

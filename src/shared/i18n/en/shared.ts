@@ -59,7 +59,7 @@ export const shared = {
     aboutYourMacroTargets: 'About your macro targets',
     min: ' (min)',
     theBarsShowEach:
-      "Each bar is a group's share of the day's food, by energy (or servings). There's no target.",
+      "Each bar is a group's share of the day's food, by energy (or servings). There's no target. Levels come from Open Food Facts, and you can change one on any food.",
   },
   loadingBird: {
     loading: 'Loading',

@@ -9,7 +9,7 @@ export const food = {
     aboutProcessingLevels: 'About processing levels',
     foodType: 'Food type',
     aSuggestedTypeComes:
-      'Suggested from Open Food Facts or the kind of food. Your choice is remembered.',
+      'Suggested from Open Food Facts or the kind of food. Your choice always wins and is remembered for this food.',
   },
   itemRow: {
     add: 'Add {{name}}',
