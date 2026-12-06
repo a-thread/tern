@@ -111,4 +111,24 @@ export const auth = {
     passwordsDoNotMatch: 'Passwords do not match',
     updatePassword: 'Update password',
   },
+  /** Tern's words for the server's errors, which are English only. */
+  serverError: {
+    invalidCredentials: 'Incorrect email or password',
+    emailNotConfirmed:
+      'Confirm your email first. The link is in the email we sent you.',
+    accountExists:
+      'There’s already an account with this email. Try signing in.',
+    weakPassword: 'Choose a stronger password, one that’s harder to guess.',
+    samePassword: 'Choose a password different from your current one.',
+    emailRejected: 'This email address can’t be used. Check it and try again.',
+    tooManyTries: 'Too many tries. Please wait a few minutes and try again.',
+    signUpClosed:
+      'New accounts can’t be made right now. Please try again later.',
+    linkExpired:
+      'This link has expired or was already used. Ask for a new one and try again.',
+    emailNotSent: 'The email couldn’t be sent. Please try again later.',
+    accountBlocked: 'This account can’t sign in right now.',
+    noConnection:
+      'Couldn’t reach Tern’s server. Check your connection and try again.',
+  },
 } as const;

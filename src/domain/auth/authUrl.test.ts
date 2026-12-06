@@ -1,4 +1,5 @@
-import { parseAuthLink } from './authUrl';
+import { emailLinkParams, parseAuthLink } from './authUrl';
+import { Lang } from '@shared/i18n/i18n';
 
 describe('parseAuthLink', () => {
   it('reads tokens and type from the fragment', () => {
@@ -18,5 +19,13 @@ describe('parseAuthLink', () => {
   it('ignores URLs without both tokens', () => {
     expect(parseAuthLink('tern://home')).toBeNull();
     expect(parseAuthLink('tern://#access_token=a')).toBeNull();
+  });
+});
+
+describe('emailLinkParams', () => {
+  it('names Tern and the language for the email hook', () => {
+    expect(emailLinkParams(Lang.Es)).toEqual({ app: 'tern', lang: 'es' });
+    expect(emailLinkParams(Lang.Pt)).toEqual({ app: 'tern', lang: 'pt' });
+    expect(emailLinkParams(Lang.En)).toEqual({ app: 'tern', lang: 'en' });
   });
 });

@@ -121,4 +121,22 @@ export const auth: Messages<typeof en> = {
     passwordsDoNotMatch: 'As senhas não coincidem',
     updatePassword: 'Atualizar senha',
   },
+  serverError: {
+    invalidCredentials: 'E-mail ou senha incorretos',
+    emailNotConfirmed:
+      'Primeiro confirme seu e-mail. O link está no e-mail que enviamos.',
+    accountExists: 'Já existe uma conta com este e-mail. Tente entrar.',
+    weakPassword: 'Escolha uma senha mais forte, mais difícil de adivinhar.',
+    samePassword: 'Escolha uma senha diferente da atual.',
+    emailRejected: 'Este e-mail não pode ser usado. Confira e tente de novo.',
+    tooManyTries: 'Muitas tentativas. Espere alguns minutos e tente de novo.',
+    signUpClosed:
+      'Não é possível criar contas novas agora. Tente de novo mais tarde.',
+    linkExpired:
+      'Este link expirou ou já foi usado. Peça um novo e tente de novo.',
+    emailNotSent: 'Não foi possível enviar o e-mail. Tente de novo mais tarde.',
+    accountBlocked: 'Esta conta não pode entrar agora.',
+    noConnection:
+      'Não foi possível conectar ao servidor do Tern. Confira sua conexão e tente de novo.',
+  },
 };
