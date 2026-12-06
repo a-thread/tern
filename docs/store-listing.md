@@ -1,6 +1,6 @@
 # Store listing
 
-The store copy, kept here so it changes when the app does. Paste into the Play Console and App Store Connect; the headings below match their fields. Each paragraph and bullet is one line, so it pastes without stray line breaks.
+The store copy, kept here so it changes when the app does. A merge to `main` that changes this file sends it to Google Play and App Store Connect ([store-listing.yml](../.github/workflows/store-listing.yml)); the headings below match the consoles' fields. Each paragraph and bullet is one line, so it pastes without stray line breaks. A field whose text is in italics, like _Leave blank for now._, is a note and is never sent.
 
 # Google Play
 
@@ -168,9 +168,13 @@ Tern is designed for adults. It's a tracking tool, not medical advice. Talk to a
 
 https://purlieus.dev/tern/support/
 
+## Privacy Policy URL
+
+https://purlieus.dev/tern/privacy/
+
 ## Marketing URL (optional)
 
-Leave blank for now.
+_Leave blank for now._
 
 ## Copyright
 
@@ -178,7 +182,7 @@ Leave blank for now.
 
 ## What's New
 
-Not shown for the first version; App Store Connect asks for it from the next update on.
+_Not shown for the first version; App Store Connect asks for it from the next update on._
 
 # Spanish and Portuguese
 
@@ -418,9 +422,13 @@ Tern está pensado para personas adultas. Es una herramienta de registro y no da
 
 https://purlieus.dev/tern/support/es/
 
+## Privacy Policy URL
+
+https://purlieus.dev/tern/privacy/es/
+
 ## What's New
 
-Not shown for the first version, as in English.
+_Not shown for the first version, as in English._
 
 # App Store: Portuguese (Brazil)
 
@@ -506,6 +514,10 @@ O Tern é feito para pessoas adultas. É uma ferramenta de registro, não orient
 
 https://purlieus.dev/tern/support/pt/
 
+## Privacy Policy URL
+
+https://purlieus.dev/tern/privacy/pt/
+
 ## What's New
 
-Not shown for the first version, as in English.
+_Not shown for the first version, as in English._

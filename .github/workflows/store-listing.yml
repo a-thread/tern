@@ -1,0 +1,43 @@
+# Sends docs/store-listing.md to Google Play and App Store Connect when it changes on main.
+name: Store listing
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/store-listing.md
+      - scripts/pushStoreListing.ts
+      - scripts/storeListing/**
+      - .github/workflows/store-listing.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-listing
+  cancel-in-progress: false
+
+jobs:
+  # Each store on its own, so one refusing doesn't keep the change from the other.
+  play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: npx --yes tsx@4 scripts/pushStoreListing.ts --play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+
+  app-store:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: npx --yes tsx@4 scripts/pushStoreListing.ts --app-store
+        env:
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
