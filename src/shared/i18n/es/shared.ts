@@ -63,7 +63,7 @@ export const shared: Messages<typeof en> = {
     aboutYourMacroTargets: 'Sobre tus metas de macros',
     min: ' (mín.)',
     theBarsShowEach:
-      'Las barras muestran qué parte de la comida del día corresponde a cada grupo, según la energía (o según las porciones si no registras calorías). No hay meta. Los niveles vienen de Open Food Facts, y puedes cambiar el de cualquier alimento.',
+      'Cada barra es la parte de un grupo en la comida del día, según la energía (o las porciones). No hay meta. Los niveles vienen de Open Food Facts, y puedes cambiar el de cualquier alimento.',
   },
   loadingBird: {
     loading: 'Cargando',
@@ -95,23 +95,23 @@ export const shared: Messages<typeof en> = {
   },
   foodTypeInfo: {
     foodInItsNatural:
-      'Alimentos en su estado natural, o simplemente cocidos, congelados o secos. Los básicos de cocina, como aceite, mantequilla, azúcar y harina, también cuentan como naturales.',
+      'Natural, o apenas cocido, congelado o seco. Básicos de cocina como aceite, mantequilla y harina también cuentan.',
     freshOrFrozenFruit:
-      'Frutas y verduras frescas o congeladas, huevos, carne y pescado sin procesar, leche, yogur natural, arroz, avena, frijoles secos, nueces sin sal, café y té.',
+      'Frutas, verduras, huevos, carne y pescado sin procesar, leche, arroz, avena, frijoles.',
     wholeFoodsWithSalt:
-      'Alimentos naturales con sal, azúcar o aceite añadidos, o enlatados, curados, fermentados u horneados de forma sencilla.',
+      'Alimentos naturales con sal, azúcar o aceite añadidos, o enlatados, curados o fermentados.',
     freshBakedBreadCheese:
-      'Pan recién horneado, queso, frijoles y verduras enlatados, atún en lata, salmón ahumado, jamón, nueces saladas y kimchi.',
+      'Pan recién horneado, queso, frijoles enlatados, atún en lata, jamón, nueces saladas.',
     industrialProductsUsuallyWith:
-      'Productos industriales, por lo general con ingredientes que no usarías al cocinar en casa, como emulsionantes, saborizantes o endulzantes.',
+      'Hechos con ingredientes que no usarías en casa, como emulsionantes o endulzantes.',
     softDrinksPackagedSnacks:
-      'Refrescos, snacks y dulces empaquetados, cereales endulzados, fideos instantáneos, nuggets, salchichas, yogur de sabor y la mayoría del pan empaquetado.',
+      'Refrescos, snacks empaquetados, cereales endulzados, fideos instantáneos, salchichas.',
   },
   novaInfoSheet: {
     aboutProcessingLevels: 'Sobre los niveles de procesamiento',
     close: 'Cerrar',
     novaIsAFood:
-      'NOVA es una escala científica que indica qué tan procesado está un alimento. Tern la agrupa en tres tipos de alimentos. Describen el alimento, no si deberías comerlo.',
+      'NOVA indica qué tan procesado está un alimento. Describe el alimento, no si deberías comerlo.',
     nova: '{{label}} · NOVA {{levels}}',
     forExample: 'Por ejemplo: ',
   },
