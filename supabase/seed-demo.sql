@@ -11,10 +11,92 @@
 -- Run the app with EXPO_PUBLIC_SAMPLE_STEPS=1 in .env so steps are sample ones, not the
 -- phone's own; without it, step reading shows your real steps. Workout reading is off, so
 -- the phone's workouts stay out too. Goal days come from logged movement either way.
+--
+-- For Spanish or Portuguese screenshots, set `lang` to 'es' or 'pt' and switch Tern's own
+-- language on the phone. Foods, portions, notes and saved meals are then in that language,
+-- in kilograms and millilitres, without US brands.
+
+-- The English text the log is written in, and each one in Spanish and Portuguese.
+create or replace function pg_temp.demo_text(s text, lang text) returns text
+language sql immutable as $f$
+  select coalesce('{
+    "Greek yogurt": {"es": "Yogur griego", "pt": "Iogurte grego"},
+    "Oatmeal with blueberries": {"es": "Avena con arándanos", "pt": "Aveia com mirtilos"},
+    "Scrambled eggs": {"es": "Huevos revueltos", "pt": "Ovos mexidos"},
+    "Whole wheat toast with peanut butter": {"es": "Pan integral tostado con crema de cacahuate", "pt": "Torrada integral com pasta de amendoim"},
+    "Banana": {"es": "Plátano", "pt": "Banana"},
+    "Turkey sandwich": {"es": "Sándwich de pavo", "pt": "Sanduíche de peru"},
+    "Chicken Caesar salad": {"es": "Ensalada César con pollo", "pt": "Salada Caesar com frango"},
+    "Lentil soup": {"es": "Sopa de lentejas", "pt": "Sopa de lentilha"},
+    "Burrito bowl": {"es": "Bowl de burrito", "pt": "Bowl de burrito"},
+    "Tuna salad on greens": {"es": "Ensalada de atún con hojas verdes", "pt": "Salada de atum com folhas"},
+    "Leftover pasta primavera": {"es": "Pasta primavera que sobró", "pt": "Sobra de macarrão primavera"},
+    "Grilled salmon": {"es": "Salmón a la parrilla", "pt": "Salmão grelhado"},
+    "Roast chicken with vegetables": {"es": "Pollo asado con verduras", "pt": "Frango assado com legumes"},
+    "Veggie stir-fry with tofu": {"es": "Salteado de verduras con tofu", "pt": "Legumes salteados com tofu"},
+    "Spaghetti bolognese": {"es": "Espagueti a la boloñesa", "pt": "Espaguete à bolonhesa"},
+    "Black bean tacos": {"es": "Tacos de frijoles negros", "pt": "Tacos de feijão-preto"},
+    "Margherita pizza": {"es": "Pizza margarita", "pt": "Pizza marguerita"},
+    "Shrimp fried rice": {"es": "Arroz frito con camarones", "pt": "Arroz frito com camarão"},
+    "Apple": {"es": "Manzana", "pt": "Maçã"},
+    "Almonds": {"es": "Almendras", "pt": "Amêndoas"},
+    "String cheese": {"es": "Queso Oaxaca", "pt": "Queijo minas"},
+    "Hummus and carrots": {"es": "Hummus con zanahorias", "pt": "Homus com cenoura"},
+    "Dark chocolate": {"es": "Chocolate amargo", "pt": "Chocolate amargo"},
+    "Coffee with milk": {"es": "Café con leche", "pt": "Café com leite"},
+    "Protein shake with banana": {"es": "Licuado de proteína con plátano", "pt": "Shake de proteína com banana"},
+    "Brown rice": {"es": "Arroz integral", "pt": "Arroz integral"},
+    "Steamed broccoli": {"es": "Brócoli al vapor", "pt": "Brócolis no vapor"},
+    "Ground turkey": {"es": "Carne molida de pavo", "pt": "Carne moída de peru"},
+    "Kidney beans": {"es": "Frijoles rojos", "pt": "Feijão vermelho"},
+    "Crushed tomatoes": {"es": "Tomate triturado", "pt": "Tomate triturado"},
+    "Usual breakfast": {"es": "Desayuno de siempre", "pt": "Café da manhã de sempre"},
+    "Salmon night": {"es": "Noche de salmón", "pt": "Noite de salmão"},
+    "Turkey chili": {"es": "Chili de pavo", "pt": "Chili de peru"},
+    "Vitamin D": {"es": "Vitamina D", "pt": "Vitamina D"},
+    "1 cup": {"es": "1 taza", "pt": "1 xícara"},
+    "1 bowl": {"es": "1 tazón", "pt": "1 tigela"},
+    "2 eggs": {"es": "2 huevos", "pt": "2 ovos"},
+    "1 slice": {"es": "1 rebanada", "pt": "1 fatia"},
+    "1 medium": {"es": "1 pieza", "pt": "1 unidade"},
+    "1 sandwich": {"es": "1 sándwich", "pt": "1 sanduíche"},
+    "1 can": {"es": "1 lata", "pt": "1 lata"},
+    "1 plate": {"es": "1 plato", "pt": "1 prato"},
+    "1.5 cups": {"es": "1.5 tazas", "pt": "1,5 xícara"},
+    "6 oz": {"es": "170 g", "pt": "170 g"},
+    "2 tacos": {"es": "2 tacos", "pt": "2 tacos"},
+    "2 slices": {"es": "2 rebanadas", "pt": "2 fatias"},
+    "1 oz": {"es": "28 g", "pt": "28 g"},
+    "1 stick": {"es": "30 g", "pt": "1 fatia"},
+    "1 snack pack": {"es": "1 porción", "pt": "1 porção"},
+    "2 squares": {"es": "2 cuadritos", "pt": "2 quadradinhos"},
+    "12 oz": {"es": "350 ml", "pt": "350 ml"},
+    "1 bottle + 1 banana": {"es": "1 botella + 1 plátano", "pt": "1 garrafa + 1 banana"},
+    "1 lb": {"es": "450 g", "pt": "450 g"},
+    "Ate too fast, felt heavy after.": {"es": "Comí muy rápido y después me cayó pesado.", "pt": "Comi rápido demais e depois pesou."},
+    "Perfect amount.": {"es": "La cantidad justa.", "pt": "Na medida certa."},
+    "Still hungry an hour later.": {"es": "Una hora después seguía con hambre.", "pt": "Uma hora depois ainda estava com fome."},
+    "Good energy all afternoon.": {"es": "Buena energía toda la tarde.", "pt": "Energia boa a tarde toda."}
+  }'::jsonb -> s ->> lang, s)
+$f$;
+
+-- A saved meal's items in `lang`, without US brands outside English.
+create or replace function pg_temp.demo_items(items jsonb, lang text) returns jsonb
+language sql immutable as $f$
+  select jsonb_agg(
+    (e - case when lang = 'en' then '' else 'brand' end)
+    || jsonb_build_object(
+      'name', pg_temp.demo_text(e ->> 'name', lang),
+      'servingLabel', pg_temp.demo_text(e ->> 'servingLabel', lang)))
+  from jsonb_array_elements(items) e
+$f$;
 
 do $$
 declare
   demo_email constant text := 'maya@demo.com';
+  -- 'en', 'es' or 'pt': the language the log is written in. Spanish and Portuguese are metric.
+  lang constant text := 'en';
+  metric constant boolean := lang <> 'en';
   -- The phone's time zone, so "today" here is the phone's today.
   tz constant text := 'America/New_York';
   days constant integer := 60;
@@ -23,6 +105,11 @@ declare
   -- snack days.
   gaining constant boolean := false;
   portion constant numeric := case when gaining then 1.5 else 1 end;
+  -- Metric goals are round in kilograms and millilitres (75 kg, 66 kg, 2,000 ml).
+  goal_lb constant numeric := case
+    when metric and gaining then 145.51 when metric then 165.35
+    when gaining then 145 else 165 end;
+  water_goal_oz constant numeric := case when metric then 67.63 else 64 end;
 
   me uuid;
   today date := (now() at time zone tz)::date;
@@ -65,7 +152,10 @@ declare
   ]';
   workouts constant text[] := array['bike', 'yoga', 'strength', 'swim', 'hiit', 'pilates'];
   efforts constant text[] := array['easy', 'moderate', 'hard'];
-  sips constant numeric[] := array[12, 16, 8, 20, 16, 12];
+  -- In fl oz; the metric ones are 350, 500, 250 and 600 ml.
+  sips constant numeric[] := case when metric
+    then array[11.83, 16.91, 8.45, 20.29, 16.91, 11.83]
+    else array[12, 16, 8, 20, 16, 12] end;
   notes constant text[] := array[
     'Ate too fast, felt heavy after.',
     'Perfect amount.',
@@ -118,18 +208,19 @@ begin
     'macroTargets', case when gaining
       then jsonb_build_object('protein', 130, 'carbs', 325, 'fat', 87)
       else jsonb_build_object('protein', 120, 'carbs', 210, 'fat', 63) end,
-    'weightGoalLb', case when gaining then 145 else 165 end,
+    'units', case when metric then 'metric' else 'imperial' end,
+    'weightGoalLb', goal_lb,
     'aim', case when gaining then 'gain' else 'loseSlowly' end,
     'weighInFrequency', 'daily',
     'restDaysPerWeek', 2,
     'trackWater', true,
-    'waterGoalOz', 64,
+    'waterGoalOz', water_goal_oz,
     'trackMood', true,
     'checkInAfterMeals', true,
     'trackMovement', true,
     'movementGoalMinutes', 30,
     'medications', jsonb_build_array(jsonb_build_object(
-      'id', 'demo-vitamin-d', 'name', 'Vitamin D', 'at', 480,
+      'id', 'demo-vitamin-d', 'name', pg_temp.demo_text('Vitamin D', lang), 'at', 480,
       'frequency', 'daily', 'weekday', 1, 'remind', true
     )),
     'healthData', jsonb_build_object('readSteps', true, 'readWorkouts', false)
@@ -137,20 +228,20 @@ begin
   on conflict (user_id) do update set data = excluded.data, updated_at = now();
 
   insert into tern.saved_meals (user_id, name, items, servings) values
-  (me, 'Usual breakfast', '[
+  (me, pg_temp.demo_text('Usual breakfast', lang), pg_temp.demo_items('[
     {"name":"Greek yogurt","brand":"Fage","servings":1,"servingLabel":"1 cup","calories":190,"protein":18,"carbs":8,"fat":10,"tier":2},
     {"name":"Banana","servings":1,"servingLabel":"1 medium","calories":105,"protein":1,"carbs":27,"fat":0,"tier":1}
-  ]', 1),
-  (me, 'Salmon night', '[
+  ]', lang), 1),
+  (me, pg_temp.demo_text('Salmon night', lang), pg_temp.demo_items('[
     {"name":"Grilled salmon","servings":1,"servingLabel":"6 oz","calories":350,"protein":40,"carbs":0,"fat":20,"tier":1},
     {"name":"Brown rice","servings":1,"servingLabel":"1 cup","calories":215,"protein":5,"carbs":45,"fat":2,"tier":1},
     {"name":"Steamed broccoli","servings":1,"servingLabel":"1 cup","calories":55,"protein":4,"carbs":11,"fat":1,"tier":1}
-  ]', 1),
-  (me, 'Turkey chili', '[
+  ]', lang), 1),
+  (me, pg_temp.demo_text('Turkey chili', lang), pg_temp.demo_items('[
     {"name":"Ground turkey","servings":2,"servingLabel":"1 lb","calories":680,"protein":88,"carbs":0,"fat":34,"tier":1},
     {"name":"Kidney beans","servings":3,"servingLabel":"1 can","calories":330,"protein":21,"carbs":60,"fat":1,"tier":2},
     {"name":"Crushed tomatoes","servings":1,"servingLabel":"1 can","calories":160,"protein":8,"carbs":36,"fat":1,"tier":2}
-  ]', 8);
+  ]', lang), 8);
 
   for n in 0 .. days - 1 loop
     d := today - (days - 1 - n);
@@ -180,8 +271,10 @@ begin
         (user_id, logged_on, meal, name, brand, servings, serving_label,
          calories, protein, carbs, fat, tier, created_at)
       values
-        (me, d, meal, f ->> 'name', f ->> 'brand',
-         case when meal in ('lunch', 'dinner') then portion else 1 end, f ->> 'label',
+        (me, d, meal, pg_temp.demo_text(f ->> 'name', lang),
+         case when lang = 'en' then f ->> 'brand' end,
+         case when meal in ('lunch', 'dinner') then portion else 1 end,
+         pg_temp.demo_text(f ->> 'label', lang),
          (f ->> 'cal')::numeric, (f ->> 'p')::numeric, (f ->> 'c')::numeric,
          (f ->> 'f')::numeric, (f ->> 'tier')::smallint, ts);
       -- A second item on most breakfasts.
@@ -189,13 +282,16 @@ begin
         insert into tern.food_entries
           (user_id, logged_on, meal, name, servings, serving_label,
            calories, protein, carbs, fat, tier, created_at)
-        values (me, d, 'breakfast', 'Coffee with milk', 1, '12 oz', 45, 2, 4, 2, 1, ts);
+        values (me, d, 'breakfast', pg_temp.demo_text('Coffee with milk', lang), 1,
+                pg_temp.demo_text('12 oz', lang), 45, 2, 4, 2, 1, ts);
       end if;
       if meal = 'snack' and gaining then
         insert into tern.food_entries
           (user_id, logged_on, meal, name, brand, servings, serving_label,
            calories, protein, carbs, fat, tier, created_at)
-        values (me, d, 'snack', 'Protein shake with banana', 'Fairlife', 1, '1 bottle + 1 banana',
+        values (me, d, 'snack', pg_temp.demo_text('Protein shake with banana', lang),
+                case when lang = 'en' then 'Fairlife' end, 1,
+                pg_temp.demo_text('1 bottle + 1 banana', lang),
                 255, 31, 33, 3, 3, ts);
       end if;
 
@@ -206,7 +302,8 @@ begin
       if meal in ('lunch', 'dinner') and n % 4 <> 3 then
         insert into tern.meal_checkins (user_id, day, meal, fullness, feeling, note, updated_at)
         values (me, d, meal, 3 + n % 2, 3 + (n + length(meal)) % 3,
-                case when n % 6 = 0 then notes[1 + (n / 6) % array_length(notes, 1)] end,
+                case when n % 6 = 0
+                  then pg_temp.demo_text(notes[1 + (n / 6) % array_length(notes, 1)], lang) end,
                 ts + interval '45 minutes');
       end if;
     end loop;
@@ -239,7 +336,7 @@ begin
               (d + time '08:00' + (i * interval '2 hours 10 minutes')) at time zone tz);
       oz := oz + sips[1 + (n + i) % array_length(sips, 1)];
     end loop;
-    if oz >= 64 then
+    if oz >= water_goal_oz then
       insert into tern.waypoint_events (user_id, source, points, day) values (me, 'water', 10, d);
     end if;
 
