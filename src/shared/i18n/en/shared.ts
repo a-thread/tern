@@ -59,7 +59,7 @@ export const shared = {
     aboutYourMacroTargets: 'About your macro targets',
     min: ' (min)',
     theBarsShowEach:
-      "The bars show each group's share of the day's food, weighted by energy (or by servings when you don't track calories). There is no target. Levels come from Open Food Facts, and you can change one on any food.",
+      "Each bar is a group's share of the day's food, by energy (or servings). There's no target.",
   },
   loadingBird: {
     loading: 'Loading',
@@ -91,23 +91,23 @@ export const shared = {
   },
   foodTypeInfo: {
     foodInItsNatural:
-      'Food in its natural state, or simply cooked, frozen or dried. Basic kitchen staples you cook with, like oil, butter, sugar and flour, count as whole too.',
+      'Natural, or simply cooked, frozen or dried. Kitchen staples like oil, butter and flour count too.',
     freshOrFrozenFruit:
-      'Fresh or frozen fruit and vegetables, eggs, plain meat and fish, milk, plain yogurt, rice, oats, dried beans, plain nuts, coffee and tea.',
+      'Fruit, vegetables, eggs, plain meat and fish, milk, rice, oats, beans.',
     wholeFoodsWithSalt:
-      'Whole foods with salt, sugar or oil added, or canned, cured, fermented or baked in simple ways.',
+      'Whole foods with salt, sugar or oil added, or canned, cured or fermented.',
     freshBakedBreadCheese:
-      'Fresh-baked bread, cheese, canned beans and vegetables, tinned tuna, smoked salmon, ham, salted nuts and kimchi.',
+      'Fresh bread, cheese, canned beans, tinned tuna, ham, salted nuts.',
     industrialProductsUsuallyWith:
-      'Industrial products, usually with ingredients you would not cook with at home, like emulsifiers, flavorings or sweeteners.',
+      "Made with ingredients you wouldn't cook with, like emulsifiers or sweeteners.",
     softDrinksPackagedSnacks:
-      'Soft drinks, packaged snacks and sweets, sweetened cereals, instant noodles, nuggets, hot dogs, flavored yogurt and most packaged bread.',
+      'Soft drinks, packaged snacks, sweetened cereals, instant noodles, hot dogs.',
   },
   novaInfoSheet: {
     aboutProcessingLevels: 'About processing levels',
     close: 'Close',
     novaIsAFood:
-      'NOVA is a food-science scale for how processed something is. Tern groups it into three food types. They describe the food, not whether you should eat it.',
+      'NOVA rates how processed a food is. It describes the food, not whether to eat it.',
     nova: '{{label}} · NOVA {{levels}}',
     forExample: 'For example: ',
   },

@@ -63,7 +63,7 @@ export const shared: Messages<typeof en> = {
     aboutYourMacroTargets: 'Sobre suas metas de macros',
     min: ' (mín.)',
     theBarsShowEach:
-      'As barras mostram a parte de cada grupo na comida do dia, pesada pela energia (ou pelas porções, quando você não acompanha calorias). Não há meta. Os níveis vêm do Open Food Facts, e dá para mudar o de qualquer alimento.',
+      'Cada barra é a parte de um grupo na comida do dia, pela energia (ou pelas porções). Não há meta.',
   },
   loadingBird: {
     loading: 'Carregando',
@@ -95,23 +95,23 @@ export const shared: Messages<typeof en> = {
   },
   foodTypeInfo: {
     foodInItsNatural:
-      'Alimentos no estado natural, ou só cozidos, congelados ou secos. Ingredientes básicos de cozinha, como óleo, manteiga, açúcar e farinha, também contam como naturais.',
+      'Natural, ou só cozido, congelado ou seco. Básicos de cozinha como óleo, manteiga e farinha também contam.',
     freshOrFrozenFruit:
-      'Frutas, legumes e verduras frescos ou congelados, ovos, carnes e peixes sem tempero, leite, iogurte natural, arroz, aveia, feijão seco, castanhas sem sal, café e chá.',
+      'Frutas, legumes, ovos, carnes e peixes sem tempero, leite, arroz, aveia, feijão.',
     wholeFoodsWithSalt:
-      'Alimentos naturais com sal, açúcar ou óleo, ou enlatados, curados, fermentados ou assados de forma simples.',
+      'Alimentos naturais com sal, açúcar ou óleo, ou enlatados, curados ou fermentados.',
     freshBakedBreadCheese:
-      'Pão fresco de padaria, queijo, feijão e legumes em lata, atum em lata, salmão defumado, presunto, castanhas salgadas e kimchi.',
+      'Pão de padaria, queijo, feijão em lata, atum em lata, presunto, castanhas salgadas.',
     industrialProductsUsuallyWith:
-      'Produtos industriais, geralmente com ingredientes que você não usaria em casa, como emulsificantes, aromatizantes ou adoçantes.',
+      'Feitos com ingredientes que você não usaria em casa, como emulsificantes ou adoçantes.',
     softDrinksPackagedSnacks:
-      'Refrigerantes, salgadinhos e doces embalados, cereais adoçados, macarrão instantâneo, nuggets, salsichas, iogurte com sabor e a maioria dos pães de pacote.',
+      'Refrigerantes, salgadinhos embalados, cereais adoçados, macarrão instantâneo, salsichas.',
   },
   novaInfoSheet: {
     aboutProcessingLevels: 'Sobre os níveis de processamento',
     close: 'Fechar',
     novaIsAFood:
-      'NOVA é uma escala científica que mostra o quanto um alimento é processado. O Tern reúne a escala em três tipos de alimento. Eles descrevem o alimento, não dizem se você deve comê-lo.',
+      'NOVA mostra o quanto um alimento é processado. Descreve o alimento, não diz se você deve comê-lo.',
     nova: '{{label}} · NOVA {{levels}}',
     forExample: 'Por exemplo: ',
   },

@@ -11,7 +11,7 @@ export const food: Messages<typeof en> = {
     aboutProcessingLevels: 'Sobre los niveles de procesamiento',
     foodType: 'Tipo de alimento',
     aSuggestedTypeComes:
-      'El tipo sugerido viene de Open Food Facts o del tipo de alimento; tu elección siempre tiene prioridad y se recuerda para este alimento.',
+      'Sugerido por Open Food Facts o por el tipo de alimento. Se recuerda lo que elijas.',
   },
   itemRow: {
     add: 'Agregar {{name}}',
