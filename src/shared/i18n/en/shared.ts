@@ -107,7 +107,7 @@ export const shared = {
     aboutProcessingLevels: 'About processing levels',
     close: 'Close',
     novaIsAFood:
-      'NOVA rates how processed a food is. It describes the food, not whether to eat it.',
+      'NOVA rates how processed a food is. It describes the food, not whether you should eat it.',
     nova: '{{label}} · NOVA {{levels}}',
     forExample: 'For example: ',
   },
