@@ -1,3 +1,9 @@
+import {
+  FunctionsFetchError,
+  isAuthError,
+  isAuthRetryableFetchError,
+  isAuthSessionMissingError,
+} from '@supabase/supabase-js';
 import { t } from '@shared/i18n/i18n';
 
 /** Server errors Tern explains in its own words; the values are keys in `auth.serverError`. */
@@ -16,7 +22,7 @@ export enum ServerError {
   NoConnection = 'noConnection',
 }
 
-/** Supabase Auth's error codes (`AuthError.code`). */
+/** Supabase Auth's error codes (`AuthError.code`); a Map, so "constructor" can't find Object.prototype. */
 const BY_CODE = new Map<string, ServerError>(
   Object.entries({
     invalid_credentials: ServerError.InvalidCredentials,
@@ -46,30 +52,19 @@ const BY_CODE = new Map<string, ServerError>(
   }),
 );
 
-/** Error classes that mean the server was never reached, or the session is gone. */
-const BY_NAME = new Map<string, ServerError>([
-  ['AuthRetryableFetchError', ServerError.NoConnection],
-  ['FunctionsFetchError', ServerError.NoConnection],
-  ['AuthSessionMissingError', ServerError.LinkExpired],
-]);
-
 /** Which known server error this is, or null for one Tern has no words for. */
 export function serverErrorOf(e: unknown): ServerError | null {
-  if (typeof e !== 'object' || e === null) return null;
-  const { code, name, status, message } = e as {
-    code?: unknown;
-    name?: unknown;
-    status?: unknown;
-    message?: unknown;
-  };
-  // A Map, so a code like "constructor" can't find Object.prototype.
-  const known =
-    (typeof code === 'string' && BY_CODE.get(code)) ||
-    (typeof name === 'string' && BY_NAME.get(name));
-  if (known) return known;
-  if (status === 429) return ServerError.TooManyTries;
+  if (isAuthRetryableFetchError(e) || e instanceof FunctionsFetchError)
+    return ServerError.NoConnection;
+  if (isAuthSessionMissingError(e)) return ServerError.LinkExpired;
+  if (isAuthError(e)) {
+    const known = e.code ? BY_CODE.get(e.code) : undefined;
+    if (known) return known;
+    if (e.status === 429) return ServerError.TooManyTries;
+    return null;
+  }
   // React Native's fetch fails with a bare TypeError when offline.
-  if (e instanceof TypeError && /network request failed/i.test(String(message)))
+  if (e instanceof TypeError && /network request failed/i.test(e.message))
     return ServerError.NoConnection;
   return null;
 }

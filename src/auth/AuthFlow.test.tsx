@@ -1,6 +1,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AuthApiError } from '@supabase/supabase-js';
 
 import {
   NO_SUBSCRIPTION,
@@ -71,10 +72,11 @@ describe('the email typed while signing in', () => {
     mockAuth.sendPasswordReset
       .mockResolvedValueOnce(undefined)
       .mockRejectedValueOnce(
-        Object.assign(new Error('email rate limit exceeded'), {
-          code: 'over_email_send_rate_limit',
-          status: 429,
-        }),
+        new AuthApiError(
+          'email rate limit exceeded',
+          429,
+          'over_email_send_rate_limit',
+        ),
       );
     app();
     fireEvent.changeText(

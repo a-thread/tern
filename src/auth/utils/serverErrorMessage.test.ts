@@ -1,3 +1,9 @@
+import {
+  AuthApiError,
+  AuthRetryableFetchError,
+  AuthSessionMissingError,
+  FunctionsFetchError,
+} from '@supabase/supabase-js';
 import { Lang, Language } from '@shared/i18n/i18n';
 import {
   ServerError,
@@ -5,9 +11,9 @@ import {
   serverErrorOf,
 } from './serverErrorMessage';
 
-/** Shaped like supabase-js's AuthApiError: English message, a code and a status. */
+/** What Supabase Auth rejects with: an English message, a status and a code. */
 const authError = (message: string, code?: string, status = 400) =>
-  Object.assign(new Error(message), { name: 'AuthApiError', code, status });
+  new AuthApiError(message, status, code);
 
 const FALLBACK = 'Unable to create account. Please try again.';
 
@@ -46,13 +52,12 @@ describe('serverErrorOf', () => {
   });
 
   it('knows an unreachable server and a missing session by the error class', () => {
-    const offline = Object.assign(new Error('Failed to fetch'), {
-      name: 'AuthRetryableFetchError',
-    });
-    const noSession = Object.assign(new Error('Auth session missing!'), {
-      name: 'AuthSessionMissingError',
-    });
+    const offline = new AuthRetryableFetchError('Failed to fetch', 0);
+    const noSession = new AuthSessionMissingError();
     expect(serverErrorOf(offline)).toBe(ServerError.NoConnection);
+    expect(serverErrorOf(new FunctionsFetchError('Failed to fetch'))).toBe(
+      ServerError.NoConnection,
+    );
     expect(serverErrorOf(new TypeError('Network request failed'))).toBe(
       ServerError.NoConnection,
     );
@@ -67,6 +72,9 @@ describe('serverErrorOf', () => {
       serverErrorOf(new Error('Tern Plus is needed to add to an account')),
     ).toBeNull();
     expect(serverErrorOf({ code: 'constructor', name: 'toString' })).toBeNull();
+    expect(serverErrorOf(authError('Odd', 'constructor'))).toBeNull();
+    // Only Supabase's own errors count, not anything with a code on it.
+    expect(serverErrorOf({ code: 'invalid_credentials' })).toBeNull();
     expect(serverErrorOf('a string')).toBeNull();
     expect(serverErrorOf(null)).toBeNull();
   });
@@ -106,7 +114,9 @@ describe('serverErrorMessage', () => {
     for (const lang of Object.values(Lang)) {
       await Language.change(lang);
       for (const code of Object.values(A_CODE_FOR)) {
-        expect(serverErrorMessage({ code }, FALLBACK)).not.toBe(FALLBACK);
+        expect(
+          serverErrorMessage(authError('Server text', code), FALLBACK),
+        ).not.toBe(FALLBACK);
       }
     }
   });
