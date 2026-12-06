@@ -69,10 +69,13 @@ const once = (key: string, write: () => string) => {
 const shortMonth = (d: Date) =>
   once(`m${d.getMonth()}`, () => t(`date.monthShort.${MONTHS[d.getMonth()]}`));
 
-/** "Tuesday", capitalized as a label even where the language writes it lowercase ("martes"). */
-export const weekdayName = (key: string) => {
+/**
+ * "Tuesday", capitalized as a label even where the language writes it lowercase ("martes").
+ * `inSentence` keeps the language's own case, for a day inside a sentence ("el martes").
+ */
+export const weekdayName = (key: string, { inSentence = false } = {}) => {
   const name = t(`date.weekday.${WEEKDAYS[parseDayKey(key).getDay()]}`);
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  return inSentence ? name : name.charAt(0).toUpperCase() + name.slice(1);
 };
 export const weekdayLetter = (key: string) =>
   t(`date.weekdayLetter.${WEEKDAYS[parseDayKey(key).getDay()]}`);
@@ -84,11 +87,14 @@ export const uses24HourClock = () => (t('date.hourCycle') as string) === '24';
 export const weekdayShort = (key: string) =>
   t(`date.weekdayShort.${WEEKDAYS[parseDayKey(key).getDay()]}`);
 
-/** "Saturday, Sep 13" */
-export function formatLongDate(key: string): string {
+/** "Saturday, Sep 13"; `inSentence` for one inside a sentence ("el sábado, 13 de sep"). */
+export function formatLongDate(
+  key: string,
+  { inSentence = false } = {},
+): string {
   const d = parseDayKey(key);
   return t('date.long', {
-    weekday: weekdayName(key),
+    weekday: weekdayName(key, { inSentence }),
     month: shortMonth(d),
     day: d.getDate(),
   });
