@@ -39,7 +39,9 @@ export function ConsentSection() {
     );
   }
 
-  const since = formatLongDate(dayKey(new Date(consent.given.consentedAt)));
+  const since = formatLongDate(dayKey(new Date(consent.given.consentedAt)), {
+    inSentence: true,
+  });
   const withdraw = () => {
     if (busy) return;
     confirm({

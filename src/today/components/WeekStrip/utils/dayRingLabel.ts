@@ -22,7 +22,9 @@ export function dayRingLabel(
   movementGoalMinutes: number,
 ): string {
   const date = d.isToday
-    ? t('today.dayRingLabel.today', { longDate: formatLongDate(d.day) })
+    ? t('today.dayRingLabel.today', {
+        longDate: formatLongDate(d.day, { inSentence: true }),
+      })
     : `${formatLongDate(d.day)}`;
   return `${date}, ${dayStatus(d, movementGoalMinutes)}`;
 }
