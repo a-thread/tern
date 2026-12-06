@@ -1,3 +1,5 @@
+import type { Lang } from '@shared/i18n/i18n';
+
 export type AuthLink = {
   accessToken: string;
   refreshToken: string;
@@ -15,3 +17,9 @@ export function parseAuthLink(url: string): AuthLink | null {
   if (!accessToken || !refreshToken) return null;
   return { accessToken, refreshToken, type: params.get('type') };
 }
+
+/**
+ * Query added to every email link: `app=tern` tells the shared send-auth-email hook to send
+ * Tern's email (in Expo Go too), and `lang` which language to write it in.
+ */
+export const emailLinkParams = (lang: Lang) => ({ app: 'tern', lang });

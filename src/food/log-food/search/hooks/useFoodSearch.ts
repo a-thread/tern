@@ -36,8 +36,8 @@ export const offSource: SearchSource = {
   search: (q, signal) => searchProducts(q, signal),
 };
 /** Open Food Facts without the slow all-languages retry, for when other sources already found something. */
-export const offEnglishSource: SearchSource = {
-  key: 'off-en',
+export const offOwnLanguageSource: SearchSource = {
+  key: 'off-own',
   search: (q, signal) => searchProducts(q, signal, { fallback: false }),
 };
 export const usdaSource: SearchSource = {

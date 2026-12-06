@@ -22,7 +22,7 @@ import { useLoggedFoods } from '../../hooks/useLoggedFoods';
 import { useListSizes } from '../../hooks/useFoodSizes';
 import {
   FoodSearch,
-  offEnglishSource,
+  offOwnLanguageSource,
   offSource,
   useFoodSearch,
   usdaSource,
@@ -108,7 +108,7 @@ export function useFoodLookup({
   const packaged = useFoodSearch(
     query,
     all,
-    local ? offEnglishSource : offSource,
+    local ? offOwnLanguageSource : offSource,
   );
   const sources = [
     ...(usdaOn ? [{ label: 'USDA', ...everyday }] : []),

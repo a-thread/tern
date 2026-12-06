@@ -34,6 +34,7 @@ import {
   startingMeasure,
   type Measure,
 } from '@/domain/food/models/measure';
+import { servingLabelText } from '@/domain/food/models/portionText';
 import {
   isFoodApiLogOn,
   logFoodApi,
@@ -223,7 +224,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
               <TextInput
                 value={servingLabel}
                 onChangeText={setServingLabel}
-                placeholder={result.servingLabel}
+                placeholder={servingLabelText(result.servingLabel)}
                 placeholderTextColor={colors.ink3}
                 style={s.rowInput}
               />

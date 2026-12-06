@@ -91,7 +91,7 @@ export const ternFacts: readonly string[] = [
   'Junto a un charrán común, el charrán ártico tiene la cabeza más pequeña y la cola más larga.',
   'Vistas desde abajo en vuelo, las alas del charrán ártico se ven claras y casi translúcidas, mientras que las del charrán común se ven más oscuras.',
   'En verano, el pico del charrán ártico es rojo sangre y sin punta negra, lo que lo distingue del charrán común.',
-  'De regreso de la Antártida al sur de Groenlandia, los charranes con rastreador recorrieron unos 24,000 km en solo 40 días, unos 520 km al día.',
+  'De regreso de la Antártida al sur de Groenlandia, los charranes con rastreador tardaron solo unos 40 días, con un promedio de unos 520 km al día.',
   'Los charranes árticos defienden sus nidos con tanta fiereza que otras aves anidan cerca para compartir la protección.',
   'Los charranes árticos que anidan suelen pescar cerca de la colonia, a pocos kilómetros, aunque pueden alejarse hasta unos 50 km en busca de comida.',
   'A veces los éideres anidan en colonias de charranes, a salvo bajo su mirada atenta.',

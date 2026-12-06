@@ -93,7 +93,7 @@ export const TERN_FACTS: readonly string[] = [
   'Next to a common tern, an Arctic tern has a smaller head and a longer tail.',
   'From below in flight, an Arctic tern’s wings look pale and almost translucent, while a common tern’s look darker.',
   'In summer an Arctic tern’s bill is blood-red with no black tip, which tells it apart from the common tern.',
-  'Heading home from Antarctica to south Greenland, tracked terns covered about 24,000 km in only 40 days, roughly 520 km a day.',
+  'Heading home from Antarctica to south Greenland, tracked terns took only about 40 days, averaging some 520 km a day.',
   'Arctic terns defend their nests so fiercely that other birds nest nearby to share the protection.',
   'Nesting Arctic terns usually fish close to the colony, within a few kilometers, though they may travel up to about 50 km for food.',
   'Eider ducks sometimes nest in tern colonies, safe under the terns’ watchful eyes.',
