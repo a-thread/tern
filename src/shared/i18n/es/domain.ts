@@ -23,7 +23,7 @@ export const domain: Messages<typeof en> = {
       'No se pudo guardar ese día de descanso — inténtalo de nuevo.',
   },
   barcodeFoodsContext: {
-    couldntRememberThatBarcode: 'No se pudo recordar ese código de barras.',
+    couldntRememberThatBarcode: 'No se pudo guardar ese código de barras.',
   },
   dayNotesContext: {
     couldntRemoveYourNote: 'No se pudo quitar tu nota — inténtalo de nuevo.',
@@ -39,7 +39,7 @@ export const domain: Messages<typeof en> = {
     higherProtein: 'Más proteína',
     helpsYouFeelFuller: 'Ayuda a sentir saciedad por más tiempo',
     lowerCarb: 'Menos carbohidratos',
-    steadierMealSatisfaction: 'Comidas que satisfacen de forma más estable',
+    steadierMealSatisfaction: 'Satisfacción más estable en las comidas',
   },
   meals: {
     breakfast: 'Desayuno',
@@ -73,7 +73,7 @@ export const domain: Messages<typeof en> = {
     okay: 'Normal',
     good: 'Bien',
     great: 'Genial',
-    feeling: '{{mealScoreWord}} · ánimo: {{mealScoreWord2}}',
+    feeling: '{{mealScoreWord}} · sensación: {{mealScoreWord2}}',
   },
   medicationContext: {
     couldntSaveThatPlease: 'No se pudo guardar — inténtalo de nuevo.',
@@ -138,9 +138,10 @@ export const domain: Messages<typeof en> = {
     time: 'Tiempo',
     steps: 'Pasos',
     steps2: '{{n}} pasos',
-    low: 'Bajo',
-    medium: 'Medio',
-    high: 'Alto',
+    // Feminine: they read as "Intensidad: baja".
+    low: 'Baja',
+    medium: 'Media',
+    high: 'Alta',
     min: '{{total}} min',
   },
   movementContext: {

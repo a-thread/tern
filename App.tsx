@@ -26,7 +26,7 @@ import { SideInsets } from '@/SideInsets';
 import { ToastProvider } from '@shared/state/ToastContext';
 import CrashBoundary from '@/crash/components/CrashBoundary/CrashBoundary';
 import { installFatalHandler } from '@/crash/fatalErrors';
-import { useLanguageReload } from '@shared/hooks/useLanguageReload';
+import { useLanguageReload } from '@/useLanguageReload';
 
 enableFreeze(true);
 installFatalHandler();

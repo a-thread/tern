@@ -18,7 +18,7 @@ export const movement: Messages<typeof en> = {
       'Respiras con calma y podrías mantener una conversación completa.',
     breathingPicksUpAnd: 'Respiras más rápido y hablar cuesta un poco.',
     breathingHardAFew:
-      'Respiras fuerte: solo te salen unas pocas palabras a la vez.',
+      'Respiras agitadamente: solo te salen unas pocas palabras a la vez.',
     exercise: 'Ejercicio',
     exercises: 'Ejercicios',
     logItBy: 'Registrar por',

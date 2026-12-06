@@ -10,12 +10,12 @@ export const dayNote: Messages<typeof en> = {
   },
   dayNote: {
     canNoLongerBe:
-      '{{dayLabel}} ya no se puede cambiar. Copia tu nota si quieres conservarla.',
+      'Este día ({{dayLabel}}) ya no se puede cambiar. Copia tu nota si quieres conservarla.',
     removeThisNote: '¿Quitar esta nota?',
-    sNoteWillBe: 'Se borrará la nota ({{dayLabel}}).',
+    sNoteWillBe: 'Se borrará la nota de este día ({{dayLabel}}).',
     note: 'Nota',
     howIsYourBody: '¿Cómo está tu cuerpo hoy?',
     howWasYourBody: '¿Cómo estuvo tu cuerpo?',
-    removeSNote: 'Quitar la nota de {{dayLabel}}',
+    removeSNote: 'Quitar la nota ({{dayLabel}})',
   },
 };

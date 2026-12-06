@@ -1,3 +1,4 @@
+import { en, resources } from './resources';
 import { MigrationRoute } from '@/domain/waypoints/models/migrationRoute';
 import { NetherlandsRoute } from '@/domain/waypoints/models/netherlandsRoute';
 import { TERN_FACTS } from '@/today/components/WeekStrip/utils/ternFacts';
@@ -21,5 +22,33 @@ describe.each([
     expect(Object.keys(text).sort()).toEqual(stops.map((s) => s.id).sort());
     for (const s of stops)
       expect(text[s.id].facts).toHaveLength(s.facts.length);
+  });
+});
+
+const names = (s: string) =>
+  [...s.matchAll(/\{\{(\w+)\}\}/g)]
+    .map((m) => m[1])
+    .sort()
+    .join(',');
+const flat = (o: object, p = ''): [string, string][] =>
+  Object.entries(o).flatMap(([k, v]) =>
+    typeof v === 'string'
+      ? [[p + k, v] as [string, string]]
+      : flat(v, `${p}${k}.`),
+  );
+
+describe.each(['es', 'pt'] as const)('%s text', (lang) => {
+  it('keeps every value the English passes in, and leaves nothing empty', () => {
+    const theirs = new Map(flat(resources[lang].translation));
+    for (const [key, english] of flat(en)) {
+      const text = theirs.get(key) ?? '';
+      // A 24-hour clock writes {{hour24}} where the English has {{hour}}.
+      expect([key, names(text).replace('hour24', 'hour')]).toEqual([
+        key,
+        names(english),
+      ]);
+      if (english.trim())
+        expect([key, text.trim().length > 0]).toEqual([key, true]);
+    }
   });
 });

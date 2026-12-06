@@ -69,8 +69,11 @@ const once = (key: string, write: () => string) => {
 const shortMonth = (d: Date) =>
   once(`m${d.getMonth()}`, () => t(`date.monthShort.${MONTHS[d.getMonth()]}`));
 
-export const weekdayName = (key: string) =>
-  t(`date.weekday.${WEEKDAYS[parseDayKey(key).getDay()]}`);
+/** "Tuesday", capitalized as a label even where the language writes it lowercase ("martes"). */
+export const weekdayName = (key: string) => {
+  const name = t(`date.weekday.${WEEKDAYS[parseDayKey(key).getDay()]}`);
+  return name.charAt(0).toUpperCase() + name.slice(1);
+};
 export const weekdayLetter = (key: string) => weekdayName(key)[0];
 
 /** "Thu" */

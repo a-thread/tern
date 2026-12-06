@@ -6,13 +6,13 @@ export const app: Messages<typeof en> = {
     syncIsOffSo:
       'La sincronización está desactivada, así que tu registro se guarda en este teléfono. Actívala cuando quieras en Ajustes › Cuenta y datos.',
     syncIsOffSo2:
-      'La sincronización está desactivada, así que Tern guarda en este teléfono. Aún no se pudo copiar aquí el registro de tu cuenta; Tern lo volverá a intentar.',
+      'La sincronización está desactivada, así que Tern guarda todo en este teléfono. Aún no se pudo copiar aquí el registro de tu cuenta; Tern lo volverá a intentar.',
     consentWithdrawnYourLog:
       'Consentimiento retirado. Tu registro está en este teléfono y la copia de tu cuenta se borró.',
     consentWithdrawnAndYour:
       'Consentimiento retirado y tu registro está en este teléfono, pero aún no se pudo borrar la copia de tu cuenta. Usa Borrar mis datos para intentarlo de nuevo.',
     yourAccountCantSync:
-      'Tu cuenta aún no puede sincronizar, así que por ahora Tern guarda en este teléfono. Todo pasará a tu cuenta cuando se confirme Tern Plus.',
+      'Tu cuenta aún no puede sincronizar, así que por ahora Tern guarda todo en este teléfono. Todo pasará a tu cuenta cuando se confirme Tern Plus.',
     movedEntriesFromThis_one:
       'Se pasó {{count}} entrada de este teléfono a tu cuenta.',
     movedEntriesFromThis_other:

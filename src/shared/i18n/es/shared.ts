@@ -29,18 +29,18 @@ export const shared: Messages<typeof en> = {
   intakeInfoCopy: {
     aboutYourTargetZone: 'Sobre tu zona objetivo',
     aRangeToLand:
-      'Un rango al que llegar a lo largo del día, no una línea que no se puede pasar.',
+      'Un rango al que llegar a lo largo del día, no un tope que no debas pasar.',
     theZoneStartsAround:
-      'La zona se basa en tu meta de calorías, con un 15% hacia arriba o hacia abajo. Puedes definir la tuya en Metas de calorías y macros.',
+      'La zona parte de tu meta de calorías, con un margen de alrededor del 15% hacia cada lado. Puedes definir la tuya en Metas de calorías y macros.',
     beingBelowOrAbove:
       'Quedar por debajo o por encima es solo información. Tern nunca te advierte y nunca afecta tu racha ni tus puntos de ruta.',
     changeTheZone: 'Cambiar la zona',
     aboutYourMacroTargets: 'Sobre tus metas de macros',
     targetsAreAReference: 'Las metas son un punto de referencia, no un límite.',
     proteinIsAMinimum:
-      'La proteína es un mínimo al que llegar, así que su barra tiene una marca en tu meta y sigue llenándose después. Los carbohidratos y la grasa son guías hacia las que avanzar.',
+      'La proteína es un mínimo al que llegar, así que su barra tiene una marca en tu meta y sigue llenándose después. Los carbohidratos y la grasa son guías que puedes ir llenando.',
     proteinCarbsAndFat:
-      'La proteína, los carbohidratos y la grasa son guías hacia las que avanzar.',
+      'La proteína, los carbohidratos y la grasa son guías que puedes ir llenando.',
     thePercentagesAreYour:
       'Los porcentajes son tu distribución: la parte de la energía de tus metas que aporta cada macro. Cambia la distribución, o elige una predefinida, en Ajustes y luego Metas de calorías y macros.',
   },
@@ -151,7 +151,7 @@ export const shared: Messages<typeof en> = {
   waterCard: {
     enterAnAmountUp:
       'Ingresa una cantidad de hasta {{toDisplayVolume}} {{volumeLabel}}.',
-    ofPastYourGoal: 'de {{volume}} · {{volume2}} más allá de tu meta',
+    ofPastYourGoal: 'de {{volume}} · {{volume2}} por encima de tu meta',
     of: 'de {{volume}} · {{waterMessage}}',
     water: 'Agua',
     of2: '{{volume}} de {{volume2}}',

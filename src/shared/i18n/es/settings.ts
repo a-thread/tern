@@ -38,7 +38,7 @@ export const settings: Messages<typeof en> = {
   },
   letter: {
     iMadeTernFor:
-      'Hice Tern para mí. Usaba una app que se presentaba como una herramienta para ayudarme a bajar de peso y estar sano, pero terminé volviendo a viejos hábitos de alimentación desordenada. Así que, en mis ratos libres, empecé a construir algo diferente: una app que se sintiera bien, a la que quisiera volver, y que no intentara venderme nada ni vender nada mío.',
+      'Hice Tern para mí. Usaba una app que se presentaba como una herramienta para ayudarme a bajar de peso y cuidar mi salud, pero terminé volviendo a viejos hábitos de alimentación desordenada. Así que, en mis ratos libres, empecé a construir algo diferente: una app que se sintiera bien, a la que quisiera volver, y que no intentara venderme nada ni vender nada mío.',
     readTheWholeLetter: 'Leer la carta completa',
   },
   supporterRow: {
@@ -335,7 +335,7 @@ export const settings: Messages<typeof en> = {
     processingLabels: 'Etiquetas de procesamiento',
     showProcessingLevel: 'Mostrar nivel de procesamiento',
     colorAndNovaNumber:
-      'Color y número NOVA en cada alimento, y una vista en las barras de consumo',
+      'Color y número NOVA en cada alimento, y una página más en las barras de consumo',
     showNumberAsWell: 'Mostrar el número además del color',
     recommendedReadableWithoutColor:
       'Recomendado — se entiende sin distinguir colores',
@@ -600,8 +600,8 @@ export const settings: Messages<typeof en> = {
     yourMacroPercentagesStay:
       'Tus porcentajes de macros se mantienen al cambiar las calorías.',
     targetZone: 'Zona objetivo',
-    low: 'Bajo',
-    high: 'Alto',
+    low: 'Mínimo',
+    high: 'Máximo',
     theRangeShownOn:
       'El rango que se muestra en tus barras de consumo. Empieza alrededor de tu meta de calorías, y puedes ajustarlo a tu gusto.',
   },

@@ -96,9 +96,9 @@ export const today: Messages<typeof en> = {
     logMovement2: '+ Registrar movimiento',
   },
   targetSuggestionCard: {
-    yourCalorieTarget: 'Tu objetivo de calorías',
+    yourCalorieTarget: 'Tu meta de calorías',
     yourTargetCouldBe:
-      'Tu objetivo podría ser {{suggestion}} (en lugar de {{calorieTarget}})',
+      'Tu meta podría ser {{suggestion}} (en lugar de {{calorieTarget}})',
     youveBeenUsingAbout:
       'Has estado usando unas {{kcal}} al día, según lo que registraste y la tendencia de tu peso.',
     use: 'Usar {{suggestion}}',

@@ -17,7 +17,7 @@ export const food: Messages<typeof en> = {
     add: 'Agregar {{name}}',
   },
   mealCheckInRow: {
-    howItWent: 'Cómo estuvo',
+    howItWent: 'Cómo te fue',
     howWasIt: '¿Qué tal estuvo?',
     fullnessHowYouFeel: 'Saciedad, cómo te sientes y una nota',
   },
@@ -109,7 +109,7 @@ export const food: Messages<typeof en> = {
     weCouldntFindThat: 'No encontramos ese producto',
     notEveryProductIs:
       'No todos los productos están en Open Food Facts. Puedes agregarlo en unos pocos toques.',
-    addItYourself: 'Agregarlo tú',
+    addItYourself: 'Agregarlo a mano',
     scanAgain: 'Escanear de nuevo',
     couldntReachOpenFood: 'No se pudo conectar con Open Food Facts',
     checkYourConnectionAnd: 'Revisa tu conexión e inténtalo de nuevo.',

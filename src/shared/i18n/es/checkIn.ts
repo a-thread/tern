@@ -22,10 +22,10 @@ export const checkIn: Messages<typeof en> = {
     details: 'Detalles',
     date: 'Fecha',
     notSet2: 'Sin definir',
-    removeSCheckIn: 'Quitar el registro de ánimo de {{dayLabel}}',
+    removeSCheckIn: 'Quitar el registro de ánimo ({{dayLabel}})',
   },
   noteField: {
-    whereYouWereWho: 'Dónde estabas, con quién, qué sabor tenía…',
+    whereYouWereWho: 'Dónde estabas, con quién, cómo sabía…',
     noteAboutThisMeal: 'Nota sobre esta comida',
     optional: 'Opcional',
     charactersLeft: 'Quedan {{left}} caracteres',
@@ -34,13 +34,13 @@ export const checkIn: Messages<typeof en> = {
     yourSnack: 'snack',
     howWasIt: '¿Qué tal estuvo?',
     howWas: '¿Qué tal estuvo tu {{words}}?',
-    howFullAreYou: '¿Cuánta saciedad sientes?',
+    howFullAreYou: '¿Qué tanto te llenó?',
     fullness: 'Saciedad',
     howDoYouFeel: '¿Cómo te sientes?',
     feeling: 'Sensación',
     noteOptional: 'Nota (opcional)',
     thereAreNoRight:
-      'No hay respuestas correctas. Tern solo te muestra cómo te suelen sentar las comidas con el tiempo.',
+      'No hay respuestas correctas. Tern solo te muestra cómo te suelen caer las comidas con el tiempo.',
     removeThisNote: 'Quitar esta nota',
   },
 };

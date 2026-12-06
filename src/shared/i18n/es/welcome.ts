@@ -16,12 +16,12 @@ export const welcome: Messages<typeof en> = {
     keepOnThisPhone: 'Mantener en este teléfono',
   },
   calorieTarget: {
-    yourDailyCalorieTarget: 'Tu objetivo diario de calorías',
+    yourDailyCalorieTarget: 'Tu meta diaria de calorías',
     aStartingPointYou: 'Un punto de partida. Puedes cambiarlo cuando quieras.',
     showIt: 'Mostrarlo',
     showIntakeBars: 'Mostrar barras de consumo',
     caloriesAgainstASoft: 'Calorías frente a una zona flexible en Comida y Hoy',
-    adaptMyTarget: 'Adaptar mi objetivo',
+    adaptMyTarget: 'Adaptar mi meta',
     learnsHowMuchEnergy:
       'Aprende cuánta energía usas a partir de tu registro y la tendencia de tu peso',
     aimingTo: 'Quiero',
@@ -34,12 +34,11 @@ export const welcome: Messages<typeof en> = {
   foodStyle: {
     foodLoggingOptions: 'Opciones para registrar comida',
     pickWhatToTrack:
-      'Elige qué registrar. Los objetivos son de referencia y nunca afectan tus puntos de ruta.',
+      'Elige qué registrar. Las metas son de referencia y nunca afectan tus puntos de ruta.',
     trackCalories: 'Registrar calorías',
-    aDailyCalorieTarget:
-      'Un objetivo diario de calorías y el conteo de calorías',
+    aDailyCalorieTarget: 'Una meta diaria de calorías y el conteo de calorías',
     trackMacros: 'Registrar macros',
-    proteinCarbAndFat: 'Objetivos de proteína, carbohidratos y grasa',
+    proteinCarbAndFat: 'Metas de proteína, carbohidratos y grasa',
     justWhatYouAte: 'Solo lo que comiste y cuándo, sin números.',
   },
   intro: {
@@ -47,7 +46,7 @@ export const welcome: Messages<typeof en> = {
       'Puntos de ruta por registrar, moverte y descansar',
     restDaysKeepYour: 'Los días de descanso mantienen tu racha',
     targetsAreGuidesNothing:
-      'Los objetivos son guías: nada se marca, ni por encima ni por debajo',
+      'Las metas son guías: nada se marca, ni por encima ni por debajo',
     progressAnswersToYour: 'El progreso va a tu ritmo',
     aMinuteOfSetup: 'Un minuto de configuración, y Hoy es tuyo.',
     getStarted: 'Empezar',
@@ -55,12 +54,12 @@ export const welcome: Messages<typeof en> = {
     iAlreadyHaveAn: 'Ya tengo una cuenta',
   },
   macroTargets: {
-    yourMacroTargets: 'Tus objetivos de macros',
+    yourMacroTargets: 'Tus metas de macros',
     aStartingPointYou: 'Un punto de partida. Puedes cambiarlos cuando quieras.',
     showIt: 'Mostrarlos',
     showIntakeBars: 'Mostrar barras de consumo',
     proteinCarbsAndFat:
-      'Proteína, carbohidratos y grasa frente a tus objetivos en Comida y Hoy',
+      'Proteína, carbohidratos y grasa frente a tus metas en Comida y Hoy',
     proteinAsAMinimum: 'Proteína como mínimo',
     somethingToReachNot: 'Algo que alcanzar, no un límite',
   },
@@ -95,7 +94,7 @@ export const welcome: Messages<typeof en> = {
     low: 'Mínimo',
     high: 'Máximo',
     itStarts15Either:
-      'Empieza un 15% por debajo y por encima de tu objetivo. Omite este paso para que siga a tu objetivo.',
+      'Empieza un 15% por debajo y por encima de tu meta. Omite este paso para que siga a tu meta.',
   },
   track: {
     whatToKeepTrack: 'Qué registrar',

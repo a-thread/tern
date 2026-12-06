@@ -83,12 +83,16 @@ export class Language {
     return i18n.language as Lang;
   }
 
-  /** The language the phone asks for now, which can change while Tern is in the background. */
-  static phone(): Lang {
-    return phoneLanguage().lang;
+  /** Whether the phone's language or region changed since launch, while Tern was in the background. */
+  static phoneChanged(): boolean {
+    const now = phoneLanguage();
+    return now.lang !== Language.current || now.numbers !== Language.numbers;
   }
 
-  /** Switches the language; text remembered in the old one is told to go. */
+  /**
+   * Switches the language, for tests. The app reloads instead (`useLanguageReload`), since text
+   * read when a file loads (route stops, weekday letters) only changes on a fresh start.
+   */
   static change(lng: Lang) {
     Language.numbers = NUMBERS[lng];
     return i18n.changeLanguage(lng);

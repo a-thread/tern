@@ -63,7 +63,7 @@ export const trends: Messages<typeof en> = {
     longestStreak: 'racha más larga',
     strongest: '{{steps}} pasos — tu día más activo',
     quietest: '{{steps}} pasos — tu día más tranquilo',
-    note: 'Patrones como estos son solo información — útiles para planear, no una razón para exigirte más en un día lento.',
+    note: 'Patrones como estos son solo información — útiles para planear, no una razón para exigirte más en un día tranquilo.',
   },
 
   weight: {
@@ -96,7 +96,7 @@ export const trends: Messages<typeof en> = {
     fat: 'grasa',
     average: 'promedio diario · últimos {{days}} días',
     none: 'aún no hay comida registrada',
-    target: 'objetivo {{calories}}',
+    target: 'meta {{calories}}',
   },
 
   energy: {
