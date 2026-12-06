@@ -1,6 +1,7 @@
 import { round1 } from '@shared/utils/number';
 import type { Portion } from '../sources/searchResult';
 import { t } from '@shared/i18n/i18n';
+import { servingLabelText } from './portionText';
 
 /** "100 g" or "1.5 cup (237 g)"; null for "1 bar". */
 export function gramsOf(label: string): number | null {
@@ -68,7 +69,8 @@ export function servingsText(servings: number, label: string): string {
       count: servings,
       servings: formatCount(servings),
     });
-  return servings === 1 ? label : `${formatCount(servings)} × ${label}`;
+  const text = servingLabelText(label);
+  return servings === 1 ? text : `${formatCount(servings)} × ${text}`;
 }
 
 export const stepServings = (value: number, delta: number) =>

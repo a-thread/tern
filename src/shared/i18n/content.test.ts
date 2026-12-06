@@ -1,4 +1,8 @@
 import { en, resources } from './resources';
+import { commonFoodNamesFor } from './content';
+import { Lang } from './i18n';
+import type { CommonFood } from '@/domain/common-foods/models/commonFoods';
+import { commonFoodsSeed } from '@/domain/common-foods/commonFoods.seed';
 import { MigrationRoute } from '@/domain/waypoints/models/migrationRoute';
 import { NetherlandsRoute } from '@/domain/waypoints/models/netherlandsRoute';
 import { TERN_FACTS } from '@/today/components/WeekStrip/utils/ternFacts';
@@ -49,6 +53,22 @@ describe.each(['es', 'pt'] as const)('%s text', (lang) => {
       ]);
       if (english.trim())
         expect([key, text.trim().length > 0]).toEqual([key, true]);
+    }
+  });
+});
+
+describe.each([Lang.Es, Lang.Pt])('%s common food names', (lang) => {
+  // Run scripts/translateCommonFoods.ts when this fails after a rebuild of the list.
+  it('has a name for every common food, by id, and nothing else', () => {
+    const foods = [
+      ...(require('@/domain/common-foods/commonFoods.json') as CommonFood[]),
+      ...commonFoodsSeed,
+    ];
+    const names = commonFoodNamesFor(lang)!;
+    expect(Object.keys(names).sort()).toEqual(foods.map((f) => f.id).sort());
+    for (const f of foods) {
+      expect([f.id, names[f.id].name.trim().length > 0]).toEqual([f.id, true]);
+      expect([f.id, !!names[f.id].detail]).toEqual([f.id, !!f.detail]);
     }
   });
 });

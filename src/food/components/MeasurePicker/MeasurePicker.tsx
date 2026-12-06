@@ -18,13 +18,14 @@ import {
   GramSteps,
   isTypedUnit,
   measureGrams,
-  pluralize,
+
   sentence,
   stepMeasure,
   switchUnit,
   typedAmount,
   type Measure,
 } from '@/domain/food/models/measure';
+import { portionText } from '@/domain/food/models/portionText';
 import { t } from '@shared/i18n/i18n';
 
 /** A unit an amount is typed in, besides grams. */
@@ -127,11 +128,11 @@ export function MeasurePicker({
                 hitSlop={4}
                 style={[s.option, on && s.optionOn]}
                 accessibilityRole='radio'
-                accessibilityLabel={typedName ?? sentence(unit ?? '')}
+                accessibilityLabel={typedName ?? sentence(portionText(unit ?? '', 1))}
                 accessibilityState={{ selected: on, checked: on }}
               >
                 <Text style={[s.optionText, on && s.optionTextOn]}>
-                  {typedName ? (unit ?? 'g') : sentence(unit ?? '')}
+                  {typedName ? (unit ?? 'g') : sentence(portionText(unit ?? '', 1))}
                 </Text>
               </Pressable>
             );
@@ -167,7 +168,7 @@ export function MeasurePicker({
             }}
             onEndEditing={() => setTypedCountText(null)}
             valueLabel={t('food.measurePicker.howManyIn', {
-              pluralize: pluralize(measure.unit ?? '', 2),
+              pluralize: portionText(measure.unit ?? '', 2),
             })}
             valueMinWidth={44}
           />
