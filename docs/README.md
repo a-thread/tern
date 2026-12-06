@@ -10,7 +10,7 @@ documents.
 | [journey-route-sources.md](journey-route-sources.md) | where the migration route, its distances and stop facts come from |
 | [health-connect.md](health-connect.md)         | Android steps: turning it on, what's configured, Play review        |
 | [food-search.md](food-search.md)               | Open Food Facts and USDA, caching, attribution                      |
-| [translation.md](translation.md)               | the plan for Spanish, Portuguese and French                         |
+| [translation.md](translation.md)               | how Tern is translated into Spanish and Portuguese                  |
 | [ternaries.md](ternaries.md)                   | friends who fly together: the design, earning, what must never happen |
 | [RELEASING.md](RELEASING.md)                   | EAS builds, the GitHub workflow, submitting to Play                 |
 | [store-listing.md](store-listing.md)           | the Play and App Store copy in English, Spanish and Portuguese      |

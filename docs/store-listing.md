@@ -493,7 +493,7 @@ SEUS DADOS SÃO SEUS
 • Exporte, restaure ou apague seus dados, ou compartilhe um resumo com quem cuida da sua saúde, tudo nos Ajustes.
 
 TERN PLUS
-O Tern Plus é uma assinatura opcional com renovação automática, mensal ou anual; o Tern Plus Supporter é anual. O pagamento é cobrado na sua Conta Apple ao confirmar a compra. A renovação é automática, a menos que você a desative até 24 horas antes do fim do período atual. Gerencie ou cancele nos ajustes da sua Conta Apple.
+O Tern Plus é uma assinatura opcional com renovação automática, mensal ou anual; o Tern Plus Supporter é anual. O pagamento é cobrado na sua Conta Apple ao confirmar a compra. A renovação é automática, a menos que você a desative pelo menos 24 horas antes do fim do período atual. Gerencie ou cancele nos ajustes da sua Conta Apple.
 
 Termos de Uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Política de Privacidade: https://purlieus.dev/tern/privacy/pt/
