@@ -18,7 +18,6 @@ import {
   GramSteps,
   isTypedUnit,
   measureGrams,
-
   sentence,
   stepMeasure,
   switchUnit,
@@ -121,6 +120,7 @@ export function MeasurePicker({
             const typed = asTypedUnit(unit);
             const typedName =
               unit === null ? GRAMS_NAME : typed ? UNIT_NAME[typed] : null;
+            const portionName = sentence(portionText(unit ?? '', 1));
             return (
               <Pressable
                 key={unit ?? 'g'}
@@ -128,11 +128,11 @@ export function MeasurePicker({
                 hitSlop={4}
                 style={[s.option, on && s.optionOn]}
                 accessibilityRole='radio'
-                accessibilityLabel={typedName ?? sentence(portionText(unit ?? '', 1))}
+                accessibilityLabel={typedName ?? portionName}
                 accessibilityState={{ selected: on, checked: on }}
               >
                 <Text style={[s.optionText, on && s.optionTextOn]}>
-                  {typedName ? (unit ?? 'g') : sentence(portionText(unit ?? '', 1))}
+                  {typedName ? (unit ?? 'g') : portionName}
                 </Text>
               </Pressable>
             );

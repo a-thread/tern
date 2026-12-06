@@ -37,22 +37,27 @@ function parseName(cell: string): Name {
   };
 }
 
+enum Section {
+  Names = '[names]',
+  Details = '[details]',
+}
+
 /** Reads translations.txt: `[names]` and `[details]` sections of `English ; Spanish ; Portuguese` lines. */
 export function parseDictionary(text: string): Dictionary {
   const dict: Dictionary = { names: new Map(), details: new Map() };
-  let section: 'names' | 'details' | null = null;
+  let section: Section | null = null;
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
-    if (line === '[names]' || line === '[details]') {
-      section = line === '[names]' ? 'names' : 'details';
+    if (line === Section.Names || line === Section.Details) {
+      section = line;
       continue;
     }
     const cells = line.split(' ; ').map((c) => c.trim());
     if (!section || cells.length !== COLUMNS.length + 1)
       throw new Error(`translations.txt: can't read "${line}"`);
     const [english, ...rest] = cells;
-    if (section === 'names')
+    if (section === Section.Names)
       dict.names.set(
         english,
         Object.fromEntries(
@@ -100,8 +105,7 @@ export function agree(
   many: boolean,
 ): string {
   const forms = word.split('/');
-  if (forms.length === 4)
-    return forms[(many ? 2 : 0) + (feminine ? 1 : 0)];
+  if (forms.length === 4) return forms[(many ? 2 : 0) + (feminine ? 1 : 0)];
   const one = feminine && word.endsWith('o') ? `${word.slice(0, -1)}a` : word;
   return many ? plural[lang](one) : one;
 }
