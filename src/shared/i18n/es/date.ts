@@ -1,0 +1,75 @@
+import type { date as en } from '../en/date';
+import type { Messages } from '../messages';
+
+export const date: Messages<typeof en> = {
+  weekday: {
+    sunday: 'domingo',
+    monday: 'lunes',
+    tuesday: 'martes',
+    wednesday: 'miércoles',
+    thursday: 'jueves',
+    friday: 'viernes',
+    saturday: 'sábado',
+  },
+  /** One letter per day, for charts and the week strip (X is miércoles). */
+  weekdayLetter: {
+    sunday: 'D',
+    monday: 'L',
+    tuesday: 'M',
+    wednesday: 'X',
+    thursday: 'J',
+    friday: 'V',
+    saturday: 'S',
+  },
+  /** "12" with an am/pm switch, or "24". */
+  hourCycle: '12',
+  weekdayShort: {
+    sunday: 'dom',
+    monday: 'lun',
+    tuesday: 'mar',
+    wednesday: 'mié',
+    thursday: 'jue',
+    friday: 'vie',
+    saturday: 'sáb',
+  },
+  month: {
+    january: 'enero',
+    february: 'febrero',
+    march: 'marzo',
+    april: 'abril',
+    may: 'mayo',
+    june: 'junio',
+    july: 'julio',
+    august: 'agosto',
+    september: 'septiembre',
+    october: 'octubre',
+    november: 'noviembre',
+    december: 'diciembre',
+  },
+  monthShort: {
+    january: 'ene',
+    february: 'feb',
+    march: 'mar',
+    april: 'abr',
+    may: 'may',
+    june: 'jun',
+    july: 'jul',
+    august: 'ago',
+    september: 'sep',
+    october: 'oct',
+    november: 'nov',
+    december: 'dic',
+  },
+  today: 'Hoy',
+  yesterday: 'Ayer',
+  long: '{{weekday}}, {{day}} de {{month}}',
+  short: '{{day}} de {{month}}',
+  range: '{{from}} – {{to}}',
+  rangeInMonth: '{{from}} – {{to}} de {{month}}',
+  dayAndTime: '{{day}}, {{time}}',
+  // \u00a0 keeps "7:00 a. m." on one line.
+  am: '{{hour}}:{{minute}}\u00a0a.\u00a0m.',
+  pm: '{{hour}}:{{minute}}\u00a0p.\u00a0m.',
+  /** The switch between the two halves of a 12-hour clock. */
+  meridiem: { am: 'a.\u00a0m.', pm: 'p.\u00a0m.' },
+};

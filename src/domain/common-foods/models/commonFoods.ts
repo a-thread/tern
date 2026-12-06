@@ -22,6 +22,35 @@ export type CommonFood = {
   tier: Tier | null;
 };
 
+/** A common food's words in another language. */
+export type CommonFoodName = {
+  name: string;
+  detail?: string;
+  /** Other names people search by: "banana" and "guineo" for "Plátano". */
+  aliases?: string[];
+};
+
+export type CommonFoodNames = Readonly<Record<string, CommonFoodName>>;
+
+/** The foods named in another language; the English name stays searchable as an alias. */
+export function inLanguage(
+  foods: CommonFood[],
+  names: CommonFoodNames | null,
+): CommonFood[] {
+  if (!names) return foods;
+  return foods.map((food) => {
+    const n = names[food.id];
+    if (!n) return food;
+    return {
+      ...food,
+      name: n.name,
+      // A detail the dictionary lacks stays in English, so "raw" and "cooked" still differ.
+      ...(n.detail ? { detail: n.detail } : {}),
+      aliases: [...(n.aliases ?? []), food.name, ...(food.aliases ?? [])],
+    };
+  });
+}
+
 export function commonFoodToResult(f: CommonFood): SearchResult {
   return {
     id: `common-${f.id}`,
@@ -58,7 +87,7 @@ export function buildCommonIndex(foods: CommonFood[]): CommonFoodIndex {
       words: [
         ...wordsOf(food.name),
         ...wordsOf(food.detail ?? ''),
-        ...(food.aliases ?? []).flatMap(wordsOf),
+        ...(food.aliases ?? []).flatMap((a) => wordsOf(a)),
       ],
     };
   });

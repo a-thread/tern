@@ -95,13 +95,26 @@
       "expo-asset",
       "./plugins/withNativeDebugSymbols",
       "./plugins/withoutAndroidOrientationLock",
-      "./plugins/withXcodeCompilationCache"
+      "./plugins/withXcodeCompilationCache",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": ["en", "es", "pt"],
+            "android": ["en", "es", "pt"]
+          }
+        }
+      ]
     ],
     "extra": {
       "eas": {
         "projectId": "5a0739df-fa83-452d-8c31-92cd473ffa80"
       }
     },
-    "owner": "purlieus-systems"
+    "owner": "purlieus-systems",
+    "locales": {
+      "es": "./locales/es.json",
+      "pt": "./locales/pt.json"
+    }
   }
 }

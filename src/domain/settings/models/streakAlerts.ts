@@ -50,15 +50,23 @@ const evening = (input: StreakAlertInput): ReminderText[] => {
   return [
     {
       title: t('domain.streakAlerts.todaySoFar'),
-      body: t('domain.streakAlerts.youreDaysIn', { n, keep, freezeLine }),
+      body: t('domain.streakAlerts.youreDaysIn', {
+        count: n,
+        keep,
+        freezeLine,
+      }),
     },
     {
       title: t('domain.streakAlerts.yourStreak'),
-      body: t('domain.streakAlerts.daysAndCounting', { n, keep, freezeLine }),
+      body: t('domain.streakAlerts.daysAndCounting', {
+        count: n,
+        keep,
+        freezeLine,
+      }),
     },
     {
       title: t('domain.streakAlerts.thisEvening'),
-      body: t('domain.streakAlerts.yourDayStreakIs', { n, freezeLine }),
+      body: t('domain.streakAlerts.yourDayStreakIs', { count: n, freezeLine }),
     },
   ];
 };
@@ -66,11 +74,11 @@ const evening = (input: StreakAlertInput): ReminderText[] => {
 const frozen = (n: number): ReminderText[] => [
   {
     title: t('domain.streakAlerts.freezeUsed'),
-    body: t('domain.streakAlerts.aStreakFreezeCovered', { n }),
+    body: t('domain.streakAlerts.aStreakFreezeCovered', { count: n }),
   },
   {
     title: t('domain.streakAlerts.streakProtected'),
-    body: t('domain.streakAlerts.yesterdayWasCoveredBy', { n }),
+    body: t('domain.streakAlerts.yesterdayWasCoveredBy', { count: n }),
   },
 ];
 

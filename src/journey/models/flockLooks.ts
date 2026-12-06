@@ -21,11 +21,21 @@ export class FlockLooks {
     t('journey.flockLooks.steel'),
   ];
 
+  /** Whole names, so each language can place and case the colour ("Charrán menta"). */
+  private static readonly TERNS = [
+    t('journey.flockLooks.terns.white'),
+    t('journey.flockLooks.terns.mint'),
+    t('journey.flockLooks.terns.gold'),
+    t('journey.flockLooks.terns.salmon'),
+    t('journey.flockLooks.terns.lavender'),
+    t('journey.flockLooks.terns.sky'),
+    t('journey.flockLooks.terns.lime'),
+    t('journey.flockLooks.terns.steel'),
+  ];
+
   /** What a look is called, for choosing it and for a screen reader: "Mint tern". */
   static nameOf(look: number) {
-    return t('journey.flockLooks.tern', {
-      look: FlockLooks.NAMES[look % FlockLooks.NAMES.length],
-    });
+    return FlockLooks.TERNS[look % FlockLooks.TERNS.length];
   }
 
   static readonly SOURCES = [

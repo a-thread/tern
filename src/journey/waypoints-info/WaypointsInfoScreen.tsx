@@ -40,7 +40,7 @@ export default function WaypointsInfoScreen() {
         {/* The streak reads the phone's step history; waypoints only come on days Tern is opened. */}
         {streak > stats.days ? (
           <Text style={[popup.lineText, s.line]}>
-            {t('journey.waypointsInfo.yourDayStreakCan', { streak })}
+            {t('journey.waypointsInfo.yourDayStreakCan', { count: streak })}
           </Text>
         ) : null}
       </View>

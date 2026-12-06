@@ -9,6 +9,18 @@ export const date = {
     friday: 'Friday',
     saturday: 'Saturday',
   },
+  /** One letter per day, for charts and the week strip. */
+  weekdayLetter: {
+    sunday: 'S',
+    monday: 'M',
+    tuesday: 'T',
+    wednesday: 'W',
+    thursday: 'T',
+    friday: 'F',
+    saturday: 'S',
+  },
+  /** "12" with an am/pm switch, or "24". */
+  hourCycle: '12',
   weekdayShort: {
     sunday: 'Sun',
     monday: 'Mon',
@@ -53,8 +65,9 @@ export const date = {
   range: '{{from}} – {{to}}',
   rangeInMonth: '{{month}} {{from}} – {{to}}',
   dayAndTime: '{{day}}, {{time}}',
+  /** `{{hour24}}` is 00–23, for a language that uses a 24-hour clock. */
   am: '{{hour}}:{{minute}} am',
   pm: '{{hour}}:{{minute}} pm',
-  /** Between the whole number and the decimals: "78.2". */
-  decimal: '.',
+  /** The switch between the two halves of a 12-hour clock. */
+  meridiem: { am: 'am', pm: 'pm' },
 } as const;

@@ -31,7 +31,8 @@ export const journey = {
     yourTernary2: 'Your ternary',
     flyingToday: 'Flying today: {{names}}',
     yourSharedBird: 'Your shared bird',
-    fishForYou: '{{fish}} fish for you',
+    fishForYou_one: '{{count}} fish for you',
+    fishForYou_other: '{{count}} fish for you',
   },
   trailLink: {
     chooseYourTrailColor: 'Choose your trail color',
@@ -89,7 +90,16 @@ export const journey = {
     sky: 'Sky',
     lime: 'Lime',
     steel: 'Steel',
-    tern: '{{look}} tern',
+    terns: {
+      white: 'White tern',
+      mint: 'Mint tern',
+      gold: 'Gold tern',
+      salmon: 'Salmon tern',
+      lavender: 'Lavender tern',
+      sky: 'Sky tern',
+      lime: 'Lime tern',
+      steel: 'Steel tern',
+    },
   },
   journeyTips: {
     seeTheWholeRoute: 'See the whole route.',
@@ -477,7 +487,8 @@ export const journey = {
   },
   waypoints: {
     waypointsSoFar: 'Waypoints so far',
-    dayStreak: '☀ {{streak}}-day streak',
+    dayStreak_one: '☀ {{count}}-day streak',
+    dayStreak_other: '☀ {{count}}-day streak',
     everyStepCounts: 'Every step counts',
     today: 'Today · ',
     stillOpenToday: 'Still open today',
@@ -493,8 +504,10 @@ export const journey = {
     youEarnWaypointsFor:
       'You earn waypoints for showing up: logging, moving, resting and hitting your goals.',
     aDayCountsOnce: 'A day counts once you earn at least one waypoint on it.',
-    yourDayStreakCan:
-      "Your {{streak}}-day streak can be longer. It counts every day your phone recorded you reaching your goal, including days before Tern and days you didn't open it.",
+    yourDayStreakCan_one:
+      "Your {{count}}-day streak can be longer. It counts every day your phone recorded you reaching your goal, including days before Tern and days you didn't open it.",
+    yourDayStreakCan_other:
+      "Your {{count}}-day streak can be longer. It counts every day your phone recorded you reaching your goal, including days before Tern and days you didn't open it.",
     soFar: 'So far',
     last7Days: 'Last 7 days',
     bestDay: 'Best day · {{shortDate}}',

@@ -11,10 +11,12 @@ import {
   stepHour,
   stepMinute,
   withMeridiem,
+  withTyped24Hour,
   withTypedHour,
   withTypedMinute,
 } from './utils/timeOfDay';
 import { t } from '@shared/i18n/i18n';
+import { uses24HourClock } from '@shared/utils/date';
 
 const MERIDIEMS: readonly Meridiem[] = [Meridiem.Am, Meridiem.Pm];
 
@@ -37,6 +39,8 @@ export default function TimeOfDayRow({
 }) {
   const s = useStyles();
   const { hour, minute, meridiem } = clockParts(minutes);
+  // A language on a 24-hour clock shows 0–23 and no am/pm.
+  const h24 = uses24HourClock();
   // What's being typed: saved once the field is left, so "12" isn't saved as 1 and then 12.
   // The ref holds it too, so leaving the field (blur and submit both fire) saves it once.
   const [hourText, setHourText] = useState<string | null>(null);
@@ -68,7 +72,12 @@ export default function TimeOfDayRow({
       <View style={s.controls}>
         <Stepper
           compact
-          value={hourText ?? String(hour)}
+          value={
+            hourText ??
+            (h24
+              ? String(Math.floor(minutes / 60)).padStart(2, '0')
+              : String(hour))
+          }
           onDecrement={() => change(stepHour(minutes, -1))}
           onIncrement={() => change(stepHour(minutes, 1))}
           decrementLabel={t('settings.timeOfDayRow.anHourEarlier', { label })}
@@ -77,7 +86,7 @@ export default function TimeOfDayRow({
           keyboardType='number-pad'
           valueMinWidth={20}
           onChangeValue={type(setHourText)}
-          onEndEditing={() => commit(withTypedHour)}
+          onEndEditing={() => commit(h24 ? withTyped24Hour : withTypedHour)}
         />
         <Text style={s.colon}>:</Text>
         <Stepper
@@ -99,12 +108,15 @@ export default function TimeOfDayRow({
           onChangeValue={type(setMinuteText)}
           onEndEditing={() => commit(withTypedMinute)}
         />
-        <SegmentedControl
-          options={MERIDIEMS}
-          value={meridiem}
-          onChange={(m) => change(withMeridiem(minutes, m))}
-          style={s.meridiem}
-        />
+        {h24 ? null : (
+          <SegmentedControl
+            options={MERIDIEMS}
+            value={meridiem}
+            onChange={(m) => change(withMeridiem(minutes, m))}
+            label={(m) => t(`date.meridiem.${m}`)}
+            style={s.meridiem}
+          />
+        )}
       </View>
     </SettingsSubRow>
   );

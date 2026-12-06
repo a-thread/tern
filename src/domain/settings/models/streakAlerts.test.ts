@@ -49,6 +49,22 @@ describe('planStreakAlerts', () => {
     expect(bodies).not.toMatch(/walk|stroll/);
   });
 
+  it('says "1 day", not "1 days", for a one-day streak', () => {
+    const bodies = [0, 1, 2, 3, 4, 5]
+      .flatMap((d) =>
+        planStreakAlerts({
+          ...base,
+          streak: 1,
+          freezes: 1,
+          now: new Date(2026, 9, 5 + d, 15),
+        }),
+      )
+      .map((a) => a.body)
+      .join(' ');
+    expect(bodies).toMatch(/\b1 day\b|\b1-day\b/);
+    expect(bodies).not.toMatch(/\b1 days\b/);
+  });
+
   it('plans nothing when off, with no streak, or once today is settled', () => {
     expect(planStreakAlerts({ ...base, on: false })).toEqual([]);
     expect(planStreakAlerts({ ...base, streak: 0 })).toEqual([]);

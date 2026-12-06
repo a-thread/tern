@@ -96,7 +96,9 @@ export function StepsHero({
                 onPress={() => navigation.navigate('Streak')}
                 hitSlop={6}
                 accessibilityRole='button'
-                accessibilityLabel={t('today.stepsHero.dayStreak', { streak })}
+                accessibilityLabel={t('today.stepsHero.dayStreak', {
+                  count: streak,
+                })}
                 accessibilityHint={t(
                   'today.stepsHero.explainsStreaksAndFreezes',
                 )}

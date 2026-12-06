@@ -6,7 +6,12 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 jest.mock('@expo/vector-icons', () => {
   const React = require('react');
   const { Text } = require('react-native');
-  const Icon = ({ name }) => React.createElement(Text, { accessibilityElementsHidden: true }, `[${name}]`);
+  const Icon = ({ name }) =>
+    React.createElement(
+      Text,
+      { accessibilityElementsHidden: true },
+      `[${name}]`,
+    );
   return new Proxy({}, { get: () => Icon });
 });
 
@@ -16,4 +21,11 @@ jest.mock('expo-notifications', () => ({
   ...jest.requireActual('expo-notifications'),
   useLastNotificationResponse: jest.fn(() => null),
   clearLastNotificationResponse: jest.fn(),
+}));
+
+// Tests read the English text, whatever the computer running them is set to.
+jest.mock('expo-localization', () => ({
+  getLocales: () => [
+    { languageTag: 'en-US', languageCode: 'en', regionCode: 'US' },
+  ],
 }));

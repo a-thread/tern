@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { serverErrorMessage } from '../utils/serverErrorMessage';
 
 /**
  * Runs an async form submission, tracking `busy` and the error message to
@@ -17,7 +18,7 @@ export function useSubmit(fallbackError: string) {
         await action();
         return true;
       } catch (e) {
-        setError(e instanceof Error && e.message ? e.message : fallbackError);
+        setError(serverErrorMessage(e, fallbackError));
         return false;
       } finally {
         setBusy(false);

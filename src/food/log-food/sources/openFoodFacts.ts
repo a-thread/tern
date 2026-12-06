@@ -1,4 +1,6 @@
 import { Contact } from '@shared/models/contact';
+import { Lang, Language } from '@shared/i18n/i18n';
+import { accentsFor, restoreAccents } from './foodAccents';
 import { round1, toFiniteNumber } from '@shared/utils/number';
 import type { Tier } from '@/domain/food/models/foodEntry';
 import { servingPortion } from '@/domain/food/models/servingText';
@@ -95,9 +97,10 @@ function productLogLine(p: OffProduct): string {
 
 async function runSearch(
   q: string,
+  lang: Lang,
   signal?: AbortSignal,
 ): Promise<SearchResult[]> {
-  const url = `${SEARCH_URL}?q=${encodeURIComponent(q)}&page_size=${PAGE_SIZE}&langs=en&fields=${FIELDS}`;
+  const url = `${SEARCH_URL}?q=${encodeURIComponent(q)}&page_size=${PAGE_SIZE}&langs=${lang}&fields=${FIELDS}`;
   const json = (await getJson(
     url,
     signal,
@@ -127,22 +130,25 @@ async function runSearch(
 }
 
 /**
- * English products (`lang:en`) first, since OFF matches translations and "apple" returns pages
- * of "Pommes…". With none, `fallback` searches everything.
+ * Products in the app's language first, since OFF matches translations ("apple" finds "Pommes…");
+ * missing accents are put back first. With none, `fallback` searches everything.
  */
 export async function searchProducts(
   query: string,
   signal?: AbortSignal,
   { fallback = true }: { fallback?: boolean } = {},
 ): Promise<SearchResult[]> {
+  const lang = Language.current;
   // Colons, quotes and brackets are search syntax; typed text mustn't change the filter.
-  const text = query
+  const typed = query
     .replace(/[:"()\\]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  if (!text) return [];
-  const english = await runSearch(`${text} lang:en`, signal);
-  return english.length || !fallback ? english : runSearch(text, signal);
+  if (!typed) return [];
+  const text =
+    lang === Lang.En ? typed : restoreAccents(typed, accentsFor(lang));
+  const own = await runSearch(`${text} lang:${lang}`, lang, signal);
+  return own.length || !fallback ? own : runSearch(text, lang, signal);
 }
 
 export type BarcodeLookup =

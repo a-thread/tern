@@ -1,8 +1,13 @@
 import { Meal } from '@/domain/food/models/foodEntry';
 import { mealWord } from '@/domain/food/models/meals';
-import { clockTime, formatShortDate } from '@shared/utils/date';
+import {
+  clockTime,
+  formatShortDate,
+  uses24HourClock,
+  weekdayLetter,
+} from '@shared/utils/date';
 import { formatDecimal, formatNumber } from './formatNumber';
-import { Language, t } from './i18n';
+import { Lang, Language, t } from './i18n';
 import { listText } from './listText';
 
 describe('t', () => {
@@ -59,8 +64,42 @@ describe('Language.change', () => {
     const heard = jest.fn();
     Language.onChange(heard);
     expect(formatShortDate('2026-08-02')).toBe('Aug 2');
-    await Language.change('en');
+    await Language.change(Lang.En);
     expect(heard).toHaveBeenCalled();
     expect(formatShortDate('2026-08-02')).toBe('Aug 2');
+  });
+});
+
+describe('another language', () => {
+  afterEach(() => Language.change(Lang.En));
+
+  it('reads Spanish and Portuguese, plurals and numbers included', async () => {
+    await Language.change(Lang.Es);
+    expect(t('trends.title')).toBe('Tendencias');
+    expect(t('today.stepsHero.dayStreak', { count: 1 })).toBe('Racha de 1 día');
+    expect(formatNumber(8410)).toBe('8,410');
+    await Language.change(Lang.Pt);
+    expect(t('trends.title')).toBe('Tendências');
+    expect(t('today.stepsHero.dayStreak', { count: 2 })).toBe(
+      'Sequência de 2 dias',
+    );
+    expect(formatNumber(8410)).toBe('8.410');
+    expect(formatDecimal('78.2')).toBe('78,2');
+    expect(clockTime(19 * 60 + 5)).toBe('19:05');
+  });
+});
+
+describe('weekday letters and clocks', () => {
+  afterEach(() => Language.change(Lang.En));
+
+  it('uses each language’s initials and clock', async () => {
+    // 2026-12-02 is a Wednesday.
+    expect(weekdayLetter('2026-12-02')).toBe('W');
+    expect(uses24HourClock()).toBe(false);
+    await Language.change(Lang.Es);
+    expect(weekdayLetter('2026-12-02')).toBe('X');
+    await Language.change(Lang.Pt);
+    expect(weekdayLetter('2026-12-02')).toBe('Q');
+    expect(uses24HourClock()).toBe(true);
   });
 });

@@ -6,6 +6,7 @@ import {
   withMeridiem,
   withTypedHour,
   withTypedMinute,
+  withTyped24Hour,
 } from './timeOfDay';
 
 const at = (h: number, m = 0) => h * 60 + m;
@@ -72,5 +73,14 @@ describe('typed values', () => {
     expect(withTypedMinute(at(20), '05')).toBe(at(20, 5));
     expect(withTypedMinute(at(20), '60')).toBeNull();
     expect(withTypedMinute(at(20), 'x')).toBeNull();
+  });
+});
+
+describe('withTyped24Hour', () => {
+  it('puts a typed 0–23 hour into the time, keeping the minutes', () => {
+    expect(withTyped24Hour(8 * 60 + 30, '19')).toBe(19 * 60 + 30);
+    expect(withTyped24Hour(8 * 60 + 30, '0')).toBe(30);
+    expect(withTyped24Hour(8 * 60, '24')).toBeNull();
+    expect(withTyped24Hour(8 * 60, 'x')).toBeNull();
   });
 });

@@ -22,7 +22,7 @@ Eleven terns tracked from Greenland (10) and Iceland (1) in 2007–08. Read in f
 - A long-lived Arctic tern may fly over 1.5 million miles in its lifetime, about three trips to the Moon and back.
 - Terns don’t fly straight south. They follow a winding, S-shaped route down the Atlantic, using the winds to make the trip easier.
 - Nobody knew how far Arctic terns really travel until 2010, when tiny trackers small enough for a bird this light traced whole journeys.
-- Heading home from Antarctica to south Greenland, tracked terns covered about 24,000 km in only 40 days, roughly 520 km a day.
+- Heading home from Antarctica to south Greenland, tracked terns took only about 40 days, averaging some 520 km a day.
 - At about 38 to 40°S, tracked terns stopped heading south and drifted east and west, and three of them wandered into the Indian Ocean, one as far as 106°E.
 - Tracked terns flew about 34,600 km south in 93 days but only about 25,700 km north in 40, a shorter trip made in less than half the time.
 - Migrating Arctic terns usually travel in small flocks of fewer than 15 birds, yet the tracked birds crossed the equator within days of each other.

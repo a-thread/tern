@@ -56,6 +56,13 @@ export function withTypedHour(minutes: number, text: string): number | null {
   return fromParts(hour, minute, meridiem);
 }
 
+/** A typed hour on a 24-hour clock (0–23) put into the time, or null while it isn't one. */
+export function withTyped24Hour(minutes: number, text: string): number | null {
+  const hour = Number(text);
+  if (!/^\d{1,2}$/.test(text.trim()) || hour > 23) return null;
+  return hour * 60 + wrap(minutes, 60);
+}
+
 /** A typed minute (0–59) put into the time, or null while it isn't one. */
 export function withTypedMinute(minutes: number, text: string): number | null {
   const minute = Number(text);
