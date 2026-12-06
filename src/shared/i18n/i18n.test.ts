@@ -1,6 +1,11 @@
 import { Meal } from '@/domain/food/models/foodEntry';
 import { mealWord } from '@/domain/food/models/meals';
-import { clockTime, formatShortDate } from '@shared/utils/date';
+import {
+  clockTime,
+  formatShortDate,
+  uses24HourClock,
+  weekdayLetter,
+} from '@shared/utils/date';
 import { formatDecimal, formatNumber } from './formatNumber';
 import { Lang, Language, t } from './i18n';
 import { listText } from './listText';
@@ -81,5 +86,20 @@ describe('another language', () => {
     expect(formatNumber(8410)).toBe('8.410');
     expect(formatDecimal('78.2')).toBe('78,2');
     expect(clockTime(19 * 60 + 5)).toBe('19:05');
+  });
+});
+
+describe('weekday letters and clocks', () => {
+  afterEach(() => Language.change(Lang.En));
+
+  it('uses each language’s initials and clock', async () => {
+    // 2026-12-02 is a Wednesday.
+    expect(weekdayLetter('2026-12-02')).toBe('W');
+    expect(uses24HourClock()).toBe(false);
+    await Language.change(Lang.Es);
+    expect(weekdayLetter('2026-12-02')).toBe('X');
+    await Language.change(Lang.Pt);
+    expect(weekdayLetter('2026-12-02')).toBe('Q');
+    expect(uses24HourClock()).toBe(true);
   });
 });

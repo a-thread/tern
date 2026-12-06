@@ -11,6 +11,18 @@ export const date: Messages<typeof en> = {
     friday: 'viernes',
     saturday: 'sábado',
   },
+  /** One letter per day, for charts and the week strip (X is miércoles). */
+  weekdayLetter: {
+    sunday: 'D',
+    monday: 'L',
+    tuesday: 'M',
+    wednesday: 'X',
+    thursday: 'J',
+    friday: 'V',
+    saturday: 'S',
+  },
+  /** "12" with an am/pm switch, or "24". */
+  hourCycle: '12',
   weekdayShort: {
     sunday: 'dom',
     monday: 'lun',

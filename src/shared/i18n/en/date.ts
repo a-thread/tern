@@ -9,6 +9,18 @@ export const date = {
     friday: 'Friday',
     saturday: 'Saturday',
   },
+  /** One letter per day, for charts and the week strip. */
+  weekdayLetter: {
+    sunday: 'S',
+    monday: 'M',
+    tuesday: 'T',
+    wednesday: 'W',
+    thursday: 'T',
+    friday: 'F',
+    saturday: 'S',
+  },
+  /** "12" with an am/pm switch, or "24". */
+  hourCycle: '12',
   weekdayShort: {
     sunday: 'Sun',
     monday: 'Mon',

@@ -74,7 +74,11 @@ export const weekdayName = (key: string) => {
   const name = t(`date.weekday.${WEEKDAYS[parseDayKey(key).getDay()]}`);
   return name.charAt(0).toUpperCase() + name.slice(1);
 };
-export const weekdayLetter = (key: string) => weekdayName(key)[0];
+export const weekdayLetter = (key: string) =>
+  t(`date.weekdayLetter.${WEEKDAYS[parseDayKey(key).getDay()]}`);
+
+/** Whether the language reads time on a 24-hour clock ("19:05"), with no am/pm. */
+export const uses24HourClock = () => (t('date.hourCycle') as string) === '24';
 
 /** "Thu" */
 export const weekdayShort = (key: string) =>
