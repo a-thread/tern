@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teste o Tern</title>
+    <meta
+      name="description"
+      content="Ajude a testar o Tern, um app de saúde inspirado no trinta-réis-do-ártico. Sem anúncios e sem precisar de conta."
+    />
+    <meta property="og:title" content="Ajude a testar o Tern!" />
+    <meta
+      property="og:description"
+      content="Um app de saúde inspirado no trinta-réis-do-ártico. Sem anúncios e sem precisar de conta. Experimente por uma ou duas semanas."
+    />
+    <meta
+      property="og:image"
+      content="https://purlieus.dev/tern/assets/testers/pt/introducao.jpg"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://purlieus.dev/tern/test.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://purlieus.dev/tern/test/es/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://purlieus.dev/tern/test/pt/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://purlieus.dev/tern/test.html"
+    />
+    <style>
+      :root {
+        --bg: #f5f3ee;
+        --card: #ffffff;
+        --text: #26262b;
+        --muted: #6b6b73;
+        --line: #dcd8cf;
+        --link: #1f5f8b;
+        --accent: #c23b1b;
+        --accent-text: #ffffff;
+        --step: #ece8f6;
+        --step-text: #4a4372;
+        --mint: #e3f1ec;
+        --mint-text: #2f5c51;
+        --sand: #f6ead9;
+        --sand-text: #7a5426;
+        --lilac: #ece8f6;
+        --lilac-text: #4a4372;
+        --dusk: linear-gradient(
+          180deg,
+          #2f3c58 0%,
+          #5b5a80 38%,
+          #a47f98 70%,
+          #e2a989 100%
+        );
+        --journey: linear-gradient(
+          160deg,
+          #2a2440 0%,
+          #4a4372 55%,
+          #2f5c51 100%
+        );
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b1b1f;
+          --card: #26262c;
+          --text: #ececef;
+          --muted: #a0a0a8;
+          --line: #33333a;
+          --link: #7fb8e0;
+          --accent: #e0603f;
+          --accent-text: #1b1b1f;
+          --step: #35304f;
+          --step-text: #d6d0f0;
+          --mint: #22362f;
+          --mint-text: #9fd6c4;
+          --sand: #3a2f22;
+          --sand-text: #f0cfa0;
+          --lilac: #35304f;
+          --lilac-text: #d6d0f0;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          17px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      a {
+        color: var(--link);
+      }
+      .wrap {
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.6rem;
+        margin: 0 0 0.75rem;
+      }
+
+      /* Hero: the dusk sky from the Today card, with the tern on its arc. */
+      .hero {
+        background: var(--dusk);
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero .wrap {
+        position: relative;
+        padding-top: 3rem;
+        padding-bottom: 3.5rem;
+        min-height: 26rem;
+      }
+      .lang-switch {
+        position: relative;
+        z-index: 1;
+        margin: 0 0 1.5rem;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .lang-switch a {
+        color: #fff;
+      }
+      .lang-switch a[aria-current] {
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 7vw, 3.4rem);
+        line-height: 1.1;
+        margin: 0 0 0.75rem;
+        max-width: 14ch;
+      }
+      .hero p {
+        font-size: 1.1rem;
+        max-width: 30rem;
+        margin: 0 0 1.5rem;
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .hero .arc {
+        position: absolute;
+        right: -2rem;
+        bottom: 1.5rem;
+        width: min(36rem, 90%);
+        height: auto;
+        opacity: 0.7;
+        pointer-events: none;
+      }
+      .hero .bird {
+        position: absolute;
+        right: max(1rem, 6%);
+        bottom: 4.5rem;
+        width: clamp(8rem, 24vw, 13rem);
+        height: auto;
+        animation: glide 6s ease-in-out infinite;
+        filter: drop-shadow(0 10px 16px rgba(20, 16, 40, 0.25));
+      }
+      @keyframes glide {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-14px) rotate(-2deg);
+        }
+      }
+      .jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        position: relative;
+        z-index: 1;
+      }
+      .button {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--accent-text);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.65rem 1.15rem;
+        border-radius: 999px;
+      }
+      .button.light {
+        background: #fff;
+        color: #2f3c58;
+      }
+      .button:focus-visible {
+        outline: 3px solid var(--link);
+        outline-offset: 3px;
+      }
+      .hero .button:focus-visible {
+        outline-color: #fff;
+      }
+      @media (max-width: 40rem) {
+        .hero .wrap {
+          padding-bottom: 11rem;
+        }
+        .hero .bird {
+          bottom: 2.5rem;
+        }
+      }
+
+      /* Promises */
+      .promises {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        gap: 0.75rem;
+        margin: -1.75rem 0 0;
+        padding: 0;
+        list-style: none;
+        position: relative;
+      }
+      .promises li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1rem 1.1rem;
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .promises .dot {
+        flex: none;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 1.1rem;
+      }
+      .promises strong {
+        display: block;
+      }
+      .promises span.sub {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .mint {
+        background: var(--mint);
+        color: var(--mint-text);
+      }
+      .sand {
+        background: var(--sand);
+        color: var(--sand-text);
+      }
+      .lilac {
+        background: var(--lilac);
+        color: var(--lilac-text);
+      }
+
+      section {
+        padding: 3rem 0 0;
+      }
+      .intro-copy {
+        max-width: 60rem;
+        font-size: 1.05rem;
+      }
+
+      /* Gallery */
+      .gallery {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 0.5rem 1rem 1.25rem;
+        margin: 0 -1rem;
+        list-style: none;
+        scrollbar-width: thin;
+      }
+      .gallery li {
+        flex: 0 0 min(15rem, 72vw);
+        scroll-snap-align: center;
+        margin: 0;
+      }
+      .gallery img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+      }
+      .gallery figcaption {
+        margin-top: 0.6rem;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .gallery figcaption strong {
+        color: var(--text);
+        display: block;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      /* Install */
+      .platforms {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+        gap: 1.25rem;
+        align-items: start;
+      }
+      .platform {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 1.5rem 1.25rem 1.25rem;
+        scroll-margin-top: 1rem;
+      }
+      .platform h3 {
+        margin: 0 0 0.25rem;
+        font-size: 1.3rem;
+      }
+      .platform > p {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin: 0 0 1rem;
+      }
+      ol.steps {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        counter-reset: step;
+      }
+      ol.steps > li {
+        counter-increment: step;
+        padding: 0 0 1.25rem 2.75rem;
+        position: relative;
+      }
+      ol.steps > li:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: 0.85rem;
+        top: 2rem;
+        bottom: 0.25rem;
+        border-left: 2px dashed var(--line);
+      }
+      ol.steps > li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        background: var(--step);
+        color: var(--step-text);
+        font-weight: 600;
+        font-size: 0.95rem;
+        line-height: 1.75rem;
+        text-align: center;
+      }
+      .steps strong {
+        display: block;
+      }
+      .steps p {
+        margin: 0.15rem 0 0.65rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* The 14-day ask */
+      .stay {
+        background: var(--journey);
+        color: #fff;
+        border-radius: 20px;
+        padding: 1.5rem 1.25rem;
+        margin-top: 1.25rem;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .stay .big {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 2.6rem;
+        line-height: 1;
+        flex: none;
+      }
+      .stay .big small {
+        display: block;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 0.85rem;
+        opacity: 0.85;
+      }
+      .stay p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      footer {
+        padding: 3rem 0 4rem;
+      }
+      footer .note {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero .bird {
+          animation: none;
+        }
+        .gallery {
+          scroll-behavior: auto;
+        }
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="lang-switch" aria-label="Idioma">
+          <a href="/tern/test.html" hreflang="en" lang="en">English</a>
+          &middot;
+          <a href="/tern/test/es/" hreflang="es" lang="es">Español</a>
+          &middot;
+          <a href="/tern/test/pt/" hreflang="pt" aria-current="page"
+            >Português</a
+          >
+        </nav>
+        <h1>Ajude a testar o Tern!</h1>
+        <p>
+          Um app de saúde inspirado no trinta-réis-do-ártico, procurando quem
+          teste antes de ele ganhar o mundo.
+        </p>
+        <div class="jump">
+          <a class="button light" href="#android">Tenho Android</a>
+          <a class="button light" href="#iphone">Tenho iPhone</a>
+        </div>
+        <svg
+          class="arc"
+          viewBox="0 0 600 160"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M10 150 C 140 150, 200 40, 330 50 S 520 120, 590 90"
+            fill="none"
+            stroke="#fff"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-dasharray="2 12"
+          />
+        </svg>
+        <img
+          class="bird"
+          src="/tern/assets/testers/tern.png"
+          alt=""
+          width="440"
+          height="415"
+        />
+      </div>
+    </header>
+
+    <main class="wrap">
+      <ul class="promises">
+        <li>
+          <span class="dot mint" aria-hidden="true">✦</span>
+          <span
+            ><strong>Sem anúncios</strong
+            ><span class="sub">Nem agora, nem depois.</span></span
+          >
+        </li>
+        <li>
+          <span class="dot sand" aria-hidden="true">⌂</span>
+          <span
+            ><strong>Não precisa de conta</strong
+            ><span class="sub"
+              >Seus dados podem ficar no seu celular.</span
+            ></span
+          >
+        </li>
+        <li>
+          <span class="dot lilac" aria-hidden="true">◐</span>
+          <span
+            ><strong>Do seu jeito</strong
+            ><span class="sub"
+              >Esconda o que você não quer ver, como calorias ou peso.</span
+            ></span
+          >
+        </li>
+      </ul>
+
+      <section aria-labelledby="peek">
+        <h2 id="peek">Uma espiada por dentro</h2>
+        <p class="intro-copy">
+          O Tern foi feito pensando no movimento e para ser ajustado do seu
+          jeito, para quem tem uma relação complicada com comida, corpo,
+          movimento ou registro. Marcar presença rende pontos de rota, e seus
+          pontos de rota fazem seu trinta-réis voar a migração real do
+          trinta-réis-do-ártico.
+        </p>
+        <ul class="gallery">
+          <li>
+            <figure style="margin: 0">
+              <img
+                src="/tern/assets/testers/pt/introducao.jpg"
+                width="720"
+                height="900"
+                loading="lazy"
+                alt="A tela de boas-vindas do Tern: O progresso segue o seu ritmo. Pontos de rota quando você registra, se movimenta ou descansa; dias de descanso mantêm sua sequência; metas são só um guia e nada é apontado."
+              />
+              <figcaption>
+                <strong>Começo fácil</strong>Um minuto para configurar, ou você
+                pode pular.
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure style="margin: 0">
+              <img
+                src="/tern/assets/testers/pt/hoje.jpg"
+                width="720"
+                height="900"
+                loading="lazy"
+                alt="A tela Hoje: um cartão com cores de entardecer com os passos de hoje, uma semana de anéis e uma lista curta do que falta fazer."
+              />
+              <figcaption>
+                <strong>Hoje</strong>Só o que falta fazer, e um dia de descanso
+                quando você precisar.
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure style="margin: 0">
+              <img
+                src="/tern/assets/testers/pt/hoje-pontos-de-rota.jpg"
+                width="720"
+                height="900"
+                loading="lazy"
+                alt="Um resumo dos pontos de rota: os pontos até agora, uma sequência, o que ainda dá para ganhar hoje e a próxima parada da jornada."
+              />
+              <figcaption>
+                <strong>Pontos de rota</strong>Ganhos ao registrar, se
+                movimentar e descansar.
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure style="margin: 0">
+              <img
+                src="/tern/assets/testers/pt/jornada.jpg"
+                width="720"
+                height="900"
+                loading="lazy"
+                alt="A tela Jornada: um mapa da rota do trinta-réis pelo Atlântico, com os pontos de rota ganhos, o próximo marco e as paradas."
+              />
+              <figcaption>
+                <strong>Jornada</strong>Seus pontos de rota fazem seu
+                trinta-réis voar por uma rota documentada, de polo a polo.
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure style="margin: 0">
+              <img
+                src="/tern/assets/testers/pt/jornada-parada.jpg"
+                width="720"
+                height="900"
+                loading="lazy"
+                alt="Um cartão de parada da jornada no Arquipélago dos Bijagós, com uma foto de aves sobre a água e três fatos sobre o lugar."
+              />
+              <figcaption>
+                <strong>Paradas reais</strong>Cada uma vem com uma foto e alguns
+                fatos.
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+        <p class="hint">Deslize para ver mais →</p>
+      </section>
+
+      <section aria-labelledby="join">
+        <h2 id="join">Participe do teste</h2>
+        <p class="intro-copy">
+          Sou um desenvolvedor independente e procuro pessoas, principalmente
+          com Android, para usar o app por uma ou duas semanas e me contar o que
+          é confuso, o que quebrou, o que falta ou o que é incrível.
+        </p>
+        <div class="platforms">
+          <div class="platform" id="android">
+            <h3>Android</h3>
+            <p>
+              Use a mesma conta do Google nos três passos: a que o seu celular
+              usa na Play Store.
+            </p>
+            <ol class="steps">
+              <li>
+                <strong>Entre no grupo de testadores</strong>
+                <p>
+                  O Google usa o grupo para saber quem pode instalar a versão de
+                  teste.
+                </p>
+                <a
+                  class="button"
+                  href="https://groups.google.com/g/tern-testers"
+                  >Entrar no grupo</a
+                >
+              </li>
+              <li>
+                <strong>Torne-se testador</strong>
+                <p>Abra este link e toque em <em>Tornar-se testador</em>.</p>
+                <a
+                  class="button"
+                  href="https://play.google.com/apps/testing/com.purlieus.tern"
+                  >Participar no Google Play</a
+                >
+              </li>
+              <li>
+                <strong>Instale o Tern</strong>
+                <p>
+                  Pode levar alguns minutos para aparecer depois de participar.
+                </p>
+                <a
+                  class="button"
+                  href="https://play.google.com/store/apps/details?id=com.purlieus.tern"
+                  >Baixar no Google Play</a
+                >
+              </li>
+            </ol>
+          </div>
+
+          <div class="platform" id="iphone">
+            <h3>iPhone</h3>
+            <p>
+              Pelo TestFlight, o app da Apple para testar apps antes do
+              lançamento.
+            </p>
+            <ol class="steps">
+              <li>
+                <strong>Instale o TestFlight</strong>
+                <p>É grátis, na App Store.</p>
+                <a
+                  class="button"
+                  href="https://apps.apple.com/app/testflight/id899247664"
+                  >Baixar o TestFlight</a
+                >
+              </li>
+              <li>
+                <strong>Instale o Tern</strong>
+                <p>
+                  Abra este link no seu iPhone e toque em <em>Aceitar</em> e
+                  depois em <em>Instalar</em>.
+                </p>
+                <a
+                  class="button"
+                  href="https://testflight.apple.com/join/ajxMpFu1"
+                  >Entrar no beta do Tern</a
+                >
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="stay">
+          <div class="big">14<small>dias</small></div>
+          <p>
+            O trinta-réis-do-ártico voa cerca de 70.000 km por ano. Esta viagem
+            é de só duas semanas: o Google precisa que um grupo de testadores
+            mantenha o Tern instalado por esse tempo antes de liberá-lo para
+            todo mundo.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="feedback">
+        <h2 id="feedback">Mande seu feedback</h2>
+        <p class="intro-copy">
+          Tudo ajuda, grande ou pequeno, e capturas de tela são ótimas. Mande um
+          e-mail para
+          <a href="mailto:admin@purlieus.dev">admin@purlieus.dev</a>
+          ou me mande uma mensagem onde você encontrou este link. 💛
+        </p>
+      </section>
+
+      <footer>
+        <p class="note">
+          O Tern é para adultos a partir de 18 anos.
+          <a href="/tern/privacy/pt/">Política de privacidade</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
