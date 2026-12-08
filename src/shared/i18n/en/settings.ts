@@ -4,7 +4,7 @@ export const settings = {
     aboutTern: 'About Tern',
     aKinderTrackerBuilt: 'A kinder tracker, built for the long haul',
     ternIsNamedFor:
-      'Tern is named for the Arctic tern, the bird with the longest migration on Earth. Each day you show up, yours flies a little further.',
+      'Tern™ is named for the Arctic tern, the bird with the longest migration on Earth. Each day you show up, yours flies a little further.',
     whatTernPromises: 'What Tern promises',
     rewardedForWhatYou:
       '• Rewarded for what you do, never for the scale or a calorie count.',

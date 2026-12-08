@@ -14,7 +14,7 @@ Progress answers to your pace.
 
 ## Full description (4000 characters max)
 
-Inspired by the Arctic tern, the bird with the longest migration on Earth, Tern is a tracker built for the long haul.
+Inspired by the Arctic tern, the bird with the longest migration on Earth, Tern™ is a tracker built for the long haul.
 
 Each day you show up, your Arctic tern travels a little further along its migration. Move when you can, log what sustains you, and always rest when you need to.
 
@@ -101,7 +101,7 @@ food,calorie,step,counter,macro,diary,weight,water,habit,streak,mood,walking,nut
 
 ## Description (4000 characters max)
 
-Inspired by the Arctic tern, the bird with the longest migration on Earth, Tern is a tracker built for the long haul. Each day you show up, your tern travels a little further along its journey. Move when you can, log what sustains you, and always rest when you need to.
+Inspired by the Arctic tern, the bird with the longest migration on Earth, Tern™ is a tracker built for the long haul. Each day you show up, your tern travels a little further along its journey. Move when you can, log what sustains you, and always rest when you need to.
 
 No bargaining with calories. No chasing a size. Just regular movement, and goals you choose.
 
@@ -200,7 +200,7 @@ Tu progreso, a tu ritmo.
 
 ## Full description (4000 characters max)
 
-Inspirado en el charrán ártico, el ave con la migración más larga del planeta, Tern es un registro pensado para el largo plazo.
+Inspirado en el charrán ártico, el ave con la migración más larga del planeta, Tern™ es un registro pensado para el largo plazo.
 
 Cada día que estás presente, tu charrán ártico avanza un poco más en su migración. Muévete cuando puedas, registra lo que te nutre y descansa siempre que lo necesites.
 
@@ -275,7 +275,7 @@ Seu progresso, no seu ritmo.
 
 ## Full description (4000 characters max)
 
-Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern é um app de registro feito para o longo prazo.
+Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern™ é um app de registro feito para o longo prazo.
 
 Cada dia em que você marca presença, seu trinta-réis-do-ártico avança mais um pouco na migração. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
 
@@ -358,7 +358,7 @@ calorías,contador,pasos,podómetro,comida,diario,macros,peso,agua,hábitos,salu
 
 ## Description (4000 characters max)
 
-Inspirado en el charrán ártico, el ave con la migración más larga del planeta, Tern es un registro pensado para el largo plazo. Cada día que estás presente, tu charrán avanza un poco más en su viaje. Muévete cuando puedas, registra lo que te nutre y descansa siempre que lo necesites.
+Inspirado en el charrán ártico, el ave con la migración más larga del planeta, Tern™ es un registro pensado para el largo plazo. Cada día que estás presente, tu charrán avanza un poco más en su viaje. Muévete cuando puedas, registra lo que te nutre y descansa siempre que lo necesites.
 
 Sin negociar con las calorías. Sin perseguir una talla. Solo movimiento constante y metas que tú eliges.
 
@@ -450,7 +450,7 @@ calorias,contador,passos,nutrição,comida,diário,alimentar,macros,peso,água,h
 
 ## Description (4000 characters max)
 
-Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern é um app de registro feito para o longo prazo. A cada dia de presença, seu trinta-réis avança um pouco mais na jornada. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
+Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern™ é um app de registro feito para o longo prazo. A cada dia de presença, seu trinta-réis avança um pouco mais na jornada. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
 
 Sem negociar com calorias. Sem correr atrás de um manequim. Só movimento regular e metas que você escolhe.
 
