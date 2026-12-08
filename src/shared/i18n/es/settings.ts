@@ -7,7 +7,7 @@ export const settings: Messages<typeof en> = {
     aKinderTrackerBuilt:
       'Un seguimiento más amable, pensado para el largo plazo',
     ternIsNamedFor:
-      'Tern lleva el nombre del charrán ártico, el ave con la migración más larga del planeta. Cada día que estás presente, el tuyo vuela un poco más lejos.',
+      'Tern™ lleva el nombre del charrán ártico, el ave con la migración más larga del planeta. Cada día que estás presente, el tuyo vuela un poco más lejos.',
     whatTernPromises: 'Lo que Tern promete',
     rewardedForWhatYou:
       '• Te premia por lo que haces, nunca por la báscula ni por las calorías.',
