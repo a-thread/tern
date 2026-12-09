@@ -15,6 +15,9 @@ export const domain: Messages<typeof en> = {
     grams: '{{grams}} g',
     atLeast: '{{grams}} g+',
     unknown: '–',
+    ofMinimum: '{{grams}} / {{minimum}} g',
+    atLeastOfMinimum: '{{grams}}+ / {{minimum}} g',
+    unknownOfMinimum: '– / {{minimum}} g',
   },
   /** A meal inside a sentence: "Log lunch". */
   mealWord: {

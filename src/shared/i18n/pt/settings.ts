@@ -643,6 +643,16 @@ export const settings: Messages<typeof en> = {
     intakeBars: 'Barras de consumo',
     proteinAsAMinimum: 'Proteína como meta mínima',
     somethingToReachNot: 'Algo a alcançar, não um limite',
+    fiber: 'Fibra',
+    includeFiber: 'Incluir fibra',
+    gramsBesideTheMacros:
+      'Gramas por dia, junto com proteína, carboidratos e gordura',
+    aDailyMinimum: 'Um mínimo diário',
+    somethingToReachNeverALimit: 'Algo a alcançar, nunca um limite',
+    minimum: 'Mínimo',
+    grams: '{{grams}} g',
+    lowerTheMinimum: 'Diminuir o mínimo de fibra',
+    raiseTheMinimum: 'Aumentar o mínimo de fibra',
   },
   targets: {
     calories: 'Calorias',
@@ -652,8 +662,6 @@ export const settings: Messages<typeof en> = {
     aDailyCalorieTarget: 'Uma meta diária de calorias e a contagem de calorias',
     trackMacros: 'Acompanhar macros',
     proteinCarbAndFat: 'Metas de proteína, carboidrato e gordura',
-    trackFiber: 'Acompanhar fibra',
-    fiberWithNoTarget: 'Gramas por dia, sem meta',
     targetsAreAReference:
       'As metas são um ponto de referência, não um limite. O Tern não avisa quando você passa delas, e passar nunca afeta sua sequência nem seus pontos de rota.',
     mealsStillLogCalories:

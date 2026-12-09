@@ -299,6 +299,28 @@ describe('water settings', () => {
   });
 });
 
+describe('fiber settings', () => {
+  it('is off by default, with no minimum', async () => {
+    const { result } = await setup();
+    expect(result.current.settings.trackFiber).toBe(false);
+    expect(result.current.settings.fiberMinimum).toBeNull();
+  });
+
+  it('keeps a saved minimum but pulls a silly one back into range', async () => {
+    const backend = createMemoryBackend();
+    await backend.settings.save({
+      trackFiber: true,
+      fiberMinimum: 500,
+    } as never);
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <SettingsProvider repo={backend.settings}>{children}</SettingsProvider>
+    );
+    const { result } = renderHook(() => useSettings(), { wrapper });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(result.current.settings.fiberMinimum).toBe(70);
+  });
+});
+
 describe('loading macro tracking', () => {
   async function load(saved: Record<string, unknown>) {
     const repo = {

@@ -49,6 +49,8 @@ async function open({
   checkInAfterMeals = false,
   withTips = false,
   trackFiber = false,
+  fiberMinimum = null as number | null,
+  trackMacros = true,
 } = {}) {
   const backend = createMemoryBackend();
   if (trackFiber)
@@ -71,6 +73,8 @@ async function open({
       ...initialSettings,
       checkInAfterMeals,
       trackFiber,
+      fiberMinimum,
+      trackMacros,
       onboarding: withTips
         ? { ...Onboarding.DONE, tipsSeen: [...Tips.TODAY] }
         : initialSettings.onboarding,
@@ -168,6 +172,17 @@ describe('FoodScreen', () => {
     expect(ui.getByText('Fiber')).toBeTruthy();
     // The other foods logged that day have no fiber figure, so 8 g is a floor.
     expect(ui.getByText('8g+')).toBeTruthy();
+  });
+
+  it('measures fiber against a minimum, like protein', async () => {
+    const ui = await open({ trackFiber: true, fiberMinimum: 25 });
+    expect(ui.getByText('Fiber (min)')).toBeTruthy();
+    expect(ui.getByText('8+ / 25 g')).toBeTruthy();
+  });
+
+  it('shows no fiber while macros are off: it is one of them', async () => {
+    const ui = await open({ trackFiber: true, trackMacros: false });
+    expect(ui.queryByText(/^Fiber/)).toBeNull();
   });
 
   it('offers no meal check-in until it is turned on', async () => {

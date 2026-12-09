@@ -8,3 +8,15 @@ export function fiberText(total: { grams: number; complete: boolean }) {
     ? t('domain.fiber.atLeast', { grams })
     : t('domain.fiber.unknown');
 }
+
+/** "12 / 25 g" against a daily minimum, with the same "+" and "–" as `fiberText`. */
+export function fiberOfMinimum(
+  total: { grams: number; complete: boolean },
+  minimum: number,
+) {
+  const grams = Math.round(total.grams);
+  if (total.complete) return t('domain.fiber.ofMinimum', { grams, minimum });
+  return grams > 0
+    ? t('domain.fiber.atLeastOfMinimum', { grams, minimum })
+    : t('domain.fiber.unknownOfMinimum', { minimum });
+}

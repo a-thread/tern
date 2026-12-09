@@ -15,13 +15,13 @@ export function useFoodDisplay() {
     tracksCalories: settings.trackFood && settings.trackCalories,
     /** Protein, carbs and fat; tracked on their own switch, apart from calories. */
     showMacros: settings.trackFood && settings.trackMacros,
-    /** Fiber grams, on their own switch: no target, so it never makes a day look short. */
-    showFiber: settings.trackFood && settings.trackFiber,
+    /** Fiber grams, a fourth macro: only while macros are tracked. */
+    showFiber:
+      settings.trackFood && settings.trackMacros && settings.trackFiber,
     /** Calories or macros are tracked, so there are nutrient totals and targets. */
     tracksNutrients,
-    /** Nutrients, or processing levels or fiber alone (which need no targets). */
+    /** Nutrients, or processing levels alone (which need no targets). */
     hasIntakeSummary:
-      tracksNutrients ||
-      (settings.trackFood && (settings.showTiers || settings.trackFiber)),
+      tracksNutrients || (settings.trackFood && settings.showTiers),
   };
 }

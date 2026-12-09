@@ -1,6 +1,6 @@
 import { allMealsLogged, mealTotals, Meals } from './meals';
 import { dayTotals, fiberTotal, type FoodEntry, Meal } from './foodEntry';
-import { fiberText } from './fiberText';
+import { fiberOfMinimum, fiberText } from './fiberText';
 import { averageIntake } from '@/trends/models/intake';
 
 function entry(overrides: Partial<FoodEntry>): FoodEntry {
@@ -173,5 +173,12 @@ describe('fiber', () => {
     expect(fiberText({ grams: 0, complete: false })).toBe('–');
     expect(fiberText({ grams: 0.3, complete: false })).toBe('–');
     expect(fiberText({ grams: 0, complete: true })).toBe('0g');
+    expect(fiberOfMinimum({ grams: 11.4, complete: true }, 25)).toBe(
+      '11 / 25 g',
+    );
+    expect(fiberOfMinimum({ grams: 11.4, complete: false }, 25)).toBe(
+      '11+ / 25 g',
+    );
+    expect(fiberOfMinimum({ grams: 0, complete: false }, 25)).toBe('– / 25 g');
   });
 });

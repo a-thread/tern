@@ -626,6 +626,15 @@ export const settings = {
     intakeBars: 'Intake bars',
     proteinAsAMinimum: 'Protein as a minimum',
     somethingToReachNot: 'Something to reach, not a limit',
+    fiber: 'Fiber',
+    includeFiber: 'Include fiber',
+    gramsBesideTheMacros: 'Grams a day, beside protein, carbs and fat',
+    aDailyMinimum: 'A daily minimum',
+    somethingToReachNeverALimit: 'Something to reach, never a limit',
+    minimum: 'Minimum',
+    grams: '{{grams}} g',
+    lowerTheMinimum: 'Lower the fiber minimum',
+    raiseTheMinimum: 'Raise the fiber minimum',
   },
   targets: {
     calories: 'Calories',
@@ -635,8 +644,6 @@ export const settings = {
     aDailyCalorieTarget: 'A daily calorie target and calorie counts',
     trackMacros: 'Track macros',
     proteinCarbAndFat: 'Protein, carb and fat targets',
-    trackFiber: 'Track fiber',
-    fiberWithNoTarget: 'Grams a day, with no target',
     targetsAreAReference:
       "Targets are a reference point, not a limit. Tern won't alert you for going over, and going over never affects your streak or waypoints.",
     mealsStillLogCalories:

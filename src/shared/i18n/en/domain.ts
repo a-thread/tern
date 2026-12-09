@@ -14,6 +14,9 @@ export const domain = {
     atLeast: '{{grams}}g+',
     /** No food that day had a fiber figure. */
     unknown: '–',
+    ofMinimum: '{{grams}} / {{minimum}} g',
+    atLeastOfMinimum: '{{grams}}+ / {{minimum}} g',
+    unknownOfMinimum: '– / {{minimum}} g',
   },
   /** A meal inside a sentence: "Log lunch". */
   mealWord: {
