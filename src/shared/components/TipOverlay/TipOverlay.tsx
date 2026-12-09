@@ -2,9 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Modal,
-  Platform,
   Pressable,
-  StatusBar,
   StyleSheet,
   Text,
   View,
@@ -27,7 +25,7 @@ const SCRIM = 'rgba(38,38,43,0.68)';
 
 /** Holds screen-reader focus until dismissed. `rect` is null when there's nothing to point at. */
 export function TipOverlay({
-  rect: measured,
+  rect,
   lead,
   rest,
   position,
@@ -35,6 +33,7 @@ export function TipOverlay({
   onGotIt,
   onSkip,
 }: {
+  /** From the top-left of the screen, where this full-screen modal starts. */
   rect: Rect | null;
   /** The first words, in bold. */
   lead: string;
@@ -52,14 +51,6 @@ export function TipOverlay({
   const fade = useRef(new Animated.Value(still ? 1 : 0)).current;
   const [size, setSize] = useState({ width: 0, height: 0 });
   const { height } = size;
-  // On Android a measured position counts from below the status bar, while this full-screen
-  // modal draws from the very top, so move it down by the status bar to line up.
-  const rect = measured && {
-    ...measured,
-    y:
-      measured.y +
-      (Platform.OS === 'android' ? (StatusBar.currentHeight ?? 0) : 0),
-  };
   const last = position === total;
 
   useEffect(() => {

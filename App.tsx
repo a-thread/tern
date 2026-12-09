@@ -24,6 +24,7 @@ import { AppNavigationContainer } from '@/navigation/AppNavigationContainer';
 import AuthGate from '@/AuthGate';
 import { SideInsets } from '@/SideInsets';
 import { ToastProvider } from '@shared/state/ToastContext';
+import { WindowOrigin } from '@shared/state/WindowOriginContext';
 import CrashBoundary from '@/crash/components/CrashBoundary/CrashBoundary';
 import { installFatalHandler } from '@/crash/fatalErrors';
 import { useLanguageReload } from '@/useLanguageReload';
@@ -52,19 +53,21 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style='auto' />
-      <SideInsets>
-        <CrashBoundary>
-          <ToastProvider>
-            <AuthGate>
-              <AppProviders>
-                <AppNavigationContainer>
-                  <RootNavigator />
-                </AppNavigationContainer>
-              </AppProviders>
-            </AuthGate>
-          </ToastProvider>
-        </CrashBoundary>
-      </SideInsets>
+      <WindowOrigin>
+        <SideInsets>
+          <CrashBoundary>
+            <ToastProvider>
+              <AuthGate>
+                <AppProviders>
+                  <AppNavigationContainer>
+                    <RootNavigator />
+                  </AppNavigationContainer>
+                </AppProviders>
+              </AuthGate>
+            </ToastProvider>
+          </CrashBoundary>
+        </SideInsets>
+      </WindowOrigin>
     </SafeAreaProvider>
   );
 }
