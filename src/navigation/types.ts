@@ -12,7 +12,6 @@ export type SettingsStackParamList = {
   WaterSettings: undefined;
   MoodSettings: undefined;
   NotesSettings: undefined;
-  DigestionSettings: undefined;
   RemindersSettings: undefined;
   DataSettings: undefined;
   StepGoal: undefined;

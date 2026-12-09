@@ -327,6 +327,11 @@ export const settings: Messages<typeof en> = {
     afterMeals: 'Depois das refeições',
     eachMealOnThe:
       'Cada refeição na aba Comida ganha um “Como foi?” assim que tiver algum alimento. É só para você rever depois e nunca afeta os pontos de rota.',
+    digestion: 'Digestão',
+    trackDigestion: 'Acompanhar digestão',
+    rateEachOne: 'Registre cada evacuação e avalie como foi, de 1 a 5',
+    digestionNote:
+      'Aparece na página Comida e em Tendências, ao lado da sua fibra. Não rende waypoints, e desligar mantém o que você registrou.',
   },
   foodDisplay: {
     greekYogurtWithBerries: 'Iogurte grego com frutas vermelhas',
@@ -460,10 +465,6 @@ export const settings: Messages<typeof en> = {
     dailyCheckIn: 'Registro de humor diário',
     off: 'Desligado',
   },
-  digestionSummary: {
-    onFood: 'Na página Comida',
-    off: 'Desligado',
-  },
   notesSummary: {
     onToday: 'Na aba Hoje',
     off: 'Desligado',
@@ -510,15 +511,6 @@ export const settings: Messages<typeof en> = {
   moodSettings: {
     moodAndStress: 'Humor e estresse',
     reminder: 'Lembrete',
-  },
-  digestionSettings: {
-    digestion: 'Digestão',
-    trackDigestion: 'Acompanhar digestão',
-    rateEachOne: 'Registre cada evacuação e avalie como foi, de 1 a 5',
-    trackFiber: 'Acompanhar fibra',
-    fiberWithNoTarget: 'Gramas por dia, sem meta',
-    onlyForYou:
-      'Aparece na página Comida e em Tendências, ao lado da sua fibra. Não rende waypoints, e desligar mantém o que você registrou.',
   },
   notesSettings: {
     notes: 'Notas',
@@ -584,7 +576,6 @@ export const settings: Messages<typeof en> = {
     water: 'Água',
     moodAndStress: 'Humor e estresse',
     notes: 'Notas',
-    digestion: 'Digestão',
     medication: 'Medicação',
     app: 'App',
     reminders: 'Lembretes',

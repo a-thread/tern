@@ -14,7 +14,6 @@ import WeightSettingsScreen from './weight/WeightSettingsScreen';
 import WaterSettingsScreen from './water/WaterSettingsScreen';
 import MoodSettingsScreen from './mood/MoodSettingsScreen';
 import NotesSettingsScreen from './notes/NotesSettingsScreen';
-import DigestionSettingsScreen from './digestion/DigestionSettingsScreen';
 import RemindersSettingsScreen from './reminders/RemindersSettingsScreen';
 import DataSettingsScreen from './data/DataSettingsScreen';
 import AboutScreen from './about/AboutScreen';
@@ -36,10 +35,6 @@ export default function SettingsStack() {
       <Stack.Screen name='WaterSettings' component={WaterSettingsScreen} />
       <Stack.Screen name='MoodSettings' component={MoodSettingsScreen} />
       <Stack.Screen name='NotesSettings' component={NotesSettingsScreen} />
-      <Stack.Screen
-        name='DigestionSettings'
-        component={DigestionSettingsScreen}
-      />
       <Stack.Screen
         name='RemindersSettings'
         component={RemindersSettingsScreen}

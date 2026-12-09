@@ -314,6 +314,11 @@ export const settings = {
     afterMeals: 'After meals',
     eachMealOnThe:
       'Each meal on the Food page gets a "How was it?" once it has food in it. It is only for you to look back on, and never affects waypoints.',
+    digestion: 'Digestion',
+    trackDigestion: 'Track digestion',
+    rateEachOne: 'Log each bowel movement and rate how it went, 1 to 5',
+    digestionNote:
+      'It shows on the Food page and in Trends, next to your fiber. It earns no waypoints, and turning it off keeps what you logged.',
   },
   foodDisplay: {
     greekYogurtWithBerries: 'Greek yogurt with berries',
@@ -443,10 +448,6 @@ export const settings = {
     dailyCheckIn: 'Daily check-in',
     off: 'Off',
   },
-  digestionSummary: {
-    onFood: 'On the Food page',
-    off: 'Off',
-  },
   notesSummary: {
     onToday: 'On Today',
     off: 'Off',
@@ -493,15 +494,6 @@ export const settings = {
   moodSettings: {
     moodAndStress: 'Mood and stress',
     reminder: 'Reminder',
-  },
-  digestionSettings: {
-    digestion: 'Digestion',
-    trackDigestion: 'Track digestion',
-    rateEachOne: 'Log each bowel movement and rate how it went, 1 to 5',
-    trackFiber: 'Track fiber',
-    fiberWithNoTarget: 'Grams a day, with no target',
-    onlyForYou:
-      'It shows on the Food page and in Trends, next to your fiber. It earns no waypoints, and turning it off keeps what you logged.',
   },
   notesSettings: {
     notes: 'Notes',
@@ -567,7 +559,6 @@ export const settings = {
     water: 'Water',
     moodAndStress: 'Mood and stress',
     notes: 'Notes',
-    digestion: 'Digestion',
     medication: 'Medication',
     app: 'App',
     reminders: 'Reminders',

@@ -15,7 +15,6 @@ import { weightSummary } from './weightSummary';
 import { waterSummary } from './waterSummary';
 import { moodSummary } from './moodSummary';
 import { notesSummary } from './notesSummary';
-import { digestionSummary } from './digestionSummary';
 import { medicationSummary } from './medicationSummary';
 
 // The one-line summaries on the Settings index, each owned by its feature.
@@ -125,10 +124,6 @@ describe('settings index summaries', () => {
   it('sums up mood, notes and medication', () => {
     expect(moodSummary(with_({ trackMood: true }))).toBe('Daily check-in');
     expect(moodSummary(with_({ trackMood: false }))).toBe('Off');
-    expect(digestionSummary(with_({ trackDigestion: true }))).toBe(
-      'On the Food page',
-    );
-    expect(digestionSummary(with_({ trackDigestion: false }))).toBe('Off');
     expect(notesSummary(with_({ trackNotes: true }))).toBe('On Today');
     expect(notesSummary(with_({ trackNotes: false }))).toBe('Off');
     expect(medicationSummary(with_({ medications: [] }))).toBe('Optional');

@@ -51,6 +51,17 @@ export default function FoodSettingsScreen() {
           </Group>
           <FootNote>{t('settings.foodSettings.eachMealOnThe')}</FootNote>
 
+          <GroupLabel>{t('settings.foodSettings.digestion')}</GroupLabel>
+          <Group>
+            <ToggleRow
+              title={t('settings.foodSettings.trackDigestion')}
+              sub={t('settings.foodSettings.rateEachOne')}
+              on={settings.trackDigestion}
+              onToggle={(v) => updateSettings({ trackDigestion: v })}
+            />
+          </Group>
+          <FootNote>{t('settings.foodSettings.digestionNote')}</FootNote>
+
           <GroupLabel>{t('settings.foodSettings.reminders')}</GroupLabel>
           <Group>
             <MealReminderRows />
