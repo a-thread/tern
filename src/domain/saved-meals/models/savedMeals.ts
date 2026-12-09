@@ -1,13 +1,14 @@
 import { cleanSpaces, sameName } from '@shared/utils/text';
 import {
   dayTotals,
+  fiberTotal,
   type FoodEntry,
   type Meal,
   type NewFoodEntry,
   type Tier,
 } from '../../food/models/foodEntry';
 import { brandName } from '../../food/models/foodName';
-import { Servings } from '../../food/models/servings';
+import { fiberField, Servings } from '../../food/models/servings';
 import {
   amountOf,
   parseMeasure,
@@ -96,6 +97,7 @@ export function snapshotItems(entries: FoodEntry[]): SavedMealItem[] {
     protein: e.protein,
     carbs: e.carbs,
     fat: e.fat,
+    ...fiberField(e.fiber),
     tier: e.tier,
     tierOverridden: e.tierOverridden,
     measure: e.measure,
@@ -149,6 +151,8 @@ export function recipeEntry(
   logMeal: Meal,
 ): NewFoodEntry {
   const total = savedMealTotals(meal.items);
+  // A recipe only carries fiber when every item had a figure, so it never under-reports.
+  const fiber = fiberTotal(meal.items);
   const per = (v: number) => Math.round((v / meal.servings) * 10) / 10;
   const base = {
     name: meal.name,
@@ -169,6 +173,7 @@ export function recipeEntry(
       protein: t(total.protein),
       carbs: t(total.carbs),
       fat: t(total.fat),
+      ...fiberField(fiber.complete ? t(fiber.grams) : undefined),
     };
   }
   return {
@@ -179,6 +184,7 @@ export function recipeEntry(
     protein: per(total.protein),
     carbs: per(total.carbs),
     fat: per(total.fat),
+    ...fiberField(fiber.complete ? per(fiber.grams) : undefined),
   };
 }
 

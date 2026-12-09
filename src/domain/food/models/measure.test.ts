@@ -265,6 +265,16 @@ describe('startingMeasure', () => {
 });
 
 describe('parseMeasure', () => {
+  it('keeps fiber per 100 g, so a changed amount scales it too', () => {
+    const oats = {
+      ...egg,
+      per100: { ...egg.per100, fiber: 10 },
+    };
+    expect(parseMeasure(JSON.parse(JSON.stringify(oats)))?.per100.fiber).toBe(
+      10,
+    );
+  });
+
   it('accepts what was stored', () => {
     expect(parseMeasure(JSON.parse(JSON.stringify(egg)))).toEqual(egg);
   });

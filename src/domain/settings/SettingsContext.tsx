@@ -134,6 +134,7 @@ export function SettingsProvider({
               ? saved.trackCalories
               : defaults.trackMacros,
           ),
+          trackFiber: flag(saved?.trackFiber, defaults.trackFiber),
           proteinAsMinimum: flag(
             saved?.proteinAsMinimum,
             defaults.proteinAsMinimum,

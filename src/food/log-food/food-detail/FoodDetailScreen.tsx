@@ -25,7 +25,11 @@ import { ServingsStepper } from '../../components/ServingsStepper/ServingsSteppe
 import { MealPicker } from '../../components/MealPicker/MealPicker';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
-import { gramsOf, scaleForGrams } from '@/domain/food/models/servings';
+import {
+  fiberField,
+  gramsOf,
+  scaleForGrams,
+} from '@/domain/food/models/servings';
 import {
   addPortions,
   amountOf,
@@ -55,7 +59,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
   const insets = useSafeAreaInsets();
   const { addFoodEntry } = useFood();
   const { addDraftItem } = useSavedMeals();
-  const { showTiers, showTierNumber, showCalories, showMacros } =
+  const { showTiers, showTierNumber, showCalories, showMacros, showFiber } =
     useFoodDisplay();
 
   // Gram-sized foods are logged by amount; anything else ("1 bar") by servings.
@@ -109,6 +113,9 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
         protein: result.protein * servings,
         carbs: result.carbs * servings,
         fat: result.fat * servings,
+        ...fiberField(
+          result.fiber === undefined ? undefined : result.fiber * servings,
+        ),
       };
 
   const add = () => {
@@ -123,6 +130,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
           protein: result.protein,
           carbs: result.carbs,
           fat: result.fat,
+          ...fiberField(result.fiber),
         };
     const food = {
       name: result.name,
@@ -171,7 +179,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
         </View>
 
         {/* No card at all when neither calories nor macros are shown. */}
-        {showCalories || showMacros ? (
+        {showCalories || showMacros || showFiber ? (
           <View style={s.calCard}>
             {showCalories ? (
               <View>
@@ -181,20 +189,31 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
                 <Text style={s.calLabel}>{t('food.foodDetail.calories')}</Text>
               </View>
             ) : null}
-            {showMacros ? (
+            {showMacros || showFiber ? (
               <View style={s.macroMini}>
-                <MacroMini
-                  value={sizesLoading ? null : shown.protein}
-                  label={t('food.foodDetail.protein')}
-                />
-                <MacroMini
-                  value={sizesLoading ? null : shown.carbs}
-                  label={t('food.foodDetail.carbs')}
-                />
-                <MacroMini
-                  value={sizesLoading ? null : shown.fat}
-                  label={t('food.foodDetail.fat')}
-                />
+                {showMacros ? (
+                  <>
+                    <MacroMini
+                      value={sizesLoading ? null : shown.protein}
+                      label={t('food.foodDetail.protein')}
+                    />
+                    <MacroMini
+                      value={sizesLoading ? null : shown.carbs}
+                      label={t('food.foodDetail.carbs')}
+                    />
+                    <MacroMini
+                      value={sizesLoading ? null : shown.fat}
+                      label={t('food.foodDetail.fat')}
+                    />
+                  </>
+                ) : null}
+                {showFiber ? (
+                  <MacroMini
+                    // A dash when this food has no fiber figure: unknown, not zero.
+                    value={sizesLoading ? null : (shown.fiber ?? null)}
+                    label={t('food.foodDetail.fiber')}
+                  />
+                ) : null}
               </View>
             ) : null}
           </View>

@@ -652,6 +652,8 @@ export const settings: Messages<typeof en> = {
     aDailyCalorieTarget: 'Uma meta diária de calorias e a contagem de calorias',
     trackMacros: 'Acompanhar macros',
     proteinCarbAndFat: 'Metas de proteína, carboidrato e gordura',
+    trackFiber: 'Acompanhar fibra',
+    fiberWithNoTarget: 'Gramas por dia, sem meta',
     targetsAreAReference:
       'As metas são um ponto de referência, não um limite. O Tern não avisa quando você passa delas, e passar nunca afeta sua sequência nem seus pontos de rota.',
     mealsStillLogCalories:

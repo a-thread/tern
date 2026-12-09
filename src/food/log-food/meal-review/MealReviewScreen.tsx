@@ -12,7 +12,8 @@ import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
 import { SwipeToRemove } from '../../components/SwipeToRemove/SwipeToRemove';
 import type { RootStackParamList } from '@/navigation/types';
 import { Meals } from '@/domain/food/models/meals';
-import { dayTotals } from '@/domain/food/models/foodEntry';
+import { dayTotals, fiberTotal } from '@/domain/food/models/foodEntry';
+import { fiberText } from '@/domain/food/models/fiberText';
 import { useFood } from '@/domain/food/FoodContext';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import ItemRow from '../../components/ItemRow/ItemRow';
@@ -29,7 +30,7 @@ export default function MealReviewScreen({ navigation, route }: Props) {
   const { meal } = route.params;
   const insets = useSafeAreaInsets();
   const { foodLog, removeFoodEntry } = useFood();
-  const { showCalories, showMacros } = useFoodDisplay();
+  const { showCalories, showMacros, showFiber } = useFoodDisplay();
   // Editing and saving live on the root stack, above this one.
   const root =
     navigation.getParent<NativeStackNavigationProp<RootStackParamList>>();
@@ -68,14 +69,30 @@ export default function MealReviewScreen({ navigation, route }: Props) {
           </Text>
         </View>
 
-        {entries.length && showMacros ? (
+        {entries.length && (showMacros || showFiber) ? (
           <View style={s.macros}>
-            <Macro
-              value={totals.protein}
-              label={t('food.mealReview.protein')}
-            />
-            <Macro value={totals.carbs} label={t('food.mealReview.carbs')} />
-            <Macro value={totals.fat} label={t('food.mealReview.fat')} />
+            {showMacros ? (
+              <>
+                <Macro
+                  value={`${Math.round(totals.protein)}g`}
+                  label={t('food.mealReview.protein')}
+                />
+                <Macro
+                  value={`${Math.round(totals.carbs)}g`}
+                  label={t('food.mealReview.carbs')}
+                />
+                <Macro
+                  value={`${Math.round(totals.fat)}g`}
+                  label={t('food.mealReview.fat')}
+                />
+              </>
+            ) : null}
+            {showFiber ? (
+              <Macro
+                value={fiberText(fiberTotal(entries))}
+                label={t('food.mealReview.fiber')}
+              />
+            ) : null}
           </View>
         ) : null}
 
@@ -123,11 +140,11 @@ export default function MealReviewScreen({ navigation, route }: Props) {
   );
 }
 
-function Macro({ value, label }: { value: number; label: string }) {
+function Macro({ value, label }: { value: string; label: string }) {
   const s = useStyles();
   return (
     <View style={{ flex: 1 }}>
-      <Text style={s.macroVal}>{Math.round(value)}g</Text>
+      <Text style={s.macroVal}>{value}</Text>
       <Text style={s.macroLabel}>{label}</Text>
     </View>
   );

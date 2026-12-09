@@ -364,3 +364,25 @@ describe('stored items', () => {
     expect(readItems('not a list')).toEqual([]);
   });
 });
+
+describe('recipe fiber', () => {
+  const recipe = (fibers: (number | undefined)[]): SavedMeal => ({
+    ...meal('Soup'),
+    servings: 4,
+    items: snapshotItems(
+      fibers.map((fiber, i) =>
+        entry(`item${i}`, fiber === undefined ? {} : { fiber }),
+      ),
+    ),
+  });
+
+  it('shares fiber out per serving when every item had a figure', () => {
+    expect(recipeEntry(recipe([6, 10]), 1, Meal.Lunch).fiber).toBe(4);
+  });
+
+  it('leaves fiber out when an item had none, rather than under-report it', () => {
+    expect(
+      recipeEntry(recipe([6, undefined]), 1, Meal.Lunch),
+    ).not.toHaveProperty('fiber');
+  });
+});

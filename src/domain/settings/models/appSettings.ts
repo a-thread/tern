@@ -36,6 +36,8 @@ export type AppSettings = {
   trackCalories: boolean;
   /** Protein, carb and fat targets and amounts. Independent of calories. */
   trackMacros: boolean;
+  /** Fiber in grams, with no target; off by default so it stays out of the way. */
+  trackFiber: boolean;
   /** Optional intake bars on the Food page; off by default so it stays out of the way. */
   showIntakeBars: boolean;
   /** Calorie "target zone" for the intake bar; null derives one from calorieTarget. */
@@ -112,6 +114,7 @@ export const initialSettings: AppSettings = {
   trackFood: true,
   trackCalories: true,
   trackMacros: true,
+  trackFiber: false,
   showIntakeBars: true,
   calorieZone: null,
   proteinAsMinimum: true,

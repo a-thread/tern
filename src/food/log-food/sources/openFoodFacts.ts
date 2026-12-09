@@ -8,6 +8,7 @@ import { isVolumeAmount } from '@/domain/food/models/volume';
 import { FoodApiError, getJson } from '@/domain/food/sources/http';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { FoodSource } from '@/domain/food/models/foodSource';
+import { fiberField } from '@/domain/food/models/servings';
 import { brandName, cleanFoodName } from '@/domain/food/models/foodName';
 import {
   isFoodApiLogOn,
@@ -77,6 +78,7 @@ export function productToResult(p: OffProduct): SearchResult | null {
     protein: round1(toFiniteNumber(n['proteins_100g']) ?? 0),
     carbs: round1(toFiniteNumber(n['carbohydrates_100g']) ?? 0),
     fat: round1(toFiniteNumber(n['fat_100g']) ?? 0),
+    ...fiberField(toFiniteNumber(n['fiber_100g'])),
     tier,
     portions,
     liquid:

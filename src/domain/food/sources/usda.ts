@@ -3,6 +3,7 @@ import { getJson } from './http';
 import { nounFor } from '../models/measure';
 import type { Portion, SearchResult } from './searchResult';
 import { FoodSource } from '../models/foodSource';
+import { fiberField } from '../models/servings';
 import { isFoodApiLogOn, logFoodApi, portionsText } from './foodApiLog';
 
 /**
@@ -55,6 +56,7 @@ const KCAL = { ids: [1008, 2047, 2048], numbers: ['208', '957', '958'] };
 const PROTEIN = { ids: [1003], numbers: ['203'] };
 const FAT = { ids: [1004], numbers: ['204'] };
 const CARBS = { ids: [1005], numbers: ['205'] };
+const FIBER = { ids: [1079], numbers: ['291'] };
 const KJ = { ids: [1062], numbers: ['268'] };
 
 function nutrient(
@@ -219,6 +221,7 @@ export function usdaFoodToResult(f: UsdaFood): SearchResult | null {
     protein: round1(Math.max(nutrient(list, PROTEIN) ?? 0, 0)),
     carbs: round1(Math.max(nutrient(list, CARBS) ?? 0, 0)),
     fat: round1(Math.max(nutrient(list, FAT) ?? 0, 0)),
+    ...fiberField(nutrient(list, FIBER)),
     tier: null,
     portions: portions.length ? portions : undefined,
     source: FoodSource.Usda,

@@ -72,6 +72,12 @@ export default function TargetsScreen() {
             on={trackMacros}
             onToggle={(v) => updateSettings({ trackMacros: v })}
           />
+          <ToggleRow
+            title={t('settings.targets.trackFiber')}
+            sub={t('settings.targets.fiberWithNoTarget')}
+            on={settings.trackFiber}
+            onToggle={(v) => updateSettings({ trackFiber: v })}
+          />
         </Group>
 
         {trackCalories || trackMacros ? (

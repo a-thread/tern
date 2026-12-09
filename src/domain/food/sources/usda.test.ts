@@ -106,6 +106,21 @@ describe('usdaFoodToResult', () => {
     expect(lamb).toMatchObject({ protein: 17.5, carbs: 0, fat: 18.6 });
   });
 
+  it('keeps fiber when USDA has a figure, by id or number, and leaves it out when not', () => {
+    const oats = (fiber: { nutrientId?: number; nutrientNumber?: string }) =>
+      usdaFoodToResult({
+        fdcId: 1,
+        description: 'Oats',
+        foodNutrients: [
+          { nutrientId: 1008, value: 379 },
+          { ...fiber, value: 10.08 },
+        ],
+      });
+    expect(oats({ nutrientId: 1079 })?.fiber).toBe(10.1);
+    expect(oats({ nutrientNumber: '291' })?.fiber).toBe(10.1);
+    expect(usdaFoodToResult(apple)).not.toHaveProperty('fiber');
+  });
+
   it('falls back to Atwater energy, the older nutrient numbers, and kilojoules', () => {
     expect(
       usdaFoodToResult({

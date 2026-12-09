@@ -16,6 +16,7 @@ import { SettingsProvider } from '../domain/settings/SettingsContext';
 import { WaterProvider } from '../domain/water/WaterContext';
 import { MealCheckInsProvider } from '../domain/meal-check-ins/MealCheckInsContext';
 import { initialSettings } from '../domain/settings/models/appSettings';
+import { Meal } from '../domain/food/models/foodEntry';
 import { Onboarding, Tips } from '../domain/settings/models/onboarding';
 import FoodScreen from './FoodScreen';
 
@@ -44,13 +45,32 @@ function Grab({ into }: { into: { current: ViewedDay | null } }) {
   return null;
 }
 
-async function open({ checkInAfterMeals = false, withTips = false } = {}) {
+async function open({
+  checkInAfterMeals = false,
+  withTips = false,
+  trackFiber = false,
+} = {}) {
   const backend = createMemoryBackend();
+  if (trackFiber)
+    await backend.food.add(today, {
+      id: 'oats',
+      name: 'Oats',
+      meal: Meal.Breakfast,
+      servings: 1,
+      servingLabel: '1 cup',
+      calories: 300,
+      protein: 10,
+      carbs: 54,
+      fat: 5,
+      fiber: 8,
+      tier: 1,
+    });
   // Tips wait for the setup wizard, so tests that want them have finished it (and Today's).
-  if (checkInAfterMeals || withTips)
+  if (checkInAfterMeals || withTips || trackFiber)
     await backend.settings.save({
       ...initialSettings,
       checkInAfterMeals,
+      trackFiber,
       onboarding: withTips
         ? { ...Onboarding.DONE, tipsSeen: [...Tips.TODAY] }
         : initialSettings.onboarding,
@@ -136,6 +156,18 @@ describe('FoodScreen', () => {
     await waitFor(() =>
       expect(ui.getByText(formatLongDate(today))).toBeTruthy(),
     );
+  });
+
+  it('shows no fiber until it is tracked', async () => {
+    const ui = await open();
+    expect(ui.queryByText('Fiber')).toBeNull();
+  });
+
+  it('shows the fiber eaten that day once it is tracked', async () => {
+    const ui = await open({ trackFiber: true });
+    expect(ui.getByText('Fiber')).toBeTruthy();
+    // The other foods logged that day have no fiber figure, so 8 g is a floor.
+    expect(ui.getByText('8g+')).toBeTruthy();
   });
 
   it('offers no meal check-in until it is turned on', async () => {

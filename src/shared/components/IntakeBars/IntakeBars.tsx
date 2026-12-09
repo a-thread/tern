@@ -23,7 +23,8 @@ import {
   zoneStatus,
 } from '@/domain/food/models/intakeZone';
 import { percentsFromMacros } from '@/domain/food/models/macroSplit';
-import { dayTotals } from '@/domain/food/models/foodEntry';
+import { dayTotals, fiberTotal } from '@/domain/food/models/foodEntry';
+import { fiberText } from '@/domain/food/models/fiberText';
 import { useFood } from '@/domain/food/FoodContext';
 import { tierShares } from './models/tierShares';
 import { NovaInfoSheet } from '../NovaInfoSheet/NovaInfoSheet';
@@ -52,6 +53,7 @@ export function IntakeBars() {
   const {
     showCalories,
     showMacros,
+    showFiber,
     showTiers,
     tracksCalories,
     hasIntakeSummary,
@@ -71,7 +73,7 @@ export function IntakeBars() {
   // Macros first (while tracked); the processing split only when processing levels are shown;
   // calories last.
   const pages: IntakePage[] = [
-    ...(showMacros ? [IntakePage.Macros] : []),
+    ...(showMacros || showFiber ? [IntakePage.Macros] : []),
     ...(showTiers ? [IntakePage.Processing] : []),
     ...(showCalories ? [IntakePage.Calories] : []),
   ];
@@ -206,13 +208,19 @@ export function IntakeBars() {
               ) : (
                 <View>
                   <View style={s.titleRow}>
-                    <Text style={s.title}>{t('shared.intakeBars.macros')}</Text>
-                    <InfoDot
-                      label={t('shared.intakeBars.aboutYourMacroTargets')}
-                      onPress={() => setInfo(IntakeInfoKind.Macros)}
-                    />
+                    <Text style={s.title}>
+                      {showMacros
+                        ? t('shared.intakeBars.macros')
+                        : t('shared.intakeBars.fiber')}
+                    </Text>
+                    {showMacros ? (
+                      <InfoDot
+                        label={t('shared.intakeBars.aboutYourMacroTargets')}
+                        onPress={() => setInfo(IntakeInfoKind.Macros)}
+                      />
+                    ) : null}
                   </View>
-                  {MACROS.map(({ key, label, color }) => {
+                  {(showMacros ? MACROS : []).map(({ key, label, color }) => {
                     const target = settings.macroTargets[key];
                     const minimum =
                       key === 'protein' && settings.proteinAsMinimum;
@@ -250,6 +258,17 @@ export function IntakeBars() {
                       </View>
                     );
                   })}
+                  {showFiber ? (
+                    // No target and no bar: fiber is a number to notice, not a goal to fill.
+                    <View style={[s.macroTop, { marginTop: space.sm }]}>
+                      <Text style={s.macroLabel}>
+                        {t('shared.intakeBars.fiber')}
+                      </Text>
+                      <Text style={s.macroSub}>
+                        {fiberText(fiberTotal(entries))}
+                      </Text>
+                    </View>
+                  ) : null}
                 </View>
               )}
             </View>

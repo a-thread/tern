@@ -16,6 +16,7 @@ export type FoodRow = {
   protein: number | string;
   carbs: number | string;
   fat: number | string;
+  fiber?: number | string | null;
   tier: number;
   tier_overridden: boolean;
   measure?: unknown;
@@ -40,6 +41,7 @@ export function rowToFood(row: FoodRow): FoodEntry {
     protein: Number(row.protein),
     carbs: Number(row.carbs),
     fat: Number(row.fat),
+    ...(row.fiber != null && { fiber: Number(row.fiber) }),
     tier: row.tier as Tier,
     tierOverridden: row.tier_overridden || undefined,
     measure: parseMeasure(row.measure),
@@ -57,6 +59,7 @@ const COLUMNS: Record<keyof NewFoodEntry, string> = {
   protein: 'protein',
   carbs: 'carbs',
   fat: 'fat',
+  fiber: 'fiber',
   tier: 'tier',
   tierOverridden: 'tier_overridden',
   measure: 'measure',

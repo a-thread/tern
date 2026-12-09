@@ -3,6 +3,7 @@ import type { Tier } from '../../food/models/foodEntry';
 import { allWordsPrefix, keyWords, wordsOf } from '../../food/models/foodQuery';
 import { scoreResult } from '../../food/models/foodRanking';
 import { FoodSource } from '../../food/models/foodSource';
+import { fiberField } from '../../food/models/servings';
 
 /** Built from USDA data, synced from the backend. Nutrition per 100 g. */
 export type CommonFood = {
@@ -15,6 +16,8 @@ export type CommonFood = {
   protein: number;
   carbs: number;
   fat: number;
+  /** Absent when USDA had no figure. */
+  fiber?: number;
   portions?: Portion[];
   /** 1 is the most common. */
   rank: number;
@@ -61,6 +64,7 @@ export function commonFoodToResult(f: CommonFood): SearchResult {
     protein: f.protein,
     carbs: f.carbs,
     fat: f.fat,
+    ...fiberField(f.fiber),
     tier: f.tier,
     ...(f.portions?.length ? { portions: f.portions } : {}),
     source: FoodSource.Common,

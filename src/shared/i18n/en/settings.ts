@@ -635,6 +635,8 @@ export const settings = {
     aDailyCalorieTarget: 'A daily calorie target and calorie counts',
     trackMacros: 'Track macros',
     proteinCarbAndFat: 'Protein, carb and fat targets',
+    trackFiber: 'Track fiber',
+    fiberWithNoTarget: 'Grams a day, with no target',
     targetsAreAReference:
       "Targets are a reference point, not a limit. Tern won't alert you for going over, and going over never affects your streak or waypoints.",
     mealsStillLogCalories:
