@@ -279,7 +279,8 @@ export default function FoodScreen() {
                               }
                             />,
                           ]
-                        : core && !skipped && !planning
+                        : // A meal with a plan in it isn't one to mark as "nothing".
+                          core && !skipped && !planning && !planned.length
                           ? [
                               // The first open meal's is where the "counts as logged" tip points.
                               <View

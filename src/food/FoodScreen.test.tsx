@@ -56,8 +56,12 @@ async function open({
   trackMacros = true,
   plannedToday = false,
   plannedTea = false,
+  noBreakfastEaten = false,
 } = {}) {
   const backend = createMemoryBackend();
+  if (noBreakfastEaten)
+    for (const f of await backend.food.load(today))
+      if (f.meal === Meal.Breakfast) await backend.food.remove(f.id);
   if (plannedToday)
     await backend.food.add(today, {
       id: 'planned-oats',
@@ -289,6 +293,14 @@ describe('FoodScreen', () => {
   it('offers no "Ate all" for a single planned food', async () => {
     const ui = await open({ plannedToday: true });
     expect(ui.queryByText('Ate all')).toBeNull();
+  });
+
+  it('offers no "nothing today" for a meal with food planned in it', async () => {
+    const ui = await open({ noBreakfastEaten: true });
+    expect(ui.getByText('No breakfast today')).toBeTruthy();
+    const planned = await open({ noBreakfastEaten: true, plannedToday: true });
+    expect(planned.getByText('Planned oats')).toBeTruthy();
+    expect(planned.queryByText('No breakfast today')).toBeNull();
   });
 
   it('plans a day ahead: a note, a way to add food, and nothing to skip', async () => {
