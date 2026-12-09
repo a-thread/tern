@@ -1,9 +1,6 @@
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
-import {
-  FiberMinimum,
-  FiberMinimumSource,
-} from '@/domain/settings/models/fiberMinimum';
+import { FiberMinimumSource } from '@/domain/settings/models/fiberMinimum';
 
 export enum IntakeInfoKind {
   Calories = 'calories',
@@ -22,19 +19,14 @@ export type IntakeInfoCopy = {
 export type FiberInfo = { minimum: number; source: FiberMinimumSource };
 
 function fiberPoint({ minimum, source }: FiberInfo) {
-  const guideline = {
-    grams: formatNumber(FiberMinimum.G_PER_1000_KCAL),
-    calories: formatNumber(1000),
-  };
+  const grams = formatNumber(minimum);
   switch (source) {
     case FiberMinimumSource.CalorieTarget:
-      return t('shared.intakeInfoCopy.fiberFollowsCalories', guideline);
+      return t('shared.intakeInfoCopy.fiberFromCalories', { grams });
     case FiberMinimumSource.Guideline:
-      return t('shared.intakeInfoCopy.fiberFollowsGuideline', guideline);
+      return t('shared.intakeInfoCopy.fiberFromGuideline', { grams });
     case FiberMinimumSource.ByHand:
-      return t('shared.intakeInfoCopy.fiberSetByYou', {
-        grams: formatNumber(minimum),
-      });
+      return t('shared.intakeInfoCopy.fiberByHand', { grams });
   }
 }
 
@@ -60,12 +52,7 @@ export function intakeInfoCopy(
     return {
       title: t('shared.intakeInfoCopy.aboutFiber'),
       lead: t('shared.intakeInfoCopy.manyFoodsDontListFiber'),
-      points: [
-        t('shared.intakeInfoCopy.unknownNotZero'),
-        t('shared.intakeInfoCopy.whereFiberIsMissing'),
-        ...(fiber ? [fiberPoint(fiber)] : []),
-        t('shared.intakeInfoCopy.thePercentageIsYourMinimum'),
-      ],
+      points: fiber ? [fiberPoint(fiber)] : [],
       action: t('shared.intakeInfoCopy.changeTheMinimum'),
     };
   return {

@@ -39,22 +39,16 @@ export const shared = {
     proteinCarbsAndFat: 'Protein, carbs and fat are all guides to fill toward.',
     thePercentagesAreYour:
       "The percentages are your split: each macro's share of the energy in your targets. Change the split, or pick a preset, under Settings, then Calorie & macro targets.",
-    fiberFollowsCalories:
-      'Fiber is a minimum too, never a limit. It follows your calorie target: {{grams}} g for every {{calories}} calories.',
-    fiberFollowsGuideline:
-      'Fiber is a minimum too, never a limit, set at the usual guideline of {{grams}} g for every {{calories}} calories.',
-    fiberSetByYou:
-      'Fiber is a minimum too, never a limit. Yours is {{grams}} g, which you set under Calorie & macro targets.',
     aboutFiber: 'About fiber',
-    manyFoodsDontListFiber:
-      "Many foods don't list fiber, so your total is often a floor.",
-    unknownNotZero:
-      "When a food has no fiber figure, Tern counts it as unknown rather than zero, and the day's total gets a + to show there may be more.",
-    whereFiberIsMissing:
-      'Common foods usually have it. Packaged foods and recipes are the most often missing it. When you add a food by hand, you can type its fiber in.',
-    thePercentageIsYourMinimum:
-      "The percentage is how much of your minimum you've reached.",
     changeTheMinimum: 'Change the minimum',
+    manyFoodsDontListFiber:
+      "Many foods don't list fiber, so a + on your total means there may be more.",
+    fiberFromCalories:
+      "The % is how much of your {{grams}} g minimum you've reached. It follows your calorie target.",
+    fiberFromGuideline:
+      "The % is how much of your {{grams}} g minimum you've reached, from the usual guideline.",
+    fiberByHand:
+      "The % is how much of your {{grams}} g minimum you've reached. You set it yourself.",
   },
   intakeBars: {
     protein: 'Protein',

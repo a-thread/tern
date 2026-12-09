@@ -43,22 +43,16 @@ export const shared: Messages<typeof en> = {
       'La proteína, los carbohidratos y la grasa son guías que puedes ir llenando.',
     thePercentagesAreYour:
       'Los porcentajes son tu distribución: la parte de la energía de tus metas que aporta cada macro. Cambia la distribución, o elige una predefinida, en Ajustes y luego Metas de calorías y macros.',
-    fiberFollowsCalories:
-      'La fibra también es un mínimo, nunca un límite. Sigue tu meta de calorías: {{grams}} g por cada {{calories}} calorías.',
-    fiberFollowsGuideline:
-      'La fibra también es un mínimo, nunca un límite, según la recomendación habitual de {{grams}} g por cada {{calories}} calorías.',
-    fiberSetByYou:
-      'La fibra también es un mínimo, nunca un límite. El tuyo es {{grams}} g, que elegiste en Metas de calorías y macros.',
     aboutFiber: 'Sobre la fibra',
-    manyFoodsDontListFiber:
-      'Muchos alimentos no indican la fibra, así que tu total suele ser un mínimo.',
-    unknownNotZero:
-      'Cuando un alimento no tiene dato de fibra, Tern lo cuenta como desconocido y no como cero, y el total del día lleva un + para mostrar que puede haber más.',
-    whereFiberIsMissing:
-      'Los alimentos comunes suelen tenerla. A los envasados y a las recetas es a los que más les falta. Al añadir un alimento a mano, puedes escribir su fibra.',
-    thePercentageIsYourMinimum:
-      'El porcentaje es cuánto de tu mínimo has alcanzado.',
     changeTheMinimum: 'Cambiar el mínimo',
+    manyFoodsDontListFiber:
+      'Muchos alimentos no indican la fibra, así que un + en tu total significa que puede haber más.',
+    fiberFromCalories:
+      'El % es cuánto de tu mínimo de {{grams}} g has alcanzado. Sigue tu meta de calorías.',
+    fiberFromGuideline:
+      'El % es cuánto de tu mínimo de {{grams}} g has alcanzado, según la recomendación habitual.',
+    fiberByHand:
+      'El % es cuánto de tu mínimo de {{grams}} g has alcanzado. Lo elegiste tú.',
   },
   intakeBars: {
     protein: 'Proteína',
