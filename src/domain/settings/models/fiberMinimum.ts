@@ -1,4 +1,4 @@
-/** An optional daily fiber floor in grams: where it starts and the range it can take. */
+/** The daily fiber floor in grams: where it starts and the range it can take. */
 export class FiberMinimum {
   static readonly DEFAULT_G = 25;
 

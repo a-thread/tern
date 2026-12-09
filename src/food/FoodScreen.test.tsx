@@ -50,7 +50,7 @@ async function open({
   withTips = false,
   trackFiber = false,
   fiberOff = false,
-  fiberMinimum = null as number | null,
+  fiberMinimum = 25,
   trackMacros = true,
 } = {}) {
   const backend = createMemoryBackend();
@@ -168,17 +168,11 @@ describe('FoodScreen', () => {
     expect(ui.queryByText(/^Fiber/)).toBeNull();
   });
 
-  it('shows the fiber eaten that day once it is tracked', async () => {
-    const ui = await open({ trackFiber: true });
-    expect(ui.getByText('Fiber')).toBeTruthy();
-    // The other foods logged that day have no fiber figure, so 8 g is a floor.
-    expect(ui.getByText('8g+')).toBeTruthy();
-  });
-
-  it('measures fiber against a minimum, like protein', async () => {
-    const ui = await open({ trackFiber: true, fiberMinimum: 25 });
+  it('measures the fiber eaten against the daily minimum, like protein', async () => {
+    const ui = await open({ trackFiber: true, fiberMinimum: 30 });
     expect(ui.getByText('Fiber (min)')).toBeTruthy();
-    expect(ui.getByText('8+ / 25 g')).toBeTruthy();
+    // The other foods logged that day have no fiber figure, so 8 g is a floor.
+    expect(ui.getByText('8+ / 30 g')).toBeTruthy();
   });
 
   it('shows no fiber while macros are off: it is one of them', async () => {

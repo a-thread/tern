@@ -645,11 +645,8 @@ export const settings: Messages<typeof en> = {
     somethingToReachNot: 'Algo a alcançar, não um limite',
     fiber: 'Fibra',
     includeFiber: 'Incluir fibra',
-    gramsBesideTheMacros:
-      'Gramas por dia, junto com proteína, carboidratos e gordura',
-    aDailyMinimum: 'Um mínimo diário',
-    somethingToReachNeverALimit: 'Algo a alcançar, nunca um limite',
-    minimum: 'Mínimo',
+    gramsTowardAMinimum: 'Gramas por dia rumo a um mínimo, nunca um limite',
+    dailyMinimum: 'Mínimo diário',
     grams: '{{grams}} g',
     lowerTheMinimum: 'Diminuir o mínimo de fibra',
     raiseTheMinimum: 'Aumentar o mínimo de fibra',

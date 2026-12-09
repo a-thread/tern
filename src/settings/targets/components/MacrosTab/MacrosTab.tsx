@@ -9,10 +9,7 @@ import {
 } from '@shared/components/ui';
 import { MacroSplitPicker } from '@shared/components/MacroSplitPicker/MacroSplitPicker';
 import { useSettings } from '@/domain/settings/SettingsContext';
-import {
-  clampFiberMinimum,
-  FiberMinimum,
-} from '@/domain/settings/models/fiberMinimum';
+import { clampFiberMinimum } from '@/domain/settings/models/fiberMinimum';
 import { SettingsSubRow } from '@/settings/components/SettingsSubRow/SettingsSubRow';
 import { t } from '@shared/i18n/i18n';
 
@@ -21,11 +18,7 @@ export function MacrosTab() {
   const { settings, updateSettings } = useSettings();
   const { trackFiber, fiberMinimum } = settings;
   const stepMinimum = (by: number) =>
-    updateSettings({
-      fiberMinimum: clampFiberMinimum(
-        (fiberMinimum ?? FiberMinimum.DEFAULT_G) + by,
-      ),
-    });
+    updateSettings({ fiberMinimum: clampFiberMinimum(fiberMinimum + by) });
 
   return (
     <>
@@ -49,29 +42,14 @@ export function MacrosTab() {
       <Group>
         <ToggleRow
           title={t('settings.macrosTab.includeFiber')}
-          sub={t('settings.macrosTab.gramsBesideTheMacros')}
+          sub={t('settings.macrosTab.gramsTowardAMinimum')}
           on={trackFiber}
           onToggle={(v) => updateSettings({ trackFiber: v })}
         />
         {trackFiber ? (
           <>
             <Divider />
-            <ToggleRow
-              title={t('settings.macrosTab.aDailyMinimum')}
-              sub={t('settings.macrosTab.somethingToReachNeverALimit')}
-              on={fiberMinimum !== null}
-              onToggle={(v) =>
-                updateSettings({
-                  fiberMinimum: v ? FiberMinimum.DEFAULT_G : null,
-                })
-              }
-            />
-          </>
-        ) : null}
-        {trackFiber && fiberMinimum !== null ? (
-          <>
-            <Divider />
-            <SettingsSubRow label={t('settings.macrosTab.minimum')}>
+            <SettingsSubRow label={t('settings.macrosTab.dailyMinimum')}>
               <Stepper
                 value={t('settings.macrosTab.grams', { grams: fiberMinimum })}
                 onDecrement={() => stepMinimum(-1)}

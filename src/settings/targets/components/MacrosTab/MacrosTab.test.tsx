@@ -29,20 +29,15 @@ async function open() {
 }
 
 describe('MacrosTab fiber', () => {
-  it('includes fiber from the start, with a minimum offered but not set', async () => {
+  it('includes fiber from the start, with a 25 g daily minimum', async () => {
     const ui = await open();
-    expect(ui.getByLabelText('A daily minimum')).toBeTruthy();
-    expect(ui.queryByText('25 g')).toBeNull();
+    expect(ui.getByText('25 g')).toBeTruthy();
     await act(async () => fireEvent.press(ui.getByLabelText('Include fiber')));
-    expect(ui.queryByLabelText('A daily minimum')).toBeNull();
+    expect(ui.queryByText('25 g')).toBeNull();
   });
 
-  it('starts a minimum at 25 g and steps it by a gram', async () => {
+  it('steps the minimum by a gram', async () => {
     const ui = await open();
-    await act(async () =>
-      fireEvent.press(ui.getByLabelText('A daily minimum')),
-    );
-    expect(ui.getByText('25 g')).toBeTruthy();
     await act(async () =>
       fireEvent.press(ui.getByLabelText('Raise the fiber minimum')),
     );

@@ -140,7 +140,7 @@ export function SettingsProvider({
             typeof saved?.fiberMinimum === 'number' &&
             Number.isFinite(saved.fiberMinimum)
               ? clampFiberMinimum(saved.fiberMinimum)
-              : null,
+              : defaults.fiberMinimum,
           proteinAsMinimum: flag(
             saved?.proteinAsMinimum,
             defaults.proteinAsMinimum,
