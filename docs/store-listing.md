@@ -1,6 +1,6 @@
 # Store listing
 
-The store copy, kept here so it changes when the app does. Paste into the Play Console and App Store Connect; the headings below match their fields. Each paragraph and bullet is one line, so it pastes without stray line breaks.
+The store copy. Merging a change here sends it to both stores ([store-listing.yml](../.github/workflows/store-listing.yml)). Headings match the consoles' fields; keep each paragraph and bullet on one line. Italic text is a note and is never sent.
 
 # Google Play
 
@@ -14,7 +14,7 @@ Progress answers to your pace.
 
 ## Full description (4000 characters max)
 
-Inspired by the Arctic tern, the bird with the longest migration on Earth, Tern is a tracker built for the long haul.
+Inspired by the Arctic tern, the bird with the longest migration on Earth, Tern™ is a tracker built for the long haul.
 
 Each day you show up, your Arctic tern travels a little further along its migration. Move when you can, log what sustains you, and always rest when you need to.
 
@@ -101,7 +101,7 @@ food,calorie,step,counter,macro,diary,weight,water,habit,streak,mood,walking,nut
 
 ## Description (4000 characters max)
 
-Inspired by the Arctic tern, the bird with the longest migration on Earth, Tern is a tracker built for the long haul. Each day you show up, your tern travels a little further along its journey. Move when you can, log what sustains you, and always rest when you need to.
+Inspired by the Arctic tern, the bird with the longest migration on Earth, Tern™ is a tracker built for the long haul. Each day you show up, your tern travels a little further along its journey. Move when you can, log what sustains you, and always rest when you need to.
 
 No bargaining with calories. No chasing a size. Just regular movement, and goals you choose.
 
@@ -168,9 +168,13 @@ Tern is designed for adults. It's a tracking tool, not medical advice. Talk to a
 
 https://purlieus.dev/tern/support/
 
+## Privacy Policy URL
+
+https://purlieus.dev/tern/privacy/
+
 ## Marketing URL (optional)
 
-Leave blank for now.
+_Leave blank for now._
 
 ## Copyright
 
@@ -178,7 +182,7 @@ Leave blank for now.
 
 ## What's New
 
-Not shown for the first version; App Store Connect asks for it from the next update on.
+_Not shown for the first version; App Store Connect asks for it from the next update on._
 
 # Spanish and Portuguese
 
@@ -196,7 +200,7 @@ Tu progreso, a tu ritmo.
 
 ## Full description (4000 characters max)
 
-Inspirado en el charrán ártico, el ave con la migración más larga del planeta, Tern es un registro pensado para el largo plazo.
+Inspirado en el charrán ártico, el ave con la migración más larga del planeta, Tern™ es un registro pensado para el largo plazo.
 
 Cada día que estás presente, tu charrán ártico avanza un poco más en su migración. Muévete cuando puedas, registra lo que te nutre y descansa siempre que lo necesites.
 
@@ -271,7 +275,7 @@ Seu progresso, no seu ritmo.
 
 ## Full description (4000 characters max)
 
-Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern é um app de registro feito para o longo prazo.
+Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern™ é um app de registro feito para o longo prazo.
 
 Cada dia em que você marca presença, seu trinta-réis-do-ártico avança mais um pouco na migração. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
 
@@ -354,7 +358,7 @@ calorías,contador,pasos,podómetro,comida,diario,macros,peso,agua,hábitos,salu
 
 ## Description (4000 characters max)
 
-Inspirado en el charrán ártico, el ave con la migración más larga del planeta, Tern es un registro pensado para el largo plazo. Cada día que estás presente, tu charrán avanza un poco más en su viaje. Muévete cuando puedas, registra lo que te nutre y descansa siempre que lo necesites.
+Inspirado en el charrán ártico, el ave con la migración más larga del planeta, Tern™ es un registro pensado para el largo plazo. Cada día que estás presente, tu charrán avanza un poco más en su viaje. Muévete cuando puedas, registra lo que te nutre y descansa siempre que lo necesites.
 
 Sin negociar con las calorías. Sin perseguir una talla. Solo movimiento constante y metas que tú eliges.
 
@@ -418,9 +422,13 @@ Tern está pensado para personas adultas. Es una herramienta de registro y no da
 
 https://purlieus.dev/tern/support/es/
 
+## Privacy Policy URL
+
+https://purlieus.dev/tern/privacy/es/
+
 ## What's New
 
-Not shown for the first version, as in English.
+_Not shown for the first version, as in English._
 
 # App Store: Portuguese (Brazil)
 
@@ -442,7 +450,7 @@ calorias,contador,passos,nutrição,comida,diário,alimentar,macros,peso,água,h
 
 ## Description (4000 characters max)
 
-Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern é um app de registro feito para o longo prazo. A cada dia de presença, seu trinta-réis avança um pouco mais na jornada. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
+Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern™ é um app de registro feito para o longo prazo. A cada dia de presença, seu trinta-réis avança um pouco mais na jornada. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
 
 Sem negociar com calorias. Sem correr atrás de um manequim. Só movimento regular e metas que você escolhe.
 
@@ -506,6 +514,10 @@ O Tern é feito para pessoas adultas. É uma ferramenta de registro, não orient
 
 https://purlieus.dev/tern/support/pt/
 
+## Privacy Policy URL
+
+https://purlieus.dev/tern/privacy/pt/
+
 ## What's New
 
-Not shown for the first version, as in English.
+_Not shown for the first version, as in English._

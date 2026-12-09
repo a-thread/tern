@@ -2,6 +2,7 @@ import { Meal } from '@/domain/food/models/foodEntry';
 import { mealWord } from '@/domain/food/models/meals';
 import {
   clockTime,
+  formatLongDate,
   formatShortDate,
   uses24HourClock,
   weekdayLetter,
@@ -86,6 +87,28 @@ describe('another language', () => {
     expect(formatNumber(8410)).toBe('8.410');
     expect(formatDecimal('78.2')).toBe('78,2');
     expect(clockTime(19 * 60 + 5)).toBe('19:05');
+  });
+});
+
+describe('a weekday inside a sentence', () => {
+  afterEach(() => Language.change(Lang.En));
+
+  it('stays lowercase where the language writes it so, and capitalized as a label', async () => {
+    // 2026-12-06 is a Sunday.
+    expect(formatLongDate('2026-12-06', { inSentence: true })).toBe(
+      'Sunday, Dec 6',
+    );
+    await Language.change(Lang.Es);
+    expect(formatLongDate('2026-12-06')).toMatch(/^Domingo/);
+    const since = formatLongDate('2026-12-06', { inSentence: true });
+    expect(since).toMatch(/^domingo/);
+    expect(t('settings.consentSection.youAgreedOnTo', { since })).toMatch(
+      /^El domingo/,
+    );
+    await Language.change(Lang.Pt);
+    expect(formatLongDate('2026-12-06', { inSentence: true })).toMatch(
+      /^domingo/,
+    );
   });
 });
 
