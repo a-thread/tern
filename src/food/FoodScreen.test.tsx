@@ -55,6 +55,7 @@ async function open({
   fiberMinimum = null as number | null,
   trackMacros = true,
   plannedToday = false,
+  plannedTea = false,
 } = {}) {
   const backend = createMemoryBackend();
   if (plannedToday)
@@ -68,6 +69,20 @@ async function open({
       protein: 10,
       carbs: 54,
       fat: 5,
+      tier: 1,
+      planned: true,
+    });
+  if (plannedTea)
+    await backend.food.add(today, {
+      id: 'planned-tea',
+      name: 'Planned tea',
+      meal: Meal.Breakfast,
+      servings: 1,
+      servingLabel: '1 mug',
+      calories: 5,
+      protein: 0,
+      carbs: 1,
+      fat: 0,
       tier: 1,
       planned: true,
     });
@@ -263,6 +278,19 @@ describe('FoodScreen', () => {
     expect(ui.queryByText('Planned · 1 cup')).toBeNull();
   });
 
+  it('marks a whole planned meal eaten with one tap', async () => {
+    const ui = await open({ plannedToday: true, plannedTea: true });
+    fireEvent.press(ui.getByLabelText('Mark all planned breakfast as eaten'));
+    await waitFor(() => expect(ui.queryByText('Planned · 1 cup')).toBeNull());
+    expect(ui.queryByText('Planned · 1 mug')).toBeNull();
+    expect(ui.queryByText('Ate all')).toBeNull();
+  });
+
+  it('offers no "Ate all" for a single planned food', async () => {
+    const ui = await open({ plannedToday: true });
+    expect(ui.queryByText('Ate all')).toBeNull();
+  });
+
   it('plans a day ahead: a note, a way to add food, and nothing to skip', async () => {
     const ui = await open();
     await ui.view(addDays(today, 2));
@@ -273,6 +301,7 @@ describe('FoodScreen', () => {
     ).toBeTruthy();
     expect(ui.getAllByText('Add food').length).toBeGreaterThan(0);
     expect(ui.queryByText(/^No breakfast/)).toBeNull();
+    expect(ui.queryByText('Ate all')).toBeNull();
   });
 
   it('offers no meal check-in until it is turned on', async () => {

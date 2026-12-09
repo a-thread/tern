@@ -43,6 +43,8 @@ type FoodContextValue = {
   removeFoodEntry: (id: string) => void;
   /** Marks planned food as eaten, today or yesterday; only then does it count. */
   markEaten: (id: string) => void;
+  /** Marks all of a meal's planned food eaten at once, under the same rule as `markEaten`. */
+  markMealEaten: (meal: Meal) => void;
   /** Copies food to the plan for another day, today up to `PlanAhead.DAYS` ahead. False if that day can't take it. */
   copyToDay: (entries: FoodEntry[], toDay: string) => boolean;
   /** One update and one write; returns what was added so it can be undone. */
@@ -173,6 +175,25 @@ export function FoodProvider({
     [food, editable, persist],
   );
 
+  const markMealEaten = useCallback(
+    (meal: Meal) => {
+      if (!editable) return;
+      const ids = new Set(
+        plannedLog.filter((f) => f.meal === meal).map((f) => f.id),
+      );
+      if (!ids.size) return;
+      setFoodLog((prev) =>
+        prev.map((f) => (ids.has(f.id) ? { ...f, planned: undefined } : f)),
+      );
+      persist(
+        Promise.all(
+          [...ids].map((id) => food.update(id, { planned: false })),
+        ).then(() => undefined),
+      );
+    },
+    [food, editable, plannedLog, persist],
+  );
+
   // Copies always arrive as a plan, even for today: nothing counts until it's marked eaten.
   const copyToDay = useCallback(
     (entries: FoodEntry[], toDay: string) => {
@@ -288,6 +309,7 @@ export function FoodProvider({
       updateFoodEntry,
       removeFoodEntry,
       markEaten,
+      markMealEaten,
       copyToDay,
       replaceFoodEntries,
       skippedMeals: current ? skippedMeals : NO_MEALS,
@@ -308,6 +330,7 @@ export function FoodProvider({
       updateFoodEntry,
       removeFoodEntry,
       markEaten,
+      markMealEaten,
       copyToDay,
       replaceFoodEntries,
       skippedMeals,

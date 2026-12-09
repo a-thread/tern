@@ -103,6 +103,8 @@ export const food: Messages<typeof en> = {
       'Planejando. A comida planejada não conta até você marcá-la como comida no dia.',
     planned: 'Planejado · ',
     ateThis: 'Comi',
+    ateAll: 'Comi tudo',
+    markAllAte: 'Marcar tudo o que foi planejado no {{name}} como comido',
     markAte: 'Marcar {{name}} como comido',
     copyToAnotherDay: 'Copiar para outro dia',
     copyThisDay: 'Copiar a comida deste dia',

@@ -64,6 +64,7 @@ export default function FoodScreen() {
     removeFoodEntry,
     addFoodEntry,
     markEaten,
+    markMealEaten,
     reload: reloadFood,
   } = useFood();
   const dayLoaded = loadedDay === day;
@@ -238,6 +239,20 @@ export default function FoodScreen() {
                         />
                       </SwipeToRemove>
                     )),
+                    // One tap for a meal eaten as planned.
+                    ...(editable && planned.length > 1
+                      ? [
+                          <QuietRow
+                            key='ate-all'
+                            icon='check-all'
+                            text={t('food.food.ateAll')}
+                            accessibilityLabel={t('food.food.markAllAte', {
+                              name,
+                            })}
+                            onPress={() => markMealEaten(key)}
+                          />,
+                        ]
+                      : []),
                     ...(showCheckIn
                       ? [<MealCheckInRow key='check-in' meal={key} />]
                       : []),
@@ -419,14 +434,16 @@ function AddRow({ onPress }: { onPress: () => void }) {
   );
 }
 
-/** A quiet row under a meal's foods: save them as a meal, or copy them to another day. */
+/** A quiet row under a meal's foods: save, copy, or mark the plan eaten. */
 function QuietRow({
   icon,
   text,
+  accessibilityLabel,
   onPress,
 }: {
   icon: IconName;
   text: string;
+  accessibilityLabel?: string;
   onPress: () => void;
 }) {
   const { colors } = useTheme();
@@ -437,6 +454,7 @@ function QuietRow({
       android_ripple={{ color: colors.doveTint }}
       onPress={onPress}
       accessibilityRole='button'
+      accessibilityLabel={accessibilityLabel}
     >
       <Icon name={icon} size={15} color={colors.ink2} />
       <Text style={[s.foodName, { color: colors.ink2 }]}>{text}</Text>

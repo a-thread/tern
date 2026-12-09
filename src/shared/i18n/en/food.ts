@@ -102,6 +102,8 @@ export const food = {
       'Planning ahead. Planned food counts toward nothing until you mark it eaten on the day.',
     planned: 'Planned · ',
     ateThis: 'Ate this',
+    ateAll: 'Ate all',
+    markAllAte: 'Mark all planned {{name}} as eaten',
     markAte: 'Mark {{name}} as eaten',
     copyToAnotherDay: 'Copy to another day',
     copyThisDay: "Copy this day's food",

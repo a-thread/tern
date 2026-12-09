@@ -131,6 +131,45 @@ describe('planning food ahead', () => {
   });
 });
 
+describe('marking a whole meal eaten', () => {
+  it("marks only that meal's planned food eaten", async () => {
+    const { result, repo } = await setup();
+    await act(async () => {
+      await repo.add(today, { ...oats, id: 'a', planned: true });
+      await repo.add(today, { ...oats, id: 'b', name: 'Tea', planned: true });
+      await repo.add(today, {
+        ...oats,
+        id: 'c',
+        name: 'Soup',
+        meal: Meal.Lunch,
+        planned: true,
+      });
+    });
+    await act(async () => {
+      await result.current.food.reload();
+    });
+    await act(async () => result.current.food.markMealEaten(Meal.Breakfast));
+    expect(result.current.food.foodLog.map((f) => f.id).sort()).toEqual([
+      'a',
+      'b',
+    ]);
+    expect(result.current.food.plannedLog).toMatchObject([{ id: 'c' }]);
+    await waitFor(async () =>
+      expect(
+        (await repo.load(today)).filter((f) => !f.planned).map((f) => f.id),
+      ).toHaveLength(2),
+    );
+  });
+
+  it('does nothing on a day ahead', async () => {
+    const { result, view } = await setup();
+    await view(ahead);
+    await act(async () => result.current.food.addFoodEntry(oats));
+    await act(async () => result.current.food.markMealEaten(Meal.Breakfast));
+    expect(result.current.food.plannedLog).toHaveLength(1);
+  });
+});
+
 describe('copying food to another day', () => {
   it('copies eaten food to a day ahead as a plan, leaving the original', async () => {
     const { result, repo } = await setup();
