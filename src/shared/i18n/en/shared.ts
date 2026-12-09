@@ -56,6 +56,7 @@ export const shared = {
     fat: 'Fat',
     fiber: 'Fiber',
     sNutrition: "{{dayWord}}'s Nutrition",
+    sPlan: "{{dayWord}}'s plan",
     calories: 'Calories',
     aboutYourTargetZone: 'About your target zone',
     targetZone: 'Target zone',

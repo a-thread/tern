@@ -51,7 +51,7 @@ const MACROS = [
 export function IntakeBars() {
   const { colors, tierColors } = useTheme();
   const s = useStyles();
-  const { foodLog: entries } = useFood();
+  const { workingLog: entries } = useFood();
   const totals = dayTotals(entries);
   const { settings } = useSettings();
   const {
@@ -67,7 +67,7 @@ export function IntakeBars() {
   const [info, setInfo] = useState<IntakeInfoKind | null>(null);
   const [novaOpen, setNovaOpen] = useState(false);
   const navigation = useRootNavigation();
-  const { day, today } = useViewedDay();
+  const { day, today, planning } = useViewedDay();
 
   // Each page's own height, so the card is only as tall as the page showing.
   const [heights, setHeights] = useState<Record<string, number>>({});
@@ -97,7 +97,11 @@ export function IntakeBars() {
   return (
     <>
       <GroupLabel>
-        {t('shared.intakeBars.sNutrition', { dayWord: dayWord(day, today) })}
+        {planning
+          ? t('shared.intakeBars.sPlan', { dayWord: dayWord(day, today) })
+          : t('shared.intakeBars.sNutrition', {
+              dayWord: dayWord(day, today),
+            })}
       </GroupLabel>
       <View style={s.card}>
         {/* Measured on the scroller itself (inside the card padding), so each page is exactly one viewport wide. */}

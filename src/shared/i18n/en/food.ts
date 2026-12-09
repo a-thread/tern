@@ -98,6 +98,11 @@ export const food = {
       'Nutrition data from USDA FoodData Central and Open Food Facts.',
     custom: ' · custom',
     addFood: 'Add food',
+    planningNote:
+      'Planning ahead. Planned food counts toward nothing until you mark it eaten on the day.',
+    planned: 'Planned · ',
+    ateThis: 'Ate this',
+    markAte: 'Mark {{name}} as eaten',
     saveAsMeal: 'Save as meal',
     countsAsLogged: 'Counts as logged',
   },

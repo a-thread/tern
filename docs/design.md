@@ -93,6 +93,10 @@ totals. The amounts live in
 Logging for yesterday earns yesterday's waypoints. The goal day, rest days and streak
 milestones are today only.
 
+Food can be planned up to two weeks ahead. Planned food counts toward nothing (totals,
+averages, streaks or meal waypoints) until it's marked eaten on the day, or the day after,
+so a plan never stands in for a log.
+
 ### How far a waypoint goes
 
 The journey is the migration tracked Greenland terns actually fly, in

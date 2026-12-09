@@ -54,8 +54,23 @@ async function open({
   trackDigestion = false,
   fiberMinimum = null as number | null,
   trackMacros = true,
+  plannedToday = false,
 } = {}) {
   const backend = createMemoryBackend();
+  if (plannedToday)
+    await backend.food.add(today, {
+      id: 'planned-oats',
+      name: 'Planned oats',
+      meal: Meal.Breakfast,
+      servings: 1,
+      servingLabel: '1 cup',
+      calories: 300,
+      protein: 10,
+      carbs: 54,
+      fat: 5,
+      tier: 1,
+      planned: true,
+    });
   if (trackDigestion) {
     await backend.digestion.add({
       id: 'd1',
@@ -164,11 +179,16 @@ describe('FoodScreen', () => {
     expect(ui.getByText(formatLongDate(today))).toBeTruthy();
   });
 
-  it('steps back a day with the arrows, and not past today', async () => {
+  it('steps between days with the arrows, forward into the days ahead', async () => {
     const ui = await open();
-    expect(
-      ui.getByLabelText('Next day').props.accessibilityState.disabled,
-    ).toBe(true);
+    fireEvent.press(ui.getByLabelText('Next day'));
+    await waitFor(() =>
+      expect(ui.getByText(formatLongDate(addDays(today, 1)))).toBeTruthy(),
+    );
+    fireEvent.press(ui.getByText('Back to today'));
+    await waitFor(() =>
+      expect(ui.getByText(formatLongDate(today))).toBeTruthy(),
+    );
 
     fireEvent.press(ui.getByLabelText('Previous day'));
     await waitFor(() =>
@@ -227,6 +247,29 @@ describe('FoodScreen', () => {
   it('shows no fiber while macros are off: it is one of them', async () => {
     const ui = await open({ trackFiber: true, trackMacros: false });
     expect(ui.queryByText(/^Fiber/)).toBeNull();
+  });
+
+  it('shows food planned for today dimmed, with a way to mark it eaten', async () => {
+    const ui = await open({ plannedToday: true });
+    expect(ui.getByText('Planned · 1 cup')).toBeTruthy();
+    fireEvent.press(ui.getByLabelText('Mark Planned oats as eaten'));
+    await waitFor(() =>
+      expect(ui.queryByLabelText('Mark Planned oats as eaten')).toBeNull(),
+    );
+    expect(ui.getByText('Planned oats')).toBeTruthy();
+    expect(ui.queryByText('Planned · 1 cup')).toBeNull();
+  });
+
+  it('plans a day ahead: a note, a way to add food, and nothing to skip', async () => {
+    const ui = await open();
+    await ui.view(addDays(today, 2));
+    expect(
+      ui.getByText(
+        'Planning ahead. Planned food counts toward nothing until you mark it eaten on the day.',
+      ),
+    ).toBeTruthy();
+    expect(ui.getAllByText('Add food').length).toBeGreaterThan(0);
+    expect(ui.queryByText(/^No breakfast/)).toBeNull();
   });
 
   it('offers no meal check-in until it is turned on', async () => {

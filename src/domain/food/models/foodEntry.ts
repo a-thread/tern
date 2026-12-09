@@ -24,6 +24,8 @@ export type FoodEntry = {
   fiber?: number;
   tier: Tier;
   tierOverridden?: boolean;
+  /** Planned ahead and not yet eaten: shown, but counted nowhere until it's marked eaten. */
+  planned?: boolean;
   /** How the amount was measured (eggs, cups, grams), when known; older entries have none. */
   measure?: Measure;
 };

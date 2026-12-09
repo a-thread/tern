@@ -41,6 +41,17 @@ const create = async () =>
 
 // The memory version keeps one day, so this one is tested on its own.
 describe('local food repository', () => {
+  it('keeps whether food was planned, and marking it eaten clears it', async () => {
+    const repo = await create();
+    await repo.add('2026-10-02', { ...toast, planned: true });
+    await repo.add('2026-10-02', egg);
+    const [planned, eaten] = await repo.load('2026-10-02');
+    expect(planned.planned).toBe(true);
+    expect(eaten.planned).toBeUndefined();
+    await repo.update('toast', { planned: false });
+    expect((await repo.load('2026-10-02'))[0].planned).toBeUndefined();
+  });
+
   it('keeps fiber, and leaves it unknown for a food that had none', async () => {
     const repo = await create();
     await repo.add('2026-10-01', { ...toast, fiber: 2.5 });

@@ -41,9 +41,9 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
   const s = useStyles();
   const { entryId } = route.params;
   const insets = useSafeAreaInsets();
-  const { foodLog, updateFoodEntry, removeFoodEntry } = useFood();
+  const { foodLog, plannedLog, updateFoodEntry, removeFoodEntry } = useFood();
   const { isToday } = useViewedDay();
-  const entry = foodLog.find((f) => f.id === entryId);
+  const entry = [...foodLog, ...plannedLog].find((f) => f.id === entryId);
   const { showTiers, showTierNumber, showCalories } = useFoodDisplay();
 
   // Entries logged by amount keep how they were measured, so they edit in the same unit.

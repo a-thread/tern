@@ -10,6 +10,7 @@ import { useTodayRefresh } from './hooks/useTodayRefresh';
 import { useRestDay } from './hooks/useRestDay';
 import { useRestReveal } from './hooks/useRestReveal';
 import { useFlightKey } from './hooks/useFlightKey';
+import { useNoDayAhead } from './hooks/useNoDayAhead';
 import { useWaterSheet, WaterSheetContext } from './hooks/useWaterSheet';
 import { TodayHeader } from './components/TodayHeader';
 import { StepsHero } from './components/StepsHero/StepsHero';
@@ -28,6 +29,7 @@ export default function TodayScreen() {
   const s = useStyles();
   const insets = useSafeAreaInsets();
   const refreshControl = useTodayRefresh();
+  useNoDayAhead();
   const rest = useRestDay();
   const { calm, reveal } = useRestReveal(rest.isRest, rest.leaving);
   const { replayKey, flightKey } = useFlightKey();

@@ -99,6 +99,11 @@ export const food: Messages<typeof en> = {
       'Dados nutricionais do USDA FoodData Central e do Open Food Facts.',
     custom: ' · personalizado',
     addFood: 'Adicionar alimento',
+    planningNote:
+      'Planejando. A comida planejada não conta até você marcá-la como comida no dia.',
+    planned: 'Planejado · ',
+    ateThis: 'Comi',
+    markAte: 'Marcar {{name}} como comido',
     saveAsMeal: 'Salvar como refeição',
     countsAsLogged: 'Conta como registrado',
   },

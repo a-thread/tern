@@ -49,6 +49,7 @@ export class DataTables {
         'fiber',
         'tier',
         'tier_overridden',
+        'planned',
         'measure',
         'created_at',
       ],
@@ -63,8 +64,12 @@ export class DataTables {
       ],
       times: ['created_at'],
       json: ['measure'],
-      flags: ['tier_overridden'],
-      defaults: { created_at: now, tier_overridden: () => 0 },
+      flags: ['tier_overridden', 'planned'],
+      defaults: {
+        created_at: now,
+        tier_overridden: () => 0,
+        planned: () => 0,
+      },
     },
     {
       table: 'weight_entries',

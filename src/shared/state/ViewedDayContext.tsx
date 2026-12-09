@@ -4,12 +4,13 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { AppState } from 'react-native';
 
 import { useDayKey } from '../hooks/useDayKey';
-import { isTodayOrYesterday } from '../utils/date';
+import { addDays, isTodayOrYesterday } from '../utils/date';
 
 export type ViewedDay = {
   /** The day Home and Food are showing (YYYY-MM-DD). */
@@ -19,31 +20,54 @@ export type ViewedDay = {
   isToday: boolean;
   /** Today and yesterday can still be filled in; earlier days are read-only. */
   editable: boolean;
-  /** Look at `day` instead. A day after today is ignored. */
+  /** A day after today: food can be planned on it, and nothing else can be logged. */
+  planning: boolean;
+  /** Look at `day` instead. A day more than `PlanAhead.DAYS` after today is ignored. */
   setDay: (day: string) => void;
   /** Back to today. */
   showToday: () => void;
 };
 
+/** How far ahead meals can be planned. */
+export class PlanAhead {
+  static readonly DAYS = 14;
+
+  /** A plan in progress survives a quick look at a recipe in another app, not a return hours later. */
+  static readonly KEEP_AWAY_MS = 10 * 60 * 1000;
+}
+
 const ViewedDayContext = createContext<ViewedDay | null>(null);
 
-/** Shared by Today and Food; resets to today on backgrounding and at midnight. */
+/** Shared by Today and Food; resets to today at midnight and on backgrounding (after a while, for a day being planned). */
 export function ViewedDayProvider({ children }: { children: React.ReactNode }) {
   const today = useDayKey();
   const [picked, setPicked] = useState<string | null>(null);
+  const planningRef = useRef(false);
+  planningRef.current = picked !== null && picked > today;
+  const awayAt = useRef<number | null>(null);
 
   // A new day starts on today.
   useEffect(() => setPicked(null), [today]);
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'background') setPicked(null);
+      if (state === 'background') {
+        if (planningRef.current) awayAt.current = Date.now();
+        else setPicked(null);
+      } else if (state === 'active' && awayAt.current !== null) {
+        if (Date.now() - awayAt.current > PlanAhead.KEEP_AWAY_MS)
+          setPicked(null);
+        awayAt.current = null;
+      }
     });
     return () => sub.remove();
   }, []);
 
   const setDay = useCallback(
-    (day: string) => setPicked(day >= today ? null : day),
+    (day: string) =>
+      setPicked(
+        day === today || day > addDays(today, PlanAhead.DAYS) ? null : day,
+      ),
     [today],
   );
   const showToday = useCallback(() => setPicked(null), []);
@@ -72,6 +96,7 @@ function viewedDay(
     today,
     isToday: day === today,
     editable: isTodayOrYesterday(day, today),
+    planning: day > today,
     setDay,
     showToday,
   };

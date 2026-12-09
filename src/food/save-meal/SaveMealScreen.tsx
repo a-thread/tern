@@ -37,7 +37,7 @@ export default function SaveMealScreen({ navigation, route }: Props) {
   const { meal } = route.params;
   const insets = useSafeAreaInsets();
   const toast = useToast();
-  const { foodLog } = useFood();
+  const { workingLog: foodLog } = useFood();
   const { meals, saveMeal } = useSavedMeals();
   const { showCalories } = useFoodDisplay();
   const replaceWithShare = useReplaceWithShare();

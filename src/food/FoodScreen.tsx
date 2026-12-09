@@ -47,17 +47,22 @@ export default function FoodScreen() {
   const { colors } = useTheme();
   const s = useStyles();
   // Today unless a past day was picked on Home; yesterday can still be filled in.
-  const { day, isToday, editable, showToday } = useViewedDay();
+  const { day, isToday, editable, planning, showToday } = useViewedDay();
+  // A day ahead takes food as a plan; nothing else is written there.
+  const writable = editable || planning;
   const when = isToday ? t('shared.when.today') : t('shared.when.yesterday');
   const insets = useSafeAreaInsets();
   const navigation = useRootNavigation();
   const {
     foodLog,
+    plannedLog,
+    workingLog,
     skippedMeals,
     loadedDay,
     setMealSkipped,
     removeFoodEntry,
     addFoodEntry,
+    markEaten,
     reload: reloadFood,
   } = useFood();
   const dayLoaded = loadedDay === day;
@@ -75,7 +80,8 @@ export default function FoodScreen() {
   const toast = useToast();
   const tips = useFoodTips();
 
-  // A swipe removes at once, so the toast offers it back (as a new entry in the same meal).
+  // A swipe removes at once, so the toast offers it back (as a new entry in the same meal,
+  // still planned if it was).
   const removeWithUndo = ({ id, ...entry }: FoodEntry) => {
     removeFoodEntry(id);
     toast.show(t('food.food.removed', { name: entry.name }), {
@@ -118,7 +124,11 @@ export default function FoodScreen() {
       >
         <IntakeBars />
 
-        {water.enabled ? <WaterCard /> : null}
+        {planning ? (
+          <FootNote>{t('food.food.planningNote')}</FootNote>
+        ) : water.enabled ? (
+          <WaterCard />
+        ) : null}
 
         {!dayLoaded ? (
           // Another day's food never shows under this day's date while it loads.
@@ -126,12 +136,16 @@ export default function FoodScreen() {
             color={colors.ink3}
             style={{ marginTop: space.xl }}
           />
-        ) : !editable && !foodLog.length && !skippedMeals.length ? (
+        ) : !writable && !foodLog.length && !skippedMeals.length ? (
           <FootNote>{t('food.food.nothingLoggedThisDay')}</FootNote>
         ) : (
           Meals.OPTIONS.map(({ key, label }) => {
             const items = foodLog.filter((f) => f.meal === key);
-            const cals = Math.round(mealTotals(foodLog, key));
+            // Before yesterday a plan that wasn't eaten is just left out.
+            const planned = writable
+              ? plannedLog.filter((f) => f.meal === key)
+              : [];
+            const cals = Math.round(mealTotals(workingLog, key));
             const core = Meals.CORE.includes(key);
             const skipped = skippedMeals.includes(key);
             const name = label.toLowerCase();
@@ -141,7 +155,7 @@ export default function FoodScreen() {
               items.length > 0 &&
               (editable || mealCheckIns.forMeal(key) !== undefined);
             // Before yesterday a day is only looked at: meals with nothing in them are left out.
-            if (!editable && !items.length && !skipped) return null;
+            if (!writable && !items.length && !skipped) return null;
             return (
               <View key={key}>
                 <GroupLabel>
@@ -201,10 +215,32 @@ export default function FoodScreen() {
                         />
                       ),
                     ),
+                    ...planned.map((item) => (
+                      <SwipeToRemove
+                        key={item.id}
+                        onRemove={() => removeWithUndo(item)}
+                      >
+                        <FoodRow
+                          item={item}
+                          showTiers={settings.showTiers}
+                          showTierNumber={settings.showTierNumber}
+                          showCalories={showCalories}
+                          onPress={() =>
+                            navigation.navigate('EditFood', {
+                              entryId: item.id,
+                            })
+                          }
+                          // Planned food counts only once it's marked eaten, on the day or after.
+                          onAte={
+                            editable ? () => markEaten(item.id) : undefined
+                          }
+                        />
+                      </SwipeToRemove>
+                    )),
                     ...(showCheckIn
                       ? [<MealCheckInRow key='check-in' meal={key} />]
                       : []),
-                    ...(editable
+                    ...(writable
                       ? [
                           <AddRow
                             key='add'
@@ -214,9 +250,9 @@ export default function FoodScreen() {
                           />,
                         ]
                       : []),
-                    ...(!editable
+                    ...(!writable
                       ? []
-                      : items.length
+                      : (planning ? planned : items).length
                         ? [
                             <SaveMealRow
                               key='save'
@@ -225,7 +261,7 @@ export default function FoodScreen() {
                               }
                             />,
                           ]
-                        : core && !skipped
+                        : core && !skipped && !planning
                           ? [
                               // The first open meal's is where the "counts as logged" tip points.
                               <View
@@ -285,6 +321,7 @@ function FoodRow({
   showTierNumber,
   showCalories,
   onPress,
+  onAte,
 }: {
   item: FoodEntry;
   showTiers: boolean;
@@ -292,12 +329,14 @@ function FoodRow({
   showCalories: boolean;
   /** Leave out on a day that can only be looked at. */
   onPress?: () => void;
+  /** For planned food that can be marked eaten. */
+  onAte?: () => void;
 }) {
   const { colors, tierColors } = useTheme();
   const s = useStyles();
   return (
     <Pressable
-      style={s.foodRow}
+      style={[s.foodRow, item.planned && s.plannedRow]}
       android_ripple={onPress ? { color: colors.doveTint } : undefined}
       onPress={onPress}
       disabled={!onPress}
@@ -312,10 +351,22 @@ function FoodRow({
       <View style={{ flex: 1 }}>
         <Text style={s.foodName}>{item.name}</Text>
         <Text style={s.foodSub}>
+          {item.planned ? t('food.food.planned') : ''}
           {servingsText(item.servings, item.servingLabel)}
           {item.tierOverridden ? t('food.food.custom') : ''}
         </Text>
       </View>
+      {onAte ? (
+        <Pressable
+          onPress={onAte}
+          hitSlop={8}
+          style={s.ateChip}
+          accessibilityRole='button'
+          accessibilityLabel={t('food.food.markAte', { name: item.name })}
+        >
+          <Text style={s.ateText}>{t('food.food.ateThis')}</Text>
+        </Pressable>
+      ) : null}
       {showCalories ? (
         <Text style={s.foodCals}>
           {Math.round(item.calories * item.servings)}
@@ -415,6 +466,15 @@ const useStyles = themedStyles(({ colors, typography }) =>
       paddingHorizontal: 13,
       paddingVertical: 11,
     },
+    // Dimmed, not hidden: a plan is there to follow, it just doesn't count yet.
+    plannedRow: { opacity: 0.6 },
+    ateChip: {
+      backgroundColor: colors.coralTint,
+      borderRadius: radius.md,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+    ateText: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
     foodName: typography.rowTitle,
     foodSub: { ...typography.small, marginTop: 1 },
     foodCals: typography.caption,

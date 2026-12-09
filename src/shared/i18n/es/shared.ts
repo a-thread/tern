@@ -60,6 +60,7 @@ export const shared: Messages<typeof en> = {
     fat: 'Grasa',
     fiber: 'Fibra',
     sNutrition: 'Nutrición · {{dayWord}}',
+    sPlan: 'Plan · {{dayWord}}',
     calories: 'Calorías',
     aboutYourTargetZone: 'Sobre tu zona objetivo',
     targetZone: 'Zona objetivo',
