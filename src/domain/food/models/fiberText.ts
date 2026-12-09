@@ -4,5 +4,7 @@ import { t } from '@shared/i18n/i18n';
 export function fiberText(total: { grams: number; complete: boolean }) {
   const grams = Math.round(total.grams);
   if (total.complete) return t('domain.fiber.grams', { grams });
-  return total.grams > 0 ? t('domain.fiber.atLeast', { grams }) : '–';
+  return grams > 0
+    ? t('domain.fiber.atLeast', { grams })
+    : t('domain.fiber.unknown');
 }

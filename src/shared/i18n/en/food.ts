@@ -242,6 +242,7 @@ export const food = {
     carbs: 'carbs',
     fat: 'fat',
     fiber: 'fiber',
+    grams: '{{grams}}g',
     inTapAFood: 'In {{label}} · tap a food to change it, swipe to remove',
     in: 'In {{label}}',
     nothingInYet: 'Nothing in {{label}} yet.',

@@ -218,7 +218,12 @@ export function IntakeBars() {
                         label={t('shared.intakeBars.aboutYourMacroTargets')}
                         onPress={() => setInfo(IntakeInfoKind.Macros)}
                       />
-                    ) : null}
+                    ) : (
+                      // Fiber alone: its total sits beside the title rather than repeating it.
+                      <Text style={s.macroSub}>
+                        {fiberText(fiberTotal(entries))}
+                      </Text>
+                    )}
                   </View>
                   {(showMacros ? MACROS : []).map(({ key, label, color }) => {
                     const target = settings.macroTargets[key];
@@ -258,7 +263,7 @@ export function IntakeBars() {
                       </View>
                     );
                   })}
-                  {showFiber ? (
+                  {showMacros && showFiber ? (
                     // No target and no bar: fiber is a number to notice, not a goal to fill.
                     <View style={[s.macroTop, { marginTop: space.sm }]}>
                       <Text style={s.macroLabel}>

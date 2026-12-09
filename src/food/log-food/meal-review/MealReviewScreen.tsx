@@ -20,6 +20,7 @@ import ItemRow from '../../components/ItemRow/ItemRow';
 import { ListNote } from '../components/ListNote/ListNote';
 import type { LogFoodStackParamList } from '../navigation';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealReview'>;
 
@@ -74,15 +75,15 @@ export default function MealReviewScreen({ navigation, route }: Props) {
             {showMacros ? (
               <>
                 <Macro
-                  value={`${Math.round(totals.protein)}g`}
+                  value={grams(totals.protein)}
                   label={t('food.mealReview.protein')}
                 />
                 <Macro
-                  value={`${Math.round(totals.carbs)}g`}
+                  value={grams(totals.carbs)}
                   label={t('food.mealReview.carbs')}
                 />
                 <Macro
-                  value={`${Math.round(totals.fat)}g`}
+                  value={grams(totals.fat)}
                   label={t('food.mealReview.fat')}
                 />
               </>
@@ -139,6 +140,9 @@ export default function MealReviewScreen({ navigation, route }: Props) {
     </View>
   );
 }
+
+const grams = (v: number) =>
+  t('food.mealReview.grams', { grams: formatNumber(Math.round(v)) });
 
 function Macro({ value, label }: { value: string; label: string }) {
   const s = useStyles();

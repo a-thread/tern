@@ -244,6 +244,7 @@ export const food: Messages<typeof en> = {
     carbs: 'carboidratos',
     fat: 'gordura',
     fiber: 'fibra',
+    grams: '{{grams}} g',
     inTapAFood:
       'Em {{label}} · toque em um alimento para alterar, deslize para remover',
     in: 'Em {{label}}',

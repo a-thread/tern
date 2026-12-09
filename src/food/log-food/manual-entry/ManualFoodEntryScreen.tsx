@@ -109,7 +109,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
       protein: typedNutrient(protein),
       carbs: typedNutrient(carbs),
       fat: typedNutrient(fat),
-      ...(fiber.trim() ? { fiber: typedNutrient(fiber) } : {}),
+      ...(/\d/.test(fiber) ? { fiber: typedNutrient(fiber) } : {}),
     },
     // With food types hidden in Settings there's no picker, so an unknown type is stored as 1.
     tier: tier ?? 1,
@@ -248,7 +248,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
 
         {/* Calories are asked for whenever they're tracked, even with counts hidden, so a
             hidden field never saves a zero into the log. */}
-        {tracksCalories || showMacros ? (
+        {tracksNumbers ? (
           <>
             <GroupLabel>
               {batch

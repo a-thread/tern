@@ -171,6 +171,7 @@ describe('fiber', () => {
     expect(fiberText({ grams: 11.4, complete: true })).toBe('11g');
     expect(fiberText({ grams: 11.4, complete: false })).toBe('11g+');
     expect(fiberText({ grams: 0, complete: false })).toBe('–');
+    expect(fiberText({ grams: 0.3, complete: false })).toBe('–');
     expect(fiberText({ grams: 0, complete: true })).toBe('0g');
   });
 });

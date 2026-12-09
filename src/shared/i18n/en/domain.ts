@@ -8,12 +8,14 @@ export const domain = {
   },
   /** What Android's settings call Tern's notifications. */
   reminders: { channel: 'Reminders' },
-  /** A meal inside a sentence: "Log lunch". */
   fiber: {
     /** A total with "+" when some foods had no fiber figure. */
     grams: '{{grams}}g',
     atLeast: '{{grams}}g+',
+    /** No food that day had a fiber figure. */
+    unknown: '–',
   },
+  /** A meal inside a sentence: "Log lunch". */
   mealWord: {
     breakfast: 'breakfast',
     lunch: 'lunch',
