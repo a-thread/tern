@@ -14,6 +14,8 @@ export type SearchResult = {
   protein: number;
   carbs: number;
   fat: number;
+  /** Grams in `servingLabel`; absent when the source had no figure. */
+  fiber?: number;
   /** NOVA suggestion; null when there was no processing data. */
   tier: Tier | null;
   portions?: Portion[];

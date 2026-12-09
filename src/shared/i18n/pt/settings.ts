@@ -643,6 +643,19 @@ export const settings: Messages<typeof en> = {
     intakeBars: 'Barras de consumo',
     proteinAsAMinimum: 'Proteína como meta mínima',
     somethingToReachNot: 'Algo a alcançar, não um limite',
+    fiber: 'Fibra',
+    includeFiber: 'Incluir fibra',
+    gramsTowardAMinimum: 'Gramas por dia rumo a um mínimo, nunca um limite',
+    dailyMinimum: 'Mínimo diário',
+    grams: '{{grams}} g',
+    lowerTheMinimum: 'Diminuir o mínimo de fibra',
+    raiseTheMinimum: 'Aumentar o mínimo de fibra',
+    followMyCalorieTarget: 'Seguir minha meta de calorias',
+    fromYourCalorieTarget:
+      'Definido pela sua meta de calorias: {{grams}} g de fibra a cada {{calories}} calorias. Se você mudar, fica onde você deixar.',
+    useTheGuideline: 'Usar a recomendação usual',
+    fromTheGuideline:
+      'A recomendação usual, {{grams}} g de fibra a cada {{calories}} calorias, num dia de {{target}} calorias. Se você mudar, fica onde você deixar.',
   },
   targets: {
     calories: 'Calorias',

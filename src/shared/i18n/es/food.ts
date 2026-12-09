@@ -152,6 +152,7 @@ export const food: Messages<typeof en> = {
     protein: 'proteína',
     carbs: 'carbohidratos',
     fat: 'grasa',
+    fiber: 'fibra',
     portion: 'Porción',
     findingServingSizes: 'Buscando tamaños de porción…',
     servingSize: 'Tamaño de porción',
@@ -172,6 +173,7 @@ export const food: Messages<typeof en> = {
     gProtein: '{{protein}} g de proteína',
     gCarbs: '{{carbs}} g de carbohidratos',
     gFat: '{{fat}} g de grasa',
+    gFiber: '{{fiber}} g de fibra',
     newFood: 'Nuevo alimento',
     homemadeOrMissingFrom:
       '¿Es casero o no está en la base de datos? Agrega lo que sepas. Puedes dejar los números en blanco y registrarlo igual.',
@@ -196,6 +198,7 @@ export const food: Messages<typeof en> = {
     protein: 'Proteína',
     carbs: 'Carbohidratos',
     fat: 'Grasa',
+    fiber: 'Fibra',
     oneServing: 'Una porción: {{eachLine}}',
     recipe: 'Receta',
     saveAsARecipe: 'Guardar como receta',
@@ -241,6 +244,8 @@ export const food: Messages<typeof en> = {
     protein: 'proteína',
     carbs: 'carbohidratos',
     fat: 'grasa',
+    fiber: 'fibra',
+    grams: '{{grams}} g',
     inTapAFood:
       'En {{label}} · toca un alimento para cambiarlo, desliza para quitarlo',
     in: 'En {{label}}',

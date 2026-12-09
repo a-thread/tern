@@ -39,11 +39,22 @@ export const shared = {
     proteinCarbsAndFat: 'Protein, carbs and fat are all guides to fill toward.',
     thePercentagesAreYour:
       "The percentages are your split: each macro's share of the energy in your targets. Change the split, or pick a preset, under Settings, then Calorie & macro targets.",
+    aboutFiber: 'About fiber',
+    changeTheMinimum: 'Change the minimum',
+    manyFoodsDontListFiber:
+      "Many foods don't list fiber, so a + on your total means there may be more.",
+    fiberFromCalories:
+      "The % is how much of your {{grams}} g minimum you've reached. It follows your calorie target.",
+    fiberFromGuideline:
+      "The % is how much of your {{grams}} g minimum you've reached, from the usual guideline.",
+    fiberByHand:
+      "The % is how much of your {{grams}} g minimum you've reached. You set it yourself.",
   },
   intakeBars: {
     protein: 'Protein',
     carbs: 'Carbs',
     fat: 'Fat',
+    fiber: 'Fiber',
     sNutrition: "{{dayWord}}'s Nutrition",
     calories: 'Calories',
     aboutYourTargetZone: 'About your target zone',
@@ -60,6 +71,7 @@ export const shared = {
     min: ' (min)',
     theBarsShowEach:
       "Each bar is a group's share of the day's food, by energy (or servings). There's no target. Levels come from Open Food Facts, and you can change one on any food.",
+    aboutFiber: 'About fiber',
   },
   loadingBird: {
     loading: 'Loading',

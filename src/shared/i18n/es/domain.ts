@@ -11,6 +11,16 @@ export const domain: Messages<typeof en> = {
   },
   /** What Android's settings call Tern's notifications. */
   reminders: { channel: 'Recordatorios' },
+  fiber: {
+    grams: '{{grams}} g',
+    atLeast: '{{grams}} g+',
+    unknown: '–',
+    ofMinimum: '{{grams}} / {{minimum}} g',
+    atLeastOfMinimum: '{{grams}}+ / {{minimum}} g',
+    unknownOfMinimum: '– / {{minimum}} g',
+    percent: '{{percent}}%',
+    percentAtLeast: '{{percent}}%+',
+  },
   /** A meal inside a sentence: "Log lunch". */
   mealWord: {
     breakfast: 'desayuno',

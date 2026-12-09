@@ -25,6 +25,15 @@ const rolledOats: OffProduct = {
 };
 
 describe('productToResult', () => {
+  it('keeps fiber per 100 g when the product lists it', () => {
+    const r = productToResult({
+      ...rolledOats,
+      nutriments: { ...rolledOats.nutriments, fiber_100g: '10.1' },
+    });
+    expect(r?.fiber).toBe(10.1);
+    expect(productToResult(rolledOats)).not.toHaveProperty('fiber');
+  });
+
   it('maps per-100 g nutrition, brand and NOVA group', () => {
     expect(productToResult(rolledOats)).toEqual({
       id: '8901808003137',

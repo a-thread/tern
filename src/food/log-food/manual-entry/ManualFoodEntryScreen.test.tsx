@@ -193,6 +193,28 @@ describe('ManualFoodEntryScreen', () => {
     expect(ui.queryByText('Protein')).toBeNull();
   });
 
+  it('asks for fiber beside the macros, with calories off', () => {
+    mockDisplay = display({
+      showCalories: false,
+      tracksCalories: false,
+      showMacros: true,
+      showFiber: true,
+    });
+    const ui = open();
+    expect(ui.queryByText('Calories')).toBeNull();
+    type(ui, 'Fiber', '6');
+    fireEvent.press(ui.getByText('Save and log'));
+    expect(mockAdd).toHaveBeenCalledWith(expect.objectContaining({ fiber: 6 }));
+  });
+
+  it('leaves fiber unknown when the field holds no digits', () => {
+    mockDisplay = display({ showFiber: true });
+    const ui = open();
+    type(ui, 'Fiber', '.');
+    fireEvent.press(ui.getByText('Save and log'));
+    expect(mockAdd.mock.calls[0][0]).not.toHaveProperty('fiber');
+  });
+
   it('needs only a name when no numbers are tracked', () => {
     mockDisplay = display({
       showCalories: false,

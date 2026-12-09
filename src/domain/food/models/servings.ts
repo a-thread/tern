@@ -18,7 +18,13 @@ export type Macros = {
   protein: number;
   carbs: number;
   fat: number;
+  /** Grams; absent when the source had no figure (unknown, not zero). */
+  fiber?: number;
 };
+
+/** `{ fiber }` for spreading into nutrition, or nothing when the source had no figure. */
+export const fiberField = (grams: number | undefined) =>
+  grams === undefined ? {} : { fiber: round1(Math.max(grams, 0)) };
 
 /** Nutrition for `grams` of a food whose values are given for `baseGrams`. */
 export function scaleForGrams(
@@ -32,6 +38,7 @@ export function scaleForGrams(
     protein: round1(per.protein * f),
     carbs: round1(per.carbs * f),
     fat: round1(per.fat * f),
+    ...(per.fiber !== undefined && { fiber: round1(per.fiber * f) }),
   };
 }
 

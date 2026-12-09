@@ -28,6 +28,28 @@ describe('food row mapping', () => {
     });
   });
 
+  it('reads fiber, and none (not zero) when the column is empty', () => {
+    const row = {
+      id: 'abc',
+      logged_on: '2026-09-18',
+      meal: Meal.Lunch,
+      name: 'Oats',
+      brand: null,
+      servings: 1,
+      serving_label: '1 cup',
+      calories: 300,
+      protein: 10,
+      carbs: 54,
+      fat: 5,
+      tier: 1,
+      tier_overridden: false,
+    };
+    expect(rowToFood({ ...row, fiber: '8.0' }).fiber).toBe(8);
+    expect(rowToFood({ ...row, fiber: null })).not.toHaveProperty('fiber');
+    expect(rowToFood(row)).not.toHaveProperty('fiber');
+    expect(patchToRow({ fiber: 8 })).toEqual({ fiber: 8 });
+  });
+
   it('only writes the fields present in a patch', () => {
     expect(patchToRow({ meal: Meal.Dinner, servings: 2 })).toEqual({
       meal: 'dinner',

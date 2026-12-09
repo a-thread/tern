@@ -16,6 +16,7 @@ import { SettingsProvider } from '../domain/settings/SettingsContext';
 import { WaterProvider } from '../domain/water/WaterContext';
 import { MealCheckInsProvider } from '../domain/meal-check-ins/MealCheckInsContext';
 import { initialSettings } from '../domain/settings/models/appSettings';
+import { Meal } from '../domain/food/models/foodEntry';
 import { Onboarding, Tips } from '../domain/settings/models/onboarding';
 import FoodScreen from './FoodScreen';
 
@@ -44,13 +45,37 @@ function Grab({ into }: { into: { current: ViewedDay | null } }) {
   return null;
 }
 
-async function open({ checkInAfterMeals = false, withTips = false } = {}) {
+async function open({
+  checkInAfterMeals = false,
+  withTips = false,
+  trackFiber = false,
+  fiberOff = false,
+  fiberMinimum = null as number | null,
+  trackMacros = true,
+} = {}) {
   const backend = createMemoryBackend();
+  if (trackFiber)
+    await backend.food.add(today, {
+      id: 'oats',
+      name: 'Oats',
+      meal: Meal.Breakfast,
+      servings: 1,
+      servingLabel: '1 cup',
+      calories: 300,
+      protein: 10,
+      carbs: 54,
+      fat: 5,
+      fiber: 8,
+      tier: 1,
+    });
   // Tips wait for the setup wizard, so tests that want them have finished it (and Today's).
-  if (checkInAfterMeals || withTips)
+  if (checkInAfterMeals || withTips || trackFiber || fiberOff)
     await backend.settings.save({
       ...initialSettings,
       checkInAfterMeals,
+      trackFiber: !fiberOff,
+      fiberMinimum,
+      trackMacros,
       onboarding: withTips
         ? { ...Onboarding.DONE, tipsSeen: [...Tips.TODAY] }
         : initialSettings.onboarding,
@@ -136,6 +161,33 @@ describe('FoodScreen', () => {
     await waitFor(() =>
       expect(ui.getByText(formatLongDate(today))).toBeTruthy(),
     );
+  });
+
+  it('shows no fiber once it is switched off', async () => {
+    const ui = await open({ fiberOff: true });
+    expect(ui.queryByText(/^Fiber/)).toBeNull();
+  });
+
+  it('measures the fiber eaten against the daily minimum, like protein', async () => {
+    const ui = await open({ trackFiber: true, fiberMinimum: 30 });
+    // The other foods logged that day have no fiber figure, so 8 g is a floor.
+    expect(ui.getByText(/^Fiber \(min\)\s+27%\+$/)).toBeTruthy();
+    expect(ui.getByText('8+ / 30 g')).toBeTruthy();
+    fireEvent.press(ui.getByLabelText('About fiber'));
+    await waitFor(() =>
+      expect(ui.getByText(/Many foods don't list fiber/)).toBeTruthy(),
+    );
+  });
+
+  it('sets the fiber minimum from the calorie target until one is chosen', async () => {
+    const ui = await open({ trackFiber: true });
+    // 2,100 calories at 14 g per 1,000.
+    expect(ui.getByText('8+ / 29 g')).toBeTruthy();
+  });
+
+  it('shows no fiber while macros are off: it is one of them', async () => {
+    const ui = await open({ trackFiber: true, trackMacros: false });
+    expect(ui.queryByText(/^Fiber/)).toBeNull();
   });
 
   it('offers no meal check-in until it is turned on', async () => {

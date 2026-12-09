@@ -284,7 +284,13 @@ const macros = (v: unknown): Macros | null => {
     finite(m.protein) &&
     finite(m.carbs) &&
     finite(m.fat)
-    ? { calories: m.calories, protein: m.protein, carbs: m.carbs, fat: m.fat }
+    ? {
+        calories: m.calories,
+        protein: m.protein,
+        carbs: m.carbs,
+        fat: m.fat,
+        ...(finite(m.fiber) && { fiber: m.fiber }),
+      }
     : null;
 };
 

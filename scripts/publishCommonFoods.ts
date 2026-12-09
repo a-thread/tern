@@ -47,6 +47,7 @@ async function main() {
       protein: f.protein,
       carbs: f.carbs,
       fat: f.fat,
+      fiber: f.fiber ?? null,
       portions: f.portions ?? [],
       rank: f.rank,
       tier: f.tier,

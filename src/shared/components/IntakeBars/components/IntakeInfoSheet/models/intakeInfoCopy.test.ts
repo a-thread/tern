@@ -1,3 +1,4 @@
+import { FiberMinimumSource } from '@/domain/settings/models/fiberMinimum';
 import { IntakeInfoKind, intakeInfoCopy } from './intakeInfoCopy';
 
 describe('intakeInfoCopy', () => {
@@ -19,5 +20,33 @@ describe('intakeInfoCopy', () => {
       proteinAsMinimum: true,
     });
     expect(copy.points.join(' ')).not.toMatch(/calorie target/);
+  });
+
+  it('keeps fiber out of the macros note: it has its own', () => {
+    const copy = intakeInfoCopy(IntakeInfoKind.Macros, {
+      proteinAsMinimum: true,
+      fiber: { minimum: 22, source: FiberMinimumSource.ByHand },
+    });
+    expect(copy.points.join(' ')).not.toMatch(/Fiber/);
+  });
+
+  it('says in two lines why fiber may be missing and where the minimum comes from', () => {
+    const fiber = (source: FiberMinimumSource) =>
+      intakeInfoCopy(IntakeInfoKind.Fiber, {
+        proteinAsMinimum: true,
+        fiber: { minimum: 22, source },
+      });
+    const copy = fiber(FiberMinimumSource.CalorieTarget);
+    expect(copy.lead).toMatch(/Many foods don't list fiber/);
+    expect(copy.points).toEqual([
+      "The % is how much of your 22 g minimum you've reached. It follows your calorie target.",
+    ]);
+    expect(copy.action).toBe('Change the minimum');
+    expect(fiber(FiberMinimumSource.Guideline).points[0]).not.toMatch(
+      /calorie target/,
+    );
+    expect(fiber(FiberMinimumSource.ByHand).points[0]).toMatch(
+      /You set it yourself/,
+    );
   });
 });

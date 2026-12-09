@@ -177,6 +177,9 @@ export class LocalSchema {
       ...outboxTriggers('day_notes', ['day']),
       ...outboxTriggers('barcode_foods', ['barcode']),
     ].join(';\n'),
+
+    // 8: grams of fiber in one serving; null when the food had no figure
+    `ALTER TABLE food_entries ADD COLUMN fiber REAL`,
   ];
 
   /** Every table holding the person's data, for export and "delete my data". */

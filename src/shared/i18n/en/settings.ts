@@ -626,6 +626,19 @@ export const settings = {
     intakeBars: 'Intake bars',
     proteinAsAMinimum: 'Protein as a minimum',
     somethingToReachNot: 'Something to reach, not a limit',
+    fiber: 'Fiber',
+    includeFiber: 'Include fiber',
+    gramsTowardAMinimum: 'Grams a day toward a minimum, never a limit',
+    dailyMinimum: 'Daily minimum',
+    grams: '{{grams}} g',
+    lowerTheMinimum: 'Lower the fiber minimum',
+    raiseTheMinimum: 'Raise the fiber minimum',
+    followMyCalorieTarget: 'Follow my calorie target',
+    fromYourCalorieTarget:
+      'Set from your calorie target: {{grams}} g of fiber for every {{calories}} calories. Change it and it stays where you put it.',
+    useTheGuideline: 'Use the usual guideline',
+    fromTheGuideline:
+      'The usual guideline, {{grams}} g of fiber for every {{calories}} calories, on a {{target}}-calorie day. Change it and it stays where you put it.',
   },
   targets: {
     calories: 'Calories',

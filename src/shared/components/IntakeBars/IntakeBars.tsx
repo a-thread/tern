@@ -31,6 +31,11 @@ import { IntakeInfoSheet } from './components/IntakeInfoSheet/IntakeInfoSheet';
 import { IntakeInfoKind } from './components/IntakeInfoSheet/models/intakeInfoCopy';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { IntakePage } from './models/intakePage';
+import { FiberRow } from './components/FiberRow/FiberRow';
+import {
+  fiberMinimumFor,
+  fiberMinimumSource,
+} from '@/domain/settings/models/fiberMinimum';
 import { useViewedDay } from '@/shared/state/ViewedDayContext';
 import { dayWord } from '@/shared/utils/date';
 import { t } from '../../i18n/i18n';
@@ -52,6 +57,7 @@ export function IntakeBars() {
   const {
     showCalories,
     showMacros,
+    showFiber,
     showTiers,
     tracksCalories,
     hasIntakeSummary,
@@ -250,6 +256,12 @@ export function IntakeBars() {
                       </View>
                     );
                   })}
+                  {showFiber ? (
+                    <FiberRow
+                      entries={entries}
+                      onInfo={() => setInfo(IntakeInfoKind.Fiber)}
+                    />
+                  ) : null}
                 </View>
               )}
             </View>
@@ -272,6 +284,14 @@ export function IntakeBars() {
         <IntakeInfoSheet
           kind={info ?? IntakeInfoKind.Calories}
           proteinAsMinimum={settings.proteinAsMinimum}
+          fiber={
+            showFiber
+              ? {
+                  minimum: fiberMinimumFor(settings),
+                  source: fiberMinimumSource(settings),
+                }
+              : null
+          }
           visible={info !== null}
           onClose={() => setInfo(null)}
           onAction={() => {

@@ -43,11 +43,22 @@ export const shared: Messages<typeof en> = {
       'La proteína, los carbohidratos y la grasa son guías que puedes ir llenando.',
     thePercentagesAreYour:
       'Los porcentajes son tu distribución: la parte de la energía de tus metas que aporta cada macro. Cambia la distribución, o elige una predefinida, en Ajustes y luego Metas de calorías y macros.',
+    aboutFiber: 'Sobre la fibra',
+    changeTheMinimum: 'Cambiar el mínimo',
+    manyFoodsDontListFiber:
+      'Muchos alimentos no indican la fibra, así que un + en tu total significa que puede haber más.',
+    fiberFromCalories:
+      'El % es cuánto de tu mínimo de {{grams}} g has alcanzado. Sigue tu meta de calorías.',
+    fiberFromGuideline:
+      'El % es cuánto de tu mínimo de {{grams}} g has alcanzado, según la recomendación habitual.',
+    fiberByHand:
+      'El % es cuánto de tu mínimo de {{grams}} g has alcanzado. Lo elegiste tú.',
   },
   intakeBars: {
     protein: 'Proteína',
     carbs: 'Carbohidratos',
     fat: 'Grasa',
+    fiber: 'Fibra',
     sNutrition: 'Nutrición · {{dayWord}}',
     calories: 'Calorías',
     aboutYourTargetZone: 'Sobre tu zona objetivo',
@@ -64,6 +75,7 @@ export const shared: Messages<typeof en> = {
     min: ' (mín.)',
     theBarsShowEach:
       'Cada barra es la parte de un grupo en la comida del día, según la energía (o las porciones). No hay meta. Los niveles vienen de Open Food Facts, y puedes cambiar el de cualquier alimento.',
+    aboutFiber: 'Sobre la fibra',
   },
   loadingBird: {
     loading: 'Cargando',

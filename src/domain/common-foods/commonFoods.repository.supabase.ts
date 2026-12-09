@@ -14,6 +14,7 @@ type Row = {
   protein: number | string;
   carbs: number | string;
   fat: number | string;
+  fiber: number | string | null;
   portions: Portion[] | null;
   rank: number;
   tier: number | null;
@@ -32,6 +33,7 @@ export function rowToCommonFood(r: Row): CommonFood {
     protein: Number(r.protein),
     carbs: Number(r.carbs),
     fat: Number(r.fat),
+    ...(r.fiber !== null && { fiber: Number(r.fiber) }),
     ...(r.portions?.length ? { portions: r.portions } : {}),
     rank: r.rank,
     tier:
@@ -60,7 +62,7 @@ export function createSupabaseCommonFoodsRepository(
           db
             .from('common_foods')
             .select(
-              'id, name, detail, aliases, kcal, protein, carbs, fat, portions, rank, tier',
+              'id, name, detail, aliases, kcal, protein, carbs, fat, fiber, portions, rank, tier',
             )
             .order('rank')
             .range(from, from + PAGE - 1),
