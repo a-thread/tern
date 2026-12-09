@@ -5,10 +5,14 @@ import { useIsFocused } from '@react-navigation/native';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import type { Tip } from '@/domain/settings/models/onboarding';
 import { measureInWindow, type Rect } from '../utils/measureInWindow';
+import { useWindowOrigin } from '../state/WindowOriginContext';
+
+/** How long to wait for a position before showing the tip unpointed. */
+const MEASURE_WAIT_MS = 1000;
 
 export type ShownTip = {
   tip: Tip;
-  /** Null when the anchor can't be found; the tip then stands alone. */
+  /** From the top-left of the screen. Null when the anchor can't be found; the tip then stands alone. */
   rect: Rect | null;
   /** 1-based, among the tips that apply right now. */
   position: number;
@@ -42,6 +46,7 @@ export function useTips({
   const { settings, updateSettings } = useSettings();
   const { onboarding } = settings;
   const isFocused = useIsFocused();
+  const windowOrigin = useWindowOrigin();
   const [shown, setShown] = useState<ShownTip | null>(null);
   // Whether a tip has shown since the screen came into view, so the next needn't settle again.
   const running = useRef(false);
@@ -62,10 +67,23 @@ export function useTips({
       async () => {
         const tip = pending[0];
         const anchor = anchors[tip];
-        const [root, r] = await Promise.all([
-          measureInWindow(rootRef),
-          anchor ? measureInWindow(anchor) : Promise.resolve(null),
+        const [root, r, origin] = await Promise.all([
+          orNullAfter(measureInWindow(rootRef), MEASURE_WAIT_MS),
+          anchor
+            ? orNullAfter(measureInWindow(anchor), MEASURE_WAIT_MS)
+            : Promise.resolve(null),
+          windowOrigin
+            ? orNullAfter(measureInWindow(windowOrigin), MEASURE_WAIT_MS)
+            : Promise.resolve(null),
         ]);
+        // Without the app root (tests) there's nothing to shift by; with one we couldn't
+        // measure, any guess could point a status bar off, so don't point at all.
+        const shift = windowOrigin ? origin : { x: 0, y: 0 };
+        if (!shift && __DEV__)
+          console.warn(
+            `Tip "${tip}" shown without pointing: the app root's position couldn't be measured`,
+            { origin },
+          );
         const y = r && root ? r.y - root.y : -1;
         // Not on screen (missing or scrolled away): show without pointing.
         const onScreen = outside.includes(tip)
@@ -83,7 +101,10 @@ export function useTips({
         running.current = true;
         setShown({
           tip,
-          rect: onScreen ? r : null,
+          rect:
+            onScreen && r && shift
+              ? { ...r, x: r.x - shift.x, y: r.y - shift.y }
+              : null,
           position: relevant.indexOf(tip) + 1,
           total: relevant.length,
         });
@@ -115,4 +136,13 @@ export function useTips({
     gotIt: () => shown && markSeen([shown.tip], pending.length > 1),
     skipAll: () => markSeen(group),
   };
+}
+
+/** Settles with null after `ms`, so a measure that never calls back can't hold the tip. */
+function orNullAfter<T>(p: Promise<T | null>, ms: number): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), ms);
+  });
+  return Promise.race([p, late]).finally(() => clearTimeout(timer));
 }
