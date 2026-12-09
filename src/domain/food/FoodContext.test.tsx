@@ -5,6 +5,7 @@ import { createMemoryBackend } from '../../BackendContext';
 import { createMigratedSqlJsDb } from '@shared/backend/localDb.sqljs';
 import { ToastProvider } from '@shared/state/ToastContext';
 import {
+  PlanAhead,
   ViewedDayProvider,
   useViewedDay,
 } from '@shared/state/ViewedDayContext';
@@ -127,5 +128,51 @@ describe('planning food ahead', () => {
     expect(await result.current.food.loadHistory(today, today)).toMatchObject({
       [today]: [{ name: 'Oats' }],
     });
+  });
+});
+
+describe('copying food to another day', () => {
+  it('copies eaten food to a day ahead as a plan, leaving the original', async () => {
+    const { result, repo } = await setup();
+    await act(async () => result.current.food.addFoodEntry(oats));
+    const [eaten] = result.current.food.foodLog;
+    let copied = false;
+    await act(async () => {
+      copied = result.current.food.copyToDay([eaten], ahead);
+    });
+    expect(copied).toBe(true);
+    await waitFor(async () =>
+      expect(await repo.load(ahead)).toMatchObject([
+        { name: 'Oats', meal: Meal.Breakfast, planned: true },
+      ]),
+    );
+    const [copy] = await repo.load(ahead);
+    expect(copy.id).not.toBe(eaten.id);
+    expect(await repo.load(today)).toMatchObject([{ id: eaten.id }]);
+    expect((await repo.load(today))[0].planned).toBeFalsy();
+  });
+
+  it('copies to today as a plan, so nothing counts until it is marked eaten', async () => {
+    const { result, view, repo } = await setup();
+    await view(addDays(today, -3));
+    const old = { ...oats, id: 'old-oats' };
+    await act(async () => {
+      result.current.food.copyToDay([old], today);
+    });
+    await waitFor(async () =>
+      expect(await repo.load(today)).toMatchObject([{ planned: true }]),
+    );
+  });
+
+  it('refuses the viewed day, yesterday and days past the planning range', async () => {
+    const { result } = await setup();
+    const entry = { ...oats, id: 'x' };
+    for (const day of [
+      today,
+      addDays(today, -1),
+      addDays(today, PlanAhead.DAYS + 1),
+    ])
+      expect(result.current.food.copyToDay([entry], day)).toBe(false);
+    expect(result.current.food.copyToDay([], ahead)).toBe(false);
   });
 });

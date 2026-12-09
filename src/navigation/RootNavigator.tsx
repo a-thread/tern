@@ -8,6 +8,7 @@ import RestDayScreen from '../today/rest-day/RestDayScreen';
 import LogFoodStack from '../food/log-food/LogFoodStack';
 import EditFoodEntryScreen from '../food/edit-food/EditFoodEntryScreen';
 import SaveMealScreen from '../food/save-meal/SaveMealScreen';
+import CopyFoodScreen from '../food/copy-food/CopyFoodScreen';
 import LogWeightScreen from '../log-weight/LogWeightScreen';
 import CheckInScreen from '../check-in/CheckInScreen';
 import DayNoteScreen from '../day-note/DayNoteScreen';
@@ -81,6 +82,7 @@ export default function RootNavigator() {
         <RootStack.Screen name='LogMovement' component={MovementStack} />
         <RootStack.Screen name='EditFood' component={EditFoodEntryScreen} />
         <RootStack.Screen name='SaveMeal' component={SaveMealScreen} />
+        <RootStack.Screen name='CopyFood' component={CopyFoodScreen} />
         <RootStack.Screen name='Settings' component={SettingsStack} />
         <RootStack.Screen name='Ternary' component={TernaryStack} />
       </RootStack.Group>

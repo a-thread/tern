@@ -104,6 +104,8 @@ export const food: Messages<typeof en> = {
     planned: 'Planificado · ',
     ateThis: 'Lo comí',
     markAte: 'Marcar {{name}} como comido',
+    copyToAnotherDay: 'Copiar a otro día',
+    copyThisDay: 'Copiar la comida de este día',
     saveAsMeal: 'Guardar como comida',
     countsAsLogged: 'Cuenta como registro',
   },
@@ -364,6 +366,15 @@ export const food: Messages<typeof en> = {
     swipeAFoodLeft: 'Desliza un alimento a la izquierda para quitarlo.',
     tapItToEdit:
       'Tócalo para editar la cantidad, la comida a la que pertenece o el tipo de alimento, si sigues los niveles de procesamiento NOVA.',
+  },
+  copyFood: {
+    title: 'Copiar a un día',
+    whatMeal: 'Copiar {{meal}}',
+    whatDay: 'Copiar la comida del {{day}}',
+    days: 'Días',
+    hint: 'Las copias entran como plan. Cuentan cuando tocas «Lo comí» ese día.',
+    copied: 'Copiado al {{day}}',
+    show: 'Ver',
   },
   saveMeal: {
     updated: 'Se actualizó “{{name}}”',

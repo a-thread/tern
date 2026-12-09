@@ -95,7 +95,8 @@ milestones are today only.
 
 Food can be planned up to two weeks ahead. Planned food counts toward nothing (totals,
 averages, streaks or meal waypoints) until it's marked eaten on the day, or the day after,
-so a plan never stands in for a log.
+so a plan never stands in for a log. A meal or a day copied to another day goes in as a plan
+too, even when copied to today.
 
 ### How far a waypoint goes
 

@@ -171,6 +171,9 @@ describe('FoodScreen', () => {
     expect(ui.queryByText('Add food')).toBeNull();
     expect(ui.queryByText('Save as meal')).toBeNull();
     expect(ui.queryByText('Other')).toBeNull(); // water can't be added either
+    // An earlier day can still be copied into a plan.
+    expect(ui.getAllByText('Copy to another day').length).toBeGreaterThan(0);
+    expect(ui.getByText("Copy this day's food")).toBeTruthy();
 
     fireEvent.press(ui.getByText('Back to today'));
     await waitFor(() =>

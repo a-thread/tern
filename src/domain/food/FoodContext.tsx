@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createRequiredContext } from '@shared/state/createRequiredContext';
-import { useViewedDay } from '@shared/state/ViewedDayContext';
+import { PlanAhead, useViewedDay } from '@shared/state/ViewedDayContext';
+import { addDays } from '@shared/utils/date';
 import { useLoader } from '@shared/hooks/useLoader';
 import { usePersist } from '@shared/hooks/usePersist';
 import { useAward } from '../waypoints/hooks/useAward';
@@ -42,6 +43,8 @@ type FoodContextValue = {
   removeFoodEntry: (id: string) => void;
   /** Marks planned food as eaten, today or yesterday; only then does it count. */
   markEaten: (id: string) => void;
+  /** Copies food to the plan for another day, today up to `PlanAhead.DAYS` ahead. False if that day can't take it. */
+  copyToDay: (entries: FoodEntry[], toDay: string) => boolean;
   /** One update and one write; returns what was added so it can be undone. */
   replaceFoodEntries: (ids: string[], entries: NewFoodEntry[]) => FoodEntry[];
   /** Core meals marked "nothing today" on the viewed day. Logging food to one un-marks it. */
@@ -82,7 +85,7 @@ export function FoodProvider({
   // Eaten and planned together, as stored; split below so nothing counts planned food.
   const [dayLog, setFoodLog] = useState<FoodEntry[]>([]);
   const [skippedMeals, setSkippedMeals] = useState<Meal[]>([]);
-  const { day, editable, planning } = useViewedDay();
+  const { day, today, editable, planning } = useViewedDay();
   const writable = editable || planning;
   const foodLog = useMemo(() => dayLog.filter((f) => !f.planned), [dayLog]);
   const plannedLog = useMemo(() => dayLog.filter((f) => f.planned), [dayLog]);
@@ -168,6 +171,24 @@ export function FoodProvider({
       persist(food.update(id, { planned: false }));
     },
     [food, editable, persist],
+  );
+
+  // Copies always arrive as a plan, even for today: nothing counts until it's marked eaten.
+  const copyToDay = useCallback(
+    (entries: FoodEntry[], toDay: string) => {
+      const inRange = toDay >= today && toDay <= addDays(today, PlanAhead.DAYS);
+      if (!entries.length || !inRange || toDay === day) return false;
+      const full: FoodEntry[] = entries.map((e) => ({
+        ...e,
+        id: newId(),
+        planned: true,
+      }));
+      persist(
+        Promise.all(full.map((f) => food.add(toDay, f))).then(() => undefined),
+      );
+      return true;
+    },
+    [food, day, today, persist],
   );
 
   const replaceFoodEntries = useCallback(
@@ -267,6 +288,7 @@ export function FoodProvider({
       updateFoodEntry,
       removeFoodEntry,
       markEaten,
+      copyToDay,
       replaceFoodEntries,
       skippedMeals: current ? skippedMeals : NO_MEALS,
       setMealSkipped,
@@ -286,6 +308,7 @@ export function FoodProvider({
       updateFoodEntry,
       removeFoodEntry,
       markEaten,
+      copyToDay,
       replaceFoodEntries,
       skippedMeals,
       setMealSkipped,

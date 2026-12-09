@@ -103,6 +103,8 @@ export const food = {
     planned: 'Planned · ',
     ateThis: 'Ate this',
     markAte: 'Mark {{name}} as eaten',
+    copyToAnotherDay: 'Copy to another day',
+    copyThisDay: "Copy this day's food",
     saveAsMeal: 'Save as meal',
     countsAsLogged: 'Counts as logged',
   },
@@ -358,6 +360,15 @@ export const food = {
     swipeAFoodLeft: 'Swipe a food left to remove it.',
     tapItToEdit:
       "Tap it to edit the amount, meal association or food type if you're tracking NOVA processing levels.",
+  },
+  copyFood: {
+    title: 'Copy to a day',
+    whatMeal: 'Copy {{meal}}',
+    whatDay: "Copy {{day}}'s food",
+    days: 'Days',
+    hint: 'Copies go in as a plan. They count once you tap Ate this on the day.',
+    copied: 'Copied to {{day}}',
+    show: 'Show',
   },
   saveMeal: {
     updated: 'Updated “{{name}}”',

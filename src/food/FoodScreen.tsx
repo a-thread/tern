@@ -17,6 +17,7 @@ import {
   FootNote,
   Chevron,
   Icon,
+  type IconName,
 } from '@shared/components/ui';
 import { SwipeToRemove } from './components/SwipeToRemove/SwipeToRemove';
 import { DaySwitcher } from './components/DaySwitcher/DaySwitcher';
@@ -254,8 +255,10 @@ export default function FoodScreen() {
                       ? []
                       : (planning ? planned : items).length
                         ? [
-                            <SaveMealRow
+                            <QuietRow
                               key='save'
+                              icon='bookmark-outline'
+                              text={t('food.food.saveAsMeal')}
                               onPress={() =>
                                 navigation.navigate('SaveMeal', { meal: key })
                               }
@@ -280,12 +283,34 @@ export default function FoodScreen() {
                               </View>,
                             ]
                           : []),
+                    ...(items.length || planned.length
+                      ? [
+                          <QuietRow
+                            key='copy'
+                            icon='content-copy'
+                            text={t('food.food.copyToAnotherDay')}
+                            onPress={() =>
+                              navigation.navigate('CopyFood', { meal: key })
+                            }
+                          />,
+                        ]
+                      : []),
                   ]}
                 </Group>
               </View>
             );
           })
         )}
+
+        {dayLoaded && (foodLog.length || (writable && plannedLog.length)) ? (
+          <Group style={{ marginTop: space.lg }}>
+            <QuietRow
+              icon='calendar-arrow-right'
+              text={t('food.food.copyThisDay')}
+              onPress={() => navigation.navigate('CopyFood')}
+            />
+          </Group>
+        ) : null}
 
         <DigestionSection />
 
@@ -394,8 +419,16 @@ function AddRow({ onPress }: { onPress: () => void }) {
   );
 }
 
-/** A quiet row under a meal's foods for keeping them as a reusable saved meal. */
-function SaveMealRow({ onPress }: { onPress: () => void }) {
+/** A quiet row under a meal's foods: save them as a meal, or copy them to another day. */
+function QuietRow({
+  icon,
+  text,
+  onPress,
+}: {
+  icon: IconName;
+  text: string;
+  onPress: () => void;
+}) {
   const { colors } = useTheme();
   const s = useStyles();
   return (
@@ -403,11 +436,10 @@ function SaveMealRow({ onPress }: { onPress: () => void }) {
       style={s.foodRow}
       android_ripple={{ color: colors.doveTint }}
       onPress={onPress}
+      accessibilityRole='button'
     >
-      <Icon name='bookmark-outline' size={15} color={colors.ink2} />
-      <Text style={[s.foodName, { color: colors.ink2 }]}>
-        {t('food.food.saveAsMeal')}
-      </Text>
+      <Icon name={icon} size={15} color={colors.ink2} />
+      <Text style={[s.foodName, { color: colors.ink2 }]}>{text}</Text>
     </Pressable>
   );
 }
