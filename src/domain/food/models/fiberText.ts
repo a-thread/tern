@@ -25,3 +25,15 @@ export function fiberOfMinimum(
     ? t('domain.fiber.atLeastOfMinimum', { grams, minimum: min })
     : t('domain.fiber.unknownOfMinimum', { minimum: min });
 }
+
+/** How much of the minimum is reached, "21%", with "+" when some foods had no figure; null when none did. */
+export function fiberPercentOfMinimum(
+  total: { grams: number; complete: boolean },
+  minimum: number,
+): string | null {
+  if (!total.complete && Math.round(total.grams) === 0) return null;
+  const percent = formatNumber(Math.round((total.grams / minimum) * 100));
+  return total.complete
+    ? t('domain.fiber.percent', { percent })
+    : t('domain.fiber.percentAtLeast', { percent });
+}

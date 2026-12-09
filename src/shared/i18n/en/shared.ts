@@ -45,6 +45,16 @@ export const shared = {
       'Fiber is a minimum too, never a limit, set at the usual guideline of {{grams}} g for every {{calories}} calories.',
     fiberSetByYou:
       'Fiber is a minimum too, never a limit. Yours is {{grams}} g, which you set under Calorie & macro targets.',
+    aboutFiber: 'About fiber',
+    manyFoodsDontListFiber:
+      "Many foods don't list fiber, so your total is often a floor.",
+    unknownNotZero:
+      "When a food has no fiber figure, Tern counts it as unknown rather than zero, and the day's total gets a + to show there may be more.",
+    whereFiberIsMissing:
+      'Common foods usually have it. Packaged foods and recipes are the most often missing it. When you add a food by hand, you can type its fiber in.',
+    thePercentageIsYourMinimum:
+      "The percentage is how much of your minimum you've reached.",
+    changeTheMinimum: 'Change the minimum',
   },
   intakeBars: {
     protein: 'Protein',
@@ -67,6 +77,7 @@ export const shared = {
     min: ' (min)',
     theBarsShowEach:
       "Each bar is a group's share of the day's food, by energy (or servings). There's no target. Levels come from Open Food Facts, and you can change one on any food.",
+    aboutFiber: 'About fiber',
   },
   loadingBird: {
     loading: 'Loading',

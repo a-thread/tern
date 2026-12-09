@@ -17,6 +17,9 @@ export const domain = {
     ofMinimum: '{{grams}} / {{minimum}} g',
     atLeastOfMinimum: '{{grams}}+ / {{minimum}} g',
     unknownOfMinimum: '– / {{minimum}} g',
+    /** Share of the daily minimum reached. */
+    percent: '{{percent}}%',
+    percentAtLeast: '{{percent}}%+',
   },
   /** A meal inside a sentence: "Log lunch". */
   mealWord: {

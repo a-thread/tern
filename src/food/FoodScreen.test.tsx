@@ -170,9 +170,13 @@ describe('FoodScreen', () => {
 
   it('measures the fiber eaten against the daily minimum, like protein', async () => {
     const ui = await open({ trackFiber: true, fiberMinimum: 30 });
-    expect(ui.getByText('Fiber (min)')).toBeTruthy();
     // The other foods logged that day have no fiber figure, so 8 g is a floor.
+    expect(ui.getByText(/^Fiber \(min\)\s+27%\+$/)).toBeTruthy();
     expect(ui.getByText('8+ / 30 g')).toBeTruthy();
+    fireEvent.press(ui.getByLabelText('About fiber'));
+    await waitFor(() =>
+      expect(ui.getByText(/Many foods don't list fiber/)).toBeTruthy(),
+    );
   });
 
   it('sets the fiber minimum from the calorie target until one is chosen', async () => {

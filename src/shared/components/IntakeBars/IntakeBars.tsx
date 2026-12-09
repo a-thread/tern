@@ -256,7 +256,12 @@ export function IntakeBars() {
                       </View>
                     );
                   })}
-                  {showFiber ? <FiberRow entries={entries} /> : null}
+                  {showFiber ? (
+                    <FiberRow
+                      entries={entries}
+                      onInfo={() => setInfo(IntakeInfoKind.Fiber)}
+                    />
+                  ) : null}
                 </View>
               )}
             </View>

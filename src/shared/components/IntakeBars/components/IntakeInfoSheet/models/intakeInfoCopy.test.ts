@@ -22,21 +22,33 @@ describe('intakeInfoCopy', () => {
     expect(copy.points.join(' ')).not.toMatch(/calorie target/);
   });
 
-  it('explains fiber only while it is shown, by where its minimum comes from', () => {
+  it('keeps fiber out of the macros note: it has its own', () => {
+    const copy = intakeInfoCopy(IntakeInfoKind.Macros, {
+      proteinAsMinimum: true,
+      fiber: { minimum: 22, source: FiberMinimumSource.ByHand },
+    });
+    expect(copy.points.join(' ')).not.toMatch(/Fiber/);
+  });
+
+  it('explains missing fiber figures, the percentage, and where the minimum comes from', () => {
     const fiber = (source: FiberMinimumSource) =>
-      intakeInfoCopy(IntakeInfoKind.Macros, {
+      intakeInfoCopy(IntakeInfoKind.Fiber, {
         proteinAsMinimum: true,
         fiber: { minimum: 22, source },
-      }).points.join(' ');
-    expect(
-      intakeInfoCopy(IntakeInfoKind.Macros, {
-        proteinAsMinimum: true,
-      }).points.join(' '),
-    ).not.toMatch(/Fiber/);
-    expect(fiber(FiberMinimumSource.CalorieTarget)).toMatch(
+      });
+    const copy = fiber(FiberMinimumSource.CalorieTarget);
+    expect(copy.lead).toMatch(/Many foods don't list fiber/);
+    expect(copy.points.join(' ')).toMatch(/unknown rather than zero/);
+    expect(copy.points.join(' ')).toMatch(/percentage/);
+    expect(copy.action).toBe('Change the minimum');
+    expect(copy.points.join(' ')).toMatch(
       /follows your calorie target: 14 g for every 1,000 calories/,
     );
-    expect(fiber(FiberMinimumSource.Guideline)).not.toMatch(/calorie target/);
-    expect(fiber(FiberMinimumSource.ByHand)).toMatch(/Yours is 22 g/);
+    expect(fiber(FiberMinimumSource.Guideline).points.join(' ')).not.toMatch(
+      /calorie target/,
+    );
+    expect(fiber(FiberMinimumSource.ByHand).points.join(' ')).toMatch(
+      /Yours is 22 g/,
+    );
   });
 });

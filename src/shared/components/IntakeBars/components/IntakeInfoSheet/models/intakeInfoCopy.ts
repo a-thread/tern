@@ -8,6 +8,7 @@ import {
 export enum IntakeInfoKind {
   Calories = 'calories',
   Macros = 'macros',
+  Fiber = 'fiber',
 }
 
 export type IntakeInfoCopy = {
@@ -37,7 +38,7 @@ function fiberPoint({ minimum, source }: FiberInfo) {
   }
 }
 
-/** The macros copy follows whether protein is a minimum or a guide, and explains fiber when it's shown. */
+/** The macros copy follows whether protein is a minimum or a guide; fiber's explains its minimum and missing figures. */
 export function intakeInfoCopy(
   kind: IntakeInfoKind,
   {
@@ -55,6 +56,18 @@ export function intakeInfoCopy(
       ],
       action: t('shared.intakeInfoCopy.changeTheZone'),
     };
+  if (kind === IntakeInfoKind.Fiber)
+    return {
+      title: t('shared.intakeInfoCopy.aboutFiber'),
+      lead: t('shared.intakeInfoCopy.manyFoodsDontListFiber'),
+      points: [
+        t('shared.intakeInfoCopy.unknownNotZero'),
+        t('shared.intakeInfoCopy.whereFiberIsMissing'),
+        ...(fiber ? [fiberPoint(fiber)] : []),
+        t('shared.intakeInfoCopy.thePercentageIsYourMinimum'),
+      ],
+      action: t('shared.intakeInfoCopy.changeTheMinimum'),
+    };
   return {
     title: t('shared.intakeInfoCopy.aboutYourMacroTargets'),
     lead: t('shared.intakeInfoCopy.targetsAreAReference'),
@@ -62,7 +75,6 @@ export function intakeInfoCopy(
       proteinAsMinimum
         ? t('shared.intakeInfoCopy.proteinIsAMinimum')
         : t('shared.intakeInfoCopy.proteinCarbsAndFat'),
-      ...(fiber ? [fiberPoint(fiber)] : []),
       t('shared.intakeInfoCopy.thePercentagesAreYour'),
     ],
   };

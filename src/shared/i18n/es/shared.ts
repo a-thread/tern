@@ -49,6 +49,16 @@ export const shared: Messages<typeof en> = {
       'La fibra también es un mínimo, nunca un límite, según la recomendación habitual de {{grams}} g por cada {{calories}} calorías.',
     fiberSetByYou:
       'La fibra también es un mínimo, nunca un límite. El tuyo es {{grams}} g, que elegiste en Metas de calorías y macros.',
+    aboutFiber: 'Sobre la fibra',
+    manyFoodsDontListFiber:
+      'Muchos alimentos no indican la fibra, así que tu total suele ser un mínimo.',
+    unknownNotZero:
+      'Cuando un alimento no tiene dato de fibra, Tern lo cuenta como desconocido y no como cero, y el total del día lleva un + para mostrar que puede haber más.',
+    whereFiberIsMissing:
+      'Los alimentos comunes suelen tenerla. A los envasados y a las recetas es a los que más les falta. Al añadir un alimento a mano, puedes escribir su fibra.',
+    thePercentageIsYourMinimum:
+      'El porcentaje es cuánto de tu mínimo has alcanzado.',
+    changeTheMinimum: 'Cambiar el mínimo',
   },
   intakeBars: {
     protein: 'Proteína',
@@ -71,6 +81,7 @@ export const shared: Messages<typeof en> = {
     min: ' (mín.)',
     theBarsShowEach:
       'Cada barra es la parte de un grupo en la comida del día, según la energía (o las porciones). No hay meta. Los niveles vienen de Open Food Facts, y puedes cambiar el de cualquier alimento.',
+    aboutFiber: 'Sobre la fibra',
   },
   loadingBird: {
     loading: 'Cargando',
