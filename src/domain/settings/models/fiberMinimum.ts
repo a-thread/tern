@@ -12,6 +12,25 @@ export class FiberMinimum {
 export const clampFiberMinimum = (g: number) =>
   Math.min(Math.max(Math.round(g), FiberMinimum.MIN_G), FiberMinimum.MAX_G);
 
+/** Where the minimum in use comes from, for the words that explain it. */
+export enum FiberMinimumSource {
+  /** Follows the calorie target the person tracks. */
+  CalorieTarget = 'calorieTarget',
+  /** Follows the guideline on a calorie target that isn't tracked, so isn't on screen. */
+  Guideline = 'guideline',
+  ByHand = 'byHand',
+}
+
+export const fiberMinimumSource = (s: {
+  fiberMinimum: number | null;
+  trackCalories: boolean;
+}) =>
+  s.fiberMinimum !== null
+    ? FiberMinimumSource.ByHand
+    : s.trackCalories
+      ? FiberMinimumSource.CalorieTarget
+      : FiberMinimumSource.Guideline;
+
 /** The minimum in use: one set by hand, or else one from the calorie target. */
 export const fiberMinimumFor = (s: {
   fiberMinimum: number | null;

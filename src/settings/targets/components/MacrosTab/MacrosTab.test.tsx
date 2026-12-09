@@ -13,8 +13,9 @@ const metrics = {
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
-async function open() {
+async function open(saved?: Record<string, unknown>) {
   const backend = createMemoryBackend();
+  if (saved) await backend.settings.save(saved as never);
   const ui = render(
     <SafeAreaProvider initialMetrics={metrics}>
       <ToastProvider>
@@ -53,5 +54,16 @@ describe('MacrosTab fiber', () => {
     );
     expect(ui.getByText('29 g')).toBeTruthy();
     expect((await ui.backend.settings.load())?.fiberMinimum).toBeNull();
+  });
+
+  it('names the guideline, not a hidden calorie target, while calories are off', async () => {
+    const ui = await open({ trackCalories: false, calorieTarget: 2000 });
+    expect(ui.getByText('28 g')).toBeTruthy();
+    expect(ui.queryByText(/calorie target/)).toBeNull();
+    expect(ui.getByText(/^The usual guideline/)).toBeTruthy();
+    await act(async () =>
+      fireEvent.press(ui.getByLabelText('Lower the fiber minimum')),
+    );
+    expect(ui.getByText('Use the usual guideline')).toBeTruthy();
   });
 });

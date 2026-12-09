@@ -4,7 +4,11 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BottomSheet } from '@shared/components/ui';
 import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
-import { IntakeInfoKind, intakeInfoCopy } from './models/intakeInfoCopy';
+import {
+  type FiberInfo,
+  IntakeInfoKind,
+  intakeInfoCopy,
+} from './models/intakeInfoCopy';
 import { t } from '@shared/i18n/i18n';
 
 /** A short explainer for the calories and macros slides, as a sheet that slides up from the bottom. */
@@ -14,17 +18,20 @@ export function IntakeInfoSheet({
   onClose,
   onAction,
   proteinAsMinimum,
+  fiber = null,
 }: {
   kind: IntakeInfoKind;
   /** Protein set as a minimum to reach (Settings), which the macros copy explains. */
   proteinAsMinimum: boolean;
+  /** Fiber's minimum and its source, while fiber is shown. */
+  fiber?: FiberInfo | null;
   visible: boolean;
   onClose: () => void;
   /** Runs the sheet's action link, when its copy has one. */
   onAction?: () => void;
 }) {
   const s = useStyles();
-  const copy = intakeInfoCopy(kind, { proteinAsMinimum });
+  const copy = intakeInfoCopy(kind, { proteinAsMinimum, fiber });
   return (
     <BottomSheet visible={visible} onClose={onClose}>
       <View>

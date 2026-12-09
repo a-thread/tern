@@ -43,6 +43,12 @@ export const shared: Messages<typeof en> = {
       'Proteína, carboidratos e gordura são guias para ir enchendo.',
     thePercentagesAreYour:
       'As porcentagens são a sua divisão: quanto da energia das suas metas vem de cada macro. Para mudar a divisão ou escolher uma pronta, vá em Ajustes › Metas de calorias e macros.',
+    fiberFollowsCalories:
+      'A fibra também é um mínimo, nunca um limite. Ela segue sua meta de calorias: {{grams}} g a cada {{calories}} calorias.',
+    fiberFollowsGuideline:
+      'A fibra também é um mínimo, nunca um limite, pela recomendação usual de {{grams}} g a cada {{calories}} calorias.',
+    fiberSetByYou:
+      'A fibra também é um mínimo, nunca um limite. O seu é {{grams}} g, que você definiu em Metas de calorias e macros.',
   },
   intakeBars: {
     protein: 'Proteína',

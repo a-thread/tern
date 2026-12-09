@@ -59,7 +59,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
   const { showTiers, showTierNumber, tracksCalories, showMacros, showFiber } =
     useFoodDisplay();
   // Calories or macros are asked for; without them, the screen is just a name and a serving.
-  const tracksNumbers = tracksCalories || showMacros || showFiber;
+  const tracksNumbers = tracksCalories || showMacros;
   const { units } = useUnits();
   // A serving's weight is typed in the person's own unit.
   const weightUnit = units === Units.Imperial ? WeightUnit.Oz : null;

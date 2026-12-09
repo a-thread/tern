@@ -15,6 +15,8 @@ import {
   clampFiberMinimum,
   FiberMinimum,
   fiberMinimumFor,
+  FiberMinimumSource,
+  fiberMinimumSource,
 } from '@/domain/settings/models/fiberMinimum';
 import { SettingsSubRow } from '@/settings/components/SettingsSubRow/SettingsSubRow';
 import { t } from '@shared/i18n/i18n';
@@ -26,7 +28,11 @@ export function MacrosTab() {
   const { trackFiber } = settings;
   // Stepping sets the minimum by hand; until then it follows the calorie target.
   const fiberMinimum = fiberMinimumFor(settings);
-  const fromCalories = settings.fiberMinimum === null;
+  const source = fiberMinimumSource(settings);
+  const guideline = {
+    grams: formatNumber(FiberMinimum.G_PER_1000_KCAL),
+    calories: formatNumber(1000),
+  };
   const stepMinimum = (by: number) =>
     updateSettings({ fiberMinimum: clampFiberMinimum(fiberMinimum + by) });
 
@@ -61,7 +67,9 @@ export function MacrosTab() {
             <Divider />
             <SettingsSubRow label={t('settings.macrosTab.dailyMinimum')}>
               <Stepper
-                value={t('settings.macrosTab.grams', { grams: fiberMinimum })}
+                value={t('settings.macrosTab.grams', {
+                  grams: formatNumber(fiberMinimum),
+                })}
                 onDecrement={() => stepMinimum(-1)}
                 onIncrement={() => stepMinimum(1)}
                 decrementLabel={t('settings.macrosTab.lowerTheMinimum')}
@@ -69,23 +77,33 @@ export function MacrosTab() {
                 valueMinWidth={60}
               />
             </SettingsSubRow>
-            {fromCalories ? null : (
+            {source === FiberMinimumSource.ByHand ? (
               <>
                 <Divider />
                 <Row
-                  title={t('settings.macrosTab.followMyCalorieTarget')}
+                  title={
+                    settings.trackCalories
+                      ? t('settings.macrosTab.followMyCalorieTarget')
+                      : t('settings.macrosTab.useTheGuideline')
+                  }
                   onPress={() => updateSettings({ fiberMinimum: null })}
                 />
               </>
-            )}
+            ) : null}
           </>
         ) : null}
       </Group>
-      {trackFiber && fromCalories ? (
+      {trackFiber && source === FiberMinimumSource.CalorieTarget ? (
         <FootNote>
-          {t('settings.macrosTab.fromYourCalorieTarget', {
-            grams: FiberMinimum.G_PER_1000_KCAL,
-            calories: formatNumber(1000),
+          {t('settings.macrosTab.fromYourCalorieTarget', guideline)}
+        </FootNote>
+      ) : null}
+      {trackFiber && source === FiberMinimumSource.Guideline ? (
+        // Calories aren't tracked here, so the note doesn't point at a target they can't see.
+        <FootNote>
+          {t('settings.macrosTab.fromTheGuideline', {
+            ...guideline,
+            target: formatNumber(settings.calorieTarget),
           })}
         </FootNote>
       ) : null}

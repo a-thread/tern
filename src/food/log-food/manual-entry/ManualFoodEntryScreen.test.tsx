@@ -193,11 +193,11 @@ describe('ManualFoodEntryScreen', () => {
     expect(ui.queryByText('Protein')).toBeNull();
   });
 
-  it('asks for fiber when it is the only number tracked', () => {
+  it('asks for fiber beside the macros, with calories off', () => {
     mockDisplay = display({
       showCalories: false,
       tracksCalories: false,
-      showMacros: false,
+      showMacros: true,
       showFiber: true,
     });
     const ui = open();

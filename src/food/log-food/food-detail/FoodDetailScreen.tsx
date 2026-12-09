@@ -179,7 +179,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
         </View>
 
         {/* No card at all when neither calories nor macros are shown. */}
-        {showCalories || showMacros || showFiber ? (
+        {showCalories || showMacros ? (
           <View style={s.calCard}>
             {showCalories ? (
               <View>
@@ -189,24 +189,20 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
                 <Text style={s.calLabel}>{t('food.foodDetail.calories')}</Text>
               </View>
             ) : null}
-            {showMacros || showFiber ? (
+            {showMacros ? (
               <View style={s.macroMini}>
-                {showMacros ? (
-                  <>
-                    <MacroMini
-                      value={sizesLoading ? null : shown.protein}
-                      label={t('food.foodDetail.protein')}
-                    />
-                    <MacroMini
-                      value={sizesLoading ? null : shown.carbs}
-                      label={t('food.foodDetail.carbs')}
-                    />
-                    <MacroMini
-                      value={sizesLoading ? null : shown.fat}
-                      label={t('food.foodDetail.fat')}
-                    />
-                  </>
-                ) : null}
+                <MacroMini
+                  value={sizesLoading ? null : shown.protein}
+                  label={t('food.foodDetail.protein')}
+                />
+                <MacroMini
+                  value={sizesLoading ? null : shown.carbs}
+                  label={t('food.foodDetail.carbs')}
+                />
+                <MacroMini
+                  value={sizesLoading ? null : shown.fat}
+                  label={t('food.foodDetail.fat')}
+                />
                 {showFiber ? (
                   <MacroMini
                     // A dash when this food has no fiber figure: unknown, not zero.

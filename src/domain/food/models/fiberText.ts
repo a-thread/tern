@@ -1,10 +1,12 @@
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** "12g"; "12g+" when some foods had no figure, so the total is a floor; "–" when none did. */
 export function fiberText(total: { grams: number; complete: boolean }) {
-  const grams = Math.round(total.grams);
+  const rounded = Math.round(total.grams);
+  const grams = formatNumber(rounded);
   if (total.complete) return t('domain.fiber.grams', { grams });
-  return grams > 0
+  return rounded > 0
     ? t('domain.fiber.atLeast', { grams })
     : t('domain.fiber.unknown');
 }
@@ -14,9 +16,12 @@ export function fiberOfMinimum(
   total: { grams: number; complete: boolean },
   minimum: number,
 ) {
-  const grams = Math.round(total.grams);
-  if (total.complete) return t('domain.fiber.ofMinimum', { grams, minimum });
-  return grams > 0
-    ? t('domain.fiber.atLeastOfMinimum', { grams, minimum })
-    : t('domain.fiber.unknownOfMinimum', { minimum });
+  const rounded = Math.round(total.grams);
+  const grams = formatNumber(rounded);
+  const min = formatNumber(minimum);
+  if (total.complete)
+    return t('domain.fiber.ofMinimum', { grams, minimum: min });
+  return rounded > 0
+    ? t('domain.fiber.atLeastOfMinimum', { grams, minimum: min })
+    : t('domain.fiber.unknownOfMinimum', { minimum: min });
 }

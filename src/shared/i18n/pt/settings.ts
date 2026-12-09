@@ -653,6 +653,9 @@ export const settings: Messages<typeof en> = {
     followMyCalorieTarget: 'Seguir minha meta de calorias',
     fromYourCalorieTarget:
       'Definido pela sua meta de calorias: {{grams}} g de fibra a cada {{calories}} calorias. Se você mudar, fica onde você deixar.',
+    useTheGuideline: 'Usar a recomendação usual',
+    fromTheGuideline:
+      'A recomendação usual, {{grams}} g de fibra a cada {{calories}} calorias, num dia de {{target}} calorias. Se você mudar, fica onde você deixar.',
   },
   targets: {
     calories: 'Calorias',

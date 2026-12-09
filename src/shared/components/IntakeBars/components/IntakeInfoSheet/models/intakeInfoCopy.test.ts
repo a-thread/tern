@@ -1,3 +1,4 @@
+import { FiberMinimumSource } from '@/domain/settings/models/fiberMinimum';
 import { IntakeInfoKind, intakeInfoCopy } from './intakeInfoCopy';
 
 describe('intakeInfoCopy', () => {
@@ -19,5 +20,23 @@ describe('intakeInfoCopy', () => {
       proteinAsMinimum: true,
     });
     expect(copy.points.join(' ')).not.toMatch(/calorie target/);
+  });
+
+  it('explains fiber only while it is shown, by where its minimum comes from', () => {
+    const fiber = (source: FiberMinimumSource) =>
+      intakeInfoCopy(IntakeInfoKind.Macros, {
+        proteinAsMinimum: true,
+        fiber: { minimum: 22, source },
+      }).points.join(' ');
+    expect(
+      intakeInfoCopy(IntakeInfoKind.Macros, {
+        proteinAsMinimum: true,
+      }).points.join(' '),
+    ).not.toMatch(/Fiber/);
+    expect(fiber(FiberMinimumSource.CalorieTarget)).toMatch(
+      /follows your calorie target: 14 g for every 1,000 calories/,
+    );
+    expect(fiber(FiberMinimumSource.Guideline)).not.toMatch(/calorie target/);
+    expect(fiber(FiberMinimumSource.ByHand)).toMatch(/Yours is 22 g/);
   });
 });

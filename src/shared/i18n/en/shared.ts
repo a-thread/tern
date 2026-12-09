@@ -39,6 +39,12 @@ export const shared = {
     proteinCarbsAndFat: 'Protein, carbs and fat are all guides to fill toward.',
     thePercentagesAreYour:
       "The percentages are your split: each macro's share of the energy in your targets. Change the split, or pick a preset, under Settings, then Calorie & macro targets.",
+    fiberFollowsCalories:
+      'Fiber is a minimum too, never a limit. It follows your calorie target: {{grams}} g for every {{calories}} calories.',
+    fiberFollowsGuideline:
+      'Fiber is a minimum too, never a limit, set at the usual guideline of {{grams}} g for every {{calories}} calories.',
+    fiberSetByYou:
+      'Fiber is a minimum too, never a limit. Yours is {{grams}} g, which you set under Calorie & macro targets.',
   },
   intakeBars: {
     protein: 'Protein',

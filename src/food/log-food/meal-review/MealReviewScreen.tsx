@@ -70,24 +70,17 @@ export default function MealReviewScreen({ navigation, route }: Props) {
           </Text>
         </View>
 
-        {entries.length && (showMacros || showFiber) ? (
+        {entries.length && showMacros ? (
           <View style={s.macros}>
-            {showMacros ? (
-              <>
-                <Macro
-                  value={grams(totals.protein)}
-                  label={t('food.mealReview.protein')}
-                />
-                <Macro
-                  value={grams(totals.carbs)}
-                  label={t('food.mealReview.carbs')}
-                />
-                <Macro
-                  value={grams(totals.fat)}
-                  label={t('food.mealReview.fat')}
-                />
-              </>
-            ) : null}
+            <Macro
+              value={grams(totals.protein)}
+              label={t('food.mealReview.protein')}
+            />
+            <Macro
+              value={grams(totals.carbs)}
+              label={t('food.mealReview.carbs')}
+            />
+            <Macro value={grams(totals.fat)} label={t('food.mealReview.fat')} />
             {showFiber ? (
               <Macro
                 value={fiberText(fiberTotal(entries))}
