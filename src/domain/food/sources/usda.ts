@@ -56,7 +56,8 @@ const KCAL = { ids: [1008, 2047, 2048], numbers: ['208', '957', '958'] };
 const PROTEIN = { ids: [1003], numbers: ['203'] };
 const FAT = { ids: [1004], numbers: ['204'] };
 const CARBS = { ids: [1005], numbers: ['205'] };
-const FIBER = { ids: [1079], numbers: ['291'] };
+// Newer Foundation foods report fiber only by the AOAC 2011.25 method (2033).
+const FIBER = { ids: [1079, 2033], numbers: ['291', '293'] };
 const KJ = { ids: [1062], numbers: ['268'] };
 
 function nutrient(

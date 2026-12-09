@@ -118,7 +118,22 @@ describe('usdaFoodToResult', () => {
       });
     expect(oats({ nutrientId: 1079 })?.fiber).toBe(10.1);
     expect(oats({ nutrientNumber: '291' })?.fiber).toBe(10.1);
+    expect(oats({ nutrientId: 2033 })?.fiber).toBe(10.1);
+    expect(oats({ nutrientNumber: '293' })?.fiber).toBe(10.1);
     expect(usdaFoodToResult(apple)).not.toHaveProperty('fiber');
+  });
+
+  it('prefers total dietary fiber (1079) over the AOAC 2011.25 figure', () => {
+    const r = usdaFoodToResult({
+      fdcId: 1,
+      description: 'Lentils',
+      foodNutrients: [
+        { nutrientId: 1008, value: 352 },
+        { nutrientId: 2033, value: 16.3 },
+        { nutrientId: 1079, value: 10.7 },
+      ],
+    });
+    expect(r?.fiber).toBe(10.7);
   });
 
   it('falls back to Atwater energy, the older nutrient numbers, and kilojoules', () => {
