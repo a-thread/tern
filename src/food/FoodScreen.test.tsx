@@ -49,6 +49,7 @@ async function open({
   checkInAfterMeals = false,
   withTips = false,
   trackFiber = false,
+  fiberOff = false,
   fiberMinimum = null as number | null,
   trackMacros = true,
 } = {}) {
@@ -68,11 +69,11 @@ async function open({
       tier: 1,
     });
   // Tips wait for the setup wizard, so tests that want them have finished it (and Today's).
-  if (checkInAfterMeals || withTips || trackFiber)
+  if (checkInAfterMeals || withTips || trackFiber || fiberOff)
     await backend.settings.save({
       ...initialSettings,
       checkInAfterMeals,
-      trackFiber,
+      trackFiber: !fiberOff,
       fiberMinimum,
       trackMacros,
       onboarding: withTips
@@ -162,9 +163,9 @@ describe('FoodScreen', () => {
     );
   });
 
-  it('shows no fiber until it is tracked', async () => {
-    const ui = await open();
-    expect(ui.queryByText('Fiber')).toBeNull();
+  it('shows no fiber once it is switched off', async () => {
+    const ui = await open({ fiberOff: true });
+    expect(ui.queryByText(/^Fiber/)).toBeNull();
   });
 
   it('shows the fiber eaten that day once it is tracked', async () => {

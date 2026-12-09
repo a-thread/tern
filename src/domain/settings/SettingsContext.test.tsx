@@ -300,9 +300,9 @@ describe('water settings', () => {
 });
 
 describe('fiber settings', () => {
-  it('is off by default, with no minimum', async () => {
+  it('is on by default, with no minimum', async () => {
     const { result } = await setup();
-    expect(result.current.settings.trackFiber).toBe(false);
+    expect(result.current.settings.trackFiber).toBe(true);
     expect(result.current.settings.fiberMinimum).toBeNull();
   });
 
