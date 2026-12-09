@@ -97,6 +97,7 @@ export function SettingsProvider({
           medications: mergeMedications(saved?.medications),
           trackWater: flag(saved?.trackWater, defaults.trackWater),
           trackMood: flag(saved?.trackMood, defaults.trackMood),
+          trackDigestion: flag(saved?.trackDigestion, defaults.trackDigestion),
           checkInAfterMeals: flag(
             saved?.checkInAfterMeals,
             defaults.checkInAfterMeals,

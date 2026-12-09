@@ -14,6 +14,12 @@ export const food = {
   itemRow: {
     add: 'Add {{name}}',
   },
+  digestion: {
+    digestion: 'Digestion',
+    /** Under each one: "7:02 am · 4 of 5". */
+    ratedAt: '{{time}} · {{rating}} of 5',
+    logOne: 'Log one',
+  },
   mealCheckInRow: {
     howItWent: 'How it went',
     howWasIt: 'How was it?',

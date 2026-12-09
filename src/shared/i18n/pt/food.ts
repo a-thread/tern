@@ -16,6 +16,11 @@ export const food: Messages<typeof en> = {
   itemRow: {
     add: 'Adicionar {{name}}',
   },
+  digestion: {
+    digestion: 'Digestão',
+    ratedAt: '{{time}} · {{rating}} de 5',
+    logOne: 'Registrar uma',
+  },
   mealCheckInRow: {
     howItWent: 'Como foi',
     howWasIt: 'Como foi?',

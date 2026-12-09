@@ -104,6 +104,17 @@ export const domain: Messages<typeof en> = {
     high: 'Alto',
     veryHigh: 'Muito alto',
   },
+  digestion: {
+    rough: 'Difícil',
+    hardGoing: 'Custou',
+    okay: 'Mais ou menos',
+    good: 'Bem',
+    wentGreat: 'Muito bem',
+  },
+  digestionContext: {
+    couldntSave: 'Não foi possível salvar — tente de novo.',
+    couldntRemove: 'Não foi possível remover — tente de novo.',
+  },
   moodContext: {
     couldntSaveYourCheck:
       'Não foi possível salvar seu registro de humor — tente de novo.',

@@ -164,6 +164,7 @@ describe('restoring from an export', () => {
       movementEntries: [],
       dayNotes: [{ user_id: 'u1', day: '2026-10-18', note: 'Joint pain' }],
       barcodeFoods: [],
+      digestionEntries: [],
     });
     expect(added).toBe(7);
     const copy = await data.exportAll();

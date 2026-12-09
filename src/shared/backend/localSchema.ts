@@ -180,6 +180,18 @@ export class LocalSchema {
 
     // 8: grams of fiber in one serving; null when the food had no figure
     `ALTER TABLE food_entries ADD COLUMN fiber REAL`,
+
+    // 9: digestion, each one rated 1 to 5; several a day
+    [
+      `CREATE TABLE digestion_entries (
+         id TEXT PRIMARY KEY NOT NULL,
+         day TEXT NOT NULL,
+         rating INTEGER NOT NULL,
+         logged_at TEXT NOT NULL
+       )`,
+      `CREATE INDEX digestion_entries_day ON digestion_entries (day)`,
+      ...outboxTriggers('digestion_entries', ['id']),
+    ].join(';\n'),
   ];
 
   /** Every table holding the person's data, for export and "delete my data". */

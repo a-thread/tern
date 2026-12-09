@@ -191,6 +191,12 @@ export const settings: Messages<typeof en> = {
     moodStress:
       '  {{shortDate}}: ánimo {{mood}}/{{max}} ({{scoreWord}}), estrés {{stress}}/{{max}} ({{scoreWord2}})',
     noCheckIns: '  Sin registros de ánimo',
+    digestion: 'DIGESTIÓN',
+    digestionDay_one:
+      '  {{shortDate}}: {{count}} registro, promedio {{average}}/5 ({{word}})',
+    digestionDay_other:
+      '  {{shortDate}}: {{count}} registros, promedio {{average}}/5 ({{word}})',
+    noDigestion: '  Sin registros',
   },
   consentSection: {
     healthDataConsentNot:
@@ -453,6 +459,10 @@ export const settings: Messages<typeof en> = {
     dailyCheckIn: 'Registro de ánimo diario',
     off: 'Desactivado',
   },
+  digestionSummary: {
+    onFood: 'En la página de Comida',
+    off: 'Desactivado',
+  },
   notesSummary: {
     onToday: 'En Hoy',
     off: 'Desactivado',
@@ -499,6 +509,15 @@ export const settings: Messages<typeof en> = {
   moodSettings: {
     moodAndStress: 'Ánimo y estrés',
     reminder: 'Recordatorio',
+  },
+  digestionSettings: {
+    digestion: 'Digestión',
+    trackDigestion: 'Registrar digestión',
+    rateEachOne: 'Registra cada deposición y valora cómo fue, del 1 al 5',
+    trackFiber: 'Registrar fibra',
+    fiberWithNoTarget: 'Gramos al día, sin meta',
+    onlyForYou:
+      'Aparece en la página de Comida y en Tendencias, junto a tu fibra. No da waypoints, y al desactivarla se conserva lo registrado.',
   },
   notesSettings: {
     notes: 'Notas',
@@ -565,6 +584,7 @@ export const settings: Messages<typeof en> = {
     water: 'Agua',
     moodAndStress: 'Ánimo y estrés',
     notes: 'Notas',
+    digestion: 'Digestión',
     medication: 'Medicamentos',
     app: 'App',
     reminders: 'Recordatorios',

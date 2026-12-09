@@ -17,6 +17,7 @@ import { EnergyTrendCard } from './components/EnergyTrendCard/EnergyTrendCard';
 import { MovementTrendCard } from './components/MovementTrendCard/MovementTrendCard';
 import WaterTrendCard from './components/WaterTrendCard/WaterTrendCard';
 import MoodTrendCard from './components/MoodTrendCard';
+import { DigestionTrendCard } from './components/DigestionTrendCard/DigestionTrendCard';
 import NotesTrendCard from './components/NotesTrendCard';
 import { ConsistencyCard } from './components/ConsistencyCard';
 import { useSettings } from '../domain/settings/SettingsContext';
@@ -72,6 +73,9 @@ export default function TrendsScreen() {
           <WaterTrendCard range={range} refreshKey={refreshKey} />
         ) : null}
         {settings.trackMood ? <MoodTrendCard range={range} /> : null}
+        {settings.trackDigestion ? (
+          <DigestionTrendCard range={range} refreshKey={refreshKey} />
+        ) : null}
         {settings.trackNotes ? <NotesTrendCard range={range} /> : null}
 
         <ConsistencyCard range={range} />

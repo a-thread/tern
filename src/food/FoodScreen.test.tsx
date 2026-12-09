@@ -15,6 +15,7 @@ import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
 import { SettingsProvider } from '../domain/settings/SettingsContext';
 import { WaterProvider } from '../domain/water/WaterContext';
 import { MealCheckInsProvider } from '../domain/meal-check-ins/MealCheckInsContext';
+import { DigestionProvider } from '../domain/digestion/DigestionContext';
 import { initialSettings } from '../domain/settings/models/appSettings';
 import { Meal } from '../domain/food/models/foodEntry';
 import { Onboarding, Tips } from '../domain/settings/models/onboarding';
@@ -50,10 +51,25 @@ async function open({
   withTips = false,
   trackFiber = false,
   fiberOff = false,
+  trackDigestion = false,
   fiberMinimum = null as number | null,
   trackMacros = true,
 } = {}) {
   const backend = createMemoryBackend();
+  if (trackDigestion) {
+    await backend.digestion.add({
+      id: 'd1',
+      day: today,
+      rating: 4,
+      loggedAt: `${today}T07:30:00`,
+    });
+    await backend.digestion.add({
+      id: 'd2',
+      day: addDays(today, -3),
+      rating: 2,
+      loggedAt: `${addDays(today, -3)}T07:30:00`,
+    });
+  }
   if (trackFiber)
     await backend.food.add(today, {
       id: 'oats',
@@ -69,11 +85,12 @@ async function open({
       tier: 1,
     });
   // Tips wait for the setup wizard, so tests that want them have finished it (and Today's).
-  if (checkInAfterMeals || withTips || trackFiber || fiberOff)
+  if (checkInAfterMeals || withTips || trackFiber || fiberOff || trackDigestion)
     await backend.settings.save({
       ...initialSettings,
       checkInAfterMeals,
       trackFiber: !fiberOff,
+      trackDigestion,
       fiberMinimum,
       trackMacros,
       onboarding: withTips
@@ -90,8 +107,10 @@ async function open({
               <FoodProvider repo={backend.food}>
                 <WaterProvider repo={backend.water}>
                   <MealCheckInsProvider repo={backend.mealCheckIns}>
-                    <Grab into={viewed} />
-                    <FoodScreen />
+                    <DigestionProvider repo={backend.digestion}>
+                      <Grab into={viewed} />
+                      <FoodScreen />
+                    </DigestionProvider>
                   </MealCheckInsProvider>
                 </WaterProvider>
               </FoodProvider>
@@ -166,6 +185,26 @@ describe('FoodScreen', () => {
   it('shows no fiber once it is switched off', async () => {
     const ui = await open({ fiberOff: true });
     expect(ui.queryByText(/^Fiber/)).toBeNull();
+  });
+
+  it('shows no digestion until it is tracked', async () => {
+    const ui = await open();
+    expect(ui.queryByText('Digestion')).toBeNull();
+  });
+
+  it('lists the day’s digestion with a way to log one, once it is tracked', async () => {
+    const ui = await open({ trackDigestion: true });
+    expect(ui.getByText('Digestion')).toBeTruthy();
+    expect(ui.getByText('Good')).toBeTruthy();
+    expect(ui.getByText('7:30 am · 4 of 5')).toBeTruthy();
+    expect(ui.getByText('Log one')).toBeTruthy();
+  });
+
+  it('shows an earlier day’s digestion read-only', async () => {
+    const ui = await open({ trackDigestion: true });
+    await ui.view(addDays(today, -3));
+    await waitFor(() => expect(ui.getByText('Hard going')).toBeTruthy());
+    expect(ui.queryByText('Log one')).toBeNull();
   });
 
   it('measures the fiber eaten against the daily minimum, like protein', async () => {

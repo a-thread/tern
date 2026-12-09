@@ -27,6 +27,7 @@ import { foodSummary } from './models/foodSummary';
 import { weightSummary } from './models/weightSummary';
 import { waterSummary } from './models/waterSummary';
 import { moodSummary } from './models/moodSummary';
+import { digestionSummary } from './models/digestionSummary';
 import { notesSummary } from './models/notesSummary';
 import { medicationSummary } from './models/medicationSummary';
 import { dataSummary } from './models/dataSummary';
@@ -119,6 +120,14 @@ export default function SettingsScreen({ navigation }: Props) {
             title={t('settings.settings.notes')}
             summary={notesSummary(settings)}
             onPress={() => navigation.navigate('NotesSettings')}
+          />
+          <SectionRow
+            icon='stomach'
+            color={colors.driftwood}
+            tint={colors.driftwoodTint}
+            title={t('settings.settings.digestion')}
+            summary={digestionSummary(settings)}
+            onPress={() => navigation.navigate('DigestionSettings')}
           />
           <SectionRow
             icon='pill'

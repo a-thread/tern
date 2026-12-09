@@ -68,6 +68,8 @@ export type AppSettings = {
   waterGoalOz: number;
   /** Optional daily mood and stress check-in; off by default so it stays out of the way. */
   trackMood: boolean;
+  /** Optional digestion log, each one rated 1 to 5; off by default so it stays out of the way. */
+  trackDigestion: boolean;
   /** On by default: it never reminds or asks, so it costs nothing until used. */
   trackNotes: boolean;
   /** Optional check-in after each meal (fullness and how you feel); off by default. */
@@ -135,6 +137,7 @@ export const initialSettings: AppSettings = {
   trackWater: false,
   waterGoalOz: WaterGoal.DEFAULT_OZ,
   trackMood: false,
+  trackDigestion: false,
   trackNotes: true,
   checkInAfterMeals: false,
   trackMovement: false,

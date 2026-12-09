@@ -184,6 +184,12 @@ export const settings = {
     moodStress:
       '  {{shortDate}}: mood {{mood}}/{{max}} ({{scoreWord}}), stress {{stress}}/{{max}} ({{scoreWord2}})',
     noCheckIns: '  No check-ins',
+    digestion: 'DIGESTION',
+    digestionDay_one:
+      '  {{shortDate}}: {{count}} logged, average {{average}}/5 ({{word}})',
+    digestionDay_other:
+      '  {{shortDate}}: {{count}} logged, average {{average}}/5 ({{word}})',
+    noDigestion: '  None logged',
   },
   consentSection: {
     healthDataConsentNot: 'Health data consent, not given. Turn on sync',
@@ -437,6 +443,10 @@ export const settings = {
     dailyCheckIn: 'Daily check-in',
     off: 'Off',
   },
+  digestionSummary: {
+    onFood: 'On the Food page',
+    off: 'Off',
+  },
   notesSummary: {
     onToday: 'On Today',
     off: 'Off',
@@ -483,6 +493,15 @@ export const settings = {
   moodSettings: {
     moodAndStress: 'Mood and stress',
     reminder: 'Reminder',
+  },
+  digestionSettings: {
+    digestion: 'Digestion',
+    trackDigestion: 'Track digestion',
+    rateEachOne: 'Log each bowel movement and rate how it went, 1 to 5',
+    trackFiber: 'Track fiber',
+    fiberWithNoTarget: 'Grams a day, with no target',
+    onlyForYou:
+      'It shows on the Food page and in Trends, next to your fiber. It earns no waypoints, and turning it off keeps what you logged.',
   },
   notesSettings: {
     notes: 'Notes',
@@ -548,6 +567,7 @@ export const settings = {
     water: 'Water',
     moodAndStress: 'Mood and stress',
     notes: 'Notes',
+    digestion: 'Digestion',
     medication: 'Medication',
     app: 'App',
     reminders: 'Reminders',

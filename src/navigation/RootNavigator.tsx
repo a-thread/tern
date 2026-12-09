@@ -12,6 +12,7 @@ import LogWeightScreen from '../log-weight/LogWeightScreen';
 import CheckInScreen from '../check-in/CheckInScreen';
 import DayNoteScreen from '../day-note/DayNoteScreen';
 import MealCheckInScreen from '../check-in/meal-check-in/MealCheckInScreen';
+import DigestionCheckInScreen from '../check-in/digestion-check-in/DigestionCheckInScreen';
 import MovementStack from '../movement/MovementStack';
 
 import WaypointsScreen from '../journey/waypoints/WaypointsScreen';
@@ -73,6 +74,10 @@ export default function RootNavigator() {
         <RootStack.Screen name='CheckIn' component={CheckInScreen} />
         <RootStack.Screen name='DayNote' component={DayNoteScreen} />
         <RootStack.Screen name='MealCheckIn' component={MealCheckInScreen} />
+        <RootStack.Screen
+          name='DigestionCheckIn'
+          component={DigestionCheckInScreen}
+        />
         <RootStack.Screen name='LogMovement' component={MovementStack} />
         <RootStack.Screen name='EditFood' component={EditFoodEntryScreen} />
         <RootStack.Screen name='SaveMeal' component={SaveMealScreen} />
