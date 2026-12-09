@@ -4,8 +4,8 @@ import { renderHook, act, waitFor } from '@testing-library/react-native';
 import { createMemoryBackend } from '../../BackendContext';
 import { createMigratedSqlJsDb } from '@shared/backend/localDb.sqljs';
 import { ToastProvider } from '@shared/state/ToastContext';
+import { PlanAhead } from '@shared/models/planAhead';
 import {
-  PlanAhead,
   ViewedDayProvider,
   useViewedDay,
 } from '@shared/state/ViewedDayContext';

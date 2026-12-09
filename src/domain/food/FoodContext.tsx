@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createRequiredContext } from '@shared/state/createRequiredContext';
-import { PlanAhead, useViewedDay } from '@shared/state/ViewedDayContext';
+import { useViewedDay } from '@shared/state/ViewedDayContext';
+import { PlanAhead } from '@shared/models/planAhead';
 import { addDays } from '@shared/utils/date';
 import { useLoader } from '@shared/hooks/useLoader';
 import { usePersist } from '@shared/hooks/usePersist';

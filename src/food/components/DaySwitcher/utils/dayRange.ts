@@ -1,5 +1,5 @@
 import { addDays, weekStartKey } from '@shared/utils/date';
-import { PlanAhead } from '@shared/state/ViewedDayContext';
+import { PlanAhead } from '@shared/models/planAhead';
 
 /** Back to Monday, but always as far as yesterday; forward as far as meals can be planned. */
 export function dayRange(day: string, today: string) {

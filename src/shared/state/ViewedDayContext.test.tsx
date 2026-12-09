@@ -3,7 +3,8 @@ import { AppState, type AppStateStatus } from 'react-native';
 import { act, renderHook } from '@testing-library/react-native';
 
 import { addDays, dayKey } from '../utils/date';
-import { PlanAhead, ViewedDayProvider, useViewedDay } from './ViewedDayContext';
+import { ViewedDayProvider, useViewedDay } from './ViewedDayContext';
+import { PlanAhead } from '../models/planAhead';
 
 const today = dayKey();
 

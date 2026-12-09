@@ -11,6 +11,7 @@ import { AppState } from 'react-native';
 
 import { useDayKey } from '../hooks/useDayKey';
 import { addDays, isTodayOrYesterday } from '../utils/date';
+import { PlanAhead } from '../models/planAhead';
 
 export type ViewedDay = {
   /** The day Home and Food are showing (YYYY-MM-DD). */
@@ -27,14 +28,6 @@ export type ViewedDay = {
   /** Back to today. */
   showToday: () => void;
 };
-
-/** How far ahead meals can be planned. */
-export class PlanAhead {
-  static readonly DAYS = 14;
-
-  /** A plan in progress survives a quick look at a recipe in another app, not a return hours later. */
-  static readonly KEEP_AWAY_MS = 10 * 60 * 1000;
-}
 
 const ViewedDayContext = createContext<ViewedDay | null>(null);
 
