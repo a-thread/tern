@@ -2,21 +2,31 @@ import React from 'react';
 
 import {
   Divider,
+  FootNote,
   Group,
   GroupLabel,
+  Row,
   Stepper,
   ToggleRow,
 } from '@shared/components/ui';
 import { MacroSplitPicker } from '@shared/components/MacroSplitPicker/MacroSplitPicker';
 import { useSettings } from '@/domain/settings/SettingsContext';
-import { clampFiberMinimum } from '@/domain/settings/models/fiberMinimum';
+import {
+  clampFiberMinimum,
+  FiberMinimum,
+  fiberMinimumFor,
+} from '@/domain/settings/models/fiberMinimum';
 import { SettingsSubRow } from '@/settings/components/SettingsSubRow/SettingsSubRow';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** The Macros tab of Targets: the split, how protein is shown, and fiber as a fourth macro. */
 export function MacrosTab() {
   const { settings, updateSettings } = useSettings();
-  const { trackFiber, fiberMinimum } = settings;
+  const { trackFiber } = settings;
+  // Stepping sets the minimum by hand; until then it follows the calorie target.
+  const fiberMinimum = fiberMinimumFor(settings);
+  const fromCalories = settings.fiberMinimum === null;
   const stepMinimum = (by: number) =>
     updateSettings({ fiberMinimum: clampFiberMinimum(fiberMinimum + by) });
 
@@ -59,9 +69,26 @@ export function MacrosTab() {
                 valueMinWidth={60}
               />
             </SettingsSubRow>
+            {fromCalories ? null : (
+              <>
+                <Divider />
+                <Row
+                  title={t('settings.macrosTab.followMyCalorieTarget')}
+                  onPress={() => updateSettings({ fiberMinimum: null })}
+                />
+              </>
+            )}
           </>
         ) : null}
       </Group>
+      {trackFiber && fromCalories ? (
+        <FootNote>
+          {t('settings.macrosTab.fromYourCalorieTarget', {
+            grams: FiberMinimum.G_PER_1000_KCAL,
+            calories: formatNumber(1000),
+          })}
+        </FootNote>
+      ) : null}
     </>
   );
 }

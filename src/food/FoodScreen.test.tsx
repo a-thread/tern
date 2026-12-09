@@ -50,7 +50,7 @@ async function open({
   withTips = false,
   trackFiber = false,
   fiberOff = false,
-  fiberMinimum = 25,
+  fiberMinimum = null as number | null,
   trackMacros = true,
 } = {}) {
   const backend = createMemoryBackend();
@@ -173,6 +173,12 @@ describe('FoodScreen', () => {
     expect(ui.getByText('Fiber (min)')).toBeTruthy();
     // The other foods logged that day have no fiber figure, so 8 g is a floor.
     expect(ui.getByText('8+ / 30 g')).toBeTruthy();
+  });
+
+  it('sets the fiber minimum from the calorie target until one is chosen', async () => {
+    const ui = await open({ trackFiber: true });
+    // 2,100 calories at 14 g per 1,000.
+    expect(ui.getByText('8+ / 29 g')).toBeTruthy();
   });
 
   it('shows no fiber while macros are off: it is one of them', async () => {

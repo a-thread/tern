@@ -13,7 +13,6 @@ import { settingsSeed } from '../settings.mock';
 import { Frequency } from '@shared/models/frequency';
 import { type ReminderConfig, Reminders } from './reminderPlan';
 import { Onboarding, type OnboardingState } from './onboarding';
-import { FiberMinimum } from './fiberMinimum';
 
 export type ReminderSettings = ReminderConfig;
 
@@ -39,8 +38,8 @@ export type AppSettings = {
   trackMacros: boolean;
   /** Fiber in grams, a fourth macro; on by default, shown only while macros are tracked. */
   trackFiber: boolean;
-  /** The daily fiber floor in grams that fiber's bar fills toward, like protein as a minimum. */
-  fiberMinimum: number;
+  /** A daily fiber floor set by hand, in grams; null follows the calorie target (`fiberMinimumFor`). */
+  fiberMinimum: number | null;
   /** Optional intake bars on the Food page; off by default so it stays out of the way. */
   showIntakeBars: boolean;
   /** Calorie "target zone" for the intake bar; null derives one from calorieTarget. */
@@ -118,7 +117,7 @@ export const initialSettings: AppSettings = {
   trackCalories: true,
   trackMacros: true,
   trackFiber: true,
-  fiberMinimum: FiberMinimum.DEFAULT_G,
+  fiberMinimum: null,
   showIntakeBars: true,
   calorieZone: null,
   proteinAsMinimum: true,

@@ -650,6 +650,9 @@ export const settings: Messages<typeof en> = {
     grams: '{{grams}} g',
     lowerTheMinimum: 'Bajar el mínimo de fibra',
     raiseTheMinimum: 'Subir el mínimo de fibra',
+    followMyCalorieTarget: 'Seguir mi meta de calorías',
+    fromYourCalorieTarget:
+      'Según tu meta de calorías: {{grams}} g de fibra por cada {{calories}} calorías. Si lo cambias, se queda donde lo pongas.',
   },
   targets: {
     calories: 'Calorías',

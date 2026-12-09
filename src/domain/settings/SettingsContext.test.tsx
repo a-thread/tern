@@ -300,10 +300,10 @@ describe('water settings', () => {
 });
 
 describe('fiber settings', () => {
-  it('is on by default, with a 25 g minimum', async () => {
+  it('is on by default, with its minimum following the calorie target', async () => {
     const { result } = await setup();
     expect(result.current.settings.trackFiber).toBe(true);
-    expect(result.current.settings.fiberMinimum).toBe(25);
+    expect(result.current.settings.fiberMinimum).toBeNull();
   });
 
   it('keeps a saved minimum but pulls a silly one back into range', async () => {

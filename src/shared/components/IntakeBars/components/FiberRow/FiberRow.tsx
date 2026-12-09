@@ -5,6 +5,7 @@ import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { ProgressBar } from '@shared/components/ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
+import { fiberMinimumFor } from '@/domain/settings/models/fiberMinimum';
 import { type FoodEntry, fiberTotal } from '@/domain/food/models/foodEntry';
 import { fiberOfMinimum } from '@/domain/food/models/fiberText';
 import { MINIMUM_MARK, minimumFill } from '@/domain/food/models/intakeZone';
@@ -14,7 +15,7 @@ import { t } from '@shared/i18n/i18n';
 export function FiberRow({ entries }: { entries: FoodEntry[] }) {
   const { colors } = useTheme();
   const s = useStyles();
-  const { fiberMinimum } = useSettings().settings;
+  const fiberMinimum = fiberMinimumFor(useSettings().settings);
   const total = fiberTotal(entries);
 
   return (

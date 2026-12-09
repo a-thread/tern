@@ -633,6 +633,9 @@ export const settings = {
     grams: '{{grams}} g',
     lowerTheMinimum: 'Lower the fiber minimum',
     raiseTheMinimum: 'Raise the fiber minimum',
+    followMyCalorieTarget: 'Follow my calorie target',
+    fromYourCalorieTarget:
+      'Set from your calorie target: {{grams}} g of fiber for every {{calories}} calories. Change it and it stays where you put it.',
   },
   targets: {
     calories: 'Calories',

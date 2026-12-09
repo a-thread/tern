@@ -29,19 +29,29 @@ async function open() {
 }
 
 describe('MacrosTab fiber', () => {
-  it('includes fiber from the start, with a 25 g daily minimum', async () => {
+  it('includes fiber from the start, its minimum set from the calorie target', async () => {
     const ui = await open();
-    expect(ui.getByText('25 g')).toBeTruthy();
+    // 2,100 calories at 14 g per 1,000.
+    expect(ui.getByText('29 g')).toBeTruthy();
+    expect(ui.getByText(/^Set from your calorie target/)).toBeTruthy();
+    expect(ui.queryByText('Follow my calorie target')).toBeNull();
     await act(async () => fireEvent.press(ui.getByLabelText('Include fiber')));
-    expect(ui.queryByText('25 g')).toBeNull();
+    expect(ui.queryByText('29 g')).toBeNull();
   });
 
-  it('steps the minimum by a gram', async () => {
+  it('keeps a minimum stepped by hand, until told to follow calories again', async () => {
     const ui = await open();
     await act(async () =>
       fireEvent.press(ui.getByLabelText('Raise the fiber minimum')),
     );
-    expect(ui.getByText('26 g')).toBeTruthy();
-    expect((await ui.backend.settings.load())?.fiberMinimum).toBe(26);
+    expect(ui.getByText('30 g')).toBeTruthy();
+    expect((await ui.backend.settings.load())?.fiberMinimum).toBe(30);
+    expect(ui.queryByText(/^Set from your calorie target/)).toBeNull();
+
+    await act(async () =>
+      fireEvent.press(ui.getByText('Follow my calorie target')),
+    );
+    expect(ui.getByText('29 g')).toBeTruthy();
+    expect((await ui.backend.settings.load())?.fiberMinimum).toBeNull();
   });
 });
