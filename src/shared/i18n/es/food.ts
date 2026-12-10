@@ -373,13 +373,16 @@ export const food: Messages<typeof en> = {
       'Tócalo para editar la cantidad, la comida a la que pertenece o el tipo de alimento, si sigues los niveles de procesamiento NOVA.',
   },
   copyFood: {
-    title: 'Copiar a un día',
+    title: 'Copiar a días',
     whatMeal: 'Copiar {{meal}}',
     whatDay: 'Copiar la comida del {{day}}',
     days: 'Días',
-    hint: 'Las copias entran como plan. Cuentan cuando tocas «Lo comí» ese día.',
+    hint: 'Elige uno o más días. Las copias entran como plan y cuentan cuando tocas «Lo comí» ese día.',
     copied: 'Copiado al {{day}}',
     show: 'Ver',
+    copy: 'Copiar',
+    copiedDays_one: 'Copiado a {{count}} día',
+    copiedDays_other: 'Copiado a {{count}} días',
   },
   saveMeal: {
     updated: 'Se actualizó “{{name}}”',

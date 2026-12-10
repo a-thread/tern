@@ -46,8 +46,8 @@ type FoodContextValue = {
   markEaten: (id: string) => void;
   /** Marks all of a meal's planned food eaten at once, under the same rule as `markEaten`. */
   markMealEaten: (meal: Meal) => void;
-  /** Copies food to the plan for another day, today up to `PlanAhead.DAYS` ahead. False if that day can't take it. */
-  copyToDay: (entries: FoodEntry[], toDay: string) => boolean;
+  /** Copies food into the plan for each day given, today up to `PlanAhead.DAYS` ahead; returns how many days took it. */
+  copyToDays: (entries: FoodEntry[], toDays: string[]) => number;
   /** One update and one write; returns what was added so it can be undone. */
   replaceFoodEntries: (ids: string[], entries: NewFoodEntry[]) => FoodEntry[];
   /** Core meals marked "nothing today" on the viewed day. Logging food to one un-marks it. */
@@ -196,19 +196,20 @@ export function FoodProvider({
   );
 
   // Copies always arrive as a plan, even for today: nothing counts until it's marked eaten.
-  const copyToDay = useCallback(
-    (entries: FoodEntry[], toDay: string) => {
-      const inRange = toDay >= today && toDay <= addDays(today, PlanAhead.DAYS);
-      if (!entries.length || !inRange || toDay === day) return false;
-      const full: FoodEntry[] = entries.map((e) => ({
-        ...e,
-        id: newId(),
-        planned: true,
-      }));
-      persist(
-        Promise.all(full.map((f) => food.add(toDay, f))).then(() => undefined),
+  const copyToDays = useCallback(
+    (entries: FoodEntry[], toDays: string[]) => {
+      const last = addDays(today, PlanAhead.DAYS);
+      const days = [...new Set(toDays)].filter(
+        (d) => d >= today && d <= last && d !== day,
       );
-      return true;
+      if (!entries.length || !days.length) return 0;
+      const writes = days.flatMap((toDay) =>
+        entries.map((e) =>
+          food.add(toDay, { ...e, id: newId(), planned: true }),
+        ),
+      );
+      persist(Promise.all(writes).then(() => undefined));
+      return days.length;
     },
     [food, day, today, persist],
   );
@@ -311,7 +312,7 @@ export function FoodProvider({
       removeFoodEntry,
       markEaten,
       markMealEaten,
-      copyToDay,
+      copyToDays,
       replaceFoodEntries,
       skippedMeals: current ? skippedMeals : NO_MEALS,
       setMealSkipped,
@@ -332,7 +333,7 @@ export function FoodProvider({
       removeFoodEntry,
       markEaten,
       markMealEaten,
-      copyToDay,
+      copyToDays,
       replaceFoodEntries,
       skippedMeals,
       setMealSkipped,

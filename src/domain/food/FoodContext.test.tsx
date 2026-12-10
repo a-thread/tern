@@ -175,11 +175,11 @@ describe('copying food to another day', () => {
     const { result, repo } = await setup();
     await act(async () => result.current.food.addFoodEntry(oats));
     const [eaten] = result.current.food.foodLog;
-    let copied = false;
+    let copied = 0;
     await act(async () => {
-      copied = result.current.food.copyToDay([eaten], ahead);
+      copied = result.current.food.copyToDays([eaten], [ahead]);
     });
-    expect(copied).toBe(true);
+    expect(copied).toBe(1);
     await waitFor(async () =>
       expect(await repo.load(ahead)).toMatchObject([
         { name: 'Oats', meal: Meal.Breakfast, planned: true },
@@ -196,7 +196,7 @@ describe('copying food to another day', () => {
     await view(addDays(today, -3));
     const old = { ...oats, id: 'old-oats' };
     await act(async () => {
-      result.current.food.copyToDay([old], today);
+      result.current.food.copyToDays([old], [today]);
     });
     await waitFor(async () =>
       expect(await repo.load(today)).toMatchObject([{ planned: true }]),
@@ -211,7 +211,25 @@ describe('copying food to another day', () => {
       addDays(today, -1),
       addDays(today, PlanAhead.DAYS + 1),
     ])
-      expect(result.current.food.copyToDay([entry], day)).toBe(false);
-    expect(result.current.food.copyToDay([], ahead)).toBe(false);
+      expect(result.current.food.copyToDays([entry], [day])).toBe(0);
+    expect(result.current.food.copyToDays([], [ahead])).toBe(0);
+  });
+
+  it('copies to several days at once, once each, skipping any it can not take', async () => {
+    const { result, repo } = await setup();
+    const entry = { ...oats, id: 'x' };
+    const later = addDays(today, 5);
+    let copied = 0;
+    await act(async () => {
+      copied = result.current.food.copyToDays(
+        [entry],
+        [ahead, later, ahead, addDays(today, -1)],
+      );
+    });
+    expect(copied).toBe(2);
+    await waitFor(async () => {
+      expect(await repo.load(ahead)).toHaveLength(1);
+      expect(await repo.load(later)).toHaveLength(1);
+    });
   });
 });

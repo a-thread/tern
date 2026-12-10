@@ -367,13 +367,16 @@ export const food = {
       "Tap it to edit the amount, meal association or food type if you're tracking NOVA processing levels.",
   },
   copyFood: {
-    title: 'Copy to a day',
+    title: 'Copy to days',
     whatMeal: 'Copy {{meal}}',
     whatDay: "Copy {{day}}'s food",
     days: 'Days',
-    hint: 'Copies go in as a plan. They count once you tap Ate this on the day.',
+    hint: 'Pick one or more days. Copies go in as a plan, and count once you tap Ate this on the day.',
     copied: 'Copied to {{day}}',
     show: 'Show',
+    copy: 'Copy',
+    copiedDays_one: 'Copied to {{count}} day',
+    copiedDays_other: 'Copied to {{count}} days',
   },
   saveMeal: {
     updated: 'Updated “{{name}}”',
