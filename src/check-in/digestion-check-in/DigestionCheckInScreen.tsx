@@ -5,13 +5,15 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
+import { Group, SheetNav } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { dayWord } from '@shared/utils/date';
 import type { RootStackParamList } from '@/navigation/types';
 import { useDigestion } from '@/domain/digestion/DigestionContext';
 import { DigestionScale } from '@/domain/digestion/models/digestionEntry';
 import { ScoreChoice } from '../components/ScoreChoice/ScoreChoice';
+import { DigestionHero } from './components/DigestionHero/DigestionHero';
+import { DigestionIcons } from '@shared/models/digestionIcons';
 import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'DigestionCheckIn'>;
@@ -60,16 +62,18 @@ export default function DigestionCheckInScreen({ navigation, route }: Props) {
         <View style={s.head}>
           <Text style={s.title}>{t('checkIn.digestion.howDidItGo')}</Text>
           <Text style={s.sub}>{dayWord(day, today)}</Text>
+          <Text style={s.explain}>{t('checkIn.digestion.whatThisIs')}</Text>
         </View>
 
-        <GroupLabel>{t('checkIn.digestion.rating')}</GroupLabel>
+        <DigestionHero rating={rating} />
         <ScoreChoice
           words={DigestionScale.WORDS}
+          icons={DigestionIcons.BY_RATING}
           label={t('checkIn.digestion.rating')}
           value={rating}
           onChange={setRating}
-          color={colors.driftwood}
-          tint={colors.driftwoodTint}
+          color={colors.glacierDeep}
+          tint={colors.glacierTint}
         />
 
         <Text style={s.hint}>{t('checkIn.digestion.onlyForYou')}</Text>
@@ -100,6 +104,12 @@ const useStyles = themedStyles(({ colors, typography }) =>
       letterSpacing: -0.2,
     },
     sub: { ...typography.meta, marginTop: 4 },
+    explain: {
+      ...typography.meta,
+      color: colors.ink,
+      lineHeight: 18,
+      marginTop: space.sm,
+    },
     hint: {
       ...typography.caption,
       textAlign: 'center',

@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
+import { Icon, type IconName } from '@shared/components/ui';
+
 /** One question of a check-in: a choice per word (scored from 1), each with its word, one picked at a time. */
 export function ScoreChoice({
   words,
@@ -11,6 +13,7 @@ export function ScoreChoice({
   onChange,
   color,
   tint,
+  icons,
 }: {
   /** The word for each score, lowest first. */
   words: readonly string[];
@@ -20,6 +23,8 @@ export function ScoreChoice({
   onChange: (score: number) => void;
   color: string;
   tint: string;
+  /** An icon per score, shown in place of the number (digestion's weather). */
+  icons?: readonly IconName[];
 }) {
   const { colors } = useTheme();
   const s = useStyles();
@@ -41,9 +46,19 @@ export function ScoreChoice({
             accessibilityState={{ selected: on }}
             accessibilityLabel={`${label}: ${word}`}
           >
-            <Text style={[s.num, { color: on ? colors.card : color }]}>
-              {n}
-            </Text>
+            {icons ? (
+              <View style={s.icon}>
+                <Icon
+                  name={icons[i]}
+                  size={24}
+                  color={on ? colors.card : color}
+                />
+              </View>
+            ) : (
+              <Text style={[s.num, { color: on ? colors.card : color }]}>
+                {n}
+              </Text>
+            )}
             <Text
               style={[s.word, on && { color: colors.card }]}
               numberOfLines={2}
@@ -68,6 +83,8 @@ const useStyles = themedStyles(({ typography }) =>
       paddingHorizontal: 2,
     },
     num: { fontFamily: font.displayMedium, fontSize: 20 },
+    // The height of a number, so rows with icons line up with rows without.
+    icon: { height: 26, justifyContent: 'center' },
     word: { ...typography.small, textAlign: 'center', marginTop: 2 },
   }),
 );
