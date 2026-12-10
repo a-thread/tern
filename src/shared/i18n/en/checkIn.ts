@@ -31,6 +31,8 @@ export const checkIn = {
   digestion: {
     title: 'Digestion',
     howDidItGo: 'How did it go?',
+    whatThisIs:
+      'Rate one bowel movement, from a stormy one to a sunny one. Log each one on its own.',
     rating: 'How it went',
     onlyForYou:
       "Only you see this. Nothing is scored or rewarded: it's here to look back on next to what you ate.",

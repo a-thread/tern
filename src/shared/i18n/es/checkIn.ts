@@ -33,6 +33,8 @@ export const checkIn: Messages<typeof en> = {
   digestion: {
     title: 'Digestión',
     howDidItGo: '¿Cómo fue?',
+    whatThisIs:
+      'Valora una deposición, de tormentosa a soleada. Registra cada una por separado.',
     rating: 'Cómo fue',
     onlyForYou:
       'Solo tú lo ves. No se puntúa ni se premia: está aquí para mirarlo junto a lo que comiste.',

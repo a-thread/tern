@@ -61,6 +61,7 @@ export default function DigestionCheckInScreen({ navigation, route }: Props) {
         <View style={s.head}>
           <Text style={s.title}>{t('checkIn.digestion.howDidItGo')}</Text>
           <Text style={s.sub}>{dayWord(day, today)}</Text>
+          <Text style={s.explain}>{t('checkIn.digestion.whatThisIs')}</Text>
         </View>
 
         <GroupLabel>{t('checkIn.digestion.rating')}</GroupLabel>
@@ -102,6 +103,12 @@ const useStyles = themedStyles(({ colors, typography }) =>
       letterSpacing: -0.2,
     },
     sub: { ...typography.meta, marginTop: 4 },
+    explain: {
+      ...typography.meta,
+      color: colors.ink,
+      lineHeight: 18,
+      marginTop: space.sm,
+    },
     hint: {
       ...typography.caption,
       textAlign: 'center',
