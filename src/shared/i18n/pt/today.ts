@@ -179,7 +179,7 @@ export const today: Messages<typeof en> = {
       'Veja seu progresso em tudo o que você acompanha, ao longo de semanas e meses.',
     journeyIsYourMigration: 'Jornada é a sua migração.',
     waypointsFlyYourTern:
-      'Os pontos de rota fazem seu trinta-réis voar pelo caminho real do trinta-réis-do-ártico, uma parada por vez.',
+      'Cada ponto de rota leva sua andorinha-do-mar mais longe na rota real de migração, uma parada por vez.',
     waypointsAreForShowing: 'Marcar presença rende pontos de rota.',
     youEarnThemFor:
       'Você ganha pontos ao registrar, se movimentar, descansar e bater suas metas. Veja quanto vale cada um em Jornada.',
@@ -190,7 +190,7 @@ export const today: Messages<typeof en> = {
     restDay: 'Dia de descanso',
     stepsWaypoints: '{{steps}} passos · +{{waypoints}} pontos de rota',
     ternsSpendHoursResting:
-      'Os trinta-réis passam horas descansando entre um voo e outro — fazendo a digestão, arrumando as penas, esperando o tempo melhorar. Isso faz parte da migração, e está bem documentado; não é uma falha no caminho. Sua sequência continua.',
+      'As andorinhas-do-mar passam horas descansando entre um voo e outro — fazendo a digestão, arrumando as penas, esperando o tempo melhorar. Isso faz parte da migração, e está bem documentado; não é uma falha no caminho. Sua sequência continua.',
   },
   streakRules: {
     hitYourStepGoal:
