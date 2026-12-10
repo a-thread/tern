@@ -48,9 +48,14 @@ Simulator has no step history).
 
 HealthKit won't tell an app whether _read_ access was denied (it protects people from having a
 condition inferred from the answer). So Tern can only tell "the permission sheet hasn't been shown"
-(needs permission) from "it has" (connected); a refusal just reads as zero steps. When the past week
-is all zeros, the Health data screen says so and links to the iPhone's Settings, where the person can
-turn Steps on under Health > Data Access & Devices > Tern. Manual entry keeps working either way.
+(needs permission) from "it has" (connected); a refusal just reads as zero steps. Each type on the
+Health data screen shows what it read over the past week, so a refusal shows up at once as "None read
+in the past week", with a link to the iPhone's Settings, where the person can turn Steps on under
+Health > Data Access & Devices > Tern. Manual entry keeps working either way.
+
+The sheet is asked for once per type (`HealthKitTypes` in `healthkit.ts`) and each type checks only its
+own, so adding a type later shows a sheet for that one type without sending anyone back to "needs
+permission" for steps.
 
 ## Notifications
 

@@ -23,6 +23,15 @@ import {
   type StepsRepository,
 } from './domain/activity/steps.repository';
 import { createHealthStepsRepository } from './domain/activity/steps.health';
+import {
+  createMemoryHealthAppRepository,
+  type HealthAppRepository,
+} from './domain/health/healthApp.repository';
+import { createHealthAppRepository } from './domain/health/healthApp.health';
+import {
+  withPastDayCache,
+  withPastDayCacheList,
+} from './domain/health/utils/pastDayCache';
 import { sampleStepDays, sampleSteps } from './domain/activity/sampleSteps';
 import {
   createMemoryRestDaysRepository,
@@ -138,6 +147,8 @@ export type Backend = {
   dayNotes: DayNotesRepository;
   barcodeFoods: BarcodeFoodsRepository;
   workouts: WorkoutsSource | null;
+  /** Whether the phone's health app is there, and the way to install or update it. */
+  healthApp: HealthAppRepository;
   commonFoods: CommonFoodsRepository;
   /** Account only: syncs the server's Plus record before writing. */
   syncPlus?: () => Promise<boolean>;
@@ -175,6 +186,7 @@ export function createMemoryBackend(): Backend {
     dayNotes: createMemoryDayNotesRepository(),
     barcodeFoods: createMemoryBarcodeFoodsRepository(),
     workouts: null,
+    healthApp: createMemoryHealthAppRepository(),
     // Without Supabase, ternaries are tried in memory: join with the sample's code.
     ternary: createMemoryTernaryRepository(),
   };
@@ -184,7 +196,21 @@ export function createMemoryBackend(): Backend {
 export function createPhoneStepsRepository(): StepsRepository {
   if (sampleSteps())
     return createMemoryStepsRepository(undefined, sampleStepDays());
-  return createHealthStepsRepository() ?? createUnavailableStepsRepository();
+  const health = createHealthStepsRepository();
+  return health ? withPastDayCache(health) : createUnavailableStepsRepository();
+}
+
+/** The health app's workouts, with past days read once a session. */
+export function createPhoneWorkouts(): WorkoutsSource | null {
+  const health = createHealthWorkouts();
+  return health ? withPastDayCacheList(health, (w) => w.day) : null;
+}
+
+/** A demo build pretends the health app is there, to go with its sample steps. */
+export function createPhoneHealthApp(): HealthAppRepository {
+  return sampleSteps()
+    ? createMemoryHealthAppRepository()
+    : createHealthAppRepository();
 }
 
 /** In memory with nothing in it: no sample log, weigh-ins or waypoints. */
@@ -219,7 +245,8 @@ export function createLocalBackend(db: LocalDb): Backend {
     movement: createLocalMovementRepository(db),
     dayNotes: createLocalDayNotesRepository(db),
     barcodeFoods: createLocalBarcodeFoodsRepository(db),
-    workouts: createHealthWorkouts(),
+    workouts: createPhoneWorkouts(),
+    healthApp: createPhoneHealthApp(),
     data: createLocalDataRepository(db),
     settingsDefaults: phoneSettings,
   };

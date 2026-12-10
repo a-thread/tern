@@ -2,15 +2,14 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from 'react';
-import { AppState } from 'react-native';
 
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { useLoader } from '@shared/hooks/useLoader';
+import { useHealthRefresh } from '@shared/hooks/useHealthRefresh';
 import { usePersist } from '@shared/hooks/usePersist';
 import { addDays } from '@shared/utils/date';
 import { useSettings } from '../settings/SettingsContext';
@@ -25,7 +24,11 @@ import {
 } from './models/dayRecord';
 import { goalFor } from '../settings/models/stepGoalHistory';
 import { StepsRepository } from './steps.repository';
-import { StepsStatus } from './models/stepsStatus';
+import { HealthAccess } from '../health/models/healthAccess';
+import {
+  HealthAppState,
+  type HealthAppRepository,
+} from '../health/healthApp.repository';
 import type { RestDaysRepository } from './restDays.repository';
 import { sameDays, sameSteps } from './utils/sameData';
 import { addSteps } from './utils/addSteps';
@@ -35,7 +38,6 @@ import { t } from '@shared/i18n/i18n';
 
 /** How much history is read: enough for the 6-month views. */
 const HISTORY_DAYS = 180;
-const REFRESH_MS = 5 * 60 * 1000;
 const REST_FAILURE = {
   log: 'Could not save rest day',
   toast: t('domain.activityContext.couldntSaveThatRest'),
@@ -43,7 +45,13 @@ const REST_FAILURE = {
 
 type ActivityContextValue = {
   ready: boolean;
-  status: StepsStatus;
+  status: HealthAccess;
+  /** Whether the phone's health app is there; Health Connect can be missing or out of date. */
+  healthApp: HealthAppState;
+  /** Opens the store to install or update the health app. */
+  openHealthStore: () => Promise<void>;
+  /** Steps read from the health app alone, whatever "Read steps" says; nothing logged by hand. */
+  healthStepsByDay: Record<string, number>;
   /** Connected and "Read steps" on: the one test for whether step data means anything. */
   stepsReadable: boolean;
   /** By steps, or by movement while it's tracked. */
@@ -56,8 +64,8 @@ type ActivityContextValue = {
   freezes: number;
   restLeft: number;
   todayIsRest: boolean;
-  refresh: () => Promise<StepsStatus | 'failed'>;
-  connect: () => Promise<StepsStatus>;
+  refresh: () => Promise<HealthAccess | 'failed'>;
+  connect: () => Promise<HealthAccess>;
   /** False if the week's allowance is used up. */
   takeRestDay: () => boolean;
   /** Today (default) or yesterday only. */
@@ -76,10 +84,13 @@ const LastSyncedContext = createContext<Date | null>(null);
 export function ActivityProvider({
   steps: stepsRepo,
   restDays: restRepo,
+  healthApp: healthAppRepo,
   children,
 }: {
   steps: StepsRepository;
   restDays: RestDaysRepository;
+  /** Without one, the health app counts as there whenever steps are. */
+  healthApp?: HealthAppRepository;
   children: React.ReactNode;
 }) {
   const { settings, ready: settingsReady } = useSettings();
@@ -87,7 +98,8 @@ export function ActivityProvider({
   const movement = useMovement();
   const movementGoal = movement.enabled ? settings.movementGoalMinutes : 0;
 
-  const [status, setStatus] = useState<StepsStatus>(StepsStatus.Unavailable);
+  const [status, setStatus] = useState<HealthAccess>(HealthAccess.Unavailable);
+  const [healthApp, setHealthApp] = useState(HealthAppState.Unavailable);
   const [rawStepsByDay, setStepsByDay] = useState<Record<string, number>>({});
   const [restList, setRestList] = useState<string[]>([]);
   const [lastSynced, setLastSynced] = useState<Date | null>(null);
@@ -96,16 +108,22 @@ export function ActivityProvider({
     useCallback(async () => {
       const from = addDays(today, -(HISTORY_DAYS - 1));
       const nextStatus = await stepsRepo.status();
-      const [steps, rest] = await Promise.all([
-        nextStatus === StepsStatus.Connected
+      const [steps, rest, app] = await Promise.all([
+        nextStatus === HealthAccess.Connected
           ? stepsRepo.getRange(from, today)
           : Promise.resolve({} as Record<string, number>),
         restRepo.load(from, today),
+        healthAppRepo
+          ? healthAppRepo.state()
+          : nextStatus === HealthAccess.Unavailable
+            ? HealthAppState.Unavailable
+            : HealthAppState.Ready,
       ]);
-      return { status: nextStatus, steps, rest };
-    }, [stepsRepo, restRepo, today]),
-    ({ status: nextStatus, steps, rest }) => {
+      return { status: nextStatus, steps, rest, app };
+    }, [stepsRepo, restRepo, healthAppRepo, today]),
+    ({ status: nextStatus, steps, rest, app }) => {
       setStatus((prev) => (prev === nextStatus ? prev : nextStatus));
+      setHealthApp(app);
       setStepsByDay((prev) => (sameSteps(prev, steps) ? prev : steps));
       setRestList((prev) => (sameDays(prev, rest) ? prev : rest));
       setLastSynced(new Date());
@@ -114,16 +132,8 @@ export function ActivityProvider({
   );
   const persist = usePersist(load);
 
-  useEffect(() => {
-    const sub = AppState.addEventListener('change', (s) => {
-      if (s === 'active') load();
-    });
-    const timer = setInterval(load, REFRESH_MS);
-    return () => {
-      sub.remove();
-      clearInterval(timer);
-    };
-  }, [load]);
+  // Also catches coming back from the store after installing Health Connect.
+  useHealthRefresh(load);
 
   const restSet = useMemo(() => new Set(restList), [restList]);
   // "Read steps" off hides the health app's data without deleting it; steps logged by hand
@@ -175,7 +185,7 @@ export function ActivityProvider({
   const movedToGoalToday =
     movementGoal > 0 && movement.todayGoalMinutes >= movementGoal;
   // Unreadable steps leave what was earned alone.
-  const stepsReadable = status === StepsStatus.Connected && readSteps;
+  const stepsReadable = status === HealthAccess.Connected && readSteps;
   // Before settings load the goal is only the default, and an early award would make an
   // empty phone look in use and skip the wizard.
   const judging = ready && settingsReady;
@@ -222,7 +232,12 @@ export function ActivityProvider({
     [load],
   );
 
-  const connect = useCallback(async (): Promise<StepsStatus> => {
+  const openHealthStore = useCallback(
+    async () => healthAppRepo?.openStore(),
+    [healthAppRepo],
+  );
+
+  const connect = useCallback(async (): Promise<HealthAccess> => {
     const granted = await stepsRepo.connect();
     return (await load())?.status ?? granted;
   }, [stepsRepo, load]);
@@ -231,6 +246,9 @@ export function ActivityProvider({
     () => ({
       ready,
       status,
+      healthApp,
+      openHealthStore,
+      healthStepsByDay: rawStepsByDay,
       stepsReadable,
       goalReachable: stepsReadable || movementGoal > 0,
       todaySteps,
@@ -248,6 +266,9 @@ export function ActivityProvider({
     [
       ready,
       status,
+      healthApp,
+      openHealthStore,
+      rawStepsByDay,
       stepsReadable,
       movementGoal,
       todaySteps,

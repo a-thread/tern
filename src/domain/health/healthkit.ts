@@ -15,9 +15,9 @@ export type HealthKitWorkout = {
 export interface HealthKitApi {
   /** False on a device without Apple Health (e.g. some iPads) or when it is restricted. */
   isAvailable(): Promise<boolean>;
-  /** True until the permission sheet has been shown once. HealthKit never says what was answered. */
-  needsAuthorization(): Promise<boolean>;
-  /** Shows the permission sheet for steps and workouts (it only appears the first time). */
+  /** True until the permission sheet has been shown for these types. HealthKit never says what was answered. */
+  needsAuthorization(types: readonly string[]): Promise<boolean>;
+  /** One sheet for every type Tern reads; it only lists the types not asked about yet. */
   requestAuthorization(): Promise<void>;
   /** Total steps for each local day from `from` (a local midnight) up to `to`, already de-duplicated across sources. */
   dailySteps(from: Date, to: Date): Promise<{ day: Date; steps: number }[]>;
@@ -25,8 +25,12 @@ export interface HealthKitApi {
   workouts(from: Date, to: Date): Promise<HealthKitWorkout[]>;
 }
 
-const STEPS = 'HKQuantityTypeIdentifierStepCount';
-const WORKOUTS = 'HKWorkoutTypeIdentifier';
+/** The HealthKit types Tern reads. Each is checked on its own, so adding one never asks again for the others. */
+export class HealthKitTypes {
+  static readonly STEPS = 'HKQuantityTypeIdentifierStepCount';
+  static readonly WORKOUTS = 'HKWorkoutTypeIdentifier';
+  static readonly ALL = [HealthKitTypes.STEPS, HealthKitTypes.WORKOUTS];
+}
 // AuthorizationRequestStatus.shouldRequest in the library: the sheet has not been shown yet.
 const SHOULD_REQUEST = 1;
 
@@ -69,18 +73,17 @@ export type HealthKitModule = {
 };
 
 export function createHealthKitApi(hk: HealthKitModule): HealthKitApi {
-  const toRead = [STEPS, WORKOUTS] as const;
   return {
     isAvailable: () => hk.isHealthDataAvailableAsync(),
-    needsAuthorization: async () =>
+    needsAuthorization: async (toRead) =>
       (await hk.getRequestStatusForAuthorization({ toRead })) ===
       SHOULD_REQUEST,
     requestAuthorization: async () => {
-      await hk.requestAuthorization({ toRead });
+      await hk.requestAuthorization({ toRead: HealthKitTypes.ALL });
     },
     dailySteps: async (from, to) => {
       const rows = await hk.queryStatisticsCollectionForQuantity(
-        STEPS,
+        HealthKitTypes.STEPS,
         ['cumulativeSum'],
         from,
         { day: 1 },

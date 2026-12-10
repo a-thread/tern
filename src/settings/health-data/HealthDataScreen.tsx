@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -9,73 +9,177 @@ import {
   Linking,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
 
-import { font, radius, space } from '@shared/theme';
+import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
 import { useConnectHealth } from '@shared/hooks/useConnectHealth';
+import { useDayKey } from '@shared/hooks/useDayKey';
 import { healthAccessPath, healthAppName } from '@shared/utils/healthApp';
+import { formatNumber } from '@shared/i18n/formatNumber';
 import {
   Group,
   GroupLabel,
   IconBadge,
-  Chip,
   FootNote,
   PushHeader,
-  ToggleRow,
+  Row,
   Icon,
 } from '@shared/components/ui';
+import { useSettingsNavigation } from '@/navigation/useAppNavigation';
 import { formatLoggedAt } from '../../domain/weight/models/weightEntry';
 import {
   useActivity,
   useLastSynced,
 } from '../../domain/activity/ActivityContext';
 import { useSettings } from '../../domain/settings/SettingsContext';
-import { StepsStatus } from '../../domain/activity/models/stepsStatus';
-import { noStepsThisWeek } from '../../domain/activity/models/dayRecord';
+import { HealthAccess } from '../../domain/health/models/healthAccess';
+import { HealthAppState } from '../../domain/health/healthApp.repository';
 import { useMovement } from '../../domain/movement/MovementContext';
+import { isFromHealthApp } from '../../domain/movement/models/movementEntry';
+import {
+  healthRowState,
+  healthSummaryAction,
+  HealthRowState,
+  HealthSummaryAction,
+  weekStepsAverage,
+  weekWorkoutCount,
+} from './models/healthRows';
+import { HealthTypeRow } from './components/HealthTypeRow/HealthTypeRow';
 import { t } from '@shared/i18n/i18n';
 
 export default function HealthDataScreen() {
   const { colors } = useTheme();
   const s = useStyles();
-  const navigation = useNavigation();
+  const navigation = useSettingsNavigation();
   const insets = useSafeAreaInsets();
+  const today = useDayKey();
   const { settings, updateSettings } = useSettings();
   const hd = settings.healthData;
   const movement = useMovement();
-  const { ready, status, refresh, days } = useActivity();
-  // Nothing to connect on a phone without a health app. Waits for the first read, since the
-  // status starts out as unavailable.
-  const unavailable = ready && status === StepsStatus.Unavailable;
+  const activity = useActivity();
   const lastSynced = useLastSynced();
   const toast = useToast();
   const connecting = useConnectHealth();
-  const requestAccess = connecting.requestAccess;
   const [syncing, setSyncing] = useState(false);
   const busy = connecting.busy || syncing;
   const healthApp = healthAppName();
+  const app = activity.healthApp;
+
+  const stepsRow = healthRowState(hd.readSteps, activity.status);
+  const workoutsShown = movement.workoutsAvailable;
+  const workoutsRow =
+    settings.trackMovement && workoutsShown
+      ? healthRowState(hd.readWorkouts, movement.workoutsAccess)
+      : HealthRowState.Off;
+  const rows = [stepsRow, workoutsRow];
+  const reading = rows.includes(HealthRowState.Reading);
+  const action = healthSummaryAction(app, rows);
+
+  const stepsAverage = weekStepsAverage(activity.healthStepsByDay, today);
+  const workoutDays = useMemo(
+    () =>
+      movement.entries
+        .filter((e) => isFromHealthApp(e.source))
+        .map((e) => e.day),
+    [movement.entries],
+  );
+  const workoutCount = weekWorkoutCount(workoutDays, today);
+
+  const patchHealthData = (patch: Partial<typeof hd>) =>
+    updateSettings({ healthData: { ...hd, ...patch } });
 
   const syncNow = async () => {
     if (busy) return;
     setSyncing(true);
     try {
-      const result = await refresh();
+      const [result] = await Promise.all([
+        activity.refresh(),
+        movement.reload(),
+      ]);
       toast.show(
         result === 'failed'
-          ? t('settings.healthData.couldntSyncYourSteps')
-          : result === StepsStatus.Connected
-            ? t('settings.healthData.stepsSynced')
-            : t('settings.healthData.stepsArentConnectedTap'),
+          ? t('settings.healthData.couldntSync')
+          : result === HealthAccess.Connected
+            ? t('settings.healthData.synced')
+            : t('settings.healthData.notConnectedYet'),
       );
     } finally {
       setSyncing(false);
     }
   };
 
-  const patchHealthData = (patch: Partial<typeof hd>) =>
-    updateSettings({ healthData: { ...hd, ...patch } });
+  const allowSteps = async () => {
+    if ((await activity.connect()) !== HealthAccess.Connected)
+      toast.show(t('settings.healthData.allowSteps', { healthApp }));
+  };
+  const allowWorkouts = async () => {
+    if (!(await movement.connectWorkouts()))
+      toast.show(t('settings.healthData.allowTernToRead2', { healthApp }));
+  };
+
+  const statusLine = !activity.ready
+    ? ''
+    : app === HealthAppState.NotInstalled
+      ? t('settings.healthData.notInstalled', { healthApp })
+      : app === HealthAppState.NeedsUpdate
+        ? t('settings.healthData.needsUpdate', { healthApp })
+        : app !== HealthAppState.Ready
+          ? t('settings.healthData.notAvailableOnThis')
+          : action === HealthSummaryAction.Connect
+            ? t('settings.healthData.notConnected')
+            : lastSynced
+              ? t('settings.healthData.lastSynced', {
+                  loggedAt: formatLoggedAt(lastSynced.toISOString()),
+                })
+              : t('settings.healthData.connected');
+
+  const summaryButton =
+    action === HealthSummaryAction.Connect
+      ? {
+          label: t('settings.healthData.connectButton'),
+          a11y: t('settings.healthData.connect', { healthApp }),
+          onPress: connecting.requestAccess,
+        }
+      : action === HealthSummaryAction.Install ||
+          action === HealthSummaryAction.Update
+        ? {
+            label:
+              action === HealthSummaryAction.Install
+                ? t('settings.healthData.install')
+                : t('settings.healthData.update'),
+            a11y:
+              action === HealthSummaryAction.Install
+                ? t('settings.healthData.installApp', { healthApp })
+                : t('settings.healthData.updateApp', { healthApp }),
+            onPress: activity.openHealthStore,
+          }
+        : null;
+
+  const stepsSub =
+    stepsRow === HealthRowState.Off
+      ? t('settings.healthData.stepsOff')
+      : stepsRow === HealthRowState.NeedsPermission
+        ? t('settings.healthData.needsPermission')
+        : stepsAverage !== null
+          ? t('settings.healthData.stepsWeek', {
+              steps: formatNumber(stepsAverage),
+            })
+          : Platform.OS === 'ios'
+            ? t('settings.healthData.noStepsWeekIos', {
+                healthAccessPath: healthAccessPath(),
+              })
+            : t('settings.healthData.noStepsWeek', { healthApp });
+
+  const workoutsSub = !settings.trackMovement
+    ? t('settings.healthData.workoutsNeedMovement')
+    : workoutsRow === HealthRowState.Off
+      ? t('settings.healthData.workoutsOff')
+      : workoutsRow === HealthRowState.NeedsPermission
+        ? t('settings.healthData.needsPermission')
+        : workoutCount > 0
+          ? t('settings.healthData.workoutsWeek', { count: workoutCount })
+          : t('settings.healthData.noWorkoutsWeek');
 
   return (
     <View
@@ -99,126 +203,114 @@ export default function HealthDataScreen() {
           </IconBadge>
           <View style={{ flex: 1 }}>
             <Text style={s.rowTitle}>{healthApp}</Text>
-            <Text style={s.rowSub}>
-              {status === StepsStatus.Connected
-                ? lastSynced
-                  ? t('settings.healthData.lastSynced', {
-                      loggedAt: formatLoggedAt(lastSynced.toISOString()),
-                    })
-                  : t('settings.healthData.connected')
-                : status === StepsStatus.NeedsPermission
-                  ? t('settings.healthData.allowTernToRead')
-                  : unavailable
-                    ? t('settings.healthData.notAvailableOnThis')
-                    : ''}
-            </Text>
+            <Text style={s.rowSub}>{statusLine}</Text>
           </View>
-          {unavailable ? null : status === StepsStatus.Connected ? (
-            <Chip bg={colors.doneTint} color={colors.done}>
-              {t('settings.healthData.on')}
-            </Chip>
-          ) : (
+          {summaryButton ? (
             <Pressable
-              onPress={requestAccess}
+              onPress={summaryButton.onPress}
               disabled={busy}
               hitSlop={8}
+              style={s.button}
               accessibilityRole='button'
-              accessibilityLabel={t('settings.healthData.offTapToAllow')}
+              accessibilityLabel={summaryButton.a11y}
             >
-              <Chip bg={colors.doneTint} color={colors.done}>
-                {t('settings.healthData.off')}
-              </Chip>
+              <Text style={s.buttonText}>{summaryButton.label}</Text>
             </Pressable>
-          )}
+          ) : null}
         </View>
 
-        {Platform.OS === 'ios' &&
-        status === StepsStatus.Connected &&
-        noStepsThisWeek(days) ? (
-          <Pressable
-            style={s.hint}
-            onPress={() => Linking.openSettings()}
-            accessibilityRole='link'
-          >
-            <Text style={s.hintText}>
-              {t('settings.healthData.noStepsInThe', {
-                healthAccessPath: healthAccessPath(),
-              })}
-            </Text>
-          </Pressable>
-        ) : null}
+        {!activity.ready ? null : app === HealthAppState.Ready ? (
+          <>
+            <GroupLabel>{t('settings.healthData.whatTernReads')}</GroupLabel>
+            <Group>
+              <HealthTypeRow
+                title={t('settings.healthData.steps')}
+                sub={stepsSub}
+                on={hd.readSteps}
+                onToggle={(v) => {
+                  patchHealthData({ readSteps: v });
+                  if (v && activity.status === HealthAccess.NeedsPermission)
+                    allowSteps();
+                }}
+                action={
+                  stepsRow === HealthRowState.NeedsPermission
+                    ? {
+                        label: t('settings.healthData.allowAccess'),
+                        onPress: allowSteps,
+                      }
+                    : stepsRow === HealthRowState.Reading &&
+                        stepsAverage === null &&
+                        Platform.OS === 'ios'
+                      ? {
+                          label: t('settings.healthData.openSettings'),
+                          onPress: () => Linking.openSettings(),
+                        }
+                      : undefined
+                }
+              />
+              {workoutsShown ? (
+                <HealthTypeRow
+                  title={t('settings.healthData.workouts')}
+                  sub={workoutsSub}
+                  on={settings.trackMovement ? hd.readWorkouts : undefined}
+                  onToggle={(v) => {
+                    patchHealthData({ readWorkouts: v });
+                    if (
+                      v &&
+                      movement.workoutsAccess === HealthAccess.NeedsPermission
+                    )
+                      allowWorkouts();
+                  }}
+                  action={
+                    !settings.trackMovement
+                      ? {
+                          label: t('settings.healthData.turnOnMovement'),
+                          onPress: () =>
+                            navigation.navigate('ActivitySettings'),
+                        }
+                      : workoutsRow === HealthRowState.NeedsPermission
+                        ? {
+                            label: t('settings.healthData.allowAccess'),
+                            onPress: allowWorkouts,
+                          }
+                        : undefined
+                  }
+                />
+              ) : null}
+            </Group>
 
-        {unavailable ? (
+            {reading ? (
+              <Group style={{ marginTop: space.md }}>
+                <Row
+                  title={t('settings.healthData.syncNow')}
+                  onPress={syncNow}
+                />
+              </Group>
+            ) : null}
+          </>
+        ) : app === HealthAppState.NotInstalled ? (
+          <FootNote>
+            {t('settings.healthData.installNote', { healthApp })}
+          </FootNote>
+        ) : app === HealthAppState.NeedsUpdate ? (
+          <FootNote>
+            {t('settings.healthData.updateNote', { healthApp })}
+          </FootNote>
+        ) : (
           <FootNote>
             {settings.trackMovement
               ? t('settings.healthData.withoutStepsMovementYou')
               : t('settings.healthData.noStepsTurnOn')}
           </FootNote>
-        ) : (
-          <>
-            <GroupLabel>
-              {t('settings.healthData.readingFrom', { healthApp })}
-            </GroupLabel>
-            <Group>
-              <ToggleRow
-                title={t('settings.healthData.steps')}
-                sub={t('settings.healthData.usedForYourDaily')}
-                on={hd.readSteps}
-                onToggle={(v) => patchHealthData({ readSteps: v })}
-              />
-              {settings.trackMovement && movement.workoutsAvailable ? (
-                <ToggleRow
-                  title={t('settings.healthData.workouts')}
-                  sub={t('settings.healthData.countAsMovementRead', {
-                    healthApp,
-                  })}
-                  on={hd.readWorkouts}
-                  onToggle={async (v) => {
-                    patchHealthData({ readWorkouts: v });
-                    if (v && !(await movement.connectWorkouts())) {
-                      toast.show(
-                        t('settings.healthData.allowTernToRead2', {
-                          healthApp,
-                        }),
-                      );
-                    }
-                  }}
-                />
-              ) : null}
-            </Group>
-
-            <GroupLabel>
-              {status === StepsStatus.NeedsPermission
-                ? t('settings.healthData.getStarted')
-                : t('settings.healthData.ifStepsArentSyncing')}
-            </GroupLabel>
-            <Group>
-              {status === StepsStatus.NeedsPermission ? (
-                <Pressable
-                  style={s.row}
-                  onPress={requestAccess}
-                  disabled={busy}
-                >
-                  <Text style={[s.rowTitle, s.link, { flex: 1 }]}>
-                    {t('settings.healthData.connect', { healthApp })}
-                  </Text>
-                </Pressable>
-              ) : (
-                <Pressable style={s.row} onPress={syncNow} disabled={busy}>
-                  <Text style={[s.rowTitle, s.link, { flex: 1 }]}>
-                    {t('settings.healthData.syncNow')}
-                  </Text>
-                </Pressable>
-              )}
-            </Group>
-          </>
         )}
 
-        <FootNote>
-          {t('settings.healthData.ternOnlyReadsYour', {
-            healthAccessPath: healthAccessPath(),
-          })}
-        </FootNote>
+        {reading ? (
+          <FootNote>
+            {t('settings.healthData.ternOnlyReadsYour', {
+              healthAccessPath: healthAccessPath(),
+            })}
+          </FootNote>
+        ) : null}
       </ScrollView>
     </View>
   );
@@ -226,13 +318,6 @@ export default function HealthDataScreen() {
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    hint: {
-      backgroundColor: colors.sunTint,
-      borderRadius: radius.md,
-      padding: space.md,
-      marginTop: space.md,
-    },
-    hintText: { ...typography.meta, color: colors.ink },
     summaryCard: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -242,20 +327,14 @@ const useStyles = themedStyles(({ colors, typography }) =>
       padding: space.md + 1,
       marginTop: 6,
     },
-    row: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      paddingHorizontal: 13,
-      paddingVertical: 12,
-    },
     rowTitle: typography.rowTitle,
     rowSub: { ...typography.caption, marginTop: 2 },
-    link: { color: colors.coral },
-    dangerBtn: { alignItems: 'center', paddingVertical: 11, marginTop: 8 },
-    dangerText: {
-      fontFamily: font.semibold,
-      fontSize: 13.5,
-      color: colors.danger,
+    button: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.md,
+      paddingHorizontal: space.md,
+      paddingVertical: 7,
     },
+    buttonText: { ...typography.rowTitle, color: colors.onAction },
   }),
 );

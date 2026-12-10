@@ -5,7 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import type { LocalDb } from '@shared/backend/localDb';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { dayKey } from '@shared/utils/date';
-import { StepsStatus } from './domain/activity/models/stepsStatus';
+import { HealthAccess } from './domain/health/models/healthAccess';
 import type { StepsRepository } from './domain/activity/steps.repository';
 import { AppProviders } from './AppProviders';
 import { AppNavigationContainer } from './navigation/AppNavigationContainer';
@@ -42,8 +42,8 @@ const metrics = {
 
 /** A phone whose health app reports `today` steps for today and nothing before. */
 const stepsToday = (today: number): StepsRepository => ({
-  status: async () => StepsStatus.Connected,
-  connect: async () => StepsStatus.Connected,
+  status: async () => HealthAccess.Connected,
+  connect: async () => HealthAccess.Connected,
   getRange: async (from, to) => {
     const key = dayKey(new Date());
     return key >= from && key <= to ? { [key]: today } : {};

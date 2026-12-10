@@ -2,6 +2,8 @@ import {
   initialSettings,
   type AppSettings,
 } from '../../domain/settings/models/appSettings';
+import { HealthAccess } from '../../domain/health/models/healthAccess';
+import { HealthAppState } from '../../domain/health/healthApp.repository';
 import { Units } from '@shared/utils/units';
 import { Frequency } from '@shared/models/frequency';
 import {
@@ -215,33 +217,73 @@ describe('settings index summaries', () => {
     ).toBe('Off');
   });
 
-  it('says what health data is read', () => {
-    expect(
-      healthDataSummary(
-        with_({
+  describe('health data', () => {
+    const both = {
+      steps: HealthAccess.Connected,
+      workouts: HealthAccess.Connected,
+    };
+    const summary = (
+      over: Partial<AppSettings>,
+      access = both,
+      app = HealthAppState.Ready,
+    ) => healthDataSummary(with_(over), app, access);
+
+    it('says what is read', () => {
+      expect(
+        summary({
           trackMovement: true,
           healthData: { readSteps: true, readWorkouts: true },
         }),
-      ),
-    ).toBe('Steps and workouts');
-    // Workouts only count as movement, so they aren't read without it.
-    expect(
-      healthDataSummary(
-        with_({
+      ).toBe('Steps and workouts');
+      // Workouts only count as movement, so they aren't read without it.
+      expect(
+        summary({
           trackMovement: false,
           healthData: { readSteps: true, readWorkouts: true },
         }),
-      ),
-    ).toBe('Steps');
-    expect(
-      healthDataSummary(
-        with_({ healthData: { readSteps: true, readWorkouts: false } }),
-      ),
-    ).toBe('Steps');
-    expect(
-      healthDataSummary(
-        with_({ healthData: { readSteps: false, readWorkouts: false } }),
-      ),
-    ).toBe('Not reading anything');
+      ).toBe('Steps');
+      expect(
+        summary({ healthData: { readSteps: false, readWorkouts: false } }),
+      ).toBe('Not reading anything');
+    });
+
+    it('leaves out a type that is switched on but not allowed', () => {
+      expect(
+        summary(
+          {
+            trackMovement: true,
+            healthData: { readSteps: true, readWorkouts: true },
+          },
+          {
+            steps: HealthAccess.Connected,
+            workouts: HealthAccess.NeedsPermission,
+          },
+        ),
+      ).toBe('Steps');
+    });
+
+    it('says when nothing is connected, rather than listing the switches', () => {
+      expect(
+        summary(
+          { healthData: { readSteps: true, readWorkouts: true } },
+          {
+            steps: HealthAccess.NeedsPermission,
+            workouts: HealthAccess.NeedsPermission,
+          },
+        ),
+      ).toBe('Not connected');
+    });
+
+    it('says when the health app is missing, out of date or not there at all', () => {
+      expect(summary({}, both, HealthAppState.NotInstalled)).toBe(
+        'Not installed',
+      );
+      expect(summary({}, both, HealthAppState.NeedsUpdate)).toBe(
+        'Needs an update',
+      );
+      expect(summary({}, both, HealthAppState.Unavailable)).toBe(
+        'Not available on this phone',
+      );
+    });
   });
 });

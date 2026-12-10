@@ -376,39 +376,55 @@ export const settings: Messages<typeof en> = {
       '{{plain}} Defina {{join}} em Ajustes → Comida → Metas de calorias e macros.',
   },
   healthData: {
-    couldntSyncYourSteps:
-      'Não foi possível sincronizar seus passos — tente de novo.',
-    stepsSynced: 'Passos sincronizados.',
-    stepsArentConnectedTap:
-      'Os passos não estão conectados — toque em Desligado para permitir o acesso.',
     healthData: 'Dados de saúde',
     settings: 'Ajustes',
     lastSynced: 'Última sincronização: {{loggedAt}}',
     connected: 'Conectado',
-    allowTernToRead: 'Permita que o Tern leia seus passos',
+    notConnected: 'Não conectado',
+    notInstalled: 'O app {{healthApp}} não está instalado',
+    needsUpdate: 'O app {{healthApp}} precisa de uma atualização',
     notAvailableOnThis: 'Indisponível neste celular',
-    on: 'Ligado',
-    offTapToAllow: 'Desligado. Toque para permitir o acesso aos passos',
-    off: 'Desligado',
-    noStepsInThe:
-      'Nenhum passo na última semana. Se o acesso do Tern foi negado, ligue Passos em {{healthAccessPath}}. Toque para abrir os Ajustes.',
+    connectButton: 'Conectar',
+    install: 'Instalar',
+    update: 'Atualizar',
+    connect: 'Conectar {{healthApp}}',
+    installApp: 'Instalar {{healthApp}}',
+    updateApp: 'Atualizar {{healthApp}}',
+    installNote:
+      'O Tern lê seus passos e treinos pelo app {{healthApp}}. Instale pelo Google Play e depois volte aqui para conectar.',
+    updateNote:
+      'Esta versão do app {{healthApp}} é antiga demais para o Tern ler. Atualize pelo Google Play e depois volte aqui.',
     withoutStepsMovementYou:
       'Sem passos, é o movimento registrado que transforma um dia em dia de meta.',
     noStepsTurnOn:
       'Sem passos? Ligue o movimento em Passos e atividade para os treinos registrados contarem para a sua meta.',
-    readingFrom: 'Lendo do app {{healthApp}}',
+    whatTernReads: 'O que o Tern lê',
     steps: 'Passos',
-    usedForYourDaily:
-      'Usados para a sua meta diária. Desligar esconde os passos sem apagar nada',
     workouts: 'Treinos',
-    countAsMovementRead:
-      'Contam como movimento. Só leitura: eles continuam no app {{healthApp}}',
+    stepsOff: 'Desligado. Os passos que você registra à mão continuam contando',
+    workoutsOff:
+      'Desligado. O movimento que você registra à mão continua contando',
+    needsPermission: 'O Tern ainda não pode ler estes dados',
+    allowAccess: 'Permitir acesso',
+    stepsWeek: '{{steps}} por dia na última semana',
+    noStepsWeek: 'Nada lido do app {{healthApp}} na última semana',
+    noStepsWeekIos:
+      'Nada lido na última semana. Se o acesso do Tern foi negado, ligue Passos em {{healthAccessPath}}',
+    openSettings: 'Abrir os Ajustes',
+    workoutsWeek_one: '{{count}} treino na última semana, só leitura',
+    workoutsWeek_other: '{{count}} treinos na última semana, só leitura',
+    noWorkoutsWeek: 'Nenhum na última semana',
+    workoutsNeedMovement: 'Contam como movimento quando ele está ligado',
+    turnOnMovement: 'Ligar o movimento',
+    syncNow: 'Sincronizar agora',
+    synced: 'Sincronizado.',
+    couldntSync: 'Não foi possível sincronizar — tente de novo.',
+    notConnectedYet:
+      'Ainda não conectado. Toque em Conectar para permitir o acesso.',
+    allowSteps:
+      'Permita que o Tern leia os passos no app {{healthApp}} para contá-los.',
     allowTernToRead2:
       'Permita que o Tern leia os treinos no app {{healthApp}} para contá-los.',
-    getStarted: 'Começar',
-    ifStepsArentSyncing: 'Se os passos não estiverem sincronizando',
-    connect: 'Conectar {{healthApp}}',
-    syncNow: 'Sincronizar agora',
     ternOnlyReadsYour:
       'O Tern só lê seus passos, e seus treinos quando o movimento está ligado, e nunca compartilha seus dados de saúde com ninguém. Para desconectar, remova o acesso do Tern em {{healthAccessPath}}; tudo o que você registrou continua.',
   },
@@ -493,6 +509,10 @@ export const settings: Messages<typeof en> = {
     steps: 'Passos',
     workouts: 'Treinos',
     notReadingAnything: 'Sem leitura de dados',
+    notConnected: 'Não conectado',
+    notInstalled: 'Não instalado',
+    needsUpdate: 'Precisa de uma atualização',
+    notAvailable: 'Indisponível neste celular',
   },
   waterSummary: {
     aDay: '{{volume}} por dia',

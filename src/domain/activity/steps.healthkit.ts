@@ -1,7 +1,11 @@
 import { addDays, dayKey, parseDayKey } from '@shared/utils/date';
-import { loadHealthKit, type HealthKitApi } from '../health/healthkit';
+import {
+  HealthKitTypes,
+  loadHealthKit,
+  type HealthKitApi,
+} from '../health/healthkit';
 import { StepsRepository } from './steps.repository';
-import { StepsStatus } from './models/stepsStatus';
+import { HealthAccess } from '../health/models/healthAccess';
 
 /**
  * Steps from Apple Health; needs a dev build (docs/healthkit.md). HealthKit hides read denials,
@@ -12,15 +16,15 @@ export function createHealthKitStepsRepository(
 ): StepsRepository | null {
   if (!health) return null;
 
-  const status = async (): Promise<StepsStatus> => {
+  const status = async (): Promise<HealthAccess> => {
     try {
-      if (!(await health.isAvailable())) return StepsStatus.Unavailable;
-      return (await health.needsAuthorization())
-        ? StepsStatus.NeedsPermission
-        : StepsStatus.Connected;
+      if (!(await health.isAvailable())) return HealthAccess.Unavailable;
+      return (await health.needsAuthorization([HealthKitTypes.STEPS]))
+        ? HealthAccess.NeedsPermission
+        : HealthAccess.Connected;
     } catch (e) {
       console.warn('Apple Health status check failed', e);
-      return StepsStatus.Unavailable;
+      return HealthAccess.Unavailable;
     }
   };
 
@@ -35,7 +39,7 @@ export function createHealthKitStepsRepository(
       return status();
     },
     getRange: async (from, to) => {
-      if ((await status()) !== StepsStatus.Connected) return {};
+      if ((await status()) !== HealthAccess.Connected) return {};
       // The statistics query de-duplicates iPhone and Apple Watch samples, as the Health app does.
       const rows = await health.dailySteps(
         parseDayKey(from),

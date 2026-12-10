@@ -98,7 +98,11 @@ export default function ExercisesScreen({ navigation, route }: Props) {
                         })
                       : null,
                     e.distanceM ? formatDistance(e.distanceM, units) : null,
-                    isFromHealthApp(e.source) ? healthAppName() : null,
+                    isFromHealthApp(e.source)
+                      ? t('movement.exercises.fromHealthApp', {
+                          healthApp: healthAppName(),
+                        })
+                      : null,
                   ]
                     .filter(Boolean)
                     .join(' · ')}

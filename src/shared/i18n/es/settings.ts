@@ -375,39 +375,57 @@ export const settings: Messages<typeof en> = {
       '{{plain}} Ajusta tu {{join}} en Ajustes → Comida → Metas de calorías y macros.',
   },
   healthData: {
-    couldntSyncYourSteps:
-      'No se pudieron sincronizar tus pasos. Inténtalo de nuevo.',
-    stepsSynced: 'Pasos sincronizados.',
-    stepsArentConnectedTap:
-      'Los pasos no están conectados. Toca «Desactivado» para permitir el acceso.',
     healthData: 'Datos de salud',
     settings: 'Ajustes',
     lastSynced: 'Última sincronización: {{loggedAt}}',
     connected: 'Conectado',
-    allowTernToRead: 'Permite que Tern lea tus pasos',
+    notConnected: 'Sin conectar',
+    notInstalled: '{{healthApp}} no está instalado',
+    needsUpdate: '{{healthApp}} necesita una actualización',
     notAvailableOnThis: 'No disponible en este teléfono',
-    on: 'Activado',
-    offTapToAllow: 'Desactivado. Toca para permitir el acceso a los pasos',
-    off: 'Desactivado',
-    noStepsInThe:
-      'No hay pasos en la última semana. Si Tern no tiene acceso, activa Pasos en {{healthAccessPath}}. Toca para abrir Ajustes.',
+    connectButton: 'Conectar',
+    install: 'Instalar',
+    update: 'Actualizar',
+    connect: 'Conectar {{healthApp}}',
+    installApp: 'Instalar {{healthApp}}',
+    updateApp: 'Actualizar {{healthApp}}',
+    installNote:
+      'Tern lee tus pasos y entrenamientos a través de {{healthApp}}. Instálalo desde Google Play y luego vuelve aquí para conectarlo.',
+    updateNote:
+      'Esta versión de {{healthApp}} es demasiado antigua para que Tern la lea. Actualízala desde Google Play y luego vuelve aquí.',
     withoutStepsMovementYou:
       'Sin pasos, el movimiento que registras es lo que convierte un día en día de meta.',
     noStepsTurnOn:
       '¿No tienes pasos? Activa el movimiento en Pasos y actividad para que tus entrenamientos registrados cuenten para tu meta.',
-    readingFrom: 'Leyendo de {{healthApp}}',
+    whatTernReads: 'Lo que Tern lee',
     steps: 'Pasos',
-    usedForYourDaily:
-      'Se usan para tu meta diaria. Desactivarlos oculta los pasos sin borrar nada',
     workouts: 'Entrenamientos',
-    countAsMovementRead:
-      'Cuentan como movimiento. Solo lectura: se quedan en {{healthApp}}',
+    stepsOff: 'Desactivado. Los pasos que registras a mano siguen contando',
+    workoutsOff:
+      'Desactivado. El movimiento que registras a mano sigue contando',
+    needsPermission: 'Tern todavía no puede leerlos',
+    allowAccess: 'Permitir acceso',
+    stepsWeek: '{{steps}} al día en la última semana',
+    noStepsWeek: 'No se leyó nada de {{healthApp}} en la última semana',
+    noStepsWeekIos:
+      'No se leyó nada en la última semana. Si Tern no tiene acceso, activa Pasos en {{healthAccessPath}}',
+    openSettings: 'Abrir Ajustes',
+    workoutsWeek_one:
+      '{{count}} entrenamiento en la última semana, solo lectura',
+    workoutsWeek_other:
+      '{{count}} entrenamientos en la última semana, solo lectura',
+    noWorkoutsWeek: 'Ninguno en la última semana',
+    workoutsNeedMovement: 'Cuentan como movimiento cuando lo activas',
+    turnOnMovement: 'Activar el movimiento',
+    syncNow: 'Sincronizar ahora',
+    synced: 'Sincronizado.',
+    couldntSync: 'No se pudo sincronizar. Inténtalo de nuevo.',
+    notConnectedYet:
+      'Todavía sin conectar. Toca Conectar para permitir el acceso.',
+    allowSteps:
+      'Permite que Tern lea los pasos de {{healthApp}} para contarlos.',
     allowTernToRead2:
       'Permite que Tern lea los entrenamientos de {{healthApp}} para contarlos.',
-    getStarted: 'Empezar',
-    ifStepsArentSyncing: 'Si los pasos no se sincronizan',
-    connect: 'Conectar {{healthApp}}',
-    syncNow: 'Sincronizar ahora',
     ternOnlyReadsYour:
       'Tern solo lee tus pasos, y tus entrenamientos cuando el movimiento está activado, y nunca comparte tus datos de salud con nadie. Para desconectarlo, quita el acceso de Tern en {{healthAccessPath}}; todo lo que registraste se queda.',
   },
@@ -492,6 +510,10 @@ export const settings: Messages<typeof en> = {
     steps: 'Pasos',
     workouts: 'Entrenamientos',
     notReadingAnything: 'No lee nada',
+    notConnected: 'Sin conectar',
+    notInstalled: 'No instalado',
+    needsUpdate: 'Necesita una actualización',
+    notAvailable: 'No disponible en este teléfono',
   },
   waterSummary: {
     aDay: '{{volume}} al día',

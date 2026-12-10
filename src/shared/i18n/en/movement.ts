@@ -35,6 +35,7 @@ export const movement = {
     saveChanges: 'Save changes',
   },
   exercises: {
+    fromHealthApp: 'From {{healthApp}}: change it there',
     logMovement: 'Log movement',
     yesterdaysMovement: "Yesterday's movement",
     movement: 'Movement',

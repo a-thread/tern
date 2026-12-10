@@ -1,12 +1,12 @@
 import { t } from '@shared/i18n/i18n';
-import { StepsStatus } from '../../domain/activity/models/stepsStatus';
+import { HealthAccess } from '../../domain/health/models/healthAccess';
 
 /** No Settings link where the phone can't read steps at all. */
-export function noStepsNote(status: StepsStatus, readSteps: boolean): string {
+export function noStepsNote(status: HealthAccess, readSteps: boolean): string {
   switch (status) {
-    case StepsStatus.Connected:
+    case HealthAccess.Connected:
       return readSteps ? '' : t('trends.steps.readingOff');
-    case StepsStatus.NeedsPermission:
+    case HealthAccess.NeedsPermission:
       return t('trends.steps.connect');
     default:
       return t('trends.steps.unavailable');

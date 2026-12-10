@@ -20,7 +20,12 @@ Health Connect is a native module, so Expo Go can't load it. You need a dev clie
 2. `npx expo prebuild` then `npx expo run:android`, with a device or emulator that has
    Health Connect — built in on Android 14+, a Play Store app before that. Or build one:
    `eas build --profile development --platform android`.
-3. In the app: Settings → Health data → _Connect Health Connect_.
+3. In the app: Settings → Health data → _Connect_.
+
+Before Android 14, Health Connect is an app from the Play Store. When it's missing or too old, the
+Health data screen, the setup wizard and Getting started offer _Install_ or _Update_, which opens its
+Play Store page (`src/domain/health/healthApp.health.ts`). From Android 14 it's built in, so a missing
+one counts as not available.
 
 ## What's already configured
 
@@ -39,6 +44,15 @@ Workouts, which asks for the `ExerciseSession` read permission). Each session be
 read-only movement on the day it started: its length in minutes and an activity mapped from
 the exercise type (`src/domain/movement/movement.healthconnect.ts`). Sessions are read live
 and never stored, so nothing is duplicated. Logging movement by hand always works too.
+
+## How the screen works
+
+Each type (Steps, Workouts) is a switch on Settings → Health data. Switching one on asks for that
+type's permission, and the row says what was read over the past week, or "Tern can't read these yet"
+with _Allow access_. One _Connect_ button sits on the summary card while anything switched on still
+needs permission. _Sync now_ re-reads every type. Past days are read once a session
+(`src/domain/health/utils/pastDayCache.ts`); today and yesterday are re-read on every refresh,
+since a watch or ring often syncs the next morning.
 
 ## Rules of thumb
 

@@ -8,24 +8,10 @@ import { SettingsProvider } from '@/domain/settings/SettingsContext';
 import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
 import { MovementProvider } from '@/domain/movement/MovementContext';
 import type { WorkoutsSource } from '@/domain/movement/movement.healthconnect';
+import { createMemoryWorkoutsSource } from '@/domain/movement/movement.repository';
 import { MovementSettingsRows } from './MovementSettingsRows';
 
-/** A workout source that is granted once connect(true) is called, if `grants`. */
-function workoutSource(grants = true) {
-  let granted = false;
-  const src: WorkoutsSource & { asked: number } = {
-    asked: 0,
-    connect: async (ask = false) => {
-      if (ask) {
-        src.asked++;
-        granted = grants;
-      }
-      return granted;
-    },
-    getRange: async () => [],
-  };
-  return src;
-}
+const workoutSource = createMemoryWorkoutsSource;
 
 async function open(workouts: WorkoutsSource | null) {
   const backend = createMemoryBackend();

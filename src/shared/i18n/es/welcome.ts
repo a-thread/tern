@@ -84,6 +84,12 @@ export const welcome: Messages<typeof en> = {
     countStepsWithoutTyping: 'Cuenta tus pasos sin escribirlos',
     connect: 'Conectar {{healthApp}}',
     connect2: 'Conectar',
+    install: 'Instalar {{healthApp}}',
+    install2: 'Instalar',
+    update: 'Actualizar {{healthApp}}',
+    update2: 'Actualizar',
+    installFirst: 'Instálalo para contar pasos sin escribirlos',
+    updateFirst: 'Actualízalo para contar pasos sin escribirlos',
     dailyStepGoal: 'Meta diaria de pasos',
   },
   targetZone: {

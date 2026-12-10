@@ -1,24 +1,31 @@
 import React from 'react';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { createMemoryBackend, type Backend } from '../../BackendContext';
 import { ToastProvider } from '@shared/state/ToastContext';
-import { dayKey } from '@shared/utils/date';
+import { addDays, dayKey } from '@shared/utils/date';
 import { FoodProvider } from '../../domain/food/FoodContext';
 import { WaypointsProvider } from '../../domain/waypoints/WaypointsContext';
 import { ActivityProvider } from '../../domain/activity/ActivityContext';
 import { MovementProvider } from '../../domain/movement/MovementContext';
 import { StepsRepository } from '../../domain/activity/steps.repository';
-import { StepsStatus } from '../../domain/activity/models/stepsStatus';
+import { HealthAccess } from '../../domain/health/models/healthAccess';
+import {
+  createMemoryHealthAppRepository,
+  HealthAppState,
+  type HealthAppRepository,
+} from '../../domain/health/healthApp.repository';
 import { SettingsProvider } from '../../domain/settings/SettingsContext';
 import type { WorkoutsSource } from '../../domain/movement/movement.healthconnect';
+import { createMemoryWorkoutsSource } from '../../domain/movement/movement.repository';
 import HealthDataScreen from './HealthDataScreen';
 
+const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ goBack: jest.fn() }),
+  useNavigation: () => ({ goBack: jest.fn(), navigate: mockNavigate }),
 }));
 
 const today = dayKey();
@@ -28,7 +35,11 @@ const metrics = {
 };
 
 /** A step source that starts as `initial`, becomes `afterConnect` once connect() is called. */
-function source(initial: StepsStatus, afterConnect: StepsStatus = initial) {
+function source(
+  initial: HealthAccess,
+  afterConnect: HealthAccess = initial,
+  steps: Record<string, number> = { [addDays(today, -1)]: 35_000 },
+) {
   let status = initial;
   const repo: StepsRepository & { fail: boolean } = {
     fail: false,
@@ -39,27 +50,10 @@ function source(initial: StepsStatus, afterConnect: StepsStatus = initial) {
     },
     getRange: async () => {
       if (repo.fail) throw new Error('unreachable');
-      return status === StepsStatus.Connected ? { [today]: 3000 } : {};
+      return status === HealthAccess.Connected ? steps : {};
     },
   };
   return repo;
-}
-
-/** A workout source that is granted once connect(true) is called, if `grants`. */
-function workoutSource(grants = true) {
-  let granted = false;
-  const src: WorkoutsSource & { asked: number } = {
-    asked: 0,
-    connect: async (ask = false) => {
-      if (ask) {
-        src.asked++;
-        granted = grants;
-      }
-      return granted;
-    },
-    getRange: async () => [],
-  };
-  return src;
 }
 
 async function open(
@@ -67,7 +61,12 @@ async function open(
   {
     workouts,
     trackMovement = false,
-  }: { workouts?: WorkoutsSource; trackMovement?: boolean } = {},
+    healthApp,
+  }: {
+    workouts?: WorkoutsSource;
+    trackMovement?: boolean;
+    healthApp?: HealthAppRepository;
+  } = {},
 ) {
   const backend: Backend = {
     ...createMemoryBackend(),
@@ -88,6 +87,7 @@ async function open(
                 <ActivityProvider
                   steps={backend.steps}
                   restDays={backend.restDays}
+                  healthApp={healthApp}
                 >
                   <HealthDataScreen />
                 </ActivityProvider>
@@ -103,6 +103,10 @@ async function open(
 }
 
 describe('Health data screen', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   describe.each([
     ['android', 'Health Connect'],
     ['ios', 'Apple Health'],
@@ -110,96 +114,140 @@ describe('Health data screen', () => {
     beforeEach(() => {
       jest.replaceProperty(Platform, 'OS', os);
     });
-    afterEach(() => {
-      jest.restoreAllMocks();
-    });
 
-    it('tapping the Off chip asks for access and says it worked', async () => {
-      const { findByText, getByLabelText } = await open(
-        source(StepsStatus.NeedsPermission, StepsStatus.Connected),
+    it('offers one Connect button while steps need permission, and says it worked', async () => {
+      const { findByText, getByLabelText, getByText } = await open(
+        source(HealthAccess.NeedsPermission, HealthAccess.Connected),
       );
-      fireEvent.press(getByLabelText('Off. Tap to allow access to steps'));
+      getByText('Not connected');
+      getByText("Tern can't read these yet");
+      fireEvent.press(getByLabelText(`Connect ${name}`));
       await findByText(`${name} is connected.`);
+      await findByText('5,000 a day over the past week');
     });
 
     it(`says so when ${name} is not available on the device, with nothing to tap`, async () => {
       const { findByText, queryByLabelText, queryByText } = await open(
-        source(StepsStatus.Unavailable),
+        source(HealthAccess.Unavailable),
       );
       await findByText('Not available on this phone');
-      expect(queryByLabelText('Off. Tap to allow access to steps')).toBeNull();
+      expect(queryByLabelText(`Connect ${name}`)).toBeNull();
       expect(queryByText('Sync now')).toBeNull();
+      expect(queryByText(/To disconnect/)).toBeNull();
     });
   });
 
-  describe('connecting with movement tracked', () => {
-    const connected = () =>
-      source(StepsStatus.NeedsPermission, StepsStatus.Connected);
+  describe('Health Connect missing or out of date', () => {
     beforeEach(() => {
       jest.replaceProperty(Platform, 'OS', 'android');
     });
-    afterEach(() => {
-      jest.restoreAllMocks();
+
+    it('offers to install it from the store', async () => {
+      const app = createMemoryHealthAppRepository(HealthAppState.NotInstalled);
+      const { getByText, getByLabelText, queryByText } = await open(
+        source(HealthAccess.Unavailable),
+        { healthApp: app },
+      );
+      getByText("Health Connect isn't installed");
+      expect(queryByText('Steps')).toBeNull();
+      await act(async () => {
+        fireEvent.press(getByLabelText('Install Health Connect'));
+      });
+      expect(app.opened).toBe(1);
     });
 
-    it('also asks to read workouts', async () => {
-      const workouts = workoutSource();
-      const { findByText, getByLabelText } = await open(connected(), {
+    it('offers to update it when it is too old', async () => {
+      const { getByText, getByLabelText } = await open(
+        source(HealthAccess.Unavailable),
+        {
+          healthApp: createMemoryHealthAppRepository(
+            HealthAppState.NeedsUpdate,
+          ),
+        },
+      );
+      getByText('Health Connect needs an update');
+      getByLabelText('Update Health Connect');
+    });
+  });
+
+  describe('once connected', () => {
+    beforeEach(() => {
+      jest.replaceProperty(Platform, 'OS', 'android');
+    });
+
+    it('shows what was read, has no Connect button, and Sync now confirms', async () => {
+      const { findByText, getByText, queryByLabelText } = await open(
+        source(HealthAccess.Connected),
+      );
+      getByText('5,000 a day over the past week');
+      expect(queryByLabelText('Connect Health Connect')).toBeNull();
+      getByText(/To disconnect/);
+      fireEvent.press(getByText('Sync now'));
+      await findByText('Synced.');
+    });
+
+    it('Sync now says so when reading fails', async () => {
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+      const repo = source(HealthAccess.Connected);
+      const { findByText, getByText } = await open(repo);
+      repo.fail = true;
+      fireEvent.press(getByText('Sync now'));
+      await findByText("Couldn't sync — please try again.");
+      await waitFor(() => expect(warn).toHaveBeenCalled());
+    });
+
+    it('on iPhone, a week with nothing read says how to check access', async () => {
+      jest.replaceProperty(Platform, 'OS', 'ios');
+      const openSettings = jest
+        .spyOn(Linking, 'openSettings')
+        .mockResolvedValue(undefined);
+      const { getByText } = await open(
+        source(HealthAccess.Connected, HealthAccess.Connected, {}),
+      );
+      getByText(/None read in the past week. If Tern was refused/);
+      fireEvent.press(getByText('Open Settings'));
+      expect(openSettings).toHaveBeenCalled();
+    });
+  });
+
+  describe('workouts', () => {
+    const connected = () => source(HealthAccess.Connected);
+    beforeEach(() => {
+      jest.replaceProperty(Platform, 'OS', 'android');
+    });
+
+    it('asks for workouts from their own row while steps are already connected', async () => {
+      const workouts = createMemoryWorkoutsSource();
+      const { getByText, findByText } = await open(connected(), {
         workouts,
         trackMovement: true,
       });
-      fireEvent.press(getByLabelText('Off. Tap to allow access to steps'));
-      await findByText('Health Connect is connected.');
+      getByText('Not connected');
+      await act(async () => {
+        fireEvent.press(getByText('Allow access'));
+      });
       expect(workouts.asked).toBe(1);
+      await findByText('None in the past week');
     });
 
     it('says so when workouts were refused', async () => {
-      const { findByText, getByLabelText } = await open(connected(), {
-        workouts: workoutSource(false),
+      const { getByText, findByText } = await open(connected(), {
+        workouts: createMemoryWorkoutsSource(false),
         trackMovement: true,
       });
-      fireEvent.press(getByLabelText('Off. Tap to allow access to steps'));
+      fireEvent.press(getByText('Allow access'));
       await findByText(
-        'Health Connect is connected. Allow Tern to read workouts in Health Connect to count them.',
+        'Allow Tern to read workouts in Health Connect to count them.',
       );
     });
 
-    it('does not ask for workouts when movement is off', async () => {
-      const workouts = workoutSource();
-      const { findByText, getByLabelText } = await open(connected(), {
-        workouts,
-      });
-      fireEvent.press(getByLabelText('Off. Tap to allow access to steps'));
-      await findByText('Health Connect is connected.');
+    it('points to movement settings while movement is off, without asking', async () => {
+      const workouts = createMemoryWorkoutsSource();
+      const { getByText } = await open(connected(), { workouts });
+      getByText('Count as movement once movement is on');
+      fireEvent.press(getByText('Turn on movement'));
+      expect(mockNavigate).toHaveBeenCalledWith('ActivitySettings');
       expect(workouts.asked).toBe(0);
     });
-  });
-
-  it('says so when permission was not granted', async () => {
-    const { findByText, getByLabelText } = await open(
-      source(StepsStatus.NeedsPermission),
-    );
-    fireEvent.press(getByLabelText('Off. Tap to allow access to steps'));
-    await findByText('Tern still needs permission to read your steps.');
-  });
-
-  it('has no Off button once connected, and Sync now confirms with a message', async () => {
-    const { findByText, queryByLabelText, getByText } = await open(
-      source(StepsStatus.Connected),
-    );
-    expect(queryByLabelText('Off. Tap to allow access to steps')).toBeNull();
-    fireEvent.press(getByText('Sync now'));
-    await findByText('Steps synced.');
-  });
-
-  it('Sync now says so when reading steps fails', async () => {
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    const repo = source(StepsStatus.Connected);
-    const { findByText, getByText } = await open(repo);
-    repo.fail = true;
-    fireEvent.press(getByText('Sync now'));
-    await findByText("Couldn't sync your steps — please try again.");
-    await waitFor(() => expect(warn).toHaveBeenCalled());
-    warn.mockRestore();
   });
 });

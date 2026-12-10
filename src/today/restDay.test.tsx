@@ -30,7 +30,7 @@ import {
   useActivity,
 } from '../domain/activity/ActivityContext';
 import { type StepsRepository } from '../domain/activity/steps.repository';
-import { StepsStatus } from '../domain/activity/models/stepsStatus';
+import { HealthAccess } from '../domain/health/models/healthAccess';
 import { useRestDay } from './hooks/useRestDay';
 import { RestScenes } from './models/restScene';
 import TodayScreen from './TodayScreen';
@@ -59,8 +59,8 @@ const metrics = {
 /** An empty food log, so there is something left to do, and a quiet day of steps (short of any goal). */
 function quietBackend(restDays: string[] = []) {
   const steps: StepsRepository = {
-    status: async () => StepsStatus.Connected,
-    connect: async () => StepsStatus.Connected,
+    status: async () => HealthAccess.Connected,
+    connect: async () => HealthAccess.Connected,
     getRange: async () => ({ [dayKey()]: 1200 }),
   };
   const backend = {

@@ -37,6 +37,7 @@ export const movement: Messages<typeof en> = {
     saveChanges: 'Salvar alterações',
   },
   exercises: {
+    fromHealthApp: 'Do app {{healthApp}}: altere por lá',
     logMovement: 'Registrar movimento',
     yesterdaysMovement: 'Movimento de ontem',
     movement: 'Movimento',

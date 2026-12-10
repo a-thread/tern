@@ -1,6 +1,6 @@
 import type { HealthKitApi } from '../health/healthkit';
 import { createHealthKitStepsRepository } from './steps.healthkit';
-import { StepsStatus } from './models/stepsStatus';
+import { HealthAccess } from '../health/models/healthAccess';
 
 const api = (over: Partial<HealthKitApi> = {}): HealthKitApi => ({
   isAvailable: async () => true,
@@ -21,9 +21,9 @@ describe('HealthKit steps', () => {
     const repo = createHealthKitStepsRepository(
       api({ needsAuthorization: async () => needs }),
     )!;
-    expect(await repo.status()).toBe(StepsStatus.NeedsPermission);
+    expect(await repo.status()).toBe(HealthAccess.NeedsPermission);
     needs = false;
-    expect(await repo.status()).toBe(StepsStatus.Connected);
+    expect(await repo.status()).toBe(HealthAccess.Connected);
   });
 
   it('is unavailable on a device without Apple Health, and when the check throws', async () => {
@@ -31,7 +31,7 @@ describe('HealthKit steps', () => {
       await createHealthKitStepsRepository(
         api({ isAvailable: async () => false }),
       )!.status(),
-    ).toBe(StepsStatus.Unavailable);
+    ).toBe(HealthAccess.Unavailable);
     const broken = api({
       isAvailable: async () => {
         throw new Error('nope');
@@ -39,7 +39,7 @@ describe('HealthKit steps', () => {
     });
     jest.spyOn(console, 'warn').mockImplementation(() => {});
     expect(await createHealthKitStepsRepository(broken)!.status()).toBe(
-      StepsStatus.Unavailable,
+      HealthAccess.Unavailable,
     );
   });
 
@@ -51,7 +51,7 @@ describe('HealthKit steps', () => {
     const repo = createHealthKitStepsRepository(
       api({ needsAuthorization: async () => needs, requestAuthorization }),
     )!;
-    expect(await repo.connect()).toBe(StepsStatus.Connected);
+    expect(await repo.connect()).toBe(HealthAccess.Connected);
     expect(requestAuthorization).toHaveBeenCalledTimes(1);
   });
 
@@ -60,7 +60,7 @@ describe('HealthKit steps', () => {
     const repo = createHealthKitStepsRepository(
       api({ isAvailable: async () => false, requestAuthorization }),
     )!;
-    expect(await repo.connect()).toBe(StepsStatus.Unavailable);
+    expect(await repo.connect()).toBe(HealthAccess.Unavailable);
     expect(requestAuthorization).not.toHaveBeenCalled();
   });
 
