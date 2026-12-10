@@ -35,11 +35,11 @@ export function DigestionSection() {
               time: clockTime(minutesOf(e.loggedAt)),
             })}
             icon={
-              <IconBadge bg={colors.driftwoodTint}>
+              <IconBadge bg={colors.glacierTint}>
                 <Icon
                   name={digestionIcon(e.rating)}
                   size={16}
-                  color={colors.driftwood}
+                  color={colors.glacierDeep}
                 />
               </IconBadge>
             }

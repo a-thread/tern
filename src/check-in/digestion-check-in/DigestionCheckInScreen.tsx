@@ -70,8 +70,8 @@ export default function DigestionCheckInScreen({ navigation, route }: Props) {
           label={t('checkIn.digestion.rating')}
           value={rating}
           onChange={setRating}
-          color={colors.driftwood}
-          tint={colors.driftwoodTint}
+          color={colors.glacierDeep}
+          tint={colors.glacierTint}
         />
 
         <Text style={s.hint}>{t('checkIn.digestion.onlyForYou')}</Text>
