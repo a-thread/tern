@@ -170,6 +170,15 @@ export class DataTables {
       json: ['item'],
       defaults: { updated_at: now },
     },
+    {
+      table: 'digestion_entries',
+      list: 'digestionEntries',
+      key: ['id'],
+      columns: ['id', 'day', 'rating', 'logged_at'],
+      numbers: ['rating'],
+      times: ['logged_at'],
+      defaults: { logged_at: now },
+    },
   ] as const satisfies readonly DataTable[];
 }
 

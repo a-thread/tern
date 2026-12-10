@@ -30,6 +30,14 @@ export const checkIn: Messages<typeof en> = {
     optional: 'Opcional',
     charactersLeft: 'Quedan {{left}} caracteres',
   },
+  digestion: {
+    title: 'Digestión',
+    howDidItGo: '¿Cómo fue?',
+    rating: 'Cómo fue',
+    onlyForYou:
+      'Solo tú lo ves. No se puntúa ni se premia: está aquí para mirarlo junto a lo que comiste.',
+    remove: 'Quitar este registro',
+  },
   mealCheckIn: {
     yourSnack: 'snack',
     howWasIt: '¿Qué tal estuvo?',

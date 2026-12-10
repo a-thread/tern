@@ -136,6 +136,15 @@ export const trends: Messages<typeof en> = {
     point: { mood: 'humor {{score}}', stress: 'estresse {{score}}' },
   },
 
+  digestion: {
+    title: 'Digestão',
+    none: 'Nenhum registro neste período ainda.',
+    figure: '{{rating}} · {{word}}',
+    average_one: '{{count}} registro {{range}} · média de 5',
+    average_other: '{{count}} registros {{range}} · média de 5',
+    point: 'avaliada {{rating}}',
+    fiberADay: 'fibra por dia · últimos {{days}} dias',
+  },
   notes: {
     title: 'Notas',
     days_one: '{{count}} dia',

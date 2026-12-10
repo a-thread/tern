@@ -101,6 +101,17 @@ export const domain = {
     high: 'High',
     veryHigh: 'Very high',
   },
+  digestion: {
+    rough: 'Rough',
+    hardGoing: 'Hard going',
+    okay: 'Okay',
+    good: 'Good',
+    wentGreat: 'Went great',
+  },
+  digestionContext: {
+    couldntSave: "Couldn't save that — please try again.",
+    couldntRemove: "Couldn't remove that — please try again.",
+  },
   moodContext: {
     couldntSaveYourCheck: "Couldn't save your check-in — please try again.",
     couldntUndoThatPlease: "Couldn't undo that — please try again.",

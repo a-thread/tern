@@ -11,8 +11,12 @@ import {
   MoodScale,
   scoreWord,
 } from '@/domain/mood/models/moodEntry';
+import {
+  digestionDays,
+  ratingWord,
+} from '@/domain/digestion/models/digestionEntry';
 import { t } from '@shared/i18n/i18n';
-import { formatNumber } from '@shared/i18n/formatNumber';
+import { formatDecimal, formatNumber } from '@shared/i18n/formatNumber';
 
 /** How far back a summary for an appointment reaches. */
 export enum SummarySpan {
@@ -28,6 +32,7 @@ export type SummaryChoices = {
   showCalories: boolean;
   trackWeight: boolean;
   trackMood: boolean;
+  trackDigestion: boolean;
   trackMovement: boolean;
   units: Units;
 };
@@ -183,6 +188,30 @@ export function appointmentSummary(
             });
           })
         : [t('settings.appointmentSummary.noCheckIns')]),
+    );
+  }
+
+  if (choices.trackDigestion) {
+    const logged = (data.digestionEntries as Row[]).flatMap((r) => {
+      const day = str(r, 'day');
+      const rating = num(r, 'rating');
+      return day !== null && rating !== null && inSpan(day)
+        ? [{ id: str(r, 'id') ?? '', day, rating, loggedAt: '' }]
+        : [];
+    });
+    const perDay = digestionDays(logged, from, today);
+    lines.push('', t('settings.appointmentSummary.digestion'));
+    lines.push(
+      ...(perDay.length
+        ? perDay.map((d) =>
+            t('settings.appointmentSummary.digestionDay', {
+              shortDate: formatShortDate(d.day),
+              count: d.count,
+              average: formatDecimal(d.average.toFixed(1)),
+              word: ratingWord(d.average).toLowerCase(),
+            }),
+          )
+        : [t('settings.appointmentSummary.noDigestion')]),
     );
   }
 

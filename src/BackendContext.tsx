@@ -45,6 +45,10 @@ import {
   type MoodRepository,
 } from './domain/mood/mood.repository';
 import {
+  createMemoryDigestionRepository,
+  type DigestionRepository,
+} from './domain/digestion/digestion.repository';
+import {
   createMemoryMealCheckInsRepository,
   type MealCheckInsRepository,
 } from './domain/meal-check-ins/mealCheckIns.repository';
@@ -86,6 +90,7 @@ import { createLocalSavedMealsRepository } from './domain/saved-meals/savedMeals
 import { createLocalMedicationRepository } from './domain/medication/medication.repository.local';
 import { createLocalWaterRepository } from './domain/water/water.repository.local';
 import { createLocalMoodRepository } from './domain/mood/mood.repository.local';
+import { createLocalDigestionRepository } from './domain/digestion/digestion.repository.local';
 import { createLocalMealCheckInsRepository } from './domain/meal-check-ins/mealCheckIns.repository.local';
 import { createLocalMovementRepository } from './domain/movement/movement.repository.local';
 import { createLocalDataRepository } from './domain/settings/dataRepository.local';
@@ -127,6 +132,7 @@ export type Backend = {
   medication: MedicationRepository;
   water: WaterRepository;
   mood: MoodRepository;
+  digestion: DigestionRepository;
   mealCheckIns: MealCheckInsRepository;
   movement: MovementRepository;
   dayNotes: DayNotesRepository;
@@ -162,6 +168,7 @@ export function createMemoryBackend(): Backend {
     medication: createMemoryMedicationRepository(),
     water: createMemoryWaterRepository(),
     mood: createMemoryMoodRepository(),
+    digestion: createMemoryDigestionRepository(),
     mealCheckIns: createMemoryMealCheckInsRepository(),
     commonFoods: createMemoryCommonFoodsRepository(),
     movement: createMemoryMovementRepository(),
@@ -206,6 +213,7 @@ export function createLocalBackend(db: LocalDb): Backend {
     medication: createLocalMedicationRepository(db),
     water: createLocalWaterRepository(db),
     mood: createLocalMoodRepository(db),
+    digestion: createLocalDigestionRepository(db),
     mealCheckIns: createLocalMealCheckInsRepository(db),
     commonFoods: createBundledCommonFoodsRepository(),
     movement: createLocalMovementRepository(db),

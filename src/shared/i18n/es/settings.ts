@@ -191,6 +191,12 @@ export const settings: Messages<typeof en> = {
     moodStress:
       '  {{shortDate}}: ánimo {{mood}}/{{max}} ({{scoreWord}}), estrés {{stress}}/{{max}} ({{scoreWord2}})',
     noCheckIns: '  Sin registros de ánimo',
+    digestion: 'DIGESTIÓN',
+    digestionDay_one:
+      '  {{shortDate}}: {{count}} registro, promedio {{average}}/5 ({{word}})',
+    digestionDay_other:
+      '  {{shortDate}}: {{count}} registros, promedio {{average}}/5 ({{word}})',
+    noDigestion: '  Sin registros',
   },
   consentSection: {
     healthDataConsentNot:
@@ -321,6 +327,11 @@ export const settings: Messages<typeof en> = {
     afterMeals: 'Después de comer',
     eachMealOnThe:
       'Cada comida en la página Comida recibe un “¿Qué tal estuvo?” cuando tiene algo registrado. Es solo para que tú lo revises después, y nunca afecta los puntos de ruta.',
+    digestion: 'Digestión',
+    trackDigestion: 'Registrar digestión',
+    rateEachOne: 'Registra cada deposición y valora cómo fue, del 1 al 5',
+    digestionNote:
+      'Aparece en la página de Comida y en Tendencias, junto a tu fibra. No da waypoints, y al desactivarla se conserva lo registrado.',
   },
   foodDisplay: {
     greekYogurtWithBerries: 'Yogur griego con frutos rojos',

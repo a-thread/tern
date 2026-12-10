@@ -3,22 +3,17 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import {
-  MEAL_SCORES,
-  mealScoreWord,
-  type MealCheckInMetric,
-} from '@/domain/meal-check-ins/models/mealCheckIn';
-
-/** One question of a meal check-in: five choices, each with its word, one picked at a time. */
+/** One question of a check-in: a choice per word (scored from 1), each with its word, one picked at a time. */
 export function ScoreChoice({
-  metric,
+  words,
   label,
   value,
   onChange,
   color,
   tint,
 }: {
-  metric: MealCheckInMetric;
+  /** The word for each score, lowest first. */
+  words: readonly string[];
   /** The question, for screen readers ("Fullness"). */
   label: string;
   value: number | null;
@@ -34,9 +29,9 @@ export function ScoreChoice({
       accessibilityRole='radiogroup'
       accessibilityLabel={label}
     >
-      {MEAL_SCORES.map((n) => {
+      {words.map((word, i) => {
+        const n = i + 1;
         const on = value === n;
-        const word = mealScoreWord(metric, n);
         return (
           <Pressable
             key={n}

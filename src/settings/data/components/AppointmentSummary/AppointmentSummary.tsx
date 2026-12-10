@@ -31,6 +31,7 @@ export function AppointmentSummary() {
           showCalories: settings.showCalories,
           trackWeight: settings.trackWeight,
           trackMood: settings.trackMood,
+          trackDigestion: settings.trackDigestion,
           trackMovement: settings.trackMovement,
           units: settings.units,
         },

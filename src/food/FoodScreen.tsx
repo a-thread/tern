@@ -33,7 +33,9 @@ import { useFoodDisplay } from '../domain/food/hooks/useFoodDisplay';
 import WaterCard from '@shared/components/WaterCard/WaterCard';
 import { useWater } from '../domain/water/WaterContext';
 import { useMealCheckIns } from '../domain/meal-check-ins/MealCheckInsContext';
+import { useDigestion } from '../domain/digestion/DigestionContext';
 import { MealCheckInRow } from './components/MealCheckInRow/MealCheckInRow';
+import { DigestionSection } from './components/DigestionSection/DigestionSection';
 import { TierDot } from '@shared/components/TierDot';
 import { IntakeBars } from '@shared/components/IntakeBars/IntakeBars';
 import { useRootNavigation } from '../navigation/useAppNavigation';
@@ -63,10 +65,12 @@ export default function FoodScreen() {
   const { showCalories } = useFoodDisplay();
   const water = useWater();
   const mealCheckIns = useMealCheckIns();
+  const digestion = useDigestion();
   const refreshControl = usePullToRefresh([
     reloadFood,
     water.reload,
     mealCheckIns.reload,
+    digestion.reload,
   ]);
   const toast = useToast();
   const tips = useFoodTips();
@@ -246,6 +250,8 @@ export default function FoodScreen() {
             );
           })
         )}
+
+        <DigestionSection />
 
         {settings.showTiers ? (
           <FootNote>
