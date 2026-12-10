@@ -71,7 +71,6 @@ describe('CopyFoodScreen', () => {
     });
     expect(first.props.accessibilityState).toEqual({ checked: false });
     expect(ui.getByText('Pick a day to copy to')).toBeTruthy();
-    await act(async () => fireEvent.press(ui.getByText('Copy')));
     await act(async () =>
       fireEvent.press(ui.getByText('Pick a day to copy to')),
     );

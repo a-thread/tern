@@ -5,7 +5,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, GroupLabel, Icon, SheetNav } from '@shared/components/ui';
+import { Group, Icon, SheetNav } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { PlanAhead } from '@shared/models/planAhead';
 import { useToast } from '@shared/state/ToastContext';
@@ -73,13 +73,15 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
     <View
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
+      {/* The button at the bottom copies, so the bar only names what's being copied. */}
       <SheetNav
-        title={t('food.copyFood.title')}
+        title={
+          what
+            ? t('food.copyFood.whatMeal', { meal: what })
+            : t('food.copyFood.whatDay', { day: formatShortDate(day) })
+        }
         leftLabel={t('shared.action.cancel')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel={t('food.copyFood.copy')}
-        onRightPress={copy}
-        rightDisabled={!picked.length || !entries.length}
       />
 
       <ScrollView
@@ -88,16 +90,7 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
           paddingBottom: 40,
         }}
       >
-        <View style={s.head}>
-          <Text style={s.title}>
-            {meal !== undefined
-              ? t('food.copyFood.whatMeal', { meal: mealWord(meal) })
-              : t('food.copyFood.whatDay', { day: formatShortDate(day) })}
-          </Text>
-          <Text style={s.hint}>{t('food.copyFood.hint')}</Text>
-        </View>
-
-        <GroupLabel>{t('food.copyFood.days')}</GroupLabel>
+        <Text style={s.hint}>{t('food.copyFood.hint')}</Text>
         <Group>
           {copyTargets(day, today, PlanAhead.DAYS).map((target) => {
             const on = picked.includes(target);
@@ -141,14 +134,12 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    head: { paddingVertical: space.md },
-    title: {
-      fontFamily: font.display,
-      fontSize: 24,
-      color: colors.ink,
-      letterSpacing: -0.2,
+    hint: {
+      ...typography.meta,
+      marginTop: space.md,
+      marginBottom: space.sm,
+      marginHorizontal: 2,
     },
-    hint: { ...typography.meta, marginTop: 4 },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
