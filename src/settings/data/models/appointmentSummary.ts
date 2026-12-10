@@ -77,8 +77,9 @@ export function appointmentSummary(
   ];
 
   if (choices.trackFood) {
-    const food = (data.food as Row[]).filter((r) =>
-      inSpan(str(r, 'logged_on')),
+    // Planned food that was never marked eaten isn't part of what was eaten.
+    const food = (data.food as Row[]).filter(
+      (r) => inSpan(str(r, 'logged_on')) && r.planned !== true,
     );
     const skipped = (data.skippedMeals as Row[]).filter((r) =>
       inSpan(str(r, 'day')),
@@ -138,7 +139,11 @@ export function appointmentSummary(
       if (showCalories) {
         const total = food
           .filter((r) => str(r, 'logged_on') === day)
-          .reduce((sum, r) => sum + (num(r, 'calories') ?? 0), 0);
+          .reduce(
+            (sum, r) =>
+              sum + (num(r, 'calories') ?? 0) * (num(r, 'servings') ?? 1),
+            0,
+          );
         if (total > 0)
           lines.push(
             t('settings.appointmentSummary.calories', {

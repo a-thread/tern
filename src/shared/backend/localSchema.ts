@@ -192,6 +192,9 @@ export class LocalSchema {
       `CREATE INDEX digestion_entries_day ON digestion_entries (day)`,
       ...outboxTriggers('digestion_entries', ['id']),
     ].join(';\n'),
+
+    // 10: food planned ahead, not yet eaten
+    `ALTER TABLE food_entries ADD COLUMN planned INTEGER NOT NULL DEFAULT 0`,
   ];
 
   /** Every table holding the person's data, for export and "delete my data". */

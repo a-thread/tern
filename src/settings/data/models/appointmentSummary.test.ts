@@ -89,6 +89,47 @@ describe('appointmentSummary', () => {
     expect(text).not.toContain('Too long ago');
   });
 
+  it('leaves out planned food that was never marked eaten', () => {
+    const text = appointmentSummary(
+      data({
+        food: [
+          {
+            logged_on: '2026-11-07',
+            meal: 'dinner',
+            name: 'Planned stew',
+            calories: 500,
+            planned: true,
+          },
+        ],
+      }),
+      ALL_ON,
+      SummarySpan.TwoWeeks,
+      TODAY,
+    );
+    expect(text).not.toContain('Planned stew');
+    expect(text).not.toContain('500 calories');
+  });
+
+  it('counts calories for every serving', () => {
+    const text = appointmentSummary(
+      data({
+        food: [
+          {
+            logged_on: '2026-11-08',
+            meal: 'breakfast',
+            name: 'Oatmeal',
+            calories: 300,
+            servings: 2,
+          },
+        ],
+      }),
+      ALL_ON,
+      SummarySpan.TwoWeeks,
+      TODAY,
+    );
+    expect(text).toContain('  About 600 calories');
+  });
+
   it('leaves out written notes', () => {
     const text = appointmentSummary(
       data(),

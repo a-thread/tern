@@ -60,7 +60,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   }, [goneIn]);
 
   // Review shows everything in the meal being added to (or the saved meal being built).
-  const { foodLog } = useFood();
+  const { workingLog: foodLog } = useFood();
   const inMealCount = pickMode
     ? (draft?.items.length ?? 0)
     : foodLog.filter((f) => f.meal === meal).length;

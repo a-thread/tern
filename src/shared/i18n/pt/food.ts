@@ -84,6 +84,9 @@ export const food: Messages<typeof en> = {
     saveChanges: 'Salvar alterações',
     removeFromLog: 'Remover do registro',
   },
+  waterButton: {
+    label: 'Água: {{volume}} de {{goal}}. Abre a água',
+  },
   food: {
     removed: 'Removido: {{name}}',
     food: 'Comida',
@@ -99,6 +102,15 @@ export const food: Messages<typeof en> = {
       'Dados nutricionais do USDA FoodData Central e do Open Food Facts.',
     custom: ' · personalizado',
     addFood: 'Adicionar alimento',
+    planningNote:
+      'Planejando. A comida planejada não conta até você marcá-la como comida no dia.',
+    planned: 'Planejado · ',
+    ateThis: 'Comi',
+    ateAll: 'Comi tudo',
+    markAllAte: 'Marcar tudo o que foi planejado no {{name}} como comido',
+    markAte: 'Marcar {{name}} como comido',
+    copyToAnotherDay: 'Copiar para outro dia',
+    copyThisDay: 'Copiar a comida deste dia',
     saveAsMeal: 'Salvar como refeição',
     countsAsLogged: 'Conta como registrado',
   },
@@ -357,6 +369,27 @@ export const food: Messages<typeof en> = {
     swipeAFoodLeft: 'Deslize um alimento para a esquerda para removê-lo.',
     tapItToEdit:
       'Toque nele para editar a quantidade, a refeição ou o tipo de alimento, se você acompanha os níveis de processamento NOVA.',
+  },
+  copyFood: {
+    whatMeal: 'Copiar {{meal}}',
+    whatDay: 'Copiar a comida de {{day}}',
+    hint: 'Entra como plano em cada dia que você escolher.',
+    copied: 'Copiado para {{day}}',
+    show: 'Ver',
+    copiedDays_one: 'Copiado para {{days}} dia',
+    copiedDays_other: 'Copiado para {{days}} dias',
+    pickADay: 'Escolha um dia para copiar',
+    copyTo: 'Copiar para {{day}}',
+    copyMealTo: 'Copiar {{meal}} para {{day}}',
+    copyToDays_one: 'Copiar para {{days}} dia',
+    copyToDays_other: 'Copiar para {{days}} dias',
+    copyMealToDays_one: 'Copiar {{meal}} para {{days}} dia',
+    copyMealToDays_other: 'Copiar {{meal}} para {{days}} dias',
+    into: 'Em',
+    copyMealIntoOn: 'Copiar {{meal}} para {{toMeal}} em {{day}}',
+    copyMealIntoOnDays_one: 'Copiar {{meal}} para {{toMeal}} em {{days}} dia',
+    copyMealIntoOnDays_other:
+      'Copiar {{meal}} para {{toMeal}} em {{days}} dias',
   },
   saveMeal: {
     updated: '“{{name}}” atualizada',

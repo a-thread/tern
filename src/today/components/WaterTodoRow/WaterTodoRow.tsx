@@ -7,7 +7,7 @@ import { IconBadge, Row, Icon } from '@shared/components/ui';
 import { useDrinkCelebration } from '@shared/hooks/useDrinkCelebration';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useWater } from '@/domain/water/WaterContext';
-import { useOpenWaterSheet } from '../../hooks/useWaterSheet';
+import { useOpenWaterSheet } from '../../hooks/useOpenWaterSheet';
 import { t } from '@shared/i18n/i18n';
 
 /** Water in the "Left to do" list: today's total, and a quick-add button that splashes when it logs a drink. */

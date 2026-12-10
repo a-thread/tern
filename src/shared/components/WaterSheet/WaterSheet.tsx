@@ -4,10 +4,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { BottomSheet } from '@shared/components/ui';
-import WaterCard from '@shared/components/WaterCard/WaterCard';
+import WaterCard from '../WaterCard/WaterCard';
 import { t } from '@shared/i18n/i18n';
 
-/** Today's water as a sheet that slides up from the bottom: the same quick-add, custom amount and undo as the Food card. */
+/** The viewed day's water as a sheet that slides up from the bottom, opened from Today's rows and the Food header. */
 export default function WaterSheet({
   visible,
   onClose,

@@ -30,7 +30,7 @@ export default function MealReviewScreen({ navigation, route }: Props) {
   const s = useStyles();
   const { meal } = route.params;
   const insets = useSafeAreaInsets();
-  const { foodLog, removeFoodEntry } = useFood();
+  const { workingLog: foodLog, removeFoodEntry } = useFood();
   const { showCalories, showMacros, showFiber } = useFoodDisplay();
   // Editing and saving live on the root stack, above this one.
   const root =

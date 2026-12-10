@@ -19,12 +19,17 @@ export type FoodRow = {
   fiber?: number | string | null;
   tier: number;
   tier_overridden: boolean;
+  planned?: boolean;
   measure?: unknown;
 };
 
 /** The same row as SQLite stores it. */
-export type LocalFoodRow = Omit<FoodRow, 'tier_overridden' | 'measure'> & {
+export type LocalFoodRow = Omit<
+  FoodRow,
+  'tier_overridden' | 'planned' | 'measure'
+> & {
   tier_overridden: number;
+  planned: number;
   measure: string | null;
 };
 
@@ -44,6 +49,7 @@ export function rowToFood(row: FoodRow): FoodEntry {
     ...(row.fiber != null && { fiber: Number(row.fiber) }),
     tier: row.tier as Tier,
     tierOverridden: row.tier_overridden || undefined,
+    planned: row.planned || undefined,
     measure: parseMeasure(row.measure),
   };
 }
@@ -62,6 +68,7 @@ const COLUMNS: Record<keyof NewFoodEntry, string> = {
   fiber: 'fiber',
   tier: 'tier',
   tierOverridden: 'tier_overridden',
+  planned: 'planned',
   measure: 'measure',
 };
 
@@ -81,6 +88,7 @@ export const localRowToFood = (row: LocalFoodRow) =>
   rowToFood({
     ...row,
     tier_overridden: row.tier_overridden === 1,
+    planned: row.planned === 1,
     measure: row.measure === null ? undefined : JSON.parse(row.measure),
   });
 
