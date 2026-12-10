@@ -6,7 +6,7 @@ export const settings: Messages<typeof en> = {
     aboutTern: 'Sobre o Tern',
     aKinderTrackerBuilt: 'Um jeito mais gentil de acompanhar, feito para durar',
     ternIsNamedFor:
-      'O nome Tern™ vem do trinta-réis-do-ártico (arctic tern, em inglês), a ave com a migração mais longa da Terra. A cada dia em que você marca presença, a sua voa um pouco mais longe.',
+      'O nome Tern™ vem da andorinha-do-mar-ártica (arctic tern, em inglês), a ave com a migração mais longa da Terra. A cada dia em que você marca presença, a sua voa um pouco mais longe.',
     whatTernPromises: 'O que o Tern promete',
     rewardedForWhatYou:
       '• Recompensa pelo que você faz, nunca pelo que diz a balança ou a contagem de calorias.',
@@ -45,7 +45,7 @@ export const settings: Messages<typeof en> = {
   supporterRow: {
     becomeASupporter: 'Seja Supporter',
     ternPlusEveryYear:
-      'Tern Plus todo ano, com uma cor de rastro para o seu trinta-réis',
+      'Tern Plus todo ano, com uma cor de rastro para a sua andorinha-do-mar',
   },
   tipTile: {
     aFish: '{{fish}}',
@@ -535,7 +535,7 @@ export const settings: Messages<typeof en> = {
   restDays: {
     restDays: 'Dias de descanso',
     arcticTernsStopFor:
-      'Os trinta-réis-do-ártico param por semanas no meio da migração para descansar e se reabastecer. Aqui os dias de descanso funcionam do mesmo jeito: fazem parte da rota, não são uma pausa nela.',
+      'As andorinhas-do-mar-árticas param por semanas no meio da migração para descansar e se reabastecer. Aqui os dias de descanso funcionam do mesmo jeito: fazem parte da rota, não são uma pausa nela.',
     allowance: 'Cota',
     restDaysPerWeek: 'Dias de descanso por semana',
     unusedOnesDontCarry: 'Os que sobram não passam para a semana seguinte',

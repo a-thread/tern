@@ -275,9 +275,9 @@ Seu progresso, no seu ritmo.
 
 ## Full description (4000 characters max)
 
-Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern™ é um app de registro feito para o longo prazo.
+Inspirado na andorinha-do-mar-ártica, a ave com a migração mais longa da Terra, o Tern™ é um app de registro feito para o longo prazo.
 
-Cada dia em que você marca presença, seu trinta-réis-do-ártico avança mais um pouco na migração. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
+Cada dia em que você marca presença, sua andorinha-do-mar avança mais um pouco na migração. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
 
 Sem negociar com calorias. Sem correr atrás de um manequim. Só movimento regular e metas que você escolhe.
 
@@ -318,8 +318,8 @@ TENDÊNCIAS
 • Veja os últimos 7 dias, 30 dias ou 6 meses do que você acompanha, e toque numa barra ou ponto para ver o dia e o valor.
 
 UMA JORNADA FEITA DE PRESENÇA
-• Seu trinta-réis faz a rota real de trinta-réis-do-ártico rastreados: 26 paradas e 71.200 km da Groenlândia ao mar de Weddell, ida e volta.
-• Você ganha pontos de rota marcando presença nos hábitos que escolhe. Ao chegar em casa, seu trinta-réis parte de novo: a jornada nunca acaba.
+• Sua andorinha-do-mar faz a rota real de aves rastreadas: 26 paradas e 71.200 km da Groenlândia ao mar de Weddell, ida e volta.
+• Você ganha pontos de rota marcando presença nos hábitos que escolhe. Ao chegar em casa, sua andorinha-do-mar parte de novo: a jornada nunca acaba.
 
 BANDOS (COM TERN PLUS)
 • Voem com um pássaro só, num grupo pequeno de amigos e só por convite. Troquem peixes, cartões-postais e receitas. Sem ranking, e os amigos nunca veem seu registro.
@@ -442,7 +442,7 @@ Seu progresso, no seu ritmo
 
 ## Promotional text (170 characters max, can change without a new build)
 
-Cada dia em que você marca presença, seu trinta-réis voa um pouco mais longe. Mexa-se quando puder, registre o que te sustenta e descanse quando precisar.
+Cada dia em que você marca presença, sua andorinha-do-mar voa um pouco mais longe. Mexa-se quando puder, registre o que te sustenta e descanse quando precisar.
 
 ## Keywords (100 characters max, comma separated, no spaces)
 
@@ -450,7 +450,7 @@ calorias,contador,passos,nutrição,comida,diário,alimentar,macros,peso,água,h
 
 ## Description (4000 characters max)
 
-Inspirado no trinta-réis-do-ártico, a ave com a migração mais longa da Terra, o Tern™ é um app de registro feito para o longo prazo. A cada dia de presença, seu trinta-réis avança um pouco mais na jornada. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
+Inspirado na andorinha-do-mar-ártica, a ave com a migração mais longa da Terra, o Tern™ é um app de registro feito para o longo prazo. A cada dia de presença, sua andorinha-do-mar avança um pouco mais na jornada. Mexa-se quando puder, registre o que te sustenta e descanse sempre que precisar.
 
 Sem negociar com calorias. Sem correr atrás de um manequim. Só movimento regular e metas que você escolhe.
 
@@ -485,8 +485,8 @@ TENDÊNCIAS
 • Veja os últimos 7 dias, 30 dias ou 6 meses do que você acompanha, e toque numa barra ou ponto para ver o dia e o valor.
 
 UMA JORNADA FEITA DE PRESENÇA
-• Seu trinta-réis faz a rota real de trinta-réis-do-ártico rastreados: 26 paradas e 71.200 km da Groenlândia ao mar de Weddell, ida e volta.
-• Você ganha pontos de rota marcando presença nos hábitos que escolhe. Ao chegar em casa, seu trinta-réis parte de novo: a jornada nunca acaba.
+• Sua andorinha-do-mar faz a rota real de aves rastreadas: 26 paradas e 71.200 km da Groenlândia ao mar de Weddell, ida e volta.
+• Você ganha pontos de rota marcando presença nos hábitos que escolhe. Ao chegar em casa, sua andorinha-do-mar parte de novo: a jornada nunca acaba.
 
 BANDOS (COM TERN PLUS)
 • Voem com um pássaro só, num grupo pequeno de amigos e só por convite. Troquem peixes, cartões-postais e receitas. Sem ranking, e os amigos nunca veem seu registro.

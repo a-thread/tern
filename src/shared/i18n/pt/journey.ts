@@ -11,7 +11,7 @@ export const journey: Messages<typeof en> = {
       'Mostra o nome da parada mais próxima. Use as ações Aproximar e Afastar para mudar o zoom.',
     zoomIn: 'Aproximar',
     zoomOut: 'Afastar',
-    zoomToTheTern: 'Aproximar do trinta-réis',
+    zoomToTheTern: 'Aproximar da andorinha-do-mar',
     showTheWholeRoute: 'Mostrar a rota inteira',
     flatMap: 'Mapa plano',
   },
@@ -93,20 +93,20 @@ export const journey: Messages<typeof en> = {
     lime: 'Lima',
     steel: 'Aço',
     terns: {
-      white: 'Trinta-réis branco',
-      mint: 'Trinta-réis menta',
-      gold: 'Trinta-réis dourado',
-      salmon: 'Trinta-réis salmão',
-      lavender: 'Trinta-réis lavanda',
-      sky: 'Trinta-réis céu',
-      lime: 'Trinta-réis lima',
-      steel: 'Trinta-réis aço',
+      white: 'Andorinha-do-mar branca',
+      mint: 'Andorinha-do-mar menta',
+      gold: 'Andorinha-do-mar dourada',
+      salmon: 'Andorinha-do-mar salmão',
+      lavender: 'Andorinha-do-mar lavanda',
+      sky: 'Andorinha-do-mar céu',
+      lime: 'Andorinha-do-mar lima',
+      steel: 'Andorinha-do-mar aço',
     },
   },
   journeyTips: {
     seeTheWholeRoute: 'Veja a rota inteira.',
     tapHereOrDouble:
-      'Toque aqui, ou toque duas vezes no mapa, para afastar. Faça de novo para voltar ao seu trinta-réis.',
+      'Toque aqui, ou toque duas vezes no mapa, para afastar. Faça de novo para voltar à sua andorinha-do-mar.',
     flatMapOrGlobe: 'Mapa plano ou globo.',
     switchHowTheAtlantic:
       'Escolha como o Atlântico aparece. O Tern lembra a sua escolha.',
@@ -134,17 +134,17 @@ export const journey: Messages<typeof en> = {
   },
   routeInfo: {
     couldntOpenThePaper: 'Não foi possível abrir o artigo.',
-    aRealTernsRoute: 'A rota de um trinta-réis de verdade',
+    aRealTernsRoute: 'A rota de uma andorinha-do-mar de verdade',
     stops: '{{stops}} paradas · {{km}}',
     whereItComesFrom: 'De onde ela vem',
     in2007ScientistsFitted:
-      'Em 2007, cientistas colocaram rastreadores minúsculos em trinta-réis-do-ártico que faziam ninho no nordeste da Groenlândia e os acompanharam por um ano inteiro. Seu trinta-réis voa a rota que eles fizeram.',
+      'Em 2007, cientistas colocaram rastreadores minúsculos em andorinhas-do-mar-árticas que faziam ninho no nordeste da Groenlândia e as acompanharam por um ano inteiro. Sua andorinha-do-mar voa a rota que elas fizeram.',
     eachPartOfThe:
       'Cada parte da viagem tem a extensão média que as aves rastreadas voaram: {{km}} para o sul, {{km2}} ao longo do gelo da Antártida durante o verão austral e {{km3}} de volta para casa.',
     eachWaypointCarriesYour:
-      'Cada ponto de rota leva seu trinta-réis {{kmPerWaypoint}} km adiante. Assim, marcando presença num dia típico, a volta completa leva cerca de um ano, como a da ave.',
+      'Cada ponto de rota leva sua andorinha-do-mar {{kmPerWaypoint}} km adiante. Assim, marcando presença num dia típico, a volta completa leva cerca de um ano, como a da ave.',
     theStopsAreReal:
-      'As paradas são lugares reais, nas rotas rastreadas ou perto delas. Os trinta-réis passam pela maioria sem pousar.',
+      'As paradas são lugares reais, nas rotas rastreadas ou perto delas. As andorinhas-do-mar passam pela maioria sem pousar.',
     sources: 'Fontes',
     opensThePaper: '{{cite}}: {{title}}. Abre o artigo',
   },
@@ -194,12 +194,12 @@ export const journey: Messages<typeof en> = {
     onceFriendsJoinYou:
       'Quando seus amigos entrarem, dá para levar um peixe para eles aqui.',
     aFishWaitsIn:
-      'O peixe espera no bico do trinta-réis da pessoa até ela abrir o Tern de novo. Hoje você ainda pode levar mais {{left}}.',
+      'O peixe espera no bico da andorinha-do-mar da pessoa até ela abrir o Tern de novo. Hoje você ainda pode levar mais {{left}}.',
     thatsAllTheFish: 'Os peixes de hoje acabaram. Amanhã você pode levar mais.',
   },
   fishGift: {
     ternsBringEachOther:
-      'Os trinta-réis levam peixes uns aos outros para mostrar carinho.',
+      'As andorinhas-do-mar levam peixes umas às outras para mostrar carinho.',
   },
   friendTile: {
     bringAFish: 'Levar um peixe para {{name}}',
@@ -307,7 +307,7 @@ export const journey: Messages<typeof en> = {
     postmark: 'Carimbo: {{place}}',
   },
   stamp: {
-    stampTheSendersTern: 'Selo: o trinta-réis de quem enviou',
+    stampTheSendersTern: 'Selo: a andorinha-do-mar de quem enviou',
   },
   postcardBack: {
     postCard: 'Cartão-postal',
@@ -342,10 +342,10 @@ export const journey: Messages<typeof en> = {
     sending: 'Enviando…',
     sendAPostcardFrom: 'Enviar um cartão-postal daqui',
     stopsYourOwnTern:
-      'Paradas que o seu trinta-réis já alcançou nesta migração. Só o lugar é enviado, uma vez por parada.',
+      'Paradas que a sua andorinha-do-mar já alcançou nesta migração. Só o lugar é enviado, uma vez por parada.',
     received: 'Recebidos',
     noPostcardsYetWhen:
-      'Nenhum cartão-postal ainda. Quando o trinta-réis de alguém do bando chegar a uma parada, essa pessoa pode mandar um para cá.',
+      'Nenhum cartão-postal ainda. Quando a andorinha-do-mar de alguém do bando chegar a uma parada, essa pessoa pode mandar um para cá.',
   },
   recipe: {
     recipe: 'Receita',
@@ -433,7 +433,7 @@ export const journey: Messages<typeof en> = {
     friendsNeverSeeYou:
       'Seus amigos nunca veem você no mapa nem em Voando hoje. Seus dias continuam levando o pássaro compartilhado',
     nobodyEverSeesWhat:
-      'Ninguém nunca vê o que você comeu, pesou ou caminhou, sua sequência ou até onde o seu próprio trinta-réis voou.',
+      'Ninguém nunca vê o que você comeu, pesou ou caminhou, sua sequência ou até onde a sua própria andorinha-do-mar voou.',
     takingABreak: 'Dando um tempo',
     hideTheTernaryFor: 'Ocultar o bando por enquanto',
     journeyKeepsOneRow:
@@ -484,11 +484,11 @@ export const journey: Messages<typeof en> = {
     trail: 'Rastro {{name}}',
   },
   trail: {
-    yourTernsTrail: 'O rastro do seu trinta-réis',
+    yourTernsTrail: 'O rastro da sua andorinha-do-mar',
     aThankYouFor: 'Um agradecimento por apoiar o Tern',
     backToArcticIf: 'Volta para a cor Ártico se o Supporter acabar.',
     supportersChooseTheColor:
-      'Quem apoia escolhe a cor do rastro do próprio trinta-réis.',
+      'Quem apoia escolhe a cor do rastro da própria andorinha-do-mar.',
   },
   waypoints: {
     waypointsSoFar: 'Pontos de rota até aqui',
