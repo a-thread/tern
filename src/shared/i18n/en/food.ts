@@ -14,6 +14,12 @@ export const food = {
   itemRow: {
     add: 'Add {{name}}',
   },
+  digestion: {
+    digestion: 'Digestion',
+    /** Under each one: "7:02 am · 4 of 5". */
+    ratedAt: '{{time}} · {{rating}} of 5',
+    logOne: 'Log one',
+  },
   mealCheckInRow: {
     howItWent: 'How it went',
     howWasIt: 'How was it?',
@@ -77,6 +83,9 @@ export const food = {
     saveChanges: 'Save changes',
     removeFromLog: 'Remove from log',
   },
+  waterButton: {
+    label: 'Water: {{volume}} of {{goal}}. Opens water',
+  },
   food: {
     removed: 'Removed {{name}}',
     food: 'Food',
@@ -92,6 +101,15 @@ export const food = {
       'Nutrition data from USDA FoodData Central and Open Food Facts.',
     custom: ' · custom',
     addFood: 'Add food',
+    planningNote:
+      'Planning ahead. Planned food counts toward nothing until you mark it eaten on the day.',
+    planned: 'Planned · ',
+    ateThis: 'Ate this',
+    ateAll: 'Ate all',
+    markAllAte: 'Mark all planned {{name}} as eaten',
+    markAte: 'Mark {{name}} as eaten',
+    copyToAnotherDay: 'Copy to another day',
+    copyThisDay: "Copy this day's food",
     saveAsMeal: 'Save as meal',
     countsAsLogged: 'Counts as logged',
   },
@@ -149,6 +167,7 @@ export const food = {
     protein: 'protein',
     carbs: 'carbs',
     fat: 'fat',
+    fiber: 'fiber',
     portion: 'Portion',
     findingServingSizes: 'Finding serving sizes…',
     servingSize: 'Serving size',
@@ -169,6 +188,7 @@ export const food = {
     gProtein: '{{protein}}g protein',
     gCarbs: '{{carbs}}g carbs',
     gFat: '{{fat}}g fat',
+    gFiber: '{{fiber}}g fiber',
     newFood: 'New food',
     homemadeOrMissingFrom:
       'Homemade or missing from the database? Add what you know — you can leave the numbers blank and still log it.',
@@ -193,6 +213,7 @@ export const food = {
     protein: 'Protein',
     carbs: 'Carbs',
     fat: 'Fat',
+    fiber: 'Fiber',
     oneServing: 'One serving: {{eachLine}}',
     recipe: 'Recipe',
     saveAsARecipe: 'Save as a recipe',
@@ -238,6 +259,8 @@ export const food = {
     protein: 'protein',
     carbs: 'carbs',
     fat: 'fat',
+    fiber: 'fiber',
+    grams: '{{grams}}g',
     inTapAFood: 'In {{label}} · tap a food to change it, swipe to remove',
     in: 'In {{label}}',
     nothingInYet: 'Nothing in {{label}} yet.',
@@ -342,6 +365,26 @@ export const food = {
     swipeAFoodLeft: 'Swipe a food left to remove it.',
     tapItToEdit:
       "Tap it to edit the amount, meal association or food type if you're tracking NOVA processing levels.",
+  },
+  copyFood: {
+    whatMeal: 'Copy {{meal}}',
+    whatDay: "Copy {{day}}'s food",
+    hint: 'Added as a plan to each day you pick.',
+    copied: 'Copied to {{day}}',
+    show: 'Show',
+    copiedDays_one: 'Copied to {{days}} day',
+    copiedDays_other: 'Copied to {{days}} days',
+    pickADay: 'Pick a day to copy to',
+    copyTo: 'Copy to {{day}}',
+    copyMealTo: 'Copy {{meal}} to {{day}}',
+    copyToDays_one: 'Copy to {{days}} day',
+    copyToDays_other: 'Copy to {{days}} days',
+    copyMealToDays_one: 'Copy {{meal}} to {{days}} day',
+    copyMealToDays_other: 'Copy {{meal}} to {{days}} days',
+    into: 'Into',
+    copyMealIntoOn: 'Copy {{meal}} to {{toMeal}} on {{day}}',
+    copyMealIntoOnDays_one: 'Copy {{meal}} to {{toMeal}} on {{days}} day',
+    copyMealIntoOnDays_other: 'Copy {{meal}} to {{toMeal}} on {{days}} days',
   },
   saveMeal: {
     updated: 'Updated “{{name}}”',

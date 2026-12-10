@@ -184,6 +184,12 @@ export const settings = {
     moodStress:
       '  {{shortDate}}: mood {{mood}}/{{max}} ({{scoreWord}}), stress {{stress}}/{{max}} ({{scoreWord2}})',
     noCheckIns: '  No check-ins',
+    digestion: 'DIGESTION',
+    digestionDay_one:
+      '  {{shortDate}}: {{count}} logged, average {{average}}/5 ({{word}})',
+    digestionDay_other:
+      '  {{shortDate}}: {{count}} logged, average {{average}}/5 ({{word}})',
+    noDigestion: '  None logged',
   },
   consentSection: {
     healthDataConsentNot: 'Health data consent, not given. Turn on sync',
@@ -308,6 +314,11 @@ export const settings = {
     afterMeals: 'After meals',
     eachMealOnThe:
       'Each meal on the Food page gets a "How was it?" once it has food in it. It is only for you to look back on, and never affects waypoints.',
+    digestion: 'Digestion',
+    trackDigestion: 'Track digestion',
+    rateEachOne: 'Log each bowel movement and rate how it went, 1 to 5',
+    digestionNote:
+      'It shows on the Food page and in Trends, next to your fiber. It earns no waypoints, and turning it off keeps what you logged.',
   },
   foodDisplay: {
     greekYogurtWithBerries: 'Greek yogurt with berries',
@@ -626,6 +637,19 @@ export const settings = {
     intakeBars: 'Intake bars',
     proteinAsAMinimum: 'Protein as a minimum',
     somethingToReachNot: 'Something to reach, not a limit',
+    fiber: 'Fiber',
+    includeFiber: 'Include fiber',
+    gramsTowardAMinimum: 'Grams a day toward a minimum, never a limit',
+    dailyMinimum: 'Daily minimum',
+    grams: '{{grams}} g',
+    lowerTheMinimum: 'Lower the fiber minimum',
+    raiseTheMinimum: 'Raise the fiber minimum',
+    followMyCalorieTarget: 'Follow my calorie target',
+    fromYourCalorieTarget:
+      'Set from your calorie target: {{grams}} g of fiber for every {{calories}} calories. Change it and it stays where you put it.',
+    useTheGuideline: 'Use the usual guideline',
+    fromTheGuideline:
+      'The usual guideline, {{grams}} g of fiber for every {{calories}} calories, on a {{target}}-calorie day. Change it and it stays where you put it.',
   },
   targets: {
     calories: 'Calories',

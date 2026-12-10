@@ -29,6 +29,10 @@ import {
 import { WaterProvider, useWater } from './domain/water/WaterContext';
 import { MoodProvider, useMood } from './domain/mood/MoodContext';
 import {
+  DigestionProvider,
+  useDigestion,
+} from './domain/digestion/DigestionContext';
+import {
   MealCheckInsProvider,
   useMealCheckIns,
 } from './domain/meal-check-ins/MealCheckInsContext';
@@ -124,6 +128,13 @@ const PROVIDERS: readonly Entry[] = [
     wrap: (c, b) => <MoodProvider repo={b.mood}>{c}</MoodProvider>,
   },
   {
+    name: 'digestion',
+    needs: ['settings'],
+    wrap: (c, b) => (
+      <DigestionProvider repo={b.digestion}>{c}</DigestionProvider>
+    ),
+  },
+  {
     name: 'mealCheckIns',
     needs: ['settings'],
     wrap: (c, b) => (
@@ -194,6 +205,7 @@ function LoadGate({ children }: { children: React.ReactNode }) {
     useMedication().ready,
     useWater().ready,
     useMood().ready,
+    useDigestion().ready,
     useMealCheckIns().ready,
     useMovement().ready,
     useDayNotes().ready,

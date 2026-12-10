@@ -11,8 +11,12 @@ import { dayWord } from '@shared/utils/date';
 import type { RootStackParamList } from '@/navigation/types';
 import { Meal } from '@/domain/food/models/foodEntry';
 import { useMealCheckIns } from '@/domain/meal-check-ins/MealCheckInsContext';
-import { MealCheckInMetric } from '@/domain/meal-check-ins/models/mealCheckIn';
-import { ScoreChoice } from './components/ScoreChoice/ScoreChoice';
+import {
+  MEAL_SCORES,
+  MealCheckInMetric,
+  mealScoreWord,
+} from '@/domain/meal-check-ins/models/mealCheckIn';
+import { ScoreChoice } from '../components/ScoreChoice/ScoreChoice';
 import { NoteField } from './components/NoteField/NoteField';
 import { mealWord } from '@/domain/food/models/meals';
 import { t } from '@shared/i18n/i18n';
@@ -22,6 +26,9 @@ type Props = NativeStackScreenProps<RootStackParamList, 'MealCheckIn'>;
 /** "lunch", or "your snack": how the meal reads in a sentence. */
 const mealWords = (meal: Meal) =>
   meal === Meal.Snack ? t('checkIn.mealCheckIn.yourSnack') : mealWord(meal);
+
+const scoreWords = (metric: MealCheckInMetric) =>
+  MEAL_SCORES.map((n) => mealScoreWord(metric, n));
 
 /** Nothing is judged; it's only there to look back on. */
 export default function MealCheckInScreen({ navigation, route }: Props) {
@@ -82,7 +89,7 @@ export default function MealCheckInScreen({ navigation, route }: Props) {
 
         <GroupLabel>{t('checkIn.mealCheckIn.howFullAreYou')}</GroupLabel>
         <ScoreChoice
-          metric={MealCheckInMetric.Fullness}
+          words={scoreWords(MealCheckInMetric.Fullness)}
           label={t('checkIn.mealCheckIn.fullness')}
           value={fullness}
           onChange={setFullness}
@@ -92,7 +99,7 @@ export default function MealCheckInScreen({ navigation, route }: Props) {
 
         <GroupLabel>{t('checkIn.mealCheckIn.howDoYouFeel')}</GroupLabel>
         <ScoreChoice
-          metric={MealCheckInMetric.Feeling}
+          words={scoreWords(MealCheckInMetric.Feeling)}
           label={t('checkIn.mealCheckIn.feeling')}
           value={feeling}
           onChange={setFeeling}

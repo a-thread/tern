@@ -8,6 +8,14 @@ export const domain = {
   },
   /** What Android's settings call Tern's notifications. */
   reminders: { channel: 'Reminders' },
+  fiber: {
+    /** A total with "+" when some foods had no fiber figure. */
+    grams: '{{grams}}g',
+    atLeast: '{{grams}}g+',
+    /** No food that day had a fiber figure. */
+    unknown: '–',
+    amountAtLeast: '{{grams}}+',
+  },
   /** A meal inside a sentence: "Log lunch". */
   mealWord: {
     breakfast: 'breakfast',
@@ -87,6 +95,17 @@ export const domain = {
     tense: 'Tense',
     high: 'High',
     veryHigh: 'Very high',
+  },
+  digestion: {
+    rough: 'Rough',
+    hardGoing: 'Hard going',
+    okay: 'Okay',
+    good: 'Good',
+    wentGreat: 'Went great',
+  },
+  digestionContext: {
+    couldntSave: "Couldn't save that — please try again.",
+    couldntRemove: "Couldn't remove that — please try again.",
   },
   moodContext: {
     couldntSaveYourCheck: "Couldn't save your check-in — please try again.",

@@ -11,6 +11,12 @@ export const domain: Messages<typeof en> = {
   },
   /** What Android's settings call Tern's notifications. */
   reminders: { channel: 'Lembretes' },
+  fiber: {
+    grams: '{{grams}} g',
+    atLeast: '{{grams}} g+',
+    unknown: '–',
+    amountAtLeast: '{{grams}}+',
+  },
   /** A meal inside a sentence: "Log lunch". */
   mealWord: {
     breakfast: 'café da manhã',
@@ -93,6 +99,17 @@ export const domain: Messages<typeof en> = {
     tense: 'Tensão',
     high: 'Alto',
     veryHigh: 'Muito alto',
+  },
+  digestion: {
+    rough: 'Difícil',
+    hardGoing: 'Custou',
+    okay: 'Mais ou menos',
+    good: 'Bem',
+    wentGreat: 'Muito bem',
+  },
+  digestionContext: {
+    couldntSave: 'Não foi possível salvar — tente de novo.',
+    couldntRemove: 'Não foi possível remover — tente de novo.',
   },
   moodContext: {
     couldntSaveYourCheck:

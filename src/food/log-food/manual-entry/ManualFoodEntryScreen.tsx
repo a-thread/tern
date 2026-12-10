@@ -56,7 +56,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
   const { addFoodEntry } = useFood();
   const { addDraftItem, saveRecipe } = useSavedMeals();
   const barcodeFoods = useBarcodeFoods();
-  const { showTiers, showTierNumber, tracksCalories, showMacros } =
+  const { showTiers, showTierNumber, tracksCalories, showMacros, showFiber } =
     useFoodDisplay();
   // Calories or macros are asked for; without them, the screen is just a name and a serving.
   const tracksNumbers = tracksCalories || showMacros;
@@ -76,6 +76,8 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
   const [protein, setProtein] = useState('');
   const [carbs, setCarbs] = useState('');
   const [fat, setFat] = useState('');
+  // Blank stays unknown rather than zero, so it never pulls a day's fiber down.
+  const [fiber, setFiber] = useState('');
   // No type chosen for you: asked for only when food types are tracked, as on the details screen.
   const [tier, setTier] = useState<Tier | null>(null);
   const needsTier = showTiers && tier === null;
@@ -107,6 +109,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
       protein: typedNutrient(protein),
       carbs: typedNutrient(carbs),
       fat: typedNutrient(fat),
+      ...(/\d/.test(fiber) ? { fiber: typedNutrient(fiber) } : {}),
     },
     // With food types hidden in Settings there's no picker, so an unknown type is stored as 1.
     tier: tier ?? 1,
@@ -123,6 +126,9 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
           t('food.manualFoodEntry.gFat', { fat: each.fat }),
         ]
       : []),
+    showFiber && each.fiber !== undefined
+      ? t('food.manualFoodEntry.gFiber', { fiber: each.fiber })
+      : null,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -242,7 +248,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
 
         {/* Calories are asked for whenever they're tracked, even with counts hidden, so a
             hidden field never saves a zero into the log. */}
-        {tracksCalories || showMacros ? (
+        {tracksNumbers ? (
           <>
             <GroupLabel>
               {batch
@@ -290,6 +296,18 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
                   label={t('food.manualFoodEntry.fat')}
                   value={fat}
                   onChangeText={(v) => setFat(numberChars(v))}
+                  keyboardType='numeric'
+                  placeholder='—'
+                  suffix='g'
+                  suffixAlways
+                />
+              ) : null}
+              {showFiber ? (
+                <FieldRow
+                  key='fiber'
+                  label={t('food.manualFoodEntry.fiber')}
+                  value={fiber}
+                  onChangeText={(v) => setFiber(numberChars(v))}
                   keyboardType='numeric'
                   placeholder='—'
                   suffix='g'

@@ -4,6 +4,7 @@ import { act, renderHook } from '@testing-library/react-native';
 
 import { addDays, dayKey } from '../utils/date';
 import { ViewedDayProvider, useViewedDay } from './ViewedDayContext';
+import { PlanAhead } from '../models/planAhead';
 
 const today = dayKey();
 
@@ -62,9 +63,35 @@ describe('ViewedDayProvider', () => {
     });
   });
 
-  it('ignores a day after today', () => {
+  it('views a day ahead for planning, where nothing but food is written', () => {
     const { result } = setup();
     act(() => result.current.setDay(addDays(today, 2)));
+    expect(result.current).toMatchObject({
+      day: addDays(today, 2),
+      editable: false,
+      planning: true,
+    });
+  });
+
+  it('ignores a day past how far ahead meals can be planned', () => {
+    const { result } = setup();
+    act(() => result.current.setDay(addDays(today, PlanAhead.DAYS)));
+    expect(result.current.day).toBe(addDays(today, PlanAhead.DAYS));
+    act(() => result.current.setDay(addDays(today, PlanAhead.DAYS + 1)));
+    expect(result.current.day).toBe(today);
+  });
+
+  it('keeps a planned day through a short trip away, not a long one', () => {
+    const now = jest.spyOn(Date, 'now').mockReturnValue(0);
+    const { result, appState } = setup();
+    act(() => result.current.setDay(addDays(today, 3)));
+    appState('background');
+    now.mockReturnValue(PlanAhead.KEEP_AWAY_MS - 1);
+    appState('active');
+    expect(result.current.day).toBe(addDays(today, 3));
+    appState('background');
+    now.mockReturnValue(2 * PlanAhead.KEEP_AWAY_MS + 1);
+    appState('active');
     expect(result.current.day).toBe(today);
   });
 

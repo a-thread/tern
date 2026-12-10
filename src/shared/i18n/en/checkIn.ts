@@ -28,6 +28,14 @@ export const checkIn = {
     optional: 'Optional',
     charactersLeft: '{{left}} characters left',
   },
+  digestion: {
+    title: 'Digestion',
+    howDidItGo: 'How did it go?',
+    rating: 'How it went',
+    onlyForYou:
+      "Only you see this. Nothing is scored or rewarded: it's here to look back on next to what you ate.",
+    remove: 'Remove this one',
+  },
   mealCheckIn: {
     yourSnack: 'your snack',
     howWasIt: 'How was it?',

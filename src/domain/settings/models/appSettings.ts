@@ -36,6 +36,10 @@ export type AppSettings = {
   trackCalories: boolean;
   /** Protein, carb and fat targets and amounts. Independent of calories. */
   trackMacros: boolean;
+  /** Fiber in grams, a fourth macro; on by default, shown only while macros are tracked. */
+  trackFiber: boolean;
+  /** A daily fiber floor set by hand, in grams; null follows the calorie target (`fiberMinimumFor`). */
+  fiberMinimum: number | null;
   /** Optional intake bars on the Food page; off by default so it stays out of the way. */
   showIntakeBars: boolean;
   /** Calorie "target zone" for the intake bar; null derives one from calorieTarget. */
@@ -64,6 +68,8 @@ export type AppSettings = {
   waterGoalOz: number;
   /** Optional daily mood and stress check-in; off by default so it stays out of the way. */
   trackMood: boolean;
+  /** Optional digestion log, each one rated 1 to 5; off by default so it stays out of the way. */
+  trackDigestion: boolean;
   /** On by default: it never reminds or asks, so it costs nothing until used. */
   trackNotes: boolean;
   /** Optional check-in after each meal (fullness and how you feel); off by default. */
@@ -112,6 +118,8 @@ export const initialSettings: AppSettings = {
   trackFood: true,
   trackCalories: true,
   trackMacros: true,
+  trackFiber: true,
+  fiberMinimum: null,
   showIntakeBars: true,
   calorieZone: null,
   proteinAsMinimum: true,
@@ -129,6 +137,7 @@ export const initialSettings: AppSettings = {
   trackWater: false,
   waterGoalOz: WaterGoal.DEFAULT_OZ,
   trackMood: false,
+  trackDigestion: false,
   trackNotes: true,
   checkInAfterMeals: false,
   trackMovement: false,

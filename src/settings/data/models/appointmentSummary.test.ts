@@ -53,6 +53,11 @@ const data = (over: Partial<TernExport> = {}): TernExport => ({
   movementEntries: [{ day: '2026-11-07', activity: 'walk', minutes: 30 }],
   dayNotes: [{ day: '2026-11-08', text: 'a private note' }],
   barcodeFoods: [],
+  digestionEntries: [
+    { id: 'a', day: '2026-11-08', rating: 2, logged_at: '2026-11-08T08:00:00' },
+    { id: 'b', day: '2026-11-08', rating: 5, logged_at: '2026-11-08T19:00:00' },
+    { id: 'c', day: '2026-09-01', rating: 1, logged_at: '2026-09-01T08:00:00' },
+  ],
   ...over,
 });
 
@@ -62,6 +67,7 @@ const ALL_ON: SummaryChoices = {
   showCalories: true,
   trackWeight: true,
   trackMood: true,
+  trackDigestion: true,
   trackMovement: true,
   units: Units.Imperial,
 };
@@ -81,6 +87,47 @@ describe('appointmentSummary', () => {
     expect(text).toContain('  Lunch: nothing today');
     expect(text).toContain('  About 400 calories');
     expect(text).not.toContain('Too long ago');
+  });
+
+  it('leaves out planned food that was never marked eaten', () => {
+    const text = appointmentSummary(
+      data({
+        food: [
+          {
+            logged_on: '2026-11-07',
+            meal: 'dinner',
+            name: 'Planned stew',
+            calories: 500,
+            planned: true,
+          },
+        ],
+      }),
+      ALL_ON,
+      SummarySpan.TwoWeeks,
+      TODAY,
+    );
+    expect(text).not.toContain('Planned stew');
+    expect(text).not.toContain('500 calories');
+  });
+
+  it('counts calories for every serving', () => {
+    const text = appointmentSummary(
+      data({
+        food: [
+          {
+            logged_on: '2026-11-08',
+            meal: 'breakfast',
+            name: 'Oatmeal',
+            calories: 300,
+            servings: 2,
+          },
+        ],
+      }),
+      ALL_ON,
+      SummarySpan.TwoWeeks,
+      TODAY,
+    );
+    expect(text).toContain('  About 600 calories');
   });
 
   it('leaves out written notes', () => {
@@ -116,5 +163,29 @@ describe('appointmentSummary', () => {
     expect(text).toContain('  Nov 8: mood 7/10 (good), stress 3/10 (relaxed)');
     expect(text).toContain('  Days with movement logged: 1 of 28');
     expect(text).toContain('  Rest days taken: 1');
+  });
+});
+
+describe('appointmentSummary digestion', () => {
+  it('lists each day in the span with how many and their average, when tracked', () => {
+    const text = appointmentSummary(
+      data(),
+      ALL_ON,
+      SummarySpan.TwoWeeks,
+      TODAY,
+    );
+    expect(text).toContain('DIGESTION');
+    expect(text).toMatch(/2 logged, average 3\.5\/5 \(good\)/);
+    expect(text).not.toMatch(/1 logged/);
+  });
+
+  it('leaves digestion out when it is not tracked', () => {
+    const text = appointmentSummary(
+      data(),
+      { ...ALL_ON, trackDigestion: false },
+      SummarySpan.TwoWeeks,
+      TODAY,
+    );
+    expect(text).not.toContain('DIGESTION');
   });
 });

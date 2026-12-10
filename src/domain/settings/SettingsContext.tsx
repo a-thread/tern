@@ -25,6 +25,7 @@ import { clampMovementGoal } from './models/movementGoal';
 import { Aim } from './models/aim';
 import { JourneyView } from './models/journeyView';
 import { loadOnboarding, Onboarding } from './models/onboarding';
+import { clampFiberMinimum } from './models/fiberMinimum';
 import { t } from '@shared/i18n/i18n';
 
 type SettingsContextValue = {
@@ -96,6 +97,7 @@ export function SettingsProvider({
           medications: mergeMedications(saved?.medications),
           trackWater: flag(saved?.trackWater, defaults.trackWater),
           trackMood: flag(saved?.trackMood, defaults.trackMood),
+          trackDigestion: flag(saved?.trackDigestion, defaults.trackDigestion),
           checkInAfterMeals: flag(
             saved?.checkInAfterMeals,
             defaults.checkInAfterMeals,
@@ -134,6 +136,12 @@ export function SettingsProvider({
               ? saved.trackCalories
               : defaults.trackMacros,
           ),
+          trackFiber: flag(saved?.trackFiber, defaults.trackFiber),
+          fiberMinimum:
+            typeof saved?.fiberMinimum === 'number' &&
+            Number.isFinite(saved.fiberMinimum)
+              ? clampFiberMinimum(saved.fiberMinimum)
+              : null,
           proteinAsMinimum: flag(
             saved?.proteinAsMinimum,
             defaults.proteinAsMinimum,

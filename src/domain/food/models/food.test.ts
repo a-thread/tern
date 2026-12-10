@@ -1,5 +1,6 @@
 import { allMealsLogged, mealTotals, Meals } from './meals';
-import { dayTotals, type FoodEntry, Meal } from './foodEntry';
+import { dayTotals, fiberTotal, type FoodEntry, Meal } from './foodEntry';
+import { fiberAmount, fiberText } from './fiberText';
 import { averageIntake } from '@/trends/models/intake';
 
 function entry(overrides: Partial<FoodEntry>): FoodEntry {
@@ -150,5 +151,30 @@ describe('averageIntake', () => {
     expect(
       averageIntake({ '2026-09-02': [item(500)] }, '2026-09-02')?.calories,
     ).toBe(500);
+  });
+});
+
+describe('fiber', () => {
+  it('totals fiber by servings, and says whether every food had a figure', () => {
+    const known = [
+      entry({ id: 'a', fiber: 4, servings: 2 }),
+      entry({ id: 'b', fiber: 3 }),
+    ];
+    expect(fiberTotal(known)).toEqual({ grams: 11, complete: true });
+    expect(fiberTotal([...known, entry({ id: 'c' })])).toEqual({
+      grams: 11,
+      complete: false,
+    });
+  });
+
+  it('reads as grams, a floor when some foods had no figure, and a dash when none did', () => {
+    expect(fiberText({ grams: 11.4, complete: true })).toBe('11g');
+    expect(fiberText({ grams: 11.4, complete: false })).toBe('11g+');
+    expect(fiberText({ grams: 0, complete: false })).toBe('–');
+    expect(fiberText({ grams: 0.3, complete: false })).toBe('–');
+    expect(fiberText({ grams: 0, complete: true })).toBe('0g');
+    expect(fiberAmount({ grams: 11.4, complete: true })).toBe('11');
+    expect(fiberAmount({ grams: 11.4, complete: false })).toBe('11+');
+    expect(fiberAmount({ grams: 0, complete: false })).toBe('–');
   });
 });

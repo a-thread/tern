@@ -191,6 +191,12 @@ export const settings: Messages<typeof en> = {
     moodStress:
       '  {{shortDate}}: ánimo {{mood}}/{{max}} ({{scoreWord}}), estrés {{stress}}/{{max}} ({{scoreWord2}})',
     noCheckIns: '  Sin registros de ánimo',
+    digestion: 'DIGESTIÓN',
+    digestionDay_one:
+      '  {{shortDate}}: {{count}} registro, promedio {{average}}/5 ({{word}})',
+    digestionDay_other:
+      '  {{shortDate}}: {{count}} registros, promedio {{average}}/5 ({{word}})',
+    noDigestion: '  Sin registros',
   },
   consentSection: {
     healthDataConsentNot:
@@ -321,6 +327,11 @@ export const settings: Messages<typeof en> = {
     afterMeals: 'Después de comer',
     eachMealOnThe:
       'Cada comida en la página Comida recibe un “¿Qué tal estuvo?” cuando tiene algo registrado. Es solo para que tú lo revises después, y nunca afecta los puntos de ruta.',
+    digestion: 'Digestión',
+    trackDigestion: 'Registrar digestión',
+    rateEachOne: 'Registra cada deposición y valora cómo fue, del 1 al 5',
+    digestionNote:
+      'Aparece en la página de Comida y en Tendencias, junto a tu fibra. No da waypoints, y al desactivarla se conserva lo registrado.',
   },
   foodDisplay: {
     greekYogurtWithBerries: 'Yogur griego con frutos rojos',
@@ -643,6 +654,19 @@ export const settings: Messages<typeof en> = {
     intakeBars: 'Barras de consumo',
     proteinAsAMinimum: 'Proteína como mínimo',
     somethingToReachNot: 'Algo que alcanzar, no un límite',
+    fiber: 'Fibra',
+    includeFiber: 'Incluir fibra',
+    gramsTowardAMinimum: 'Gramos al día hacia un mínimo, nunca un límite',
+    dailyMinimum: 'Mínimo diario',
+    grams: '{{grams}} g',
+    lowerTheMinimum: 'Bajar el mínimo de fibra',
+    raiseTheMinimum: 'Subir el mínimo de fibra',
+    followMyCalorieTarget: 'Seguir mi meta de calorías',
+    fromYourCalorieTarget:
+      'Según tu meta de calorías: {{grams}} g de fibra por cada {{calories}} calorías. Si lo cambias, se queda donde lo pongas.',
+    useTheGuideline: 'Usar la recomendación habitual',
+    fromTheGuideline:
+      'La recomendación habitual, {{grams}} g de fibra por cada {{calories}} calorías, en un día de {{target}} calorías. Si lo cambias, se queda donde lo pongas.',
   },
   targets: {
     calories: 'Calorías',

@@ -41,14 +41,24 @@ export const shared: Messages<typeof en> = {
       'La proteína es un mínimo al que llegar, así que su barra tiene una marca en tu meta y sigue llenándose después. Los carbohidratos y la grasa son guías que puedes ir llenando.',
     proteinCarbsAndFat:
       'La proteína, los carbohidratos y la grasa son guías que puedes ir llenando.',
-    thePercentagesAreYour:
-      'Los porcentajes son tu distribución: la parte de la energía de tus metas que aporta cada macro. Cambia la distribución, o elige una predefinida, en Ajustes y luego Metas de calorías y macros.',
+    manyFoodsDontListFiber:
+      'Muchos alimentos no indican la fibra, así que un + en tu total significa que puede haber más.',
+    yourSplit:
+      'Tu distribución es {{protein}}% proteína, {{carbs}}% carbohidratos y {{fat}}% grasa: la parte de la energía de tus metas que aporta cada uno.',
+    fiberFromCalories:
+      'La fibra también es un mínimo: {{grams}} g, según tu meta de calorías.',
+    fiberFromGuideline:
+      'La fibra también es un mínimo: {{grams}} g, según la recomendación habitual.',
+    fiberByHand: 'La fibra también es un mínimo: {{grams}} g, que elegiste tú.',
+    changeYourTargets: 'Cambiar tus metas',
   },
   intakeBars: {
     protein: 'Proteína',
     carbs: 'Carbohidratos',
     fat: 'Grasa',
+    fiber: 'Fibra',
     sNutrition: 'Nutrición · {{dayWord}}',
+    sPlan: 'Plan · {{dayWord}}',
     calories: 'Calorías',
     aboutYourTargetZone: 'Sobre tu zona objetivo',
     targetZone: 'Zona objetivo',
@@ -61,9 +71,9 @@ export const shared: Messages<typeof en> = {
     cal2: '{{calories}} cal · {{percent}}%',
     macros: 'Macros',
     aboutYourMacroTargets: 'Sobre tus metas de macros',
-    min: ' (mín.)',
     theBarsShowEach:
       'Cada barra es la parte de un grupo en la comida del día, según la energía (o las porciones). No hay meta. Los niveles vienen de Open Food Facts, y puedes cambiar el de cualquier alimento.',
+    ofGrams: ' de {{target}} g',
   },
   loadingBird: {
     loading: 'Cargando',

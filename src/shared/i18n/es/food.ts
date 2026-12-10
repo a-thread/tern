@@ -16,6 +16,11 @@ export const food: Messages<typeof en> = {
   itemRow: {
     add: 'Agregar {{name}}',
   },
+  digestion: {
+    digestion: 'Digestión',
+    ratedAt: '{{time}} · {{rating}} de 5',
+    logOne: 'Registrar una',
+  },
   mealCheckInRow: {
     howItWent: 'Cómo te fue',
     howWasIt: '¿Qué tal estuvo?',
@@ -79,6 +84,9 @@ export const food: Messages<typeof en> = {
     saveChanges: 'Guardar cambios',
     removeFromLog: 'Quitar del registro',
   },
+  waterButton: {
+    label: 'Agua: {{volume}} de {{goal}}. Abre el agua',
+  },
   food: {
     removed: 'Se quitó {{name}}',
     food: 'Comida',
@@ -94,6 +102,15 @@ export const food: Messages<typeof en> = {
       'Datos nutricionales de USDA FoodData Central y Open Food Facts.',
     custom: ' · personalizado',
     addFood: 'Agregar alimento',
+    planningNote:
+      'Planificando. La comida planificada no cuenta hasta que la marques como comida ese día.',
+    planned: 'Planificado · ',
+    ateThis: 'Lo comí',
+    ateAll: 'Me lo comí todo',
+    markAllAte: 'Marcar todo lo planeado de {{name}} como comido',
+    markAte: 'Marcar {{name}} como comido',
+    copyToAnotherDay: 'Copiar a otro día',
+    copyThisDay: 'Copiar la comida de este día',
     saveAsMeal: 'Guardar como comida',
     countsAsLogged: 'Cuenta como registro',
   },
@@ -152,6 +169,7 @@ export const food: Messages<typeof en> = {
     protein: 'proteína',
     carbs: 'carbohidratos',
     fat: 'grasa',
+    fiber: 'fibra',
     portion: 'Porción',
     findingServingSizes: 'Buscando tamaños de porción…',
     servingSize: 'Tamaño de porción',
@@ -172,6 +190,7 @@ export const food: Messages<typeof en> = {
     gProtein: '{{protein}} g de proteína',
     gCarbs: '{{carbs}} g de carbohidratos',
     gFat: '{{fat}} g de grasa',
+    gFiber: '{{fiber}} g de fibra',
     newFood: 'Nuevo alimento',
     homemadeOrMissingFrom:
       '¿Es casero o no está en la base de datos? Agrega lo que sepas. Puedes dejar los números en blanco y registrarlo igual.',
@@ -196,6 +215,7 @@ export const food: Messages<typeof en> = {
     protein: 'Proteína',
     carbs: 'Carbohidratos',
     fat: 'Grasa',
+    fiber: 'Fibra',
     oneServing: 'Una porción: {{eachLine}}',
     recipe: 'Receta',
     saveAsARecipe: 'Guardar como receta',
@@ -241,6 +261,8 @@ export const food: Messages<typeof en> = {
     protein: 'proteína',
     carbs: 'carbohidratos',
     fat: 'grasa',
+    fiber: 'fibra',
+    grams: '{{grams}} g',
     inTapAFood:
       'En {{label}} · toca un alimento para cambiarlo, desliza para quitarlo',
     in: 'En {{label}}',
@@ -349,6 +371,26 @@ export const food: Messages<typeof en> = {
     swipeAFoodLeft: 'Desliza un alimento a la izquierda para quitarlo.',
     tapItToEdit:
       'Tócalo para editar la cantidad, la comida a la que pertenece o el tipo de alimento, si sigues los niveles de procesamiento NOVA.',
+  },
+  copyFood: {
+    whatMeal: 'Copiar {{meal}}',
+    whatDay: 'Copiar la comida del {{day}}',
+    hint: 'Se añade como plan a cada día que elijas.',
+    copied: 'Copiado al {{day}}',
+    show: 'Ver',
+    copiedDays_one: 'Copiado a {{days}} día',
+    copiedDays_other: 'Copiado a {{days}} días',
+    pickADay: 'Elige un día para copiar',
+    copyTo: 'Copiar al {{day}}',
+    copyMealTo: 'Copiar {{meal}} al {{day}}',
+    copyToDays_one: 'Copiar a {{days}} día',
+    copyToDays_other: 'Copiar a {{days}} días',
+    copyMealToDays_one: 'Copiar {{meal}} a {{days}} día',
+    copyMealToDays_other: 'Copiar {{meal}} a {{days}} días',
+    into: 'En',
+    copyMealIntoOn: 'Copiar {{meal}} a {{toMeal}} el {{day}}',
+    copyMealIntoOnDays_one: 'Copiar {{meal}} a {{toMeal}} en {{days}} día',
+    copyMealIntoOnDays_other: 'Copiar {{meal}} a {{toMeal}} en {{days}} días',
   },
   saveMeal: {
     updated: 'Se actualizó “{{name}}”',

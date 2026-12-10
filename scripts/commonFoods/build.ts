@@ -95,6 +95,7 @@ export function bulkToCandidate(f: BulkFood | null, kind: BulkKind): Candidate |
       protein: r.protein,
       carbs: r.carbs,
       fat: r.fat,
+      ...(r.fiber !== undefined ? { fiber: r.fiber } : {}),
       ...(portions.length ? { portions } : {}),
       rank: 0,
       tier: suggestTier(name, detail, category),

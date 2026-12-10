@@ -53,10 +53,14 @@ export type RootStackParamList = {
   DayNote: undefined;
   /** How a meal sat, on the viewed day. */
   MealCheckIn: { meal: Meal };
+  /** Logs digestion on the viewed day, or changes entry `id`. */
+  DigestionCheckIn: { id?: string } | undefined;
   /** The movement logging flow; `day` is today unless logging for yesterday. */
   LogMovement: { day?: string } | undefined;
   EditFood: { entryId: string };
   SaveMeal: { meal: Meal };
+  /** Copies the viewed day's food, or one meal of it, to another day's plan. */
+  CopyFood: { meal?: Meal } | undefined;
   Settings: NavigatorScreenParams<SettingsStackParamList> | undefined;
   /** The waypoints card, from the chip on Today. */
   Waypoints: { streak: number };

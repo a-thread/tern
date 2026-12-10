@@ -15,6 +15,9 @@ export function useFoodDisplay() {
     tracksCalories: settings.trackFood && settings.trackCalories,
     /** Protein, carbs and fat; tracked on their own switch, apart from calories. */
     showMacros: settings.trackFood && settings.trackMacros,
+    /** Fiber grams, a fourth macro: only while macros are tracked. */
+    showFiber:
+      settings.trackFood && settings.trackMacros && settings.trackFiber,
     /** Calories or macros are tracked, so there are nutrient totals and targets. */
     tracksNutrients,
     /** Nutrients, or processing levels alone (which need no targets). */

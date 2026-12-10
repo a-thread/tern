@@ -6,7 +6,7 @@ import { additionsSince } from '../models/sessionAdditions';
 
 /** Add food stays open, so this confirms what went in and turns Cancel into Done. */
 export function useSessionAdditions(): FoodEntry[] {
-  const { foodLog } = useFood();
+  const { workingLog: foodLog } = useFood();
   const [baseline] = useState(() => new Set(foodLog.map((f) => f.id)));
   return useMemo(() => additionsSince(baseline, foodLog), [baseline, foodLog]);
 }

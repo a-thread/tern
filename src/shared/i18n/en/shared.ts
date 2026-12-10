@@ -37,14 +37,24 @@ export const shared = {
     proteinIsAMinimum:
       'Protein is a minimum to reach, so its bar has a mark at your target and keeps filling past it. Carbs and fat are guides to fill toward.',
     proteinCarbsAndFat: 'Protein, carbs and fat are all guides to fill toward.',
-    thePercentagesAreYour:
-      "The percentages are your split: each macro's share of the energy in your targets. Change the split, or pick a preset, under Settings, then Calorie & macro targets.",
+    manyFoodsDontListFiber:
+      "Many foods don't list fiber, so a + on your total means there may be more.",
+    yourSplit:
+      "Your split is {{protein}}% protein, {{carbs}}% carbs and {{fat}}% fat: each one's share of the energy in your targets.",
+    fiberFromCalories:
+      'Fiber is a minimum too: {{grams}} g, set from your calorie target.',
+    fiberFromGuideline:
+      'Fiber is a minimum too: {{grams}} g, from the usual guideline.',
+    fiberByHand: 'Fiber is a minimum too: {{grams}} g, which you set.',
+    changeYourTargets: 'Change your targets',
   },
   intakeBars: {
     protein: 'Protein',
     carbs: 'Carbs',
     fat: 'Fat',
+    fiber: 'Fiber',
     sNutrition: "{{dayWord}}'s Nutrition",
+    sPlan: "{{dayWord}}'s plan",
     calories: 'Calories',
     aboutYourTargetZone: 'About your target zone',
     targetZone: 'Target zone',
@@ -57,9 +67,9 @@ export const shared = {
     cal2: '{{calories}} cal · {{percent}}%',
     macros: 'Macros',
     aboutYourMacroTargets: 'About your macro targets',
-    min: ' (min)',
     theBarsShowEach:
       "Each bar is a group's share of the day's food, by energy (or servings). There's no target. Levels come from Open Food Facts, and you can change one on any food.",
+    ofGrams: ' of {{target}} g',
   },
   loadingBird: {
     loading: 'Loading',

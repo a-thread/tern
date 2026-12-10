@@ -5,6 +5,7 @@ import {
   type Measure,
 } from '@/domain/food/models/measure';
 import {
+  fiberField,
   parseGrams,
   scaleForGrams,
   type Macros,
@@ -41,6 +42,9 @@ export function perServing(h: Pick<Homemade, 'makes' | 'totals'>): Macros {
     protein: share(h.totals.protein),
     carbs: share(h.totals.carbs),
     fat: share(h.totals.fat),
+    ...fiberField(
+      h.totals.fiber === undefined ? undefined : share(h.totals.fiber),
+    ),
   };
 }
 

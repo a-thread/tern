@@ -1,5 +1,6 @@
 import type { FoodEntry } from '@/domain/food/models/foodEntry';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
+import { fiberField } from '@/domain/food/models/servings';
 
 const key = (name: string, brand?: string) =>
   `${name.trim().toLowerCase()}|${(brand ?? '').trim().toLowerCase()}`;
@@ -16,6 +17,7 @@ export function loggedAsResult(
     | 'protein'
     | 'carbs'
     | 'fat'
+    | 'fiber'
     | 'tier'
     | 'measure'
   >,
@@ -43,6 +45,7 @@ export function loggedAsResult(
     protein: e.protein,
     carbs: e.carbs,
     fat: e.fat,
+    ...fiberField(e.fiber),
     tier: e.tier,
     ...(e.servings !== 1 ? { servings: e.servings } : {}),
   };

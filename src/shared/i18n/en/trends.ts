@@ -132,6 +132,15 @@ export const trends = {
     point: { mood: 'mood {{score}}', stress: 'stress {{score}}' },
   },
 
+  digestion: {
+    title: 'Digestion',
+    none: 'Nothing logged in this range yet.',
+    figure: '{{rating}} · {{word}}',
+    average_one: '{{count}} logged {{range}} · average out of 5',
+    average_other: '{{count}} logged {{range}} · average out of 5',
+    point: 'rated {{rating}}',
+    fiberADay: 'fiber a day · last {{days}} days',
+  },
   notes: {
     title: 'Notes',
     days_one: '{{count}} day',
