@@ -10,6 +10,7 @@ import {
   ratingWord,
 } from '@/domain/digestion/models/digestionEntry';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
+import { digestionIcon } from '@shared/models/digestionIcons';
 import { t } from '@shared/i18n/i18n';
 
 /** The viewed day's digestion under the meals, while it's tracked. Read-only days show only what was logged. */
@@ -35,7 +36,11 @@ export function DigestionSection() {
             })}
             icon={
               <IconBadge bg={colors.driftwoodTint}>
-                <Icon name='stomach' size={16} color={colors.driftwood} />
+                <Icon
+                  name={digestionIcon(e.rating)}
+                  size={16}
+                  color={colors.driftwood}
+                />
               </IconBadge>
             }
             chevron={editable}

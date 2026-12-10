@@ -12,6 +12,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { useDigestion } from '@/domain/digestion/DigestionContext';
 import { DigestionScale } from '@/domain/digestion/models/digestionEntry';
 import { ScoreChoice } from '../components/ScoreChoice/ScoreChoice';
+import { DigestionIcons } from '@shared/models/digestionIcons';
 import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'DigestionCheckIn'>;
@@ -65,6 +66,7 @@ export default function DigestionCheckInScreen({ navigation, route }: Props) {
         <GroupLabel>{t('checkIn.digestion.rating')}</GroupLabel>
         <ScoreChoice
           words={DigestionScale.WORDS}
+          icons={DigestionIcons.BY_RATING}
           label={t('checkIn.digestion.rating')}
           value={rating}
           onChange={setRating}
