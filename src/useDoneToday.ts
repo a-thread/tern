@@ -1,23 +1,18 @@
 import { useRef } from 'react';
 
-import { useDayKey } from '@shared/hooks/useDayKey';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useActivity } from './domain/activity/ActivityContext';
 import { useFood } from './domain/food/FoodContext';
-import { allMealsLogged, mealDone } from './domain/food/models/meals';
-import { Meal } from './domain/food/models/foodEntry';
 import { useMedication } from './domain/medication/MedicationContext';
 import { useMood } from './domain/mood/MoodContext';
 import { type DoneToday } from './domain/settings/models/reminderPlan';
 import { useWater } from './domain/water/WaterContext';
 import { useWeight } from './domain/weight/WeightContext';
-import { isLoggedOn } from './domain/weight/models/weightEntry';
+import { useTodayItems } from './today/hooks/useTodayItems';
+import { remindersDone } from './today/models/remindersDone';
 
-/** Tracks today's completed goals and whether their data is loaded.
- * Viewed-day domains retain today's values while showing a past day.
- */
+/** Today's completed goals, from the same items Today shows, and whether their data is loaded. */
 export function useDoneToday(): { done: DoneToday; ready: boolean } {
-  const today = useDayKey();
   const { isToday } = useViewedDay();
   const activity = useActivity();
   const food = useFood();
@@ -25,7 +20,9 @@ export function useDoneToday(): { done: DoneToday; ready: boolean } {
   const water = useWater();
   const mood = useMood();
   const meds = useMedication();
+  const fromItems = remindersDone(useTodayItems());
 
+  // Food, water and mood follow the viewed day, so while a past day shows, today's last values stand.
   const viewed = useRef({
     meals: false,
     lunch: false,
@@ -34,26 +31,15 @@ export function useDoneToday(): { done: DoneToday; ready: boolean } {
     mood: false,
   });
   if (isToday) {
-    const todaysFood = food.loadedDay === today;
-    // Logged, or marked as skipped: either way there's nothing to remind about.
-    const doneToday = (meal: Meal) =>
-      todaysFood && mealDone(meal, food.foodLog, food.skippedMeals);
-    viewed.current = {
-      meals: todaysFood && allMealsLogged(food.foodLog, food.skippedMeals),
-      lunch: doneToday(Meal.Lunch),
-      dinner: doneToday(Meal.Dinner),
-      water: water.enabled && water.reached,
-      mood: mood.enabled && mood.onDay !== undefined,
-    };
+    const { meals, lunch, dinner, water: drank, mood: checkedIn } = fromItems;
+    viewed.current = { meals, lunch, dinner, water: drank, mood: checkedIn };
   }
 
   const done: DoneToday = {
     rest: activity.todayIsRest,
     ...viewed.current,
-    weighIn:
-      weight.weightEntries.some((e) => isLoggedOn(e.loggedAt, today)) ||
-      weight.isWeighInSkipped(today),
-    medications: [...meds.takenToday].sort(),
+    weighIn: fromItems.weighIn,
+    medications: fromItems.medications,
   };
   const ready =
     activity.ready &&

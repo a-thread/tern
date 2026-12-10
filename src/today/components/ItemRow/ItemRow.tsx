@@ -1,0 +1,36 @@
+import React from 'react';
+
+import { useTheme } from '@shared/theme/useTheme';
+import { Icon, IconBadge, Row } from '@shared/components/ui';
+import { useRootNavigation } from '@/navigation/useAppNavigation';
+import { useOpenWaterSheet } from '../../hooks/useOpenWaterSheet';
+import type { DoneRow, RowIcon, TodoRow } from '../../models/todayItem';
+import { DoneBadge } from './components/DoneBadge';
+
+/** One Today row from a tracker's item; a done row without an icon gets the tick. */
+export function ItemRow({ row }: { row: TodoRow | DoneRow }) {
+  const navigation = useRootNavigation();
+  const openWaterSheet = useOpenWaterSheet();
+  const { onPress } = row;
+  return (
+    <Row
+      title={row.title}
+      sub={row.sub}
+      icon={row.icon ? <ItemIcon icon={row.icon} /> : <DoneBadge />}
+      right={row.right}
+      chevron={row.chevron}
+      onPress={
+        onPress ? () => onPress({ navigation, openWaterSheet }) : undefined
+      }
+    />
+  );
+}
+
+function ItemIcon({ icon }: { icon: RowIcon }) {
+  const { colors } = useTheme();
+  return (
+    <IconBadge bg={colors[icon.bg]}>
+      <Icon name={icon.name} size={16} color={colors[icon.color]} />
+    </IconBadge>
+  );
+}

@@ -9,7 +9,7 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { dayKey } from '@shared/utils/date';
 import { Frequency } from '@shared/models/frequency';
-import { useDayItems } from './useDayItems';
+import { useWeightItems } from './useWeightItems';
 
 jest.mock('../../RemindersSync', () => ({ RemindersSync: () => null }));
 
@@ -30,7 +30,7 @@ async function setup() {
   );
   const hook = renderHook(
     () => ({
-      items: useDayItems(),
+      items: useWeightItems(),
       weight: useWeight(),
       settings: useSettings(),
     }),
@@ -46,33 +46,33 @@ async function setup() {
   return hook;
 }
 
-const hasWeightRow = (items: ReturnType<typeof useDayItems>) =>
-  items.openItems.some((i) => i.kind === 'weight');
+type Items = ReturnType<typeof useWeightItems>;
+const hasWeightRow = (items: Items) => items.some((i) => i.todo);
+const doneTitle = (items: Items) => items.find((i) => i.done)?.done?.title;
 
 describe('skipping the weigh-in', () => {
   it('moves it from Left to do to Today so far, and Undo puts it back', async () => {
     const { result } = await setup();
     expect(hasWeightRow(result.current.items)).toBe(true);
-    expect(result.current.items.weighInSkipped).toBe(false);
+    expect(doneTitle(result.current.items)).toBeUndefined();
 
     await act(async () => result.current.weight.setWeighInSkipped(today, true));
 
     expect(hasWeightRow(result.current.items)).toBe(false);
-    expect(result.current.items.weighInSkipped).toBe(true);
-    expect(result.current.items.anythingDone).toBe(true);
+    expect(doneTitle(result.current.items)).toBe('Skipped weigh-in');
 
     await act(async () =>
       result.current.weight.setWeighInSkipped(today, false),
     );
 
     expect(hasWeightRow(result.current.items)).toBe(true);
-    expect(result.current.items.weighInSkipped).toBe(false);
+    expect(doneTitle(result.current.items)).toBeUndefined();
   });
 
   it('does not count as having weighed in', async () => {
     const { result } = await setup();
     await act(async () => result.current.weight.setWeighInSkipped(today, true));
-    expect(result.current.items.summary.weighedIn).toBeNull();
+    expect(doneTitle(result.current.items)).not.toBe('Weighed in');
   });
 });
 
@@ -80,13 +80,13 @@ describe('with weight tracking off', () => {
   it('leaves a weigh-in logged today out of the day lists', async () => {
     const { result } = await setup();
     await act(async () => result.current.weight.addWeightEntry(160));
-    expect(result.current.items.summary.weighedIn).not.toBeNull();
+    expect(doneTitle(result.current.items)).toBe('Weighed in');
 
     await act(async () =>
       result.current.settings.updateSettings({ trackWeight: false }),
     );
 
-    expect(result.current.items.summary.weighedIn).toBeNull();
+    expect(doneTitle(result.current.items)).not.toBe('Weighed in');
     expect(hasWeightRow(result.current.items)).toBe(false);
   });
 });
