@@ -41,18 +41,16 @@ export const shared: Messages<typeof en> = {
       'A proteína é um mínimo a alcançar: a barra tem uma marca na sua meta e continua enchendo depois dela. Carboidratos e gordura são guias para ir enchendo.',
     proteinCarbsAndFat:
       'Proteína, carboidratos e gordura são guias para ir enchendo.',
-    thePercentagesAreYour:
-      'As porcentagens são a sua divisão: quanto da energia das suas metas vem de cada macro. Para mudar a divisão ou escolher uma pronta, vá em Ajustes › Metas de calorias e macros.',
-    aboutFiber: 'Sobre a fibra',
-    changeTheMinimum: 'Mudar o mínimo',
     manyFoodsDontListFiber:
       'Muitos alimentos não informam a fibra, então um + no seu total quer dizer que pode haver mais.',
+    yourSplit:
+      'Sua distribuição é {{protein}}% proteína, {{carbs}}% carboidratos e {{fat}}% gordura: a parte da energia das suas metas que vem de cada um.',
     fiberFromCalories:
-      'O % é quanto do seu mínimo de {{grams}} g você já alcançou. Ele segue sua meta de calorias.',
+      'A fibra também é um mínimo: {{grams}} g, pela sua meta de calorias.',
     fiberFromGuideline:
-      'O % é quanto do seu mínimo de {{grams}} g você já alcançou, pela recomendação usual.',
-    fiberByHand:
-      'O % é quanto do seu mínimo de {{grams}} g você já alcançou. Foi você que definiu.',
+      'A fibra também é um mínimo: {{grams}} g, pela recomendação usual.',
+    fiberByHand: 'A fibra também é um mínimo: {{grams}} g, que você definiu.',
+    changeYourTargets: 'Mudar suas metas',
   },
   intakeBars: {
     protein: 'Proteína',
@@ -73,10 +71,9 @@ export const shared: Messages<typeof en> = {
     cal2: '{{calories}} kcal · {{percent}}%',
     macros: 'Macros',
     aboutYourMacroTargets: 'Sobre suas metas de macros',
-    min: ' (mín.)',
     theBarsShowEach:
       'Cada barra é a parte de um grupo na comida do dia, pela energia (ou pelas porções). Não há meta. Os níveis vêm do Open Food Facts, e dá para mudar o de qualquer alimento.',
-    aboutFiber: 'Sobre a fibra',
+    ofGrams: ' de {{target}} g',
   },
   loadingBird: {
     loading: 'Carregando',

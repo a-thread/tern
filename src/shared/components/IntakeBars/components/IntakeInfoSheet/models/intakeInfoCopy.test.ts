@@ -22,31 +22,35 @@ describe('intakeInfoCopy', () => {
     expect(copy.points.join(' ')).not.toMatch(/calorie target/);
   });
 
-  it('keeps fiber out of the macros note: it has its own', () => {
+  it('carries the split, which the card no longer shows', () => {
     const copy = intakeInfoCopy(IntakeInfoKind.Macros, {
       proteinAsMinimum: true,
-      fiber: { minimum: 22, source: FiberMinimumSource.ByHand },
+      split: { protein: 23, carbs: 50, fat: 27 },
     });
-    expect(copy.points.join(' ')).not.toMatch(/Fiber/);
+    expect(copy.points.join(' ')).toMatch(
+      /Your split is 23% protein, 50% carbs and 27% fat/,
+    );
+    expect(copy.action).toBe('Change your targets');
   });
 
-  it('says in two lines why fiber may be missing and where the minimum comes from', () => {
+  it('explains fiber only while it is shown, by where its minimum comes from', () => {
     const fiber = (source: FiberMinimumSource) =>
-      intakeInfoCopy(IntakeInfoKind.Fiber, {
+      intakeInfoCopy(IntakeInfoKind.Macros, {
         proteinAsMinimum: true,
         fiber: { minimum: 22, source },
-      });
-    const copy = fiber(FiberMinimumSource.CalorieTarget);
-    expect(copy.lead).toMatch(/Many foods don't list fiber/);
-    expect(copy.points).toEqual([
-      "The % is how much of your 22 g minimum you've reached. It follows your calorie target.",
-    ]);
-    expect(copy.action).toBe('Change the minimum');
-    expect(fiber(FiberMinimumSource.Guideline).points[0]).not.toMatch(
-      /calorie target/,
+      }).points.join(' ');
+    expect(
+      intakeInfoCopy(IntakeInfoKind.Macros, {
+        proteinAsMinimum: true,
+      }).points.join(' '),
+    ).not.toMatch(/Fiber/);
+    expect(fiber(FiberMinimumSource.CalorieTarget)).toMatch(
+      /Fiber is a minimum too: 22 g, set from your calorie target/,
     );
-    expect(fiber(FiberMinimumSource.ByHand).points[0]).toMatch(
-      /You set it yourself/,
+    expect(fiber(FiberMinimumSource.CalorieTarget)).toMatch(
+      /Many foods don't list fiber/,
     );
+    expect(fiber(FiberMinimumSource.Guideline)).not.toMatch(/calorie target/);
+    expect(fiber(FiberMinimumSource.ByHand)).toMatch(/which you set/);
   });
 });

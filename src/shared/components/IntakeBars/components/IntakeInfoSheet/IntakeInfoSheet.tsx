@@ -7,6 +7,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import {
   type FiberInfo,
   IntakeInfoKind,
+  type MacroSplit,
   intakeInfoCopy,
 } from './models/intakeInfoCopy';
 import { t } from '@shared/i18n/i18n';
@@ -18,11 +19,14 @@ export function IntakeInfoSheet({
   onClose,
   onAction,
   proteinAsMinimum,
+  split = null,
   fiber = null,
 }: {
   kind: IntakeInfoKind;
   /** Protein set as a minimum to reach (Settings), which the macros copy explains. */
   proteinAsMinimum: boolean;
+  /** The macro split, which the card no longer shows. */
+  split?: MacroSplit | null;
   /** Fiber's minimum and its source, while fiber is shown. */
   fiber?: FiberInfo | null;
   visible: boolean;
@@ -31,7 +35,7 @@ export function IntakeInfoSheet({
   onAction?: () => void;
 }) {
   const s = useStyles();
-  const copy = intakeInfoCopy(kind, { proteinAsMinimum, fiber });
+  const copy = intakeInfoCopy(kind, { proteinAsMinimum, split, fiber });
   return (
     <BottomSheet visible={visible} onClose={onClose}>
       <View>

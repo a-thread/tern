@@ -5,7 +5,6 @@ import { FiberMinimumSource } from '@/domain/settings/models/fiberMinimum';
 export enum IntakeInfoKind {
   Calories = 'calories',
   Macros = 'macros',
-  Fiber = 'fiber',
 }
 
 export type IntakeInfoCopy = {
@@ -14,6 +13,9 @@ export type IntakeInfoCopy = {
   points: string[];
   action?: string;
 };
+
+/** The macro split in whole percents, as the card's targets were set. */
+export type MacroSplit = { protein: number; carbs: number; fat: number };
 
 /** Fiber's minimum and where it comes from, while fiber is shown. */
 export type FiberInfo = { minimum: number; source: FiberMinimumSource };
@@ -30,13 +32,18 @@ function fiberPoint({ minimum, source }: FiberInfo) {
   }
 }
 
-/** The macros copy follows whether protein is a minimum or a guide; fiber's explains its minimum and missing figures. */
+/** The card shows only names and amounts, so the macros note carries the rest: minimums, the split, and fiber. */
 export function intakeInfoCopy(
   kind: IntakeInfoKind,
   {
     proteinAsMinimum,
+    split = null,
     fiber = null,
-  }: { proteinAsMinimum: boolean; fiber?: FiberInfo | null },
+  }: {
+    proteinAsMinimum: boolean;
+    split?: MacroSplit | null;
+    fiber?: FiberInfo | null;
+  },
 ): IntakeInfoCopy {
   if (kind === IntakeInfoKind.Calories)
     return {
@@ -48,13 +55,6 @@ export function intakeInfoCopy(
       ],
       action: t('shared.intakeInfoCopy.changeTheZone'),
     };
-  if (kind === IntakeInfoKind.Fiber)
-    return {
-      title: t('shared.intakeInfoCopy.aboutFiber'),
-      lead: t('shared.intakeInfoCopy.manyFoodsDontListFiber'),
-      points: fiber ? [fiberPoint(fiber)] : [],
-      action: t('shared.intakeInfoCopy.changeTheMinimum'),
-    };
   return {
     title: t('shared.intakeInfoCopy.aboutYourMacroTargets'),
     lead: t('shared.intakeInfoCopy.targetsAreAReference'),
@@ -62,7 +62,19 @@ export function intakeInfoCopy(
       proteinAsMinimum
         ? t('shared.intakeInfoCopy.proteinIsAMinimum')
         : t('shared.intakeInfoCopy.proteinCarbsAndFat'),
-      t('shared.intakeInfoCopy.thePercentagesAreYour'),
+      ...(split
+        ? [
+            t('shared.intakeInfoCopy.yourSplit', {
+              protein: formatNumber(split.protein),
+              carbs: formatNumber(split.carbs),
+              fat: formatNumber(split.fat),
+            }),
+          ]
+        : []),
+      ...(fiber
+        ? [fiberPoint(fiber), t('shared.intakeInfoCopy.manyFoodsDontListFiber')]
+        : []),
     ],
+    action: t('shared.intakeInfoCopy.changeYourTargets'),
   };
 }

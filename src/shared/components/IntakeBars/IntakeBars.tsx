@@ -16,7 +16,6 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import {
   macroFill,
-  MINIMUM_MARK,
   minimumFill,
   resolveZone,
   zoneScale,
@@ -32,6 +31,7 @@ import { IntakeInfoKind } from './components/IntakeInfoSheet/models/intakeInfoCo
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { IntakePage } from './models/intakePage';
 import { FiberRow } from './components/FiberRow/FiberRow';
+import { MacroRow } from './components/MacroRow/MacroRow';
 import {
   fiberMinimumFor,
   fiberMinimumSource,
@@ -227,45 +227,22 @@ export function IntakeBars() {
                     const minimum =
                       key === 'protein' && settings.proteinAsMinimum;
                     return (
-                      <View key={key} style={{ marginTop: space.sm }}>
-                        <View style={s.macroTop}>
-                          <Text style={s.macroLabel}>
-                            {label}
-                            {minimum ? t('shared.intakeBars.min') : ''}
-                            <Text style={s.pct}>{`  ${splitPct[key]}%`}</Text>
-                          </Text>
-                          <Text style={s.macroSub}>
-                            {Math.round(totals[key])} / {target} g
-                          </Text>
-                        </View>
-                        <View>
-                          <ProgressBar
-                            value={
-                              minimum
-                                ? minimumFill(totals[key], target)
-                                : macroFill(totals[key], target)
-                            }
-                            color={colors[color]}
-                            height={5}
-                          />
-                          {minimum ? (
-                            <View
-                              style={[
-                                s.mark,
-                                { left: `${MINIMUM_MARK * 100}%` },
-                              ]}
-                            />
-                          ) : null}
-                        </View>
-                      </View>
+                      <MacroRow
+                        key={key}
+                        label={label}
+                        amount={formatNumber(Math.round(totals[key]))}
+                        target={target}
+                        fill={
+                          minimum
+                            ? minimumFill(totals[key], target)
+                            : macroFill(totals[key], target)
+                        }
+                        color={colors[color]}
+                        minimum={minimum}
+                      />
                     );
                   })}
-                  {showFiber ? (
-                    <FiberRow
-                      entries={entries}
-                      onInfo={() => setInfo(IntakeInfoKind.Fiber)}
-                    />
-                  ) : null}
+                  {showFiber ? <FiberRow entries={entries} /> : null}
                 </View>
               )}
             </View>
@@ -288,6 +265,7 @@ export function IntakeBars() {
         <IntakeInfoSheet
           kind={info ?? IntakeInfoKind.Calories}
           proteinAsMinimum={settings.proteinAsMinimum}
+          split={splitPct}
           fiber={
             showFiber
               ? {
@@ -318,15 +296,6 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
     title: { fontFamily: font.semibold, fontSize: 13.5, color: colors.ink },
     status: { ...typography.caption, marginTop: 6 },
-    pct: { fontFamily: font.body, fontSize: 11.5, color: colors.ink3 },
-    mark: {
-      position: 'absolute',
-      top: -3,
-      width: 2,
-      height: 11,
-      borderRadius: 1,
-      backgroundColor: colors.ink2,
-    },
     titleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     track: {
       height: 8,
