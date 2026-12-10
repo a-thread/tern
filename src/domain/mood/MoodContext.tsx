@@ -14,7 +14,7 @@ import { WaypointSource } from '../waypoints/models/waypoint';
 import { t } from '@shared/i18n/i18n';
 
 /** How far back the context keeps check-ins: enough for the longest Trends range. */
-export const HISTORY_DAYS = 180;
+const HISTORY_DAYS = 180;
 
 type MoodContextValue = {
   /** False until check-ins have loaded once. */

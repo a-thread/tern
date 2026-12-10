@@ -34,7 +34,7 @@ import { useMovement } from '../movement/MovementContext';
 import { t } from '@shared/i18n/i18n';
 
 /** How much history is read: enough for the 6-month views. */
-export const HISTORY_DAYS = 180;
+const HISTORY_DAYS = 180;
 const REFRESH_MS = 5 * 60 * 1000;
 const REST_FAILURE = {
   log: 'Could not save rest day',

@@ -16,7 +16,7 @@ import {
 import { t } from '@shared/i18n/i18n';
 
 /** How far back the context keeps entries: enough for the longest Trends range. */
-export const HISTORY_DAYS = 180;
+const HISTORY_DAYS = 180;
 
 type DigestionContextValue = {
   /** False until entries have loaded once. */
