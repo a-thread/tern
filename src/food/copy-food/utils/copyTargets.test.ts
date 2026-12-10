@@ -12,6 +12,12 @@ describe('copyTargets', () => {
     expect(days[14]).toBe(addDays(today, 14));
   });
 
+  it('keeps the day being copied from when copying into another meal', () => {
+    const days = copyTargets(addDays(today, 2), today, 14, true);
+    expect(days).toHaveLength(15);
+    expect(days).toContain(addDays(today, 2));
+  });
+
   it('leaves out the day being copied from', () => {
     const days = copyTargets(addDays(today, 2), today, 14);
     expect(days).toHaveLength(14);

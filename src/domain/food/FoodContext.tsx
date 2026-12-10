@@ -46,8 +46,11 @@ type FoodContextValue = {
   markEaten: (id: string) => void;
   /** Marks all of a meal's planned food eaten at once, under the same rule as `markEaten`. */
   markMealEaten: (meal: Meal) => void;
-  /** Copies food into the plan for each day given, today up to `PlanAhead.DAYS` ahead; returns how many days took it. */
-  copyToDays: (entries: FoodEntry[], toDays: string[]) => number;
+  /**
+   * Copies food into the plan for each day given, today up to `PlanAhead.DAYS` ahead, into `toMeal` if given;
+   * returns how many days took it. The viewed day takes a copy only into a different meal.
+   */
+  copyToDays: (entries: FoodEntry[], toDays: string[], toMeal?: Meal) => number;
   /** One update and one write; returns what was added so it can be undone. */
   replaceFoodEntries: (ids: string[], entries: NewFoodEntry[]) => FoodEntry[];
   /** Core meals marked "nothing today" on the viewed day. Logging food to one un-marks it. */
@@ -197,18 +200,34 @@ export function FoodProvider({
 
   // Copies always arrive as a plan, even for today: nothing counts until it's marked eaten.
   const copyToDays = useCallback(
-    (entries: FoodEntry[], toDays: string[]) => {
+    (entries: FoodEntry[], toDays: string[], toMeal?: Meal) => {
       const last = addDays(today, PlanAhead.DAYS);
+      // Into the same meal on the same day would only double it.
+      const intoOtherMeal =
+        toMeal !== undefined && entries.every((e) => e.meal !== toMeal);
       const days = [...new Set(toDays)].filter(
-        (d) => d >= today && d <= last && d !== day,
+        (d) => d >= today && d <= last && (d !== day || intoOtherMeal),
       );
       if (!entries.length || !days.length) return 0;
-      const writes = days.flatMap((toDay) =>
-        entries.map((e) =>
-          food.add(toDay, { ...e, id: newId(), planned: true }),
-        ),
+      const copies = days.map((toDay) => ({
+        toDay,
+        full: entries.map((e): FoodEntry => ({
+          ...e,
+          id: newId(),
+          meal: toMeal ?? e.meal,
+          planned: true,
+        })),
+      }));
+      // A copy into the viewed day shows at once, like any other add.
+      const here = copies.find((c) => c.toDay === day);
+      if (here) setFoodLog((prev) => [...prev, ...here.full]);
+      persist(
+        Promise.all(
+          copies.flatMap(({ toDay, full }) =>
+            full.map((f) => food.add(toDay, f)),
+          ),
+        ).then(() => undefined),
       );
-      persist(Promise.all(writes).then(() => undefined));
       return days.length;
     },
     [food, day, today, persist],

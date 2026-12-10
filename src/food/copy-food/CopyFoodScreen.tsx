@@ -5,14 +5,17 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, Icon, SheetNav } from '@shared/components/ui';
+import { Group, GroupLabel, Icon, SheetNav } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { PlanAhead } from '@shared/models/planAhead';
 import { useToast } from '@shared/state/ToastContext';
 import { formatLongDate, formatShortDate } from '@shared/utils/date';
 import type { RootStackParamList } from '@/navigation/types';
 import { useFood } from '@/domain/food/FoodContext';
-import { mealWord } from '@/domain/food/models/meals';
+import { Meals, mealWord } from '@/domain/food/models/meals';
+import type { Meal } from '@/domain/food/models/foodEntry';
+import { MealPicker } from '../components/MealPicker/MealPicker';
+import { copyButtonText } from './utils/copyButtonText';
 import { copySource, copyTargets } from './utils/copyTargets';
 import { t } from '@shared/i18n/i18n';
 
@@ -29,6 +32,14 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
   const { foodLog, plannedLog, copyToDays } = useFood();
   const entries = copySource(foodLog, plannedLog, editable || planning, meal);
   const [picked, setPicked] = useState<string[]>([]);
+  const [toMeal, setToMeal] = useState(meal);
+  // Into another meal, the day being copied from can take it too.
+  const intoOtherMeal = meal !== undefined && toMeal !== meal;
+
+  const pickMeal = (next: Meal) => {
+    setToMeal(next);
+    if (next === meal) setPicked((prev) => prev.filter((d) => d !== day));
+  };
 
   const toggle = (target: string) =>
     setPicked((prev) =>
@@ -39,7 +50,7 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
 
   const copy = () => {
     const days = [...picked].sort();
-    const copied = copyToDays(entries, days);
+    const copied = copyToDays(entries, days, toMeal);
     if (!copied) return;
     // One day can be shown straight away; several just say how many.
     if (copied === 1)
@@ -53,21 +64,7 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
 
   const ready = picked.length > 0 && entries.length > 0;
   const what = meal !== undefined ? mealWord(meal) : null;
-  const buttonText = !picked.length
-    ? t('food.copyFood.pickADay')
-    : picked.length === 1
-      ? what
-        ? t('food.copyFood.copyMealTo', {
-            meal: what,
-            day: formatShortDate(picked[0]),
-          })
-        : t('food.copyFood.copyTo', { day: formatShortDate(picked[0]) })
-      : what
-        ? t('food.copyFood.copyMealToDays', {
-            meal: what,
-            count: picked.length,
-          })
-        : t('food.copyFood.copyToDays', { count: picked.length });
+  const buttonText = copyButtonText({ meal, toMeal, days: [...picked].sort() });
 
   return (
     <View
@@ -90,30 +87,46 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
           paddingBottom: 40,
         }}
       >
+        {meal !== undefined && toMeal !== undefined ? (
+          <>
+            <GroupLabel>{t('food.copyFood.into')}</GroupLabel>
+            <View style={s.card}>
+              <MealPicker
+                value={toMeal}
+                onChange={pickMeal}
+                options={Meals.OPTIONS}
+              />
+            </View>
+          </>
+        ) : null}
         <Text style={s.hint}>{t('food.copyFood.hint')}</Text>
         <Group>
-          {copyTargets(day, today, PlanAhead.DAYS).map((target) => {
-            const on = picked.includes(target);
-            return (
-              <Pressable
-                key={target}
-                style={s.row}
-                android_ripple={{ color: colors.doveTint }}
-                onPress={() => toggle(target)}
-                accessibilityRole='checkbox'
-                accessibilityState={{ checked: on }}
-              >
-                <Text style={s.day}>
-                  {target === today ? t('date.today') : formatLongDate(target)}
-                </Text>
-                <Icon
-                  name={on ? 'check-circle' : 'circle-outline'}
-                  size={20}
-                  color={on ? colors.coral : colors.dove}
-                />
-              </Pressable>
-            );
-          })}
+          {copyTargets(day, today, PlanAhead.DAYS, intoOtherMeal).map(
+            (target) => {
+              const on = picked.includes(target);
+              return (
+                <Pressable
+                  key={target}
+                  style={s.row}
+                  android_ripple={{ color: colors.doveTint }}
+                  onPress={() => toggle(target)}
+                  accessibilityRole='checkbox'
+                  accessibilityState={{ checked: on }}
+                >
+                  <Text style={s.day}>
+                    {target === today
+                      ? t('date.today')
+                      : formatLongDate(target)}
+                  </Text>
+                  <Icon
+                    name={on ? 'check-circle' : 'circle-outline'}
+                    size={20}
+                    color={on ? colors.coral : colors.dove}
+                  />
+                </Pressable>
+              );
+            },
+          )}
         </Group>
       </ScrollView>
 
@@ -134,6 +147,11 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
+    card: {
+      backgroundColor: colors.card,
+      borderRadius: radius.lg,
+      padding: space.md + 1,
+    },
     hint: {
       ...typography.meta,
       marginTop: space.md,

@@ -232,4 +232,33 @@ describe('copying food to another day', () => {
       expect(await repo.load(later)).toHaveLength(1);
     });
   });
+
+  it('copies into another meal, on the viewed day too, where it shows at once', async () => {
+    const { result, repo } = await setup();
+    await act(async () => result.current.food.addFoodEntry(oats));
+    const [eaten] = result.current.food.foodLog;
+    let copied = 0;
+    await act(async () => {
+      copied = result.current.food.copyToDays(
+        [eaten],
+        [today, ahead],
+        Meal.Lunch,
+      );
+    });
+    expect(copied).toBe(2);
+    expect(result.current.food.plannedLog).toMatchObject([
+      { name: 'Oats', meal: Meal.Lunch, planned: true },
+    ]);
+    await waitFor(async () =>
+      expect(await repo.load(ahead)).toMatchObject([{ meal: Meal.Lunch }]),
+    );
+  });
+
+  it('refuses the viewed day when the meal would stay the same', async () => {
+    const { result } = await setup();
+    const entry = { ...oats, id: 'x' };
+    expect(
+      result.current.food.copyToDays([entry], [today], Meal.Breakfast),
+    ).toBe(0);
+  });
 });

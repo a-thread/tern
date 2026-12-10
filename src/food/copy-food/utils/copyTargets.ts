@@ -1,12 +1,17 @@
 import { addDays } from '@shared/utils/date';
 import type { FoodEntry, Meal } from '@/domain/food/models/foodEntry';
 
-/** Today through `ahead` days on, without the day being copied from. */
-export function copyTargets(from: string, today: string, ahead: number) {
+/** Today through `ahead` days on; the day being copied from only when copying into another meal. */
+export function copyTargets(
+  from: string,
+  today: string,
+  ahead: number,
+  includeFrom = false,
+) {
   const days: string[] = [];
   for (let i = 0; i <= ahead; i++) {
     const day = addDays(today, i);
-    if (day !== from) days.push(day);
+    if (day !== from || includeFrom) days.push(day);
   }
   return days;
 }

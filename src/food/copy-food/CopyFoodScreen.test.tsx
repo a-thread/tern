@@ -100,4 +100,31 @@ describe('CopyFoodScreen', () => {
     });
     expect(await ui.food.load(addDays(today, 2))).toEqual([]);
   });
+
+  it('copies into another meal, offering the same day once the meal differs', async () => {
+    const ui = await open();
+    expect(ui.queryByText('Today')).toBeNull();
+    await act(async () => fireEvent.press(ui.getByText('Lunch')));
+    await act(async () => fireEvent.press(ui.getByText('Today')));
+    expect(
+      ui.getByText(`Copy breakfast to lunch on ${formatShortDate(today)}`),
+    ).toBeTruthy();
+    // Back to breakfast, today drops out of the list and the selection.
+    await act(async () => fireEvent.press(ui.getByText('Breakfast')));
+    expect(ui.queryByText('Today')).toBeNull();
+    expect(ui.getByText('Pick a day to copy to')).toBeTruthy();
+
+    await act(async () => fireEvent.press(ui.getByText('Dinner')));
+    await act(async () => fireEvent.press(ui.getByText('Today')));
+    await act(async () =>
+      fireEvent.press(
+        ui.getByText(`Copy breakfast to dinner on ${formatShortDate(today)}`),
+      ),
+    );
+    await waitFor(async () =>
+      expect(
+        (await ui.food.load(today)).filter((f) => f.meal === Meal.Dinner),
+      ).toMatchObject([{ name: 'Oats', planned: true }]),
+    );
+  });
 });
