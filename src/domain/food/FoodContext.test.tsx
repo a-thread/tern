@@ -175,11 +175,11 @@ describe('copying food to another day', () => {
     const { result, repo } = await setup();
     await act(async () => result.current.food.addFoodEntry(oats));
     const [eaten] = result.current.food.foodLog;
-    let copied = 0;
+    let copied: string[] = [];
     await act(async () => {
       copied = result.current.food.copyToDays([eaten], [ahead]);
     });
-    expect(copied).toBe(1);
+    expect(copied).toEqual([ahead]);
     await waitFor(async () =>
       expect(await repo.load(ahead)).toMatchObject([
         { name: 'Oats', meal: Meal.Breakfast, planned: true },
@@ -211,22 +211,22 @@ describe('copying food to another day', () => {
       addDays(today, -1),
       addDays(today, PlanAhead.DAYS + 1),
     ])
-      expect(result.current.food.copyToDays([entry], [day])).toBe(0);
-    expect(result.current.food.copyToDays([], [ahead])).toBe(0);
+      expect(result.current.food.copyToDays([entry], [day])).toEqual([]);
+    expect(result.current.food.copyToDays([], [ahead])).toEqual([]);
   });
 
   it('copies to several days at once, once each, skipping any it can not take', async () => {
     const { result, repo } = await setup();
     const entry = { ...oats, id: 'x' };
     const later = addDays(today, 5);
-    let copied = 0;
+    let copied: string[] = [];
     await act(async () => {
       copied = result.current.food.copyToDays(
         [entry],
         [ahead, later, ahead, addDays(today, -1)],
       );
     });
-    expect(copied).toBe(2);
+    expect(copied).toEqual([ahead, later]);
     await waitFor(async () => {
       expect(await repo.load(ahead)).toHaveLength(1);
       expect(await repo.load(later)).toHaveLength(1);
@@ -237,7 +237,7 @@ describe('copying food to another day', () => {
     const { result, repo } = await setup();
     await act(async () => result.current.food.addFoodEntry(oats));
     const [eaten] = result.current.food.foodLog;
-    let copied = 0;
+    let copied: string[] = [];
     await act(async () => {
       copied = result.current.food.copyToDays(
         [eaten],
@@ -245,7 +245,7 @@ describe('copying food to another day', () => {
         Meal.Lunch,
       );
     });
-    expect(copied).toBe(2);
+    expect(copied).toEqual([today, ahead]);
     expect(result.current.food.plannedLog).toMatchObject([
       { name: 'Oats', meal: Meal.Lunch, planned: true },
     ]);
@@ -259,6 +259,23 @@ describe('copying food to another day', () => {
     const entry = { ...oats, id: 'x' };
     expect(
       result.current.food.copyToDays([entry], [today], Meal.Breakfast),
-    ).toBe(0);
+    ).toEqual([]);
+  });
+
+  it('un-marks "nothing today" on a meal that copies land in', async () => {
+    const { result, repo } = await setup();
+    await act(async () => result.current.food.setMealSkipped(Meal.Lunch, true));
+    expect(result.current.food.skippedMeals).toEqual([Meal.Lunch]);
+    await act(async () => {
+      result.current.food.copyToDays(
+        [{ ...oats, id: 'x' }],
+        [today],
+        Meal.Lunch,
+      );
+    });
+    expect(result.current.food.skippedMeals).toEqual([]);
+    await waitFor(async () =>
+      expect(await repo.loadSkipped(today)).toEqual([]),
+    );
   });
 });

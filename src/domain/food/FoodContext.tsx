@@ -48,9 +48,13 @@ type FoodContextValue = {
   markMealEaten: (meal: Meal) => void;
   /**
    * Copies food into the plan for each day given, today up to `PlanAhead.DAYS` ahead, into `toMeal` if given;
-   * returns how many days took it. The viewed day takes a copy only into a different meal.
+   * returns the days that took it. The viewed day takes a copy only into a different meal.
    */
-  copyToDays: (entries: FoodEntry[], toDays: string[], toMeal?: Meal) => number;
+  copyToDays: (
+    entries: FoodEntry[],
+    toDays: string[],
+    toMeal?: Meal,
+  ) => string[];
   /** One update and one write; returns what was added so it can be undone. */
   replaceFoodEntries: (ids: string[], entries: NewFoodEntry[]) => FoodEntry[];
   /** Core meals marked "nothing today" on the viewed day. Logging food to one un-marks it. */
@@ -208,7 +212,7 @@ export function FoodProvider({
       const days = [...new Set(toDays)].filter(
         (d) => d >= today && d <= last && (d !== day || intoOtherMeal),
       );
-      if (!entries.length || !days.length) return 0;
+      if (!entries.length || !days.length) return [];
       const copies = days.map((toDay) => ({
         toDay,
         full: entries.map((e): FoodEntry => ({
@@ -221,16 +225,23 @@ export function FoodProvider({
       // A copy into the viewed day shows at once, like any other add.
       const here = copies.find((c) => c.toDay === day);
       if (here) setFoodLog((prev) => [...prev, ...here.full]);
+      // A meal given food here is no longer "nothing today".
+      const unskip = here
+        ? skippedMeals.filter((m) => here.full.some((f) => f.meal === m))
+        : [];
+      if (unskip.length)
+        setSkippedMeals((prev) => prev.filter((m) => !unskip.includes(m)));
       persist(
-        Promise.all(
-          copies.flatMap(({ toDay, full }) =>
+        Promise.all([
+          ...copies.flatMap(({ toDay, full }) =>
             full.map((f) => food.add(toDay, f)),
           ),
-        ).then(() => undefined),
+          ...unskip.map((m) => food.setSkipped(day, m, false)),
+        ]).then(() => undefined),
       );
-      return days.length;
+      return days;
     },
-    [food, day, today, persist],
+    [food, day, today, skippedMeals, persist],
   );
 
   const replaceFoodEntries = useCallback(

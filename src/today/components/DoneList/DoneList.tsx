@@ -16,7 +16,7 @@ import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { useMedication } from '@/domain/medication/MedicationContext';
 import { useWater } from '@/domain/water/WaterContext';
 import { useWeight } from '@/domain/weight/WeightContext';
-import { useOpenWaterSheet } from '../../hooks/useWaterSheet';
+import { useOpenWaterSheet } from '../../hooks/useOpenWaterSheet';
 import {
   movementSummary,
   isFromHealthApp,

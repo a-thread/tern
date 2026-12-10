@@ -11,7 +11,7 @@ import { useRestDay } from './hooks/useRestDay';
 import { useRestReveal } from './hooks/useRestReveal';
 import { useFlightKey } from './hooks/useFlightKey';
 import { useNoDayAhead } from './hooks/useNoDayAhead';
-import { WaterSheetContext } from './hooks/useWaterSheet';
+import { WaterSheetContext } from './hooks/useOpenWaterSheet';
 import { useWaterSheet } from '@shared/components/WaterSheet/hooks/useWaterSheet';
 import { TodayHeader } from './components/TodayHeader';
 import { StepsHero } from './components/StepsHero/StepsHero';

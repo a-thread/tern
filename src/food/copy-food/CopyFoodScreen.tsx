@@ -18,6 +18,7 @@ import { MealPicker } from '../components/MealPicker/MealPicker';
 import { copyButtonText } from './utils/copyButtonText';
 import { copySource, copyTargets } from './utils/copyTargets';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'CopyFood'>;
 
@@ -49,16 +50,24 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
     );
 
   const copy = () => {
-    const days = [...picked].sort();
-    const copied = copyToDays(entries, days, toMeal);
-    if (!copied) return;
+    const copied = copyToDays(entries, [...picked].sort(), toMeal);
+    if (!copied.length) return;
     // One day can be shown straight away; several just say how many.
-    if (copied === 1)
-      toast.show(t('food.copyFood.copied', { day: formatShortDate(days[0]) }), {
-        label: t('food.copyFood.show'),
-        onPress: () => setDay(days[0]),
-      });
-    else toast.show(t('food.copyFood.copiedDays', { count: copied }));
+    if (copied.length === 1)
+      toast.show(
+        t('food.copyFood.copied', { day: formatShortDate(copied[0]) }),
+        {
+          label: t('food.copyFood.show'),
+          onPress: () => setDay(copied[0]),
+        },
+      );
+    else
+      toast.show(
+        t('food.copyFood.copiedDays', {
+          count: copied.length,
+          days: formatNumber(copied.length),
+        }),
+      );
     navigation.goBack();
   };
 
