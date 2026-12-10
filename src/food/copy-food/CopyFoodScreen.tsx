@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { font, space } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, Icon, SheetNav } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
@@ -50,6 +50,24 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
     else toast.show(t('food.copyFood.copiedDays', { count: copied }));
     navigation.goBack();
   };
+
+  const ready = picked.length > 0 && entries.length > 0;
+  const what = meal !== undefined ? mealWord(meal) : null;
+  const buttonText = !picked.length
+    ? t('food.copyFood.pickADay')
+    : picked.length === 1
+      ? what
+        ? t('food.copyFood.copyMealTo', {
+            meal: what,
+            day: formatShortDate(picked[0]),
+          })
+        : t('food.copyFood.copyTo', { day: formatShortDate(picked[0]) })
+      : what
+        ? t('food.copyFood.copyMealToDays', {
+            meal: what,
+            count: picked.length,
+          })
+        : t('food.copyFood.copyToDays', { count: picked.length });
 
   return (
     <View
@@ -105,6 +123,18 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
           })}
         </Group>
       </ScrollView>
+
+      {/* Pinned, since the list of days runs longer than the screen. */}
+      <View style={[s.footer, { paddingBottom: insets.bottom + space.md }]}>
+        <Pressable
+          style={[s.bigBtn, !ready && { opacity: 0.45 }]}
+          onPress={copy}
+          disabled={!ready}
+          accessibilityRole='button'
+        >
+          <Text style={s.bigBtnText}>{buttonText}</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -126,5 +156,21 @@ const useStyles = themedStyles(({ colors, typography }) =>
       paddingVertical: 12,
     },
     day: { ...typography.rowTitle, flex: 1 },
+    footer: {
+      paddingHorizontal: space.lg,
+      paddingTop: space.sm,
+      backgroundColor: colors.paper,
+    },
+    bigBtn: {
+      backgroundColor: colors.coralFill,
+      borderRadius: radius.lg - 1,
+      paddingVertical: 13,
+      alignItems: 'center',
+    },
+    bigBtnText: {
+      fontFamily: font.bold,
+      fontSize: 14.5,
+      color: colors.onAction,
+    },
   }),
 );

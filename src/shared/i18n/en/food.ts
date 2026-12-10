@@ -377,6 +377,13 @@ export const food = {
     copy: 'Copy',
     copiedDays_one: 'Copied to {{count}} day',
     copiedDays_other: 'Copied to {{count}} days',
+    pickADay: 'Pick a day to copy to',
+    copyTo: 'Copy to {{day}}',
+    copyMealTo: 'Copy {{meal}} to {{day}}',
+    copyToDays_one: 'Copy to {{count}} day',
+    copyToDays_other: 'Copy to {{count}} days',
+    copyMealToDays_one: 'Copy {{meal}} to {{count}} day',
+    copyMealToDays_other: 'Copy {{meal}} to {{count}} days',
   },
   saveMeal: {
     updated: 'Updated “{{name}}”',

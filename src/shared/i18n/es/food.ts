@@ -383,6 +383,13 @@ export const food: Messages<typeof en> = {
     copy: 'Copiar',
     copiedDays_one: 'Copiado a {{count}} día',
     copiedDays_other: 'Copiado a {{count}} días',
+    pickADay: 'Elige un día para copiar',
+    copyTo: 'Copiar al {{day}}',
+    copyMealTo: 'Copiar {{meal}} al {{day}}',
+    copyToDays_one: 'Copiar a {{count}} día',
+    copyToDays_other: 'Copiar a {{count}} días',
+    copyMealToDays_one: 'Copiar {{meal}} a {{count}} día',
+    copyMealToDays_other: 'Copiar {{meal}} a {{count}} días',
   },
   saveMeal: {
     updated: 'Se actualizó “{{name}}”',

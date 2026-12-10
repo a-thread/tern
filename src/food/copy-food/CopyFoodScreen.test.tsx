@@ -6,7 +6,12 @@ import { createMemoryBackend } from '@/BackendContext';
 import { createMigratedSqlJsDb } from '@shared/backend/localDb.sqljs';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { ViewedDayProvider } from '@shared/state/ViewedDayContext';
-import { addDays, dayKey, formatLongDate } from '@shared/utils/date';
+import {
+  addDays,
+  dayKey,
+  formatLongDate,
+  formatShortDate,
+} from '@shared/utils/date';
 import { SettingsProvider } from '@/domain/settings/SettingsContext';
 import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
 import { createLocalFoodRepository } from '@/domain/food/food.repository.local';
@@ -65,7 +70,11 @@ describe('CopyFoodScreen', () => {
       name: formatLongDate(addDays(today, 1)),
     });
     expect(first.props.accessibilityState).toEqual({ checked: false });
+    expect(ui.getByText('Pick a day to copy to')).toBeTruthy();
     await act(async () => fireEvent.press(ui.getByText('Copy')));
+    await act(async () =>
+      fireEvent.press(ui.getByText('Pick a day to copy to')),
+    );
     expect(ui.navigation.goBack).not.toHaveBeenCalled();
   });
 
@@ -74,8 +83,13 @@ describe('CopyFoodScreen', () => {
     const a = addDays(today, 1);
     const b = addDays(today, 4);
     await act(async () => fireEvent.press(ui.getByText(formatLongDate(a))));
+    expect(
+      ui.getByText(`Copy breakfast to ${formatShortDate(a)}`),
+    ).toBeTruthy();
     await act(async () => fireEvent.press(ui.getByText(formatLongDate(b))));
-    await act(async () => fireEvent.press(ui.getByText('Copy')));
+    await act(async () =>
+      fireEvent.press(ui.getByText('Copy breakfast to 2 days')),
+    );
     expect(ui.navigation.goBack).toHaveBeenCalled();
     await waitFor(async () => {
       expect(await ui.food.load(a)).toMatchObject([
