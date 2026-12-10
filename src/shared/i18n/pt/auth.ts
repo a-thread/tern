@@ -87,7 +87,7 @@ export const auth: Messages<typeof en> = {
   },
   paywall: {
     everythingInPlusWith:
-      'Tudo do Plus, com um agradecimento: uma cor à sua escolha para o rastro do seu trinta-réis na Jornada.',
+      'Tudo do Plus, com um agradecimento: uma cor à sua escolha para o rastro da sua andorinha-do-mar na Jornada.',
     yourLogOnEvery:
       'Seus registros em todo celular em que você entrar, guardados no servidor do Tern',
     ternKeptGoingWith:
