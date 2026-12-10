@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { FootNote, Group, GroupLabel, ToggleRow } from '@shared/components/ui';
+import { space } from '@shared/theme';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { SettingsPage } from '../components/SettingsPage';
 import { CalorieTargetsRow } from './components/CalorieTargetsRow';
@@ -38,7 +39,8 @@ export default function FoodSettingsScreen() {
 
       {settings.trackFood ? (
         <>
-          <Group>
+          {/* No label between this and the switch above, so space keeps them two cards. */}
+          <Group style={{ marginTop: space.lg }}>
             <CalorieTargetsRow onPress={() => navigation.navigate('Targets')} />
             <FoodDisplayRow
               onPress={() => navigation.navigate('FoodDisplay')}
