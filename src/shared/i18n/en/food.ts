@@ -83,6 +83,9 @@ export const food = {
     saveChanges: 'Save changes',
     removeFromLog: 'Remove from log',
   },
+  waterButton: {
+    label: 'Water: {{volume}} of {{goal}}. Opens water',
+  },
   food: {
     removed: 'Removed {{name}}',
     food: 'Food',

@@ -31,7 +31,9 @@ import { type FoodEntry } from '../domain/food/models/foodEntry';
 import { servingsText } from '../domain/food/models/servings';
 import { useFood } from '../domain/food/FoodContext';
 import { useFoodDisplay } from '../domain/food/hooks/useFoodDisplay';
-import WaterCard from '@shared/components/WaterCard/WaterCard';
+import WaterSheet from '@shared/components/WaterSheet/WaterSheet';
+import { useWaterSheet } from '@shared/components/WaterSheet/hooks/useWaterSheet';
+import { WaterButton } from './components/WaterButton/WaterButton';
 import { useWater } from '../domain/water/WaterContext';
 import { useMealCheckIns } from '../domain/meal-check-ins/MealCheckInsContext';
 import { useDigestion } from '../domain/digestion/DigestionContext';
@@ -81,6 +83,7 @@ export default function FoodScreen() {
   ]);
   const toast = useToast();
   const tips = useFoodTips();
+  const waterSheet = useWaterSheet();
 
   // A swipe removes at once, so the toast offers it back (as a new entry in the same meal,
   // still planned if it was).
@@ -104,16 +107,22 @@ export default function FoodScreen() {
         // What comes first (a section label, or the water card) brings its own space above it.
         style={s.header}
         accessory={
-          isToday ? null : (
-            <Pressable
-              onPress={showToday}
-              hitSlop={8}
-              style={s.backChip}
-              accessibilityRole='button'
-            >
-              <Text style={s.backText}>{t('food.food.backToToday')}</Text>
-            </Pressable>
-          )
+          <>
+            {isToday ? null : (
+              <Pressable
+                onPress={showToday}
+                hitSlop={8}
+                style={s.backChip}
+                accessibilityRole='button'
+              >
+                <Text style={s.backText}>{t('food.food.backToToday')}</Text>
+              </Pressable>
+            )}
+            {/* Water lives in a sheet so the meals start higher; a day ahead takes no water. */}
+            {water.enabled && !planning ? (
+              <WaterButton onPress={waterSheet.open} />
+            ) : null}
+          </>
         }
       />
 
@@ -126,11 +135,7 @@ export default function FoodScreen() {
       >
         <IntakeBars />
 
-        {planning ? (
-          <FootNote>{t('food.food.planningNote')}</FootNote>
-        ) : water.enabled ? (
-          <WaterCard />
-        ) : null}
+        {planning ? <FootNote>{t('food.food.planningNote')}</FootNote> : null}
 
         {!dayLoaded ? (
           // Another day's food never shows under this day's date while it loads.
@@ -352,6 +357,12 @@ export default function FoodScreen() {
           onSkip={tips.skipAll}
         />
       ) : null}
+
+      <WaterSheet
+        visible={waterSheet.visible}
+        onClose={waterSheet.close}
+        onHidden={waterSheet.hidden}
+      />
     </View>
   );
 }

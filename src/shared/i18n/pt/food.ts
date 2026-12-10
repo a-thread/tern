@@ -84,6 +84,9 @@ export const food: Messages<typeof en> = {
     saveChanges: 'Salvar alterações',
     removeFromLog: 'Remover do registro',
   },
+  waterButton: {
+    label: 'Água: {{volume}} de {{goal}}. Abre a água',
+  },
   food: {
     removed: 'Removido: {{name}}',
     food: 'Comida',

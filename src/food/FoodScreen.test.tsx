@@ -52,6 +52,7 @@ async function open({
   trackFiber = false,
   fiberOff = false,
   trackDigestion = false,
+  trackWater = false,
   fiberMinimum = null as number | null,
   trackMacros = true,
   plannedToday = false,
@@ -119,12 +120,20 @@ async function open({
       tier: 1,
     });
   // Tips wait for the setup wizard, so tests that want them have finished it (and Today's).
-  if (checkInAfterMeals || withTips || trackFiber || fiberOff || trackDigestion)
+  if (
+    checkInAfterMeals ||
+    withTips ||
+    trackFiber ||
+    fiberOff ||
+    trackDigestion ||
+    trackWater
+  )
     await backend.settings.save({
       ...initialSettings,
       checkInAfterMeals,
       trackFiber: !fiberOff,
       trackDigestion,
+      trackWater,
       fiberMinimum,
       trackMacros,
       onboarding: withTips
@@ -314,6 +323,21 @@ describe('FoodScreen', () => {
     expect(ui.getAllByText('Add food').length).toBeGreaterThan(0);
     expect(ui.queryByText(/^No breakfast/)).toBeNull();
     expect(ui.queryByText('Ate all')).toBeNull();
+  });
+
+  it('keeps water in a sheet opened from the header, not in the list', async () => {
+    const none = await open();
+    expect(none.queryByLabelText(/^Water:/)).toBeNull();
+    const ui = await open({ trackWater: true });
+    expect(ui.queryByText('Other')).toBeNull();
+    fireEvent.press(ui.getByLabelText(/^Water: 0 oz of 64 oz/));
+    await waitFor(() => expect(ui.getByText('Other')).toBeTruthy());
+  });
+
+  it('offers no water on a day ahead', async () => {
+    const ui = await open({ trackWater: true });
+    await ui.view(addDays(today, 2));
+    expect(ui.queryByLabelText(/^Water:/)).toBeNull();
   });
 
   it('offers no meal check-in until it is turned on', async () => {
