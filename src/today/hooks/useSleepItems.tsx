@@ -1,10 +1,8 @@
 import React from 'react';
 
 import { useSleep } from '../../domain/sleep/SleepContext';
-import {
-  SleepSource,
-  sleepRatingWord,
-} from '../../domain/sleep/models/sleepNight';
+import { SleepSource } from '../../domain/sleep/models/sleepNight';
+import { sleepRatingWord } from '../../domain/sleep/models/sleepScale';
 import { bedToWake, sleepLength } from '../../domain/sleep/models/sleepWords';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { healthAppName } from '@shared/utils/healthApp';

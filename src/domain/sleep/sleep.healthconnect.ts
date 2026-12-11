@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 
 import { healthEnabled } from '../health/healthEnabled';
 import { HealthAccess } from '../health/models/healthAccess';
-import { SleepStage, type SleepSample } from './models/sleepNight';
+import { SleepStage, type SleepSample } from './models/sleepSample';
 import { sleepWindow } from './models/sleepWindow';
 import type { SleepReader } from './sleepReader';
 

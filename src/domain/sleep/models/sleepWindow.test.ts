@@ -1,4 +1,4 @@
-import { SleepStage, type SleepSample } from './sleepNight';
+import { SleepStage, type SleepSample } from './sleepSample';
 import { sampleDay } from './sleepWindow';
 
 const sample = (end: Date): SleepSample => ({

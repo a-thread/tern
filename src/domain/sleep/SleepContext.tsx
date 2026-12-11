@@ -13,16 +13,11 @@ import { HealthAccess } from '../health/models/healthAccess';
 import type { SleepRepository } from './sleep.repository';
 import type { SleepReader } from './sleepReader';
 import type { SleepEntry } from './models/sleepEntry';
-import {
-  isValidNight,
-  isValidSleepRating,
-  mergeNights,
-  nightsFromSamples,
-  SleepSource,
-  usualTimes,
-  type SleepNight,
-  type SleepSample,
-} from './models/sleepNight';
+import { isValidNight, mergeNights, SleepSource, type SleepNight } from './models/sleepNight';
+import { isValidSleepRating } from './models/sleepScale';
+import { nightsFromSamples } from './models/nightsFromSamples';
+import { usualTimes } from './models/usualTimes';
+import { type SleepSample } from './models/sleepSample';
 import { t } from '@shared/i18n/i18n';
 
 /** How far back nights are kept: enough for the longest Trends range. */

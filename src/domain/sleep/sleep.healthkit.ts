@@ -4,7 +4,7 @@ import {
   type HealthKitApi,
 } from '../health/healthkit';
 import { HealthAccess } from '../health/models/healthAccess';
-import { SleepStage, type SleepSample } from './models/sleepNight';
+import { SleepStage, type SleepSample } from './models/sleepSample';
 import { sleepWindow } from './models/sleepWindow';
 import type { SleepReader } from './sleepReader';
 

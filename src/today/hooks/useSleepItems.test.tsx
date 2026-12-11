@@ -13,10 +13,7 @@ import { HealthAccess } from '../../domain/health/models/healthAccess';
 import { SleepProvider, useSleep } from '../../domain/sleep/SleepContext';
 import { createMemorySleepRepository } from '../../domain/sleep/sleep.repository';
 import { createMemorySleepReader } from '../../domain/sleep/sleep.health';
-import {
-  SleepStage,
-  type SleepSample,
-} from '../../domain/sleep/models/sleepNight';
+import { SleepStage, type SleepSample } from '../../domain/sleep/models/sleepSample';
 import { useSleepItems } from './useSleepItems';
 
 const today = dayKey();

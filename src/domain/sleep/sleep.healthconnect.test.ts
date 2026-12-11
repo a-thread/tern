@@ -1,4 +1,4 @@
-import { SleepStage } from './models/sleepNight';
+import { SleepStage } from './models/sleepSample';
 import { sessionToSamples } from './sleep.healthconnect';
 
 describe('sessionToSamples', () => {

@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import { HealthAccess } from '../health/models/healthAccess';
 import { createHealthConnectSleep } from './sleep.healthconnect';
 import { createHealthKitSleep } from './sleep.healthkit';
-import type { SleepSample } from './models/sleepNight';
+import type { SleepSample } from './models/sleepSample';
 import { sleepWindow } from './models/sleepWindow';
 import type { SleepReader } from './sleepReader';
 

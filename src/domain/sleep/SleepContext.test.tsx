@@ -10,7 +10,8 @@ import { createMemorySettingsRepository } from '../settings/settings.repository'
 import { HealthAccess } from '../health/models/healthAccess';
 import { createMemorySleepRepository } from './sleep.repository';
 import { createMemorySleepReader } from './sleep.health';
-import { SleepSource, SleepStage, type SleepSample } from './models/sleepNight';
+import { SleepSource } from './models/sleepNight';
+import { SleepStage, type SleepSample } from './models/sleepSample';
 import { SleepProvider, useSleep } from './SleepContext';
 
 const today = dayKey();

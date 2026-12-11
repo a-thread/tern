@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { sleepRatingWord } from '@/domain/sleep/models/sleepNight';
+import { sleepRatingWord } from '@/domain/sleep/models/sleepScale';
 import { t } from '@shared/i18n/i18n';
 
 const MOON = 56;

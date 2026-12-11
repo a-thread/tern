@@ -5,7 +5,7 @@ import { useTheme } from '@shared/theme/useTheme';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { ScoreChoice } from '@shared/components/ScoreChoice/ScoreChoice';
 import { useSleep } from '@/domain/sleep/SleepContext';
-import { SleepScale } from '@/domain/sleep/models/sleepNight';
+import { SleepScale } from '@/domain/sleep/models/sleepScale';
 import { t } from '@shared/i18n/i18n';
 
 /** Rates the viewed day's night in one tap, under its row; the row folds it away once rated. */

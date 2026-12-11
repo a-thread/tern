@@ -23,7 +23,7 @@ import { createMemoryWorkoutsSource } from '../../domain/movement/movement.repos
 import { SleepProvider } from '../../domain/sleep/SleepContext';
 import type { SleepReader } from '../../domain/sleep/sleepReader';
 import { createMemorySleepReader } from '../../domain/sleep/sleep.health';
-import { SleepStage } from '../../domain/sleep/models/sleepNight';
+import { SleepStage } from '../../domain/sleep/models/sleepSample';
 import HealthDataScreen from './HealthDataScreen';
 
 const mockNavigate = jest.fn();

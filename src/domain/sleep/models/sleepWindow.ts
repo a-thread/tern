@@ -1,5 +1,5 @@
 import { addDays, dayKey, parseDayKey } from '@shared/utils/date';
-import type { SleepSample } from './sleepNight';
+import type { SleepSample } from './sleepSample';
 
 /**
  * The window a read covers: from noon the day before `from` (a night filed under `from` starts
