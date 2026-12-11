@@ -19,6 +19,25 @@ const latestImport = sql
   .filter((s) => s.includes('function tern.import_my_data'))
   .at(-1)!;
 
+type SyncTable = { key: string[]; conflict: string[]; migration: string };
+
+/** Every row put into `tern.sync_tables`, which `sync_push` refuses any other table without. */
+const syncTables = new Map<string, SyncTable>();
+for (const s of sql) {
+  for (const insert of s.match(/insert into tern\.sync_tables[^;]*;/g) ?? []) {
+    for (const [, name, key, conflict] of insert.matchAll(
+      /\(\s*'(\w+)',\s*'\{([^}]*)\}',\s*'\{([^}]*)\}'\s*\)/g,
+    )) {
+      const list = (v: string) => (v ? v.split(',') : []);
+      syncTables.set(name, {
+        key: list(key),
+        conflict: list(conflict),
+        migration: s,
+      });
+    }
+  }
+}
+
 describe('the data table registry', () => {
   it('lists every table on the phone that holds logged data', async () => {
     const db = await createMigratedSqlJsDb();
@@ -67,6 +86,27 @@ describe('the data table registry', () => {
         true,
       );
       expect(latestImport).toContain(`copy -> '${spec.list}'`);
+    },
+  );
+
+  it.each(DataTables.ALL.map((t) => [t.table, t] as const))(
+    '%s is a sync table in the account, keyed as listed',
+    (table, spec) => {
+      const synced = syncTables.get(table);
+      expect(synced).toBeDefined();
+      expect(synced!.key).toEqual([...spec.key]);
+      expect(synced!.conflict).toEqual(
+        spec.key.join() === 'id' ? ['id'] : ['user_id', ...spec.key],
+      );
+      // The loop in 20261129000000_phone_first_sync.sql, or the same setup by hand.
+      expect(
+        synced!.migration.includes(
+          'for t in select name from tern.sync_tables loop',
+        ) ||
+          synced!.migration.includes(
+            `alter table tern.${table} add column synced_at`,
+          ),
+      ).toBe(true);
     },
   );
 });
