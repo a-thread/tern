@@ -1,5 +1,8 @@
 import { addDays, parseDayKey, weekStartKey } from '@shared/utils/date';
-import { timedNights, type SleepNight } from '../../domain/sleep/models/sleepNight';
+import {
+  timedNights,
+  type SleepNight,
+} from '../../domain/sleep/models/sleepNight';
 import { TrendRange, TrendRanges } from './trendRange';
 
 /** One bar of the sleep card: from bedtime to waking, in minutes after noon the day before. */
@@ -7,7 +10,8 @@ export type SleepBar = {
   key: string;
   bed: number;
   wake: number;
-  rated: boolean;
+  /** 1 to 5, or null when not rated. */
+  rating: number | null;
 };
 
 /** The chart shows 6 pm to noon, widened to the earliest bedtime and latest wake in the range. */
@@ -15,6 +19,8 @@ export class SleepChart {
   static readonly TOP = 6 * 60;
   static readonly BOTTOM = 24 * 60;
   static readonly MAX = 36 * 60;
+  /** How strongly a bar is filled, by rating 1 to 5: pale for a restless night, full for a well-rested one. */
+  static readonly SHADES = [0.2, 0.4, 0.6, 0.8, 1];
 }
 
 /** Minutes from noon the day before `day`, which any night ending on `day` starts after. */
@@ -33,6 +39,14 @@ const median = (values: number[]) => {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 };
 
+/** A week's typical rating: the middle one of its rated nights, rounded to a whole rating. */
+function middleRating(list: readonly SleepBar[]): number | null {
+  const ratings = list
+    .map((b) => b.rating)
+    .filter((r): r is number => r !== null);
+  return ratings.length ? Math.round(median(ratings)) : null;
+}
+
 /**
  * Each night in the range as a bar; half a year is one bar a week (its median night), as the
  * other cards draw it. Where bars sit shows how regular bedtimes are, not only how long nights were.
@@ -49,6 +63,8 @@ export function sleepBars(
   averageMinutes: number | null;
   usualBed: number | null;
   count: number;
+  /** The average rating over the rated nights in range; null when none were rated. */
+  averageRating: number | null;
 } {
   const from = addDays(today, -(TrendRanges.DAYS[range] - 1));
   const timed = timedNights(nights, from, today);
@@ -56,7 +72,7 @@ export function sleepBars(
     key: n.day,
     bed: fromNoon(n.day, n.times.bedAt),
     wake: fromNoon(n.day, n.times.wakeAt),
-    rated: n.rating !== null,
+    rating: n.rating,
   }));
   let bars = each;
   if (range === TrendRange.SixMonths) {
@@ -69,11 +85,18 @@ export function sleepBars(
       key: week,
       bed: median(list.map((b) => b.bed)),
       wake: median(list.map((b) => b.wake)),
-      rated: list.some((b) => b.rated),
+      rating: middleRating(list),
     }));
   }
+  const rated = Object.values(nights).filter(
+    (n): n is SleepNight & { rating: number } =>
+      n.rating !== null && n.day >= from && n.day <= today,
+  );
   return {
     bars,
+    averageRating: rated.length
+      ? rated.reduce((sum, n) => sum + n.rating, 0) / rated.length
+      : null,
     top: Math.min(
       SleepChart.TOP,
       ...bars.map((b) => Math.floor(b.bed / 60) * 60),

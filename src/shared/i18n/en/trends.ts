@@ -148,7 +148,13 @@ export const trends = {
     usually_one: 'Usually asleep by {{time}} · {{count}} night {{range}}',
     usually_other: 'Usually asleep by {{time}} · {{count}} nights {{range}}',
     chart: 'Sleep, {{length}} a night on average, usually from {{time}}',
-    darker: 'Each bar runs from bedtime to waking. Darker nights are rated.',
+    usuallyRated_one:
+      'Usually asleep by {{time}} · {{count}} night {{range}} · rated {{rating}} on average',
+    usuallyRated_other:
+      'Usually asleep by {{time}} · {{count}} nights {{range}} · rated {{rating}} on average',
+    keyLabel:
+      'Each bar runs from bedtime to waking, paler for {{low}} and fuller for {{high}}; outlined nights are not rated.',
+    notRated: 'Not rated',
     logANight: '+ Log a night',
   },
   notes: {

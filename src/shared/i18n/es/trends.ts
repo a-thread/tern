@@ -155,8 +155,13 @@ export const trends: Messages<typeof en> = {
       'Sueles dormirte hacia las {{time}} · {{count}} noches {{range}}',
     chart:
       'Sueño, {{length}} por noche de media, normalmente desde las {{time}}',
-    darker:
-      'Cada barra va de la hora de dormir al despertar. Las noches calificadas son más oscuras.',
+    usuallyRated_one:
+      'Sueles dormirte hacia las {{time}} · {{count}} noche {{range}} · calificación media {{rating}}',
+    usuallyRated_other:
+      'Sueles dormirte hacia las {{time}} · {{count}} noches {{range}} · calificación media {{rating}}',
+    keyLabel:
+      'Cada barra va de la hora de dormir al despertar, más clara para {{low}} y más llena para {{high}}; las noches solo con borde no tienen calificación.',
+    notRated: 'Sin calificar',
     logANight: '+ Registrar una noche',
   },
   notes: {

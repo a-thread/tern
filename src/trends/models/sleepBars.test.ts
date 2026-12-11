@@ -35,7 +35,7 @@ describe('sleepBars', () => {
     );
     expect(count).toBe(1);
     expect(bars).toEqual([
-      { key: '2026-12-09', bed: 660, wake: 1140, rated: true },
+      { key: '2026-12-09', bed: 660, wake: 1140, rating: 4 },
     ]);
   });
 
@@ -82,5 +82,37 @@ describe('sleepBars', () => {
       '2026-12-10',
     );
     expect([chart.top, chart.bottom]).toEqual([5 * 60, 33 * 60]);
+  });
+
+  it('averages the ratings given, and leaves it out when none were', () => {
+    const a = night(8, [23, 0], [7, 0], 480, 2);
+    const b = night(9, [23, 0], [7, 0], 480, 5);
+    const c = night(10, [23, 0], [7, 0], 480);
+    const rated = sleepBars(
+      { [a.day]: a, [b.day]: b, [c.day]: c },
+      TrendRange.Week,
+      '2026-12-10',
+    );
+    expect(rated.averageRating).toBe(3.5);
+    expect(
+      sleepBars({ [c.day]: c }, TrendRange.Week, '2026-12-10').averageRating,
+    ).toBeNull();
+  });
+
+  it('shades a week by its middle rating', () => {
+    const nights = Object.fromEntries(
+      [
+        [7, 2],
+        [8, 4],
+        [9, 5],
+        [10, null],
+      ].map(([d, r]) => {
+        const n = night(d as number, [23, 0], [7, 0], 480, r as number | null);
+        return [n.day, n];
+      }),
+    );
+    expect(
+      sleepBars(nights, TrendRange.SixMonths, '2026-12-10').bars[0].rating,
+    ).toBe(4);
   });
 });
