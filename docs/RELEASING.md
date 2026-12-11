@@ -106,23 +106,13 @@ after trying it on a phone.
 
 ## Adding a health permission
 
-Play's Health apps form (App content > Health apps) only offers a box for a permission it has seen in
-an uploaded bundle, and it rejects a release whose bundle asks for a permission the form doesn't
-describe. The release job's upload is all or nothing, so the first release with a new
-`android.permission.health.*` fails in `submit-android` with "You must let us know whether your app
-includes any health features", and Play keeps nothing. Get that bundle in by hand once:
+The first release with a new `android.permission.health.*` fails in `submit-android` ("You must let
+us know whether your app includes any health features"): Play only lets you describe a permission
+it has seen in an uploaded bundle. Once:
 
-1. From the failed run, download the `android-production` artifact (kept 5 days):
-   `gh run download <run id> -n android-production`.
-2. Play Console > Testing > Internal testing > Create new release: upload `tern-android.aab` and
-   **Save** it as a draft.
-3. App content > Health apps now lists the permission. Describe its use, like the others, and send
-   the change for review.
-4. Once it's approved, discard the draft and run Release by hand with **store-build** ticked
-   (`gh workflow run release.yml -f store-build=true`). That builds a new build number and tags the
-   version the failed run didn't.
-
-The iPhone side needs no upload: the HealthKit usage text is in `app.json`.
+1. `gh run download <run id> -n android-production` and save the `.aab` as a draft internal release.
+2. Describe the permission under App content > Health apps and send it for review.
+3. Once approved, discard the draft and `gh workflow run release.yml -f store-build=true`.
 
 ## Store listings
 
