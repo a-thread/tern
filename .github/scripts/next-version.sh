@@ -18,6 +18,8 @@ rank() { case "$1" in major) echo 3 ;; minor) echo 2 ;; patch) echo 1 ;; *) echo
 raise() { if [ "$(rank "$1")" -gt "$(rank "$bump")" ]; then bump="$1"; fi; }
 
 while IFS= read -r -d $'\x1e' commit; do
+  # git log ends each entry with a newline, so every commit after the first starts with one.
+  commit="${commit#$'\n'}"
   subject="$(printf '%s' "$commit" | sed -n '1p')"
   if printf '%s' "$subject" | grep -Eq '^[a-z]+(\([^)]*\))?!:' ||
     printf '%s' "$commit" | grep -Eq '^BREAKING[ -]CHANGE:'; then
