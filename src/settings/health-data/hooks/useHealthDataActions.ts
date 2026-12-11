@@ -18,19 +18,30 @@ export function useHealthDataActions(
   const toast = useToast();
   const healthApp = healthAppName();
   // A ref, not the state: a second tap before the next render must see the first one running.
-  const running = useRef(false);
+  const current = useRef<Promise<void> | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const start = (run: () => Promise<void>) => {
+    const done = (async () => {
+      setBusy(true);
+      try {
+        await run();
+      } finally {
+        current.current = null;
+        setBusy(false);
+      }
+    })();
+    current.current = done;
+    return done;
+  };
+  /** For taps: a second one while something runs is dropped. */
   const once = (run: () => Promise<void>) => async () => {
-    if (running.current) return;
-    running.current = true;
-    setBusy(true);
-    try {
-      await run();
-    } finally {
-      running.current = false;
-      setBusy(false);
-    }
+    if (!current.current) await start(run);
+  };
+  /** For switches: waits its turn, so switching a type on mid-sync still asks for it. */
+  const queued = (run: () => Promise<void>) => async () => {
+    while (current.current) await current.current;
+    await start(run);
   };
 
   const syncNow = once(async () => {
@@ -52,14 +63,14 @@ export function useHealthDataActions(
     );
   });
 
-  const allowSteps = once(async () => {
+  const askSteps = async () => {
     if ((await activity.connect()) !== HealthAccess.Connected)
       toast.show(t('settings.healthData.allowSteps', { healthApp }));
-  });
-  const allowWorkouts = once(async () => {
+  };
+  const askWorkouts = async () => {
     if (!(await movement.connectWorkouts()))
       toast.show(t('settings.healthData.allowTernToRead2', { healthApp }));
-  });
+  };
 
   // Asks only for the switched-on types still waiting, each on its own, so one refusal can't skip the other.
   const connectWaiting = once(async () => {
@@ -85,5 +96,13 @@ export function useHealthDataActions(
     }
   });
 
-  return { busy, syncNow, allowSteps, allowWorkouts, connectWaiting };
+  return {
+    busy,
+    syncNow,
+    connectWaiting,
+    allowSteps: once(askSteps),
+    allowWorkouts: once(askWorkouts),
+    switchStepsOn: queued(askSteps),
+    switchWorkoutsOn: queued(askWorkouts),
+  };
 }

@@ -70,8 +70,15 @@ export default function HealthDataScreen() {
   const rows = [stepsRow, workoutsRow];
   const reading = rows.includes(HealthRowState.Reading);
   const action = healthSummaryAction(app, rows);
-  const { busy, syncNow, allowSteps, allowWorkouts, connectWaiting } =
-    useHealthDataActions(stepsRow, workoutsRow);
+  const {
+    busy,
+    syncNow,
+    connectWaiting,
+    allowSteps,
+    allowWorkouts,
+    switchStepsOn,
+    switchWorkoutsOn,
+  } = useHealthDataActions(stepsRow, workoutsRow);
 
   const stepsAverage = weekStepsAverage(activity.healthStepsByDay, today);
   const stepsToday = activity.healthStepsByDay[today] ?? 0;
@@ -207,7 +214,7 @@ export default function HealthDataScreen() {
                 onToggle={(v) => {
                   patchHealthData({ readSteps: v });
                   if (v && activity.status === HealthAccess.NeedsPermission)
-                    allowSteps();
+                    switchStepsOn();
                 }}
                 action={
                   stepsRow === HealthRowState.NeedsPermission
@@ -233,7 +240,7 @@ export default function HealthDataScreen() {
                   onToggle={(v) => {
                     patchHealthData({ readWorkouts: v });
                     // connect() checks access afresh, so a permission removed elsewhere is asked for again.
-                    if (v) allowWorkouts();
+                    if (v) switchWorkoutsOn();
                   }}
                   action={
                     !settings.trackMovement

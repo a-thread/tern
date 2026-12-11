@@ -323,6 +323,33 @@ describe('Health data screen', () => {
       expect(warn).toHaveBeenCalled();
     });
 
+    it('switching Workouts on during Sync now still asks once the sync is done', async () => {
+      let finishSync: () => void = () => {};
+      const steps = source(HealthAccess.Connected);
+      const workouts = createMemoryWorkoutsSource();
+      const connect = jest.spyOn(workouts, 'connect');
+      const { getByText, getByLabelText } = await open(steps, {
+        workouts,
+        trackMovement: true,
+        healthData: { readSteps: true, readWorkouts: false },
+      });
+      jest.spyOn(steps, 'getRange').mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            finishSync = () => resolve({});
+          }),
+      );
+      await act(async () => {
+        fireEvent.press(getByText('Sync now'));
+      });
+      await act(async () => {
+        fireEvent.press(getByLabelText('Workouts'));
+      });
+      expect(connect).not.toHaveBeenCalled();
+      await act(async () => finishSync());
+      expect(connect).toHaveBeenCalledTimes(1);
+    });
+
     it('a double tap on Allow access sends one request', async () => {
       const workouts = createMemoryWorkoutsSource();
       const connect = jest.spyOn(workouts, 'connect');
