@@ -39,12 +39,12 @@ export default function SleepScreen({ navigation, route }: Props) {
   // Times start from the night itself, else the usual ones, so a typical night is one tap on Save.
   const [bed, setBed] = useState(() =>
     night?.times
-      ? offsetOf(night.times.bedAt)
+      ? offsetOf(day, night.times.bedAt)
       : toOffset(sleep.usual?.bedMinutes ?? SleepLimits.DEFAULT_BED_MINUTES),
   );
   const [wake, setWake] = useState(() =>
     night?.times
-      ? offsetOf(night.times.wakeAt)
+      ? offsetOf(day, night.times.wakeAt)
       : toOffset(sleep.usual?.wakeMinutes ?? SleepLimits.DEFAULT_WAKE_MINUTES),
   );
   // A night read from the health app stays read-only until you choose your own times.

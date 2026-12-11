@@ -1,4 +1,4 @@
-import { addDays, weekStartKey } from '@shared/utils/date';
+import { addDays, parseDayKey, weekStartKey } from '@shared/utils/date';
 import {
   timedNights,
   type SleepNight,
@@ -13,16 +13,20 @@ export type SleepBar = {
   rated: boolean;
 };
 
-/** The chart runs from 6 pm (top) to noon (bottom). */
+/** The chart runs from 6 pm to noon, or on to the latest wake time when a night runs later. */
 export class SleepChart {
   static readonly LENGTH = 18 * 60;
+  static readonly MAX = 24 * 60;
 }
 
-/** Minutes after 6 pm; past noon stops at the bottom. */
-export const afterSixPm = (iso: string) => {
-  const d = new Date(iso);
-  const minutes = d.getHours() * 60 + d.getMinutes();
-  return Math.min((minutes - 18 * 60 + 24 * 60) % (24 * 60), SleepChart.LENGTH);
+/** Minutes from 6 pm the evening before `day`, the top of the chart. */
+export const afterSixPm = (day: string, iso: string) => {
+  const top = parseDayKey(addDays(day, -1));
+  top.setHours(18);
+  return Math.min(
+    Math.max(Math.round((Date.parse(iso) - top.getTime()) / 60_000), 0),
+    SleepChart.MAX,
+  );
 };
 
 const median = (values: number[]) => {
@@ -41,6 +45,8 @@ export function sleepBars(
   today: string,
 ): {
   bars: SleepBar[];
+  /** How far down the chart runs, in minutes after 6 pm. */
+  length: number;
   averageMinutes: number | null;
   usualBed: number | null;
   count: number;
@@ -49,8 +55,8 @@ export function sleepBars(
   const timed = timedNights(nights, from, today);
   const each = timed.map((n) => ({
     key: n.day,
-    bed: afterSixPm(n.times.bedAt),
-    wake: afterSixPm(n.times.wakeAt),
+    bed: afterSixPm(n.day, n.times.bedAt),
+    wake: afterSixPm(n.day, n.times.wakeAt),
     rated: n.rating !== null,
   }));
   let bars = each;
@@ -67,8 +73,10 @@ export function sleepBars(
       rated: list.some((b) => b.rated),
     }));
   }
+  const latest = Math.max(0, ...bars.map((b) => b.wake));
   return {
     bars,
+    length: Math.max(SleepChart.LENGTH, Math.ceil(latest / 60) * 60),
     count: timed.length,
     averageMinutes: timed.length
       ? Math.round(

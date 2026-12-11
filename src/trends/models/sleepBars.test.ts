@@ -23,8 +23,8 @@ const night = (
 
 describe('sleepBars', () => {
   it('draws each night from bedtime to waking, in minutes after 6 pm', () => {
-    expect(afterSixPm(at(9, 23))).toBe(5 * 60);
-    expect(afterSixPm(at(10, 7))).toBe(13 * 60);
+    expect(afterSixPm('2026-12-10', at(9, 23))).toBe(5 * 60);
+    expect(afterSixPm('2026-12-10', at(10, 7))).toBe(13 * 60);
     const { bars, count } = sleepBars(
       {
         '2026-12-09': night(9, [23, 0], [7, 0], 480, 4),
@@ -42,6 +42,7 @@ describe('sleepBars', () => {
   it('averages the length and finds the usual bedtime', () => {
     const a = night(8, [23, 0], [7, 0], 480);
     const b = night(9, [0, 0], [7, 0], 420);
+    b.times!.bedAt = at(9, 0); // midnight, on the day itself
     const out = sleepBars(
       { [a.day]: a, [b.day]: b },
       TrendRange.Week,
@@ -62,5 +63,17 @@ describe('sleepBars', () => {
     expect(
       sleepBars(nights, TrendRange.SixMonths, '2026-12-10').bars,
     ).toHaveLength(1);
+  });
+
+  it('runs past noon only when a night does, to the hour after the latest wake', () => {
+    const usual = night(9, [23, 0], [7, 0]);
+    expect(
+      sleepBars({ [usual.day]: usual }, TrendRange.Week, '2026-12-10').length,
+    ).toBe(18 * 60);
+    const shift = night(10, [8, 0], [15, 30]);
+    shift.times!.bedAt = at(10, 8);
+    expect(
+      sleepBars({ [shift.day]: shift }, TrendRange.Week, '2026-12-10').length,
+    ).toBe(22 * 60);
   });
 });

@@ -11,7 +11,7 @@ import { useSleep } from '@/domain/sleep/SleepContext';
 import { sleepLength } from '@/domain/sleep/models/sleepWords';
 import { TrendCard, TrendFigure } from '../TrendCard';
 import { TrendRange, TrendRanges } from '../../models/trendRange';
-import { SleepChart, sleepBars } from '../../models/sleepBars';
+import { sleepBars } from '../../models/sleepBars';
 
 const HEIGHT = 120;
 
@@ -22,12 +22,12 @@ export function SleepTrendCard({ range }: { range: TrendRange }) {
   const today = useDayKey();
   const navigation = useRootNavigation();
   const { nights } = useSleep();
-  const { bars, averageMinutes, usualBed, count } = sleepBars(
+  const { bars, length, averageMinutes, usualBed, count } = sleepBars(
     nights,
     range,
     today,
   );
-  const y = (minutes: number) => (minutes / SleepChart.LENGTH) * HEIGHT;
+  const y = (minutes: number) => (minutes / length) * HEIGHT;
   const bedClock =
     usualBed === null
       ? null
@@ -59,7 +59,9 @@ export function SleepTrendCard({ range }: { range: TrendRange }) {
           >
             <View style={s.axis}>
               <Text style={s.tick}>{clockTime(18 * 60)}</Text>
-              <Text style={s.tick}>{clockTime(12 * 60)}</Text>
+              <Text style={s.tick}>
+                {clockTime((18 * 60 + length) % (24 * 60))}
+              </Text>
             </View>
             <View style={s.bars}>
               {bars.map((b) => (

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { Group, Row, ToggleRow } from '@shared/components/ui';
+import { space } from '@shared/theme';
 import { healthAppName } from '@shared/utils/healthApp';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
 import { useSettings } from '../../domain/settings/SettingsContext';
@@ -35,7 +36,7 @@ export default function SleepSettingsScreen() {
         />
       </Group>
       {sleep.available ? (
-        <Group style={{ marginTop: 16 }}>
+        <Group style={{ marginTop: space.lg }}>
           <Row
             title={t('settings.sleepSettings.healthData')}
             sub={
