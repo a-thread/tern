@@ -101,7 +101,8 @@ describe('Sleep screen', () => {
       fireEvent.press(ui.getByLabelText('How you slept: Rested'));
     });
     await act(async () => {
-      fireEvent.press(ui.getByText('Save'));
+      // The big button at the bottom; the header has a Save too.
+      fireEvent.press(ui.getAllByText('Save').at(-1)!);
     });
     await waitFor(() => expect(saved).toHaveBeenCalled());
     expect(lastSaved(saved)).toMatchObject({
@@ -126,7 +127,8 @@ describe('Sleep screen', () => {
     });
     ui.getByLabelText('Bedtime');
     await act(async () => {
-      fireEvent.press(ui.getByText('Save'));
+      // The big button at the bottom; the header has a Save too.
+      fireEvent.press(ui.getAllByText('Save').at(-1)!);
     });
     await waitFor(() => expect(saved).toHaveBeenCalled());
     expect(lastSaved(saved)).toMatchObject({
@@ -146,7 +148,8 @@ describe('Sleep screen', () => {
     });
     ui.getByText('7 h 45 m', { includeHiddenElements: true });
     await act(async () => {
-      fireEvent.press(ui.getByText('Save'));
+      // The big button at the bottom; the header has a Save too.
+      fireEvent.press(ui.getAllByText('Save').at(-1)!);
     });
     await waitFor(() => expect(saved).toHaveBeenCalled());
     expect(lastSaved(saved)).toMatchObject({

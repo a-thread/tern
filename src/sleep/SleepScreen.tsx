@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { font, space } from '@shared/theme';
+import { space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, SheetNav } from '@shared/components/ui';
+import { Group, SheetPage } from '@shared/components/ui';
 import { ScoreChoice } from '@shared/components/ScoreChoice/ScoreChoice';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { dayWord } from '@shared/utils/date';
@@ -31,7 +30,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Sleep'>;
 export default function SleepScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const s = useStyles();
-  const insets = useSafeAreaInsets();
   const { today } = useViewedDay();
   const { day } = route.params;
   const sleep = useSleep();
@@ -83,117 +81,92 @@ export default function SleepScreen({ navigation, route }: Props) {
     sleep.access === HealthAccess.Connected;
 
   return (
-    <View
-      style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
+    <SheetPage
+      title={t('sleep.sleepScreen.title')}
+      onCancel={() => navigation.goBack()}
+      save={{ onPress: save, disabled: !changed }}
+      heading={t('sleep.sleepScreen.howDidYouSleep')}
+      subheading={dayWord(day, today)}
     >
-      <SheetNav
-        title={t('sleep.sleepScreen.title')}
-        leftLabel={t('shared.action.cancel')}
-        onLeftPress={() => navigation.goBack()}
-        rightLabel={t('shared.action.save')}
-        onRightPress={save}
-        rightDisabled={!changed}
+      <SleepHero
+        length={shown ? sleepLength(shown.asleepMinutes) : null}
+        times={shown ? bedToWake(shown) : null}
+        rating={rating}
       />
 
-      <ScrollView
-        contentContainerStyle={{
-          paddingHorizontal: space.lg,
-          paddingBottom: 40,
-        }}
-      >
-        <View style={s.head}>
-          <Text style={s.title}>{t('sleep.sleepScreen.howDidYouSleep')}</Text>
-          <Text style={s.sub}>{dayWord(day, today)}</Text>
-        </View>
-
-        <SleepHero
-          length={shown ? sleepLength(shown.asleepMinutes) : null}
-          times={shown ? bedToWake(shown) : null}
-          rating={rating}
-        />
-
-        <Group style={s.group}>
-          {ownTimes ? (
-            <SleepWindow
-              bed={bed}
-              wake={wake}
-              onChange={(b, w) => {
-                setBed(b);
-                setWake(w);
-              }}
-            />
-          ) : (
-            <View>
-              <Text style={s.rowTitle}>
-                {night?.times ? bedToWake(night.times) : ''}
+      <Group style={s.group}>
+        {ownTimes ? (
+          <SleepWindow
+            bed={bed}
+            wake={wake}
+            onChange={(b, w) => {
+              setBed(b);
+              setWake(w);
+            }}
+          />
+        ) : (
+          <View>
+            <Text style={s.rowTitle}>
+              {night?.times ? bedToWake(night.times) : ''}
+            </Text>
+            <Text style={s.rowSub}>
+              {t('sleep.sleepScreen.fromHealth', { healthApp })}
+            </Text>
+            <Pressable
+              onPress={() => setOwnTimes(true)}
+              hitSlop={8}
+              accessibilityRole='button'
+              style={s.link}
+            >
+              <Text style={s.linkText}>
+                {t('sleep.sleepScreen.useMyOwnTimes')}
               </Text>
-              <Text style={s.rowSub}>
-                {t('sleep.sleepScreen.fromHealth', { healthApp })}
+            </Pressable>
+          </View>
+        )}
+      </Group>
+
+      <ScoreChoice
+        words={SleepScale.WORDS}
+        label={t('sleep.sleepScreen.rating')}
+        value={rating}
+        onChange={setRating}
+        color={colors.night}
+        tint={colors.nightTint}
+      />
+
+      <Text style={s.hint}>{t('sleep.sleepScreen.onlyForYou')}</Text>
+
+      {canGoBackToHealth || night ? (
+        <Group style={{ marginTop: space.lg }}>
+          {canGoBackToHealth ? (
+            <Pressable
+              style={s.row}
+              onPress={backToHealthTimes}
+              accessibilityRole='button'
+            >
+              <Text style={s.linkText}>
+                {t('sleep.sleepScreen.useHealthTimes', { healthApp })}
               </Text>
-              <Pressable
-                onPress={() => setOwnTimes(true)}
-                hitSlop={8}
-                accessibilityRole='button'
-                style={s.link}
-              >
-                <Text style={s.linkText}>
-                  {t('sleep.sleepScreen.useMyOwnTimes')}
-                </Text>
-              </Pressable>
-            </View>
-          )}
+            </Pressable>
+          ) : null}
+          {night && (night.source === SleepSource.Manual || night.rating) ? (
+            <Pressable
+              style={s.row}
+              onPress={removeIt}
+              accessibilityRole='button'
+            >
+              <Text style={s.danger}>{t('sleep.sleepScreen.remove')}</Text>
+            </Pressable>
+          ) : null}
         </Group>
-
-        <ScoreChoice
-          words={SleepScale.WORDS}
-          label={t('sleep.sleepScreen.rating')}
-          value={rating}
-          onChange={setRating}
-          color={colors.night}
-          tint={colors.nightTint}
-        />
-
-        <Text style={s.hint}>{t('sleep.sleepScreen.onlyForYou')}</Text>
-
-        {canGoBackToHealth || night ? (
-          <Group style={{ marginTop: space.lg }}>
-            {canGoBackToHealth ? (
-              <Pressable
-                style={s.row}
-                onPress={backToHealthTimes}
-                accessibilityRole='button'
-              >
-                <Text style={s.linkText}>
-                  {t('sleep.sleepScreen.useHealthTimes', { healthApp })}
-                </Text>
-              </Pressable>
-            ) : null}
-            {night && (night.source === SleepSource.Manual || night.rating) ? (
-              <Pressable
-                style={s.row}
-                onPress={removeIt}
-                accessibilityRole='button'
-              >
-                <Text style={s.danger}>{t('sleep.sleepScreen.remove')}</Text>
-              </Pressable>
-            ) : null}
-          </Group>
-        ) : null}
-      </ScrollView>
-    </View>
+      ) : null}
+    </SheetPage>
   );
 }
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    head: { paddingVertical: space.md },
-    title: {
-      fontFamily: font.display,
-      fontSize: 24,
-      color: colors.ink,
-      letterSpacing: -0.2,
-    },
-    sub: { ...typography.meta, marginTop: 4 },
     group: { padding: 13, marginBottom: space.md },
     rowTitle: typography.rowTitle,
     rowSub: { ...typography.caption, marginTop: 2 },
