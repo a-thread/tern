@@ -57,7 +57,7 @@ export function SheetPage({
         rightLabel={label}
         onRightPress={save.onPress}
         rightDisabled={save.disabled}
-        rightHidden
+        rightHidden={!typing}
       />
       <ScrollView
         keyboardShouldPersistTaps='handled'

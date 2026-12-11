@@ -65,6 +65,7 @@ describe('SheetPage', () => {
     expect(
       ui.getAllByText('Save', { includeHiddenElements: true }),
     ).toHaveLength(1);
+    expect(ui.getAllByText('Save')).toHaveLength(1);
     act(() => listeners.keyboardDidHide());
     expect(
       ui.getAllByText('Save', { includeHiddenElements: true }),
