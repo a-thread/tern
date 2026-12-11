@@ -115,4 +115,15 @@ describe('sleepBars', () => {
       sleepBars(nights, TrendRange.SixMonths, '2026-12-10').bars[0].rating,
     ).toBe(4);
   });
+
+  it('gives every day of the range a place, so one night is one thin bar', () => {
+    const one = night(9, [23, 0], [7, 0], 480);
+    const month = sleepBars({ [one.day]: one }, TrendRange.Month, '2026-12-10');
+    expect(month.slots).toHaveLength(30);
+    expect(month.slots.filter((s) => s.bar)).toHaveLength(1);
+    expect(month.slots[28]).toMatchObject({ key: '2026-12-09' });
+    expect(
+      sleepBars({ [one.day]: one }, TrendRange.SixMonths, '2026-12-10').slots,
+    ).toHaveLength(25);
+  });
 });

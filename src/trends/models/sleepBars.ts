@@ -57,6 +57,8 @@ export function sleepBars(
   today: string,
 ): {
   bars: SleepBar[];
+  /** One place per day in the range (per week for half a year), empty where nothing was recorded. */
+  slots: { key: string; bar: SleepBar | null }[];
   /** The chart's top and bottom, in minutes after noon the day before. */
   top: number;
   bottom: number;
@@ -92,8 +94,20 @@ export function sleepBars(
     (n): n is SleepNight & { rating: number } =>
       n.rating !== null && n.day >= from && n.day <= today,
   );
+  const byKey = new Map(bars.map((b) => [b.key, b]));
+  const last = range === TrendRange.SixMonths ? weekStartKey(today) : today;
+  const slotCount =
+    range === TrendRange.SixMonths
+      ? TrendRanges.WEEKLY_BARS
+      : TrendRanges.DAYS[range];
+  const step = range === TrendRange.SixMonths ? 7 : 1;
+  const slots = Array.from({ length: slotCount }, (_, i) => {
+    const key = addDays(last, -(slotCount - 1 - i) * step);
+    return { key, bar: byKey.get(key) ?? null };
+  });
   return {
     bars,
+    slots,
     averageRating: rated.length
       ? rated.reduce((sum, n) => sum + n.rating, 0) / rated.length
       : null,

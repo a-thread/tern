@@ -24,7 +24,7 @@ export function SleepTrendCard({ range }: { range: TrendRange }) {
   const today = useDayKey();
   const navigation = useRootNavigation();
   const { nights } = useSleep();
-  const { bars, top, bottom, averageMinutes, usualBed, count, averageRating } =
+  const { slots, top, bottom, averageMinutes, usualBed, count, averageRating } =
     sleepBars(nights, range, today);
   const y = (minutes: number) => ((minutes - top) / (bottom - top)) * HEIGHT;
   const clockOf = (minutes: number) =>
@@ -69,30 +69,32 @@ export function SleepTrendCard({ range }: { range: TrendRange }) {
               <Text style={s.tick}>{clockOf(bottom)}</Text>
             </View>
             <View style={s.bars}>
-              {bars.map((b) => (
-                <View key={b.key} style={s.column}>
-                  <View
-                    style={[
-                      s.bar,
-                      {
-                        top: y(b.bed),
-                        height: Math.max(2, y(b.wake) - y(b.bed)),
-                        borderColor: colors.night,
-                      },
-                    ]}
-                  >
-                    {b.rating === null ? null : (
-                      <View
-                        style={[
-                          s.fill,
-                          {
-                            backgroundColor: colors.night,
-                            opacity: SleepChart.SHADES[b.rating - 1],
-                          },
-                        ]}
-                      />
-                    )}
-                  </View>
+              {slots.map(({ key, bar: b }) => (
+                <View key={key} style={s.column}>
+                  {b ? (
+                    <View
+                      style={[
+                        s.bar,
+                        {
+                          top: y(b.bed),
+                          height: Math.max(2, y(b.wake) - y(b.bed)),
+                          borderColor: colors.night,
+                        },
+                      ]}
+                    >
+                      {b.rating === null ? null : (
+                        <View
+                          style={[
+                            s.fill,
+                            {
+                              backgroundColor: colors.night,
+                              opacity: SleepChart.SHADES[b.rating - 1],
+                            },
+                          ]}
+                        />
+                      )}
+                    </View>
+                  ) : null}
                 </View>
               ))}
             </View>
@@ -147,7 +149,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     chart: { flexDirection: 'row', height: HEIGHT, marginTop: space.md },
     axis: { justifyContent: 'space-between', marginRight: space.sm },
     tick: typography.caption,
-    bars: { flex: 1, flexDirection: 'row', gap: 2 },
+    bars: { flex: 1, flexDirection: 'row', gap: 1 },
     column: { flex: 1, height: HEIGHT },
     bar: {
       position: 'absolute',
