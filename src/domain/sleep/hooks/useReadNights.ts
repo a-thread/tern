@@ -73,5 +73,14 @@ export function useReadNights(
     return (await reloadRead()) !== null;
   }, [forget, reloadAccess, reloadRead]);
 
-  return { ready, access, nights, readSleep, readError, connect, sync };
+  return {
+    ready,
+    access,
+    nights,
+    readSleep,
+    readError,
+    readSamples: samples.length,
+    connect,
+    sync,
+  };
 }
