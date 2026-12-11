@@ -350,6 +350,64 @@ describe('Health data screen', () => {
       expect(connect).toHaveBeenCalledTimes(1);
     });
 
+    describe('a switch flipped during Sync now', () => {
+      async function syncing() {
+        let finishSync: () => void = () => {};
+        const steps = source(HealthAccess.Connected);
+        const workouts = createMemoryWorkoutsSource(false);
+        const connect = jest.spyOn(workouts, 'connect');
+        const ui = await open(steps, {
+          workouts,
+          trackMovement: true,
+          healthData: { readSteps: true, readWorkouts: false },
+        });
+        jest.spyOn(steps, 'getRange').mockImplementation(
+          () =>
+            new Promise((resolve) => {
+              finishSync = () => resolve({});
+            }),
+        );
+        await act(async () => {
+          fireEvent.press(ui.getByText('Sync now'));
+        });
+        const flip = () =>
+          act(async () => {
+            fireEvent.press(ui.getByLabelText('Workouts'));
+          });
+        return { connect, flip, finish: () => act(async () => finishSync()) };
+      }
+
+      it('asks once, however many times it was switched on', async () => {
+        const { connect, flip, finish } = await syncing();
+        await flip(); // on
+        await flip(); // off
+        await flip(); // on
+        await finish();
+        expect(connect).toHaveBeenCalledTimes(1);
+      });
+
+      it('doesn’t ask once it has been switched back off', async () => {
+        const { connect, flip, finish } = await syncing();
+        await flip(); // on
+        await flip(); // off
+        await finish();
+        expect(connect).not.toHaveBeenCalled();
+      });
+    });
+
+    it('says so when asking throws, instead of failing silently', async () => {
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+      const workouts = createMemoryWorkoutsSource();
+      jest.spyOn(workouts, 'connect').mockRejectedValue(new Error('native'));
+      const { getByText, findByText } = await open(connected(), {
+        workouts,
+        trackMovement: true,
+      });
+      fireEvent.press(getByText('Allow access'));
+      await findByText("Couldn't connect Health Connect — please try again.");
+      expect(warn).toHaveBeenCalled();
+    });
+
     it('a double tap on Allow access sends one request', async () => {
       const workouts = createMemoryWorkoutsSource();
       const connect = jest.spyOn(workouts, 'connect');
