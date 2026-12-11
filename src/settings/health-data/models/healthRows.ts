@@ -16,7 +16,7 @@ export const healthRowState = (on: boolean, access: HealthAccess) =>
       ? HealthRowState.Reading
       : HealthRowState.NeedsPermission;
 
-/** What the summary card offers: one action at most. */
+/** What the summary card offers: one action at most. Connect is for first-time setup only. */
 export enum HealthSummaryAction {
   None = 'none',
   Connect = 'connect',
@@ -31,7 +31,9 @@ export function healthSummaryAction(
   if (app === HealthAppState.NotInstalled) return HealthSummaryAction.Install;
   if (app === HealthAppState.NeedsUpdate) return HealthSummaryAction.Update;
   if (app !== HealthAppState.Ready) return HealthSummaryAction.None;
-  return rows.includes(HealthRowState.NeedsPermission)
+  // Once something is read, a type still waiting is asked for from its own row, not here too.
+  return rows.includes(HealthRowState.NeedsPermission) &&
+    !rows.includes(HealthRowState.Reading)
     ? HealthSummaryAction.Connect
     : HealthSummaryAction.None;
 }

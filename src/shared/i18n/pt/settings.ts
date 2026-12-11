@@ -421,7 +421,7 @@ export const settings: Messages<typeof en> = {
     synced: 'Sincronizado.',
     couldntSync: 'Não foi possível sincronizar — tente de novo.',
     notConnectedYet:
-      'Ainda não conectado. Toque em Conectar para permitir o acesso.',
+      'Sincronizado. Alguns dados ainda não têm permissão: toque em Permitir acesso embaixo deles.',
     allowSteps:
       'Permita que o Tern leia os passos no app {{healthApp}} para contá-los.',
     allowTernToRead2:

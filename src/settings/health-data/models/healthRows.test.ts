@@ -38,9 +38,16 @@ describe('healthSummaryAction', () => {
     );
   });
 
-  it('offers Connect only while a switched-on type still needs permission', () => {
+  it('offers Connect only while nothing is read and a switched-on type waits', () => {
+    expect(
+      healthSummaryAction(HealthAppState.Ready, [
+        HealthRowState.NeedsPermission,
+        HealthRowState.Off,
+      ]),
+    ).toBe(HealthSummaryAction.Connect);
+    // Steps already read: workouts are asked for from their own row instead.
     expect(healthSummaryAction(HealthAppState.Ready, waiting)).toBe(
-      HealthSummaryAction.Connect,
+      HealthSummaryAction.None,
     );
     expect(
       healthSummaryAction(HealthAppState.Ready, [

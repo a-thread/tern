@@ -49,8 +49,8 @@ and never stored, so nothing is duplicated. Logging movement by hand always work
 
 Each type (Steps, Workouts) is a switch on Settings → Health data. Switching one on asks for that
 type's permission, and the row says what was read over the past week, or "Tern can't read these yet"
-with _Allow access_. One _Connect_ button sits on the summary card while anything switched on still
-needs permission. _Sync now_ re-reads every type. Between returns to the app, the 5-minute re-read
+with _Allow access_. Before anything is read, one _Connect_ button on the summary card asks for every
+switched-on type; after that, a type still waiting is asked for from its own row only. _Sync now_ re-reads every type. Between returns to the app, the 5-minute re-read
 skips past days (`src/domain/health/utils/pastDayCache.ts`) and reads only today and yesterday,
 since a watch or ring often syncs the next morning. Coming back to the app, _Sync now_ and pull to
 refresh drop that cache and read everything again, so access allowed meanwhile shows up.

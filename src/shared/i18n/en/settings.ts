@@ -404,7 +404,8 @@ export const settings = {
     syncNow: 'Sync now',
     synced: 'Synced.',
     couldntSync: "Couldn't sync — please try again.",
-    notConnectedYet: 'Not connected yet. Tap Connect to allow access.',
+    notConnectedYet:
+      "Synced. Some data isn't allowed yet: tap Allow access under it.",
     allowSteps: 'Allow Tern to read steps in {{healthApp}} to count them.',
     allowTernToRead2:
       'Allow Tern to read workouts in {{healthApp}} to count them.',

@@ -227,13 +227,17 @@ describe('Health data screen', () => {
       jest.replaceProperty(Platform, 'OS', 'android');
     });
 
-    it('asks for workouts from their own row while steps are already connected', async () => {
+    it('asks for workouts from their own row while steps are already connected, with no Connect button', async () => {
       const workouts = createMemoryWorkoutsSource();
-      const { getByText, findByText } = await open(connected(), {
-        workouts,
-        trackMovement: true,
-      });
-      getByText('Not connected');
+      const { getByText, findByText, queryByText, queryByLabelText } =
+        await open(connected(), {
+          workouts,
+          trackMovement: true,
+        });
+      // Steps are read, so the card says so rather than "Not connected".
+      expect(queryByText('Not connected')).toBeNull();
+      getByText(/Last synced/);
+      expect(queryByLabelText('Connect Health Connect')).toBeNull();
       await act(async () => {
         fireEvent.press(getByText('Allow access'));
       });
@@ -428,7 +432,9 @@ describe('Health data screen', () => {
         trackMovement: true,
       });
       fireEvent.press(getByText('Sync now'));
-      await findByText('Not connected yet. Tap Connect to allow access.');
+      await findByText(
+        "Synced. Some data isn't allowed yet: tap Allow access under it.",
+      );
     });
 
     it('points to movement settings while movement is off, without asking', async () => {
