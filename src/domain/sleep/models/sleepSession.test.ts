@@ -1,5 +1,5 @@
-import { SleepStage } from './models/sleepSample';
-import { sessionToSamples } from './sleep.healthconnect';
+import { SleepStage } from './sleepSample';
+import { sessionToSamples } from './sleepSession';
 
 describe('sessionToSamples', () => {
   it('turns each stage into a sample from the app that wrote it', () => {

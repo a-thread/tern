@@ -2,6 +2,7 @@ import { Linking, Platform } from 'react-native';
 
 import { healthEnabled } from './healthEnabled';
 import { loadHealthKit } from './healthkit';
+import { loadHealthConnect } from './healthConnect';
 import {
   createMemoryHealthAppRepository,
   type HealthAppRepository,
@@ -46,15 +47,8 @@ function healthKitApp(): HealthAppRepository {
 }
 
 function healthConnectApp(): HealthAppRepository {
-  let hc: any;
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    hc = require('react-native-health-connect');
-  } catch {
-    return createMemoryHealthAppRepository(HealthAppState.Unavailable);
-  }
-  if (typeof hc?.getSdkStatus !== 'function')
-    return createMemoryHealthAppRepository(HealthAppState.Unavailable);
+  const hc = loadHealthConnect();
+  if (!hc) return createMemoryHealthAppRepository(HealthAppState.Unavailable);
 
   return {
     state: async () => {
