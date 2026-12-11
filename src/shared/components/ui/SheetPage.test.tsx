@@ -72,4 +72,16 @@ describe('SheetPage', () => {
     ).toHaveLength(2);
     jest.restoreAllMocks();
   });
+
+  it('can drop the nav Save or the big Save for a sheet with one action', () => {
+    const { ui: noTop } = page({ topSave: false });
+    expect(
+      noTop.getAllByText('Save', { includeHiddenElements: true }),
+    ).toHaveLength(1);
+
+    const { ui: noBig } = page({ bigSave: false });
+    expect(
+      noBig.getAllByText('Save', { includeHiddenElements: true }),
+    ).toHaveLength(1);
+  });
 });

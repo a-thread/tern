@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { font, radius, space } from '@shared/theme';
+import { radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
-import { Group, GroupLabel, Stepper } from '@shared/components/ui';
+import { BigButton, Group, GroupLabel, Stepper } from '@shared/components/ui';
 import { Meals } from '@/domain/food/models/meals';
 import { useFood } from '@/domain/food/FoodContext';
 import { MealPicker } from '@/food/components/MealPicker/MealPicker';
@@ -196,16 +196,17 @@ export function MealAdder({
         />
       </View>
 
-      <Pressable style={s.bigBtn} onPress={add}>
-        <Text style={s.bigBtnText}>
-          {t(
+      <View style={s.action}>
+        <BigButton
+          label={t(
             makes === null
               ? 'food.mealAdder.addAllToMeal'
               : 'food.mealAdder.addToMeal',
             { meal: targetLabel.toLowerCase() },
           )}
-        </Text>
-      </Pressable>
+          onPress={add}
+        />
+      </View>
     </>
   );
 }
@@ -217,14 +218,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       borderRadius: radius.lg,
       padding: space.md,
     },
-    bigBtn: {
-      backgroundColor: colors.coralFill,
-      borderRadius: radius.lg,
-      paddingVertical: 14,
-      alignItems: 'center',
-      marginTop: space.lg,
-    },
-    bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
+    action: { marginTop: space.lg },
     scaleRow: { flexDirection: 'row', alignItems: 'center' },
     scaleTitle: typography.rowTitle,
     scaleSub: { ...typography.caption, marginTop: 1 },
