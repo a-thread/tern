@@ -95,6 +95,13 @@ describe('useAdaptiveTarget', () => {
     expect(result.current.offer).toBe(false);
   });
 
+  it('turns suggestions off without touching the target', async () => {
+    const { result } = await settle();
+    await waitFor(() => expect(result.current.offer).toBe(true));
+    act(() => result.current.turnOff());
+    expect(mockUpdate).toHaveBeenCalledWith({ adaptTarget: false });
+  });
+
   it('does nothing while off, and is unavailable without weight tracking', async () => {
     mockSettings.adaptTarget = false;
     const off = renderHook(() => useAdaptiveTarget());
