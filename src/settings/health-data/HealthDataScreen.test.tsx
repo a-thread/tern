@@ -323,6 +323,29 @@ describe('Health data screen', () => {
       expect(warn).toHaveBeenCalled();
     });
 
+    it('a double tap on Allow access sends one request', async () => {
+      const workouts = createMemoryWorkoutsSource();
+      const connect = jest.spyOn(workouts, 'connect');
+      const { getByText } = await open(connected(), {
+        workouts,
+        trackMovement: true,
+      });
+      await act(async () => {
+        fireEvent.press(getByText('Allow access'));
+        fireEvent.press(getByText('Allow access'));
+      });
+      expect(connect).toHaveBeenCalledTimes(1);
+    });
+
+    it('Sync now says not connected while Workouts still waits for permission', async () => {
+      const { getByText, findByText } = await open(connected(), {
+        workouts: createMemoryWorkoutsSource(false),
+        trackMovement: true,
+      });
+      fireEvent.press(getByText('Sync now'));
+      await findByText('Not connected yet. Tap Connect to allow access.');
+    });
+
     it('points to movement settings while movement is off, without asking', async () => {
       const workouts = createMemoryWorkoutsSource();
       const { getByText } = await open(connected(), { workouts });

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { useToast } from '@shared/state/ToastContext';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { healthAccessPath, healthAppName } from '@shared/utils/healthApp';
 import { formatNumber } from '@shared/i18n/formatNumber';
@@ -45,6 +44,7 @@ import {
   weekWorkoutCount,
 } from './models/healthRows';
 import { HealthTypeRow } from './components/HealthTypeRow/HealthTypeRow';
+import { useHealthDataActions } from './hooks/useHealthDataActions';
 import { t } from '@shared/i18n/i18n';
 
 export default function HealthDataScreen() {
@@ -58,8 +58,6 @@ export default function HealthDataScreen() {
   const movement = useMovement();
   const activity = useActivity();
   const lastSynced = useLastSynced();
-  const toast = useToast();
-  const [busy, setBusy] = useState(false);
   const healthApp = healthAppName();
   const app = activity.healthApp;
 
@@ -72,6 +70,8 @@ export default function HealthDataScreen() {
   const rows = [stepsRow, workoutsRow];
   const reading = rows.includes(HealthRowState.Reading);
   const action = healthSummaryAction(app, rows);
+  const { busy, syncNow, allowSteps, allowWorkouts, connectWaiting } =
+    useHealthDataActions(stepsRow, workoutsRow);
 
   const stepsAverage = weekStepsAverage(activity.healthStepsByDay, today);
   const stepsToday = activity.healthStepsByDay[today] ?? 0;
@@ -88,77 +88,6 @@ export default function HealthDataScreen() {
 
   const patchHealthData = (patch: Partial<typeof hd>) =>
     updateSettings({ healthData: { ...hd, ...patch } });
-
-  const syncNow = async () => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const [steps, workoutsRead] = await Promise.all([
-        activity.refresh(),
-        workoutsRow === HealthRowState.Off
-          ? Promise.resolve(true)
-          : movement.syncWorkouts(),
-      ]);
-      // Only the switched-on types count, so a Steps switch left off can't make it say "not connected".
-      const stepsOn = stepsRow !== HealthRowState.Off;
-      toast.show(
-        (stepsOn && steps === 'failed') || !workoutsRead
-          ? t('settings.healthData.couldntSync')
-          : stepsOn && steps !== HealthAccess.Connected
-            ? t('settings.healthData.notConnectedYet')
-            : t('settings.healthData.synced'),
-      );
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  // One permission request at a time: a second while a sheet is open can be refused or shown twice.
-  const guarded = (ask: () => Promise<void>) => async () => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      await ask();
-    } finally {
-      setBusy(false);
-    }
-  };
-  const allowSteps = guarded(async () => {
-    if ((await activity.connect()) !== HealthAccess.Connected)
-      toast.show(t('settings.healthData.allowSteps', { healthApp }));
-  });
-  const allowWorkouts = guarded(async () => {
-    if (!(await movement.connectWorkouts()))
-      toast.show(t('settings.healthData.allowTernToRead2', { healthApp }));
-  });
-
-  // Asks only for the switched-on types still waiting, each on its own, so one refusal can't skip the other.
-  const connectWaiting = async () => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const steps =
-        stepsRow !== HealthRowState.NeedsPermission ||
-        (await activity.connect()) === HealthAccess.Connected;
-      const workouts =
-        workoutsRow !== HealthRowState.NeedsPermission ||
-        (await movement.connectWorkouts());
-      toast.show(
-        !steps
-          ? t('settings.healthData.allowSteps', { healthApp })
-          : !workouts
-            ? t('settings.healthData.allowTernToRead2', { healthApp })
-            : t('shared.useConnectHealth.isConnected', { healthApp }),
-      );
-    } catch (e) {
-      console.warn(`Could not connect ${healthApp}`, e);
-      toast.show(
-        t('shared.useConnectHealth.couldntConnectPleaseTry', { healthApp }),
-      );
-    } finally {
-      setBusy(false);
-    }
-  };
 
   const statusLine = !activity.ready
     ? ''
