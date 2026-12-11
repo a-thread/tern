@@ -41,6 +41,8 @@ type SleepContextValue = {
   access: HealthAccess;
   /** Whether sleep can be read from the health app in this build. */
   available: boolean;
+  /** Re-reads only the nights logged or rated by hand, as when another phone changed them. */
+  reloadLogged: () => Promise<unknown>;
   /** Re-reads the health app's nights afresh. False if the read failed. */
   syncSleep: () => Promise<boolean>;
   /** Asks for permission to read sleep, then reloads. Resolves to whether it was granted. */
@@ -269,6 +271,7 @@ export function SleepProvider({
     () => ({
       ready: entriesReady && readReady,
       reload,
+      reloadLogged: reloadEntries,
       syncSleep,
       enabled: settings.trackSleep,
       access,
@@ -289,6 +292,7 @@ export function SleepProvider({
       entriesReady,
       readReady,
       reload,
+      reloadEntries,
       syncSleep,
       settings.trackSleep,
       access,

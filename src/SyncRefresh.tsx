@@ -32,7 +32,7 @@ export function SyncRefresh() {
     water_entries: useWater().reload,
     mood_checkins: useMood().reload,
     digestion_entries: useDigestion().reload,
-    sleep_nights: useSleep().reload,
+    sleep_nights: useSleep().reloadLogged,
     meal_checkins: useMealCheckIns().reload,
     movement_entries: useMovement().reload,
     day_notes: useDayNotes().reload,
