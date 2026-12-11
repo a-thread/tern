@@ -5,19 +5,20 @@ import {
 } from '../../domain/sleep/models/sleepNight';
 import { TrendRange, TrendRanges } from './trendRange';
 
-/** One bar of the sleep card: from bedtime to waking, in minutes after noon the day before. */
+/** One bar of the sleep card: how long the night was, and when it ran (minutes after noon the day before). */
 export type SleepBar = {
   key: string;
+  asleep: number;
   bed: number;
   wake: number;
   /** 1 to 5, or null when not rated. */
   rating: number | null;
 };
 
-/** The chart shows 6 pm to noon, widened to the earliest bedtime and latest wake in the range. */
+/** Bars grow from the bottom by time asleep, as the steps bars do. */
 export class SleepChart {
-  static readonly TOP = 6 * 60;
-  static readonly BOTTOM = 24 * 60;
+  /** The chart is at least this tall, so one short night doesn't fill it. */
+  static readonly MIN_SCALE = 9 * 60;
   static readonly MAX = 36 * 60;
   /** How strongly a bar is filled, by rating 1 to 5: pale for a restless night, full for a well-rested one. */
   static readonly SHADES = [0.2, 0.4, 0.6, 0.8, 1];
@@ -49,7 +50,7 @@ function middleRating(list: readonly SleepBar[]): number | null {
 
 /**
  * Each night in the range as a bar; half a year is one bar a week (its median night), as the
- * other cards draw it. Where bars sit shows how regular bedtimes are, not only how long nights were.
+ * other cards draw it.
  */
 export function sleepBars(
   nights: Readonly<Record<string, SleepNight>>,
@@ -59,9 +60,8 @@ export function sleepBars(
   bars: SleepBar[];
   /** One place per day in the range (per week for half a year), empty where nothing was recorded. */
   slots: { key: string; bar: SleepBar | null }[];
-  /** The chart's top and bottom, in minutes after noon the day before. */
-  top: number;
-  bottom: number;
+  /** Minutes asleep at the top of the chart. */
+  scale: number;
   averageMinutes: number | null;
   /** The average rating over the rated nights in range; null when none were rated. */
   averageRating: number | null;
@@ -70,6 +70,7 @@ export function sleepBars(
   const timed = timedNights(nights, from, today);
   const each = timed.map((n) => ({
     key: n.day,
+    asleep: n.times.asleepMinutes,
     bed: fromNoon(n.day, n.times.bedAt),
     wake: fromNoon(n.day, n.times.wakeAt),
     rating: n.rating,
@@ -83,6 +84,7 @@ export function sleepBars(
     }
     bars = [...weeks.entries()].map(([week, list]) => ({
       key: week,
+      asleep: median(list.map((b) => b.asleep)),
       bed: median(list.map((b) => b.bed)),
       wake: median(list.map((b) => b.wake)),
       rating: middleRating(list),
@@ -109,14 +111,7 @@ export function sleepBars(
     averageRating: rated.length
       ? rated.reduce((sum, n) => sum + n.rating, 0) / rated.length
       : null,
-    top: Math.min(
-      SleepChart.TOP,
-      ...bars.map((b) => Math.floor(b.bed / 60) * 60),
-    ),
-    bottom: Math.max(
-      SleepChart.BOTTOM,
-      ...bars.map((b) => Math.ceil(b.wake / 60) * 60),
-    ),
+    scale: Math.max(SleepChart.MIN_SCALE, ...bars.map((b) => b.asleep)),
     averageMinutes: timed.length
       ? Math.round(
           timed.reduce((sum, n) => sum + n.times.asleepMinutes, 0) /

@@ -152,7 +152,7 @@ export const trends: Messages<typeof en> = {
     tipRated: '{{date}} · das {{from}} às {{to}} · {{word}}',
     title: 'Sono',
     keyLabel:
-      'Cada barra vai da hora de dormir até acordar, mais clara para {{low}} e mais cheia para {{high}}; noites só com contorno não foram avaliadas.',
+      'Cada barra é quanto durou a noite, mais clara para {{low}} e mais cheia para {{high}}; noites só com contorno não foram avaliadas.',
     notRated: 'Sem avaliação',
   },
   notes: {

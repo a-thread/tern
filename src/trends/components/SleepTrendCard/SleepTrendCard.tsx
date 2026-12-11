@@ -14,7 +14,7 @@ import { SleepBars } from './components/SleepBars/SleepBars';
 export function SleepTrendCard({ range }: { range: TrendRange }) {
   const today = useDayKey();
   const { nights } = useSleep();
-  const { slots, top, bottom, averageMinutes, averageRating } = sleepBars(
+  const { slots, scale, averageMinutes, averageRating } = sleepBars(
     nights,
     range,
     today,
@@ -37,8 +37,7 @@ export function SleepTrendCard({ range }: { range: TrendRange }) {
       />
       <SleepBars
         slots={slots}
-        top={top}
-        bottom={bottom}
+        scale={scale}
         weekly={range === TrendRange.SixMonths}
       />
     </TrendCard>

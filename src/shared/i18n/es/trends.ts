@@ -153,7 +153,7 @@ export const trends: Messages<typeof en> = {
     tipRated: '{{date}} · de {{from}} a {{to}} · {{word}}',
     title: 'Sueño',
     keyLabel:
-      'Cada barra va de la hora de dormir al despertar, más clara para {{low}} y más llena para {{high}}; las noches solo con borde no tienen calificación.',
+      'Cada barra es lo que duró la noche, más clara para {{low}} y más llena para {{high}}; las noches solo con borde no tienen calificación.',
     notRated: 'Sin calificar',
   },
   notes: {

@@ -148,7 +148,7 @@ export const trends = {
     tipRated: '{{date}} · {{from}} to {{to}} · {{word}}',
     title: 'Sleep',
     keyLabel:
-      'Each bar runs from bedtime to waking, paler for {{low}} and fuller for {{high}}; outlined nights are not rated.',
+      'Each bar is how long the night was, paler for {{low}} and fuller for {{high}}; outlined nights are not rated.',
     notRated: 'Not rated',
   },
   notes: {

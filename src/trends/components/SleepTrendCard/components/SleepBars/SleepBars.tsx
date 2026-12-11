@@ -14,17 +14,15 @@ import { SleepChart, type SleepBar } from '../../../../models/sleepBars';
 
 const HEIGHT = 76;
 
-/** Each night from bedtime to waking, shaded by its rating, laid out like the steps chart. Tap a bar for its night. */
+/** Each night's sleep as a bar from the bottom, shaded by its rating, like the steps chart. Tap a bar for its times. */
 export function SleepBars({
   slots,
-  top,
-  bottom,
+  scale,
   weekly,
 }: {
   slots: { key: string; bar: SleepBar | null }[];
-  /** The chart's top and bottom, in minutes after noon the day before. */
-  top: number;
-  bottom: number;
+  /** Minutes asleep at the top of the chart. */
+  scale: number;
   /** Half a year: each slot is a week starting on its key. */
   weekly: boolean;
 }) {
@@ -37,7 +35,6 @@ export function SleepBars({
       ) ?? '',
   );
   const { selected, toggle } = useChartSelection(dates);
-  const y = (minutes: number) => ((minutes - top) / (bottom - top)) * HEIGHT;
   const clockOf = (minutes: number) =>
     clockTime(Math.round(12 * 60 + minutes) % (24 * 60));
   const describe = (i: number) => {
@@ -76,8 +73,7 @@ export function SleepBars({
                 style={[
                   s.bar,
                   {
-                    top: y(bar.bed),
-                    height: Math.max(3, y(bar.wake) - y(bar.bed)),
+                    height: Math.max(3, (bar.asleep / scale) * HEIGHT),
                     borderColor: colors.night,
                   },
                   selected !== null && selected !== i ? s.dimmed : null,
@@ -158,7 +154,9 @@ const useStyles = themedStyles(({ colors, typography }) =>
       position: 'absolute',
       left: 0,
       right: 0,
-      borderRadius: 3,
+      bottom: 0,
+      borderTopLeftRadius: 3,
+      borderTopRightRadius: 3,
       borderWidth: 1,
       overflow: 'hidden',
     },

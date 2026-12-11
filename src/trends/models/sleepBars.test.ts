@@ -22,7 +22,7 @@ const night = (
 });
 
 describe('sleepBars', () => {
-  it('draws each night from bedtime to waking, in minutes after 6 pm', () => {
+  it('draws each night by its time asleep, keeping when it ran for the tap label', () => {
     expect(fromNoon('2026-12-10', at(9, 23))).toBe(11 * 60);
     expect(fromNoon('2026-12-10', at(10, 7))).toBe(19 * 60);
     const { bars } = sleepBars(
@@ -34,7 +34,7 @@ describe('sleepBars', () => {
       '2026-12-10',
     );
     expect(bars).toEqual([
-      { key: '2026-12-09', bed: 660, wake: 1140, rating: 4 },
+      { key: '2026-12-09', asleep: 480, bed: 660, wake: 1140, rating: 4 },
     ]);
   });
 
@@ -63,23 +63,15 @@ describe('sleepBars', () => {
     ).toHaveLength(1);
   });
 
-  it('shows 6 pm to noon, widened to fit the nights in range', () => {
-    const usual = night(9, [23, 0], [7, 0]);
-    const usualChart = sleepBars(
-      { [usual.day]: usual },
-      TrendRange.Week,
-      '2026-12-10',
-    );
-    expect([usualChart.top, usualChart.bottom]).toEqual([6 * 60, 24 * 60]);
-    const daySleeper = night(10, [13, 0], [21, 0]);
-    daySleeper.times!.bedAt = at(10, 13);
-    const early = night(8, [17, 0], [1, 0]);
-    const chart = sleepBars(
-      { [daySleeper.day]: daySleeper, [early.day]: early },
-      TrendRange.Week,
-      '2026-12-10',
-    );
-    expect([chart.top, chart.bottom]).toEqual([5 * 60, 33 * 60]);
+  it('is at least 9 hours tall, and taller for a longer night', () => {
+    const short = night(9, [23, 0], [3, 0], 240);
+    expect(
+      sleepBars({ [short.day]: short }, TrendRange.Week, '2026-12-10').scale,
+    ).toBe(9 * 60);
+    const long = night(10, [21, 0], [9, 0], 11 * 60);
+    expect(
+      sleepBars({ [long.day]: long }, TrendRange.Week, '2026-12-10').scale,
+    ).toBe(11 * 60);
   });
 
   it('averages the ratings given, and leaves it out when none were', () => {
