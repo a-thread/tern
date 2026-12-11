@@ -29,11 +29,20 @@ export function useReadNights(
   );
 
   const [samples, setSamples] = useState<SleepSample[]>([]);
+  const [readError, setReadError] = useState<string | null>(null);
   const { ready, reload: reloadRead } = useLoader(
-    useCallback(
-      async () => (readSleep && reader ? reader.getRange(from, today) : []),
-      [readSleep, reader, from, today],
-    ),
+    useCallback(async () => {
+      if (!readSleep || !reader) return [];
+      try {
+        const read = await reader.getRange(from, today);
+        setReadError(null);
+        return read;
+      } catch (e) {
+        // useLoader only logs; keep the reason so Health data can show why nothing came back.
+        setReadError(e instanceof Error ? e.message : String(e));
+        throw e;
+      }
+    }, [readSleep, reader, from, today]),
     setSamples,
     'Could not read sleep',
   );
@@ -64,5 +73,5 @@ export function useReadNights(
     return (await reloadRead()) !== null;
   }, [forget, reloadAccess, reloadRead]);
 
-  return { ready, access, nights, readSleep, connect, sync };
+  return { ready, access, nights, readSleep, readError, connect, sync };
 }
