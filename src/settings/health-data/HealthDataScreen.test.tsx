@@ -212,6 +212,15 @@ describe('Health data screen', () => {
     });
   });
 
+  it('on a phone with steps only from today, shows them rather than a refusal', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    const { getByText, queryByText } = await open(
+      source(HealthAccess.Connected, HealthAccess.Connected, { [today]: 2300 }),
+    );
+    getByText('2,300 so far today');
+    expect(queryByText('Open Settings')).toBeNull();
+  });
+
   describe('workouts', () => {
     const connected = () => source(HealthAccess.Connected);
     beforeEach(() => {
@@ -283,6 +292,35 @@ describe('Health data screen', () => {
       });
       getByText('Not reading anything');
       expect(queryByText(/Last synced/)).toBeNull();
+    });
+
+    it('Sync now judges only the switched-on types', async () => {
+      const workouts = createMemoryWorkoutsSource();
+      await workouts.connect();
+      const { getByText, findByText } = await open(
+        source(HealthAccess.NeedsPermission),
+        {
+          workouts,
+          trackMovement: true,
+          healthData: { readSteps: false, readWorkouts: true },
+        },
+      );
+      fireEvent.press(getByText('Sync now'));
+      await findByText('Synced.');
+    });
+
+    it('Sync now says so when reading workouts fails', async () => {
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+      const workouts = createMemoryWorkoutsSource();
+      await workouts.connect();
+      const { getByText, findByText } = await open(connected(), {
+        workouts,
+        trackMovement: true,
+      });
+      jest.spyOn(workouts, 'getRange').mockRejectedValue(new Error('busy'));
+      fireEvent.press(getByText('Sync now'));
+      await findByText("Couldn't sync — please try again.");
+      expect(warn).toHaveBeenCalled();
     });
 
     it('points to movement settings while movement is off, without asking', async () => {

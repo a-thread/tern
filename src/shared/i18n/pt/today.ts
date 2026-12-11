@@ -46,6 +46,8 @@ export const today: Messages<typeof en> = {
   },
   gettingStarted: {
     connect: 'Conectar {{healthAppName}}',
+    install: 'Instalar {{healthAppName}}',
+    update: 'Atualizar {{healthAppName}}',
     setYourStepGoal: 'Definir a meta de passos',
     reviewReminders: 'Revisar lembretes',
     gettingStarted: 'Primeiros passos',

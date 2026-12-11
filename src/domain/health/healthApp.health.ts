@@ -13,7 +13,9 @@ const HEALTH_CONNECT_STORE =
   'market://details?id=com.google.android.apps.healthdata&url=healthconnect%3A%2F%2Fonboarding';
 const HEALTH_CONNECT_WEB =
   'https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata';
-// From Android 14 Health Connect is part of the system, so a missing one can't be installed.
+// Health Connect runs from Android 9; from Android 14 it's part of the system. Outside 9 to 13 a
+// missing one can't be installed.
+const INSTALLABLE_FROM_SDK = 28;
 const BUILT_IN_FROM_SDK = 34;
 
 /** Apple Health on iPhone, Health Connect on Android; unavailable with the flag off or no package. */
@@ -58,9 +60,11 @@ function healthConnectApp(): HealthAppRepository {
         if (sdk === s.SDK_AVAILABLE) return HealthAppState.Ready;
         if (sdk === s.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED)
           return HealthAppState.NeedsUpdate;
-        return Number(Platform.Version) >= BUILT_IN_FROM_SDK
-          ? HealthAppState.Unavailable
-          : HealthAppState.NotInstalled;
+        const sdkVersion = Number(Platform.Version);
+        return sdkVersion >= INSTALLABLE_FROM_SDK &&
+          sdkVersion < BUILT_IN_FROM_SDK
+          ? HealthAppState.NotInstalled
+          : HealthAppState.Unavailable;
       } catch {
         return HealthAppState.Unavailable;
       }

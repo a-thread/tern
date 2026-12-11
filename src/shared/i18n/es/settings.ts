@@ -406,6 +406,7 @@ export const settings: Messages<typeof en> = {
     needsPermission: 'Tern todavía no puede leerlos',
     allowAccess: 'Permitir acceso',
     stepsWeek: '{{steps}} al día en la última semana',
+    stepsToday: '{{steps}} hasta ahora hoy',
     noStepsWeek: 'No se leyó nada de {{healthApp}} en la última semana',
     noStepsWeekIos:
       'No se leyó nada en la última semana. Si Tern no tiene acceso, activa Pasos en {{healthAccessPath}}',

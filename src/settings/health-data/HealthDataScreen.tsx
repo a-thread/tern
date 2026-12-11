@@ -74,6 +74,9 @@ export default function HealthDataScreen() {
   const action = healthSummaryAction(app, rows);
 
   const stepsAverage = weekStepsAverage(activity.healthStepsByDay, today);
+  const stepsToday = activity.healthStepsByDay[today] ?? 0;
+  // Nothing in the past week but steps today means a new phone, not a refusal.
+  const noSteps = stepsAverage === null && stepsToday === 0;
   const workoutDays = useMemo(
     () =>
       movement.entries
@@ -90,16 +93,20 @@ export default function HealthDataScreen() {
     if (busy) return;
     setBusy(true);
     try {
-      const [result] = await Promise.all([
+      const [steps, workoutsRead] = await Promise.all([
         activity.refresh(),
-        movement.reload(),
+        workoutsRow === HealthRowState.Off
+          ? Promise.resolve(true)
+          : movement.syncWorkouts(),
       ]);
+      // Only the switched-on types count, so a Steps switch left off can't make it say "not connected".
+      const stepsOn = stepsRow !== HealthRowState.Off;
       toast.show(
-        result === 'failed'
+        (stepsOn && steps === 'failed') || !workoutsRead
           ? t('settings.healthData.couldntSync')
-          : result === HealthAccess.Connected
-            ? t('settings.healthData.synced')
-            : t('settings.healthData.notConnectedYet'),
+          : stepsOn && steps !== HealthAccess.Connected
+            ? t('settings.healthData.notConnectedYet')
+            : t('settings.healthData.synced'),
       );
     } finally {
       setBusy(false);
@@ -192,11 +199,15 @@ export default function HealthDataScreen() {
           ? t('settings.healthData.stepsWeek', {
               steps: formatNumber(stepsAverage),
             })
-          : Platform.OS === 'ios'
-            ? t('settings.healthData.noStepsWeekIos', {
-                healthAccessPath: healthAccessPath(),
+          : !noSteps
+            ? t('settings.healthData.stepsToday', {
+                steps: formatNumber(stepsToday),
               })
-            : t('settings.healthData.noStepsWeek', { healthApp });
+            : Platform.OS === 'ios'
+              ? t('settings.healthData.noStepsWeekIos', {
+                  healthAccessPath: healthAccessPath(),
+                })
+              : t('settings.healthData.noStepsWeek', { healthApp });
 
   const workoutsSub = !settings.trackMovement
     ? t('settings.healthData.workoutsNeedMovement')
@@ -266,7 +277,7 @@ export default function HealthDataScreen() {
                         onPress: allowSteps,
                       }
                     : stepsRow === HealthRowState.Reading &&
-                        stepsAverage === null &&
+                        noSteps &&
                         Platform.OS === 'ios'
                       ? {
                           label: t('settings.healthData.openSettings'),

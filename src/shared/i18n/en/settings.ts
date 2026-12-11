@@ -391,6 +391,7 @@ export const settings = {
     needsPermission: "Tern can't read these yet",
     allowAccess: 'Allow access',
     stepsWeek: '{{steps}} a day over the past week',
+    stepsToday: '{{steps}} so far today',
     noStepsWeek: 'None read from {{healthApp}} in the past week',
     noStepsWeekIos:
       'None read in the past week. If Tern was refused, turn Steps on under {{healthAccessPath}}',

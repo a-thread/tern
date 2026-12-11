@@ -55,9 +55,16 @@ export function GettingStarted() {
   };
 
   const title: Record<StartItem, string> = {
-    [StartItem.ConnectHealth]: t('today.gettingStarted.connect', {
-      healthAppName: healthAppName(),
-    }),
+    [StartItem.ConnectHealth]:
+      healthApp === HealthAppState.NotInstalled
+        ? t('today.gettingStarted.install', { healthAppName: healthAppName() })
+        : healthApp === HealthAppState.NeedsUpdate
+          ? t('today.gettingStarted.update', {
+              healthAppName: healthAppName(),
+            })
+          : t('today.gettingStarted.connect', {
+              healthAppName: healthAppName(),
+            }),
     [StartItem.StepGoal]: t('today.gettingStarted.setYourStepGoal'),
     [StartItem.Reminders]: t('today.gettingStarted.reviewReminders'),
   };

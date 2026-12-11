@@ -78,6 +78,8 @@ type MovementContextValue = {
   workoutsAccess: HealthAccess;
   /** Asks for permission to read workouts, then reloads. Resolves to whether it was granted. */
   connectWorkouts: () => Promise<boolean>;
+  /** Re-reads the health app's workouts afresh. Resolves to false if the read failed. */
+  syncWorkouts: () => Promise<boolean>;
 };
 
 const [MovementContext, useMovement] =
@@ -135,9 +137,8 @@ export function MovementProvider({
   const { ready: readReady, reload: reloadRead } = useLoader(
     useCallback(
       async () =>
-        readWorkouts && workouts
-          ? workouts.getRange(from, today).catch(() => [])
-          : [],
+        // A failed read keeps the last workouts and is logged, rather than reading as none.
+        readWorkouts && workouts ? workouts.getRange(from, today) : [],
       [readWorkouts, workouts, from, today],
     ),
     setRead,
@@ -155,6 +156,10 @@ export function MovementProvider({
     forgetWorkouts();
     return Promise.all([reloadManual(), reloadRead()]);
   }, [forgetWorkouts, reloadManual, reloadRead]);
+  const syncWorkouts = useCallback(async () => {
+    forgetWorkouts();
+    return (await reloadRead()) !== null;
+  }, [forgetWorkouts, reloadRead]);
 
   const [workoutsAccess, setWorkoutsAccess] = useState(
     HealthAccess.Unavailable,
@@ -299,6 +304,7 @@ export function MovementProvider({
       workoutsAvailable: !!workouts,
       workoutsAccess,
       connectWorkouts,
+      syncWorkouts,
     }),
     [
       ready,
@@ -317,6 +323,7 @@ export function MovementProvider({
       workouts,
       workoutsAccess,
       connectWorkouts,
+      syncWorkouts,
     ],
   );
 
