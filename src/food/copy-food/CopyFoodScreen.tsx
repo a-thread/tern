@@ -84,6 +84,7 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
       onCancel={() => navigation.goBack()}
       save={{ onPress: copy, disabled: !ready, label: buttonText }}
       topSave={false}
+      spaciousFooter
     >
       {meal !== undefined && toMeal !== undefined ? (
         <>

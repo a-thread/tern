@@ -138,6 +138,7 @@ export default function LogWeightScreen({ navigation }: Props) {
       onCancel={() => navigation.goBack()}
       save={{ onPress: save, disabled: !canSave }}
       bigSave={false}
+      keyboardInsets={false}
     >
       <View style={s.display}>
         <TextInput

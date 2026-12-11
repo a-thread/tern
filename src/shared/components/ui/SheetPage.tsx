@@ -20,6 +20,8 @@ export function SheetPage({
   subheading,
   topSave = true,
   bigSave = true,
+  keyboardInsets = true,
+  spaciousFooter = false,
   children,
 }: {
   title: string;
@@ -34,6 +36,10 @@ export function SheetPage({
   topSave?: boolean;
   /** Off for a sheet that saves from its nav bar alone (a note, a weight). */
   bigSave?: boolean;
+  /** Off sheets that focus a field on open and must not move their body when the keyboard rises. */
+  keyboardInsets?: boolean;
+  /** An extra device-bottom gap under the big button, for sheets that had one. */
+  spaciousFooter?: boolean;
   children: React.ReactNode;
 }) {
   const { colors } = useTheme();
@@ -68,7 +74,7 @@ export function SheetPage({
       />
       <ScrollView
         keyboardShouldPersistTaps='handled'
-        automaticallyAdjustKeyboardInsets
+        automaticallyAdjustKeyboardInsets={keyboardInsets}
         contentContainerStyle={s.body}
       >
         {heading ? (
@@ -83,7 +89,11 @@ export function SheetPage({
         <View
           style={[
             s.footer,
-            { paddingBottom: Math.max(insets.bottom, space.md) },
+            {
+              paddingBottom: spaciousFooter
+                ? insets.bottom + space.md
+                : Math.max(insets.bottom, space.md),
+            },
           ]}
         >
           <BigButton
