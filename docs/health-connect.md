@@ -70,7 +70,8 @@ refresh drop that cache and read everything again, so access allowed meanwhile s
 ## Rules of thumb
 
 - **Declare only the permissions you actually read.** Google Play reviews every declared
-  health permission, and each one is something you have to justify.
+  health permission, and each one is something you have to justify. A new one needs a
+  [manual upload](RELEASING.md#adding-a-health-permission).
 - **Always keep the manual step-entry path working.** Permissions fail often enough that
   they can't be the only route into the app.
 

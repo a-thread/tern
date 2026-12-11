@@ -104,6 +104,16 @@ The version comes from the tag, through `APP_VERSION` in [app.config.ts](../app.
 What stays with you: promoting a build from internal testing to production in the Play Console,
 after trying it on a phone.
 
+## Adding a health permission
+
+The first release with a new `android.permission.health.*` fails in `submit-android` ("You must let
+us know whether your app includes any health features"): Play only lets you describe a permission
+it has seen in an uploaded bundle. Once:
+
+1. `gh run download <run id> -n android-production` and save the `.aab` as a draft internal release.
+2. Describe the permission under App content > Health apps and send it for review.
+3. Once approved, discard the draft and `gh workflow run release.yml -f store-build=true`.
+
 ## Store listings
 
 A merge that changes [store-listing.md](store-listing.md) sends it to both stores
