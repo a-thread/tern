@@ -2,11 +2,8 @@ import React from 'react';
 import { Text } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
 
-import {
-  TrackerId,
-  type DoneRow,
-  type TodayItem,
-} from '../../models/todayItem';
+import { TrackerId } from '../../models/tracker';
+import type { DoneRow, TodayItem } from '../../hooks/todayItem';
 import { DoneList } from './DoneList';
 
 const mockItems: { current: TodayItem[] } = { current: [] };
@@ -81,5 +78,40 @@ describe('DoneList', () => {
       ui.getByText('Slept 7 h 20 m, took metformin, +3 more'),
     ).toBeTruthy();
     expect(ui.getByText('rating tiles')).toBeTruthy();
+  });
+
+  it('keeps a row with its own Undo out of the fold, so undoing stays one tap', () => {
+    const undo = <Text>Undo</Text>;
+    mockItems.current = [
+      ...rows,
+      done('e', 'Drank 64 oz'),
+      done('f', 'Took iron', { right: undo }),
+    ];
+    const ui = render(<DoneList />);
+
+    expect(
+      ui.getByText('Slept 7 h 20 m, took metformin, +3 more'),
+    ).toBeTruthy();
+    expect(ui.getByText('Took iron')).toBeTruthy();
+    expect(ui.getByText('Undo')).toBeTruthy();
+    expect(
+      ui.getByLabelText(
+        'Today so far: slept 7 h 20 m, took metformin, weighed in, checked in, drank 64 oz',
+      ),
+    ).toBeTruthy();
+  });
+
+  it('stays open when too few rows are left to fold', () => {
+    const undo = { right: <Text>Undo</Text> };
+    mockItems.current = [
+      done('a', 'Weighed in'),
+      done('b', 'Took iron', undo),
+      done('c', 'Took zinc', undo),
+      done('d', 'Took D', undo),
+      done('e', 'Took B12', undo),
+    ];
+    const ui = render(<DoneList />);
+    expect(ui.getByText('Weighed in')).toBeTruthy();
+    expect(ui.queryByText('Show less')).toBeNull();
   });
 });

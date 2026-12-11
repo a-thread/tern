@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type ReactElement } from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import { AppProviders } from '../../AppProviders';
@@ -9,6 +9,7 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { useMedication } from '../../domain/medication/MedicationContext';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { Frequency } from '@shared/models/frequency';
+import { formatMinutes } from '../../domain/settings/models/reminderPlan';
 import { useTodayItems } from './useTodayItems';
 
 jest.mock('../../RemindersSync', () => ({ RemindersSync: () => null }));
@@ -90,5 +91,25 @@ describe('useTodayItems', () => {
     ]);
     // The sample steps may have reached the goal, which sorts last.
     expect(doneKeys(result.current.items).at(0)).toBe('medication-Iron');
+  });
+
+  it('asks for each medication by name and due time, with a labelled Mark taken button', async () => {
+    const { result } = await setup();
+    await waitFor(() => expect(todoKeys(result.current.items)).toHaveLength(6));
+    const vitaminD = result.current.items.find(
+      (i) => i.key === 'medication-Vitamin D',
+    )?.todo;
+    expect(vitaminD).toMatchObject({
+      title: 'Take Vitamin D',
+      sub: `Due ${formatMinutes(480)}`,
+    });
+    const button = vitaminD?.right as ReactElement<{
+      label: string;
+      accessibilityLabel: string;
+    }>;
+    expect(button.props.label).toBe('Mark taken');
+    expect(button.props.accessibilityLabel).toBe(
+      `Mark Vitamin D due ${formatMinutes(480)} taken`,
+    );
   });
 });

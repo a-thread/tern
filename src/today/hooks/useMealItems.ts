@@ -1,17 +1,19 @@
 import { useFood } from '../../domain/food/FoodContext';
 import { Meal } from '../../domain/food/models/foodEntry';
-import { allMealsLogged, mealDone, mealWord } from '../../domain/food/models/meals';
+import {
+  allMealsLogged,
+  mealDone,
+  mealWord,
+} from '../../domain/food/models/meals';
 import { useFoodDisplay } from '../../domain/food/hooks/useFoodDisplay';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { formatNumber } from '@shared/i18n/formatNumber';
 import { t } from '@shared/i18n/i18n';
+import { listText } from '@shared/i18n/listText';
 import { mealsLogged, nextMeal } from '../models/mealRows';
-import {
-  TrackerId,
-  TrackerOrder,
-  type TodayItem,
-} from '../models/todayItem';
+import { TrackerId, TrackerOrder } from '../models/tracker';
+import type { TodayItem } from './todayItem';
 
 const capitalize = (word: string) =>
   word.charAt(0).toUpperCase() + word.slice(1);
@@ -73,7 +75,7 @@ export function useMealItems(): TodayItem[] {
         ? {
             title: t('today.doneList.mealsLogged'),
             sub:
-              done.join(', ') +
+              listText(done, 'comma') +
               (showCalories && logged
                 ? t('today.doneList.cal', {
                     calories: formatNumber(logged.calories),

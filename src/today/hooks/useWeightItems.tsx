@@ -14,12 +14,8 @@ import { dayKey } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';
 import { UndoWord } from '../components/UndoWord/UndoWord';
 import { lateOn, weighInDue } from '../models/weighIn';
-import {
-  TrackerId,
-  TrackerOrder,
-  type DoneRow,
-  type TodayItem,
-} from '../models/todayItem';
+import { TrackerId, TrackerOrder } from '../models/tracker';
+import type { DoneRow, TodayItem } from './todayItem';
 
 /** The weigh-in when it's due, and the weigh-in (or its skip) once done. */
 export function useWeightItems(): TodayItem[] {

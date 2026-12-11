@@ -2,11 +2,8 @@ import { useMood } from '../../domain/mood/MoodContext';
 import { MoodMetric, scoreWord } from '../../domain/mood/models/moodEntry';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { t } from '@shared/i18n/i18n';
-import {
-  TrackerId,
-  TrackerOrder,
-  type TodayItem,
-} from '../models/todayItem';
+import { TrackerId, TrackerOrder } from '../models/tracker';
+import type { TodayItem } from './todayItem';
 
 /** The mood and stress check-in, to do or done. */
 export function useCheckInItems(): TodayItem[] {

@@ -4,28 +4,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { IconName } from '@shared/components/ui/Icon';
 import type { ColorToken } from '@shared/theme/palette';
 import type { RootStackParamList } from '../../navigation/types';
-
-/** The things Today keeps track of, one hook each. */
-export enum TrackerId {
-  Meals = 'meals',
-  Weight = 'weight',
-  Water = 'water',
-  CheckIn = 'checkIn',
-  Medication = 'medication',
-  Movement = 'movement',
-  Goal = 'goal',
-}
-
-/** Where each tracker's rows sit, in both lists; gaps leave room for new trackers. */
-export class TrackerOrder {
-  static readonly MEALS = 10;
-  static readonly WEIGHT = 20;
-  static readonly WATER = 30;
-  static readonly CHECK_IN = 40;
-  static readonly MEDICATION = 50;
-  static readonly MOVEMENT = 60;
-  static readonly GOAL = 70;
-}
+import type { TrackerStatus } from '../models/tracker';
 
 /** What a row's tap can reach; the lists supply it, so the item hooks also run outside navigation (reminders). */
 export type TodayActions = {
@@ -57,20 +36,10 @@ export type DoneRow = RowBase & {
   below?: ReactNode;
 };
 
-export type TodayItem = {
-  id: TrackerId;
+/** One tracker's rows for the viewed day. */
+export type TodayItem = TrackerStatus & {
   /** Unique among the day's items. */
   key: string;
-  /** What within the tracker it is about (a medication id, a meal); reminders tell them apart. */
-  subject?: string;
-  order: number;
   todo?: TodoRow;
   done?: DoneRow;
-  /** Counts as done for today's reminders; may differ from showing a done row (one meal logged isn't all). */
-  doneForReminders: boolean;
 };
-
-/** Stable: items of one tracker keep the order their hook gave them. */
-export function sortItems(items: readonly TodayItem[]): TodayItem[] {
-  return [...items].sort((a, b) => a.order - b.order);
-}

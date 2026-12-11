@@ -6,12 +6,8 @@ import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { t } from '@shared/i18n/i18n';
 import { RowButton } from '../components/RowButton/RowButton';
 import { UndoWord } from '../components/UndoWord/UndoWord';
-import {
-  TrackerId,
-  TrackerOrder,
-  type RowIcon,
-  type TodayItem,
-} from '../models/todayItem';
+import { TrackerId, TrackerOrder } from '../models/tracker';
+import type { RowIcon, TodayItem } from './todayItem';
 
 const PILL: RowIcon = { name: 'pill', color: 'violet', bg: 'violetTint' };
 

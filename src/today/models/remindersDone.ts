@@ -1,10 +1,10 @@
 import { Meal } from '../../domain/food/models/foodEntry';
 import type { DoneToday } from '../../domain/settings/models/reminderPlan';
-import { TrackerId, type TodayItem } from './todayItem';
+import { TrackerId, type TrackerStatus } from './tracker';
 
 /** What today's items say is done, in the shape reminders read (rest days come from elsewhere). */
 export function remindersDone(
-  items: readonly TodayItem[],
+  items: readonly TrackerStatus[],
 ): Omit<DoneToday, 'rest'> {
   const done = (id: TrackerId, subject?: string) =>
     items.some(

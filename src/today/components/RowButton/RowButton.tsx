@@ -4,7 +4,8 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { font, radius } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 
-/** A small trailing button on a Today row, so only it (not a stray tap on the row) records something. */
+/** A small trailing button on a Today row, so only it (not a stray tap on the row) records something.
+ * Props, not a Context: the tracker hook that builds the row decides what it says and does. */
 export function RowButton({
   label,
   accessibilityLabel,

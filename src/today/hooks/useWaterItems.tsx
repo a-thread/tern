@@ -5,11 +5,8 @@ import { useWater } from '../../domain/water/WaterContext';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { t } from '@shared/i18n/i18n';
 import { WaterAddButton } from '../components/WaterAddButton/WaterAddButton';
-import {
-  TrackerId,
-  TrackerOrder,
-  type TodayItem,
-} from '../models/todayItem';
+import { TrackerId, TrackerOrder } from '../models/tracker';
+import type { TodayItem } from './todayItem';
 
 /** Water under the goal, with a quick add; the day's water once the goal is met. */
 export function useWaterItems(): TodayItem[] {

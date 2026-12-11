@@ -7,7 +7,7 @@ import { dayWord } from '@shared/utils/date';
 import { useTodayItems } from '../../hooks/useTodayItems';
 import { ItemRow } from '../ItemRow/ItemRow';
 import { DoneBadge } from '../ItemRow/components/DoneBadge';
-import { foldLabel, folds, foldSummary } from './models/doneFold';
+import { foldedRows, foldLabel, foldSummary } from './models/doneFold';
 import { t } from '@shared/i18n/i18n';
 
 /** Read-only before yesterday, except "Meals logged" still opens the day in Food. Past four rows it folds into one. */
@@ -16,7 +16,7 @@ export function DoneList({
 }: { quietWhenEmpty?: boolean } = {}) {
   const { day, today, isToday, editable } = useViewedDay();
   const done = useTodayItems().flatMap(({ key, done: row }) =>
-    row ? [{ key, row }] : [],
+    row ? [{ key, row, right: row.right }] : [],
   );
   // The day it was opened on, so another day starts folded again.
   const [openedOn, setOpenedOn] = useState<string | null>(null);
@@ -26,12 +26,15 @@ export function DoneList({
     return editable || quietWhenEmpty ? null : (
       <FootNote>{t('today.doneList.nothingLoggedThisDay')}</FootNote>
     );
-  const heading = isToday ? t('today.doneList.todaySoFar') : dayWord(day, today);
-  const briefs = done.map(({ row }) => row.brief);
+  const heading = isToday
+    ? t('today.doneList.todaySoFar')
+    : dayWord(day, today);
+  const folded = foldedRows(done);
+  const briefs = folded?.map(({ row }) => row.brief) ?? [];
   return (
     <>
       <GroupLabel>{heading}</GroupLabel>
-      {folds(done.length) && openedOn !== day ? (
+      {folded && openedOn !== day ? (
         <Group>
           <Row
             key='fold'
@@ -42,7 +45,17 @@ export function DoneList({
             accessibilityLabel={foldLabel(heading, briefs)}
           />
           {done.flatMap(({ key, row }) =>
-            row.below ? [<View key={`${key}-below`}>{row.below}</View>] : [],
+            folded.some((f) => f.key === key)
+              ? // Inline controls stay visible while their row is folded.
+                row.below
+                ? [<View key={`${key}-below`}>{row.below}</View>]
+                : []
+              : [
+                  <View key={key}>
+                    <ItemRow row={row} />
+                    {row.below}
+                  </View>,
+                ],
           )}
         </Group>
       ) : (
@@ -53,7 +66,7 @@ export function DoneList({
               {row.below}
             </View>
           ))}
-          {folds(done.length) ? (
+          {folded ? (
             <Row
               key='fold-again'
               title={t('today.doneList.showLess')}

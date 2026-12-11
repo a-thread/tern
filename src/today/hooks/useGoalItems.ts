@@ -4,11 +4,8 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { formatNumber } from '@shared/i18n/formatNumber';
 import { t } from '@shared/i18n/i18n';
-import {
-  TrackerId,
-  TrackerOrder,
-  type TodayItem,
-} from '../models/todayItem';
+import { TrackerId, TrackerOrder } from '../models/tracker';
+import type { TodayItem } from './todayItem';
 
 /** The day's goal, once reached by steps or by movement. */
 export function useGoalItems(): TodayItem[] {
