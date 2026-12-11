@@ -52,11 +52,12 @@ export function weekStepsAverage(
   return total > 0 ? Math.round(total / steps.length) : null;
 }
 
-/** How many of `readDays` (one per workout or night read) fall in the past week. */
+/** How many of `readDays` (one per workout or night read) fall in today and the 6 days before. */
 export function weekDayCount(
   readDays: readonly string[],
   today: string,
 ): number {
-  const week = new Set(lastWeek(today));
+  // Unlike steps, today counts: last night is filed under today, and a workout is whole once done.
+  const week = new Set([today, ...lastWeek(today).slice(0, 6)]);
   return readDays.filter((d) => week.has(d)).length;
 }

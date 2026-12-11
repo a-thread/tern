@@ -81,12 +81,16 @@ describe('weekStepsAverage', () => {
 });
 
 describe('weekDayCount', () => {
-  it('counts workouts from the 7 days before today', () => {
+  it('counts today and the 6 days before it', () => {
     expect(
       weekDayCount(
-        ['2026-12-10', '2026-12-09', '2026-12-09', '2026-12-01'],
+        ['2026-12-10', '2026-12-09', '2026-12-09', '2026-12-04', '2026-12-03'],
         '2026-12-10',
       ),
-    ).toBe(2);
+    ).toBe(4);
+  });
+
+  it('counts last night, which is filed under today', () => {
+    expect(weekDayCount(['2026-12-11'], '2026-12-11')).toBe(1);
   });
 });
