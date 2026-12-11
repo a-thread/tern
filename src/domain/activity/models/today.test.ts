@@ -1,4 +1,3 @@
-import { type FoodEntry, Meal } from '../../food/models/foodEntry';
 import type { WeightEntry } from '../../weight/models/weightEntry';
 import {
   buildDays,
@@ -11,27 +10,13 @@ import {
 } from './dayRecord';
 import { suggestGoal } from './stepGoal';
 import { greetingFor } from '@/today/components/StepsHero/models/greeting';
-import { leftToDo, weighInDue } from '@/today/models/leftToDo';
-import { todaySummary } from '@/today/models/todaySummary';
+import { weighInDue } from '@/today/models/weighIn';
 import { DayState } from '@shared/models/dayState';
 import { Frequency } from '@shared/models/frequency';
 import {
   goalFor,
   recordGoalChange,
 } from '../../settings/models/stepGoalHistory';
-
-const food = (meal: Meal): FoodEntry => ({
-  id: meal,
-  name: meal,
-  meal,
-  servings: 1,
-  servingLabel: '1 serving',
-  calories: 100,
-  protein: 1,
-  carbs: 1,
-  fat: 1,
-  tier: 1,
-});
 
 const now = new Date(2026, 8, 18, 12, 0);
 const weighedToday: WeightEntry = {
@@ -43,90 +28,6 @@ const weighedYesterday: WeightEntry = {
   ...weighedToday,
   loggedAt: new Date(2026, 8, 17, 7, 0).toISOString(),
 };
-
-describe('leftToDo', () => {
-  it('asks for breakfast first when nothing is logged, whatever the time', () => {
-    const [meal] = leftToDo([], undefined, new Date(2026, 8, 18, 13, 29));
-    expect(meal).toMatchObject({
-      kind: 'meal',
-      meal: Meal.Breakfast,
-      title: 'Log breakfast',
-      sub: 'No meals logged yet',
-    });
-  });
-
-  it('moves past a meal marked nothing today, still saying none is logged', () => {
-    const [meal] = leftToDo([], undefined, now, {
-      skippedMeals: [Meal.Breakfast],
-    });
-    expect(meal).toMatchObject({
-      meal: Meal.Lunch,
-      title: 'Log lunch',
-      sub: 'No meals logged yet',
-    });
-  });
-
-  it('names the next missing meal once some are logged', () => {
-    const [meal] = leftToDo(
-      [food(Meal.Breakfast), food(Meal.Lunch)],
-      weighedToday,
-      now,
-    );
-    expect(meal).toMatchObject({
-      meal: 'dinner',
-      title: 'Log dinner',
-      sub: '2 of 3 meals logged',
-    });
-  });
-
-  it('drops the meal row when every meal is logged', () => {
-    const log = [food(Meal.Breakfast), food(Meal.Lunch), food(Meal.Dinner)];
-    expect(leftToDo(log, undefined, now)).toEqual([{ kind: 'weight' }]);
-  });
-
-  it('has no meal row while food is not tracked', () => {
-    expect(leftToDo([], undefined, now, { meals: false })).toEqual([
-      { kind: 'weight' },
-    ]);
-  });
-
-  it('counts a skipped meal as done, and moves on to the next one', () => {
-    const [meal] = leftToDo([food(Meal.Breakfast)], weighedToday, now, {
-      skippedMeals: [Meal.Lunch],
-    });
-    expect(meal).toMatchObject({ meal: 'dinner', sub: '2 of 3 meals logged' });
-    expect(
-      leftToDo([food(Meal.Breakfast), food(Meal.Dinner)], weighedToday, now, {
-        skippedMeals: [Meal.Lunch],
-      }),
-    ).toEqual([]);
-  });
-
-  it('stops asking for a weigh-in once it is skipped for the day', () => {
-    const log = [food(Meal.Breakfast), food(Meal.Lunch), food(Meal.Dinner)];
-    expect(leftToDo(log, undefined, now, { weighInSkipped: true })).toEqual([]);
-  });
-
-  it('never asks for a weigh-in when weight is not tracked', () => {
-    const log = [food(Meal.Breakfast), food(Meal.Lunch), food(Meal.Dinner)];
-    expect(leftToDo(log, undefined, now, { weighIn: null })).toEqual([]);
-  });
-
-  it('drops the weight row once weighed today, but not for an old weigh-in', () => {
-    expect(leftToDo([], weighedToday, now).map((i) => i.kind)).toEqual([
-      'meal',
-    ]);
-    expect(leftToDo([], weighedYesterday, now).map((i) => i.kind)).toEqual([
-      'meal',
-      'weight',
-    ]);
-  });
-
-  it('is empty when everything is done', () => {
-    const log = [food(Meal.Breakfast), food(Meal.Lunch), food(Meal.Dinner)];
-    expect(leftToDo(log, weighedToday, now)).toEqual([]);
-  });
-});
 
 // 2026-09-20 is a Sunday; the week is Mon 09-14 .. Sun 09-20.
 const TODAY = '2026-09-20';
@@ -487,122 +388,6 @@ describe('weighInDue', () => {
   it('with no weigh-in yet, weekly asks only on the chosen day, not every day', () => {
     expect(weighInDue(undefined, now, weekly(2))).toBe(false);
     expect(weighInDue(undefined, now, weekly(now.getDay() + 1))).toBe(true);
-  });
-});
-
-describe('leftToDo with weigh-in frequency and medication', () => {
-  const log = [food(Meal.Breakfast), food(Meal.Lunch), food(Meal.Dinner)];
-  const meds = [
-    { id: 'a', name: 'Vitamin D', at: 480 },
-    { id: 'b', name: 'Iron', at: 1200 },
-  ];
-
-  it('weekly weigh-ins leave Today quiet on an ordinary day', () => {
-    const items = leftToDo(log, weighedYesterday, now, {
-      weighIn: { frequency: Frequency.Weekly, weekday: 2 },
-    });
-    expect(items).toEqual([]);
-  });
-
-  it('adds a row for each medication not yet taken, after the other rows', () => {
-    const items = leftToDo([], weighedToday, now, { medications: meds });
-    expect(items.map((i) => i.kind)).toEqual([
-      'meal',
-      'medication',
-      'medication',
-    ]);
-    expect(items[1]).toEqual({
-      kind: 'medication',
-      medicationId: 'a',
-      name: 'Vitamin D',
-      at: 480,
-    });
-  });
-
-  it('asks for water only while tracking it and under the goal', () => {
-    expect(
-      leftToDo(log, weighedToday, now, { water: { totalOz: 16, goalOz: 64 } }),
-    ).toEqual([{ kind: 'water', totalOz: 16, goalOz: 64 }]);
-    expect(
-      leftToDo(log, weighedToday, now, { water: { totalOz: 64, goalOz: 64 } }),
-    ).toEqual([]);
-    expect(leftToDo(log, weighedToday, now, { water: null })).toEqual([]);
-  });
-
-  it('puts water before the medication rows', () => {
-    const items = leftToDo(log, weighedToday, now, {
-      water: { totalOz: 0, goalOz: 64 },
-      medications: meds,
-    });
-    expect(items.map((i) => i.kind)).toEqual([
-      'water',
-      'medication',
-      'medication',
-    ]);
-  });
-
-  it('adds a check-in row only when asked, before the medication rows', () => {
-    expect(leftToDo(log, weighedToday, now, { checkIn: false })).toEqual([]);
-    const items = leftToDo(log, weighedToday, now, {
-      checkIn: true,
-      medications: meds,
-    });
-    expect(items.map((i) => i.kind)).toEqual([
-      'checkIn',
-      'medication',
-      'medication',
-    ]);
-  });
-});
-
-describe('todaySummary', () => {
-  it('lists the meals in day order with their calories', () => {
-    const log = [
-      { ...food(Meal.Dinner), calories: 600, servings: 1 },
-      { ...food(Meal.Breakfast), calories: 200, servings: 1.5 },
-    ];
-    const summary = todaySummary(log, weighedToday, [], false, now);
-    expect(summary.meals).toEqual({
-      names: ['breakfast', 'dinner'],
-      calories: 900,
-    });
-  });
-
-  it('has no meals when nothing is logged', () => {
-    expect(todaySummary([], undefined, [], false, now).meals).toBeNull();
-  });
-
-  it('only counts a weigh-in from today', () => {
-    expect(todaySummary([], weighedToday, [], false, now).weighedIn).toBe(
-      weighedToday,
-    );
-    expect(
-      todaySummary([], weighedYesterday, [], false, now).weighedIn,
-    ).toBeNull();
-    expect(todaySummary([], undefined, [], false, now).weighedIn).toBeNull();
-  });
-
-  it('reports water only when some was logged', () => {
-    expect(todaySummary([], undefined, [], false, now, 48).waterOz).toBe(48);
-    expect(todaySummary([], undefined, [], false, now, 0).waterOz).toBeNull();
-    expect(todaySummary([], undefined, [], false, now).waterOz).toBeNull();
-  });
-
-  it('carries the check-in from today, or null', () => {
-    expect(
-      todaySummary([], undefined, [], false, now, 0, { mood: 7, stress: 3 })
-        .checkIn,
-    ).toEqual({
-      mood: 7,
-      stress: 3,
-    });
-    expect(todaySummary([], undefined, [], false, now).checkIn).toBeNull();
-  });
-
-  it('carries the medications taken and whether the step goal was reached', () => {
-    const summary = todaySummary([], undefined, ['Vitamin D'], true, now);
-    expect(summary.medications).toEqual(['Vitamin D']);
-    expect(summary.stepGoalReached).toBe(true);
   });
 });
 
