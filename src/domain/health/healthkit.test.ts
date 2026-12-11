@@ -20,27 +20,37 @@ describe('createHealthKitApi', () => {
     expect(
       await createHealthKitApi(
         fakeModule({ getRequestStatusForAuthorization: async () => 1 }),
-      ).needsAuthorization(),
+      ).needsAuthorization(['HKQuantityTypeIdentifierStepCount']),
     ).toBe(true);
     expect(
       await createHealthKitApi(
         fakeModule({ getRequestStatusForAuthorization: async () => 2 }),
-      ).needsAuthorization(),
+      ).needsAuthorization(['HKQuantityTypeIdentifierStepCount']),
     ).toBe(false);
     expect(
       await createHealthKitApi(
         fakeModule({ getRequestStatusForAuthorization: async () => 0 }),
-      ).needsAuthorization(),
+      ).needsAuthorization(['HKQuantityTypeIdentifierStepCount']),
     ).toBe(false);
   });
 
-  it('asks for steps and workouts in one sheet, and nothing to write', async () => {
+  it('checks only the types it is given', async () => {
+    const check = jest.fn(async () => 2);
+    await createHealthKitApi(
+      fakeModule({ getRequestStatusForAuthorization: check }),
+    ).needsAuthorization(['HKWorkoutTypeIdentifier']);
+    expect(check).toHaveBeenCalledWith({
+      toRead: ['HKWorkoutTypeIdentifier'],
+    });
+  });
+
+  it('asks only for the types given, and nothing to write', async () => {
     const requestAuthorization = jest.fn(async () => true);
     await createHealthKitApi(
       fakeModule({ requestAuthorization }),
-    ).requestAuthorization();
+    ).requestAuthorization(['HKQuantityTypeIdentifierStepCount']);
     expect(requestAuthorization).toHaveBeenCalledWith({
-      toRead: ['HKQuantityTypeIdentifierStepCount', 'HKWorkoutTypeIdentifier'],
+      toRead: ['HKQuantityTypeIdentifierStepCount'],
     });
   });
 

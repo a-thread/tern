@@ -159,7 +159,11 @@ const PROVIDERS: readonly Entry[] = [
     name: 'activity',
     needs: ['settings', 'waypoints', 'movement'],
     wrap: (c, b) => (
-      <ActivityProvider steps={b.steps} restDays={b.restDays}>
+      <ActivityProvider
+        steps={b.steps}
+        restDays={b.restDays}
+        healthApp={b.healthApp}
+      >
         {c}
       </ActivityProvider>
     ),

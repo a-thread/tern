@@ -361,37 +361,56 @@ export const settings = {
       '{{plain}} Set your {{join}} under Settings → Food → Calorie & macro targets.',
   },
   healthData: {
-    couldntSyncYourSteps: "Couldn't sync your steps — please try again.",
-    stepsSynced: 'Steps synced.',
-    stepsArentConnectedTap: "Steps aren't connected — tap Off to allow access.",
     healthData: 'Health data',
     settings: 'Settings',
     lastSynced: 'Last synced {{loggedAt}}',
     connected: 'Connected',
-    allowTernToRead: 'Allow Tern to read your steps',
+    notConnected: 'Not connected',
+    notInstalled: "{{healthApp}} isn't installed",
+    needsUpdate: '{{healthApp}} needs an update',
     notAvailableOnThis: 'Not available on this phone',
-    on: 'On',
-    offTapToAllow: 'Off. Tap to allow access to steps',
-    off: 'Off',
-    noStepsInThe:
-      'No steps in the past week. If Tern was refused access, turn Steps on under {{healthAccessPath}}. Tap to open Settings.',
+    connectButton: 'Connect',
+    install: 'Install',
+    update: 'Update',
+    connect: 'Connect {{healthApp}}',
+    installApp: 'Install {{healthApp}}',
+    updateApp: 'Update {{healthApp}}',
+    installNote:
+      'Tern reads your steps and workouts through {{healthApp}}. Install it from Google Play, then come back here to connect.',
+    updateNote:
+      'This version of {{healthApp}} is too old for Tern to read. Update it from Google Play, then come back here.',
     withoutStepsMovementYou:
       'Without steps, movement you log is how a day becomes a goal day.',
     noStepsTurnOn:
       'No steps? Turn on movement in Steps and activity to count logged workouts toward your goal.',
-    readingFrom: 'Reading from {{healthApp}}',
+    whatTernReads: 'What Tern reads',
     steps: 'Steps',
-    usedForYourDaily:
-      'Used for your daily goal. Off hides steps without deleting anything',
     workouts: 'Workouts',
-    countAsMovementRead:
-      'Count as movement. Read-only: they stay in {{healthApp}}',
-    allowTernToRead2:
-      'Allow Tern to read workouts in {{healthApp}} to count them.',
-    getStarted: 'Get started',
-    ifStepsArentSyncing: "If steps aren't syncing",
-    connect: 'Connect {{healthApp}}',
+    stepsOff: 'Off. Steps you log by hand still count',
+    workoutsOff: 'Off. Movement you log by hand still counts',
+    needsPermission: "Tern can't read these yet",
+    allowAccess: 'Allow access',
+    stepsWeek: '{{steps}} a day over the past week',
+    stepsToday: '{{steps}} so far today',
+    noStepsWeek: 'None read from {{healthApp}} in the past week',
+    noStepsWeekIos:
+      'None read in the past week. If Tern was refused, turn Steps on under {{healthAccessPath}}',
+    openSettings: 'Open Settings',
+    workoutsWeek_one: '{{count}} workout in the past week, read-only',
+    workoutsWeek_other: '{{count}} workouts in the past week, read-only',
+    noWorkoutsWeek: 'None in the past week',
+    workoutsNeedMovement: 'Count as movement once movement is on',
+    turnOnMovement: 'Turn on movement',
     syncNow: 'Sync now',
+    synced: 'Synced.',
+    couldntSync: "Couldn't sync — please try again.",
+    notConnectedYet:
+      "Synced. Some data isn't allowed yet: tap Allow access under it.",
+    openApp: 'Open {{healthApp}}',
+    refusedSteps:
+      "{{healthApp}} didn't allow steps. Tap Open {{healthApp}} to turn on Steps for Tern.",
+    refusedWorkouts:
+      "{{healthApp}} didn't allow workouts. Tap Open {{healthApp}} to turn on Exercise for Tern.",
     ternOnlyReadsYour:
       "Tern only reads your steps, and your workouts when movement is on, and never shares your health data with anyone. To disconnect, remove Tern's access in {{healthAccessPath}}; everything you've logged stays.",
   },
@@ -476,6 +495,10 @@ export const settings = {
     steps: 'Steps',
     workouts: 'Workouts',
     notReadingAnything: 'Not reading anything',
+    notConnected: 'Not connected',
+    notInstalled: 'Not installed',
+    needsUpdate: 'Needs an update',
+    notAvailable: 'Not available on this phone',
   },
   waterSummary: {
     aDay: '{{volume}} a day',

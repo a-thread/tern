@@ -1,8 +1,8 @@
-import { StepsStatus } from '@/domain/activity/models/stepsStatus';
+import { HealthAccess } from '@/domain/health/models/healthAccess';
 import { noStepsLine } from './noStepsLine';
 
 const base = {
-  status: StepsStatus.NeedsPermission,
+  status: HealthAccess.NeedsPermission,
   readSteps: true,
   isToday: true,
   movementGoal: 0,
@@ -10,7 +10,7 @@ const base = {
 
 describe('noStepsLine', () => {
   it('says nothing while steps are read', () => {
-    expect(noStepsLine({ ...base, status: StepsStatus.Connected })).toBeNull();
+    expect(noStepsLine({ ...base, status: HealthAccess.Connected })).toBeNull();
   });
 
   it('says nothing on a past day', () => {
@@ -26,12 +26,16 @@ describe('noStepsLine', () => {
 
   it('points at the switch when reading steps is turned off', () => {
     expect(
-      noStepsLine({ ...base, status: StepsStatus.Connected, readSteps: false }),
+      noStepsLine({
+        ...base,
+        status: HealthAccess.Connected,
+        readSteps: false,
+      }),
     ).toEqual({ text: 'Reading steps is off ›', opensHealthData: true });
   });
 
   it('never links where nothing can connect', () => {
-    expect(noStepsLine({ ...base, status: StepsStatus.Unavailable })).toEqual({
+    expect(noStepsLine({ ...base, status: HealthAccess.Unavailable })).toEqual({
       text: "Steps can't be read on this phone",
       opensHealthData: false,
     });
@@ -44,7 +48,7 @@ describe('noStepsLine', () => {
     expect(
       noStepsLine({
         ...base,
-        status: StepsStatus.Unavailable,
+        status: HealthAccess.Unavailable,
         movementGoal: 30,
       })?.text,
     ).toBe('30 min of movement makes a goal day');

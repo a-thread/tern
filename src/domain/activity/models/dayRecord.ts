@@ -208,11 +208,3 @@ export function restDaysLeft(
   ).length;
   return Math.max(restPerWeek - used, 0);
 }
-
-/** A week of zero steps usually means HealthKit access was refused, which it won't report. */
-export function noStepsThisWeek(
-  days: readonly Pick<DayRecord, 'steps' | 'future'>[],
-): boolean {
-  const past = days.filter((d) => !d.future).slice(-7);
-  return past.length > 0 && past.every((d) => d.steps === 0);
-}

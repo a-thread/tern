@@ -1,6 +1,8 @@
 import { Platform } from 'react-native';
 import { addDays, dayKey, parseDayKey } from '@shared/utils/date';
 import { healthEnabled } from '../health/healthEnabled';
+import { HealthAccess } from '../health/models/healthAccess';
+import type { HealthReader } from '../health/healthReader';
 import {
   Activity,
   isValidMinutes,
@@ -8,13 +10,8 @@ import {
   MovementSource,
 } from './models/movementEntry';
 
-/** Workouts read from somewhere outside Tern (Health Connect, Apple Health). Read-only: never stored. */
-export interface WorkoutsSource {
-  /** Whether Tern may read workouts; asks for permission when `ask` is true. */
-  connect(ask?: boolean): Promise<boolean>;
-  /** Workouts from day `from` to `to` inclusive, as movement entries. */
-  getRange(from: string, to: string): Promise<MovementEntry[]>;
-}
+/** Workouts from the phone's health app, as read-only movement entries. */
+export type WorkoutsSource = HealthReader<MovementEntry[]>;
 
 /** Health Connect's exercise type names, read as the activities Tern offers. */
 export function activityForExercise(name: string | undefined): Activity {
@@ -116,32 +113,38 @@ export function createHealthConnectWorkouts(): WorkoutsSource | null {
       )
     : EXERCISE_NAMES;
 
-  const granted = async () => {
+  const status = async (): Promise<HealthAccess> => {
     try {
+      if ((await hc.getSdkStatus()) !== hc.SdkAvailabilityStatus.SDK_AVAILABLE)
+        return HealthAccess.Unavailable;
       await hc.initialize();
       const list: { accessType: string; recordType: string }[] =
         await hc.getGrantedPermissions();
       return list.some(
         (p) => p.recordType === 'ExerciseSession' && p.accessType === 'read',
-      );
+      )
+        ? HealthAccess.Connected
+        : HealthAccess.NeedsPermission;
     } catch (e) {
       console.warn('Health Connect workout permission check failed', e);
-      return false;
+      return HealthAccess.Unavailable;
     }
   };
 
   return {
-    connect: async (ask = false) => {
-      if ((await granted()) || !ask) return granted();
+    status,
+    connect: async () => {
+      const now = await status();
+      if (now !== HealthAccess.NeedsPermission) return now;
       try {
         await hc.requestPermission([read]);
       } catch (e) {
         console.warn('Health Connect workout permission request failed', e);
       }
-      return granted();
+      return status();
     },
     getRange: async (from, to) => {
-      if (!(await granted())) return [];
+      if ((await status()) !== HealthAccess.Connected) return [];
       const res: { records?: ExerciseSessionRecord[] } = await hc.readRecords(
         'ExerciseSession',
         {

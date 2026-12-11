@@ -9,7 +9,8 @@ import { healthAppName } from '@shared/utils/healthApp';
 import { useConnectHealth } from '@shared/hooks/useConnectHealth';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
-import { StepsStatus } from '@/domain/activity/models/stepsStatus';
+import { HealthAccess } from '@/domain/health/models/healthAccess';
+import { HealthAppState } from '../../domain/health/models/healthAppState';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
 import { t } from '@shared/i18n/i18n';
@@ -19,10 +20,25 @@ export default function StepsScreen() {
   const { colors } = useTheme();
   const s = useStyles();
   const { settings } = useSettings();
-  const { status } = useActivity();
+  const { status, healthApp: app, openHealthStore } = useActivity();
   const { busy, requestAccess } = useConnectHealth();
   const healthApp = healthAppName();
-  const connected = status === StepsStatus.Connected;
+  const connected = status === HealthAccess.Connected;
+  // Health Connect can be missing or too old on Android; the store fixes either.
+  const store =
+    app === HealthAppState.NotInstalled
+      ? {
+          sub: t('welcome.steps.installFirst'),
+          label: t('welcome.steps.install2'),
+          a11y: t('welcome.steps.install', { healthApp }),
+        }
+      : app === HealthAppState.NeedsUpdate
+        ? {
+            sub: t('welcome.steps.updateFirst'),
+            label: t('welcome.steps.update2'),
+            a11y: t('welcome.steps.update', { healthApp }),
+          }
+        : null;
 
   return (
     <WizardStep
@@ -40,7 +56,7 @@ export default function StepsScreen() {
           sub={
             connected
               ? t('welcome.steps.connected')
-              : t('welcome.steps.countStepsWithoutTyping')
+              : (store?.sub ?? t('welcome.steps.countStepsWithoutTyping'))
           }
           icon={
             <IconBadge bg={colors.glacierTint}>
@@ -48,7 +64,16 @@ export default function StepsScreen() {
             </IconBadge>
           }
           right={
-            connected ? null : (
+            connected ? null : store ? (
+              <Pressable
+                onPress={openHealthStore}
+                hitSlop={8}
+                accessibilityRole='button'
+                accessibilityLabel={store.a11y}
+              >
+                <Text style={s.connect}>{store.label}</Text>
+              </Pressable>
+            ) : (
               <Pressable
                 onPress={requestAccess}
                 disabled={busy}

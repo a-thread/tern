@@ -1,6 +1,6 @@
 import eas from '../../../eas.json';
 import { createPhoneStepsRepository } from '../../BackendContext';
-import { StepsStatus } from './models/stepsStatus';
+import { HealthAccess } from '../health/models/healthAccess';
 import { sampleStepDays, sampleSteps } from './sampleSteps';
 import { createMemoryStepsRepository } from './steps.repository';
 
@@ -26,7 +26,7 @@ describe('sample steps for local demo builds', () => {
     process.env.EXPO_PUBLIC_SAMPLE_STEPS = '1';
     expect(sampleSteps()).toBe(true);
     const steps = createPhoneStepsRepository();
-    expect(await steps.status()).toBe(StepsStatus.Connected);
+    expect(await steps.status()).toBe(HealthAccess.Connected);
     expect(
       Object.keys(await steps.getRange('2026-01-01', '2026-01-07')),
     ).toHaveLength(7);
@@ -37,7 +37,7 @@ describe('sample steps for local demo builds', () => {
     expect(sampleSteps()).toBe(false);
     // No health app in tests, so no steps.
     expect(await createPhoneStepsRepository().status()).not.toBe(
-      StepsStatus.Connected,
+      HealthAccess.Connected,
     );
   });
 });

@@ -1,4 +1,5 @@
 import type { HealthKitApi } from '../health/healthkit';
+import { HealthAccess } from '../health/models/healthAccess';
 import { Activity, MovementSource } from './models/movementEntry';
 import {
   activityForWorkoutType,
@@ -87,20 +88,28 @@ describe('HealthKit workouts', () => {
     expect(createHealthKitWorkouts(null)).toBeNull();
   });
 
-  it('only asks when told to, and says whether it may read', async () => {
+  it('checks workouts alone, asks once, and says whether it may read', async () => {
     let needs = true;
+    const asked: (readonly string[])[] = [];
     const requestAuthorization = jest.fn(async () => {
       needs = false;
     });
     const source = createHealthKitWorkouts(
-      api({ needsAuthorization: async () => needs, requestAuthorization }),
+      api({
+        needsAuthorization: async (types) => {
+          asked.push(types);
+          return needs;
+        },
+        requestAuthorization,
+      }),
     )!;
-    expect(await source.connect()).toBe(false);
+    expect(await source.status()).toBe(HealthAccess.NeedsPermission);
     expect(requestAuthorization).not.toHaveBeenCalled();
-    expect(await source.connect(true)).toBe(true);
+    expect(await source.connect()).toBe(HealthAccess.Connected);
     expect(requestAuthorization).toHaveBeenCalledTimes(1);
-    expect(await source.connect(true)).toBe(true); // already asked: no second sheet
+    expect(await source.connect()).toBe(HealthAccess.Connected); // already asked: no second sheet
     expect(requestAuthorization).toHaveBeenCalledTimes(1);
+    expect(asked[0]).toEqual(['HKWorkoutTypeIdentifier']);
   });
 
   it('reads workouts for the range as movement, and nothing before permission', async () => {

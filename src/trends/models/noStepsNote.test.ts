@@ -1,15 +1,15 @@
-import { StepsStatus } from '../../domain/activity/models/stepsStatus';
+import { HealthAccess } from '../../domain/health/models/healthAccess';
 import { noStepsNote } from './noStepsNote';
 
 describe('noStepsNote', () => {
   it('says why steps are missing', () => {
-    expect(noStepsNote(StepsStatus.Connected, false)).toMatch(
+    expect(noStepsNote(HealthAccess.Connected, false)).toMatch(
       /^Reading steps is off/,
     );
-    expect(noStepsNote(StepsStatus.NeedsPermission, true)).toMatch(
+    expect(noStepsNote(HealthAccess.NeedsPermission, true)).toMatch(
       /^Connect step data/,
     );
-    expect(noStepsNote(StepsStatus.Unavailable, true)).toBe(
+    expect(noStepsNote(HealthAccess.Unavailable, true)).toBe(
       "Steps can't be read on this phone.",
     );
   });

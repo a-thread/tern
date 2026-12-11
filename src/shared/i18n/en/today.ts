@@ -44,6 +44,8 @@ export const today = {
   },
   gettingStarted: {
     connect: 'Connect {{healthAppName}}',
+    install: 'Install {{healthAppName}}',
+    update: 'Update {{healthAppName}}',
     setYourStepGoal: 'Set your step goal',
     reviewReminders: 'Review reminders',
     gettingStarted: 'Getting started',

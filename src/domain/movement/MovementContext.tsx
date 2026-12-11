@@ -1,8 +1,10 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { useSyncedList } from '@shared/hooks/useSyncedList';
+import { useLoader } from '@shared/hooks/useLoader';
+import { useHealthRefresh } from '@shared/hooks/useHealthRefresh';
 import { newId } from '@shared/utils/id';
 import { addDays } from '@shared/utils/date';
 import { useSettings } from '../settings/SettingsContext';
@@ -10,6 +12,7 @@ import { useAward } from '../waypoints/hooks/useAward';
 import { WaypointSource } from '../waypoints/models/waypoint';
 import type { MovementRepository } from './movement.repository';
 import type { WorkoutsSource } from './movement.healthconnect';
+import { HealthAccess } from '../health/models/healthAccess';
 import {
   dayMinutes,
   goalMinutesByDay,
@@ -69,10 +72,14 @@ type MovementContextValue = {
   remove: (id: string) => void;
   /** Entries from `from` to `to` inclusive, for Trends. */
   loadRange: (from: string, to: string) => Promise<MovementEntry[]>;
-  /** Whether workouts can be read from Health Connect in this build. */
+  /** Whether workouts can be read from the health app in this build. */
   workoutsAvailable: boolean;
+  /** Whether Tern may read workouts, whatever the Workouts switch says. */
+  workoutsAccess: HealthAccess;
   /** Asks for permission to read workouts, then reloads. Resolves to whether it was granted. */
   connectWorkouts: () => Promise<boolean>;
+  /** Re-reads the health app's workouts afresh. Resolves to false if the read failed. */
+  syncWorkouts: () => Promise<boolean>;
 };
 
 const [MovementContext, useMovement] =
@@ -114,13 +121,63 @@ export function MovementProvider({
     [repo, workouts, readWorkouts],
   );
 
-  const { entries, ready, reload, change } = useSyncedList(
-    useCallback(
-      () => load(addDays(today, -(HISTORY_DAYS - 1)), today),
-      [load, today],
-    ),
+  const from = addDays(today, -(HISTORY_DAYS - 1));
+  const {
+    entries: manual,
+    ready: manualReady,
+    reload: reloadManual,
+    change,
+  } = useSyncedList(
+    useCallback(() => repo.load(from, today), [repo, from, today]),
     'Could not load movement',
   );
+
+  // Kept apart from the manual list, so the health app's timed re-reads never overwrite an unsaved entry.
+  const [read, setRead] = useState<MovementEntry[]>([]);
+  const { ready: readReady, reload: reloadRead } = useLoader(
+    useCallback(
+      async () =>
+        // A failed read keeps the last workouts and is logged, rather than reading as none.
+        readWorkouts && workouts ? workouts.getRange(from, today) : [],
+      [readWorkouts, workouts, from, today],
+    ),
+    setRead,
+    'Could not read workouts',
+  );
+  const entries = useMemo(
+    () =>
+      // A read still in flight when Workouts was switched off can land late; it never counts.
+      [...manual, ...(readWorkouts ? read : [])].sort((a, b) =>
+        a.loggedAt.localeCompare(b.loggedAt),
+      ),
+    [manual, read, readWorkouts],
+  );
+  const ready = manualReady && readReady;
+
+  const forgetWorkouts = useCallback(() => workouts?.forget?.(), [workouts]);
+  const reload = useCallback(async () => {
+    forgetWorkouts();
+    return Promise.all([reloadManual(), reloadRead()]);
+  }, [forgetWorkouts, reloadManual, reloadRead]);
+  const syncWorkouts = useCallback(async () => {
+    forgetWorkouts();
+    return (await reloadRead()) !== null;
+  }, [forgetWorkouts, reloadRead]);
+
+  const [workoutsAccess, setWorkoutsAccess] = useState(
+    HealthAccess.Unavailable,
+  );
+  const { reload: reloadAccess } = useLoader(
+    useCallback(
+      async () => (workouts ? workouts.status() : HealthAccess.Unavailable),
+      [workouts],
+    ),
+    setWorkoutsAccess,
+    'Could not check workout access',
+  );
+  // Access is checked even with the switch off, so switching it back on sees a permission removed elsewhere.
+  useHealthRefresh(reloadAccess, !!workouts);
+  useHealthRefresh(reloadRead, readWorkouts, forgetWorkouts);
 
   const byDay = useMemo(
     () => (enabled ? minutesByDay(entries) : {}),
@@ -225,7 +282,9 @@ export function MovementProvider({
 
   const connectWorkouts = useCallback(async () => {
     if (!workouts) return false;
-    const ok = await workouts.connect(true);
+    const access = await workouts.connect();
+    setWorkoutsAccess(access);
+    const ok = access === HealthAccess.Connected;
     if (ok) await reload();
     return ok;
   }, [workouts, reload]);
@@ -246,7 +305,9 @@ export function MovementProvider({
       remove,
       loadRange: load,
       workoutsAvailable: !!workouts,
+      workoutsAccess,
       connectWorkouts,
+      syncWorkouts,
     }),
     [
       ready,
@@ -263,7 +324,9 @@ export function MovementProvider({
       remove,
       load,
       workouts,
+      workoutsAccess,
       connectWorkouts,
+      syncWorkouts,
     ],
   );
 

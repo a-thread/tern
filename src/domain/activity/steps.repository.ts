@@ -1,17 +1,14 @@
 import { addDays, dayKey } from '@shared/utils/date';
-import { StepsStatus } from './models/stepsStatus';
+import { HealthAccess } from '../health/models/healthAccess';
+import type { HealthReader } from '../health/healthReader';
 
-export interface StepsRepository {
-  status(): Promise<StepsStatus>;
-  connect(): Promise<StepsStatus>;
-  /** Inclusive; empty unless connected. */
-  getRange(from: string, to: string): Promise<Record<string, number>>;
-}
+/** Steps per local day, from the phone's health app. */
+export type StepsRepository = HealthReader<Record<string, number>>;
 
 export function createUnavailableStepsRepository(): StepsRepository {
   return {
-    status: async () => StepsStatus.Unavailable,
-    connect: async () => StepsStatus.Unavailable,
+    status: async () => HealthAccess.Unavailable,
+    connect: async () => HealthAccess.Unavailable,
     getRange: async () => ({}),
   };
 }
@@ -39,8 +36,8 @@ export function createMemoryStepsRepository(
   days?: number,
 ): StepsRepository {
   return {
-    status: async () => StepsStatus.Connected,
-    connect: async () => StepsStatus.Connected,
+    status: async () => HealthAccess.Connected,
+    connect: async () => HealthAccess.Connected,
     getRange: async (from, to) => {
       const today = dayKey(now());
       const first = days ? addDays(today, -(days - 1)) : from;

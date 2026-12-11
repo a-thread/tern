@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { useActivity } from '@/domain/activity/ActivityContext';
-import { StepsStatus } from '@/domain/activity/models/stepsStatus';
+import { HealthAccess } from '@/domain/health/models/healthAccess';
 import { useMovement } from '@/domain/movement/MovementContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useToast } from '../state/ToastContext';
@@ -26,16 +26,17 @@ export function useConnectHealth() {
         settings.trackMovement &&
         settings.healthData.readWorkouts &&
         movement.workoutsAvailable;
+      // Asked for on their own, so declining steps doesn't skip workouts; only a missing health app does.
       const workoutsAllowed =
-        result !== StepsStatus.Connected ||
+        result === HealthAccess.Unavailable ||
         !wantsWorkouts ||
         (await movement.connectWorkouts());
       toast.show(
-        result === StepsStatus.Connected
+        result === HealthAccess.Connected
           ? workoutsAllowed
             ? t('shared.useConnectHealth.isConnected', { healthApp })
             : t('shared.useConnectHealth.isConnectedAllowTern', { healthApp })
-          : result === StepsStatus.Unavailable
+          : result === HealthAccess.Unavailable
             ? t('shared.useConnectHealth.isntAvailableOnThis', { healthApp })
             : t('shared.useConnectHealth.ternStillNeedsPermission'),
       );

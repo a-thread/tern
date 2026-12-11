@@ -8,7 +8,7 @@ import { healthAppName } from '@shared/utils/healthApp';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
-import { StepsStatus } from '@/domain/activity/models/stepsStatus';
+import { HealthAppState } from '@/domain/health/models/healthAppState';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { startItems, StartItem } from '../../models/gettingStarted';
 import { t } from '@shared/i18n/i18n';
@@ -21,12 +21,13 @@ export function GettingStarted() {
   const { settings, updateSettings } = useSettings();
   const { onboarding } = settings;
   const { isToday } = useViewedDay();
-  const { status, stepsReadable } = useActivity();
+  const { healthApp, stepsReadable } = useActivity();
 
   if (!onboarding.wizardDone || onboarding.checklistHidden || !isToday)
     return null;
   const rows = startItems({
-    healthAvailable: status !== StepsStatus.Unavailable,
+    // A missing Health Connect still counts: the step offers to install it.
+    healthAvailable: healthApp !== HealthAppState.Unavailable,
     healthConnected: stepsReadable,
     // The starting goal is a real one and the wizard shows it, so it's set once the wizard is done.
     stepGoalSet: onboarding.wizardDone,
@@ -54,9 +55,16 @@ export function GettingStarted() {
   };
 
   const title: Record<StartItem, string> = {
-    [StartItem.ConnectHealth]: t('today.gettingStarted.connect', {
-      healthAppName: healthAppName(),
-    }),
+    [StartItem.ConnectHealth]:
+      healthApp === HealthAppState.NotInstalled
+        ? t('today.gettingStarted.install', { healthAppName: healthAppName() })
+        : healthApp === HealthAppState.NeedsUpdate
+          ? t('today.gettingStarted.update', {
+              healthAppName: healthAppName(),
+            })
+          : t('today.gettingStarted.connect', {
+              healthAppName: healthAppName(),
+            }),
     [StartItem.StepGoal]: t('today.gettingStarted.setYourStepGoal'),
     [StartItem.Reminders]: t('today.gettingStarted.reviewReminders'),
   };

@@ -9,6 +9,9 @@ import {
   useSettings,
 } from '../domain/settings/SettingsContext';
 import { DataProvider } from '../domain/settings/DataContext';
+import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
+import { MovementProvider } from '../domain/movement/MovementContext';
+import { ActivityProvider } from '../domain/activity/ActivityContext';
 import { createMemorySubscriptionRepository } from '../domain/subscription/subscription.repository';
 import { SubscriptionProvider } from '../domain/subscription/SubscriptionContext';
 import WaterSettingsScreen from './water/WaterSettingsScreen';
@@ -44,8 +47,18 @@ async function open(screen: React.ReactElement) {
           <BackendProvider backend={backend}>
             <SettingsProvider repo={backend.settings}>
               <DataProvider repo={backend.data}>
-                <Grab />
-                {screen}
+                <WaypointsProvider repo={backend.waypoints}>
+                  <MovementProvider repo={backend.movement}>
+                    <ActivityProvider
+                      steps={backend.steps}
+                      restDays={backend.restDays}
+                      healthApp={backend.healthApp}
+                    >
+                      <Grab />
+                      {screen}
+                    </ActivityProvider>
+                  </MovementProvider>
+                </WaypointsProvider>
               </DataProvider>
             </SettingsProvider>
           </BackendProvider>

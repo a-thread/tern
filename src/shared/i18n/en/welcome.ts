@@ -80,6 +80,12 @@ export const welcome = {
     countStepsWithoutTyping: 'Count steps without typing them in',
     connect: 'Connect {{healthApp}}',
     connect2: 'Connect',
+    install: 'Install {{healthApp}}',
+    install2: 'Install',
+    update: 'Update {{healthApp}}',
+    update2: 'Update',
+    installFirst: 'Install it to count steps without typing them in',
+    updateFirst: 'Update it to count steps without typing them in',
     dailyStepGoal: 'Daily step goal',
   },
   targetZone: {

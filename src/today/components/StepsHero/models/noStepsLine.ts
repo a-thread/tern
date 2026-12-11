@@ -1,4 +1,4 @@
-import { StepsStatus } from '@/domain/activity/models/stepsStatus';
+import { HealthAccess } from '@/domain/health/models/healthAccess';
 import { t } from '@shared/i18n/i18n';
 
 export type NoStepsLine = {
@@ -14,7 +14,7 @@ export function noStepsLine({
   isToday,
   movementGoal,
 }: {
-  status: StepsStatus;
+  status: HealthAccess;
   readSteps: boolean;
   isToday: boolean;
   /** Minutes of movement that make a goal day; 0 while movement isn't tracked. */
@@ -22,7 +22,7 @@ export function noStepsLine({
 }): NoStepsLine | null {
   if (!isToday) return null;
   switch (status) {
-    case StepsStatus.Connected:
+    case HealthAccess.Connected:
       return readSteps
         ? null
         : {
@@ -34,7 +34,7 @@ export function noStepsLine({
                 : t('today.noStepsLine.readingStepsIsOff'),
             opensHealthData: true,
           };
-    case StepsStatus.NeedsPermission:
+    case HealthAccess.NeedsPermission:
       return movementGoal > 0
         ? {
             text: t('today.noStepsLine.connectStepsOrMove', { movementGoal }),

@@ -20,7 +20,12 @@ Health Connect is a native module, so Expo Go can't load it. You need a dev clie
 2. `npx expo prebuild` then `npx expo run:android`, with a device or emulator that has
    Health Connect — built in on Android 14+, a Play Store app before that. Or build one:
    `eas build --profile development --platform android`.
-3. In the app: Settings → Health data → _Connect Health Connect_.
+3. In the app: Settings → Health data → _Connect_.
+
+Before Android 14, Health Connect is an app from the Play Store. When it's missing or too old, the
+Health data screen, the setup wizard and Getting started offer _Install_ or _Update_, which opens its
+Play Store page (`src/domain/health/healthApp.health.ts`). From Android 14 it's built in, so a missing
+one counts as not available.
 
 ## What's already configured
 
@@ -39,6 +44,19 @@ Workouts, which asks for the `ExerciseSession` read permission). Each session be
 read-only movement on the day it started: its length in minutes and an activity mapped from
 the exercise type (`src/domain/movement/movement.healthconnect.ts`). Sessions are read live
 and never stored, so nothing is duplicated. Logging movement by hand always works too.
+
+## How the screen works
+
+Each type (Steps, Workouts) is a switch on Settings → Health data. Switching one on asks for that
+type's permission, and the row says what was read over the past week, or "Tern can't read these yet"
+with _Allow access_. Before anything is read, one _Connect_ button on the summary card asks for every
+switched-on type; after that, a type still waiting is asked for from its own row only.
+Health Connect stops showing its permission sheet once a permission has been declined twice, so
+after a request comes back refused the row offers _Open Health Connect_ instead
+(`openHealthConnectSettings`), where Steps or Exercise can be turned on for Tern. _Sync now_ re-reads every type. Between returns to the app, the 5-minute re-read
+skips past days (`src/domain/health/utils/pastDayCache.ts`) and reads only today and yesterday,
+since a watch or ring often syncs the next morning. Coming back to the app, _Sync now_ and pull to
+refresh drop that cache and read everything again, so access allowed meanwhile shows up.
 
 ## Rules of thumb
 

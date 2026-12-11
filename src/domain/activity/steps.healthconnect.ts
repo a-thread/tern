@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import { addDays, dayKey, parseDayKey } from '@shared/utils/date';
 import { healthEnabled } from '../health/healthEnabled';
 import { StepsRepository } from './steps.repository';
-import { StepsStatus } from './models/stepsStatus';
+import { HealthAccess } from '../health/models/healthAccess';
 
 /**
  * Steps from Android Health Connect; needs a dev build and EXPO_PUBLIC_HEALTH=1
@@ -23,22 +23,22 @@ export function createHealthConnectStepsRepository(): StepsRepository | null {
 
   const stepsRead = { accessType: 'read', recordType: 'Steps' };
 
-  const status = async (): Promise<StepsStatus> => {
+  const status = async (): Promise<HealthAccess> => {
     try {
       const sdk = await hc.getSdkStatus();
       if (sdk !== hc.SdkAvailabilityStatus.SDK_AVAILABLE)
-        return StepsStatus.Unavailable;
+        return HealthAccess.Unavailable;
       await hc.initialize();
       const granted: { accessType: string; recordType: string }[] =
         await hc.getGrantedPermissions();
       return granted.some(
         (p) => p.recordType === 'Steps' && p.accessType === 'read',
       )
-        ? StepsStatus.Connected
-        : StepsStatus.NeedsPermission;
+        ? HealthAccess.Connected
+        : HealthAccess.NeedsPermission;
     } catch (e) {
       console.warn('Health Connect status check failed', e);
-      return StepsStatus.Unavailable;
+      return HealthAccess.Unavailable;
     }
   };
 
@@ -54,7 +54,7 @@ export function createHealthConnectStepsRepository(): StepsRepository | null {
       return status();
     },
     getRange: async (from, to) => {
-      if ((await status()) !== StepsStatus.Connected) return {};
+      if ((await status()) !== HealthAccess.Connected) return {};
       // Aggregation (unlike raw records) de-duplicates overlapping sources.
       const rows: {
         startTime: string;

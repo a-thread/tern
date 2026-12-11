@@ -9,7 +9,7 @@ import { WaypointsProvider, useWaypoints } from '../waypoints/WaypointsContext';
 import { ActivityProvider, useActivity } from './ActivityContext';
 import { MovementProvider } from '../movement/MovementContext';
 import { type StepsRepository } from './steps.repository';
-import { StepsStatus } from './models/stepsStatus';
+import { HealthAccess } from '../health/models/healthAccess';
 import { WaypointSource } from '../waypoints/models/waypoint';
 
 const todayKey = dayKey();
@@ -17,12 +17,12 @@ const todayKey = dayKey();
 /** A step source reporting `todaySteps` today and nothing before. */
 const stepsRepo = (
   todaySteps: number,
-  status: StepsStatus = StepsStatus.Connected,
+  status: HealthAccess = HealthAccess.Connected,
 ): StepsRepository => ({
   status: async () => status,
   connect: async () => status,
   getRange: async () =>
-    status === StepsStatus.Connected ? { [todayKey]: todaySteps } : {},
+    status === HealthAccess.Connected ? { [todayKey]: todaySteps } : {},
 });
 
 /** `restDays` are taken before the app opens, as if on earlier days. */
@@ -121,7 +121,7 @@ describe('ActivityProvider awards', () => {
   });
 
   it('never awards from steps that are unavailable', async () => {
-    const { result } = await setup(stepsRepo(0, StepsStatus.Unavailable));
+    const { result } = await setup(stepsRepo(0, HealthAccess.Unavailable));
     expect(result.current.activity.status).toBe('unavailable');
     expect(result.current.activity.todaySteps).toBe(0);
     expect(
@@ -158,8 +158,8 @@ describe('rest days', () => {
   it('a rest day stays a rest day when the goal is reached, and earns both awards', async () => {
     let steps = 1000;
     const repo: StepsRepository = {
-      status: async () => StepsStatus.Connected,
-      connect: async () => StepsStatus.Connected,
+      status: async () => HealthAccess.Connected,
+      connect: async () => HealthAccess.Connected,
       getRange: async () => ({ [todayKey]: steps }),
     };
     const { result } = await setup(repo);
@@ -216,8 +216,8 @@ describe('refreshing', () => {
   it('a refresh that finds new steps does update', async () => {
     let steps = 3000;
     const repo: StepsRepository = {
-      status: async () => StepsStatus.Connected,
-      connect: async () => StepsStatus.Connected,
+      status: async () => HealthAccess.Connected,
+      connect: async () => HealthAccess.Connected,
       getRange: async () => ({ [todayKey]: steps }),
     };
     const { result } = await setup(repo);
@@ -243,8 +243,8 @@ describe('reporting the result of a refresh and of connecting', () => {
   it("a refresh reports 'failed' when steps can't be read, instead of throwing", async () => {
     let broken = false;
     const repo: StepsRepository = {
-      status: async () => StepsStatus.Connected,
-      connect: async () => StepsStatus.Connected,
+      status: async () => HealthAccess.Connected,
+      connect: async () => HealthAccess.Connected,
       getRange: async () => {
         if (broken) throw new Error('Health Connect is unreachable');
         return { [todayKey]: 3000 };
@@ -266,10 +266,10 @@ describe('reporting the result of a refresh and of connecting', () => {
     let granted = false;
     const repo: StepsRepository = {
       status: async () =>
-        granted ? StepsStatus.Connected : StepsStatus.NeedsPermission,
+        granted ? HealthAccess.Connected : HealthAccess.NeedsPermission,
       connect: async () => {
         granted = true;
-        return StepsStatus.Connected;
+        return HealthAccess.Connected;
       },
       getRange: async () => ({ [todayKey]: 4200 }),
     };
@@ -284,7 +284,7 @@ describe('reporting the result of a refresh and of connecting', () => {
   });
 
   it("connecting on a device without Health Connect stays 'unavailable'", async () => {
-    const { result } = await setup(stepsRepo(0, StepsStatus.Unavailable));
+    const { result } = await setup(stepsRepo(0, HealthAccess.Unavailable));
     let outcome: unknown;
     await act(async () => {
       outcome = await result.current.activity.connect();

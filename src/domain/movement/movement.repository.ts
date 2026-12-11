@@ -1,4 +1,6 @@
 import type { MovementEntry } from './models/movementEntry';
+import type { WorkoutsSource } from './movement.healthconnect';
+import { HealthAccess } from '../health/models/healthAccess';
 
 /** Movement logged by hand, by local day. Health Connect workouts are read separately and never stored. */
 export interface MovementRepository {
@@ -29,4 +31,28 @@ export function createMemoryMovementRepository(
       entries = entries.filter((e) => e.id !== id);
     },
   };
+}
+
+/** Health-app workouts for tests: asks once, and is granted if `grants`. */
+export function createMemoryWorkoutsSource(
+  grants = true,
+  workouts: MovementEntry[] = [],
+): WorkoutsSource & { asked: number } {
+  let access = HealthAccess.NeedsPermission;
+  const src: WorkoutsSource & { asked: number } = {
+    asked: 0,
+    status: async () => access,
+    connect: async () => {
+      if (access === HealthAccess.NeedsPermission) {
+        src.asked++;
+        if (grants) access = HealthAccess.Connected;
+      }
+      return access;
+    },
+    getRange: async (from, to) =>
+      access === HealthAccess.Connected
+        ? workouts.filter((w) => w.day >= from && w.day <= to)
+        : [],
+  };
+  return src;
 }

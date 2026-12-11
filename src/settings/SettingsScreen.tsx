@@ -21,7 +21,8 @@ import { ProfileSection } from './components/ProfileSection';
 import { SectionRow } from './components/SectionRow';
 import { UnitsRow } from './components/UnitsRow';
 import { AccountSection } from './components/AccountSection';
-import { healthDataSummary, remindersSummary } from './models/settingsSummary';
+import { remindersSummary } from './models/settingsSummary';
+import { useHealthDataSummary } from './hooks/useHealthDataSummary';
 import { activitySummary } from './models/activitySummary';
 import { foodSummary } from './models/foodSummary';
 import { weightSummary } from './models/weightSummary';
@@ -45,6 +46,7 @@ export default function SettingsScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
   const { available: dataAvailable, canImport } = useData();
   const { settings } = useSettings();
+  const healthSummary = useHealthDataSummary();
   const auth = useAuth();
   const lapsed = usePlusLapsed();
   const hasTips = useSubscription().tips.length > 0;
@@ -145,7 +147,7 @@ export default function SettingsScreen({ navigation }: Props) {
             color={colors.coral}
             tint={colors.coralTint}
             title={t('settings.settings.healthData')}
-            summary={healthDataSummary(settings)}
+            summary={healthSummary}
             onPress={() => navigation.navigate('HealthData')}
           />
           <UnitsRow

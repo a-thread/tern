@@ -1,5 +1,7 @@
 import { addDays, dayKey, parseDayKey } from '@shared/utils/date';
+import { HealthAccess } from '../health/models/healthAccess';
 import {
+  HealthKitTypes,
   loadHealthKit,
   type HealthKitApi,
   type HealthKitWorkout,
@@ -80,36 +82,38 @@ export function workoutToEntry(w: HealthKitWorkout): MovementEntry | null {
   };
 }
 
-/** Read live, never stored. One permission sheet covers steps and workouts. */
+/** Read live, never stored. Connecting asks for workouts alone, so they're never asked for with movement off. */
 export function createHealthKitWorkouts(
   health: HealthKitApi | null = loadHealthKit(),
 ): WorkoutsSource | null {
   if (!health) return null;
 
   // "Asked" is as much as HealthKit will tell us; a denied read just returns nothing.
-  const asked = async () => {
+  const status = async (): Promise<HealthAccess> => {
     try {
-      return (
-        (await health.isAvailable()) && !(await health.needsAuthorization())
-      );
+      if (!(await health.isAvailable())) return HealthAccess.Unavailable;
+      return (await health.needsAuthorization([HealthKitTypes.WORKOUTS]))
+        ? HealthAccess.NeedsPermission
+        : HealthAccess.Connected;
     } catch (e) {
       console.warn('Apple Health workout permission check failed', e);
-      return false;
+      return HealthAccess.Unavailable;
     }
   };
 
   return {
-    connect: async (ask = false) => {
-      if ((await asked()) || !ask) return asked();
+    status,
+    connect: async () => {
+      if ((await status()) !== HealthAccess.NeedsPermission) return status();
       try {
-        if (await health.isAvailable()) await health.requestAuthorization();
+        await health.requestAuthorization([HealthKitTypes.WORKOUTS]);
       } catch (e) {
         console.warn('Apple Health workout permission request failed', e);
       }
-      return asked();
+      return status();
     },
     getRange: async (from, to) => {
-      if (!(await asked())) return [];
+      if ((await status()) !== HealthAccess.Connected) return [];
       const list = await health.workouts(
         parseDayKey(from),
         parseDayKey(addDays(to, 1)),

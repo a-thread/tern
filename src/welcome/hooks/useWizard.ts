@@ -1,7 +1,7 @@
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { useAuth } from '@/domain/auth/AuthContext';
-import { StepsStatus } from '@/domain/activity/models/stepsStatus';
+import { HealthAppState } from '../../domain/health/models/healthAppState';
 import { useWelcomeNavigation } from '@/navigation/useAppNavigation';
 import { nextStep, wizardSteps, WizardStep } from '../models/wizardSteps';
 import { useFinishSetup } from './useFinishSetup';
@@ -10,10 +10,11 @@ import { useFinishSetup } from './useFinishSetup';
 export function useWizard(step: WizardStep) {
   const navigation = useWelcomeNavigation();
   const { settings, updateSettings } = useSettings();
-  const { status } = useActivity();
+  const { healthApp } = useActivity();
   const auth = useAuth();
   const input = {
-    healthAvailable: status !== StepsStatus.Unavailable,
+    // A missing Health Connect still counts: the step offers to install it.
+    healthAvailable: healthApp !== HealthAppState.Unavailable,
     trackFood: settings.trackFood,
     trackWeight: settings.trackWeight,
     trackCalories: settings.trackCalories,
