@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { font, space } from '@shared/theme';
-import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, SheetNav } from '@shared/components/ui';
+import { space } from '@shared/theme';
+import { themedStyles } from '@shared/theme/useTheme';
+import { Group, SheetPage } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { confirm } from '@shared/utils/confirm';
 import { dayWord } from '@shared/utils/date';
@@ -18,9 +17,7 @@ import { t } from '@shared/i18n/i18n';
 type Props = NativeStackScreenProps<RootStackParamList, 'DayNote'>;
 
 export default function DayNoteScreen({ navigation }: Props) {
-  const { colors } = useTheme();
   const s = useStyles();
-  const insets = useSafeAreaInsets();
   const { day, today, editable } = useViewedDay();
   const { onDay, save, clearDay } = useDayNotes();
   const [text, setText] = useState(onDay?.text ?? '');
@@ -53,72 +50,42 @@ export default function DayNoteScreen({ navigation }: Props) {
     });
 
   return (
-    <View
-      style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
+    <SheetPage
+      title={t('dayNote.dayNote.note')}
+      onCancel={() => navigation.goBack()}
+      // A blank note with nothing saved has nothing to save; with one saved, Save asks to clear it.
+      save={{ onPress: onSave, disabled: !editable || (blank && !onDay) }}
+      heading={
+        day === today
+          ? t('dayNote.dayNote.howIsYourBody')
+          : t('dayNote.dayNote.howWasYourBody')
+      }
+      subheading={dayLabel}
+      bigSave={false}
     >
-      <SheetNav
-        title={t('dayNote.dayNote.note')}
-        leftLabel={t('shared.action.cancel')}
-        onLeftPress={() => navigation.goBack()}
-        rightLabel={t('shared.action.save')}
-        onRightPress={onSave}
-        // A blank note with nothing saved has nothing to save; with one saved, Save asks to clear it.
-        rightDisabled={!editable || (blank && !onDay)}
+      <DayNoteField
+        value={text}
+        onChange={setText}
+        error={editable ? null : closedNote}
       />
 
-      <ScrollView
-        keyboardShouldPersistTaps='handled'
-        automaticallyAdjustKeyboardInsets
-        contentContainerStyle={{
-          paddingHorizontal: space.lg,
-          paddingBottom: 40,
-        }}
-      >
-        <View style={s.head}>
-          <Text style={s.title}>
-            {day === today
-              ? t('dayNote.dayNote.howIsYourBody')
-              : t('dayNote.dayNote.howWasYourBody')}
-          </Text>
-          <Text style={s.sub}>{dayLabel}</Text>
-        </View>
-
-        <DayNoteField
-          value={text}
-          onChange={setText}
-          error={editable ? null : closedNote}
-        />
-
-        {onDay && editable ? (
-          <Group style={{ marginTop: space.lg }}>
-            <Pressable
-              style={s.row}
-              onPress={remove}
-              accessibilityRole='button'
-            >
-              <Text style={s.danger}>
-                {t('dayNote.dayNote.removeSNote', {
-                  dayLabel: dayLabel.toLowerCase(),
-                })}
-              </Text>
-            </Pressable>
-          </Group>
-        ) : null}
-      </ScrollView>
-    </View>
+      {onDay && editable ? (
+        <Group style={{ marginTop: space.lg }}>
+          <Pressable style={s.row} onPress={remove} accessibilityRole='button'>
+            <Text style={s.danger}>
+              {t('dayNote.dayNote.removeSNote', {
+                dayLabel: dayLabel.toLowerCase(),
+              })}
+            </Text>
+          </Pressable>
+        </Group>
+      ) : null}
+    </SheetPage>
   );
 }
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    head: { paddingVertical: space.md },
-    title: {
-      fontFamily: font.display,
-      fontSize: 24,
-      color: colors.ink,
-      letterSpacing: -0.2,
-    },
-    sub: { ...typography.meta, marginTop: 4 },
     row: { paddingHorizontal: 13, paddingVertical: 12 },
     danger: { ...typography.rowTitle, color: colors.danger },
   }),

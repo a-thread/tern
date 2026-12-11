@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { font, radius, space } from '@shared/theme';
+import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, GroupLabel, Icon, SheetNav } from '@shared/components/ui';
+import { Group, GroupLabel, Icon, SheetPage } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { PlanAhead } from '@shared/models/planAhead';
 import { useToast } from '@shared/state/ToastContext';
@@ -26,7 +25,6 @@ type Props = NativeStackScreenProps<RootStackParamList, 'CopyFood'>;
 export default function CopyFoodScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const s = useStyles();
-  const insets = useSafeAreaInsets();
   const toast = useToast();
   const meal = route.params?.meal;
   const { day, today, editable, planning, setDay } = useViewedDay();
@@ -75,82 +73,59 @@ export default function CopyFoodScreen({ navigation, route }: Props) {
   const what = meal !== undefined ? mealWord(meal) : null;
   const buttonText = copyButtonText({ meal, toMeal, days: [...picked].sort() });
 
+  // The button at the bottom copies, so the bar has no Save of its own.
   return (
-    <View
-      style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
+    <SheetPage
+      title={
+        what
+          ? t('food.copyFood.whatMeal', { meal: what })
+          : t('food.copyFood.whatDay', { day: formatShortDate(day) })
+      }
+      onCancel={() => navigation.goBack()}
+      save={{ onPress: copy, disabled: !ready, label: buttonText }}
+      topSave={false}
+      spaciousFooter
     >
-      {/* The button at the bottom copies, so the bar only names what's being copied. */}
-      <SheetNav
-        title={
-          what
-            ? t('food.copyFood.whatMeal', { meal: what })
-            : t('food.copyFood.whatDay', { day: formatShortDate(day) })
-        }
-        leftLabel={t('shared.action.cancel')}
-        onLeftPress={() => navigation.goBack()}
-      />
-
-      <ScrollView
-        contentContainerStyle={{
-          paddingHorizontal: space.lg,
-          paddingBottom: 40,
-        }}
-      >
-        {meal !== undefined && toMeal !== undefined ? (
-          <>
-            <GroupLabel>{t('food.copyFood.into')}</GroupLabel>
-            <View style={s.card}>
-              <MealPicker
-                value={toMeal}
-                onChange={pickMeal}
-                options={Meals.OPTIONS}
-              />
-            </View>
-          </>
-        ) : null}
-        <Text style={s.hint}>{t('food.copyFood.hint')}</Text>
-        <Group>
-          {copyTargets(day, today, PlanAhead.DAYS, intoOtherMeal).map(
-            (target) => {
-              const on = picked.includes(target);
-              return (
-                <Pressable
-                  key={target}
-                  style={s.row}
-                  android_ripple={{ color: colors.doveTint }}
-                  onPress={() => toggle(target)}
-                  accessibilityRole='checkbox'
-                  accessibilityState={{ checked: on }}
-                >
-                  <Text style={s.day}>
-                    {target === today
-                      ? t('date.today')
-                      : formatLongDate(target)}
-                  </Text>
-                  <Icon
-                    name={on ? 'check-circle' : 'circle-outline'}
-                    size={20}
-                    color={on ? colors.coral : colors.dove}
-                  />
-                </Pressable>
-              );
-            },
-          )}
-        </Group>
-      </ScrollView>
-
-      {/* Pinned, since the list of days runs longer than the screen. */}
-      <View style={[s.footer, { paddingBottom: insets.bottom + space.md }]}>
-        <Pressable
-          style={[s.bigBtn, !ready && { opacity: 0.45 }]}
-          onPress={copy}
-          disabled={!ready}
-          accessibilityRole='button'
-        >
-          <Text style={s.bigBtnText}>{buttonText}</Text>
-        </Pressable>
-      </View>
-    </View>
+      {meal !== undefined && toMeal !== undefined ? (
+        <>
+          <GroupLabel>{t('food.copyFood.into')}</GroupLabel>
+          <View style={s.card}>
+            <MealPicker
+              value={toMeal}
+              onChange={pickMeal}
+              options={Meals.OPTIONS}
+            />
+          </View>
+        </>
+      ) : null}
+      <Text style={s.hint}>{t('food.copyFood.hint')}</Text>
+      <Group>
+        {copyTargets(day, today, PlanAhead.DAYS, intoOtherMeal).map(
+          (target) => {
+            const on = picked.includes(target);
+            return (
+              <Pressable
+                key={target}
+                style={s.row}
+                android_ripple={{ color: colors.doveTint }}
+                onPress={() => toggle(target)}
+                accessibilityRole='checkbox'
+                accessibilityState={{ checked: on }}
+              >
+                <Text style={s.day}>
+                  {target === today ? t('date.today') : formatLongDate(target)}
+                </Text>
+                <Icon
+                  name={on ? 'check-circle' : 'circle-outline'}
+                  size={20}
+                  color={on ? colors.coral : colors.dove}
+                />
+              </Pressable>
+            );
+          },
+        )}
+      </Group>
+    </SheetPage>
   );
 }
 
@@ -174,21 +149,5 @@ const useStyles = themedStyles(({ colors, typography }) =>
       paddingVertical: 12,
     },
     day: { ...typography.rowTitle, flex: 1 },
-    footer: {
-      paddingHorizontal: space.lg,
-      paddingTop: space.sm,
-      backgroundColor: colors.paper,
-    },
-    bigBtn: {
-      backgroundColor: colors.coralFill,
-      borderRadius: radius.lg - 1,
-      paddingVertical: 13,
-      alignItems: 'center',
-    },
-    bigBtnText: {
-      fontFamily: font.bold,
-      fontSize: 14.5,
-      color: colors.onAction,
-    },
   }),
 );

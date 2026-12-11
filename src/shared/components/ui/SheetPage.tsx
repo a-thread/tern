@@ -18,15 +18,28 @@ export function SheetPage({
   save,
   heading,
   subheading,
+  topSave = true,
+  bigSave = true,
+  keyboardInsets = true,
+  spaciousFooter = false,
   children,
 }: {
   title: string;
   onCancel: () => void;
+  /** Its label also names the big button; a sheet whose main action is not Save passes its own. */
   save: { onPress: () => void; disabled?: boolean; label?: string };
   /** A large line at the top of the body: the sheet's question ("How did you sleep?"). */
   heading?: string;
   /** Under the heading, usually the day ("Today"). */
   subheading?: string;
+  /** Off for a sheet whose only action is the big button at the bottom. */
+  topSave?: boolean;
+  /** Off for a sheet that saves from its nav bar alone (a note, a weight). */
+  bigSave?: boolean;
+  /** Off sheets that focus a field on open and must not move their body when the keyboard rises. */
+  keyboardInsets?: boolean;
+  /** An extra device-bottom gap under the big button, for sheets that had one. */
+  spaciousFooter?: boolean;
   children: React.ReactNode;
 }) {
   const { colors } = useTheme();
@@ -54,14 +67,14 @@ export function SheetPage({
         title={title}
         leftLabel={t('shared.action.cancel')}
         onLeftPress={onCancel}
-        rightLabel={label}
+        rightLabel={topSave ? label : undefined}
         onRightPress={save.onPress}
         rightDisabled={save.disabled}
-        rightHidden={!typing}
+        rightHidden={bigSave && !typing}
       />
       <ScrollView
         keyboardShouldPersistTaps='handled'
-        automaticallyAdjustKeyboardInsets
+        automaticallyAdjustKeyboardInsets={keyboardInsets}
         contentContainerStyle={s.body}
       >
         {heading ? (
@@ -72,11 +85,15 @@ export function SheetPage({
         ) : null}
         {children}
       </ScrollView>
-      {typing ? null : (
+      {typing || !bigSave ? null : (
         <View
           style={[
             s.footer,
-            { paddingBottom: Math.max(insets.bottom, space.md) },
+            {
+              paddingBottom: spaciousFooter
+                ? insets.bottom + space.md
+                : Math.max(insets.bottom, space.md),
+            },
           ]}
         >
           <BigButton

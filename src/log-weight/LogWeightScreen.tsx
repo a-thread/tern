@@ -5,17 +5,15 @@ import {
   Text,
   TextInput,
   Pressable,
-  ScrollView,
   StyleSheet,
   PanResponder,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
+import { Group, GroupLabel, SheetPage } from '@shared/components/ui';
 import { WeightTrend } from '@shared/components/WeightTrend';
 import type { RootStackParamList } from '../navigation/types';
 import { useUnits } from '../domain/settings/hooks/useUnits';
@@ -39,7 +37,6 @@ const STARTING_LB = 170;
 export default function LogWeightScreen({ navigation }: Props) {
   const { colors } = useTheme();
   const s = useStyles();
-  const insets = useSafeAreaInsets();
   const {
     weightEntries,
     weightTrend,
@@ -132,144 +129,129 @@ export default function LogWeightScreen({ navigation }: Props) {
   };
 
   return (
-    <View
-      style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
+    <SheetPage
+      title={
+        todaysEntry
+          ? t('logWeight.logWeight.editWeight')
+          : t('logWeight.logWeight.logWeight')
+      }
+      onCancel={() => navigation.goBack()}
+      save={{ onPress: save, disabled: !canSave }}
+      bigSave={false}
+      keyboardInsets={false}
     >
-      <SheetNav
-        title={
-          todaysEntry
-            ? t('logWeight.logWeight.editWeight')
-            : t('logWeight.logWeight.logWeight')
-        }
-        leftLabel={t('shared.action.cancel')}
-        onLeftPress={() => navigation.goBack()}
-        rightLabel={t('shared.action.save')}
-        onRightPress={save}
-        rightDisabled={!canSave}
-      />
+      <View style={s.display}>
+        <TextInput
+          style={s.val}
+          value={draft ?? weight?.toFixed(1) ?? ''}
+          placeholder='—'
+          placeholderTextColor={colors.ink3}
+          autoFocus={weight === null}
+          onFocus={() => setDraft(weight?.toFixed(1) ?? '')}
+          onChangeText={setDraft}
+          onBlur={commitDraft}
+          onSubmitEditing={commitDraft}
+          keyboardType='decimal-pad'
+          selectTextOnFocus
+          maxLength={6}
+          accessibilityLabel={t('logWeight.logWeight.weight')}
+        />
+        <Text style={s.unit}>{weightLabel}</Text>
+      </View>
 
-      <ScrollView
-        keyboardShouldPersistTaps='handled'
-        contentContainerStyle={{
-          paddingHorizontal: space.lg,
-          paddingBottom: 40,
-        }}
-      >
-        <View style={s.display}>
-          <TextInput
-            style={s.val}
-            value={draft ?? weight?.toFixed(1) ?? ''}
-            placeholder='—'
-            placeholderTextColor={colors.ink3}
-            autoFocus={weight === null}
-            onFocus={() => setDraft(weight?.toFixed(1) ?? '')}
-            onChangeText={setDraft}
-            onBlur={commitDraft}
-            onSubmitEditing={commitDraft}
-            keyboardType='decimal-pad'
-            selectTextOnFocus
-            maxLength={6}
-            accessibilityLabel={t('logWeight.logWeight.weight')}
-          />
-          <Text style={s.unit}>{weightLabel}</Text>
-        </View>
-
-        <View style={s.ruler} {...panResponder.panHandlers}>
-          <View style={s.rulerTrack}>
-            {ticks.map((t, i) => (
-              <View key={i} style={s.tickCol}>
-                <View style={[s.tickLine, t.major && s.tickLineMajor]} />
-                {t.major ? (
-                  <Text style={s.tickLabel}>
-                    {formatDecimal(t.v.toFixed(1))}
-                  </Text>
-                ) : null}
-              </View>
-            ))}
-          </View>
-          <View style={s.needle} pointerEvents='none' />
-        </View>
-
-        <View style={s.stepRow}>
-          {[-1, -0.1, 0.1, 1].map((d) => (
-            <Pressable
-              key={d}
-              onPress={() => {
-                Haptics.selectionAsync();
-                setWeight((weightRef.current ?? rulerStart) + d);
-              }}
-              style={s.stepBtn}
-              accessibilityRole='button'
-              accessibilityLabel={
-                d > 0
-                  ? t('logWeight.logWeight.add', {
-                      amount: Math.abs(d),
-                      weightLabel,
-                    })
-                  : t('logWeight.logWeight.subtract', {
-                      amount: Math.abs(d),
-                      weightLabel,
-                    })
-              }
-            >
-              <Text style={s.stepText}>
-                {d > 0 ? '+' : '−'}
-                {Math.abs(d)}
-              </Text>
-            </Pressable>
+      <View style={s.ruler} {...panResponder.panHandlers}>
+        <View style={s.rulerTrack}>
+          {ticks.map((t, i) => (
+            <View key={i} style={s.tickCol}>
+              <View style={[s.tickLine, t.major && s.tickLineMajor]} />
+              {t.major ? (
+                <Text style={s.tickLabel}>{formatDecimal(t.v.toFixed(1))}</Text>
+              ) : null}
+            </View>
           ))}
         </View>
+        <View style={s.needle} pointerEvents='none' />
+      </View>
 
-        <Text style={s.hint}>{t('logWeight.logWeight.dayToDayChanges')}</Text>
-
-        {!todaysEntry ? (
+      <View style={s.stepRow}>
+        {[-1, -0.1, 0.1, 1].map((d) => (
           <Pressable
-            onPress={skip}
-            style={s.skip}
-            hitSlop={8}
+            key={d}
+            onPress={() => {
+              Haptics.selectionAsync();
+              setWeight((weightRef.current ?? rulerStart) + d);
+            }}
+            style={s.stepBtn}
             accessibilityRole='button'
-            accessibilityLabel={t('logWeight.logWeight.skipWeighingIn', {
-              dayWord: dayWord(day, today).toLowerCase(),
-            })}
+            accessibilityLabel={
+              d > 0
+                ? t('logWeight.logWeight.add', {
+                    amount: Math.abs(d),
+                    weightLabel,
+                  })
+                : t('logWeight.logWeight.subtract', {
+                    amount: Math.abs(d),
+                    weightLabel,
+                  })
+            }
           >
-            <Text style={s.skipText}>
-              {t('logWeight.logWeight.skip', { dayWord: dayWord(day, today) })}
+            <Text style={s.stepText}>
+              {d > 0 ? '+' : '−'}
+              {Math.abs(d)}
             </Text>
           </Pressable>
-        ) : null}
+        ))}
+      </View>
 
-        {weekAvgLb !== null ? (
-          <>
-            <GroupLabel>{t('logWeight.logWeight.thisWeek')}</GroupLabel>
-            <View style={s.weekCard}>
-              <View style={s.weekTop}>
-                <Text style={s.weekVal}>{formatWeight(weekAvgLb)}</Text>
-                <Text style={s.weekSub}>
-                  {t('logWeight.logWeight.n7DayAverage')}
-                </Text>
-              </View>
-              <WeightTrend trend={week} spread={0.5} height={44} />
+      <Text style={s.hint}>{t('logWeight.logWeight.dayToDayChanges')}</Text>
+
+      {!todaysEntry ? (
+        <Pressable
+          onPress={skip}
+          style={s.skip}
+          hitSlop={8}
+          accessibilityRole='button'
+          accessibilityLabel={t('logWeight.logWeight.skipWeighingIn', {
+            dayWord: dayWord(day, today).toLowerCase(),
+          })}
+        >
+          <Text style={s.skipText}>
+            {t('logWeight.logWeight.skip', { dayWord: dayWord(day, today) })}
+          </Text>
+        </Pressable>
+      ) : null}
+
+      {weekAvgLb !== null ? (
+        <>
+          <GroupLabel>{t('logWeight.logWeight.thisWeek')}</GroupLabel>
+          <View style={s.weekCard}>
+            <View style={s.weekTop}>
+              <Text style={s.weekVal}>{formatWeight(weekAvgLb)}</Text>
+              <Text style={s.weekSub}>
+                {t('logWeight.logWeight.n7DayAverage')}
+              </Text>
             </View>
-          </>
-        ) : null}
+            <WeightTrend trend={week} spread={0.5} height={44} />
+          </View>
+        </>
+      ) : null}
 
-        <GroupLabel>{t('logWeight.logWeight.details')}</GroupLabel>
-        <Group>
-          <View style={s.row}>
-            <Text style={s.rowTitle}>{t('logWeight.logWeight.date')}</Text>
-            <Text style={s.rowSub}>{dayWord(day, today)}</Text>
-          </View>
-          <View style={s.row}>
-            <Text style={s.rowTitle}>{t('logWeight.logWeight.units')}</Text>
-            <Text style={s.rowSub}>
-              {units === Units.Imperial
-                ? t('logWeight.logWeight.pounds')
-                : t('logWeight.logWeight.kilograms')}
-            </Text>
-          </View>
-        </Group>
-      </ScrollView>
-    </View>
+      <GroupLabel>{t('logWeight.logWeight.details')}</GroupLabel>
+      <Group>
+        <View style={s.row}>
+          <Text style={s.rowTitle}>{t('logWeight.logWeight.date')}</Text>
+          <Text style={s.rowSub}>{dayWord(day, today)}</Text>
+        </View>
+        <View style={s.row}>
+          <Text style={s.rowTitle}>{t('logWeight.logWeight.units')}</Text>
+          <Text style={s.rowSub}>
+            {units === Units.Imperial
+              ? t('logWeight.logWeight.pounds')
+              : t('logWeight.logWeight.kilograms')}
+          </Text>
+        </View>
+      </Group>
+    </SheetPage>
   );
 }
 

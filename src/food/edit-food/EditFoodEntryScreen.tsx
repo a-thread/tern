@@ -12,7 +12,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
+import { BigButton, Group, GroupLabel, SheetNav } from '@shared/components/ui';
 import type { RootStackParamList } from '../../navigation/types';
 import { Meals } from '../../domain/food/models/meals';
 import { Meal, type Tier } from '../../domain/food/models/foodEntry';
@@ -197,15 +197,13 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
           </>
         ) : null}
 
-        <Pressable
-          style={[s.bigBtn, needsAmount && { opacity: 0.45 }]}
-          onPress={save}
-          disabled={needsAmount}
-        >
-          <Text style={s.bigBtnText}>
-            {t('food.editFoodEntry.saveChanges')}
-          </Text>
-        </Pressable>
+        <View style={s.action}>
+          <BigButton
+            label={t('food.editFoodEntry.saveChanges')}
+            onPress={save}
+            disabled={needsAmount}
+          />
+        </View>
         <Pressable style={s.deleteBtn} onPress={confirmDelete}>
           <Text style={s.deleteText}>
             {t('food.editFoodEntry.removeFromLog')}
@@ -262,18 +260,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       borderRadius: radius.lg,
       padding: space.md + 1,
     },
-    bigBtn: {
-      backgroundColor: colors.coralFill,
-      borderRadius: radius.lg - 1,
-      paddingVertical: 13,
-      alignItems: 'center',
-      marginTop: space.lg,
-    },
-    bigBtnText: {
-      fontFamily: font.bold,
-      fontSize: 14.5,
-      color: colors.onAction,
-    },
+    action: { marginTop: space.lg },
     deleteBtn: { alignItems: 'center', paddingVertical: 13, marginTop: 4 },
     deleteText: {
       fontFamily: font.semibold,
