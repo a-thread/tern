@@ -94,11 +94,10 @@ describe('SleepProvider', () => {
       source: SleepSource.HealthConnect,
     });
     await act(async () => {
-      result.current.sleep.saveTimes(
-        today,
-        on(addDays(today, -1), 23, 30),
-        on(today, 6, 30),
-      );
+      result.current.sleep.saveNight(today, {
+        bedAt: on(addDays(today, -1), 23, 30),
+        wakeAt: on(today, 6, 30),
+      });
     });
     expect(result.current.sleep.onDay).toMatchObject({
       rating: 4,
@@ -125,7 +124,10 @@ describe('SleepProvider', () => {
     const { result } = await setup([]);
     let ok = true;
     await act(async () => {
-      ok = result.current.sleep.saveTimes(today, on(today, 7), on(today, 6));
+      ok = result.current.sleep.saveNight(today, {
+        bedAt: on(today, 7),
+        wakeAt: on(today, 6),
+      });
     });
     expect(ok).toBe(false);
     await act(async () => {
