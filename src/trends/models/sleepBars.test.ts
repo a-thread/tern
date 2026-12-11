@@ -1,0 +1,119 @@
+import { SleepSource, type SleepNight } from '@/domain/sleep/models/sleepNight';
+import { TrendRange } from './trendRange';
+import { fromNoon, sleepBars } from './sleepBars';
+
+const at = (day: number, h: number, m = 0) =>
+  new Date(2026, 11, day, h, m).toISOString();
+const night = (
+  day: number,
+  bed: [number, number],
+  wake: [number, number],
+  asleepMinutes = 0,
+  rating: number | null = null,
+): SleepNight => ({
+  day: `2026-12-${String(day).padStart(2, '0')}`,
+  times: {
+    bedAt: at(day - 1, ...bed),
+    wakeAt: at(day, ...wake),
+    asleepMinutes,
+  },
+  rating,
+  source: SleepSource.Manual,
+});
+
+describe('sleepBars', () => {
+  it('draws each night by its time asleep, keeping when it ran for the tap label', () => {
+    expect(fromNoon('2026-12-10', at(9, 23))).toBe(11 * 60);
+    expect(fromNoon('2026-12-10', at(10, 7))).toBe(19 * 60);
+    const { bars } = sleepBars(
+      {
+        '2026-12-09': night(9, [23, 0], [7, 0], 480, 4),
+        '2026-12-10': { ...night(10, [22, 0], [6, 0]), times: null },
+      },
+      TrendRange.Week,
+      '2026-12-10',
+    );
+    expect(bars).toEqual([
+      { key: '2026-12-09', asleep: 480, bed: 660, wake: 1140, rating: 4 },
+    ]);
+  });
+
+  it('averages the length', () => {
+    const a = night(8, [23, 0], [7, 0], 480);
+    const b = night(9, [0, 0], [7, 0], 420);
+    b.times!.bedAt = at(9, 0); // midnight, on the day itself
+    const out = sleepBars(
+      { [a.day]: a, [b.day]: b },
+      TrendRange.Week,
+      '2026-12-10',
+    );
+    expect(out.averageMinutes).toBe(450);
+  });
+
+  it('draws half a year as one bar a week', () => {
+    const nights = Object.fromEntries(
+      [7, 8, 9, 10].map((d) => {
+        const n = night(d, [23, 0], [7, 0]);
+        return [n.day, n];
+      }),
+    );
+    // Dec 7 is a Monday, so the four nights make one week.
+    expect(
+      sleepBars(nights, TrendRange.SixMonths, '2026-12-10').bars,
+    ).toHaveLength(1);
+  });
+
+  it('is at least 9 hours tall, and taller for a longer night', () => {
+    const short = night(9, [23, 0], [3, 0], 240);
+    expect(
+      sleepBars({ [short.day]: short }, TrendRange.Week, '2026-12-10').scale,
+    ).toBe(9 * 60);
+    const long = night(10, [21, 0], [9, 0], 11 * 60);
+    expect(
+      sleepBars({ [long.day]: long }, TrendRange.Week, '2026-12-10').scale,
+    ).toBe(11 * 60);
+  });
+
+  it('averages the ratings given, and leaves it out when none were', () => {
+    const a = night(8, [23, 0], [7, 0], 480, 2);
+    const b = night(9, [23, 0], [7, 0], 480, 5);
+    const c = night(10, [23, 0], [7, 0], 480);
+    const rated = sleepBars(
+      { [a.day]: a, [b.day]: b, [c.day]: c },
+      TrendRange.Week,
+      '2026-12-10',
+    );
+    expect(rated.averageRating).toBe(3.5);
+    expect(
+      sleepBars({ [c.day]: c }, TrendRange.Week, '2026-12-10').averageRating,
+    ).toBeNull();
+  });
+
+  it('shades a week by its middle rating', () => {
+    const nights = Object.fromEntries(
+      [
+        [7, 2],
+        [8, 4],
+        [9, 5],
+        [10, null],
+      ].map(([d, r]) => {
+        const n = night(d as number, [23, 0], [7, 0], 480, r as number | null);
+        return [n.day, n];
+      }),
+    );
+    expect(
+      sleepBars(nights, TrendRange.SixMonths, '2026-12-10').bars[0].rating,
+    ).toBe(4);
+  });
+
+  it('gives every day of the range a place, so one night is one thin bar', () => {
+    const one = night(9, [23, 0], [7, 0], 480);
+    const month = sleepBars({ [one.day]: one }, TrendRange.Month, '2026-12-10');
+    expect(month.slots).toHaveLength(30);
+    expect(month.slots.filter((s) => s.bar)).toHaveLength(1);
+    expect(month.slots[28]).toMatchObject({ key: '2026-12-09' });
+    expect(
+      sleepBars({ [one.day]: one }, TrendRange.SixMonths, '2026-12-10').slots,
+    ).toHaveLength(25);
+  });
+});

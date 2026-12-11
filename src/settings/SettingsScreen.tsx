@@ -23,6 +23,7 @@ import { UnitsRow } from './components/UnitsRow';
 import { AccountSection } from './components/AccountSection';
 import { remindersSummary } from './models/settingsSummary';
 import { useHealthDataSummary } from './hooks/useHealthDataSummary';
+import { useSleepSummary } from './hooks/useSleepSummary';
 import { activitySummary } from './models/activitySummary';
 import { foodSummary } from './models/foodSummary';
 import { weightSummary } from './models/weightSummary';
@@ -47,6 +48,7 @@ export default function SettingsScreen({ navigation }: Props) {
   const { available: dataAvailable, canImport } = useData();
   const { settings } = useSettings();
   const healthSummary = useHealthDataSummary();
+  const sleepLine = useSleepSummary();
   const auth = useAuth();
   const lapsed = usePlusLapsed();
   const hasTips = useSubscription().tips.length > 0;
@@ -113,6 +115,14 @@ export default function SettingsScreen({ navigation }: Props) {
             title={t('settings.settings.moodAndStress')}
             summary={moodSummary(settings)}
             onPress={() => navigation.navigate('MoodSettings')}
+          />
+          <SectionRow
+            icon='weather-night'
+            color={colors.night}
+            tint={colors.nightTint}
+            title={t('settings.settings.sleep')}
+            summary={sleepLine}
+            onPress={() => navigation.navigate('SleepSettings')}
           />
           <SectionRow
             icon='note-text-outline'

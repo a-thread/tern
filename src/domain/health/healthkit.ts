@@ -11,6 +11,15 @@ export type HealthKitWorkout = {
   activityType: number;
 };
 
+/** A stretch of sleep as HealthKit reports it. `value` is HKCategoryValueSleepAnalysis (0 in bed … 5 REM). */
+export type HealthKitSleepSample = {
+  start: Date;
+  end: Date;
+  value: number;
+  /** The app or device that recorded it, to tell a ring from a watch. */
+  source: string;
+};
+
 /** So adapters test without the native library. */
 export interface HealthKitApi {
   /** False on a device without Apple Health (e.g. some iPads) or when it is restricted. */
@@ -23,12 +32,15 @@ export interface HealthKitApi {
   dailySteps(from: Date, to: Date): Promise<{ day: Date; steps: number }[]>;
   /** Workouts that started between `from` and `to`. */
   workouts(from: Date, to: Date): Promise<HealthKitWorkout[]>;
+  /** Sleep samples between `from` and `to`. */
+  sleepSamples(from: Date, to: Date): Promise<HealthKitSleepSample[]>;
 }
 
 /** The HealthKit types Tern reads. Each is checked on its own, so adding one never asks again for the others. */
 export class HealthKitTypes {
   static readonly STEPS = 'HKQuantityTypeIdentifierStepCount';
   static readonly WORKOUTS = 'HKWorkoutTypeIdentifier';
+  static readonly SLEEP = 'HKCategoryTypeIdentifierSleepAnalysis';
 }
 // AuthorizationRequestStatus.shouldRequest in the library: the sheet has not been shown yet.
 const SHOULD_REQUEST = 1;
@@ -53,6 +65,23 @@ export type HealthKitModule = {
     },
   ) => Promise<
     readonly { startDate?: Date; sumQuantity?: { quantity: number } }[]
+  >;
+  queryCategorySamples: (
+    identifier: string,
+    options: {
+      limit: number;
+      ascending?: boolean;
+      filter?: { date?: { startDate?: Date; endDate?: Date } };
+    },
+  ) => Promise<
+    readonly {
+      startDate: Date;
+      endDate: Date;
+      value: number;
+      sourceRevision?: {
+        source?: { bundleIdentifier?: string; name?: string };
+      };
+    }[]
   >;
   queryWorkoutSamples: (options: {
     limit: number;
@@ -97,6 +126,22 @@ export function createHealthKitApi(hk: HealthKitModule): HealthKitApi {
           day: r.startDate as Date,
           steps: r.sumQuantity?.quantity ?? 0,
         }));
+    },
+    sleepSamples: async (from, to) => {
+      const samples = await hk.queryCategorySamples(HealthKitTypes.SLEEP, {
+        limit: 0,
+        ascending: true,
+        filter: { date: { startDate: from, endDate: to } },
+      });
+      return samples.map((x) => ({
+        start: new Date(x.startDate),
+        end: new Date(x.endDate),
+        value: Number(x.value),
+        source:
+          x.sourceRevision?.source?.bundleIdentifier ??
+          x.sourceRevision?.source?.name ??
+          'unknown',
+      }));
     },
     workouts: async (from, to) => {
       const samples = await hk.queryWorkoutSamples({

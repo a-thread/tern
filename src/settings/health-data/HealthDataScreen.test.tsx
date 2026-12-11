@@ -20,6 +20,10 @@ import { HealthAppState } from '../../domain/health/models/healthAppState';
 import { SettingsProvider } from '../../domain/settings/SettingsContext';
 import type { WorkoutsSource } from '../../domain/movement/movement.healthconnect';
 import { createMemoryWorkoutsSource } from '../../domain/movement/movement.repository';
+import { SleepProvider } from '../../domain/sleep/SleepContext';
+import type { SleepReader } from '../../domain/sleep/sleepReader';
+import { createMemorySleepReader } from '../../domain/sleep/sleep.health';
+import { SleepStage } from '../../domain/sleep/models/sleepSample';
 import HealthDataScreen from './HealthDataScreen';
 
 const mockNavigate = jest.fn();
@@ -63,11 +67,17 @@ async function open(
     trackMovement = false,
     healthApp,
     healthData,
+    sleepReader,
   }: {
     workouts?: WorkoutsSource;
     trackMovement?: boolean;
     healthApp?: HealthAppRepository;
-    healthData?: { readSteps: boolean; readWorkouts: boolean };
+    sleepReader?: SleepReader;
+    healthData?: {
+      readSteps: boolean;
+      readWorkouts: boolean;
+      readSleep: boolean;
+    };
   } = {},
 ) {
   const backend: Backend = {
@@ -91,7 +101,9 @@ async function open(
                   restDays={backend.restDays}
                   healthApp={healthApp}
                 >
-                  <HealthDataScreen />
+                  <SleepProvider repo={backend.sleep} reader={sleepReader}>
+                    <HealthDataScreen />
+                  </SleepProvider>
                 </ActivityProvider>
               </MovementProvider>
             </FoodProvider>
@@ -221,6 +233,53 @@ describe('Health data screen', () => {
     expect(queryByText('Open Settings')).toBeNull();
   });
 
+  it('reads sleep from its own row once allowed, and counts the week’s nights', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    const yesterday = addDays(today, -1);
+    const at = (day: string, h: number) => {
+      const d = new Date(`${day}T00:00:00`);
+      d.setHours(h);
+      return d.toISOString();
+    };
+    const sleepReader = createMemorySleepReader([
+      {
+        start: at(addDays(yesterday, -1), 23),
+        end: at(yesterday, 7),
+        stage: SleepStage.Light,
+        source: 'ring',
+      },
+    ]);
+    const { getByText, findByText } = await open(
+      source(HealthAccess.Connected),
+      {
+        sleepReader,
+      },
+    );
+    getByText('Sleep');
+    await act(async () => {
+      fireEvent.press(getByText('Allow access'));
+    });
+    expect(sleepReader.asked).toBe(1);
+    await findByText('1 night in the past week');
+  });
+
+  it('Sync now says so when reading sleep fails', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const sleepReader = createMemorySleepReader([]);
+    await sleepReader.connect();
+    const { getByText, findByText } = await open(
+      source(HealthAccess.Connected),
+      {
+        sleepReader,
+      },
+    );
+    jest.spyOn(sleepReader, 'getRange').mockRejectedValue(new Error('busy'));
+    fireEvent.press(getByText('Sync now'));
+    await findByText("Couldn't sync — please try again.");
+    expect(warn).toHaveBeenCalled();
+  });
+
   describe('workouts', () => {
     const connected = () => source(HealthAccess.Connected);
     beforeEach(() => {
@@ -276,7 +335,7 @@ describe('Health data screen', () => {
       const { getByLabelText, findByText } = await open(steps, {
         workouts,
         trackMovement: true,
-        healthData: { readSteps: false, readWorkouts: true },
+        healthData: { readSteps: false, readWorkouts: true, readSleep: true },
       });
       fireEvent.press(getByLabelText('Connect Health Connect'));
       await findByText('Health Connect is connected.');
@@ -291,7 +350,7 @@ describe('Health data screen', () => {
       const { getByLabelText } = await open(connected(), {
         workouts,
         trackMovement: true,
-        healthData: { readSteps: true, readWorkouts: false },
+        healthData: { readSteps: true, readWorkouts: false, readSleep: true },
       });
       await act(async () => {
         fireEvent.press(getByLabelText('Workouts'));
@@ -302,7 +361,7 @@ describe('Health data screen', () => {
     it('says nothing is read when every type is switched off', async () => {
       const { getByText, queryByText } = await open(connected(), {
         trackMovement: true,
-        healthData: { readSteps: false, readWorkouts: false },
+        healthData: { readSteps: false, readWorkouts: false, readSleep: true },
       });
       getByText('Not reading anything');
       expect(queryByText(/Last synced/)).toBeNull();
@@ -316,7 +375,7 @@ describe('Health data screen', () => {
         {
           workouts,
           trackMovement: true,
-          healthData: { readSteps: false, readWorkouts: true },
+          healthData: { readSteps: false, readWorkouts: true, readSleep: true },
         },
       );
       fireEvent.press(getByText('Sync now'));
@@ -345,7 +404,7 @@ describe('Health data screen', () => {
       const { getByText, getByLabelText } = await open(steps, {
         workouts,
         trackMovement: true,
-        healthData: { readSteps: true, readWorkouts: false },
+        healthData: { readSteps: true, readWorkouts: false, readSleep: true },
       });
       jest.spyOn(steps, 'getRange').mockImplementation(
         () =>
@@ -373,7 +432,7 @@ describe('Health data screen', () => {
         const ui = await open(steps, {
           workouts,
           trackMovement: true,
-          healthData: { readSteps: true, readWorkouts: false },
+          healthData: { readSteps: true, readWorkouts: false, readSleep: true },
         });
         jest.spyOn(steps, 'getRange').mockImplementation(
           () =>

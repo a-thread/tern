@@ -195,6 +195,18 @@ export class LocalSchema {
 
     // 10: food planned ahead, not yet eaten
     `ALTER TABLE food_entries ADD COLUMN planned INTEGER NOT NULL DEFAULT 0`,
+
+    // 11: nights logged or rated by hand, one per day it ended; times null for a rating alone
+    [
+      `CREATE TABLE sleep_nights (
+         day TEXT PRIMARY KEY NOT NULL,
+         bed_at TEXT,
+         wake_at TEXT,
+         rating INTEGER,
+         updated_at TEXT NOT NULL
+       )`,
+      ...outboxTriggers('sleep_nights', ['day']),
+    ].join(';\n'),
   ];
 
   /** Every table holding the person's data, for export and "delete my data". */

@@ -111,6 +111,21 @@ export const domain: Messages<typeof en> = {
     couldntSave: 'Não foi possível salvar — tente de novo.',
     couldntRemove: 'Não foi possível remover — tente de novo.',
   },
+  sleep: {
+    length: '{{hours}} h {{minutes}} min',
+    lengthHours: '{{hours}} h',
+    lengthMinutes: '{{minutes}} min',
+    fromTo: 'das {{from}} às {{to}}',
+    restless: 'Noite agitada',
+    poor: 'Noite ruim',
+    okay: 'Razoável',
+    rested: 'Bom descanso',
+    wellRested: 'Ótimo descanso',
+  },
+  sleepContext: {
+    couldntSave: 'Não foi possível salvar essa noite — tente de novo.',
+    couldntRemove: 'Não foi possível remover essa noite — tente de novo.',
+  },
   moodContext: {
     couldntSaveYourCheck:
       'Não foi possível salvar seu registro de humor — tente de novo.',

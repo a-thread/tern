@@ -11,6 +11,7 @@ export type SettingsStackParamList = {
   WeightSettings: undefined;
   WaterSettings: undefined;
   MoodSettings: undefined;
+  SleepSettings: undefined;
   NotesSettings: undefined;
   RemindersSettings: undefined;
   DataSettings: undefined;
@@ -53,6 +54,8 @@ export type RootStackParamList = {
   DayNote: undefined;
   /** How a meal sat, on the viewed day. */
   MealCheckIn: { meal: Meal };
+  /** The night that ended on `day`: logged, rated or changed. */
+  Sleep: { day: string };
   /** Logs digestion on the viewed day, or changes entry `id`. */
   DigestionCheckIn: { id?: string } | undefined;
   /** The movement logging flow; `day` is today unless logging for yesterday. */

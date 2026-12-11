@@ -141,6 +141,16 @@ export const trends = {
     point: 'rated {{rating}}',
     fiberADay: 'fiber a day · last {{days}} days',
   },
+  sleep: {
+    nightlyAverage: 'nightly average {{range}}',
+    nightlyAverageRated: 'nightly average {{range}} · rated {{rating}}',
+    tip: '{{date}} · {{from}} to {{to}}',
+    tipRated: '{{date}} · {{from}} to {{to}} · {{word}}',
+    title: 'Sleep',
+    keyLabel:
+      'Each bar is how long the night was, paler for {{low}} and fuller for {{high}}; outlined nights are not rated.',
+    notRated: 'Not rated',
+  },
   notes: {
     title: 'Notes',
     days_one: '{{count}} day',

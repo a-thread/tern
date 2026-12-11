@@ -107,6 +107,21 @@ export const domain = {
     couldntSave: "Couldn't save that — please try again.",
     couldntRemove: "Couldn't remove that — please try again.",
   },
+  sleep: {
+    length: '{{hours}} h {{minutes}} m',
+    lengthHours: '{{hours}} h',
+    lengthMinutes: '{{minutes}} min',
+    fromTo: '{{from}} to {{to}}',
+    restless: 'Restless',
+    poor: 'Poor',
+    okay: 'Okay',
+    rested: 'Rested',
+    wellRested: 'Well rested',
+  },
+  sleepContext: {
+    couldntSave: "Couldn't save that night — please try again.",
+    couldntRemove: "Couldn't remove that night — please try again.",
+  },
   moodContext: {
     couldntSaveYourCheck: "Couldn't save your check-in — please try again.",
     couldntUndoThatPlease: "Couldn't undo that — please try again.",

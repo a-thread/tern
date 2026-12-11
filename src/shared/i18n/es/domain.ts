@@ -110,6 +110,21 @@ export const domain: Messages<typeof en> = {
     couldntSave: 'No se pudo guardar. Inténtalo de nuevo.',
     couldntRemove: 'No se pudo quitar. Inténtalo de nuevo.',
   },
+  sleep: {
+    length: '{{hours}} h {{minutes}} min',
+    lengthHours: '{{hours}} h',
+    lengthMinutes: '{{minutes}} min',
+    fromTo: 'de {{from}} a {{to}}',
+    restless: 'Noche inquieta',
+    poor: 'Mala noche',
+    okay: 'Regular',
+    rested: 'Buen descanso',
+    wellRested: 'Muy buen descanso',
+  },
+  sleepContext: {
+    couldntSave: 'No se pudo guardar esa noche. Inténtalo de nuevo.',
+    couldntRemove: 'No se pudo quitar esa noche. Inténtalo de nuevo.',
+  },
   moodContext: {
     couldntSaveYourCheck:
       'No se pudo guardar tu registro de ánimo. Inténtalo de nuevo.',

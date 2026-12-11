@@ -1,5 +1,6 @@
 /** The things Today keeps track of, one hook each. */
 export enum TrackerId {
+  Sleep = 'sleep',
   Meals = 'meals',
   Weight = 'weight',
   Water = 'water',
@@ -11,6 +12,8 @@ export enum TrackerId {
 
 /** Where each tracker's rows sit, in both lists; gaps leave room for new trackers. */
 export class TrackerOrder {
+  /** First: the night ends the morning, before anything else is logged. */
+  static readonly SLEEP = 5;
   static readonly MEALS = 10;
   static readonly WEIGHT = 20;
   static readonly WATER = 30;

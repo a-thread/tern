@@ -145,6 +145,16 @@ export const trends: Messages<typeof en> = {
     point: 'avaliada {{rating}}',
     fiberADay: 'fibra por dia · últimos {{days}} dias',
   },
+  sleep: {
+    nightlyAverage: 'média por noite {{range}}',
+    nightlyAverageRated: 'média por noite {{range}} · avaliação {{rating}}',
+    tip: '{{date}} · das {{from}} às {{to}}',
+    tipRated: '{{date}} · das {{from}} às {{to}} · {{word}}',
+    title: 'Sono',
+    keyLabel:
+      'Cada barra é quanto durou a noite, mais clara para {{low}} e mais cheia para {{high}}; noites só com contorno não foram avaliadas.',
+    notRated: 'Sem avaliação',
+  },
   notes: {
     title: 'Notas',
     days_one: '{{count}} dia',

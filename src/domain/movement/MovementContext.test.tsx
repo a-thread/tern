@@ -298,12 +298,12 @@ describe('MovementProvider with health-app workouts', () => {
     await act(async () =>
       result.current.settings.updateSettings({
         trackMovement: true,
-        healthData: { readSteps: true, readWorkouts: true },
+        healthData: { readSteps: true, readWorkouts: true, readSleep: true },
       }),
     );
     await act(async () =>
       result.current.settings.updateSettings({
-        healthData: { readSteps: true, readWorkouts: false },
+        healthData: { readSteps: true, readWorkouts: false, readSleep: true },
       }),
     );
     await act(async () =>
@@ -356,7 +356,7 @@ describe('MovementProvider with health-app workouts', () => {
     await act(async () =>
       result.current.settings.updateSettings({
         trackMovement: true,
-        healthData: { readSteps: true, readWorkouts: false },
+        healthData: { readSteps: true, readWorkouts: false, readSleep: true },
       }),
     );
 
@@ -369,7 +369,7 @@ describe('MovementProvider with health-app workouts', () => {
     // With Workouts on, coming back re-reads the health app but not the manual list.
     await act(async () => {
       await result.current.settings.updateSettings({
-        healthData: { readSteps: true, readWorkouts: true },
+        healthData: { readSteps: true, readWorkouts: true, readSleep: true },
       });
     });
     await act(async () => {

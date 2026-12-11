@@ -102,6 +102,21 @@ export default function TrackScreen() {
           onToggle={(v) => updateSettings({ trackMood: v })}
         />
         <ToggleRow
+          title={t('welcome.track.sleep')}
+          sub={t('welcome.track.fromARingOrWatch')}
+          icon={
+            <Badge
+              name='weather-night'
+              color={colors.night}
+              tint={colors.nightTint}
+            />
+          }
+          on={settings.trackSleep}
+          onToggle={(v) =>
+            updateSettings({ trackSleep: v, sleepDecided: true })
+          }
+        />
+        <ToggleRow
           title={t('welcome.track.movement')}
           sub={t('welcome.track.swimsRidesLiftingAnd')}
           icon={

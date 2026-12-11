@@ -29,7 +29,7 @@ one counts as not available.
 
 ## What's already configured
 
-The package, its config plugin, the `READ_STEPS` and `READ_EXERCISE` permissions and the Android build
+The package, its config plugin, the `READ_STEPS`, `READ_EXERCISE` and `READ_SLEEP` permissions and the Android build
 settings (minSdk 26) are set up in `package.json` and `app.json`. The config plugin adds
 both the rationale intent and the Android 14 permission-usage alias, which Health Connect
 requires.
@@ -45,9 +45,18 @@ read-only movement on the day it started: its length in minutes and an activity 
 the exercise type (`src/domain/movement/movement.healthconnect.ts`). Sessions are read live
 and never stored, so nothing is duplicated. Logging movement by hand always works too.
 
+## Sleep
+
+Settings → Health data → Sleep asks for the `SleepSession` read permission (`READ_SLEEP`). Each
+session's stages become samples (`sessionToSamples` in `src/domain/sleep/models/sleepSession.ts`),
+and the night for each day is chosen as on iPhone (see [healthkit.md](healthkit.md)): the longest
+sleep that ended that day, from one source.
+Nights are read live and never stored; a night someone logs or rates by hand is stored like the rest of
+the log. The first time nights are found, sleep tracking switches itself on, once.
+
 ## How the screen works
 
-Each type (Steps, Workouts) is a switch on Settings → Health data. Switching one on asks for that
+Each type (Steps, Workouts, Sleep) is a switch on Settings → Health data. Switching one on asks for that
 type's permission, and the row says what was read over the past week, or "Tern can't read these yet"
 with _Allow access_. Before anything is read, one _Connect_ button on the summary card asks for every
 switched-on type; after that, a type still waiting is asked for from its own row only.

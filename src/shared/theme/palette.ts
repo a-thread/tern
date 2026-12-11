@@ -108,6 +108,14 @@ export const lightColors = {
   // rest days
   driftwood: '#5B4636',
   driftwoodTint: '#EFE7DC',
+
+  // sleep: the deep end of the night sky
+  night: '#45457A',
+  nightTint: '#E3E3F1',
+  /** The sleep screen's sky, the same in light and dark like the Journey cards. */
+  nightSkyTop: '#141833',
+  nightSkyBottom: '#33386A',
+  moon: '#F4EBC9',
 };
 
 export type Palette = typeof lightColors;
@@ -161,6 +169,8 @@ export const darkColors: Palette = {
   doneTint: '#20382A',
   violet: '#B5A6E3',
   violetTint: '#302B47',
+  night: '#AEB0E6',
+  nightTint: '#262843',
 
   sun: '#E8B04A',
   sunTint: '#3B2F18',

@@ -1,6 +1,6 @@
-# Steps and workouts on iPhone (Apple Health)
+# Steps, workouts and sleep on iPhone (Apple Health)
 
-On iPhone Tern reads **steps** and **workouts** from Apple Health. Both are read on the device and
+On iPhone Tern reads **steps**, **workouts** and **sleep** from Apple Health. All are read on the device and
 never uploaded, and Tern never writes to Apple Health. The Android equivalent is
 [health-connect.md](health-connect.md); both sit behind the same Health data screen.
 
@@ -42,7 +42,11 @@ Simulator has no step history).
 - **Workouts:** start, end and type. Each becomes read-only movement on the day it started
   (`workoutToEntry`); the type is mapped from Apple's workout numbering (`activityForWorkoutType`),
   and anything unknown shows as "Other".
-- Nothing else. Tern asks for read access to steps and workouts only, and doesn't request write access.
+- **Sleep:** each stretch of a night (in bed, asleep, awake, core, deep, REM) and the app that wrote
+  it (`sleep.healthkit.ts`). The night is the longest sleep that ended that day, and when a ring and a
+  watch both record it, one source is used: the one with stages, else the one with most sleep
+  (`nightsFromSamples`). Nights are read live; only nights logged or rated by hand are stored.
+- Nothing else. Tern asks for read access to steps, workouts and sleep only, and doesn't request write access.
 
 ## One thing that works differently from Android
 

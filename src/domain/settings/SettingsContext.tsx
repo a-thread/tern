@@ -98,6 +98,8 @@ export function SettingsProvider({
           trackWater: flag(saved?.trackWater, defaults.trackWater),
           trackMood: flag(saved?.trackMood, defaults.trackMood),
           trackDigestion: flag(saved?.trackDigestion, defaults.trackDigestion),
+          trackSleep: flag(saved?.trackSleep, defaults.trackSleep),
+          sleepDecided: flag(saved?.sleepDecided, defaults.sleepDecided),
           checkInAfterMeals: flag(
             saved?.checkInAfterMeals,
             defaults.checkInAfterMeals,

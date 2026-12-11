@@ -52,8 +52,8 @@ export function weekStepsAverage(
   return total > 0 ? Math.round(total / steps.length) : null;
 }
 
-/** Workouts read from the health app over the past week. */
-export function weekWorkoutCount(
+/** How many of `readDays` (one per workout or night read) fall in the past week. */
+export function weekDayCount(
   readDays: readonly string[],
   today: string,
 ): number {

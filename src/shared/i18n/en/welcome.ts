@@ -110,6 +110,8 @@ export const welcome = {
     glassesThroughTheDay: 'Glasses through the day',
     moodAndStress: 'Mood and stress',
     aShortDailyCheck: 'A short daily check-in',
+    sleep: 'Sleep',
+    fromARingOrWatch: 'From a ring or watch, or logged by hand',
     movement: 'Movement',
     swimsRidesLiftingAnd: 'Swims, rides, lifting and classes steps miss',
     stepsAreAlwaysPart:

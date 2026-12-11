@@ -23,7 +23,7 @@ No bargaining with calories. No chasing a size. Just regular movement, and goals
 Track the things that help you meet your goals:
 
 MOVEMENT
-• Set a daily step goal and connect Health Connect. Your steps and workouts are read on your phone and never uploaded.
+• Set a daily step goal and connect Health Connect. Steps, workouts and sleep are read on your phone, never uploaded.
 • Log workouts and how hard they felt.
 • Take rest days that keep your momentum. A rest day counts as showing up, so your streak carries right through it.
 • Raise your goal whenever you're ready, or add rest days when you need a longer break.
@@ -108,7 +108,7 @@ No bargaining with calories. No chasing a size. Just regular movement, and goals
 Track the things that help you meet your goals:
 
 MOVEMENT
-• Set a daily step goal and connect Apple Health. Your steps and workouts are read on your iPhone and never uploaded.
+• Set a daily step goal and connect Apple Health. Steps, workouts and sleep are read on your iPhone, never uploaded.
 • Log workouts and how hard they felt.
 • Take rest days that keep your momentum. A rest day counts as showing up, so your streak carries right through it.
 
@@ -209,7 +209,7 @@ Sin negociar con las calorías. Sin perseguir una talla. Solo movimiento constan
 Registra lo que te ayuda con tus metas:
 
 MOVIMIENTO
-• Ponte una meta diaria de pasos y conecta Health Connect. Tus pasos y entrenamientos se leen en tu teléfono y nunca se suben.
+• Ponte una meta diaria de pasos y conecta Health Connect. Tus pasos, entrenamientos y sueño se leen en tu teléfono y nunca se suben.
 • Registra entrenamientos y qué tan intensos se sintieron.
 • Los días de descanso cuentan como estar presente, así que tu racha sigue intacta.
 
@@ -284,7 +284,7 @@ Sem negociar com calorias. Sem correr atrás de um manequim. Só movimento regul
 Registre o que te ajuda nas suas metas:
 
 MOVIMENTO
-• Defina uma meta diária de passos e conecte o app Conexão Saúde. Seus passos e treinos são lidos no celular e nunca são enviados.
+• Defina uma meta diária de passos e conecte o app Conexão Saúde. Seus passos, treinos e sono são lidos no celular e nunca são enviados.
 • Registre treinos e como foi o esforço.
 • Dias de descanso contam como presença, então sua sequência segue firme.
 
@@ -363,7 +363,7 @@ Inspirado en el charrán ártico, el ave con la migración más larga del planet
 Sin negociar con las calorías. Sin perseguir una talla. Solo movimiento constante y metas que tú eliges.
 
 MOVIMIENTO
-• Ponte una meta diaria de pasos y conecta la app Salud. Tus pasos y entrenamientos se leen en tu iPhone y nunca se suben.
+• Ponte una meta diaria de pasos y conecta la app Salud. Tus pasos, entrenamientos y sueño se leen en tu iPhone y nunca se suben.
 • Registra entrenamientos y qué tan intensos se sintieron.
 • Los días de descanso cuentan como estar presente, así que tu racha sigue intacta.
 
@@ -455,7 +455,7 @@ Inspirado na andorinha-do-mar-ártica, a ave com a migração mais longa da Terr
 Sem negociar com calorias. Sem correr atrás de um manequim. Só movimento regular e metas que você escolhe.
 
 MOVIMENTO
-• Defina uma meta diária de passos e conecte o app Saúde. Seus passos e treinos são lidos no iPhone e nunca são enviados.
+• Defina uma meta diária de passos e conecte o app Saúde. Seus passos, treinos e sono são lidos no iPhone e nunca são enviados.
 • Registre treinos e como foi o esforço.
 • Dias de descanso contam como presença, então sua sequência segue firme.
 

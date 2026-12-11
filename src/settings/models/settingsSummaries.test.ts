@@ -221,6 +221,7 @@ describe('settings index summaries', () => {
     const both = {
       steps: HealthAccess.Connected,
       workouts: HealthAccess.Connected,
+      sleep: HealthAccess.Unavailable,
     };
     const summary = (
       over: Partial<AppSettings>,
@@ -232,18 +233,37 @@ describe('settings index summaries', () => {
       expect(
         summary({
           trackMovement: true,
-          healthData: { readSteps: true, readWorkouts: true },
+          healthData: { readSteps: true, readWorkouts: true, readSleep: true },
         }),
       ).toBe('Steps and workouts');
+      expect(
+        summary(
+          {
+            trackMovement: true,
+            healthData: {
+              readSteps: true,
+              readWorkouts: true,
+              readSleep: true,
+            },
+          },
+          { ...both, sleep: HealthAccess.Connected },
+        ),
+      ).toBe('Steps, workouts and sleep');
       // Workouts only count as movement, so they aren't read without it.
       expect(
         summary({
           trackMovement: false,
-          healthData: { readSteps: true, readWorkouts: true },
+          healthData: { readSteps: true, readWorkouts: true, readSleep: true },
         }),
       ).toBe('Steps');
       expect(
-        summary({ healthData: { readSteps: false, readWorkouts: false } }),
+        summary({
+          healthData: {
+            readSteps: false,
+            readWorkouts: false,
+            readSleep: true,
+          },
+        }),
       ).toBe('Not reading anything');
     });
 
@@ -252,11 +272,16 @@ describe('settings index summaries', () => {
         summary(
           {
             trackMovement: true,
-            healthData: { readSteps: true, readWorkouts: true },
+            healthData: {
+              readSteps: true,
+              readWorkouts: true,
+              readSleep: true,
+            },
           },
           {
             steps: HealthAccess.Connected,
             workouts: HealthAccess.NeedsPermission,
+            sleep: HealthAccess.NeedsPermission,
           },
         ),
       ).toBe('Steps');
@@ -265,10 +290,17 @@ describe('settings index summaries', () => {
     it('says when nothing is connected, rather than listing the switches', () => {
       expect(
         summary(
-          { healthData: { readSteps: true, readWorkouts: true } },
+          {
+            healthData: {
+              readSteps: true,
+              readWorkouts: true,
+              readSleep: true,
+            },
+          },
           {
             steps: HealthAccess.NeedsPermission,
             workouts: HealthAccess.NeedsPermission,
+            sleep: HealthAccess.NeedsPermission,
           },
         ),
       ).toBe('Not connected');

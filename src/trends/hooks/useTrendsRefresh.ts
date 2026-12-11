@@ -5,6 +5,7 @@ import { useActivity } from '../../domain/activity/ActivityContext';
 import { useFood } from '../../domain/food/FoodContext';
 import { useMood } from '../../domain/mood/MoodContext';
 import { useDigestion } from '../../domain/digestion/DigestionContext';
+import { useSleep } from '../../domain/sleep/SleepContext';
 import { useMovement } from '../../domain/movement/MovementContext';
 import { useWater } from '../../domain/water/WaterContext';
 import { useWeight } from '../../domain/weight/WeightContext';
@@ -17,6 +18,7 @@ export function useTrendsRefresh() {
   const { reload: reloadWater } = useWater();
   const { reload: reloadMood } = useMood();
   const { reload: reloadDigestion } = useDigestion();
+  const { reload: reloadSleep } = useSleep();
   const { reload: reloadMovement } = useMovement();
   const [refreshKey, setRefreshKey] = useState(0);
   const refreshControl = usePullToRefresh([
@@ -28,6 +30,7 @@ export function useTrendsRefresh() {
         reloadWater(),
         reloadMood(),
         reloadDigestion(),
+        reloadSleep(),
         reloadMovement(),
       ]);
       setRefreshKey((k) => k + 1);

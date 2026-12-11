@@ -12,6 +12,7 @@ import { movement } from './en/movement';
 import { navigation } from './en/navigation';
 import { settings } from './en/settings';
 import { shared } from './en/shared';
+import { sleep } from './en/sleep';
 import { today } from './en/today';
 import { trends } from './en/trends';
 import { welcome } from './en/welcome';
@@ -29,6 +30,7 @@ import { movement as esMovement } from './es/movement';
 import { navigation as esNavigation } from './es/navigation';
 import { settings as esSettings } from './es/settings';
 import { shared as esShared } from './es/shared';
+import { sleep as esSleep } from './es/sleep';
 import { today as esToday } from './es/today';
 import { trends as esTrends } from './es/trends';
 import { welcome as esWelcome } from './es/welcome';
@@ -46,6 +48,7 @@ import { movement as ptMovement } from './pt/movement';
 import { navigation as ptNavigation } from './pt/navigation';
 import { settings as ptSettings } from './pt/settings';
 import { shared as ptShared } from './pt/shared';
+import { sleep as ptSleep } from './pt/sleep';
 import { today as ptToday } from './pt/today';
 import { trends as ptTrends } from './pt/trends';
 import { welcome as ptWelcome } from './pt/welcome';
@@ -66,6 +69,7 @@ export const en = {
   navigation,
   settings,
   shared,
+  sleep,
   today,
   trends,
   welcome,
@@ -90,6 +94,7 @@ export const resources = {
       navigation: esNavigation,
       settings: esSettings,
       shared: esShared,
+      sleep: esSleep,
       today: esToday,
       trends: esTrends,
       welcome: esWelcome,
@@ -111,6 +116,7 @@ export const resources = {
       navigation: ptNavigation,
       settings: ptSettings,
       shared: ptShared,
+      sleep: ptSleep,
       today: ptToday,
       trends: ptTrends,
       welcome: ptWelcome,

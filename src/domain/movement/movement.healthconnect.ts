@@ -1,6 +1,9 @@
-import { Platform } from 'react-native';
 import { addDays, dayKey, parseDayKey } from '@shared/utils/date';
-import { healthEnabled } from '../health/healthEnabled';
+import {
+  askToRead,
+  loadHealthConnect,
+  readAccess,
+} from '../health/healthConnect';
 import { HealthAccess } from '../health/models/healthAccess';
 import type { HealthReader } from '../health/healthReader';
 import {
@@ -93,17 +96,9 @@ export function sessionToEntry(
 
 /** Same switch as steps (EXPO_PUBLIC_HEALTH=1); null otherwise or off Android. */
 export function createHealthConnectWorkouts(): WorkoutsSource | null {
-  if (Platform.OS !== 'android' || !healthEnabled()) return null;
-  let hc: any;
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    hc = require('react-native-health-connect');
-  } catch {
-    return null;
-  }
+  const hc = loadHealthConnect();
   if (typeof hc?.readRecords !== 'function') return null;
 
-  const read = { accessType: 'read', recordType: 'ExerciseSession' };
   // The library's own names when it has them (ExerciseType.WALKING = 79), else the table above.
   const names: Record<number, string> = hc.ExerciseType
     ? Object.fromEntries(
@@ -113,36 +108,11 @@ export function createHealthConnectWorkouts(): WorkoutsSource | null {
       )
     : EXERCISE_NAMES;
 
-  const status = async (): Promise<HealthAccess> => {
-    try {
-      if ((await hc.getSdkStatus()) !== hc.SdkAvailabilityStatus.SDK_AVAILABLE)
-        return HealthAccess.Unavailable;
-      await hc.initialize();
-      const list: { accessType: string; recordType: string }[] =
-        await hc.getGrantedPermissions();
-      return list.some(
-        (p) => p.recordType === 'ExerciseSession' && p.accessType === 'read',
-      )
-        ? HealthAccess.Connected
-        : HealthAccess.NeedsPermission;
-    } catch (e) {
-      console.warn('Health Connect workout permission check failed', e);
-      return HealthAccess.Unavailable;
-    }
-  };
+  const status = () => readAccess(hc, 'ExerciseSession');
 
   return {
     status,
-    connect: async () => {
-      const now = await status();
-      if (now !== HealthAccess.NeedsPermission) return now;
-      try {
-        await hc.requestPermission([read]);
-      } catch (e) {
-        console.warn('Health Connect workout permission request failed', e);
-      }
-      return status();
-    },
+    connect: () => askToRead(hc, 'ExerciseSession'),
     getRange: async (from, to) => {
       if ((await status()) !== HealthAccess.Connected) return [];
       const res: { records?: ExerciseSessionRecord[] } = await hc.readRecords(

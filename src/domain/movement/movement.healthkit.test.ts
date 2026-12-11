@@ -13,6 +13,7 @@ const api = (over: Partial<HealthKitApi> = {}): HealthKitApi => ({
   requestAuthorization: async () => {},
   dailySteps: async () => [],
   workouts: async () => [],
+  sleepSamples: async () => [],
   ...over,
 });
 

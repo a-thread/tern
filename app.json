@@ -35,6 +35,7 @@
       "permissions": [
         "android.permission.health.READ_STEPS",
         "android.permission.health.READ_EXERCISE",
+        "android.permission.health.READ_SLEEP",
         "android.permission.CAMERA"
       ]
     },
@@ -73,7 +74,7 @@
       [
         "@kingstinct/react-native-healthkit",
         {
-          "NSHealthShareUsageDescription": "Tern reads your step counts and workouts from Apple Health to show your daily movement and streak. Nothing is shared or sold.",
+          "NSHealthShareUsageDescription": "Tern reads your step counts, workouts and sleep from Apple Health to show your daily movement, streak and nights. Nothing is shared or sold.",
           "NSHealthUpdateUsageDescription": "Tern only reads from Apple Health. It never writes or changes your health data.",
           "background": false
         }

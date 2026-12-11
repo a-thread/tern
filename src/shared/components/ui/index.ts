@@ -15,5 +15,7 @@ export {
 } from './Layout';
 export { SegmentedControl } from './SegmentedControl';
 export { SheetNav, PushHeader } from './SheetChrome';
+export { SheetPage } from './SheetPage';
+export { BigButton } from './BigButton';
 export { Stepper } from './Stepper';
 export { Toggle, ToggleRow } from './Toggle';

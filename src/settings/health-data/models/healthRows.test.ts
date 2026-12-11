@@ -6,7 +6,7 @@ import {
   HealthRowState,
   HealthSummaryAction,
   weekStepsAverage,
-  weekWorkoutCount,
+  weekDayCount,
 } from './healthRows';
 
 describe('healthRowState', () => {
@@ -80,10 +80,10 @@ describe('weekStepsAverage', () => {
   });
 });
 
-describe('weekWorkoutCount', () => {
+describe('weekDayCount', () => {
   it('counts workouts from the 7 days before today', () => {
     expect(
-      weekWorkoutCount(
+      weekDayCount(
         ['2026-12-10', '2026-12-09', '2026-12-09', '2026-12-01'],
         '2026-12-10',
       ),

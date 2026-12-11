@@ -20,6 +20,8 @@ export type HealthDataSettings = {
   readSteps: boolean;
   /** Read workouts (exercise sessions) as movement. */
   readWorkouts: boolean;
+  /** Read nights of sleep, as a tracker such as a ring or watch records them. */
+  readSleep: boolean;
 };
 
 export type AppSettings = {
@@ -70,6 +72,10 @@ export type AppSettings = {
   trackMood: boolean;
   /** Optional digestion log, each one rated 1 to 5; off by default so it stays out of the way. */
   trackDigestion: boolean;
+  /** Sleep, read from the health app or logged by hand. Off until chosen, or until sleep is found. */
+  trackSleep: boolean;
+  /** Sleep has been switched on or off, by the person or by finding it, so it isn't switched on again. */
+  sleepDecided: boolean;
   /** On by default: it never reminds or asks, so it costs nothing until used. */
   trackNotes: boolean;
   /** Optional check-in after each meal (fullness and how you feel); off by default. */
@@ -138,6 +144,8 @@ export const initialSettings: AppSettings = {
   waterGoalOz: WaterGoal.DEFAULT_OZ,
   trackMood: false,
   trackDigestion: false,
+  trackSleep: false,
+  sleepDecided: false,
   trackNotes: true,
   checkInAfterMeals: false,
   trackMovement: false,
@@ -156,6 +164,7 @@ export const initialSettings: AppSettings = {
   healthData: {
     readSteps: true,
     readWorkouts: true,
+    readSleep: true,
   },
   onboarding: Onboarding.NEW,
 };

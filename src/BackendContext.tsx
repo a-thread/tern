@@ -58,6 +58,14 @@ import {
   type DigestionRepository,
 } from './domain/digestion/digestion.repository';
 import {
+  createMemorySleepRepository,
+  type SleepRepository,
+} from './domain/sleep/sleep.repository';
+import { createLocalSleepRepository } from './domain/sleep/sleep.repository.local';
+import { createHealthSleep } from './domain/sleep/sleep.health';
+import type { SleepReader } from './domain/sleep/sleepReader';
+import { sampleDay } from './domain/sleep/models/sleepWindow';
+import {
   createMemoryMealCheckInsRepository,
   type MealCheckInsRepository,
 } from './domain/meal-check-ins/mealCheckIns.repository';
@@ -142,6 +150,9 @@ export type Backend = {
   water: WaterRepository;
   mood: MoodRepository;
   digestion: DigestionRepository;
+  sleep: SleepRepository;
+  /** Nights from the phone's health app; null where it can't be read. */
+  sleepReader: SleepReader | null;
   mealCheckIns: MealCheckInsRepository;
   movement: MovementRepository;
   dayNotes: DayNotesRepository;
@@ -180,6 +191,8 @@ export function createMemoryBackend(): Backend {
     water: createMemoryWaterRepository(),
     mood: createMemoryMoodRepository(),
     digestion: createMemoryDigestionRepository(),
+    sleep: createMemorySleepRepository(),
+    sleepReader: null,
     mealCheckIns: createMemoryMealCheckInsRepository(),
     commonFoods: createMemoryCommonFoodsRepository(),
     movement: createMemoryMovementRepository(),
@@ -204,6 +217,12 @@ export function createPhoneStepsRepository(): StepsRepository {
 export function createPhoneWorkouts(): WorkoutsSource | null {
   const health = createHealthWorkouts();
   return health ? withPastDayCacheList(health, (w) => w.day) : null;
+}
+
+/** The health app's nights, with past days read once until the app comes back to the front. */
+export function createPhoneSleep(): SleepReader | null {
+  const health = createHealthSleep();
+  return health ? withPastDayCacheList(health, sampleDay) : null;
 }
 
 /** A demo build pretends the health app is there, to go with its sample steps. */
@@ -240,6 +259,8 @@ export function createLocalBackend(db: LocalDb): Backend {
     water: createLocalWaterRepository(db),
     mood: createLocalMoodRepository(db),
     digestion: createLocalDigestionRepository(db),
+    sleep: createLocalSleepRepository(db),
+    sleepReader: createPhoneSleep(),
     mealCheckIns: createLocalMealCheckInsRepository(db),
     commonFoods: createBundledCommonFoodsRepository(),
     movement: createLocalMovementRepository(db),

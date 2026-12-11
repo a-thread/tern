@@ -12,6 +12,7 @@ const fakeModule = (over: Partial<HealthKitModule> = {}): HealthKitModule => ({
   requestAuthorization: async () => true,
   queryStatisticsCollectionForQuantity: async () => [],
   queryWorkoutSamples: async () => [],
+  queryCategorySamples: async () => [],
   ...over,
 });
 

@@ -184,6 +184,15 @@ export class DataTables {
       times: ['logged_at'],
       defaults: { logged_at: now },
     },
+    {
+      table: 'sleep_nights',
+      list: 'sleepNights',
+      key: ['day'],
+      columns: ['day', 'bed_at', 'wake_at', 'rating', 'updated_at'],
+      numbers: ['rating'],
+      times: ['bed_at', 'wake_at', 'updated_at'],
+      defaults: { updated_at: now },
+    },
   ] as const satisfies readonly DataTable[];
 }
 

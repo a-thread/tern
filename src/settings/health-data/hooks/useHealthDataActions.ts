@@ -5,28 +5,40 @@ import { healthAppName } from '@shared/utils/healthApp';
 import { t } from '@shared/i18n/i18n';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { useMovement } from '@/domain/movement/MovementContext';
+import { useSleep } from '@/domain/sleep/SleepContext';
 import { HealthAccess } from '@/domain/health/models/healthAccess';
 import { HealthRowState } from '../models/healthRows';
 
-/** Sync now and the permission requests, across steps and workouts. One runs at a time. */
+/** Sync now and the permission requests, across steps, workouts and sleep. One runs at a time. */
 export function useHealthDataActions(
   stepsRow: HealthRowState,
   workoutsRow: HealthRowState,
+  sleepRow: HealthRowState,
 ) {
   const activity = useActivity();
   const movement = useMovement();
+  const sleep = useSleep();
   const toast = useToast();
   const healthApp = healthAppName();
   // A ref, not the state: a second tap before the next render must see the first one running.
   const current = useRef<Promise<void> | null>(null);
   const [busy, setBusy] = useState(false);
   // Asked this visit and still not allowed: the row then sends people to the health app instead.
-  const [refused, setRefused] = useState({ steps: false, workouts: false });
+  const [refused, setRefused] = useState({
+    steps: false,
+    workouts: false,
+    sleep: false,
+  });
   // Read when a waiting switch's turn comes, since the switch may have changed meanwhile.
-  const rows = useRef({ steps: stepsRow, workouts: workoutsRow });
-  rows.current = { steps: stepsRow, workouts: workoutsRow };
+  const rows = useRef({
+    steps: stepsRow,
+    workouts: workoutsRow,
+    sleep: sleepRow,
+  });
+  rows.current = { steps: stepsRow, workouts: workoutsRow, sleep: sleepRow };
   const stepsWaiting = useRef(false);
   const workoutsWaiting = useRef(false);
+  const sleepWaiting = useRef(false);
 
   const start = (run: () => Promise<void>, failure: string) => {
     const done = (async () => {
@@ -76,19 +88,23 @@ export function useHealthDataActions(
     };
 
   const syncNow = once(async () => {
-    const [steps, workoutsRead] = await Promise.all([
+    const [steps, workoutsRead, sleepRead] = await Promise.all([
       activity.refresh(),
       workoutsRow === HealthRowState.Off
         ? Promise.resolve(true)
         : movement.syncWorkouts(),
+      sleepRow === HealthRowState.Off
+        ? Promise.resolve(true)
+        : sleep.syncSleep(),
     ]);
     // Only switched-on types count: a Steps switch left off can't make it say "not connected".
     const stepsOn = stepsRow !== HealthRowState.Off;
     toast.show(
-      (stepsOn && steps === 'failed') || !workoutsRead
+      (stepsOn && steps === 'failed') || !workoutsRead || !sleepRead
         ? t('settings.healthData.couldntSync')
         : (stepsOn && steps !== HealthAccess.Connected) ||
-            workoutsRow === HealthRowState.NeedsPermission
+            workoutsRow === HealthRowState.NeedsPermission ||
+            sleepRow === HealthRowState.NeedsPermission
           ? t('settings.healthData.notConnectedYet')
           : t('settings.healthData.synced'),
     );
@@ -101,6 +117,13 @@ export function useHealthDataActions(
   const workoutsRefused = () => {
     setRefused((r) => ({ ...r, workouts: true }));
     toast.show(t('settings.healthData.refusedWorkouts', { healthApp }));
+  };
+  const sleepRefused = () => {
+    setRefused((r) => ({ ...r, sleep: true }));
+    toast.show(t('settings.healthData.refusedSleep', { healthApp }));
+  };
+  const askSleep = async () => {
+    if (!(await sleep.connect())) sleepRefused();
   };
   const askSteps = async () => {
     if ((await activity.connect()) !== HealthAccess.Connected) stepsRefused();
@@ -117,9 +140,12 @@ export function useHealthDataActions(
     const workouts =
       workoutsRow !== HealthRowState.NeedsPermission ||
       (await movement.connectWorkouts());
+    const slept =
+      sleepRow !== HealthRowState.NeedsPermission || (await sleep.connect());
     if (!steps) stepsRefused();
     if (!workouts) workoutsRefused();
-    if (steps && workouts)
+    if (!slept) sleepRefused();
+    if (steps && workouts && slept)
       toast.show(t('shared.useConnectHealth.isConnected', { healthApp }));
   });
 
@@ -137,5 +163,7 @@ export function useHealthDataActions(
       () => rows.current.workouts,
       askWorkouts,
     ),
+    allowSleep: once(askSleep),
+    switchSleepOn: queued(sleepWaiting, () => rows.current.sleep, askSleep),
   };
 }
