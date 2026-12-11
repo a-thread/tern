@@ -20,7 +20,7 @@ import {
 import { bedToWake, sleepLength } from '../domain/sleep/models/sleepWords';
 import { SleepHero } from './components/SleepHero/SleepHero';
 import { SleepWindow } from './components/SleepWindow/SleepWindow';
-import { isoAt, offsetOf, toOffset } from './models/sleepTimeline';
+import { isoAt, offsetOf, usualOffsets } from './models/sleepTimeline';
 import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Sleep'>;
@@ -37,15 +37,16 @@ export default function SleepScreen({ navigation, route }: Props) {
   const read = night?.times && night.source !== SleepSource.Manual;
 
   // Times start from the night itself, else the usual ones, so a typical night is one tap on Save.
-  const [bed, setBed] = useState(() =>
+  const [{ bed, wake }, setWindow] = useState(() =>
     night?.times
-      ? offsetOf(day, night.times.bedAt)
-      : toOffset(sleep.usual?.bedMinutes ?? SleepLimits.DEFAULT_BED_MINUTES),
-  );
-  const [wake, setWake] = useState(() =>
-    night?.times
-      ? offsetOf(day, night.times.wakeAt)
-      : toOffset(sleep.usual?.wakeMinutes ?? SleepLimits.DEFAULT_WAKE_MINUTES),
+      ? {
+          bed: offsetOf(day, night.times.bedAt),
+          wake: offsetOf(day, night.times.wakeAt),
+        }
+      : usualOffsets(
+          sleep.usual?.bedMinutes ?? SleepLimits.DEFAULT_BED_MINUTES,
+          sleep.usual?.wakeMinutes ?? SleepLimits.DEFAULT_WAKE_MINUTES,
+        ),
   );
   // A night read from the health app stays read-only until you choose your own times.
   const [ownTimes, setOwnTimes] = useState(!read);
@@ -98,10 +99,7 @@ export default function SleepScreen({ navigation, route }: Props) {
           <SleepWindow
             bed={bed}
             wake={wake}
-            onChange={(b, w) => {
-              setBed(b);
-              setWake(w);
-            }}
+            onChange={(b, w) => setWindow({ bed: b, wake: w })}
           />
         ) : (
           <View>

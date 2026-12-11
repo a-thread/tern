@@ -1,28 +1,34 @@
-import { clampEnd, isoAt, offsetOf, toClock, toOffset } from './sleepTimeline';
+import {
+  clampEnd,
+  isoAt,
+  offsetOf,
+  toClock,
+  usualOffsets,
+} from './sleepTimeline';
+
+const at = (day: number, h: number, m = 0) =>
+  new Date(2026, 11, day, h, m).toISOString();
 
 describe('the sleep timeline', () => {
-  it('runs a whole day from 6 pm', () => {
-    expect(toOffset(18 * 60)).toBe(0);
-    expect(toOffset(23 * 60)).toBe(5 * 60);
-    expect(toOffset(7 * 60)).toBe(13 * 60);
-    expect(toOffset(15 * 60 + 30)).toBe(21 * 60 + 30);
-    expect(toClock(13 * 60)).toBe(7 * 60);
+  it('runs from noon the day before to 6 pm on the day', () => {
+    expect(offsetOf('2026-12-10', at(9, 12))).toBe(0);
+    expect(offsetOf('2026-12-10', at(10, 18))).toBe(30 * 60);
+    expect(toClock(11 * 60)).toBe(23 * 60);
   });
 
   it('places times on the night that ended on the day, both ways', () => {
-    const bed = isoAt('2026-12-10', 5 * 60);
-    expect(bed).toBe(new Date(2026, 11, 9, 23, 0).toISOString());
-    expect(offsetOf('2026-12-10', bed)).toBe(5 * 60);
-    expect(isoAt('2026-12-10', 13 * 60)).toBe(
-      new Date(2026, 11, 10, 7, 0).toISOString(),
-    );
+    for (const time of [at(9, 23), at(10, 7), at(9, 17), at(10, 15, 30)]) {
+      expect(isoAt('2026-12-10', offsetOf('2026-12-10', time))).toBe(time);
+    }
   });
 
-  it('keeps a night shift’s afternoon wake time', () => {
-    const wake = new Date(2026, 11, 10, 15, 30).toISOString();
-    const offset = offsetOf('2026-12-10', wake);
-    expect(offset).toBe(21 * 60 + 30);
-    expect(isoAt('2026-12-10', offset)).toBe(wake);
+  it('turns usual times into a night, evening shifts and night shifts too', () => {
+    expect(usualOffsets(23 * 60, 7 * 60)).toEqual({ bed: 660, wake: 1140 });
+    expect(usualOffsets(17 * 60, 60)).toEqual({ bed: 300, wake: 780 });
+    expect(usualOffsets(8 * 60, 15 * 60 + 30)).toEqual({
+      bed: 1200,
+      wake: 1650,
+    });
   });
 
   it('snaps to 5 minutes and keeps the ends at least 30 minutes apart', () => {
@@ -30,6 +36,6 @@ describe('the sleep timeline', () => {
     expect(clampEnd(890, 900, true)).toBe(870);
     expect(clampEnd(-40, 900, true)).toBe(0);
     expect(clampEnd(310, 300, false)).toBe(330);
-    expect(clampEnd(2000, 300, false)).toBe(24 * 60);
+    expect(clampEnd(9000, 300, false)).toBe(30 * 60);
   });
 });

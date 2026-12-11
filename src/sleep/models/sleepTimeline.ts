@@ -1,9 +1,9 @@
 import { addDays, parseDayKey } from '@shared/utils/date';
 
-/** The timeline runs a whole day from 6 pm, so a night shift's sleep into the afternoon fits too. */
+/** Noon the day before to 6 pm on the day: evening sleepers and night shifts both fit. */
 export class SleepTimeline {
-  static readonly START_MINUTES = 18 * 60;
-  static readonly LENGTH = 24 * 60;
+  static readonly START_MINUTES = 12 * 60;
+  static readonly LENGTH = 30 * 60;
   static readonly STEP = 5;
   /** How far the accessibility actions move a time. */
   static readonly NUDGE = 15;
@@ -11,16 +11,18 @@ export class SleepTimeline {
   static readonly MIN_GAP = 30;
 }
 
-/** 6 pm the evening before `day`: where the night that ended on `day` starts on the line. */
 const lineStart = (day: string) => {
   const d = parseDayKey(addDays(day, -1));
-  d.setHours(18);
+  d.setMinutes(SleepTimeline.START_MINUTES);
   return d;
 };
 
-/** Minutes after midnight as minutes along the timeline. */
-export const toOffset = (clockMinutes: number) =>
-  (clockMinutes - SleepTimeline.START_MINUTES + 24 * 60) % (24 * 60);
+/** Usual bedtime and wake time (minutes after midnight) as a night on the line. */
+export function usualOffsets(bedClock: number, wakeClock: number) {
+  const bed = (bedClock - SleepTimeline.START_MINUTES + 24 * 60) % (24 * 60);
+  const length = (wakeClock - bedClock + 24 * 60) % (24 * 60) || 8 * 60;
+  return { bed, wake: Math.min(bed + length, SleepTimeline.LENGTH) };
+}
 
 /** Minutes along the timeline as minutes after midnight. */
 export const toClock = (offset: number) =>
