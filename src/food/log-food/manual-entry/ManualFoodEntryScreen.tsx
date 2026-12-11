@@ -1,18 +1,12 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  ScrollView,
-  StyleSheet,
-  Pressable,
-} from 'react-native';
+import { View, Text, TextInput, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
+  BigButton,
   FootNote,
   Group,
   GroupLabel,
@@ -350,21 +344,21 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
           </>
         ) : null}
 
-        <Pressable
-          style={[s.bigBtn, !canSave && { opacity: 0.5 }]}
-          onPress={save}
-          disabled={!canSave}
-        >
-          <Text style={s.bigBtnText}>
-            {needsTier && name.trim()
-              ? t('food.manualFoodEntry.chooseAFoodType')
-              : batch
-                ? asRecipe
-                  ? t('food.manualFoodEntry.saveRecipeAndLog')
-                  : t('food.manualFoodEntry.log1Serving')
-                : t('food.manualFoodEntry.saveAndLog')}
-          </Text>
-        </Pressable>
+        <View style={s.action}>
+          <BigButton
+            label={
+              needsTier && name.trim()
+                ? t('food.manualFoodEntry.chooseAFoodType')
+                : batch
+                  ? asRecipe
+                    ? t('food.manualFoodEntry.saveRecipeAndLog')
+                    : t('food.manualFoodEntry.log1Serving')
+                  : t('food.manualFoodEntry.saveAndLog')
+            }
+            onPress={save}
+            disabled={!canSave}
+          />
+        </View>
       </ScrollView>
     </View>
   );
@@ -455,17 +449,6 @@ const useStyles = themedStyles(({ colors, typography }) =>
       borderRadius: radius.lg,
       padding: space.md + 1,
     },
-    bigBtn: {
-      backgroundColor: colors.coralFill,
-      borderRadius: radius.lg - 1,
-      paddingVertical: 13,
-      alignItems: 'center',
-      marginTop: space.lg,
-    },
-    bigBtnText: {
-      fontFamily: font.bold,
-      fontSize: 14.5,
-      color: colors.onAction,
-    },
+    action: { marginTop: space.lg },
   }),
 );

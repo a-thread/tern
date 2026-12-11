@@ -8,7 +8,7 @@ import type {
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
+import { BigButton, Group, GroupLabel, SheetNav } from '@shared/components/ui';
 import { SwipeToRemove } from '../../components/SwipeToRemove/SwipeToRemove';
 import type { RootStackParamList } from '@/navigation/types';
 import { Meals } from '@/domain/food/models/meals';
@@ -117,9 +117,12 @@ export default function MealReviewScreen({ navigation, route }: Props) {
           </ListNote>
         )}
 
-        <Pressable style={s.bigBtn} onPress={() => navigation.goBack()}>
-          <Text style={s.bigBtnText}>{t('food.mealReview.addMoreFood')}</Text>
-        </Pressable>
+        <View style={s.action}>
+          <BigButton
+            label={t('food.mealReview.addMoreFood')}
+            onPress={() => navigation.goBack()}
+          />
+        </View>
         {entries.length ? (
           <Pressable
             onPress={() => root?.navigate('SaveMeal', { meal })}
@@ -170,14 +173,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       textAlign: 'center',
     },
     macroLabel: { ...typography.small, textAlign: 'center', marginTop: 1 },
-    bigBtn: {
-      backgroundColor: colors.coralFill,
-      borderRadius: radius.lg,
-      paddingVertical: 14,
-      alignItems: 'center',
-      marginTop: space.lg,
-    },
-    bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
+    action: { marginTop: space.lg },
     link: { alignItems: 'center', paddingVertical: 13, marginTop: 4 },
     linkText: {
       fontFamily: font.semibold,

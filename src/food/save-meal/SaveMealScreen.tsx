@@ -1,11 +1,17 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { font, radius, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, GroupLabel, SheetNav, ToggleRow } from '@shared/components/ui';
+import {
+  BigButton,
+  Group,
+  GroupLabel,
+  SheetNav,
+  ToggleRow,
+} from '@shared/components/ui';
 import { TextField } from '../components/TextField/TextField';
 import { MealServingsRow } from '../components/MealServingsRow/MealServingsRow';
 import { RecipeServings } from '../components/RecipeServings/RecipeServings';
@@ -207,13 +213,13 @@ export default function SaveMealScreen({ navigation, route }: Props) {
           </>
         ) : null}
 
-        <Pressable
-          style={[s.bigBtn, !items.length && { opacity: 0.45 }]}
-          onPress={submit}
-          disabled={!items.length}
-        >
-          <Text style={s.bigBtnText}>{t('food.saveMeal.saveMeal')}</Text>
-        </Pressable>
+        <View style={s.action}>
+          <BigButton
+            label={t('food.saveMeal.saveMeal')}
+            onPress={submit}
+            disabled={!items.length}
+          />
+        </View>
       </ScrollView>
     </View>
   );
@@ -234,13 +240,6 @@ const useStyles = themedStyles(({ colors, typography }) =>
       marginHorizontal: 4,
     },
     share: { marginTop: space.sm },
-    bigBtn: {
-      backgroundColor: colors.coralFill,
-      borderRadius: radius.lg,
-      paddingVertical: 14,
-      alignItems: 'center',
-      marginTop: space.lg,
-    },
-    bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
+    action: { marginTop: space.lg },
   }),
 );

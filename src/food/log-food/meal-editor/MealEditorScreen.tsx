@@ -3,9 +3,10 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { font, radius, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
+  BigButton,
   Group,
   GroupLabel,
   SheetNav,
@@ -219,9 +220,9 @@ export default function MealEditorScreen({ navigation }: Props) {
           </Pressable>
         </Group>
 
-        <Pressable style={s.bigBtn} onPress={save}>
-          <Text style={s.bigBtnText}>{t('food.mealEditor.saveMeal')}</Text>
-        </Pressable>
+        <View style={s.action}>
+          <BigButton label={t('food.mealEditor.saveMeal')} onPress={save} />
+        </View>
       </ScrollView>
     </View>
   );
@@ -239,14 +240,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     name: typography.rowTitle,
     sub: { ...typography.small, marginTop: 1 },
     remove: { fontSize: 13, color: colors.ink3, paddingHorizontal: 2 },
-    bigBtn: {
-      backgroundColor: colors.coralFill,
-      borderRadius: radius.lg,
-      paddingVertical: 14,
-      alignItems: 'center',
-      marginTop: space.lg,
-    },
-    bigBtnText: { fontFamily: font.bold, fontSize: 15, color: colors.onAction },
+    action: { marginTop: space.lg },
     gone: {
       fontFamily: font.body,
       fontSize: 13.5,

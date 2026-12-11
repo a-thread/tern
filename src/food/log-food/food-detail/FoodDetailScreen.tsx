@@ -6,14 +6,13 @@ import {
   TextInput,
   ScrollView,
   StyleSheet,
-  Pressable,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Group, GroupLabel, SheetNav } from '@shared/components/ui';
+import { BigButton, Group, GroupLabel, SheetNav } from '@shared/components/ui';
 import { Meals, mealWord } from '@/domain/food/models/meals';
 import type { Tier } from '@/domain/food/models/foodEntry';
 import { useFood } from '@/domain/food/FoodContext';
@@ -281,32 +280,32 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
           </>
         ) : null}
 
-        <Pressable
-          style={[s.bigBtn, blocked && { opacity: 0.45 }]}
-          onPress={add}
-          disabled={blocked}
-        >
-          <Text style={s.bigBtnText}>
-            {sizesLoading
-              ? t('food.foodDetail.findingServingSizes')
-              : needsAmount
-                ? t('food.foodDetail.enterAnAmountTo')
-                : needsTier
-                  ? t('food.foodDetail.chooseAFoodType')
-                  : measure
-                    ? t('food.foodDetail.addTo', {
-                        amountText: amountText(measure),
-                        meal: pick
-                          ? t('food.foodDetail.aMeal')
-                          : mealWord(meal),
-                      })
-                    : t('food.foodDetail.addTo2', {
-                        meal: pick
-                          ? t('food.foodDetail.aMeal')
-                          : mealWord(meal),
-                      })}
-          </Text>
-        </Pressable>
+        <View style={s.action}>
+          <BigButton
+            label={
+              sizesLoading
+                ? t('food.foodDetail.findingServingSizes')
+                : needsAmount
+                  ? t('food.foodDetail.enterAnAmountTo')
+                  : needsTier
+                    ? t('food.foodDetail.chooseAFoodType')
+                    : measure
+                      ? t('food.foodDetail.addTo', {
+                          amountText: amountText(measure),
+                          meal: pick
+                            ? t('food.foodDetail.aMeal')
+                            : mealWord(meal),
+                        })
+                      : t('food.foodDetail.addTo2', {
+                          meal: pick
+                            ? t('food.foodDetail.aMeal')
+                            : mealWord(meal),
+                        })
+            }
+            onPress={add}
+            disabled={blocked}
+          />
+        </View>
       </ScrollView>
     </View>
   );
@@ -375,17 +374,6 @@ const useStyles = themedStyles(({ colors, typography }) =>
       borderRadius: radius.lg,
       padding: space.md + 1,
     },
-    bigBtn: {
-      backgroundColor: colors.coralFill,
-      borderRadius: radius.lg - 1,
-      paddingVertical: 13,
-      alignItems: 'center',
-      marginTop: space.lg,
-    },
-    bigBtnText: {
-      fontFamily: font.bold,
-      fontSize: 14.5,
-      color: colors.onAction,
-    },
+    action: { marginTop: space.lg },
   }),
 );
