@@ -18,6 +18,7 @@ export const sleep: Messages<typeof en> = {
     later: '15 minutos más tarde',
     earlier: '15 minutos antes',
     remove: 'Quitar esta noche',
+    removeRating: 'Quitar la calificación',
     onlyForYou: 'Solo para que lo revises tú. No da puntos y nada se juzga.',
   },
 };

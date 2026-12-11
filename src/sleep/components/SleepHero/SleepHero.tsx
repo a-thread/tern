@@ -57,6 +57,7 @@ export function SleepHero({
       {STARS.map((star) => (
         <View
           key={`${star.x}-${star.y}`}
+          testID='star'
           style={[
             s.star,
             {

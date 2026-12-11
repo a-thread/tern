@@ -11,7 +11,6 @@ import { dayWord } from '@shared/utils/date';
 import { healthAppName } from '@shared/utils/healthApp';
 import type { RootStackParamList } from '../navigation/types';
 import { useSleep } from '../domain/sleep/SleepContext';
-import { HealthAccess } from '../domain/health/models/healthAccess';
 import {
   manualTimes,
   SleepLimits,
@@ -78,7 +77,7 @@ export default function SleepScreen({ navigation, route }: Props) {
   const canGoBackToHealth =
     night?.source === SleepSource.Manual &&
     night.times !== null &&
-    sleep.access === HealthAccess.Connected;
+    !!sleep.readNights[day];
 
   return (
     <SheetPage
@@ -156,7 +155,11 @@ export default function SleepScreen({ navigation, route }: Props) {
               onPress={removeIt}
               accessibilityRole='button'
             >
-              <Text style={s.danger}>{t('sleep.sleepScreen.remove')}</Text>
+              <Text style={s.danger}>
+                {night.source === SleepSource.Manual
+                  ? t('sleep.sleepScreen.remove')
+                  : t('sleep.sleepScreen.removeRating')}
+              </Text>
             </Pressable>
           ) : null}
         </Group>

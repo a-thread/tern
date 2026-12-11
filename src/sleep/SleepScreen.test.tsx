@@ -34,8 +34,8 @@ function Loaded({ children }: { children: React.ReactNode }) {
   return useSleep().ready ? <>{children}</> : null;
 }
 
-async function open(samples: SleepSample[] = []) {
-  const repo = createMemorySleepRepository();
+async function open(samples: SleepSample[] = [], entries: SleepEntry[] = []) {
+  const repo = createMemorySleepRepository(entries);
   const saved = jest.spyOn(repo, 'save');
   const goBack = jest.fn();
   const ui = render(
@@ -157,5 +157,42 @@ describe('Sleep screen', () => {
       wakeAt: on(today, 6, 45),
       rating: null,
     });
+  });
+
+  it('offers the health app’s times only when it read a night', async () => {
+    const own: SleepEntry = {
+      day: today,
+      bedAt: on(addDays(today, -1), 23),
+      wakeAt: on(today, 7),
+      rating: null,
+      updatedAt: on(today, 8),
+    };
+    const { ui } = await open([], [own]);
+    expect(ui.queryByText("Use Health Connect's times")).toBeNull();
+    ui.getByText('Remove this night');
+  });
+
+  it('calls removing a rating on a read night what it is', async () => {
+    const { ui } = await open(
+      [
+        {
+          start: on(addDays(today, -1), 23),
+          end: on(today, 7),
+          stage: SleepStage.Light,
+          source: 'ring',
+        },
+      ],
+      [
+        {
+          day: today,
+          bedAt: null,
+          wakeAt: null,
+          rating: 2,
+          updatedAt: on(today, 8),
+        },
+      ],
+    );
+    ui.getByText('Remove rating');
+    expect(ui.queryByText('Remove this night')).toBeNull();
   });
 });

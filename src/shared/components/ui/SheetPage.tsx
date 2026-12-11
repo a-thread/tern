@@ -1,5 +1,5 @@
-import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Keyboard, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { font, space } from '../../theme';
@@ -10,7 +10,7 @@ import { BigButton } from './BigButton';
 
 /**
  * A logging sheet: Cancel, the title and Save along the top, an optional heading, the body
- * scrolling, and Save again as a big button pinned to the bottom, in reach however far it scrolls.
+ * scrolling, and Save again as a big button pinned to the bottom, hidden while typing.
  */
 export function SheetPage({
   title,
@@ -33,6 +33,19 @@ export function SheetPage({
   const s = useStyles();
   const insets = useSafeAreaInsets();
   const label = save.label ?? t('shared.action.save');
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    const shown = Keyboard.addListener('keyboardDidShow', () =>
+      setTyping(true),
+    );
+    const hidden = Keyboard.addListener('keyboardDidHide', () =>
+      setTyping(false),
+    );
+    return () => {
+      shown.remove();
+      hidden.remove();
+    };
+  }, []);
   return (
     <View
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
@@ -44,6 +57,7 @@ export function SheetPage({
         rightLabel={label}
         onRightPress={save.onPress}
         rightDisabled={save.disabled}
+        rightHidden
       />
       <ScrollView
         keyboardShouldPersistTaps='handled'
@@ -58,15 +72,20 @@ export function SheetPage({
         ) : null}
         {children}
       </ScrollView>
-      <View
-        style={[s.footer, { paddingBottom: Math.max(insets.bottom, space.md) }]}
-      >
-        <BigButton
-          label={label}
-          onPress={save.onPress}
-          disabled={save.disabled}
-        />
-      </View>
+      {typing ? null : (
+        <View
+          style={[
+            s.footer,
+            { paddingBottom: Math.max(insets.bottom, space.md) },
+          ]}
+        >
+          <BigButton
+            label={label}
+            onPress={save.onPress}
+            disabled={save.disabled}
+          />
+        </View>
+      )}
     </View>
   );
 }

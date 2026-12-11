@@ -1,6 +1,6 @@
 import React from 'react';
-import { Text } from 'react-native';
-import { fireEvent, render } from '@testing-library/react-native';
+import { Keyboard, Text } from 'react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { SheetPage } from './SheetPage';
@@ -36,8 +36,9 @@ describe('SheetPage', () => {
     ui.getByText('How did you sleep?');
     ui.getByText('Today');
     ui.getByText('Body');
-    const saves = ui.getAllByText('Save');
+    const saves = ui.getAllByText('Save', { includeHiddenElements: true });
     expect(saves).toHaveLength(2);
+    expect(ui.getAllByText('Save')).toHaveLength(1);
     saves.forEach((s) => fireEvent.press(s));
     expect(save).toHaveBeenCalledTimes(2);
     fireEvent.press(ui.getByText('Cancel'));
@@ -47,7 +48,27 @@ describe('SheetPage', () => {
   it('disables both Saves together', () => {
     const save = jest.fn();
     const { ui } = page({ save: { onPress: save, disabled: true } });
-    ui.getAllByText('Save').forEach((s) => fireEvent.press(s));
+    ui.getAllByText('Save', { includeHiddenElements: true }).forEach((s) =>
+      fireEvent.press(s),
+    );
     expect(save).not.toHaveBeenCalled();
+  });
+
+  it('hides the big Save while the keyboard is up', () => {
+    const listeners: Record<string, () => void> = {};
+    jest.spyOn(Keyboard, 'addListener').mockImplementation((event, fn) => {
+      listeners[event] = fn as () => void;
+      return { remove: () => {} } as ReturnType<typeof Keyboard.addListener>;
+    });
+    const { ui } = page();
+    act(() => listeners.keyboardDidShow());
+    expect(
+      ui.getAllByText('Save', { includeHiddenElements: true }),
+    ).toHaveLength(1);
+    act(() => listeners.keyboardDidHide());
+    expect(
+      ui.getAllByText('Save', { includeHiddenElements: true }),
+    ).toHaveLength(2);
+    jest.restoreAllMocks();
   });
 });

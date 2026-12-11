@@ -16,6 +16,7 @@ export const sleep = {
     later: '15 minutes later',
     earlier: '15 minutes earlier',
     remove: 'Remove this night',
+    removeRating: 'Remove rating',
     onlyForYou:
       'Only for you to look back on. It earns nothing and nothing is judged.',
   },

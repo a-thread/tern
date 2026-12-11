@@ -13,6 +13,7 @@ export function SheetNav({
   rightLabel,
   onRightPress,
   rightDisabled,
+  rightHidden = false,
 }: {
   title: string;
   onLeftPress: () => void;
@@ -20,6 +21,8 @@ export function SheetNav({
   rightLabel?: string;
   onRightPress?: () => void;
   rightDisabled?: boolean;
+  /** Skipped by screen readers, for an action repeated elsewhere. */
+  rightHidden?: boolean;
 }) {
   const { colors } = useTheme();
   const s = useStyles();
@@ -38,6 +41,10 @@ export function SheetNav({
           hitSlop={8}
           accessibilityRole='button'
           accessibilityState={{ disabled: !!rightDisabled }}
+          accessibilityElementsHidden={rightHidden}
+          importantForAccessibility={
+            rightHidden ? 'no-hide-descendants' : 'auto'
+          }
         >
           <Text style={[s.sheetSave, rightDisabled && { color: colors.ink3 }]}>
             {rightLabel}
