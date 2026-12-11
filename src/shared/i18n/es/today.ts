@@ -127,9 +127,13 @@ export const today: Messages<typeof en> = {
     yourCalorieTarget: 'Tu meta de calorías',
     yourTargetCouldBe:
       'Tu meta podría ser {{suggestion}} (ahora es {{calorieTarget}})',
-    youveBeenUsingAbout:
-      'Has estado gastando unas {{kcal}} al día, según lo que registraste y la tendencia de tu peso.',
+    whyYoureSeeingThis:
+      'Ves esto porque la meta adaptable está activada. Según lo que registraste y la tendencia de tu peso en los últimos {{windowDays}} días, gastas unas {{kcal}} al día.',
+    onlyASuggestion:
+      'Es solo una sugerencia, y nunca cambia más de 100 por semana. Nada cambia a menos que toques Usar.',
     use: 'Usar {{suggestion}}',
+    turnOff: 'Desactivar sugerencias',
+    turnBackOnIn: 'Puedes volver a activarlas en Ajustes, en Metas.',
   },
   todayHeader: {
     waypoints: '{{shownWaypoints}} puntos de ruta',
