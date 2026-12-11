@@ -245,15 +245,25 @@ describe('Health data screen', () => {
       await findByText('None in the past week');
     });
 
-    it('says so when workouts were refused', async () => {
-      const { getByText, findByText } = await open(connected(), {
+    it('after a refusal, sends people to Health Connect to turn Exercise on', async () => {
+      const healthApp = createMemoryHealthAppRepository();
+      const { getByText, findByText, queryByText } = await open(connected(), {
         workouts: createMemoryWorkoutsSource(false),
         trackMovement: true,
+        healthApp,
       });
-      fireEvent.press(getByText('Allow access'));
+      await act(async () => {
+        fireEvent.press(getByText('Allow access'));
+      });
       await findByText(
-        'Allow Tern to read workouts in Health Connect to count them.',
+        "Health Connect didn't allow workouts. Tap Open Health Connect to turn on Exercise for Tern.",
       );
+      // Health Connect may not show its sheet again, so the row no longer offers to ask.
+      expect(queryByText('Allow access')).toBeNull();
+      await act(async () => {
+        fireEvent.press(getByText('Open Health Connect'));
+      });
+      expect(healthApp.settingsOpened).toBe(1);
     });
 
     it('Connect asks only for the waiting type, not steps that are switched off', async () => {

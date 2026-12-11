@@ -48,6 +48,8 @@ type ActivityContextValue = {
   healthApp: HealthAppState;
   /** Opens the store to install or update the health app. */
   openHealthStore: () => Promise<void>;
+  /** Opens the health app's settings, where a permission it won't ask for again can be turned on. */
+  openHealthSettings: () => Promise<void>;
   /** Steps read from the health app alone, whatever "Read steps" says; nothing logged by hand. */
   healthStepsByDay: Record<string, number>;
   /** Connected and "Read steps" on: the one test for whether step data means anything. */
@@ -235,6 +237,10 @@ export function ActivityProvider({
     async () => healthAppRepo?.openStore(),
     [healthAppRepo],
   );
+  const openHealthSettings = useCallback(
+    async () => healthAppRepo?.openSettings(),
+    [healthAppRepo],
+  );
 
   const connect = useCallback(async (): Promise<HealthAccess> => {
     const granted = await stepsRepo.connect();
@@ -247,6 +253,7 @@ export function ActivityProvider({
       status,
       healthApp,
       openHealthStore,
+      openHealthSettings,
       healthStepsByDay: rawStepsByDay,
       stepsReadable,
       goalReachable: stepsReadable || movementGoal > 0,
@@ -267,6 +274,7 @@ export function ActivityProvider({
       status,
       healthApp,
       openHealthStore,
+      openHealthSettings,
       rawStepsByDay,
       stepsReadable,
       movementGoal,

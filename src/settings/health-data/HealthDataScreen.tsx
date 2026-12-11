@@ -72,6 +72,8 @@ export default function HealthDataScreen() {
   const action = healthSummaryAction(app, rows);
   const {
     busy,
+    refused,
+    openHealthSettings,
     syncNow,
     connectWaiting,
     allowSteps,
@@ -95,6 +97,15 @@ export default function HealthDataScreen() {
 
   const patchHealthData = (patch: Partial<typeof hd>) =>
     updateSettings({ healthData: { ...hd, ...patch } });
+
+  // Once a request comes back refused, the health app may not ask again: send people there instead.
+  const askOrOpen = (wasRefused: boolean, ask: () => void) =>
+    wasRefused
+      ? {
+          label: t('settings.healthData.openApp', { healthApp }),
+          onPress: openHealthSettings,
+        }
+      : { label: t('settings.healthData.allowAccess'), onPress: ask };
 
   const statusLine = !activity.ready
     ? ''
@@ -219,8 +230,7 @@ export default function HealthDataScreen() {
                 action={
                   stepsRow === HealthRowState.NeedsPermission
                     ? {
-                        label: t('settings.healthData.allowAccess'),
-                        onPress: allowSteps,
+                        ...askOrOpen(refused.steps, allowSteps),
                       }
                     : stepsRow === HealthRowState.Reading &&
                         noSteps &&
@@ -251,8 +261,7 @@ export default function HealthDataScreen() {
                         }
                       : workoutsRow === HealthRowState.NeedsPermission
                         ? {
-                            label: t('settings.healthData.allowAccess'),
-                            onPress: allowWorkouts,
+                            ...askOrOpen(refused.workouts, allowWorkouts),
                           }
                         : undefined
                   }

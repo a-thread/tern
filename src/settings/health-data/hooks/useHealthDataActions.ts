@@ -20,6 +20,8 @@ export function useHealthDataActions(
   // A ref, not the state: a second tap before the next render must see the first one running.
   const current = useRef<Promise<void> | null>(null);
   const [busy, setBusy] = useState(false);
+  // Asked this visit and still not allowed: the row then sends people to the health app instead.
+  const [refused, setRefused] = useState({ steps: false, workouts: false });
   // Read when a waiting switch's turn comes, since the switch may have changed meanwhile.
   const rows = useRef({ steps: stepsRow, workouts: workoutsRow });
   rows.current = { steps: stepsRow, workouts: workoutsRow };
@@ -92,13 +94,19 @@ export function useHealthDataActions(
     );
   }, t('settings.healthData.couldntSync'));
 
+  const stepsRefused = () => {
+    setRefused((r) => ({ ...r, steps: true }));
+    toast.show(t('settings.healthData.refusedSteps', { healthApp }));
+  };
+  const workoutsRefused = () => {
+    setRefused((r) => ({ ...r, workouts: true }));
+    toast.show(t('settings.healthData.refusedWorkouts', { healthApp }));
+  };
   const askSteps = async () => {
-    if ((await activity.connect()) !== HealthAccess.Connected)
-      toast.show(t('settings.healthData.allowSteps', { healthApp }));
+    if ((await activity.connect()) !== HealthAccess.Connected) stepsRefused();
   };
   const askWorkouts = async () => {
-    if (!(await movement.connectWorkouts()))
-      toast.show(t('settings.healthData.allowTernToRead2', { healthApp }));
+    if (!(await movement.connectWorkouts())) workoutsRefused();
   };
 
   // Asks only for the switched-on types still waiting, each on its own, so one refusal can't skip the other.
@@ -109,17 +117,16 @@ export function useHealthDataActions(
     const workouts =
       workoutsRow !== HealthRowState.NeedsPermission ||
       (await movement.connectWorkouts());
-    toast.show(
-      !steps
-        ? t('settings.healthData.allowSteps', { healthApp })
-        : !workouts
-          ? t('settings.healthData.allowTernToRead2', { healthApp })
-          : t('shared.useConnectHealth.isConnected', { healthApp }),
-    );
+    if (!steps) stepsRefused();
+    if (!workouts) workoutsRefused();
+    if (steps && workouts)
+      toast.show(t('shared.useConnectHealth.isConnected', { healthApp }));
   });
 
   return {
     busy,
+    refused,
+    openHealthSettings: activity.openHealthSettings,
     syncNow,
     connectWaiting,
     allowSteps: once(askSteps),

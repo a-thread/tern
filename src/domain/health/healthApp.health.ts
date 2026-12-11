@@ -38,6 +38,10 @@ function healthKitApp(): HealthAppRepository {
       }
     },
     openStore: async () => {},
+    // Tern's page in Settings; Health's own permissions sit under Health > Data Access & Devices.
+    openSettings: async () => {
+      await Linking.openSettings();
+    },
   };
 }
 
@@ -75,6 +79,10 @@ function healthConnectApp(): HealthAppRepository {
       } catch {
         await Linking.openURL(HEALTH_CONNECT_WEB);
       }
+    },
+    // After two refusals Health Connect stops showing its sheet; only its own settings can grant then.
+    openSettings: async () => {
+      hc.openHealthConnectSettings();
     },
   };
 }

@@ -423,10 +423,11 @@ export const settings: Messages<typeof en> = {
     couldntSync: 'No se pudo sincronizar. Inténtalo de nuevo.',
     notConnectedYet:
       'Sincronizado. Algunos datos aún no tienen permiso: toca Permitir acceso debajo.',
-    allowSteps:
-      'Permite que Tern lea los pasos de {{healthApp}} para contarlos.',
-    allowTernToRead2:
-      'Permite que Tern lea los entrenamientos de {{healthApp}} para contarlos.',
+    openApp: 'Abrir {{healthApp}}',
+    refusedSteps:
+      '{{healthApp}} no permitió los pasos. Toca Abrir {{healthApp}} para activar Pasos para Tern.',
+    refusedWorkouts:
+      '{{healthApp}} no permitió los entrenamientos. Toca Abrir {{healthApp}} para activar Ejercicio para Tern.',
     ternOnlyReadsYour:
       'Tern solo lee tus pasos, y tus entrenamientos cuando el movimiento está activado, y nunca comparte tus datos de salud con nadie. Para desconectarlo, quita el acceso de Tern en {{healthAccessPath}}; todo lo que registraste se queda.',
   },

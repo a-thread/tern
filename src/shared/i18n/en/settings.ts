@@ -406,9 +406,11 @@ export const settings = {
     couldntSync: "Couldn't sync — please try again.",
     notConnectedYet:
       "Synced. Some data isn't allowed yet: tap Allow access under it.",
-    allowSteps: 'Allow Tern to read steps in {{healthApp}} to count them.',
-    allowTernToRead2:
-      'Allow Tern to read workouts in {{healthApp}} to count them.',
+    openApp: 'Open {{healthApp}}',
+    refusedSteps:
+      "{{healthApp}} didn't allow steps. Tap Open {{healthApp}} to turn on Steps for Tern.",
+    refusedWorkouts:
+      "{{healthApp}} didn't allow workouts. Tap Open {{healthApp}} to turn on Exercise for Tern.",
     ternOnlyReadsYour:
       "Tern only reads your steps, and your workouts when movement is on, and never shares your health data with anyone. To disconnect, remove Tern's access in {{healthAccessPath}}; everything you've logged stays.",
   },
