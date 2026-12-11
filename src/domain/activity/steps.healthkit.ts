@@ -32,7 +32,8 @@ export function createHealthKitStepsRepository(
     status,
     connect: async () => {
       try {
-        if (await health.isAvailable()) await health.requestAuthorization();
+        if (await health.isAvailable())
+          await health.requestAuthorization([HealthKitTypes.STEPS]);
       } catch (e) {
         console.warn('Apple Health permission request failed', e);
       }

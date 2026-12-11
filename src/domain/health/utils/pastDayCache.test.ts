@@ -65,6 +65,25 @@ describe('withPastDayCache forget', () => {
 });
 
 describe('withPastDayCacheList', () => {
+  it('keeps a cached day whole when a later read returns one of its workouts again', async () => {
+    const run = { day: '2026-12-08', id: 'run' };
+    const swim = { day: '2026-12-08', id: 'swim' }; // 23:30 to 00:30, so later reads see it too
+    let first = true;
+    const inner: HealthReader<{ day: string; id: string }[]> = {
+      status: async () => HealthAccess.Connected,
+      connect: async () => HealthAccess.Connected,
+      getRange: async () => {
+        const list = first ? [run, swim] : [swim];
+        first = false;
+        return list;
+      },
+    };
+    const cached = withPastDayCacheList(inner, (i) => i.day, now);
+    await cached.getRange('2026-12-04', '2026-12-10');
+    const again = await cached.getRange('2026-12-04', '2026-12-10');
+    expect(again.map((i) => i.id)).toEqual(['run', 'swim']);
+  });
+
   it('keeps each day’s items together, oldest day first', async () => {
     const reads: string[] = [];
     const inner: HealthReader<{ day: string; id: string }[]> = {

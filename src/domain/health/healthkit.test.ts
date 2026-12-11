@@ -44,13 +44,13 @@ describe('createHealthKitApi', () => {
     });
   });
 
-  it('asks for steps and workouts in one sheet, and nothing to write', async () => {
+  it('asks only for the types given, and nothing to write', async () => {
     const requestAuthorization = jest.fn(async () => true);
     await createHealthKitApi(
       fakeModule({ requestAuthorization }),
-    ).requestAuthorization();
+    ).requestAuthorization(['HKQuantityTypeIdentifierStepCount']);
     expect(requestAuthorization).toHaveBeenCalledWith({
-      toRead: ['HKQuantityTypeIdentifierStepCount', 'HKWorkoutTypeIdentifier'],
+      toRead: ['HKQuantityTypeIdentifierStepCount'],
     });
   });
 

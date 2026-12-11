@@ -45,7 +45,9 @@ export function withPastDayCache<T>(
         fetched.add(d);
         if (d in fresh) cache.set(d, fresh[d]);
       }
-      return { ...out, ...fresh };
+      // A sample spanning midnight comes back under the day it started; that day's full list is cached.
+      for (const [d, v] of Object.entries(fresh)) if (d >= start) out[d] = v;
+      return out;
     },
   };
 }

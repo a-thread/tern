@@ -11,7 +11,12 @@ import { FoodProvider } from '../food/FoodContext';
 import { ActivityProvider, useActivity } from '../activity/ActivityContext';
 import { createUnavailableStepsRepository } from '../activity/steps.repository';
 import { DayState } from '@shared/models/dayState';
-import { Activity, Effort } from './models/movementEntry';
+import {
+  Activity,
+  Effort,
+  MovementSource,
+  type MovementEntry,
+} from './models/movementEntry';
 import { MovementProvider, useMovement } from './MovementContext';
 import {
   createMemoryMovementRepository,
@@ -262,6 +267,63 @@ describe('MovementProvider', () => {
 });
 
 describe('MovementProvider with health-app workouts', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('never counts a read that lands after Workouts was switched off', async () => {
+    let finish: (list: MovementEntry[]) => void = () => {};
+    const workouts = createMemoryWorkoutsSource();
+    await workouts.connect();
+    const backend = createMemoryBackend();
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <ToastProvider>
+        <SettingsProvider repo={backend.settings}>
+          <WaypointsProvider repo={backend.waypoints}>
+            <MovementProvider repo={backend.movement} workouts={workouts}>
+              {children}
+            </MovementProvider>
+          </WaypointsProvider>
+        </SettingsProvider>
+      </ToastProvider>
+    );
+    const { result } = renderHook(
+      () => ({ movement: useMovement(), settings: useSettings() }),
+      { wrapper },
+    );
+    await waitFor(() => expect(result.current.movement.ready).toBe(true));
+    jest
+      .spyOn(workouts, 'getRange')
+      .mockImplementation(() => new Promise((resolve) => (finish = resolve)));
+    await act(async () =>
+      result.current.settings.updateSettings({
+        trackMovement: true,
+        healthData: { readSteps: true, readWorkouts: true },
+      }),
+    );
+    await act(async () =>
+      result.current.settings.updateSettings({
+        healthData: { readSteps: true, readWorkouts: false },
+      }),
+    );
+    await act(async () =>
+      finish([
+        {
+          id: 'hc-late',
+          day: dayKey(),
+          activity: Activity.Swim,
+          minutes: 40,
+          effort: null,
+          source: MovementSource.HealthConnect,
+          loggedAt: new Date().toISOString(),
+        },
+      ]),
+    );
+    expect(
+      result.current.movement.entries.some((e) => e.id === 'hc-late'),
+    ).toBe(false);
+  });
+
   it('re-reads only the health app on return, checks access even with Workouts off, and keeps manual entries', async () => {
     const listeners: ((state: AppStateStatus) => void)[] = [];
     jest.spyOn(AppState, 'addEventListener').mockImplementation((_, fn) => {

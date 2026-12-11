@@ -26,8 +26,9 @@ export function useConnectHealth() {
         settings.trackMovement &&
         settings.healthData.readWorkouts &&
         movement.workoutsAvailable;
+      // Asked for on their own, so declining steps doesn't skip workouts; only a missing health app does.
       const workoutsAllowed =
-        result !== HealthAccess.Connected ||
+        result === HealthAccess.Unavailable ||
         !wantsWorkouts ||
         (await movement.connectWorkouts());
       toast.show(

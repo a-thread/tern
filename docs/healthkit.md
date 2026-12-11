@@ -33,7 +33,7 @@ Simulator has no step history).
 1. `.env` has `EXPO_PUBLIC_HEALTH=1`.
 2. Build a development client. This needs the Apple Developer Program (see [RELEASING.md](RELEASING.md#iphone)):
    `eas build --profile development --platform ios`, then install it on your iPhone.
-3. In the app: Settings > Health data > _Connect Apple Health_, and switch on Steps and Workouts in the sheet.
+3. In the app: Settings > Health data > _Connect_, and allow Steps in the sheet (and Workouts in the next one, with movement on).
 
 ## What it reads
 
@@ -53,7 +53,7 @@ Health data screen shows what it read over the past week, so a refusal shows up 
 in the past week", with a link to the iPhone's Settings, where the person can turn Steps on under
 Health > Data Access & Devices > Tern. Manual entry keeps working either way.
 
-The sheet is asked for once per type (`HealthKitTypes` in `healthkit.ts`) and each type checks only its
+Each type is asked for in its own sheet (`HealthKitTypes` in `healthkit.ts`), so workouts are never asked for with movement off, and each type checks only its
 own, so adding a type later shows a sheet for that one type without sending anyone back to "needs
 permission" for steps.
 

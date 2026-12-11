@@ -146,8 +146,11 @@ export function MovementProvider({
   );
   const entries = useMemo(
     () =>
-      [...manual, ...read].sort((a, b) => a.loggedAt.localeCompare(b.loggedAt)),
-    [manual, read],
+      // A read still in flight when Workouts was switched off can land late; it never counts.
+      [...manual, ...(readWorkouts ? read : [])].sort((a, b) =>
+        a.loggedAt.localeCompare(b.loggedAt),
+      ),
+    [manual, read, readWorkouts],
   );
   const ready = manualReady && readReady;
 

@@ -17,8 +17,8 @@ export interface HealthKitApi {
   isAvailable(): Promise<boolean>;
   /** True until the permission sheet has been shown for these types. HealthKit never says what was answered. */
   needsAuthorization(types: readonly string[]): Promise<boolean>;
-  /** One sheet for every type Tern reads; it only lists the types not asked about yet. */
-  requestAuthorization(): Promise<void>;
+  /** Shows the permission sheet for these types; it only lists the ones not asked about yet. */
+  requestAuthorization(types: readonly string[]): Promise<void>;
   /** Total steps for each local day from `from` (a local midnight) up to `to`, already de-duplicated across sources. */
   dailySteps(from: Date, to: Date): Promise<{ day: Date; steps: number }[]>;
   /** Workouts that started between `from` and `to`. */
@@ -29,7 +29,6 @@ export interface HealthKitApi {
 export class HealthKitTypes {
   static readonly STEPS = 'HKQuantityTypeIdentifierStepCount';
   static readonly WORKOUTS = 'HKWorkoutTypeIdentifier';
-  static readonly ALL = [HealthKitTypes.STEPS, HealthKitTypes.WORKOUTS];
 }
 // AuthorizationRequestStatus.shouldRequest in the library: the sheet has not been shown yet.
 const SHOULD_REQUEST = 1;
@@ -78,8 +77,8 @@ export function createHealthKitApi(hk: HealthKitModule): HealthKitApi {
     needsAuthorization: async (toRead) =>
       (await hk.getRequestStatusForAuthorization({ toRead })) ===
       SHOULD_REQUEST,
-    requestAuthorization: async () => {
-      await hk.requestAuthorization({ toRead: HealthKitTypes.ALL });
+    requestAuthorization: async (toRead) => {
+      await hk.requestAuthorization({ toRead });
     },
     dailySteps: async (from, to) => {
       const rows = await hk.queryStatisticsCollectionForQuantity(

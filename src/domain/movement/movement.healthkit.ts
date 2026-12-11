@@ -82,7 +82,7 @@ export function workoutToEntry(w: HealthKitWorkout): MovementEntry | null {
   };
 }
 
-/** Read live, never stored. Connecting shows the one sheet for every type Tern reads. */
+/** Read live, never stored. Connecting asks for workouts alone, so they're never asked for with movement off. */
 export function createHealthKitWorkouts(
   health: HealthKitApi | null = loadHealthKit(),
 ): WorkoutsSource | null {
@@ -106,7 +106,7 @@ export function createHealthKitWorkouts(
     connect: async () => {
       if ((await status()) !== HealthAccess.NeedsPermission) return status();
       try {
-        await health.requestAuthorization();
+        await health.requestAuthorization([HealthKitTypes.WORKOUTS]);
       } catch (e) {
         console.warn('Apple Health workout permission request failed', e);
       }

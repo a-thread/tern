@@ -113,14 +113,24 @@ export default function HealthDataScreen() {
     }
   };
 
-  const allowSteps = async () => {
+  // One permission request at a time: a second while a sheet is open can be refused or shown twice.
+  const guarded = (ask: () => Promise<void>) => async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await ask();
+    } finally {
+      setBusy(false);
+    }
+  };
+  const allowSteps = guarded(async () => {
     if ((await activity.connect()) !== HealthAccess.Connected)
       toast.show(t('settings.healthData.allowSteps', { healthApp }));
-  };
-  const allowWorkouts = async () => {
+  });
+  const allowWorkouts = guarded(async () => {
     if (!(await movement.connectWorkouts()))
       toast.show(t('settings.healthData.allowTernToRead2', { healthApp }));
-  };
+  });
 
   // Asks only for the switched-on types still waiting, each on its own, so one refusal can't skip the other.
   const connectWaiting = async () => {
