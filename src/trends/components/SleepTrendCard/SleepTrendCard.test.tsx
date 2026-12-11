@@ -54,13 +54,14 @@ describe('SleepTrendCard', () => {
       logged(addDays(today, -1), 3),
       logged(addDays(today, -2), null),
     ]);
-    ui.getByText(/rated 3\.5 on average$/);
+    ui.getByText('8 h');
+    ui.getByText(/nightly average .* · rated 3\.5$/);
     ui.getByLabelText(/paler for Restless and fuller for Well rested/);
   });
 
   it('leaves the rating out when nothing is rated', async () => {
     const ui = await card([logged(today, null)]);
-    expect(ui.queryByText(/on average/)).toBeNull();
-    ui.getByText(/^Usually asleep by/);
+    expect(ui.queryByText(/· rated/)).toBeNull();
+    ui.getByText(/^nightly average/);
   });
 });

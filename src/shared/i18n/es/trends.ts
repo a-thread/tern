@@ -146,19 +146,12 @@ export const trends: Messages<typeof en> = {
     fiberADay: 'fibra al día · últimos {{days}} días',
   },
   sleep: {
+    nightlyAverage: 'promedio por noche {{range}}',
+    nightlyAverageRated:
+      'promedio por noche {{range}} · calificación {{rating}}',
+    tip: '{{date}} · de {{from}} a {{to}}',
+    tipRated: '{{date}} · de {{from}} a {{to}} · {{word}}',
     title: 'Sueño',
-    none: 'Aún no hay noches en este periodo.',
-    aNight: '{{length}} por noche',
-    usually_one:
-      'Sueles dormirte hacia las {{time}} · {{count}} noche {{range}}',
-    usually_other:
-      'Sueles dormirte hacia las {{time}} · {{count}} noches {{range}}',
-    chart:
-      'Sueño, {{length}} por noche de media, normalmente desde las {{time}}',
-    usuallyRated_one:
-      'Sueles dormirte hacia las {{time}} · {{count}} noche {{range}} · calificación media {{rating}}',
-    usuallyRated_other:
-      'Sueles dormirte hacia las {{time}} · {{count}} noches {{range}} · calificación media {{rating}}',
     keyLabel:
       'Cada barra va de la hora de dormir al despertar, más clara para {{low}} y más llena para {{high}}; las noches solo con borde no tienen calificación.',
     notRated: 'Sin calificar',

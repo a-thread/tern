@@ -25,7 +25,7 @@ describe('sleepBars', () => {
   it('draws each night from bedtime to waking, in minutes after 6 pm', () => {
     expect(fromNoon('2026-12-10', at(9, 23))).toBe(11 * 60);
     expect(fromNoon('2026-12-10', at(10, 7))).toBe(19 * 60);
-    const { bars, count } = sleepBars(
+    const { bars } = sleepBars(
       {
         '2026-12-09': night(9, [23, 0], [7, 0], 480, 4),
         '2026-12-10': { ...night(10, [22, 0], [6, 0]), times: null },
@@ -33,13 +33,12 @@ describe('sleepBars', () => {
       TrendRange.Week,
       '2026-12-10',
     );
-    expect(count).toBe(1);
     expect(bars).toEqual([
       { key: '2026-12-09', bed: 660, wake: 1140, rating: 4 },
     ]);
   });
 
-  it('averages the length and finds the usual bedtime', () => {
+  it('averages the length', () => {
     const a = night(8, [23, 0], [7, 0], 480);
     const b = night(9, [0, 0], [7, 0], 420);
     b.times!.bedAt = at(9, 0); // midnight, on the day itself
@@ -49,7 +48,6 @@ describe('sleepBars', () => {
       '2026-12-10',
     );
     expect(out.averageMinutes).toBe(450);
-    expect(out.usualBed).toBe(690); // halfway between 11 pm and midnight
   });
 
   it('draws half a year as one bar a week', () => {

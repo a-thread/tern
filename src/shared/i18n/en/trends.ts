@@ -142,16 +142,11 @@ export const trends = {
     fiberADay: 'fiber a day · last {{days}} days',
   },
   sleep: {
+    nightlyAverage: 'nightly average {{range}}',
+    nightlyAverageRated: 'nightly average {{range}} · rated {{rating}}',
+    tip: '{{date}} · {{from}} to {{to}}',
+    tipRated: '{{date}} · {{from}} to {{to}} · {{word}}',
     title: 'Sleep',
-    none: 'No nights in this range yet.',
-    aNight: '{{length}} a night',
-    usually_one: 'Usually asleep by {{time}} · {{count}} night {{range}}',
-    usually_other: 'Usually asleep by {{time}} · {{count}} nights {{range}}',
-    chart: 'Sleep, {{length}} a night on average, usually from {{time}}',
-    usuallyRated_one:
-      'Usually asleep by {{time}} · {{count}} night {{range}} · rated {{rating}} on average',
-    usuallyRated_other:
-      'Usually asleep by {{time}} · {{count}} nights {{range}} · rated {{rating}} on average',
     keyLabel:
       'Each bar runs from bedtime to waking, paler for {{low}} and fuller for {{high}}; outlined nights are not rated.',
     notRated: 'Not rated',

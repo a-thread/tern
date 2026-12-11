@@ -63,8 +63,6 @@ export function sleepBars(
   top: number;
   bottom: number;
   averageMinutes: number | null;
-  usualBed: number | null;
-  count: number;
   /** The average rating over the rated nights in range; null when none were rated. */
   averageRating: number | null;
 } {
@@ -119,13 +117,11 @@ export function sleepBars(
       SleepChart.BOTTOM,
       ...bars.map((b) => Math.ceil(b.wake / 60) * 60),
     ),
-    count: timed.length,
     averageMinutes: timed.length
       ? Math.round(
           timed.reduce((sum, n) => sum + n.times.asleepMinutes, 0) /
             timed.length,
         )
       : null,
-    usualBed: timed.length ? median(each.map((b) => b.bed)) : null,
   };
 }
