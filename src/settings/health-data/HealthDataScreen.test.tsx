@@ -263,6 +263,23 @@ describe('Health data screen', () => {
     await findByText('1 night in the past week');
   });
 
+  it('Sync now says so when reading sleep fails', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const sleepReader = createMemorySleepReader([]);
+    await sleepReader.connect();
+    const { getByText, findByText } = await open(
+      source(HealthAccess.Connected),
+      {
+        sleepReader,
+      },
+    );
+    jest.spyOn(sleepReader, 'getRange').mockRejectedValue(new Error('busy'));
+    fireEvent.press(getByText('Sync now'));
+    await findByText("Couldn't sync — please try again.");
+    expect(warn).toHaveBeenCalled();
+  });
+
   describe('workouts', () => {
     const connected = () => source(HealthAccess.Connected);
     beforeEach(() => {

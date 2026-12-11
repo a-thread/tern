@@ -63,6 +63,14 @@ describe('nightsFromSamples', () => {
     expect(nights['2026-12-10'].times?.asleepMinutes).toBe(7 * 60 + 20);
   });
 
+  it('prefers a source that recorded sleep over one that only recorded time in bed', () => {
+    const nights = night([
+      sample(at(9, 22, 30), at(10, 7), SleepStage.InBed, 'phone'),
+      sample(at(9, 23, 10), at(10, 6, 40), SleepStage.Asleep, 'watch'),
+    ]);
+    expect(nights['2026-12-10'].times?.asleepMinutes).toBe(7 * 60 + 30);
+  });
+
   it('counts time in bed when a tracker records nothing else', () => {
     const nights = night([sample(at(9, 22, 30), at(10, 6), SleepStage.InBed)]);
     expect(nights['2026-12-10'].times?.asleepMinutes).toBe(7 * 60 + 30);

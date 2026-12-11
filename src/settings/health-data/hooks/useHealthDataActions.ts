@@ -88,17 +88,19 @@ export function useHealthDataActions(
     };
 
   const syncNow = once(async () => {
-    const [steps, workoutsRead] = await Promise.all([
+    const [steps, workoutsRead, sleepRead] = await Promise.all([
       activity.refresh(),
       workoutsRow === HealthRowState.Off
         ? Promise.resolve(true)
         : movement.syncWorkouts(),
-      sleepRow === HealthRowState.Off ? Promise.resolve() : sleep.reload(),
+      sleepRow === HealthRowState.Off
+        ? Promise.resolve(true)
+        : sleep.syncSleep(),
     ]);
     // Only switched-on types count: a Steps switch left off can't make it say "not connected".
     const stepsOn = stepsRow !== HealthRowState.Off;
     toast.show(
-      (stepsOn && steps === 'failed') || !workoutsRead
+      (stepsOn && steps === 'failed') || !workoutsRead || !sleepRead
         ? t('settings.healthData.couldntSync')
         : (stepsOn && steps !== HealthAccess.Connected) ||
             workoutsRow === HealthRowState.NeedsPermission ||

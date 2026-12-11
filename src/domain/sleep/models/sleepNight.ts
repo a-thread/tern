@@ -95,6 +95,8 @@ type Session = {
   wakeAt: string;
   asleepMinutes: number;
   staged: boolean;
+  /** Recorded sleep itself, not only time in bed. */
+  measured: boolean;
 };
 
 /** Total minutes covered by `samples`, counting overlaps once. */
@@ -136,6 +138,7 @@ function sessionsOf(source: string, samples: SleepSample[]): Session[] {
       wakeAt: ends[ends.length - 1],
       asleepMinutes: coveredMinutes(counted),
       staged: group.some((s) => STAGED.includes(s.stage)),
+      measured: asleep.length > 0,
     };
   });
 }
@@ -143,7 +146,8 @@ function sessionsOf(source: string, samples: SleepSample[]): Session[] {
 /**
  * Each day's night from the health app's samples. The night is the longest sleep that ended on that
  * day, so night shifts work and naps are left out. When several sources recorded it (a ring and a
- * watch), one is used, never added together: the one with stages, else the one with most sleep.
+ * watch), one is used, never added together: the one with stages, else one that recorded sleep
+ * rather than only time in bed, else the one with most sleep.
  */
 export function nightsFromSamples(
   samples: readonly SleepSample[],
@@ -156,7 +160,11 @@ export function nightsFromSamples(
   }
   const best = new Map<string, Session>();
   const better = (a: Session, b: Session) =>
-    a.staged !== b.staged ? a.staged : a.asleepMinutes > b.asleepMinutes;
+    a.staged !== b.staged
+      ? a.staged
+      : a.measured !== b.measured
+        ? a.measured
+        : a.asleepMinutes > b.asleepMinutes;
   for (const [name, list] of bySource) {
     // Each source's own night first (its longest), then the best source.
     const longest = new Map<string, Session>();

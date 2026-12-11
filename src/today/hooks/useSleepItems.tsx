@@ -17,6 +17,7 @@ import type { TodayActions, TodayItem } from './todayItem';
 export function useSleepItems(): TodayItem[] {
   const { day, isToday, editable } = useViewedDay();
   const sleep = useSleep();
+  const waiting = isToday && sleep.waitingForHealth;
   const night = sleep.enabled ? sleep.onDay : undefined;
   const open = editable
     ? ({ navigation }: TodayActions) => navigation.navigate('Sleep', { day })
@@ -45,12 +46,12 @@ export function useSleepItems(): TodayItem[] {
       todo:
         sleep.enabled && editable && !night
           ? {
-              title: sleep.waitingForHealth
+              title: waiting
                 ? t('today.leftToDoList.lastNightsSleep')
                 : isToday
                   ? t('today.leftToDoList.logLastNight')
                   : t('today.leftToDoList.logThatNight'),
-              sub: sleep.waitingForHealth
+              sub: waiting
                 ? t('today.leftToDoList.waitingFor', {
                     healthApp: healthAppName(),
                   })

@@ -41,6 +41,8 @@ type SleepContextValue = {
   access: HealthAccess;
   /** Whether sleep can be read from the health app in this build. */
   available: boolean;
+  /** Re-reads the health app's nights afresh. False if the read failed. */
+  syncSleep: () => Promise<boolean>;
   /** Asks for permission to read sleep, then reloads. Resolves to whether it was granted. */
   connect: () => Promise<boolean>;
   /** Every night of the last 180 days by the day it ended, read and logged merged. */
@@ -252,6 +254,12 @@ export function SleepProvider({
     return ok;
   }, [reader, reloadRead]);
 
+  const syncSleep = useCallback(async () => {
+    forget();
+    await reloadAccess();
+    return (await reloadRead()) !== null;
+  }, [forget, reloadAccess, reloadRead]);
+
   const reload = useCallback(async () => {
     forget();
     return Promise.all([reloadEntries(), reloadAccess(), reloadRead()]);
@@ -261,6 +269,7 @@ export function SleepProvider({
     () => ({
       ready: entriesReady && readReady,
       reload,
+      syncSleep,
       enabled: settings.trackSleep,
       access,
       available: !!reader,
@@ -280,6 +289,7 @@ export function SleepProvider({
       entriesReady,
       readReady,
       reload,
+      syncSleep,
       settings.trackSleep,
       access,
       reader,

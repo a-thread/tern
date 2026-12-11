@@ -3,7 +3,10 @@ import { Platform } from 'react-native';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import { ToastProvider } from '@shared/state/ToastContext';
-import { ViewedDayProvider } from '@shared/state/ViewedDayContext';
+import {
+  ViewedDayProvider,
+  useViewedDay,
+} from '@shared/state/ViewedDayContext';
 import { addDays, dayKey, parseDayKey } from '@shared/utils/date';
 import { SettingsProvider } from '../../domain/settings/SettingsContext';
 import { HealthAccess } from '../../domain/health/models/healthAccess';
@@ -51,7 +54,11 @@ async function items(samples: SleepSample[], readable = true) {
     </ToastProvider>
   );
   const hook = renderHook(
-    () => ({ items: useSleepItems(), sleep: useSleep() }),
+    () => ({
+      items: useSleepItems(),
+      sleep: useSleep(),
+      viewed: useViewedDay(),
+    }),
     {
       wrapper,
     },
@@ -101,5 +108,11 @@ describe('useSleepItems', () => {
   it('asks to log it without a health app', async () => {
     const { result } = await items([], false);
     expect(result.current.items[0].todo?.title).toBe("Log last night's sleep");
+  });
+
+  it('on yesterday, asks to log that night rather than waiting', async () => {
+    const { result } = await items([ringNight(addDays(today, -2))]);
+    await act(async () => result.current.viewed.setDay(addDays(today, -1)));
+    expect(result.current.items[0].todo?.title).toBe("Log that night's sleep");
   });
 });
