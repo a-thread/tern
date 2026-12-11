@@ -124,9 +124,13 @@ export const today = {
     yourCalorieTarget: 'Your calorie target',
     yourTargetCouldBe:
       'Your target could be {{suggestion}} (from {{calorieTarget}})',
-    youveBeenUsingAbout:
-      "You've been using about {{kcal}} a day, from what you logged and your weight trend.",
+    whyYoureSeeingThis:
+      "You're seeing this because Adaptive target is on. From what you logged and your weight trend over the last {{windowDays}} days, you use about {{kcal}} a day.",
+    onlyASuggestion:
+      'Only a suggestion, and never more than 100 a week. Nothing changes unless you tap Use.',
     use: 'Use {{suggestion}}',
+    turnOff: 'Turn off suggestions',
+    turnBackOnIn: 'You can turn them back on in Settings, under Targets.',
   },
   todayHeader: {
     waypoints: '{{shownWaypoints}} waypoints',
