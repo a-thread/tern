@@ -406,8 +406,7 @@ export const settings: Messages<typeof en> = {
     sleepOff: 'Desligado. As noites que você registra à mão continuam contando',
     sleepWeek_one: '{{count}} noite na última semana',
     sleepWeek_other: '{{count}} noites na última semana',
-    noSleepWeek_one: 'Nenhuma na última semana ({{count}} registro lido)',
-    noSleepWeek_other: 'Nenhuma na última semana ({{count}} registros lidos)',
+    noSleepWeek: 'Nenhuma na última semana',
     sleepReadError: 'Não foi possível ler o sono: {{error}}',
     workoutsOff:
       'Desligado. O movimento que você registra à mão continua contando',

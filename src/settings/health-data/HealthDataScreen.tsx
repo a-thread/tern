@@ -193,9 +193,7 @@ export default function HealthDataScreen() {
           ? t('settings.healthData.sleepReadError', { error: sleep.readError })
           : sleepCount > 0
             ? t('settings.healthData.sleepWeek', { count: sleepCount })
-            : t('settings.healthData.noSleepWeek', {
-                count: sleep.readSamples,
-              });
+            : t('settings.healthData.noSleepWeek');
 
   return (
     <View
