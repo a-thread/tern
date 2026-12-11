@@ -48,8 +48,9 @@ and never stored, so nothing is duplicated. Logging movement by hand always work
 ## Sleep
 
 Settings → Health data → Sleep asks for the `SleepSession` read permission (`READ_SLEEP`). Each
-session's stages become samples (`sleep.healthconnect.ts`), and the night for each day is chosen as on
-iPhone (see [healthkit.md](healthkit.md)): the longest sleep that ended that day, from one source.
+session's stages become samples (`sessionToSamples` in `src/domain/sleep/models/sleepSession.ts`),
+and the night for each day is chosen as on iPhone (see [healthkit.md](healthkit.md)): the longest
+sleep that ended that day, from one source.
 Nights are read live and never stored; a night someone logs or rates by hand is stored like the rest of
 the log. The first time nights are found, sleep tracking switches itself on, once.
 
