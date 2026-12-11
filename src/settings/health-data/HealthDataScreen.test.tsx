@@ -263,6 +263,16 @@ describe('Health data screen', () => {
     await findByText('1 night in the past week');
   });
 
+  it('says how many samples were read when no night came out of them', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    const sleepReader = createMemorySleepReader([]);
+    await sleepReader.connect();
+    const { findByText } = await open(source(HealthAccess.Connected), {
+      sleepReader,
+    });
+    await findByText('None in the past week (0 samples read)');
+  });
+
   it('shows why sleep could not be read', async () => {
     jest.replaceProperty(Platform, 'OS', 'android');
     jest.spyOn(console, 'warn').mockImplementation(() => {});

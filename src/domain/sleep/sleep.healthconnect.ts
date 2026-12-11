@@ -8,8 +8,12 @@ import {
   sessionToSamples,
   type SleepSessionRecord,
 } from './models/sleepSession';
-import { sleepWindow } from './models/sleepWindow';
+import { inWindows, sleepWindow } from './models/sleepWindow';
+import type { SleepSample } from './models/sleepSample';
 import type { SleepReader } from './sleepReader';
+
+/** Health Connect can return nothing for a long range, so sleep is read a month at a time. */
+const READ_DAYS = 30;
 
 /** Same switch as steps (EXPO_PUBLIC_HEALTH=1); null otherwise or off Android. */
 export function createHealthConnectSleep(): SleepReader | null {
@@ -23,17 +27,28 @@ export function createHealthConnectSleep(): SleepReader | null {
     getRange: async (from, to) => {
       if ((await status()) !== HealthAccess.Connected) return [];
       const [start, end] = sleepWindow(from, to);
-      const res: { records?: SleepSessionRecord[] } = await hc.readRecords(
-        'SleepSession',
-        {
-          timeRangeFilter: {
-            operator: 'between',
-            startTime: start.toISOString(),
-            endTime: end.toISOString(),
+      const seen = new Set<string>();
+      const out: SleepSample[] = [];
+      for (const [a, b] of inWindows(start, end, READ_DAYS)) {
+        const res: { records?: SleepSessionRecord[] } = await hc.readRecords(
+          'SleepSession',
+          {
+            timeRangeFilter: {
+              operator: 'between',
+              startTime: a.toISOString(),
+              endTime: b.toISOString(),
+            },
           },
-        },
-      );
-      return (res.records ?? []).flatMap(sessionToSamples);
+        );
+        for (const r of res.records ?? []) {
+          // A session across a window boundary comes back from both windows.
+          const key = `${r.startTime}|${r.endTime}|${r.metadata?.dataOrigin}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          out.push(...sessionToSamples(r));
+        }
+      }
+      return out;
     },
   };
 }
