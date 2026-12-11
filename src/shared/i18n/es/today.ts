@@ -42,6 +42,7 @@ export const today: Messages<typeof en> = {
     foldSummary_one: '{{named}}, +{{count}} más',
     foldSummary_other: '{{named}}, +{{count}} más',
     foldLabel: '{{heading}}: {{items}}',
+    showLess: 'Mostrar menos',
   },
   gettingStarted: {
     connect: 'Conecta {{healthAppName}}',

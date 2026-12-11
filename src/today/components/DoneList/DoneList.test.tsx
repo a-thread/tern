@@ -53,6 +53,7 @@ describe('DoneList', () => {
     expect(ui.getByText('Today so far')).toBeTruthy();
     for (const r of rows) expect(ui.getByText(r.done.title)).toBeTruthy();
     expect(ui.getByText('rating tiles')).toBeTruthy();
+    expect(ui.queryByText('Show less')).toBeNull();
   });
 
   it('folds into a summary row past four, keeping inline controls, and opens on tap', () => {
@@ -73,5 +74,12 @@ describe('DoneList', () => {
     expect(ui.getByText('Weighed in')).toBeTruthy();
     expect(ui.getByText('Drank 64 oz')).toBeTruthy();
     expect(ui.getAllByText('rating tiles')).toHaveLength(1);
+
+    fireEvent.press(ui.getByText('Show less'));
+    expect(ui.queryByText('Weighed in')).toBeNull();
+    expect(
+      ui.getByText('Slept 7 h 20 m, took metformin, +3 more'),
+    ).toBeTruthy();
+    expect(ui.getByText('rating tiles')).toBeTruthy();
   });
 });

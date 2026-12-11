@@ -53,6 +53,13 @@ export function DoneList({
               {row.below}
             </View>
           ))}
+          {folds(done.length) ? (
+            <Row
+              key='fold-again'
+              title={t('today.doneList.showLess')}
+              onPress={() => setOpenedOn(null)}
+            />
+          ) : null}
         </Group>
       )}
     </>

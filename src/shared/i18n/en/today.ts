@@ -40,6 +40,7 @@ export const today = {
     foldSummary_one: '{{named}}, +{{count}} more',
     foldSummary_other: '{{named}}, +{{count}} more',
     foldLabel: '{{heading}}: {{items}}',
+    showLess: 'Show less',
   },
   gettingStarted: {
     connect: 'Connect {{healthAppName}}',
