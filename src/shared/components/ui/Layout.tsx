@@ -86,6 +86,8 @@ type RowProps = {
   right?: React.ReactNode;
   chevron?: boolean;
   onPress?: () => void;
+  /** For a pressable row whose text alone doesn't say everything it holds. */
+  accessibilityLabel?: string;
 };
 
 export function Row({
@@ -98,6 +100,7 @@ export function Row({
   right,
   chevron,
   onPress,
+  accessibilityLabel,
 }: RowProps) {
   const { colors } = useTheme();
   const s = useStyles();
@@ -125,6 +128,7 @@ export function Row({
       onPress={onPress}
       android_ripple={{ color: colors.doveTint }}
       accessibilityRole='button'
+      accessibilityLabel={accessibilityLabel}
     >
       {body}
     </Pressable>

@@ -3,7 +3,11 @@ export const shared = {
   /** Inside a sentence: "No lunch today". */
   when: { today: 'today', yesterday: 'yesterday' },
   /** Joining a list: "walk and swim". */
-  list: { and: '{{first}} and {{next}}', or: '{{first}} or {{next}}' },
+  list: {
+    and: '{{first}} and {{next}}',
+    or: '{{first}} or {{next}}',
+    comma: '{{first}}, {{next}}',
+  },
   action: {
     remove: 'Remove',
     undo: 'Undo',

@@ -5,7 +5,11 @@ export const shared: Messages<typeof en> = {
   /** Inside a sentence: "No lunch today". */
   when: { today: 'hoje', yesterday: 'ontem' },
   /** Joining a list: "walk and swim". */
-  list: { and: '{{first}} e {{next}}', or: '{{first}} ou {{next}}' },
+  list: {
+    and: '{{first}} e {{next}}',
+    or: '{{first}} ou {{next}}',
+    comma: '{{first}}, {{next}}',
+  },
   action: {
     remove: 'Remover',
     undo: 'Desfazer',
