@@ -387,6 +387,11 @@ export const settings = {
     steps: 'Steps',
     workouts: 'Workouts',
     stepsOff: 'Off. Steps you log by hand still count',
+    sleep: 'Sleep',
+    sleepOff: 'Off. Nights you log by hand still count',
+    sleepWeek_one: '{{count}} night in the past week',
+    sleepWeek_other: '{{count}} nights in the past week',
+    noSleepWeek: 'None in the past week',
     workoutsOff: 'Off. Movement you log by hand still counts',
     needsPermission: "Tern can't read these yet",
     allowAccess: 'Allow access',
@@ -409,6 +414,8 @@ export const settings = {
     openApp: 'Open {{healthApp}}',
     refusedSteps:
       "{{healthApp}} didn't allow steps. Tap Open {{healthApp}} to turn on Steps for Tern.",
+    refusedSleep:
+      "{{healthApp}} didn't allow sleep. Tap Open {{healthApp}} to turn on Sleep for Tern.",
     refusedWorkouts:
       "{{healthApp}} didn't allow workouts. Tap Open {{healthApp}} to turn on Exercise for Tern.",
     ternOnlyReadsYour:
@@ -463,6 +470,21 @@ export const settings = {
     tracked: '{{medications}} tracked',
     optional: 'Optional',
   },
+  sleepSummary: {
+    off: 'Off',
+    fromHealth: 'From {{healthApp}}',
+    byHand: 'Logged by hand',
+  },
+  sleepSettings: {
+    sleep: 'Sleep',
+    trackSleep: 'Track sleep',
+    fromHealthOrHand:
+      "From {{healthApp}}, or logged by hand. It earns nothing; it's there to look back on.",
+    byHand: "Logged by hand. It earns nothing; it's there to look back on.",
+    healthData: 'Health data',
+    readingFrom: 'Reading sleep from {{healthApp}}',
+    notReadingFrom: 'Not reading sleep from {{healthApp}}',
+  },
   moodSummary: {
     dailyCheckIn: 'Daily check-in',
     off: 'Off',
@@ -491,9 +513,9 @@ export const settings = {
   settingsSummary: {
     on: '{{reminders}} on',
     off: 'Off',
-    stepsAndWorkouts: 'Steps and workouts',
-    steps: 'Steps',
-    workouts: 'Workouts',
+    stepsWord: 'steps',
+    workoutsWord: 'workouts',
+    sleepWord: 'sleep',
     notReadingAnything: 'Not reading anything',
     notConnected: 'Not connected',
     notInstalled: 'Not installed',
@@ -581,6 +603,7 @@ export const settings = {
     weight: 'Weight',
     water: 'Water',
     moodAndStress: 'Mood and stress',
+    sleep: 'Sleep',
     notes: 'Notes',
     medication: 'Medication',
     app: 'App',

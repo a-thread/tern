@@ -141,6 +141,16 @@ export const trends = {
     point: 'rated {{rating}}',
     fiberADay: 'fiber a day · last {{days}} days',
   },
+  sleep: {
+    title: 'Sleep',
+    none: 'No nights in this range yet.',
+    aNight: '{{length}} a night',
+    usually_one: 'Usually asleep by {{time}} · {{count}} night {{range}}',
+    usually_other: 'Usually asleep by {{time}} · {{count}} nights {{range}}',
+    chart: 'Sleep, {{length}} a night on average, usually from {{time}}',
+    darker: 'Each bar runs from bedtime to waking. Darker nights are rated.',
+    logANight: '+ Log a night',
+  },
   notes: {
     title: 'Notes',
     days_one: '{{count}} day',

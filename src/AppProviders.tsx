@@ -32,6 +32,7 @@ import {
   DigestionProvider,
   useDigestion,
 } from './domain/digestion/DigestionContext';
+import { SleepProvider, useSleep } from './domain/sleep/SleepContext';
 import {
   MealCheckInsProvider,
   useMealCheckIns,
@@ -135,6 +136,15 @@ const PROVIDERS: readonly Entry[] = [
     ),
   },
   {
+    name: 'sleep',
+    needs: ['settings'],
+    wrap: (c, b) => (
+      <SleepProvider repo={b.sleep} reader={b.sleepReader}>
+        {c}
+      </SleepProvider>
+    ),
+  },
+  {
     name: 'mealCheckIns',
     needs: ['settings'],
     wrap: (c, b) => (
@@ -210,6 +220,7 @@ function LoadGate({ children }: { children: React.ReactNode }) {
     useWater().ready,
     useMood().ready,
     useDigestion().ready,
+    useSleep().ready,
     useMealCheckIns().ready,
     useMovement().ready,
     useDayNotes().ready,

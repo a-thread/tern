@@ -145,6 +145,20 @@ export const trends: Messages<typeof en> = {
     point: 'valorada {{rating}}',
     fiberADay: 'fibra al día · últimos {{days}} días',
   },
+  sleep: {
+    title: 'Sueño',
+    none: 'Aún no hay noches en este periodo.',
+    aNight: '{{length}} por noche',
+    usually_one:
+      'Sueles dormirte hacia las {{time}} · {{count}} noche {{range}}',
+    usually_other:
+      'Sueles dormirte hacia las {{time}} · {{count}} noches {{range}}',
+    chart:
+      'Sueño, {{length}} por noche de media, normalmente desde las {{time}}',
+    darker:
+      'Cada barra va de la hora de dormir al despertar. Las noches calificadas son más oscuras.',
+    logANight: '+ Registrar una noche',
+  },
   notes: {
     title: 'Notas',
     days_one: '{{count}} día',

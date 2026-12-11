@@ -16,7 +16,7 @@ import {
   MealCheckInMetric,
   mealScoreWord,
 } from '@/domain/meal-check-ins/models/mealCheckIn';
-import { ScoreChoice } from '../components/ScoreChoice/ScoreChoice';
+import { ScoreChoice } from '@shared/components/ScoreChoice/ScoreChoice';
 import { NoteField } from './components/NoteField/NoteField';
 import { mealWord } from '@/domain/food/models/meals';
 import { t } from '@shared/i18n/i18n';

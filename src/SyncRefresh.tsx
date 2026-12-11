@@ -11,6 +11,7 @@ import { useMedication } from './domain/medication/MedicationContext';
 import { useWater } from './domain/water/WaterContext';
 import { useMood } from './domain/mood/MoodContext';
 import { useDigestion } from './domain/digestion/DigestionContext';
+import { useSleep } from './domain/sleep/SleepContext';
 import { useMealCheckIns } from './domain/meal-check-ins/MealCheckInsContext';
 import { useMovement } from './domain/movement/MovementContext';
 import { useDayNotes } from './domain/day-notes/DayNotesContext';
@@ -31,6 +32,7 @@ export function SyncRefresh() {
     water_entries: useWater().reload,
     mood_checkins: useMood().reload,
     digestion_entries: useDigestion().reload,
+    sleep_nights: useSleep().reload,
     meal_checkins: useMealCheckIns().reload,
     movement_entries: useMovement().reload,
     day_notes: useDayNotes().reload,

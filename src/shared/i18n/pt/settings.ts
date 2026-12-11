@@ -402,6 +402,11 @@ export const settings: Messages<typeof en> = {
     steps: 'Passos',
     workouts: 'Treinos',
     stepsOff: 'Desligado. Os passos que você registra à mão continuam contando',
+    sleep: 'Sono',
+    sleepOff: 'Desligado. As noites que você registra à mão continuam contando',
+    sleepWeek_one: '{{count}} noite na última semana',
+    sleepWeek_other: '{{count}} noites na última semana',
+    noSleepWeek: 'Nenhuma na última semana',
     workoutsOff:
       'Desligado. O movimento que você registra à mão continua contando',
     needsPermission: 'O Tern ainda não pode ler estes dados',
@@ -425,6 +430,8 @@ export const settings: Messages<typeof en> = {
     openApp: 'Abrir {{healthApp}}',
     refusedSteps:
       'O app {{healthApp}} não permitiu os passos. Toque em Abrir {{healthApp}} para ativar Passos para o Tern.',
+    refusedSleep:
+      'O app {{healthApp}} não permitiu o sono. Toque em Abrir {{healthApp}} para ativar Sono para o Tern.',
     refusedWorkouts:
       'O app {{healthApp}} não permitiu os treinos. Toque em Abrir {{healthApp}} para ativar Exercício para o Tern.',
     ternOnlyReadsYour:
@@ -479,6 +486,21 @@ export const settings: Messages<typeof en> = {
     tracked: '{{medications}} em acompanhamento',
     optional: 'Opcional',
   },
+  sleepSummary: {
+    off: 'Desligado',
+    fromHealth: 'Do app {{healthApp}}',
+    byHand: 'Registrado à mão',
+  },
+  sleepSettings: {
+    sleep: 'Sono',
+    trackSleep: 'Acompanhar o sono',
+    fromHealthOrHand:
+      'Do app {{healthApp}}, ou registrado à mão. Não vale pontos; está aí para você rever.',
+    byHand: 'Registrado à mão. Não vale pontos; está aí para você rever.',
+    healthData: 'Dados de saúde',
+    readingFrom: 'Lendo o sono do app {{healthApp}}',
+    notReadingFrom: 'Sem ler o sono do app {{healthApp}}',
+  },
   moodSummary: {
     dailyCheckIn: 'Registro de humor diário',
     off: 'Desligado',
@@ -507,9 +529,9 @@ export const settings: Messages<typeof en> = {
   settingsSummary: {
     on: 'Ativos: {{reminders}}',
     off: 'Desligados',
-    stepsAndWorkouts: 'Passos e treinos',
-    steps: 'Passos',
-    workouts: 'Treinos',
+    stepsWord: 'passos',
+    workoutsWord: 'treinos',
+    sleepWord: 'sono',
     notReadingAnything: 'Sem leitura de dados',
     notConnected: 'Não conectado',
     notInstalled: 'Não instalado',
@@ -597,6 +619,7 @@ export const settings: Messages<typeof en> = {
     weight: 'Peso',
     water: 'Água',
     moodAndStress: 'Humor e estresse',
+    sleep: 'Sono',
     notes: 'Notas',
     medication: 'Medicação',
     app: 'App',

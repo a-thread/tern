@@ -3,15 +3,17 @@ import { useState } from 'react';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { HealthAccess } from '@/domain/health/models/healthAccess';
 import { useMovement } from '@/domain/movement/MovementContext';
+import { useSleep } from '@/domain/sleep/SleepContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useToast } from '../state/ToastContext';
 import { healthAppName } from '../utils/healthApp';
 import { t } from '../i18n/i18n';
 
-/** Steps, plus workouts when they count as movement. */
+/** Steps, plus workouts when they count as movement, plus sleep. */
 export function useConnectHealth() {
   const { settings } = useSettings();
   const movement = useMovement();
+  const sleep = useSleep();
   const { connect } = useActivity();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
@@ -31,6 +33,12 @@ export function useConnectHealth() {
         result === HealthAccess.Unavailable ||
         !wantsWorkouts ||
         (await movement.connectWorkouts());
+      if (
+        result !== HealthAccess.Unavailable &&
+        settings.healthData.readSleep &&
+        sleep.available
+      )
+        await sleep.connect();
       toast.show(
         result === HealthAccess.Connected
           ? workoutsAllowed

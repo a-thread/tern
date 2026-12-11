@@ -34,6 +34,7 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { HealthAccess } from '../../domain/health/models/healthAccess';
 import { HealthAppState } from '../../domain/health/models/healthAppState';
 import { useMovement } from '../../domain/movement/MovementContext';
+import { useSleep } from '../../domain/sleep/SleepContext';
 import { isFromHealthApp } from '../../domain/movement/models/movementEntry';
 import {
   healthRowState,
@@ -41,7 +42,7 @@ import {
   HealthRowState,
   HealthSummaryAction,
   weekStepsAverage,
-  weekWorkoutCount,
+  weekDayCount,
 } from './models/healthRows';
 import { HealthTypeRow } from './components/HealthTypeRow/HealthTypeRow';
 import { useHealthDataActions } from './hooks/useHealthDataActions';
@@ -67,7 +68,11 @@ export default function HealthDataScreen() {
     settings.trackMovement && workoutsShown
       ? healthRowState(hd.readWorkouts, movement.workoutsAccess)
       : HealthRowState.Off;
-  const rows = [stepsRow, workoutsRow];
+  const sleep = useSleep();
+  const sleepRow = sleep.available
+    ? healthRowState(hd.readSleep, sleep.access)
+    : HealthRowState.Off;
+  const rows = [stepsRow, workoutsRow, sleepRow];
   const reading = rows.includes(HealthRowState.Reading);
   const action = healthSummaryAction(app, rows);
   const {
@@ -80,7 +85,9 @@ export default function HealthDataScreen() {
     allowWorkouts,
     switchStepsOn,
     switchWorkoutsOn,
-  } = useHealthDataActions(stepsRow, workoutsRow);
+    allowSleep,
+    switchSleepOn,
+  } = useHealthDataActions(stepsRow, workoutsRow, sleepRow);
 
   const stepsAverage = weekStepsAverage(activity.healthStepsByDay, today);
   const stepsToday = activity.healthStepsByDay[today] ?? 0;
@@ -93,7 +100,8 @@ export default function HealthDataScreen() {
         .map((e) => e.day),
     [movement.entries],
   );
-  const workoutCount = weekWorkoutCount(workoutDays, today);
+  const workoutCount = weekDayCount(workoutDays, today);
+  const sleepCount = weekDayCount(Object.keys(sleep.readNights), today);
 
   const patchHealthData = (patch: Partial<typeof hd>) =>
     updateSettings({ healthData: { ...hd, ...patch } });
@@ -175,6 +183,15 @@ export default function HealthDataScreen() {
         : workoutCount > 0
           ? t('settings.healthData.workoutsWeek', { count: workoutCount })
           : t('settings.healthData.noWorkoutsWeek');
+
+  const sleepSub =
+    sleepRow === HealthRowState.Off
+      ? t('settings.healthData.sleepOff')
+      : sleepRow === HealthRowState.NeedsPermission
+        ? t('settings.healthData.needsPermission')
+        : sleepCount > 0
+          ? t('settings.healthData.sleepWeek', { count: sleepCount })
+          : t('settings.healthData.noSleepWeek');
 
   return (
     <View
@@ -264,6 +281,22 @@ export default function HealthDataScreen() {
                             ...askOrOpen(refused.workouts, allowWorkouts),
                           }
                         : undefined
+                  }
+                />
+              ) : null}
+              {sleep.available ? (
+                <HealthTypeRow
+                  title={t('settings.healthData.sleep')}
+                  sub={sleepSub}
+                  on={hd.readSleep}
+                  onToggle={(v) => {
+                    patchHealthData({ readSleep: v });
+                    if (v) switchSleepOn();
+                  }}
+                  action={
+                    sleepRow === HealthRowState.NeedsPermission
+                      ? { ...askOrOpen(refused.sleep, allowSleep) }
+                      : undefined
                   }
                 />
               ) : null}

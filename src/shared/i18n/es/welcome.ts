@@ -114,6 +114,8 @@ export const welcome: Messages<typeof en> = {
     glassesThroughTheDay: 'Vasos a lo largo del día',
     moodAndStress: 'Ánimo y estrés',
     aShortDailyCheck: 'Un breve registro de ánimo diario',
+    sleep: 'Sueño',
+    fromARingOrWatch: 'De un anillo o reloj, o registrado a mano',
     movement: 'Movimiento',
     swimsRidesLiftingAnd:
       'Natación, bici, pesas y clases que los pasos no cuentan',

@@ -5,7 +5,7 @@ import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon, type IconName } from '@shared/components/ui';
 
-/** One question of a check-in: a choice per word (scored from 1), each with its word, one picked at a time. */
+/** One question: a choice per word (scored from 1), each with its word, one picked at a time. Check-ins, sleep. */
 export function ScoreChoice({
   words,
   label,
@@ -14,6 +14,7 @@ export function ScoreChoice({
   color,
   tint,
   icons,
+  compact = false,
 }: {
   /** The word for each score, lowest first. */
   words: readonly string[];
@@ -25,6 +26,8 @@ export function ScoreChoice({
   tint: string;
   /** An icon per score, shown in place of the number (digestion's weather). */
   icons?: readonly IconName[];
+  /** Numbers only, smaller: for a quick rating inside a list row. The words stay for screen readers. */
+  compact?: boolean;
 }) {
   const { colors } = useTheme();
   const s = useStyles();
@@ -41,7 +44,12 @@ export function ScoreChoice({
           <Pressable
             key={n}
             onPress={() => onChange(n)}
-            style={[s.choice, { backgroundColor: on ? color : tint }]}
+            style={[
+              s.choice,
+              compact && s.compact,
+              { backgroundColor: on ? color : tint },
+            ]}
+            hitSlop={compact ? 4 : undefined}
             accessibilityRole='radio'
             accessibilityState={{ selected: on }}
             accessibilityLabel={`${label}: ${word}`}
@@ -59,12 +67,14 @@ export function ScoreChoice({
                 {n}
               </Text>
             )}
-            <Text
-              style={[s.word, on && { color: colors.card }]}
-              numberOfLines={2}
-            >
-              {word}
-            </Text>
+            {compact ? null : (
+              <Text
+                style={[s.word, on && { color: colors.card }]}
+                numberOfLines={2}
+              >
+                {word}
+              </Text>
+            )}
           </Pressable>
         );
       })}
@@ -82,6 +92,7 @@ const useStyles = themedStyles(({ typography }) =>
       paddingVertical: space.sm + 2,
       paddingHorizontal: 2,
     },
+    compact: { paddingVertical: 4 },
     num: { fontFamily: font.displayMedium, fontSize: 20 },
     // The height of a number, so rows with icons line up with rows without.
     icon: { height: 26, justifyContent: 'center' },

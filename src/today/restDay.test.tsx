@@ -25,6 +25,7 @@ import { WaterProvider } from '../domain/water/WaterContext';
 import { MoodProvider } from '../domain/mood/MoodContext';
 import { MovementProvider } from '../domain/movement/MovementContext';
 import { DayNotesProvider } from '../domain/day-notes/DayNotesContext';
+import { SleepProvider } from '../domain/sleep/SleepContext';
 import {
   ActivityProvider,
   useActivity,
@@ -96,7 +97,9 @@ function Providers({
                             restDays={backend.restDays}
                           >
                             <DayNotesProvider repo={backend.dayNotes}>
-                              {children}
+                              <SleepProvider repo={backend.sleep}>
+                                {children}
+                              </SleepProvider>
                             </DayNotesProvider>
                           </ActivityProvider>
                         </MovementProvider>

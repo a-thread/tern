@@ -11,7 +11,7 @@ import { dayWord } from '@shared/utils/date';
 import type { RootStackParamList } from '@/navigation/types';
 import { useDigestion } from '@/domain/digestion/DigestionContext';
 import { DigestionScale } from '@/domain/digestion/models/digestionEntry';
-import { ScoreChoice } from '../components/ScoreChoice/ScoreChoice';
+import { ScoreChoice } from '@shared/components/ScoreChoice/ScoreChoice';
 import { DigestionHero } from './components/DigestionHero/DigestionHero';
 import { DigestionIcons } from '@shared/models/digestionIcons';
 import { t } from '@shared/i18n/i18n';
