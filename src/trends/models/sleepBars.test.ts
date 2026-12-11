@@ -1,6 +1,6 @@
 import { SleepSource, type SleepNight } from '@/domain/sleep/models/sleepNight';
 import { TrendRange } from './trendRange';
-import { afterSixPm, sleepBars } from './sleepBars';
+import { fromNoon, sleepBars } from './sleepBars';
 
 const at = (day: number, h: number, m = 0) =>
   new Date(2026, 11, day, h, m).toISOString();
@@ -23,8 +23,8 @@ const night = (
 
 describe('sleepBars', () => {
   it('draws each night from bedtime to waking, in minutes after 6 pm', () => {
-    expect(afterSixPm('2026-12-10', at(9, 23))).toBe(5 * 60);
-    expect(afterSixPm('2026-12-10', at(10, 7))).toBe(13 * 60);
+    expect(fromNoon('2026-12-10', at(9, 23))).toBe(11 * 60);
+    expect(fromNoon('2026-12-10', at(10, 7))).toBe(19 * 60);
     const { bars, count } = sleepBars(
       {
         '2026-12-09': night(9, [23, 0], [7, 0], 480, 4),
@@ -35,7 +35,7 @@ describe('sleepBars', () => {
     );
     expect(count).toBe(1);
     expect(bars).toEqual([
-      { key: '2026-12-09', bed: 300, wake: 780, rated: true },
+      { key: '2026-12-09', bed: 660, wake: 1140, rated: true },
     ]);
   });
 
@@ -49,7 +49,7 @@ describe('sleepBars', () => {
       '2026-12-10',
     );
     expect(out.averageMinutes).toBe(450);
-    expect(out.usualBed).toBe(330); // halfway between 11 pm and midnight
+    expect(out.usualBed).toBe(690); // halfway between 11 pm and midnight
   });
 
   it('draws half a year as one bar a week', () => {
@@ -65,15 +65,22 @@ describe('sleepBars', () => {
     ).toHaveLength(1);
   });
 
-  it('runs past noon only when a night does, to the hour after the latest wake', () => {
+  it('shows 6 pm to noon, widened to fit the nights in range', () => {
     const usual = night(9, [23, 0], [7, 0]);
-    expect(
-      sleepBars({ [usual.day]: usual }, TrendRange.Week, '2026-12-10').length,
-    ).toBe(18 * 60);
-    const shift = night(10, [8, 0], [15, 30]);
-    shift.times!.bedAt = at(10, 8);
-    expect(
-      sleepBars({ [shift.day]: shift }, TrendRange.Week, '2026-12-10').length,
-    ).toBe(22 * 60);
+    const usualChart = sleepBars(
+      { [usual.day]: usual },
+      TrendRange.Week,
+      '2026-12-10',
+    );
+    expect([usualChart.top, usualChart.bottom]).toEqual([6 * 60, 24 * 60]);
+    const daySleeper = night(10, [13, 0], [21, 0]);
+    daySleeper.times!.bedAt = at(10, 13);
+    const early = night(8, [17, 0], [1, 0]);
+    const chart = sleepBars(
+      { [daySleeper.day]: daySleeper, [early.day]: early },
+      TrendRange.Week,
+      '2026-12-10',
+    );
+    expect([chart.top, chart.bottom]).toEqual([5 * 60, 33 * 60]);
   });
 });

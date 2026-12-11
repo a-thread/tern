@@ -1,33 +1,47 @@
 import {
   clampEnd,
+  clockAt,
   isoAt,
+  lineStartFor,
   offsetOf,
-  toClock,
-  usualOffsets,
+  usualNight,
 } from './sleepTimeline';
 
 const at = (day: number, h: number, m = 0) =>
   new Date(2026, 11, day, h, m).toISOString();
 
 describe('the sleep timeline', () => {
-  it('runs from noon the day before to 6 pm on the day', () => {
-    expect(offsetOf('2026-12-10', at(9, 12))).toBe(0);
-    expect(offsetOf('2026-12-10', at(10, 18))).toBe(30 * 60);
-    expect(toClock(11 * 60)).toBe(23 * 60);
+  it('starts on the hour, six hours before bedtime', () => {
+    expect(lineStartFor(at(9, 23, 40)).toISOString()).toBe(at(9, 17));
   });
 
-  it('places times on the night that ended on the day, both ways', () => {
-    for (const time of [at(9, 23), at(10, 7), at(9, 17), at(10, 15, 30)]) {
-      expect(isoAt('2026-12-10', offsetOf('2026-12-10', time))).toBe(time);
+  it('fits any schedule both ways: usual, evening, night shift, day sleeper', () => {
+    const nights: [string, string][] = [
+      [at(9, 23), at(10, 7)],
+      [at(9, 17), at(10, 1)],
+      [at(10, 8), at(10, 15, 30)],
+      [at(10, 13), at(10, 21)],
+    ];
+    for (const [bed, wake] of nights) {
+      const start = lineStartFor(bed);
+      expect(isoAt(start, offsetOf(start, bed))).toBe(bed);
+      expect(isoAt(start, offsetOf(start, wake))).toBe(wake);
     }
   });
 
-  it('turns usual times into a night, evening shifts and night shifts too', () => {
-    expect(usualOffsets(23 * 60, 7 * 60)).toEqual({ bed: 660, wake: 1140 });
-    expect(usualOffsets(17 * 60, 60)).toEqual({ bed: 300, wake: 780 });
-    expect(usualOffsets(8 * 60, 15 * 60 + 30)).toEqual({
-      bed: 1200,
-      wake: 1650,
+  it('labels an offset with its clock time', () => {
+    const start = lineStartFor(at(9, 23));
+    expect(clockAt(start, offsetOf(start, at(10, 7)))).toBe(7 * 60);
+  });
+
+  it('builds a usual night ending on the day, whatever the hours', () => {
+    expect(usualNight('2026-12-10', 23 * 60, 7 * 60)).toEqual({
+      bedAt: at(9, 23),
+      wakeAt: at(10, 7),
+    });
+    expect(usualNight('2026-12-10', 13 * 60, 21 * 60)).toEqual({
+      bedAt: at(10, 13),
+      wakeAt: at(10, 21),
     });
   });
 
@@ -36,6 +50,6 @@ describe('the sleep timeline', () => {
     expect(clampEnd(890, 900, true)).toBe(870);
     expect(clampEnd(-40, 900, true)).toBe(0);
     expect(clampEnd(310, 300, false)).toBe(330);
-    expect(clampEnd(9000, 300, false)).toBe(30 * 60);
+    expect(clampEnd(9000, 300, false)).toBe(24 * 60);
   });
 });

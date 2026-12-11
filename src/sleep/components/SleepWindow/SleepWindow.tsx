@@ -11,16 +11,19 @@ import { radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { clockTime } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';
-import { clampEnd, SleepTimeline, toClock } from '../../models/sleepTimeline';
+import { clampEnd, clockAt, SleepTimeline } from '../../models/sleepTimeline';
 
 const HANDLE = 28;
 
-/** Bedtime and wake time on one 6 pm to noon line: drag either end. Each end is adjustable for screen readers. */
+/** Bedtime and wake time on one line around the night: drag either end. Each end is adjustable for screen readers. */
 export function SleepWindow({
+  start,
   bed,
   wake,
   onChange,
 }: {
+  /** Where the line starts. */
+  start: Date;
   /** Minutes along the timeline. */
   bed: number;
   wake: number;
@@ -67,8 +70,8 @@ export function SleepWindow({
     { name: 'increment', label: t('sleep.sleepScreen.later') },
     { name: 'decrement', label: t('sleep.sleepScreen.earlier') },
   ];
-  const bedText = clockTime(toClock(bed));
-  const wakeText = clockTime(toClock(wake));
+  const bedText = clockTime(clockAt(start, bed));
+  const wakeText = clockTime(clockAt(start, wake));
 
   return (
     <View>

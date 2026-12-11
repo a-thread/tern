@@ -20,7 +20,12 @@ import {
 import { bedToWake, sleepLength } from '../domain/sleep/models/sleepWords';
 import { SleepHero } from './components/SleepHero/SleepHero';
 import { SleepWindow } from './components/SleepWindow/SleepWindow';
-import { isoAt, offsetOf, usualOffsets } from './models/sleepTimeline';
+import {
+  isoAt,
+  lineStartFor,
+  offsetOf,
+  usualNight,
+} from './models/sleepTimeline';
 import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Sleep'>;
@@ -37,29 +42,35 @@ export default function SleepScreen({ navigation, route }: Props) {
   const read = night?.times && night.source !== SleepSource.Manual;
 
   // Times start from the night itself, else the usual ones, so a typical night is one tap on Save.
-  const [{ bed, wake }, setWindow] = useState(() =>
-    night?.times
-      ? {
-          bed: offsetOf(day, night.times.bedAt),
-          wake: offsetOf(day, night.times.wakeAt),
-        }
-      : usualOffsets(
-          sleep.usual?.bedMinutes ?? SleepLimits.DEFAULT_BED_MINUTES,
-          sleep.usual?.wakeMinutes ?? SleepLimits.DEFAULT_WAKE_MINUTES,
-        ),
-  );
+  const [{ start, bed, wake }, setWindow] = useState(() => {
+    const { bedAt, wakeAt } =
+      night?.times ??
+      usualNight(
+        day,
+        sleep.usual?.bedMinutes ?? SleepLimits.DEFAULT_BED_MINUTES,
+        sleep.usual?.wakeMinutes ?? SleepLimits.DEFAULT_WAKE_MINUTES,
+      );
+    const from = lineStartFor(bedAt);
+    return {
+      start: from,
+      bed: offsetOf(from, bedAt),
+      wake: offsetOf(from, wakeAt),
+    };
+  });
   // A night read from the health app stays read-only until you choose your own times.
   const [ownTimes, setOwnTimes] = useState(!read);
   const [rating, setRating] = useState<number | null>(night?.rating ?? null);
 
   const shown = ownTimes
-    ? manualTimes(isoAt(day, bed), isoAt(day, wake))
+    ? manualTimes(isoAt(start, bed), isoAt(start, wake))
     : (night?.times ?? null);
   const changed = ownTimes || rating !== (night?.rating ?? null);
 
   const save = () => {
     const ok = sleep.saveNight(day, {
-      ...(ownTimes ? { bedAt: isoAt(day, bed), wakeAt: isoAt(day, wake) } : {}),
+      ...(ownTimes
+        ? { bedAt: isoAt(start, bed), wakeAt: isoAt(start, wake) }
+        : {}),
       ...(rating !== null ? { rating } : {}),
     });
     if (ok) navigation.goBack();
@@ -97,9 +108,10 @@ export default function SleepScreen({ navigation, route }: Props) {
       <Group style={s.group}>
         {ownTimes ? (
           <SleepWindow
+            start={start}
             bed={bed}
             wake={wake}
-            onChange={(b, w) => setWindow({ bed: b, wake: w })}
+            onChange={(b, w) => setWindow({ start, bed: b, wake: w })}
           />
         ) : (
           <View>

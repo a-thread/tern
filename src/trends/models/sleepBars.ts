@@ -5,7 +5,7 @@ import {
 } from '../../domain/sleep/models/sleepNight';
 import { TrendRange, TrendRanges } from './trendRange';
 
-/** One bar of the sleep card: from bedtime to waking, in minutes after 6 pm. */
+/** One bar of the sleep card: from bedtime to waking, in minutes after noon the day before. */
 export type SleepBar = {
   key: string;
   bed: number;
@@ -13,18 +13,19 @@ export type SleepBar = {
   rated: boolean;
 };
 
-/** The chart runs from 6 pm to noon, or on to the latest wake time when a night runs later. */
+/** The chart shows 6 pm to noon, widened to the earliest bedtime and latest wake in the range. */
 export class SleepChart {
-  static readonly LENGTH = 18 * 60;
-  static readonly MAX = 24 * 60;
+  static readonly TOP = 6 * 60;
+  static readonly BOTTOM = 24 * 60;
+  static readonly MAX = 36 * 60;
 }
 
-/** Minutes from 6 pm the evening before `day`, the top of the chart. */
-export const afterSixPm = (day: string, iso: string) => {
-  const top = parseDayKey(addDays(day, -1));
-  top.setHours(18);
+/** Minutes from noon the day before `day`, which any night ending on `day` starts after. */
+export const fromNoon = (day: string, iso: string) => {
+  const noon = parseDayKey(addDays(day, -1));
+  noon.setHours(12);
   return Math.min(
-    Math.max(Math.round((Date.parse(iso) - top.getTime()) / 60_000), 0),
+    Math.max(Math.round((Date.parse(iso) - noon.getTime()) / 60_000), 0),
     SleepChart.MAX,
   );
 };
@@ -45,8 +46,9 @@ export function sleepBars(
   today: string,
 ): {
   bars: SleepBar[];
-  /** How far down the chart runs, in minutes after 6 pm. */
-  length: number;
+  /** The chart's top and bottom, in minutes after noon the day before. */
+  top: number;
+  bottom: number;
   averageMinutes: number | null;
   usualBed: number | null;
   count: number;
@@ -55,8 +57,8 @@ export function sleepBars(
   const timed = timedNights(nights, from, today);
   const each = timed.map((n) => ({
     key: n.day,
-    bed: afterSixPm(n.day, n.times.bedAt),
-    wake: afterSixPm(n.day, n.times.wakeAt),
+    bed: fromNoon(n.day, n.times.bedAt),
+    wake: fromNoon(n.day, n.times.wakeAt),
     rated: n.rating !== null,
   }));
   let bars = each;
@@ -73,10 +75,16 @@ export function sleepBars(
       rated: list.some((b) => b.rated),
     }));
   }
-  const latest = Math.max(0, ...bars.map((b) => b.wake));
   return {
     bars,
-    length: Math.max(SleepChart.LENGTH, Math.ceil(latest / 60) * 60),
+    top: Math.min(
+      SleepChart.TOP,
+      ...bars.map((b) => Math.floor(b.bed / 60) * 60),
+    ),
+    bottom: Math.max(
+      SleepChart.BOTTOM,
+      ...bars.map((b) => Math.ceil(b.wake / 60) * 60),
+    ),
     count: timed.length,
     averageMinutes: timed.length
       ? Math.round(
