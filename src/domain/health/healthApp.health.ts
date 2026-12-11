@@ -4,9 +4,9 @@ import { healthEnabled } from './healthEnabled';
 import { loadHealthKit } from './healthkit';
 import {
   createMemoryHealthAppRepository,
-  HealthAppState,
   type HealthAppRepository,
 } from './healthApp.repository';
+import { HealthAppState } from './models/healthAppState';
 
 // Google's documented link: the Play Store page, opening Health Connect's onboarding once installed.
 const HEALTH_CONNECT_STORE =

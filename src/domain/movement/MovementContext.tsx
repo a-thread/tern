@@ -119,13 +119,42 @@ export function MovementProvider({
     [repo, workouts, readWorkouts],
   );
 
-  const { entries, ready, reload, change } = useSyncedList(
-    useCallback(
-      () => load(addDays(today, -(HISTORY_DAYS - 1)), today),
-      [load, today],
-    ),
+  const from = addDays(today, -(HISTORY_DAYS - 1));
+  const {
+    entries: manual,
+    ready: manualReady,
+    reload: reloadManual,
+    change,
+  } = useSyncedList(
+    useCallback(() => repo.load(from, today), [repo, from, today]),
     'Could not load movement',
   );
+
+  // Kept apart from the manual list, so the health app's timed re-reads never overwrite an unsaved entry.
+  const [read, setRead] = useState<MovementEntry[]>([]);
+  const { ready: readReady, reload: reloadRead } = useLoader(
+    useCallback(
+      async () =>
+        readWorkouts && workouts
+          ? workouts.getRange(from, today).catch(() => [])
+          : [],
+      [readWorkouts, workouts, from, today],
+    ),
+    setRead,
+    'Could not read workouts',
+  );
+  const entries = useMemo(
+    () =>
+      [...manual, ...read].sort((a, b) => a.loggedAt.localeCompare(b.loggedAt)),
+    [manual, read],
+  );
+  const ready = manualReady && readReady;
+
+  const forgetWorkouts = useCallback(() => workouts?.forget?.(), [workouts]);
+  const reload = useCallback(async () => {
+    forgetWorkouts();
+    return Promise.all([reloadManual(), reloadRead()]);
+  }, [forgetWorkouts, reloadManual, reloadRead]);
 
   const [workoutsAccess, setWorkoutsAccess] = useState(
     HealthAccess.Unavailable,
@@ -138,11 +167,9 @@ export function MovementProvider({
     setWorkoutsAccess,
     'Could not check workout access',
   );
-  const refreshWorkouts = useCallback(
-    () => Promise.all([reloadAccess(), reload()]),
-    [reloadAccess, reload],
-  );
-  useHealthRefresh(refreshWorkouts, readWorkouts);
+  // Access is checked even with the switch off, so switching it back on sees a permission removed elsewhere.
+  useHealthRefresh(reloadAccess, !!workouts);
+  useHealthRefresh(reloadRead, readWorkouts, forgetWorkouts);
 
   const byDay = useMemo(
     () => (enabled ? minutesByDay(entries) : {}),

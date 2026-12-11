@@ -3,8 +3,9 @@ import { HealthAccess } from '../models/healthAccess';
 import type { HealthReader } from '../healthReader';
 
 /**
- * Days before yesterday are read once a session: they no longer change, and a 6-month read is slow.
- * Yesterday stays live because a ring or watch often syncs the next morning.
+ * Days before yesterday are read once until `forget` (on return to the app, Sync now, pull to
+ * refresh): a 6-month read is slow. Yesterday stays live because a ring or watch often syncs the
+ * next morning.
  */
 export function withPastDayCache<T>(
   reader: HealthReader<Record<string, T>>,
@@ -27,6 +28,7 @@ export function withPastDayCache<T>(
       clear();
       return reader.connect();
     },
+    forget: clear,
     getRange: async (from, to) => {
       const settled = addDays(dayKey(now()), -1);
       let start = from;
@@ -71,6 +73,7 @@ export function withPastDayCacheList<T>(
   return {
     status: cached.status,
     connect: cached.connect,
+    forget: cached.forget,
     getRange: async (from, to) => {
       const byDay = await cached.getRange(from, to);
       return Object.keys(byDay)

@@ -1,5 +1,5 @@
 import { HealthAccess } from '@/domain/health/models/healthAccess';
-import { HealthAppState } from '@/domain/health/healthApp.repository';
+import { HealthAppState } from '@/domain/health/models/healthAppState';
 import {
   healthRowState,
   healthSummaryAction,

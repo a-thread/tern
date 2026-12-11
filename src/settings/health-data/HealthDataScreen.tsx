@@ -13,7 +13,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
-import { useConnectHealth } from '@shared/hooks/useConnectHealth';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { healthAccessPath, healthAppName } from '@shared/utils/healthApp';
 import { formatNumber } from '@shared/i18n/formatNumber';
@@ -26,7 +25,7 @@ import {
   Row,
   Icon,
 } from '@shared/components/ui';
-import { useSettingsNavigation } from '@/navigation/useAppNavigation';
+import { useSettingsNavigation } from '../../navigation/useAppNavigation';
 import { formatLoggedAt } from '../../domain/weight/models/weightEntry';
 import {
   useActivity,
@@ -34,7 +33,7 @@ import {
 } from '../../domain/activity/ActivityContext';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { HealthAccess } from '../../domain/health/models/healthAccess';
-import { HealthAppState } from '../../domain/health/healthApp.repository';
+import { HealthAppState } from '../../domain/health/models/healthAppState';
 import { useMovement } from '../../domain/movement/MovementContext';
 import { isFromHealthApp } from '../../domain/movement/models/movementEntry';
 import {
@@ -60,9 +59,7 @@ export default function HealthDataScreen() {
   const activity = useActivity();
   const lastSynced = useLastSynced();
   const toast = useToast();
-  const connecting = useConnectHealth();
-  const [syncing, setSyncing] = useState(false);
-  const busy = connecting.busy || syncing;
+  const [busy, setBusy] = useState(false);
   const healthApp = healthAppName();
   const app = activity.healthApp;
 
@@ -91,7 +88,7 @@ export default function HealthDataScreen() {
 
   const syncNow = async () => {
     if (busy) return;
-    setSyncing(true);
+    setBusy(true);
     try {
       const [result] = await Promise.all([
         activity.refresh(),
@@ -105,7 +102,7 @@ export default function HealthDataScreen() {
             : t('settings.healthData.notConnectedYet'),
       );
     } finally {
-      setSyncing(false);
+      setBusy(false);
     }
   };
 
@@ -118,6 +115,34 @@ export default function HealthDataScreen() {
       toast.show(t('settings.healthData.allowTernToRead2', { healthApp }));
   };
 
+  // Asks only for the switched-on types still waiting, each on its own, so one refusal can't skip the other.
+  const connectWaiting = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const steps =
+        stepsRow !== HealthRowState.NeedsPermission ||
+        (await activity.connect()) === HealthAccess.Connected;
+      const workouts =
+        workoutsRow !== HealthRowState.NeedsPermission ||
+        (await movement.connectWorkouts());
+      toast.show(
+        !steps
+          ? t('settings.healthData.allowSteps', { healthApp })
+          : !workouts
+            ? t('settings.healthData.allowTernToRead2', { healthApp })
+            : t('shared.useConnectHealth.isConnected', { healthApp }),
+      );
+    } catch (e) {
+      console.warn(`Could not connect ${healthApp}`, e);
+      toast.show(
+        t('shared.useConnectHealth.couldntConnectPleaseTry', { healthApp }),
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const statusLine = !activity.ready
     ? ''
     : app === HealthAppState.NotInstalled
@@ -128,18 +153,20 @@ export default function HealthDataScreen() {
           ? t('settings.healthData.notAvailableOnThis')
           : action === HealthSummaryAction.Connect
             ? t('settings.healthData.notConnected')
-            : lastSynced
-              ? t('settings.healthData.lastSynced', {
-                  loggedAt: formatLoggedAt(lastSynced.toISOString()),
-                })
-              : t('settings.healthData.connected');
+            : !reading
+              ? t('settings.settingsSummary.notReadingAnything')
+              : lastSynced
+                ? t('settings.healthData.lastSynced', {
+                    loggedAt: formatLoggedAt(lastSynced.toISOString()),
+                  })
+                : t('settings.healthData.connected');
 
   const summaryButton =
     action === HealthSummaryAction.Connect
       ? {
           label: t('settings.healthData.connectButton'),
           a11y: t('settings.healthData.connect', { healthApp }),
-          onPress: connecting.requestAccess,
+          onPress: connectWaiting,
         }
       : action === HealthSummaryAction.Install ||
           action === HealthSummaryAction.Update
@@ -255,11 +282,8 @@ export default function HealthDataScreen() {
                   on={settings.trackMovement ? hd.readWorkouts : undefined}
                   onToggle={(v) => {
                     patchHealthData({ readWorkouts: v });
-                    if (
-                      v &&
-                      movement.workoutsAccess === HealthAccess.NeedsPermission
-                    )
-                      allowWorkouts();
+                    // connect() checks access afresh, so a permission removed elsewhere is asked for again.
+                    if (v) allowWorkouts();
                   }}
                   action={
                     !settings.trackMovement

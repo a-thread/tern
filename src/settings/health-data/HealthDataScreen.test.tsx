@@ -14,9 +14,9 @@ import { StepsRepository } from '../../domain/activity/steps.repository';
 import { HealthAccess } from '../../domain/health/models/healthAccess';
 import {
   createMemoryHealthAppRepository,
-  HealthAppState,
   type HealthAppRepository,
 } from '../../domain/health/healthApp.repository';
+import { HealthAppState } from '../../domain/health/models/healthAppState';
 import { SettingsProvider } from '../../domain/settings/SettingsContext';
 import type { WorkoutsSource } from '../../domain/movement/movement.healthconnect';
 import { createMemoryWorkoutsSource } from '../../domain/movement/movement.repository';
@@ -62,17 +62,19 @@ async function open(
     workouts,
     trackMovement = false,
     healthApp,
+    healthData,
   }: {
     workouts?: WorkoutsSource;
     trackMovement?: boolean;
     healthApp?: HealthAppRepository;
+    healthData?: { readSteps: boolean; readWorkouts: boolean };
   } = {},
 ) {
   const backend: Backend = {
     ...createMemoryBackend(),
     steps,
     settings: {
-      load: async () => ({ trackMovement }),
+      load: async () => ({ trackMovement, healthData }),
       save: async () => {},
       hasLoggedAnything: async () => true,
     },
@@ -239,6 +241,48 @@ describe('Health data screen', () => {
       await findByText(
         'Allow Tern to read workouts in Health Connect to count them.',
       );
+    });
+
+    it('Connect asks only for the waiting type, not steps that are switched off', async () => {
+      const steps = source(
+        HealthAccess.NeedsPermission,
+        HealthAccess.Connected,
+      );
+      const connectSteps = jest.spyOn(steps, 'connect');
+      const workouts = createMemoryWorkoutsSource();
+      const { getByLabelText, findByText } = await open(steps, {
+        workouts,
+        trackMovement: true,
+        healthData: { readSteps: false, readWorkouts: true },
+      });
+      fireEvent.press(getByLabelText('Connect Health Connect'));
+      await findByText('Health Connect is connected.');
+      expect(workouts.asked).toBe(1);
+      expect(connectSteps).not.toHaveBeenCalled();
+    });
+
+    it('switching Workouts on asks again, even when access looked fine before', async () => {
+      const workouts = createMemoryWorkoutsSource();
+      await workouts.connect();
+      const connect = jest.spyOn(workouts, 'connect');
+      const { getByLabelText } = await open(connected(), {
+        workouts,
+        trackMovement: true,
+        healthData: { readSteps: true, readWorkouts: false },
+      });
+      await act(async () => {
+        fireEvent.press(getByLabelText('Workouts'));
+      });
+      expect(connect).toHaveBeenCalled();
+    });
+
+    it('says nothing is read when every type is switched off', async () => {
+      const { getByText, queryByText } = await open(connected(), {
+        trackMovement: true,
+        healthData: { readSteps: false, readWorkouts: false },
+      });
+      getByText('Not reading anything');
+      expect(queryByText(/Last synced/)).toBeNull();
     });
 
     it('points to movement settings while movement is off, without asking', async () => {

@@ -1,7 +1,7 @@
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { useAuth } from '@/domain/auth/AuthContext';
-import { HealthAppState } from '@/domain/health/healthApp.repository';
+import { HealthAppState } from '@/domain/health/models/healthAppState';
 import { useWelcomeNavigation } from '@/navigation/useAppNavigation';
 import { nextStep, wizardSteps, WizardStep } from '../models/wizardSteps';
 import { useFinishSetup } from './useFinishSetup';

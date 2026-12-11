@@ -3,7 +3,7 @@ import {
   type AppSettings,
 } from '../../domain/settings/models/appSettings';
 import { HealthAccess } from '../../domain/health/models/healthAccess';
-import { HealthAppState } from '../../domain/health/healthApp.repository';
+import { HealthAppState } from '../../domain/health/models/healthAppState';
 import { Units } from '@shared/utils/units';
 import { Frequency } from '@shared/models/frequency';
 import {

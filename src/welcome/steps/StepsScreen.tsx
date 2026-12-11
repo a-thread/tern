@@ -10,7 +10,7 @@ import { useConnectHealth } from '@shared/hooks/useConnectHealth';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { HealthAccess } from '@/domain/health/models/healthAccess';
-import { HealthAppState } from '@/domain/health/healthApp.repository';
+import { HealthAppState } from '@/domain/health/models/healthAppState';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
 import { t } from '@shared/i18n/i18n';

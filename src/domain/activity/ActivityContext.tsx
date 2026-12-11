@@ -25,10 +25,8 @@ import {
 import { goalFor } from '../settings/models/stepGoalHistory';
 import { StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
-import {
-  HealthAppState,
-  type HealthAppRepository,
-} from '../health/healthApp.repository';
+import { type HealthAppRepository } from '../health/healthApp.repository';
+import { HealthAppState } from '../health/models/healthAppState';
 import type { RestDaysRepository } from './restDays.repository';
 import { sameDays, sameSteps } from './utils/sameData';
 import { addSteps } from './utils/addSteps';
@@ -132,8 +130,9 @@ export function ActivityProvider({
   );
   const persist = usePersist(load);
 
+  const forgetSteps = useCallback(() => stepsRepo.forget?.(), [stepsRepo]);
   // Also catches coming back from the store after installing Health Connect.
-  useHealthRefresh(load);
+  useHealthRefresh(load, true, forgetSteps);
 
   const restSet = useMemo(() => new Set(restList), [restList]);
   // "Read steps" off hides the health app's data without deleting it; steps logged by hand
@@ -227,10 +226,10 @@ export function ActivityProvider({
     [today, restRepo, persist],
   );
 
-  const refresh = useCallback(
-    async () => (await load())?.status ?? 'failed',
-    [load],
-  );
+  const refresh = useCallback(async () => {
+    forgetSteps();
+    return (await load())?.status ?? 'failed';
+  }, [load, forgetSteps]);
 
   const openHealthStore = useCallback(
     async () => healthAppRepo?.openStore(),

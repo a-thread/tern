@@ -1,6 +1,6 @@
 import { addDays } from '@shared/utils/date';
 import { HealthAccess } from '@/domain/health/models/healthAccess';
-import { HealthAppState } from '@/domain/health/healthApp.repository';
+import { HealthAppState } from '@/domain/health/models/healthAppState';
 
 /** A type's row on the Health data screen: its switch and its access, taken together. */
 export enum HealthRowState {

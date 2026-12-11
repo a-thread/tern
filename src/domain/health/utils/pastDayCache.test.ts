@@ -53,6 +53,17 @@ describe('withPastDayCache', () => {
   });
 });
 
+describe('withPastDayCache forget', () => {
+  it('reads past days again after forget, so access allowed later shows up', async () => {
+    const inner = stepsReader();
+    const cached = withPastDayCache(inner, now);
+    await cached.getRange('2026-12-04', '2026-12-10');
+    cached.forget?.();
+    await cached.getRange('2026-12-04', '2026-12-10');
+    expect(inner.reads[1]).toEqual(['2026-12-04', '2026-12-10']);
+  });
+});
+
 describe('withPastDayCacheList', () => {
   it('keeps each day’s items together, oldest day first', async () => {
     const reads: string[] = [];
