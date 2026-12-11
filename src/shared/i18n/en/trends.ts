@@ -155,7 +155,6 @@ export const trends = {
     keyLabel:
       'Each bar runs from bedtime to waking, paler for {{low}} and fuller for {{high}}; outlined nights are not rated.',
     notRated: 'Not rated',
-    logANight: '+ Log a night',
   },
   notes: {
     title: 'Notes',

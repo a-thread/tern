@@ -1,12 +1,11 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { clockTime } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';
-import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { useSleep } from '@/domain/sleep/SleepContext';
 import { sleepLength } from '@/domain/sleep/models/sleepWords';
 import { SleepScale } from '@/domain/sleep/models/sleepScale';
@@ -22,7 +21,6 @@ export function SleepTrendCard({ range }: { range: TrendRange }) {
   const { colors } = useTheme();
   const s = useStyles();
   const today = useDayKey();
-  const navigation = useRootNavigation();
   const { nights } = useSleep();
   const { slots, top, bottom, averageMinutes, usualBed, count, averageRating } =
     sleepBars(nights, range, today);
@@ -131,14 +129,6 @@ export function SleepTrendCard({ range }: { range: TrendRange }) {
           </View>
         </>
       )}
-      <Pressable
-        onPress={() => navigation.navigate('Sleep', { day: today })}
-        hitSlop={8}
-        accessibilityRole='button'
-        style={s.log}
-      >
-        <Text style={s.logText}>{t('trends.sleep.logANight')}</Text>
-      </Pressable>
     </TrendCard>
   );
 }
@@ -176,7 +166,5 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
     unrated: { marginLeft: space.sm },
     legend: typography.caption,
-    log: { alignSelf: 'flex-start', marginTop: space.sm },
-    logText: { ...typography.rowTitle, color: colors.coral },
   }),
 );

@@ -11,10 +11,6 @@ import type { SleepEntry } from '@/domain/sleep/models/sleepEntry';
 import { TrendRange } from '../../models/trendRange';
 import { SleepTrendCard } from './SleepTrendCard';
 
-jest.mock('@/navigation/useAppNavigation', () => ({
-  useRootNavigation: () => ({ navigate: jest.fn() }),
-}));
-
 const today = dayKey();
 const at = (day: string, h: number) => {
   const d = parseDayKey(day);

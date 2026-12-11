@@ -162,7 +162,6 @@ export const trends: Messages<typeof en> = {
     keyLabel:
       'Cada barra va de la hora de dormir al despertar, más clara para {{low}} y más llena para {{high}}; las noches solo con borde no tienen calificación.',
     notRated: 'Sin calificar',
-    logANight: '+ Registrar una noche',
   },
   notes: {
     title: 'Notas',

@@ -162,7 +162,6 @@ export const trends: Messages<typeof en> = {
     keyLabel:
       'Cada barra vai da hora de dormir até acordar, mais clara para {{low}} e mais cheia para {{high}}; noites só com contorno não foram avaliadas.',
     notRated: 'Sem avaliação',
-    logANight: '+ Registrar uma noite',
   },
   notes: {
     title: 'Notas',
