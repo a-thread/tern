@@ -29,13 +29,21 @@ one counts as not available.
 
 ## What's already configured
 
-The package, its config plugin, the `READ_STEPS`, `READ_EXERCISE` and `READ_SLEEP` permissions and the Android build
+The package, its config plugin, the `READ_STEPS`, `READ_EXERCISE`, `READ_SLEEP` and `READ_HEALTH_DATA_HISTORY` permissions and the Android build
 settings (minSdk 26) are set up in `package.json` and `app.json`. The config plugin adds
 both the rationale intent and the Android 14 permission-usage alias, which Health Connect
 requires.
 
 `react-native-health-connect` 4.x needs compileSdk 35+, which Expo SDK 54 provides. The
 app targets API 36, as Google Play requires.
+
+## History
+
+Health Connect only returns data from the 30 days before an app was first allowed, unless the app also
+holds `READ_HEALTH_DATA_HISTORY`. Tern asks for it on the same sheet as each type
+(`askToRead` in `src/domain/health/healthConnect.ts`), so Trends can reach back 180 days. Someone who
+allowed a type before this was added gets the ask by switching that type off and on, or from Health
+Connect's own settings. The library can't report whether it was granted, so Tern doesn't check.
 
 ## Workouts
 

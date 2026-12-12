@@ -34,6 +34,18 @@ describe('Health Connect access', () => {
     expect(hc.requestPermission).toHaveBeenCalledTimes(1);
     expect(hc.requestPermission).toHaveBeenCalledWith([
       { accessType: 'read', recordType: 'SleepSession' },
+      { accessType: 'read', recordType: 'ReadHealthDataHistory' },
+    ]);
+  });
+
+  it('asks for the type alone when this Health Connect refuses the history permission', async () => {
+    const hc = fake();
+    hc.requestPermission.mockImplementationOnce(async () => {
+      throw new Error('unknown permission');
+    });
+    expect(await askToRead(hc, 'SleepSession')).toBe(HealthAccess.Connected);
+    expect(hc.requestPermission).toHaveBeenLastCalledWith([
+      { accessType: 'read', recordType: 'SleepSession' },
     ]);
   });
 
