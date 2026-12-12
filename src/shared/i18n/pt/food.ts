@@ -19,7 +19,9 @@ export const food: Messages<typeof en> = {
   digestion: {
     digestion: 'Digestão',
     ratedAt: '{{time}} · {{rating}} de 5',
-    logOne: 'Registrar uma',
+    logAnother: 'Registrar outra',
+    howDidItGo: 'Como foi?',
+    stormyToSunny: 'De tempestade a sol, registre cada uma',
   },
   mealCheckInRow: {
     howItWent: 'Como foi',

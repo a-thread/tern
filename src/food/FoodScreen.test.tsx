@@ -248,14 +248,14 @@ describe('FoodScreen', () => {
     expect(ui.getByText('Digestion')).toBeTruthy();
     expect(ui.getByText('Good')).toBeTruthy();
     expect(ui.getByText('7:30 am · 4 of 5')).toBeTruthy();
-    expect(ui.getByText('Log one')).toBeTruthy();
+    expect(ui.getByText('Log another')).toBeTruthy();
   });
 
   it('shows an earlier day’s digestion read-only', async () => {
     const ui = await open({ trackDigestion: true });
     await ui.view(addDays(today, -3));
     await waitFor(() => expect(ui.getByText('Hard going')).toBeTruthy());
-    expect(ui.queryByText('Log one')).toBeNull();
+    expect(ui.queryByText('Log another')).toBeNull();
   });
 
   it('measures the fiber eaten against the daily minimum, like protein', async () => {

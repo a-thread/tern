@@ -46,7 +46,6 @@ export default function DigestionCheckInScreen({ navigation, route }: Props) {
       heading={t('checkIn.digestion.howDidItGo')}
       subheading={dayWord(day, today)}
     >
-      <Text style={s.explain}>{t('checkIn.digestion.whatThisIs')}</Text>
       <DigestionHero rating={rating} />
       <ScoreChoice
         words={DigestionScale.WORDS}
@@ -77,13 +76,6 @@ export default function DigestionCheckInScreen({ navigation, route }: Props) {
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    head: { paddingVertical: space.md },
-    explain: {
-      ...typography.meta,
-      color: colors.ink,
-      lineHeight: 18,
-      marginBottom: space.md,
-    },
     hint: {
       ...typography.caption,
       textAlign: 'center',

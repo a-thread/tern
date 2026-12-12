@@ -12,6 +12,7 @@ import {
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { digestionIcon } from '@shared/models/digestionIcons';
 import { t } from '@shared/i18n/i18n';
+import { AddRow } from '../AddRow/AddRow';
 
 /** The viewed day's digestion under the meals, while it's tracked. Read-only days show only what was logged. */
 export function DigestionSection() {
@@ -51,13 +52,28 @@ export function DigestionSection() {
             }
           />
         ))}
-        {editable ? (
-          <Row
-            title={t('food.digestion.logOne')}
-            icon={<Icon name='plus' size={15} color={colors.coral} />}
+        {!editable ? null : onDay.length ? (
+          <AddRow
+            label={t('food.digestion.logAnother')}
             onPress={() => navigation.navigate('DigestionCheckIn')}
           />
-        ) : null}
+        ) : (
+          <Row
+            title={t('food.digestion.howDidItGo')}
+            sub={t('food.digestion.stormyToSunny')}
+            icon={
+              <IconBadge bg={colors.glacierTint}>
+                <Icon
+                  name='weather-partly-cloudy'
+                  size={16}
+                  color={colors.glacierDeep}
+                />
+              </IconBadge>
+            }
+            chevron
+            onPress={() => navigation.navigate('DigestionCheckIn')}
+          />
+        )}
       </Group>
     </>
   );

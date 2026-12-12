@@ -18,7 +18,9 @@ export const food = {
     digestion: 'Digestion',
     /** Under each one: "7:02 am · 4 of 5". */
     ratedAt: '{{time}} · {{rating}} of 5',
-    logOne: 'Log one',
+    logAnother: 'Log another',
+    howDidItGo: 'How did it go?',
+    stormyToSunny: 'Stormy to sunny, log each one',
   },
   mealCheckInRow: {
     howItWent: 'How it went',
