@@ -48,11 +48,7 @@ const READ_HISTORY = {
   recordType: 'ReadHealthDataHistory',
 };
 
-/**
- * Asks to read `recordType` if it hasn't been allowed yet, then says where that left it. The
- * history permission rides along on the same sheet; an older Health Connect that doesn't know it
- * refuses the whole request, so the type is asked for alone then.
- */
+/** Ask for read access and history, falling back to the record type for older SDKs. */
 export async function askToRead(
   hc: HealthConnect,
   recordType: string,
