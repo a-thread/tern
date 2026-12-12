@@ -38,6 +38,7 @@ import { useWater } from '../domain/water/WaterContext';
 import { useMealCheckIns } from '../domain/meal-check-ins/MealCheckInsContext';
 import { useDigestion } from '../domain/digestion/DigestionContext';
 import { MealCheckInRow } from './components/MealCheckInRow/MealCheckInRow';
+import { AddRow } from './components/AddRow/AddRow';
 import { DigestionSection } from './components/DigestionSection/DigestionSection';
 import { TierDot } from '@shared/components/TierDot';
 import { IntakeBars } from '@shared/components/IntakeBars/IntakeBars';
@@ -265,6 +266,7 @@ export default function FoodScreen() {
                       ? [
                           <AddRow
                             key='add'
+                            label={t('food.food.addFood')}
                             onPress={() =>
                               navigation.navigate('LogFood', { meal: key })
                             }
@@ -425,23 +427,6 @@ function FoodRow({
         </Text>
       ) : null}
       {onPress ? <Chevron /> : null}
-    </Pressable>
-  );
-}
-
-function AddRow({ onPress }: { onPress: () => void }) {
-  const { colors } = useTheme();
-  const s = useStyles();
-  return (
-    <Pressable
-      style={s.foodRow}
-      android_ripple={{ color: colors.coralTint }}
-      onPress={onPress}
-    >
-      <Icon name='plus' size={15} color={colors.coral} />
-      <Text style={[s.foodName, { color: colors.coral }]}>
-        {t('food.food.addFood')}
-      </Text>
     </Pressable>
   );
 }

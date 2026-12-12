@@ -135,11 +135,11 @@ export const trends = {
   digestion: {
     title: 'Digestion',
     none: 'Nothing logged in this range yet.',
-    figure: '{{rating}} · {{word}}',
-    average_one: '{{count}} logged {{range}} · average out of 5',
-    average_other: '{{count}} logged {{range}} · average out of 5',
+    average_one: '{{rating}} of 5 average {{range}} · {{count}} logged',
+    average_other: '{{rating}} of 5 average {{range}} · {{count}} logged',
+    nothing: 'nothing logged',
     point: 'rated {{rating}}',
-    fiberADay: 'fiber a day · last {{days}} days',
+    fiberADay: '{{fiber}} of fiber a day over the last {{days}} days.',
   },
   sleep: {
     mood: 'Across {{nights}} nights with a check-in, your mood averaged {{short}} after sleeping under 6 h and {{longer}} after longer nights.',

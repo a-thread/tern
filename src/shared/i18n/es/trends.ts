@@ -139,11 +139,12 @@ export const trends: Messages<typeof en> = {
   digestion: {
     title: 'Digestión',
     none: 'Aún no hay registros en este rango.',
-    figure: '{{rating}} · {{word}}',
-    average_one: '{{count}} registro {{range}} · promedio de 5',
-    average_other: '{{count}} registros {{range}} · promedio de 5',
+    average_one: 'promedio de {{rating}} de 5 {{range}} · {{count}} registro',
+    average_other:
+      'promedio de {{rating}} de 5 {{range}} · {{count}} registros',
+    nothing: 'sin registros',
     point: 'valorada {{rating}}',
-    fiberADay: 'fibra al día · últimos {{days}} días',
+    fiberADay: '{{fiber}} de fibra al día en los últimos {{days}} días.',
   },
   sleep: {
     mood: 'En {{nights}} noches con registro de ánimo, tu ánimo promedió {{short}} tras dormir menos de 6 h y {{longer}} tras noches más largas.',

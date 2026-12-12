@@ -33,11 +33,9 @@ export const checkIn: Messages<typeof en> = {
   digestion: {
     title: 'Digestão',
     howDidItGo: 'Como foi?',
-    whatThisIs: 'Sua última evacuação, de tempestade a sol. Registre cada uma.',
     pickOne: 'Toque em como foi',
     rating: 'Como foi',
-    onlyForYou:
-      'Só você vê isto. Nada é pontuado nem premiado: está aqui para rever junto com o que você comeu.',
+    onlyForYou: 'Sua última evacuação. Só você vê isto.',
     remove: 'Remover este registro',
   },
   mealCheckIn: {
