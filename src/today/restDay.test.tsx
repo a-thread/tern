@@ -367,9 +367,7 @@ describe('useRestDay', () => {
       sleepDecided: true,
     });
     const ui = await open(backend);
-    fireEvent.press(
-      await ui.findByText(/^Short night\. Take today as a rest day\?/),
-    );
+    fireEvent.press(await ui.findByText(/^Short night\. Take a rest day\?/));
     await waitFor(() => expect(activity.todayIsRest).toBe(true));
   });
 });

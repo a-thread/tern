@@ -159,8 +159,7 @@ export const today: Messages<typeof en> = {
       '{{steps}}, {{minutes}} de {{movementGoalMinutes}} minutos de movimento',
   },
   weekStrip: {
-    shortNight:
-      'Noite curta. Tirar hoje como dia de descanso? · restam {{restLeft}} nesta semana',
+    shortNight: 'Noite curta. Tirar um dia de descanso? · restam {{restLeft}}',
     undoYesterdaysRestDay: 'Desfazer o dia de descanso de ontem?',
     youReachedYourGoal:
       'Você atingiu a meta mesmo assim, então o dia continua valendo, e o dia de descanso usado fica livre de novo.',

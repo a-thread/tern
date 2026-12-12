@@ -155,8 +155,7 @@ export const today = {
       '{{steps}}, {{minutes}} of {{movementGoalMinutes}} minutes moved',
   },
   weekStrip: {
-    shortNight:
-      'Short night. Take today as a rest day? · {{restLeft}} left this week',
+    shortNight: 'Short night. Take a rest day? · {{restLeft}} left',
     undoYesterdaysRestDay: "Undo yesterday's rest day?",
     youReachedYourGoal:
       'You reached your goal anyway, so the day still counts, and the rest day it used is free again.',
