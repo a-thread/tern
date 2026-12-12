@@ -142,6 +142,7 @@ export const trends = {
     fiberADay: 'fiber a day · last {{days}} days',
   },
   sleep: {
+    mood: 'Across {{nights}} nights with a check-in, your mood averaged {{short}} after sleeping under 6 h and {{longer}} after longer nights.',
     nightlyAverage: 'nightly average {{range}}',
     nightlyAverageRated: 'nightly average {{range}} · rated {{rating}}',
     tip: '{{date}} · {{from}} to {{to}}',

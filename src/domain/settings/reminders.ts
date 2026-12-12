@@ -88,11 +88,40 @@ function rotated(
   });
 }
 
-/** Sync reminders, skipping today for goals already met. Resumes at the next sync. */
-export async function syncReminders(
+type SyncArgs = Parameters<typeof replaceReminders>;
+
+let running: Promise<unknown> = Promise.resolve();
+let waiting: { args: SyncArgs; result: Promise<SyncResult> } | null = null;
+
+/**
+ * Sync reminders, skipping today for goals already met. Resumes at the next sync.
+ * One at a time, as overlapping syncs could leave behind a reminder the newer one dropped. While
+ * one runs, only the newest change waits.
+ */
+export function syncReminders(
   config: ReminderConfig,
   extras?: PlanExtras,
   done: DoneToday = NOTHING_DONE,
+): Promise<SyncResult> {
+  const args: SyncArgs = [config, extras, done];
+  if (waiting) {
+    waiting.args = args;
+    return waiting.result;
+  }
+  const result = running.then(() => {
+    const newest = waiting?.args ?? args;
+    waiting = null;
+    return replaceReminders(...newest);
+  });
+  waiting = { args, result };
+  running = result.catch(() => {});
+  return result;
+}
+
+async function replaceReminders(
+  config: ReminderConfig,
+  extras: PlanExtras | undefined,
+  done: DoneToday,
 ): Promise<SyncResult> {
   const plan = planReminders(config, extras);
 
@@ -184,10 +213,21 @@ export async function syncReminders(
   return SyncResult.Ok;
 }
 
-/** With `mayAsk`, asks for notification permission if needed. */
-export async function syncStreakAlerts(
+let lastStreakSync: Promise<unknown> = Promise.resolve();
+
+/** With `mayAsk`, asks for notification permission if needed. One at a time, like reminders. */
+export function syncStreakAlerts(
   input: StreakAlertInput,
   mayAsk = false,
+): Promise<void> {
+  const sync = lastStreakSync.then(() => replaceStreakAlerts(input, mayAsk));
+  lastStreakSync = sync.catch(() => {});
+  return sync;
+}
+
+async function replaceStreakAlerts(
+  input: StreakAlertInput,
+  mayAsk: boolean,
 ): Promise<void> {
   await cancelScheduled(true);
   const plan = planStreakAlerts(input);

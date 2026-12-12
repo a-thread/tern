@@ -146,6 +146,7 @@ export const trends: Messages<typeof en> = {
     fiberADay: 'fibra al día · últimos {{days}} días',
   },
   sleep: {
+    mood: 'En {{nights}} noches con registro de ánimo, tu ánimo promedió {{short}} tras dormir menos de 6 h y {{longer}} tras noches más largas.',
     nightlyAverage: 'promedio por noche {{range}}',
     nightlyAverageRated:
       'promedio por noche {{range}} · calificación {{rating}}',
