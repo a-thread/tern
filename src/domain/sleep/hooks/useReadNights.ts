@@ -79,7 +79,6 @@ export function useReadNights(
     nights,
     readSleep,
     readError,
-    readSamples: samples.length,
     connect,
     sync,
   };
