@@ -564,6 +564,8 @@ export const settings: Messages<typeof en> = {
       'Com as notas desligadas, elas somem de Hoje e Tendências. As que você escreveu ficam guardadas e voltam se você ligar de novo.',
   },
   remindersSettings: {
+    quietWhileAsleep:
+      'Os lembretes de refeições e água ficam em silêncio enquanto você costuma dormir, das {{from}} às {{to}}. Os de medicação sempre chegam.',
     meals: 'Refeições',
     isntTracked: '{{what}}: registro desligado',
     turnItOnTo: 'Ligue para configurar este lembrete',

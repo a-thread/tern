@@ -28,11 +28,12 @@ export function useReadNights(
     'Could not check sleep access',
   );
 
-  const [samples, setSamples] = useState<SleepSample[]>([]);
+  /** Undefined until a read that's wanted has come back. */
+  const [samples, setSamples] = useState<SleepSample[]>();
   const [readError, setReadError] = useState<string | null>(null);
   const { ready, reload: reloadRead } = useLoader(
     useCallback(async () => {
-      if (!readSleep || !reader) return [];
+      if (!readSleep || !reader) return undefined;
       try {
         const read = await reader.getRange(from, today);
         setReadError(null);
@@ -54,7 +55,7 @@ export function useReadNights(
   const source =
     Platform.OS === 'ios' ? SleepSource.HealthKit : SleepSource.HealthConnect;
   const nights = useMemo<Record<string, SleepNight>>(
-    () => (readSleep ? nightsFromSamples(samples, source) : {}),
+    () => (readSleep ? nightsFromSamples(samples ?? [], source) : {}),
     [readSleep, samples, source],
   );
 
@@ -75,6 +76,9 @@ export function useReadNights(
 
   return {
     ready,
+    /** `ready` can come before the setting to read has loaded; this waits for a read that's wanted. */
+    settled:
+      ready && (!readSleep || samples !== undefined || readError !== null),
     access,
     nights,
     readSleep,

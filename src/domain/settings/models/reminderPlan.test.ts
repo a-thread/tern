@@ -109,6 +109,45 @@ describe('planReminders', () => {
   });
 });
 
+describe('quiet while asleep', () => {
+  const c: ReminderConfig = {
+    ...config({ meals: true, weighIn: true }),
+    water: { on: true, start: 9 * 60, end: 21 * 60, everyHours: 4 },
+  };
+  const medications = [
+    {
+      id: 'a',
+      name: 'Iron',
+      remind: true,
+      at: 12 * 60,
+      frequency: Frequency.Daily,
+      weekday: 1,
+    },
+  ];
+
+  it('leaves out meals and water due while someone is usually asleep, never medication', () => {
+    const plan = planReminders(c, {
+      trackWater: true,
+      medications,
+      quietHours: { from: 8 * 60, to: 15 * 60 },
+    });
+    expect(plan.map((r) => [r.key, r.hour])).toEqual([
+      [ReminderKey.Meals, 19],
+      [ReminderKey.WeighIn, 8],
+      [ReminderKey.Water, 17],
+      [ReminderKey.Water, 21],
+      ['medication', 12],
+    ]);
+  });
+
+  it('changes nothing for reminders due while awake', () => {
+    const extras = { trackWater: true, medications };
+    expect(
+      planReminders(c, { ...extras, quietHours: { from: 1380, to: 420 } }),
+    ).toEqual(planReminders(c, extras));
+  });
+});
+
 describe('weigh-in frequency', () => {
   it('is weekly by default, on the chosen weekday', () => {
     const [r] = planReminders(config({ weighIn: true }));

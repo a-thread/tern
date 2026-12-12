@@ -194,3 +194,62 @@ describe('syncStreakAlerts without notification permission', () => {
     expect(schedule).not.toHaveBeenCalled();
   });
 });
+
+describe('overlapping syncs', () => {
+  const all = jest.mocked(Notifications.getAllScheduledNotificationsAsync);
+  const cancel = jest.mocked(Notifications.cancelScheduledNotificationAsync);
+  /** What the phone holds. */
+  const set = new Set<string>();
+
+  beforeEach(() => {
+    set.clear();
+    schedule.mockClear();
+    all.mockImplementation(async () =>
+      [...set].map(
+        (identifier) => ({ identifier }) as Notifications.NotificationRequest,
+      ),
+    );
+    cancel.mockImplementation(async (id) => void set.delete(id));
+    schedule.mockImplementation(async (r) => void set.add(r.identifier));
+  });
+  afterEach(() => {
+    all.mockImplementation(async () => []);
+    cancel.mockReset();
+    schedule.mockReset();
+  });
+
+  it('run one at a time, so a dropped reminder never outlives the newer sync', async () => {
+    const water: ReminderConfig = {
+      ...config,
+      water: { on: true, start: 20 * 60, end: 23 * 60, everyHours: 1 },
+    };
+    const quietHours = { from: 22 * 60, to: 6 * 60 };
+    const first = syncReminders(water, { trackWater: true });
+    while (!set.size) await Promise.resolve(); // it has started scheduling
+    await Promise.all([
+      first,
+      syncReminders(config, { trackMood: true }),
+      syncReminders(water, { trackWater: true, quietHours }),
+    ]);
+    expect(set.size).toBe(2);
+    // The one in the middle was out of date before it could start.
+    expect(ids()).not.toContain('tern-mood');
+  });
+
+  it('do the same for streak alerts, so none is left once the goal is met', async () => {
+    const open = {
+      on: true,
+      streak: 3,
+      freezes: 1,
+      todayOpen: true,
+      now: new Date(2026, 9, 27, 9, 0),
+    };
+    await syncStreakAlerts(open, true);
+    expect(set.size).toBeGreaterThan(0);
+    await Promise.all([
+      syncStreakAlerts(open, true),
+      syncStreakAlerts({ ...open, on: false }, true),
+    ]);
+    expect(set.size).toBe(0);
+  });
+});

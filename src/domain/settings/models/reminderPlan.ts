@@ -9,6 +9,7 @@ import {
 } from './mealMessages';
 import { t } from '@shared/i18n/i18n';
 import { clockTime } from '@shared/utils/date';
+import { inQuietHours, type QuietHours } from './quietHours';
 
 /** Reminder schedule; times are minutes since midnight, weekdays 1–7 (Sunday–Saturday). */
 export type ReminderConfig = {
@@ -24,6 +25,15 @@ export type ReminderConfig = {
   /** Streak status notifications. */
   streak: { on: boolean };
 };
+
+export enum ReminderKey {
+  Meals = 'meals',
+  Eat = 'eat',
+  WeighIn = 'weighIn',
+  Water = 'water',
+  Mood = 'mood',
+  Streak = 'streak',
+}
 
 /** Defaults and limits for reminders. */
 export class Reminders {
@@ -64,16 +74,14 @@ export class Reminders {
     Reminders.MOOD_ID,
   ];
 
-  static readonly STEP_MINUTES = 15;
-}
+  /** Left out while someone is usually asleep; the rest always come. */
+  static readonly QUIET_WHILE_ASLEEP: readonly PlannedReminder['key'][] = [
+    ReminderKey.Meals,
+    ReminderKey.Eat,
+    ReminderKey.Water,
+  ];
 
-export enum ReminderKey {
-  Meals = 'meals',
-  Eat = 'eat',
-  WeighIn = 'weighIn',
-  Water = 'water',
-  Mood = 'mood',
-  Streak = 'streak',
+  static readonly STEP_MINUTES = 15;
 }
 
 export type PlannedReminder = {
@@ -197,6 +205,8 @@ export type PlanExtras = {
   trackWeight?: boolean;
   /** Enable meal reminders only when tracking food. */
   trackFood?: boolean;
+  /** When someone is usually asleep: meal and water reminders due then are left out. */
+  quietHours?: QuietHours | null;
 };
 
 /** Every reminder switched off, keeping the times chosen for each. */
@@ -268,6 +278,7 @@ export function planReminders(
     trackMood = false,
     trackWeight = true,
     trackFood = true,
+    quietHours = null,
   }: PlanExtras = {},
 ): PlannedReminder[] {
   const plan: PlannedReminder[] = [];
@@ -357,7 +368,13 @@ export function planReminders(
       ...at(m.at),
     });
   }
-  return plan;
+  return quietHours
+    ? plan.filter(
+        (r) =>
+          !Reminders.QUIET_WHILE_ASLEEP.includes(r.key) ||
+          !inQuietHours(r.hour * 60 + r.minute, quietHours),
+      )
+    : plan;
 }
 
 /** Shift a time by `deltaMinutes`, wrapping at midnight. */

@@ -18,6 +18,7 @@ import { addDays, dayKey } from '@shared/utils/date';
 import { FoodProvider } from '../domain/food/FoodContext';
 import { createMemoryFoodRepository } from '../domain/food/food.repository';
 import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
+import type { AppSettings } from '../domain/settings/models/appSettings';
 import { SettingsProvider } from '../domain/settings/SettingsContext';
 import { WeightProvider } from '../domain/weight/WeightContext';
 import { MedicationProvider } from '../domain/medication/MedicationContext';
@@ -344,5 +345,31 @@ describe('useRestDay', () => {
     act(() => r.result.current.viewed.setDay(addDays(dayKey(), -1)));
     expect(r.result.current.rest.entrance).toBe(false);
     expect(r.result.current.rest.leaving).toBe(false);
+  });
+
+  it('names a short night on the rest-day link, and takes the day as usual', async () => {
+    const backend = quietBackend();
+    const asleep = (hours: number) => {
+      const wake = new Date();
+      wake.setHours(7, 0, 0, 0);
+      return {
+        day: dayKey(),
+        bedAt: new Date(wake.getTime() - hours * 3_600_000).toISOString(),
+        wakeAt: wake.toISOString(),
+        rating: null,
+        updatedAt: wake.toISOString(),
+      };
+    };
+    await backend.sleep.save(asleep(4));
+    await backend.settings.save({
+      ...((await backend.settings.load()) as AppSettings),
+      trackSleep: true,
+      sleepDecided: true,
+    });
+    const ui = await open(backend);
+    fireEvent.press(
+      await ui.findByText(/^Short night\. Take today as a rest day\?/),
+    );
+    await waitFor(() => expect(activity.todayIsRest).toBe(true));
   });
 });

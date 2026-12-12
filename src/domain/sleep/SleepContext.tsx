@@ -10,9 +10,12 @@ import type { SleepRepository } from './sleep.repository';
 import type { SleepReader } from './sleepReader';
 import { mergeNights, type SleepNight } from './models/sleepNight';
 import { usualTimes } from './models/usualTimes';
+import { usualSleepHours } from './models/usualSleepHours';
+import type { QuietHours } from '../settings/models/quietHours';
 import { waitingForHealth } from './models/waitingForHealth';
 import { useReadNights } from './hooks/useReadNights';
 import { useLoggedNights } from './hooks/useLoggedNights';
+import { useZoneMove } from './hooks/useZoneMove';
 import { useSleepSwitchesOn } from './hooks/useSleepSwitchesOn';
 
 /** How far back nights are kept: enough for the longest Trends range. */
@@ -47,6 +50,10 @@ type SleepContextValue = {
   waitingForHealth: boolean;
   /** Usual bedtime and wake time, in minutes after midnight; null before there's enough history. */
   usual: ReturnType<typeof usualTimes>;
+  /** When someone is usually asleep, so reminders stay quiet; null while sleep is off or has no steady pattern. */
+  quietHours: QuietHours | null;
+  /** False while `quietHours` may still change from loading, so reminders aren't planned without it. */
+  quietHoursReady: boolean;
   /** Saves times and a rating for `day` in one write; either may be left out. False if they don't make a night. */
   saveNight: (
     day: string,
@@ -99,6 +106,16 @@ export function SleepProvider({
     [read.nights, logged.entries],
   );
   const usual = useMemo(() => usualTimes(Object.values(nights)), [nights]);
+  const zone = useZoneMove();
+  const quietHours = useMemo(
+    () =>
+      settings.trackSleep && zone
+        ? usualSleepHours(nights, today, zone.movedOn)
+        : null,
+    [settings.trackSleep, nights, today, zone],
+  );
+  const quietHoursReady =
+    !settings.trackSleep || (logged.ready && read.settled && !!zone);
   const waiting =
     read.readSleep &&
     read.access === HealthAccess.Connected &&
@@ -127,6 +144,8 @@ export function SleepProvider({
       onDay: nights[day],
       waitingForHealth: waiting,
       usual,
+      quietHours,
+      quietHoursReady,
       saveNight: logged.saveNight,
       rate: logged.rate,
       clearOwnTimes: logged.clearOwnTimes,
@@ -148,6 +167,8 @@ export function SleepProvider({
       day,
       waiting,
       usual,
+      quietHours,
+      quietHoursReady,
       logged.saveNight,
       logged.rate,
       logged.clearOwnTimes,

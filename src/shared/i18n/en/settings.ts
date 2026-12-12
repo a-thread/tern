@@ -548,6 +548,8 @@ export const settings = {
       'Turning notes off hides them from Today and Trends. Notes you have written are kept, and come back if you turn them on again.',
   },
   remindersSettings: {
+    quietWhileAsleep:
+      "Meal and water reminders stay quiet while you're usually asleep, {{from}} to {{to}}. Medication reminders always come.",
     meals: 'Meals',
     isntTracked: "{{what}} isn't tracked",
     turnItOnTo: 'Turn it on to set this reminder',

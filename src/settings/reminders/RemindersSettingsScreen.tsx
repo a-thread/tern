@@ -9,6 +9,7 @@ import { MealReminderRows } from '../components/MealReminderRows';
 import { EatReminderRows } from '../components/EatReminderRows';
 import { WeightReminderRows } from '../components/WeightReminderRows';
 import { WaterReminderRows } from '../components/WaterReminderRows';
+import { QuietHoursNote } from '../components/QuietHoursNote';
 import { MoodReminderRows } from '../components/MoodReminderRows';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
@@ -73,6 +74,7 @@ export default function RemindersSettingsScreen() {
       </Group>
 
       <FootNote>{t('settings.remindersSettings.aReminderStaysQuiet')}</FootNote>
+      <QuietHoursNote />
     </SettingsPage>
   );
 }

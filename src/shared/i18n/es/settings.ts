@@ -565,6 +565,8 @@ export const settings: Messages<typeof en> = {
       'Al desactivar las notas, se ocultan de Hoy y Tendencias. Las notas que escribiste se conservan y vuelven si las activas de nuevo.',
   },
   remindersSettings: {
+    quietWhileAsleep:
+      'Los recordatorios de comidas y agua no suenan mientras sueles dormir, de {{from}} a {{to}}. Los de medicamentos llegan siempre.',
     meals: 'Comidas',
     isntTracked: '{{what}}: sin seguimiento',
     turnItOnTo: 'Actívalo para configurar este recordatorio',

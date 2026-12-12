@@ -10,6 +10,8 @@ import { MealCheckInToggleRow } from '@shared/components/MealCheckInToggleRow/Me
 import { MealReminderRows } from '../components/MealReminderRows';
 import { EatReminderRows } from '../components/EatReminderRows';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
+import { QuietHoursNote } from '../components/QuietHoursNote';
+import { ReminderKey } from '../../domain/settings/models/reminderPlan';
 import { t } from '@shared/i18n/i18n';
 
 export default function FoodSettingsScreen() {
@@ -34,6 +36,7 @@ export default function FoodSettingsScreen() {
             <EatReminderRows />
           </Group>
           <FootNote>{t('settings.foodSettings.justANudgeSo')}</FootNote>
+          <QuietHoursNote keys={[ReminderKey.Eat]} />
         </>
       )}
 
@@ -68,6 +71,7 @@ export default function FoodSettingsScreen() {
           <Group>
             <MealReminderRows />
           </Group>
+          <QuietHoursNote keys={[ReminderKey.Meals]} />
         </>
       ) : null}
     </SettingsPage>

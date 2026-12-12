@@ -5,6 +5,8 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { SettingsPage } from '../components/SettingsPage';
 import { WaterSettingsRows } from './components/WaterSettingsRows';
 import { WaterReminderRows } from '../components/WaterReminderRows';
+import { QuietHoursNote } from '../components/QuietHoursNote';
+import { ReminderKey } from '../../domain/settings/models/reminderPlan';
 import { t } from '@shared/i18n/i18n';
 
 /** Settings › Water: tracking, the daily goal, and the reminder. */
@@ -22,6 +24,7 @@ export default function WaterSettingsScreen() {
           <Group>
             <WaterReminderRows />
           </Group>
+          <QuietHoursNote keys={[ReminderKey.Water]} />
         </>
       ) : null}
     </SettingsPage>
