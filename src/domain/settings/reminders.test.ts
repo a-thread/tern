@@ -223,13 +223,13 @@ describe('overlapping syncs', () => {
       ...config,
       water: { on: true, start: 20 * 60, end: 23 * 60, everyHours: 1 },
     };
-    const quietHours = { from: 22 * 60, to: 6 * 60 };
+    const shorter = { ...water, water: { ...water.water, end: 21 * 60 } };
     const first = syncReminders(water, { trackWater: true });
     while (!set.size) await Promise.resolve(); // it has started scheduling
     await Promise.all([
       first,
       syncReminders(config, { trackMood: true }),
-      syncReminders(water, { trackWater: true, quietHours }),
+      syncReminders(shorter, { trackWater: true }),
     ]);
     expect(set.size).toBe(2);
     // The one in the middle was out of date before it could start.

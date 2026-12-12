@@ -23,7 +23,7 @@ function days(list: [number | null, number][]) {
     };
     return { day, mood };
   });
-  return sleepMoodContrast(nights, moods, null);
+  return sleepMoodContrast(nights, moods);
 }
 const times = (n: number, hours: number | null, mood: number) =>
   Array.from({ length: n }, (): [number | null, number] => [hours, mood]);

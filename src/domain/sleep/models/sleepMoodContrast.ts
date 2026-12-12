@@ -1,5 +1,4 @@
 import type { MoodEntry } from '../../mood/models/moodEntry';
-import type { QuietHours } from '../../settings/models/quietHours';
 import { isNap } from './isNap';
 import type { SleepNight } from './sleepNight';
 
@@ -18,13 +17,12 @@ const mean = (values: readonly number[]) =>
 export function sleepMoodContrast(
   nights: Readonly<Record<string, SleepNight>>,
   moods: readonly Pick<MoodEntry, 'day' | 'mood'>[],
-  usual: QuietHours | null,
 ): { short: number; longer: number; nights: number } | null {
   const short: number[] = [];
   const longer: number[] = [];
   for (const { day, mood } of moods) {
     const night = nights[day];
-    if (!night?.times || isNap(night, usual)) continue;
+    if (!night?.times || isNap(night)) continue;
     (night.times.asleepMinutes < SleepMood.SHORT_MINUTES ? short : longer).push(
       mood,
     );

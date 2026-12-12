@@ -7,7 +7,7 @@ export function usualTimes(
   nights: readonly SleepNight[],
 ): { bedMinutes: number; wakeMinutes: number; nights: number } | null {
   const timed = nights
-    .filter((n) => n.times && !isNap(n, null))
+    .filter((n) => n.times && !isNap(n))
     .sort((a, b) => a.day.localeCompare(b.day))
     .slice(-14);
   if (timed.length < 3) return null;

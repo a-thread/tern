@@ -6,7 +6,6 @@ import { useActivity } from './domain/activity/ActivityContext';
 import { useDoneToday } from './useDoneToday';
 import { DayState } from '@shared/models/dayState';
 import { useSettings } from './domain/settings/SettingsContext';
-import { useSleep } from './domain/sleep/SleepContext';
 import {
   syncReminders,
   syncStreakAlerts,
@@ -20,7 +19,6 @@ export function RemindersSync() {
   const toast = useToast();
   const today = useDayKey();
   const activity = useActivity();
-  const { quietHours, quietHoursReady } = useSleep();
   const {
     reminders,
     weighInFrequency,
@@ -43,7 +41,6 @@ export function RemindersSync() {
     trackMood,
     trackWeight,
     trackFood,
-    quietHours,
   });
   const lastKey = useRef<string | null>(null);
   const anyOn =
@@ -90,7 +87,7 @@ export function RemindersSync() {
 
   useEffect(() => {
     // Wait until completion state is ready before scheduling.
-    if (!ready || !doneReady || !quietHoursReady || waiting) return;
+    if (!ready || !doneReady || waiting) return;
     if (key === lastKey.current) return;
     const firstRun = lastKey.current === null;
     lastKey.current = key;
@@ -104,7 +101,6 @@ export function RemindersSync() {
         trackMood,
         trackWeight,
         trackFood,
-        quietHours,
       },
       done,
     )
@@ -116,7 +112,7 @@ export function RemindersSync() {
       .catch((e) => console.warn('Could not schedule reminders', e));
     // `key` captures all reminder fields.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, doneReady, quietHoursReady, key, toast, waiting]);
+  }, [ready, doneReady, key, toast, waiting]);
 
   // Plan streak alerts only when steps are readable; clear them at the goal (by steps or by
   // movement) or on a rest day.

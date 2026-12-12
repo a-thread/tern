@@ -6,8 +6,8 @@ const SHORT_NIGHT_MINUTES = 5 * 60;
 
 /** Last night was under 5 hours, so the rest-day link can say so. */
 export function useShortNight(): boolean {
-  const { enabled, nights, quietHours } = useSleep();
+  const { enabled, nights } = useSleep();
   const night = nights[useDayKey()];
-  if (!enabled || !night?.times || isNap(night, quietHours)) return false;
+  if (!enabled || !night?.times || isNap(night)) return false;
   return night.times.asleepMinutes < SHORT_NIGHT_MINUTES;
 }

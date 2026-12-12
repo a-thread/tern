@@ -53,9 +53,8 @@ These are deliberate and worth preserving as the app grows:
    scene (a tern landing on driftwood at dusk) instead of the sky card and the to-do list,
    and every reminder goes quiet until tomorrow except medication, which stays on. Reminders
    are also quiet for anything already done that day: every meal logged, a weigh-in (or a
-   skipped one), the water goal, the check-in, or a dose taken. With sleep tracked and a week
-   of recent nights at steady times, meal and water reminders are also left out while someone
-   is usually asleep; a move to another time zone starts that week again. After a night under 5 hours, the link to take a rest day says so. Logging
+   skipped one), the water goal, the check-in, or a dose taken. After
+   a night under 5 hours, the link to take a rest day says so. Logging
    remains one tap away and nothing is hidden or locked. A rest day with little logged is
    left out of the adaptive target like any lightly logged day.
 5. **Weight is shown as a trend with a visible fluctuation band.** Day-to-day deltas are

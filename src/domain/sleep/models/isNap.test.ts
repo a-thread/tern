@@ -13,20 +13,19 @@ const sleep = (bed: number, hours: number, source = SleepSource.HealthKit) => {
 };
 
 describe('isNap', () => {
-  it('is a short sleep outside the usual hours', () => {
-    expect(isNap(sleep(14, 0.7), null)).toBe(true);
-    expect(isNap(sleep(14, 0.7), { from: 13 * 60, to: 20 * 60 })).toBe(false);
+  it('is a short sleep in the daytime or evening', () => {
+    expect(isNap(sleep(14, 0.7))).toBe(true);
   });
 
   it('is never a short night, however late', () => {
-    expect(isNap(sleep(3, 2), null)).toBe(false);
-    expect(isNap(sleep(22.5, 2), null)).toBe(false);
+    expect(isNap(sleep(3, 2))).toBe(false);
+    expect(isNap(sleep(22.5, 2))).toBe(false);
     // Asleep at last after being up all night.
-    expect(isNap(sleep(7.25, 2.5), null)).toBe(false);
+    expect(isNap(sleep(7.25, 2.5))).toBe(false);
   });
 
   it('leaves out longer day sleeps and anything logged by hand', () => {
-    expect(isNap(sleep(9, 4), null)).toBe(false);
-    expect(isNap(sleep(14, 1, SleepSource.Manual), null)).toBe(false);
+    expect(isNap(sleep(9, 4))).toBe(false);
+    expect(isNap(sleep(14, 1, SleepSource.Manual))).toBe(false);
   });
 });

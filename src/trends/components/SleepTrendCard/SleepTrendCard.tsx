@@ -18,7 +18,7 @@ import { SleepBars } from './components/SleepBars/SleepBars';
 export function SleepTrendCard({ range }: { range: TrendRange }) {
   const today = useDayKey();
   const { colors } = useTheme();
-  const { nights, quietHours } = useSleep();
+  const { nights } = useSleep();
   const mood = useMood();
   const { slots, scale, averageMinutes, averageRating } = sleepBars(
     nights,
@@ -28,9 +28,8 @@ export function SleepTrendCard({ range }: { range: TrendRange }) {
   const rangeWords = TrendRanges.inWords(range);
   // From all the history, not the range: a week or a month is rarely enough to compare.
   const contrast = useMemo(
-    () =>
-      mood.enabled ? sleepMoodContrast(nights, mood.entries, quietHours) : null,
-    [mood.enabled, mood.entries, nights, quietHours],
+    () => (mood.enabled ? sleepMoodContrast(nights, mood.entries) : null),
+    [mood.enabled, mood.entries, nights],
   );
 
   return (
