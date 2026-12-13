@@ -9,8 +9,11 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { useMedication } from '../../domain/medication/MedicationContext';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { Frequency } from '@shared/models/frequency';
+import { dayKey } from '@shared/utils/date';
+import { type FoodEntry, Meal } from '../../domain/food/models/foodEntry';
 import { formatMinutes } from '../../domain/settings/models/reminderPlan';
 import { useTodayItems } from './useTodayItems';
+import type { TodayActions } from './todayItem';
 
 jest.mock('../../RemindersSync', () => ({ RemindersSync: () => null }));
 
@@ -23,12 +26,28 @@ const med = (id: string, at: number) => ({
   remind: false,
 });
 
-async function setup() {
+const plan = (name: string, meal = Meal.Breakfast): FoodEntry => ({
+  id: name,
+  name,
+  meal,
+  servings: 1,
+  servingLabel: '1 serving',
+  calories: 100,
+  protein: 1,
+  carbs: 1,
+  fat: 1,
+  tier: 1,
+  planned: true,
+});
+
+async function setup(planned: FoodEntry[] = []) {
   const backend = {
     ...createMemoryBackend(),
     food: createMemoryFoodRepository([]),
     weight: createMemoryWeightRepository([]),
   };
+  for (const entry of planned)
+    await backend.food.add(dayKey(new Date()), entry);
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <ToastProvider>
       <BackendProvider backend={backend}>
@@ -55,7 +74,7 @@ async function setup() {
       medications: [med('Iron', 1200), med('Vitamin D', 480)],
     }),
   );
-  return hook;
+  return { ...hook, backend };
 }
 
 const todoKeys = (items: ReturnType<typeof useTodayItems>) =>
@@ -111,5 +130,80 @@ describe('useTodayItems', () => {
     expect(button.props.accessibilityLabel).toBe(
       `Mark Vitamin D due ${formatMinutes(480)} taken`,
     );
+  });
+});
+
+type Button = ReactElement<{
+  label: string;
+  accessibilityLabel: string;
+  onPress: () => void;
+}>;
+
+const mealTodo = (items: ReturnType<typeof useTodayItems>) =>
+  items.find((i) => i.key === 'meals')?.todo;
+
+describe('planned food on the meal row', () => {
+  it('names one planned food and marks it eaten, moving on to the next meal', async () => {
+    const { result, backend } = await setup([plan('Oats')]);
+    await waitFor(() =>
+      expect(mealTodo(result.current.items)).toMatchObject({
+        title: 'Log breakfast',
+        sub: 'Planned · Oats',
+      }),
+    );
+    const button = mealTodo(result.current.items)?.right as Button;
+    expect(button.props.label).toBe('Ate this');
+    expect(button.props.accessibilityLabel).toBe('Mark Oats as eaten');
+
+    // The row itself still logs something else.
+    const navigate = jest.fn();
+    mealTodo(result.current.items)?.onPress?.({
+      navigation: { navigate } as unknown as TodayActions['navigation'],
+      openWaterSheet: jest.fn(),
+    });
+    expect(navigate).toHaveBeenCalledWith('LogFood', { meal: Meal.Breakfast });
+
+    await act(async () => button.props.onPress());
+    expect(mealTodo(result.current.items)?.title).toBe('Log lunch');
+    expect(mealTodo(result.current.items)?.right).toBeUndefined();
+    const stored = await backend.food.load(dayKey(new Date()));
+    expect(stored.map((f) => Boolean(f.planned))).toEqual([false]);
+  });
+
+  it('marks the whole planned meal at once, leaving other meals planned', async () => {
+    const { result, backend } = await setup([
+      plan('Oats'),
+      plan('Tea'),
+      plan('Soup', Meal.Lunch),
+    ]);
+    await waitFor(() =>
+      expect(mealTodo(result.current.items)?.sub).toBe('Planned · Oats, Tea'),
+    );
+    const button = mealTodo(result.current.items)?.right as Button;
+    expect(button.props.label).toBe('Ate all');
+    expect(button.props.accessibilityLabel).toBe(
+      'Mark all planned breakfast as eaten',
+    );
+
+    await act(async () => button.props.onPress());
+    expect(mealTodo(result.current.items)).toMatchObject({
+      title: 'Log lunch',
+      sub: 'Planned · Soup',
+    });
+    const stored = await backend.food.load(dayKey(new Date()));
+    expect(stored.filter((f) => f.planned).map((f) => f.name)).toEqual([
+      'Soup',
+    ]);
+  });
+
+  it('offers nothing to mark when the next meal has no plan', async () => {
+    const { result } = await setup([plan('Soup', Meal.Lunch)]);
+    await waitFor(() =>
+      expect(mealTodo(result.current.items)).toMatchObject({
+        title: 'Log breakfast',
+        sub: 'No meals logged yet',
+      }),
+    );
+    expect(mealTodo(result.current.items)?.right).toBeUndefined();
   });
 });
