@@ -234,13 +234,13 @@ export const settings: Messages<typeof en> = {
       'Não foi possível restaurar esse arquivo — nada foi alterado.',
     deleteAllYourData: 'Apagar todos os seus dados?',
     thisErasesYourFood:
-      'Isso apaga do Tern seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. Você vai sair da conta, e seu login continua para você recomeçar do zero.',
+      'Isso apaga do Tern seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. Você vai sair da conta, e seu login continua para você recomeçar do zero.',
     thisErasesYourFood2:
-      'Isso apaga do Tern seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. O Tern recomeça do zero.',
+      'Isso apaga do Tern seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. O Tern recomeça do zero.',
     thisErasesYourFood3:
-      'Isso apaga deste celular seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. Você vai sair da conta, e seu login continua para você recomeçar do zero.',
+      'Isso apaga deste celular seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. Você vai sair da conta, e seu login continua para você recomeçar do zero.',
     thisErasesYourFood4:
-      'Isso apaga deste celular seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. O Tern recomeça do zero.',
+      'Isso apaga deste celular seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. O Tern recomeça do zero.',
     delete: 'Apagar',
     couldntDeleteYourData:
       'Não foi possível apagar seus dados — tente de novo.',
@@ -248,9 +248,9 @@ export const settings: Messages<typeof en> = {
       'Não foi possível abrir {{storeName}} — cancele o Tern Plus na página de assinaturas.',
     deleteYourAccount: 'Excluir sua conta?',
     thisPermanentlyDeletesYour:
-      'Isso exclui para sempre sua conta e todos os seus dados: registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer.\n\nIsso não cancela o Tern Plus. Cancele antes a assinatura na loja ({{store}}), ou a cobrança vai continuar.',
+      'Isso exclui para sempre sua conta e todos os seus dados: registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer.\n\nIsso não cancela o Tern Plus. Cancele antes a assinatura na loja ({{store}}), ou a cobrança vai continuar.',
     thisPermanentlyDeletesYour2:
-      'Isso exclui para sempre sua conta e todos os seus dados: registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, pontos de rota, dias de descanso e ajustes. Não dá para desfazer.',
+      'Isso exclui para sempre sua conta e todos os seus dados: registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer.',
     deleteAccount: 'Excluir conta',
     open: 'Abrir {{store}}',
     couldntDeleteYourAccount:

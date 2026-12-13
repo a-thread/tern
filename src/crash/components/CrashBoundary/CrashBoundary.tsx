@@ -1,5 +1,6 @@
 import React from 'react';
 import CrashScreen from '../../CrashScreen';
+import { reportCrash } from '../../crashReporting';
 import { onFatalError } from '../../fatalErrors';
 import { asError } from '../../utils/crashReport';
 
@@ -21,7 +22,10 @@ export default class CrashBoundary extends React.Component<
   }
 
   componentDidMount() {
-    this.unsubscribe = onFatalError((error) => this.setState({ error }));
+    this.unsubscribe = onFatalError((error) => {
+      reportCrash(error);
+      this.setState({ error });
+    });
   }
 
   componentWillUnmount() {
@@ -30,6 +34,7 @@ export default class CrashBoundary extends React.Component<
 
   componentDidCatch(error: unknown) {
     console.error('Caught by CrashBoundary', error);
+    reportCrash(asError(error));
   }
 
   private retry = () =>

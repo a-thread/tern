@@ -14,6 +14,7 @@ import { font, radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { Contact } from '@shared/models/contact';
 import { crashEmailUrl, crashReport } from './utils/crashReport';
+import { isCrashReportingOn } from './crashReporting';
 import RestingTern from './components/RestingTern/RestingTern';
 import { t } from '@shared/i18n/i18n';
 
@@ -59,7 +60,11 @@ export default function CrashScreen({
         <Text style={s.title} accessibilityRole='header'>
           {t('crash.crash.somethingWentWrong')}
         </Text>
-        <Text style={s.text}>{t('crash.crash.ternRanIntoAn')}</Text>
+        <Text style={s.text}>
+          {isCrashReportingOn()
+            ? t('crash.crash.aReportIsSent')
+            : t('crash.crash.ternRanIntoAn')}
+        </Text>
         {error?.message?.length > 0 && (
           <Text style={s.detail} numberOfLines={3}>
             {error?.message}

@@ -34,7 +34,7 @@ settings (minSdk 26) are set up in `package.json` and `app.json`. The config plu
 both the rationale intent and the Android 14 permission-usage alias, which Health Connect
 requires.
 
-`react-native-health-connect` 4.x needs compileSdk 35+, which Expo SDK 54 provides. The
+`react-native-health-connect` 4.x needs compileSdk 35+, which the app's compileSdk 37 (set in `app.json` through `expo-build-properties`) provides. The
 app targets API 36, as Google Play requires.
 
 ## History

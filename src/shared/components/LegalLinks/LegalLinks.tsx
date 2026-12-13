@@ -3,11 +3,11 @@ import { Linking, StyleSheet, View } from 'react-native';
 
 import { space } from '@shared/theme';
 import { useToast } from '@shared/state/ToastContext';
-import { LinkButton } from '../LinkButton';
+import { LinkButton } from '../LinkButton/LinkButton';
 import { legalLinks } from './utils/legalLinks';
 import { t } from '@shared/i18n/i18n';
 
-/** The terms and privacy links under the paywall's and the consent screen's fine print. */
+/** The privacy link (and Apple's terms on iPhone): in Settings, and where buying or consent is asked. */
 export function LegalLinks() {
   const toast = useToast();
 
