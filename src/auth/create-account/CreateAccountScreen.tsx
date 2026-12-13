@@ -4,7 +4,7 @@ import { useAuth } from '../../domain/auth/AuthContext';
 import { AuthBanner } from '../components/AuthBanner';
 import { AuthLayout } from '../components/AuthLayout';
 import { FormField } from '../components/FormField';
-import { LinkButton } from '../components/LinkButton';
+import { LinkButton } from '@shared/components/LinkButton/LinkButton';
 import { LinkColumn } from '../components/LinkColumn';
 import { SubmitButton } from '../components/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';

@@ -6,7 +6,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { AuthBanner } from '../components/AuthBanner';
 import { AuthLayout } from '../components/AuthLayout';
 import { type Bullet, BulletList } from '../components/BulletList/BulletList';
-import { LegalLinks } from '../components/LegalLinks/LegalLinks';
+import { LegalLinks } from '@shared/components/LegalLinks/LegalLinks';
 import { SubmitButton } from '../components/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';
 import { SecondaryButton } from './components/SecondaryButton/SecondaryButton';

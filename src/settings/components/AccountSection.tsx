@@ -5,6 +5,7 @@ import Constants from 'expo-constants';
 import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useAuth } from '../../domain/auth/AuthContext';
+import { LegalLinks } from '@shared/components/LegalLinks/LegalLinks';
 import { t } from '@shared/i18n/i18n';
 
 /** A release build's version comes from its tag (app.config.ts). */
@@ -29,6 +30,7 @@ export function AccountSection() {
           </Pressable>
         </View>
       ) : null}
+      <LegalLinks />
       <Text style={s.version}>{name}</Text>
     </>
   );
