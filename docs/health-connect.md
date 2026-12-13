@@ -32,7 +32,8 @@ one counts as not available.
 The package, its config plugin, the `READ_STEPS`, `READ_EXERCISE`, `READ_SLEEP` and `READ_HEALTH_DATA_HISTORY` permissions and the Android build
 settings (minSdk 26) are set up in `package.json` and `app.json`. The config plugin adds
 both the rationale intent and the Android 14 permission-usage alias, which Health Connect
-requires.
+requires. `plugins/withHealthPrivacyPolicy.js` points both at a small screen that opens the privacy
+policy.
 
 `react-native-health-connect` 4.x needs compileSdk 35+, which the app's compileSdk 37 (set in `app.json` through `expo-build-properties`) provides. The
 app targets API 36, as Google Play requires.
