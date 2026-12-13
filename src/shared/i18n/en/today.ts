@@ -155,7 +155,8 @@ export const today = {
       '{{steps}}, {{minutes}} of {{movementGoalMinutes}} minutes moved',
   },
   weekStrip: {
-    shortNight: 'Short night. Take a rest day? · {{restLeft}} left',
+    shortNight_one: 'Short night. Take a rest day? · {{count}} left',
+    shortNight_other: 'Short night. Take a rest day? · {{count}} left',
     undoYesterdaysRestDay: "Undo yesterday's rest day?",
     youReachedYourGoal:
       'You reached your goal anyway, so the day still counts, and the rest day it used is free again.',
@@ -166,7 +167,8 @@ export const today = {
     undoYesterdaysRestDay2: "Undo yesterday's rest day",
     backToToday: 'Back to today',
     undoTodaysRestDay: "Undo today's rest day",
-    takeTodayAsA: 'Take today as a rest day · {{restLeft}} left this week',
+    takeTodayAsA_one: 'Take today as a rest day · {{count}} left this week',
+    takeTodayAsA_other: 'Take today as a rest day · {{count}} left this week',
     thisWeeksRestDays: "This week's rest days are used · more on Monday",
   },
   useDayItems: {

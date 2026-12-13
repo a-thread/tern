@@ -28,7 +28,8 @@ export const checkIn: Messages<typeof en> = {
     whereYouWereWho: 'Onde você estava, com quem, que gosto tinha…',
     noteAboutThisMeal: 'Nota sobre esta refeição',
     optional: 'Opcional',
-    charactersLeft: '{{left}} caracteres restantes',
+    charactersLeft_one: '{{count}} caractere restante',
+    charactersLeft_other: '{{count}} caracteres restantes',
   },
   digestion: {
     title: 'Digestão',

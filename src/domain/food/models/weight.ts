@@ -1,3 +1,4 @@
+import { formatDecimal } from '@shared/i18n/formatNumber';
 import { Units } from '@shared/utils/units';
 import type { Portion } from '../sources/searchResult';
 
@@ -39,8 +40,8 @@ export function weightNote(
   if (typed !== undefined && (imperial ? isWeightUnit(typed) : typed === null))
     return null;
   return imperial
-    ? `${Math.round((grams / GRAMS[WeightUnit.Oz]) * 10) / 10} oz`
-    : `${Math.round(grams * 10) / 10} g`;
+    ? `${formatDecimal(Math.round((grams / GRAMS[WeightUnit.Oz]) * 10) / 10)} oz`
+    : `${formatDecimal(Math.round(grams * 10) / 10)} g`;
 }
 
 /** The portions with ounces and pounds added, unless the food already has them. */

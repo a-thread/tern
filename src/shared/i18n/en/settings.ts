@@ -513,7 +513,8 @@ export const settings = {
       '{{thanks}}Change plan or cancel in {{store}}. If Plus ends, your data is kept on this phone.',
   },
   settingsSummary: {
-    on: '{{reminders}} on',
+    on_one: '{{count}} on',
+    on_other: '{{count}} on',
     off: 'Off',
     stepsWord: 'steps',
     workoutsWord: 'workouts',
@@ -623,8 +624,8 @@ export const settings = {
     /** `{{steps}}` is `steps`, in bold. */
     history:
       "You've averaged {{steps}} over the last {{days}} days with step data, and reached your goal on {{goalDays}} of them.",
-    historyWithMovement:
-      "You've averaged {{steps}} over the last {{days}} days with step data, and reached your goal on {{goalDays}} of them, with {{movedDays}} more made goal days by movement.",
+    movedDays_one: 'Movement made {{count}} more goal day.',
+    movedDays_other: 'Movement made {{count}} more goal days.',
     onceTernHasA:
       'Once Tern has a few days of steps, your history shows up here.',
     adjusting: 'Adjusting',

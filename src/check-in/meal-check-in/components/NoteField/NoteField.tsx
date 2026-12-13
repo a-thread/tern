@@ -36,7 +36,7 @@ export function NoteField({
       {/* Only once the end is in sight, so an empty note isn't counting at you. */}
       {left <= 40 ? (
         <Text style={s.count}>
-          {t('checkIn.noteField.charactersLeft', { left })}
+          {t('checkIn.noteField.charactersLeft', { count: left })}
         </Text>
       ) : null}
     </>

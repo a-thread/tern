@@ -332,7 +332,7 @@ export const settings: Messages<typeof en> = {
     trackDigestion: 'Acompanhar digestão',
     rateEachOne: 'Registre cada evacuação e avalie como foi, de 1 a 5',
     digestionNote:
-      'Aparece na página Comida e em Tendências, ao lado da sua fibra. Não rende waypoints, e desligar mantém o que você registrou.',
+      'Aparece na página Comida e em Tendências, ao lado da sua fibra. Não rende pontos de rota, e desligar mantém o que você registrou.',
   },
   foodDisplay: {
     greekYogurtWithBerries: 'Iogurte grego com frutas vermelhas',
@@ -529,7 +529,8 @@ export const settings: Messages<typeof en> = {
       '{{thanks}}Para mudar de plano ou cancelar, vá até {{store}}. Se o Plus acabar, seus dados continuam neste celular.',
   },
   settingsSummary: {
-    on: 'Ativos: {{reminders}}',
+    on_one: 'Ativos: {{count}}',
+    on_other: 'Ativos: {{count}}',
     off: 'Desligados',
     stepsWord: 'passos',
     workoutsWord: 'treinos',
@@ -639,8 +640,8 @@ export const settings: Messages<typeof en> = {
     /** `{{steps}}` is `steps`, in bold. */
     history:
       'Sua média foi de {{steps}} nos últimos {{days}} dias com dados de passos, e você atingiu a meta em {{goalDays}} deles.',
-    historyWithMovement:
-      'Sua média foi de {{steps}} nos últimos {{days}} dias com dados de passos, e você atingiu a meta em {{goalDays}} deles, com mais {{movedDays}} que viraram dias de meta pelo movimento.',
+    movedDays_one: 'O movimento garantiu mais {{count}} dia de meta.',
+    movedDays_other: 'O movimento garantiu mais {{count}} dias de meta.',
     onceTernHasA:
       'Quando o Tern tiver alguns dias de passos, seu histórico aparece aqui.',
     adjusting: 'Ajuste',

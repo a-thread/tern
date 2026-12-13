@@ -4,7 +4,8 @@ export const dayNote = {
     energyAchesSleepAnything:
       'Energy, aches, sleep, anything that shaped the day…',
     noteAboutYourDay: 'Note about your day',
-    charactersLeft: '{{left}} characters left',
+    charactersLeft_one: '{{count}} character left',
+    charactersLeft_other: '{{count}} characters left',
   },
   dayNote: {
     canNoLongerBe:

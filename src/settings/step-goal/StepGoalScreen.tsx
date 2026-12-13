@@ -40,12 +40,11 @@ export default function StepGoalScreen() {
     ? suggestGoal(days, settings.stepGoal)
     : null;
 
-  const counts = { steps: Language.SLOT, days: recent.length, goalDays };
-  const history = (
-    movedDays > 0
-      ? t('settings.stepGoal.historyWithMovement', { ...counts, movedDays })
-      : t('settings.stepGoal.history', counts)
-  ).split(Language.SLOT);
+  const history = t('settings.stepGoal.history', {
+    steps: Language.SLOT,
+    days: recent.length,
+    goalDays,
+  }).split(Language.SLOT);
 
   const setGoal = (v: number) =>
     updateSettings({
@@ -81,6 +80,9 @@ export default function StepGoalScreen() {
                 })}
               </Text>
               {history[1]}
+              {movedDays > 0
+                ? ` ${t('settings.stepGoal.movedDays', { count: movedDays })}`
+                : null}
             </Text>
           ) : (
             <Text style={s.historyText}>

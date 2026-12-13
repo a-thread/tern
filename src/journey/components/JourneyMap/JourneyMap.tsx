@@ -170,7 +170,10 @@ export function JourneyMap({
     null,
   );
 
-  const next = stops.findIndex((s) => s.waypoints > progress * length);
+  // Rounded: a total exactly on a stop can come back from `progress` a hair short of it.
+  const next = stops.findIndex(
+    (s) => s.waypoints > Math.round(progress * length),
+  );
 
   useEffect(() => {
     // With Reduce Motion on the tern sits where it belongs, with no flight.

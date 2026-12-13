@@ -166,6 +166,12 @@ export function useMapZoom({
     settle(z);
   };
 
+  /** Page coordinates, the same ones touches report. */
+  const measureFrame = () =>
+    frameRef.current?.measure?.((_x, _y, _w, _h, pageX, pageY) => {
+      origin.current = { x: pageX, y: pageY };
+    });
+
   const framePoint = (t: Touch): FramePoint => ({
     x: t.pageX - origin.current.x,
     y: t.pageY - origin.current.y,
@@ -272,11 +278,9 @@ export function useMapZoom({
     toggleWhole: () => choose(whole ? home : NO_ZOOM),
     frameProps: {
       ref: frameRef,
-      // Page coordinates, the same ones touches report.
-      onLayout: () =>
-        frameRef.current?.measure?.((_x, _y, _w, _h, pageX, pageY) => {
-          origin.current = { x: pageX, y: pageY };
-        }),
+      onLayout: measureFrame,
+      // Again at each touch: a page scrolled since the layout has moved the frame.
+      onTouchStart: measureFrame,
       ...responder.panHandlers,
     },
     /** The picture's move while a gesture or glide is under way; still otherwise. */

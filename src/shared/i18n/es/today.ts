@@ -158,7 +158,9 @@ export const today: Messages<typeof en> = {
       '{{steps}}, {{minutes}} de {{movementGoalMinutes}} minutos de movimiento',
   },
   weekStrip: {
-    shortNight: 'Noche corta. ¿Tomas un día de descanso? · quedan {{restLeft}}',
+    shortNight_one: 'Noche corta. ¿Tomas un día de descanso? · queda {{count}}',
+    shortNight_other:
+      'Noche corta. ¿Tomas un día de descanso? · quedan {{count}}',
     undoYesterdaysRestDay: '¿Deshacer el día de descanso de ayer?',
     youReachedYourGoal:
       'Alcanzaste tu meta de todos modos, así que el día sigue contando y el día de descanso que usó vuelve a estar disponible.',
@@ -169,8 +171,10 @@ export const today: Messages<typeof en> = {
     undoYesterdaysRestDay2: 'Deshacer el día de descanso de ayer',
     backToToday: 'Volver a hoy',
     undoTodaysRestDay: 'Deshacer el día de descanso de hoy',
-    takeTodayAsA:
-      'Tomar hoy como día de descanso · quedan {{restLeft}} esta semana',
+    takeTodayAsA_one:
+      'Tomar hoy como día de descanso · queda {{count}} esta semana',
+    takeTodayAsA_other:
+      'Tomar hoy como día de descanso · quedan {{count}} esta semana',
     thisWeeksRestDays:
       'Ya usaste los días de descanso de esta semana · hay más el lunes',
   },

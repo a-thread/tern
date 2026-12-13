@@ -3,6 +3,7 @@ import { StoredShape } from '@shared/models/storedJson';
 import { Units } from '@shared/utils/units';
 import type { Portion, SearchResult } from '../sources/searchResult';
 import {
+  countText,
   formatCount,
   parseGrams,
   portionGrams,
@@ -100,15 +101,15 @@ export const isTypedUnit = (unit: string | null) =>
 
 /** The amount alone, for a stepper: "2" for two eggs, "150 g" for a weight, "250 ml" for a drink. */
 export function quantityText(m: Measure): string {
-  if (m.unit === null) return `${formatCount(m.quantity)} g`;
-  if (isTypedUnit(m.unit)) return `${formatCount(m.quantity)} ${m.unit}`;
-  return formatCount(m.quantity);
+  if (m.unit === null) return `${countText(m.quantity)} g`;
+  if (isTypedUnit(m.unit)) return `${countText(m.quantity)} ${m.unit}`;
+  return countText(m.quantity);
 }
 
 /** The amount in words, with its unit: "2 packets", "0.5 cup", "6 oz", "150 g". */
 export function amountText(m: Measure): string {
   if (isTypedUnit(m.unit)) return quantityText(m);
-  return `${formatCount(m.quantity)} ${portionText(m.unit ?? '', m.quantity)}`;
+  return `${countText(m.quantity)} ${portionText(m.unit ?? '', m.quantity)}`;
 }
 
 /** One serving of exactly what was eaten, plus the measure. */

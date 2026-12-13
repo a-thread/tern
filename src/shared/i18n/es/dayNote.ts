@@ -6,7 +6,8 @@ export const dayNote: Messages<typeof en> = {
     energyAchesSleepAnything:
       'Energía, molestias, sueño, lo que haya marcado el día…',
     noteAboutYourDay: 'Nota sobre tu día',
-    charactersLeft: 'Quedan {{left}} caracteres',
+    charactersLeft_one: 'Queda {{count}} carácter',
+    charactersLeft_other: 'Quedan {{count}} caracteres',
   },
   dayNote: {
     canNoLongerBe:

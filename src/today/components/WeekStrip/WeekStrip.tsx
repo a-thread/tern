@@ -197,8 +197,8 @@ export function WeekStrip({
           >
             <Text style={[s.restLink, s.anchored]}>
               {shortNight
-                ? t('today.weekStrip.shortNight', { restLeft })
-                : t('today.weekStrip.takeTodayAsA', { restLeft })}
+                ? t('today.weekStrip.shortNight', { count: restLeft })
+                : t('today.weekStrip.takeTodayAsA', { count: restLeft })}
             </Text>
           </Pressable>
         </View>

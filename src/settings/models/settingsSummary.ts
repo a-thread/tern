@@ -16,7 +16,7 @@ export function activeReminderCount(s: AppSettings): number {
 export function remindersSummary(s: AppSettings): string {
   const n = activeReminderCount(s);
   return n
-    ? t('settings.settingsSummary.on', { reminders: n })
+    ? t('settings.settingsSummary.on', { count: n })
     : t('settings.settingsSummary.off');
 }
 

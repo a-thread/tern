@@ -19,7 +19,7 @@ import { useReplaceWithShare } from './hooks/useReplaceWithShare';
 import type { RootStackParamList } from '../../navigation/types';
 import { useToast } from '@shared/state/ToastContext';
 import { Meals } from '../../domain/food/models/meals';
-import { formatCount } from '../../domain/food/models/servings';
+import { countText } from '../../domain/food/models/servings';
 import { useFood } from '../../domain/food/FoodContext';
 import { useSavedMeals } from '../../domain/saved-meals/SavedMealsContext';
 import {
@@ -79,7 +79,7 @@ export default function SaveMealScreen({ navigation, route }: Props) {
             count: share,
             saved,
             mealLabel,
-            total: formatCount(share),
+            total: countText(share),
           }),
           { label: t('shared.action.undo'), onPress: undo },
         );
