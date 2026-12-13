@@ -84,6 +84,11 @@ describe('Settings index', () => {
     route: { key: 'root', name: 'SettingsRoot' },
   } as unknown as React.ComponentProps<typeof SettingsScreen>;
 
+  it('links the privacy policy without an account', async () => {
+    const ui = await open(<SettingsScreen {...props} />);
+    expect(await ui.findByText('Privacy Policy')).toBeTruthy();
+  });
+
   it('lists each section with a summary, and no switches or steppers of its own', async () => {
     const ui = await open(<SettingsScreen {...props} />);
     await waitFor(() =>
