@@ -35,6 +35,25 @@ describe('useLoader', () => {
 
     expect(applied).toEqual(['today']);
   });
+
+  it('is not ready until the load that replaced the first one settles', async () => {
+    const first = deferred<string>();
+    const second = deferred<string>();
+    const loads = [first.promise, second.promise];
+    const load = () => loads.shift()!;
+    const applied: string[] = [];
+    const { result } = renderHook(() =>
+      useLoader(load, (v) => applied.push(v), 'Could not load'),
+    );
+    act(() => void result.current.reload());
+
+    await act(async () => first.resolve('first'));
+    expect(result.current.ready).toBe(false);
+
+    await act(async () => second.resolve('second'));
+    expect(result.current.ready).toBe(true);
+    expect(applied).toEqual(['second']);
+  });
 });
 
 const cache = new Map<Promise<string>, () => Promise<string>>();
