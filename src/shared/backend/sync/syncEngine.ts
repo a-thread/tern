@@ -53,6 +53,9 @@ const keyParams = (s: SyncTable, key: Row): SqlValue[] =>
 
 export type SyncEngine = ReturnType<typeof createSyncEngine>;
 
+/** One row of a synced table, by its key. */
+export type RowRef = { table: string; key: Row };
+
 /** Keeps the phone's log and the account's in step: newest write to a row wins. I/O only. */
 export function createSyncEngine(db: LocalDb, server: SyncServer) {
   let running: Promise<Set<string>> | null = null;
@@ -359,6 +362,47 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           "SELECT COUNT(*) AS count FROM sync_outbox WHERE tbl <> 'settings'",
         );
         queued = count;
+      });
+      return queued;
+    },
+
+    /**
+     * Starts syncing with only `send` queued (a row not here goes as a deletion), after removing
+     * `drop` from this phone. Without `sendSettings` they wait as in `start`. Returns how many
+     * rows here were queued.
+     */
+    async startWith(
+      userId: string,
+      {
+        send,
+        drop,
+        sendSettings,
+      }: { send: RowRef[]; drop: RowRef[]; sendSettings: boolean },
+    ): Promise<number> {
+      let queued = 0;
+      await quietly(async (tx) => {
+        await setLocalMeta(tx, LocalMetaKey.SYNC_USER, userId);
+        await setLocalMeta(
+          tx,
+          LocalMetaKey.SETTINGS_HELD,
+          sendSettings ? null : '1',
+        );
+        for (const { table, key } of drop) {
+          await deleteIfHere(tx, syncTable(table)!, key);
+        }
+        for (const { table, key } of send) {
+          const s = syncTable(table)!;
+          await tx.run('INSERT INTO sync_outbox (tbl, key) VALUES (?, ?)', [
+            table,
+            keyText(s, key),
+          ]);
+          const here = await tx.all(
+            `SELECT 1 FROM ${s.table} WHERE ${whereKey(s)}`,
+            keyParams(s, key),
+          );
+          if (here.length) queued += 1;
+        }
+        if (sendSettings) await queueSettings(tx);
       });
       return queued;
     },

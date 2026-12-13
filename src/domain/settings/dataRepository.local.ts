@@ -36,6 +36,7 @@ export function createLocalDataRepository(db: LocalDb): DataRepository {
       }
       // The phone no longer holds another account's copy, so any account may claim it.
       await setLocalMeta(tx, LocalMetaKey.COPIED_FROM_ACCOUNT, null);
+      await setLocalMeta(tx, LocalMetaKey.COPY_BASE, null);
     });
 
   return {

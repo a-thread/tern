@@ -6,6 +6,7 @@ import {
   setLocalMeta,
 } from '@shared/backend/localMeta';
 import { createLocalDataRepository } from './domain/settings/dataRepository.local';
+import { createLocalWeightRepository } from './domain/weight/weight.repository.local';
 import { createLocalRestDaysRepository } from './domain/activity/restDays.repository.local';
 import { createLocalSettingsRepository } from './domain/settings/settings.repository.local';
 import { initialSettings } from './domain/settings/models/appSettings';
@@ -51,14 +52,6 @@ describe('joinAccount', () => {
       joinAccount(engine, s.phone, s.account, s.phoneDb, userId, moveIn);
     return { ...s, engine, join };
   }
-
-  it('keeps the ternary when a renewal replaces the account’s log', async () => {
-    const s = await joining();
-    await setLocalMeta(s.phoneDb, LocalMetaKey.COPIED_FROM_ACCOUNT, 'me');
-    const erase = jest.spyOn(s.account, 'deleteAll');
-    await s.join();
-    expect(erase).toHaveBeenCalledWith({ keepTernary: true });
-  });
 
   it("sends the phone's log to the account and keeps it on the phone, synced", async () => {
     const s = await joining();
@@ -252,16 +245,104 @@ describe('joinAccount', () => {
     expect(await restDays(s.accountRest)).toEqual(['2026-10-18']);
   });
 
-  it('on renewing, its own log from when Plus ended replaces the account’s', async () => {
-    const s = await joining();
-    await s.accountRest.add('2026-10-17');
-    await s.accountRest.add('2026-10-18');
-    await copyToPhone(s.account, s.phone, s.phoneDb, 'me');
-    await s.phoneRest.remove('2026-10-17'); // while Plus had ended
-    await s.phoneRest.add('2026-10-19');
-    expect(await s.join()).toBe(2);
+  /** Joined, then synced twice so both sides hold what the sync settled on. */
+  const settle = async (s: Awaited<ReturnType<typeof joining>>) => {
+    const queued = await s.join();
     await s.engine.sync();
+    await s.engine.sync();
+    return queued;
+  };
+
+  /** A phone holding its copy of an account with `days`, made when Plus ended. */
+  async function lapsed(...days: string[]) {
+    const s = await joining();
+    for (const day of days) await s.accountRest.add(day);
+    await copyToPhone(s.account, s.phone, s.phoneDb, 'me');
+    return s;
+  }
+
+  it('on renewing, sends what changed on this phone while Plus was off', async () => {
+    const s = await lapsed('2026-10-17', '2026-10-18');
+    await s.phoneRest.remove('2026-10-17');
+    await s.phoneRest.add('2026-10-19');
+    expect(await settle(s)).toBe(1);
     expect(await restDays(s.accountRest)).toEqual(['2026-10-18', '2026-10-19']);
+    expect(await restDays(s.phoneRest)).toEqual(['2026-10-18', '2026-10-19']);
+  });
+
+  it('on renewing, keeps what another phone logged and removed meanwhile', async () => {
+    const s = await lapsed('2026-10-17', '2026-10-18');
+    await s.phoneRest.add('2026-10-19');
+    await s.accountRest.add('2026-10-20');
+    await s.accountRest.remove('2026-10-18');
+    await settle(s);
+    const both = ['2026-10-17', '2026-10-19', '2026-10-20'];
+    expect(await restDays(s.accountRest)).toEqual(both);
+    expect(await restDays(s.phoneRest)).toEqual(both);
+  });
+
+  it('on renewing, keeps each side’s edits, and an entry edited elsewhere over its deletion here', async () => {
+    const s = await joining();
+    const theirs = createLocalWeightRepository(s.accountDb);
+    const mine = createLocalWeightRepository(s.phoneDb);
+    const loggedAt = '2026-10-17T08:00:00.000Z';
+    for (const id of ['a', 'b', 'c'])
+      await theirs.add({ id, lb: 150, loggedAt });
+    await copyToPhone(s.account, s.phone, s.phoneDb, 'me');
+
+    await mine.update('a', 151);
+    await theirs.update('b', 152);
+    await s.phoneDb.run("DELETE FROM weight_entries WHERE id = 'c'");
+    await theirs.update('c', 153);
+    await settle(s);
+
+    for (const repo of [theirs, mine]) {
+      const lbs = (await repo.load()).map((w) => `${w.id}${w.lb}`).sort();
+      expect(lbs).toEqual(['a151', 'b152', 'c153']);
+    }
+  });
+
+  it('on renewing, keeps the phone’s log when the account’s was erased', async () => {
+    const s = await lapsed('2026-10-17');
+    await s.account.deleteAll();
+    await settle(s);
+    expect(await restDays(s.accountRest)).toEqual(['2026-10-17']);
+    expect(await restDays(s.phoneRest)).toEqual(['2026-10-17']);
+  });
+
+  it('on renewing, takes another phone’s settings over this one’s', async () => {
+    const s = await joining();
+    const theirs = createLocalSettingsRepository(s.accountDb);
+    const mine = createLocalSettingsRepository(s.phoneDb);
+    await theirs.save({ ...initialSettings, stepGoal: 5000 });
+    await copyToPhone(s.account, s.phone, s.phoneDb, 'me');
+    await mine.save({ ...initialSettings, stepGoal: 6000 });
+    await theirs.save({ ...initialSettings, stepGoal: 7000 });
+    await settle(s);
+    expect((await theirs.load())?.stepGoal).toBe(7000);
+    expect((await mine.load())?.stepGoal).toBe(7000);
+  });
+
+  it('on renewing, sends settings changed only on this phone', async () => {
+    const s = await joining();
+    const theirs = createLocalSettingsRepository(s.accountDb);
+    const mine = createLocalSettingsRepository(s.phoneDb);
+    await theirs.save({ ...initialSettings, stepGoal: 5000 });
+    await copyToPhone(s.account, s.phone, s.phoneDb, 'me');
+    await mine.save({ ...initialSettings, stepGoal: 6000 });
+    await settle(s);
+    expect((await theirs.load())?.stepGoal).toBe(6000);
+  });
+
+  it('on renewing from a copy that wasn’t noted, merges and removes nothing', async () => {
+    const s = await joining();
+    await s.accountRest.add('2026-10-18');
+    await s.phoneRest.add('2026-10-19');
+    await setLocalMeta(s.phoneDb, LocalMetaKey.COPIED_FROM_ACCOUNT, 'me');
+    await settle(s);
+    const both = ['2026-10-18', '2026-10-19'];
+    expect(await restDays(s.accountRest)).toEqual(both);
+    expect(await restDays(s.phoneRest)).toEqual(both);
   });
 });
 

@@ -42,14 +42,14 @@ export function createSupabaseDataRepository(db: TernClient): DataRepository {
       };
     },
 
-    async deleteAll({ keepTernary = false } = {}) {
+    async deleteAll() {
       const tables = [...DataTables.ALL.map((t) => t.table), 'settings'];
       for (const table of tables) {
         await ok(db.from(table).delete().not('user_id', 'is', null));
       }
       // Out of any ternary too, taking your fish, postcards and dishes with you
       // (supabase/migrations/20261111000000_ternaries.sql). The shared bird keeps its days.
-      if (!keepTernary) await ok(db.rpc('ternary_leave'));
+      await ok(db.rpc('ternary_leave'));
     },
 
     async deleteAccount() {

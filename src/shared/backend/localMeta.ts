@@ -2,6 +2,8 @@ import type { LocalDb } from './localDb';
 
 export class LocalMetaKey {
   static readonly COPIED_FROM_ACCOUNT = 'copied_from_account';
+  /** What that copy held (`copyMerge`). */
+  static readonly COPY_BASE = 'copy_base';
   static readonly HEALTH_CONSENT = 'health_consent';
   static readonly SYNC_USER = 'sync_user';
   static readonly SYNC_APPLYING = 'sync_applying';
