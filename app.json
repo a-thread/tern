@@ -95,6 +95,7 @@
       ],
       "expo-sqlite",
       "expo-asset",
+      "@sentry/react-native",
       "./plugins/withNativeDebugSymbols",
       "./plugins/withoutAndroidOrientationLock",
       "./plugins/withXcodeCompilationCache",
