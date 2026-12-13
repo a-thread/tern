@@ -26,11 +26,14 @@ export class SyncLimits {
 
 const DELETIONS = 'deletions';
 const VERSION = 'version';
+/** When deletions were last read, by this phone's clock; their cursor is the account's time. */
+const CHECKED = 'deletions_checked';
 const cursorKey = (name: string) => `sync_cursor:${name}`;
 
 /** Forgets how far this phone has read, so the next pull reads everything. */
 async function clearCursors(db: LocalDb) {
-  for (const name of [...SYNC_TABLES.map((t) => t.table), DELETIONS, VERSION]) {
+  const tables = SYNC_TABLES.map((t) => t.table);
+  for (const name of [...tables, DELETIONS, VERSION, CHECKED]) {
     await setLocalMeta(db, cursorKey(name), null);
   }
 }
@@ -59,6 +62,7 @@ export type RowRef = { table: string; key: Row };
 /** Keeps the phone's log and the account's in step: newest write to a row wins. I/O only. */
 export function createSyncEngine(db: LocalDb, server: SyncServer) {
   let running: Promise<Set<string>> | null = null;
+  let following: Promise<Set<string>> | null = null;
 
   /** Writes the account's changes here without noting them to send back. */
   const quietly = (work: (tx: LocalDb) => Promise<void>) =>
@@ -211,10 +215,20 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
    */
   async function pull(): Promise<Set<string>> {
     const changed = new Set<string>();
-    const deletionsCursor = await getLocalMeta(db, cursorKey(DELETIONS));
+    let checked = await getLocalMeta(db, cursorKey(CHECKED));
+    if (checked === null) {
+      // Older versions could stamp the deletions cursor from a fast phone clock: read them again.
+      checked = await getLocalMeta(db, cursorKey(DELETIONS));
+      if (checked !== null) {
+        await db.transaction(async (tx) => {
+          await setLocalMeta(tx, cursorKey(CHECKED), checked);
+          await setLocalMeta(tx, cursorKey(DELETIONS), null);
+        });
+      }
+    }
     const stale =
-      deletionsCursor !== null &&
-      Date.now() - new Date(deletionsCursor).getTime() >
+      checked !== null &&
+      Date.now() - new Date(checked).getTime() >
         SyncLimits.DELETIONS_TRUSTED_DAYS * 24 * 60 * 60 * 1000;
     // Deletions this old are forgotten, so start over from everything the account has.
     if (stale) await forgetPulled();
@@ -239,7 +253,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       const page = await server.pull(since);
       if (page.unchanged) {
         // Nothing changed, so nothing was deleted either: the deletions read is up to date.
-        await setLocalMeta(db, cursorKey(DELETIONS), new Date().toISOString());
+        await setLocalMeta(db, cursorKey(CHECKED), new Date().toISOString());
         break;
       }
       let full = page.deletions.length >= page.page_size;
@@ -267,8 +281,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           if (!s || waiting.has(`${d.tbl}|${keyText(s, d.key)}`)) continue;
           if (await deleteIfHere(tx, s, d.key)) changed.add(s.table);
         }
-        // Even with nothing deleted, note the time so a quiet account isn't read again in full.
-        cursors[DELETIONS] ??= new Date().toISOString();
+        await setLocalMeta(tx, cursorKey(CHECKED), new Date().toISOString());
         for (const name of names) {
           await setLocalMeta(tx, cursorKey(name), cursors[name]);
         }
@@ -302,18 +315,29 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     });
   }
 
+  const start = () =>
+    (running ??= (async () => {
+      try {
+        await push();
+        return await pull();
+      } finally {
+        running = null;
+      }
+    })());
+
   return {
-    /** Sends, then brings in. One run at a time: a second call shares the first. */
+    /**
+     * Sends, then brings in. One run at a time: a call made during a run gets the next one,
+     * since this one may already have read what was waiting.
+     */
     sync(): Promise<Set<string>> {
-      running ??= (async () => {
-        try {
-          await push();
-          return await pull();
-        } finally {
-          running = null;
-        }
-      })();
-      return running;
+      if (!running) return start();
+      const next = () => {
+        following = null;
+        return start();
+      };
+      following ??= running.then(next, next);
+      return following;
     },
 
     push,
@@ -325,7 +349,11 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
 
     /** True once the account's log has been read onto this phone. */
     async hasPulled(): Promise<boolean> {
-      return (await getLocalMeta(db, cursorKey(DELETIONS))) !== null;
+      // The cursor alone is what older versions wrote.
+      return (
+        (await getLocalMeta(db, cursorKey(CHECKED))) !== null ||
+        (await getLocalMeta(db, cursorKey(DELETIONS))) !== null
+      );
     },
 
     /** The account this phone syncs with, if any. */

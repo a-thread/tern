@@ -17,10 +17,10 @@ const keyOf = (table: string, row: Row) => {
 };
 
 /** The account, as sync_push and sync_pull behave. */
-function createFakeServer(pageSize = 1000) {
+function createFakeServer(pageSize = 1000, startsAt = Date.now()) {
   const tables = new Map<string, Map<string, Row>>();
   let deletions: SyncDeletion[] = [];
-  let clock = Date.now();
+  let clock = startsAt;
   const tick = () => new Date((clock += 1000)).toISOString();
   const rowsOf = (table: string) => {
     if (!tables.has(table)) tables.set(table, new Map());
@@ -328,12 +328,66 @@ describe('sync engine', () => {
         (SyncLimits.DELETIONS_TRUSTED_DAYS + 1) * 24 * 60 * 60 * 1000,
     ).toISOString();
     await a.db.run(
-      "UPDATE meta SET value = ? WHERE key = 'sync_cursor:deletions'",
+      "UPDATE meta SET value = ? WHERE key = 'sync_cursor:deletions_checked'",
       [old],
     );
     await a.engine.sync();
     expect(await moodOn(a.db, '2026-11-01')).toBeUndefined();
     expect(await moodOn(a.db, '2026-11-28')).toBe(3);
+  });
+
+  it('hears of a deletion when the phone’s clock is ahead of the account’s', async () => {
+    const account = createFakeServer(1000, Date.now() - 60 * 60 * 1000);
+    const a = await phone(account.server);
+    const b = await phone(account.server);
+    await mood(a.db, '2026-11-28', 3);
+    await a.engine.sync();
+    await b.engine.sync();
+    await a.db.run('DELETE FROM mood_checkins');
+    await a.engine.sync();
+    await b.engine.sync();
+    expect(await moodOn(b.db, '2026-11-28')).toBeUndefined();
+  });
+
+  it('reads deletions again after a version that stamped the cursor itself', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    const b = await phone(account.server);
+    await mood(a.db, '2026-11-28', 3);
+    await a.engine.sync();
+    await b.engine.sync();
+    await a.db.run('DELETE FROM mood_checkins');
+    await a.engine.sync();
+    // As the older version left it: a cursor from a clock an hour fast, and no time checked.
+    await b.db.run(
+      "DELETE FROM meta WHERE key = 'sync_cursor:deletions_checked'",
+    );
+    await b.db.run(
+      "INSERT OR REPLACE INTO meta (key, value) VALUES ('sync_cursor:deletions', ?)",
+      [new Date(Date.now() + 60 * 60 * 1000).toISOString()],
+    );
+    expect(await b.engine.hasPulled()).toBe(true);
+    await b.engine.sync();
+    expect(await moodOn(b.db, '2026-11-28')).toBeUndefined();
+  });
+
+  it('sends an edit made during a sync as soon as that sync ends', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    await mood(a.db, '2026-11-28', 3);
+    const push = account.server.push;
+    let during: Promise<unknown> | undefined;
+    account.server.push = async (changes) => {
+      const answer = await push(changes);
+      if (!during) {
+        await mood(a.db, '2026-11-29', 4);
+        during = a.engine.sync();
+      }
+      return answer;
+    };
+    await a.engine.sync();
+    await during;
+    expect(account.rows('mood_checkins')).toHaveLength(2);
   });
 
   it('counts neither its own sent rows nor rows it already has as changed', async () => {

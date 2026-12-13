@@ -21,6 +21,7 @@ import WaterGlass from './components/WaterGlass';
 import { useDrinkCelebration } from '../../hooks/useDrinkCelebration';
 import { WaterSplashLayer } from '../WaterSplashLayer/WaterSplashLayer';
 import { t } from '../../i18n/i18n';
+import { parseTyped } from '../../i18n/typedNumber';
 
 /** Today's water on the Food screen: progress toward the goal, quick-add drink sizes and an undo. */
 export default function WaterCard({ bare = false }: { bare?: boolean }) {
@@ -62,7 +63,7 @@ function WaterCardBody({ bare }: { bare: boolean }) {
   };
 
   const addCustom = () => {
-    const typed = parseFloat((custom ?? '').replace(',', '.'));
+    const typed = parseTyped(custom ?? '');
     const oz = Number.isFinite(typed) ? fromDisplayVolume(typed) : NaN;
     if (!add(oz, customRef.current)) {
       toast.show(
