@@ -52,7 +52,7 @@
         <a href="/tern/privacy/pt/" hreflang="pt" aria-current="page">Português</a>
       </nav>
       <h1>Política de privacidade do Tern</h1>
-      <p class="updated">Última atualização: 10 de dezembro de 2026</p>
+      <p class="updated">Última atualização: 12 de dezembro de 2026</p>
 
       <!-- Legal check: Brazilian consumer law (CDC) expects information in Portuguese, so whether the English version can govern against a consumer in Brazil wants a lawyer's view. -->
       <p class="governs">
@@ -208,6 +208,18 @@
           e, se o Tern não conseguiu iniciar da última vez, o erro. Ela não
           recebe seu registro nem sua conta.
         </li>
+        <li>
+          <strong>Sentry</strong> recebe um relatório quando o Tern trava ou encontra
+          um erro inesperado, com ou sem conta: o que falhou e em que parte do
+          código do Tern, a versão do app e dados do seu celular, como o modelo e
+          a versão do sistema. Ela não recebe seu nome, e-mail, conta ou
+          registro, o que você buscou nem um histórico do que você fez no app. O
+          Tern remove endereços da web, e-mails, números e texto entre aspas das
+          mensagens de erro que ele trata; uma falha no código do próprio sistema
+          do celular é enviada como o sistema a descreve. Como em qualquer
+          requisição na web, a Sentry pode ver seu endereço IP. A Purlieus se
+          baseia em seu legítimo interesse em manter o Tern funcionando.
+        </li>
       </ul>
 
       <h2>Passos, treinos, sono e seu app de saúde</h2>
@@ -342,9 +354,9 @@
           Nunca é vendido nem usado para publicidade.
         </li>
         <li>
-          <strong>Consentimento</strong>: nada sai do seu celular para o
+          <strong>Consentimento</strong>: nada do seu registro sai do seu celular para o
           servidor do Tern até você concordar, e você pode retirar esse
-          consentimento nos Ajustes.
+          consentimento nos Ajustes. Os relatórios de falhas são à parte: vão para a Sentry, como descrito em <a href="#others">Quem mais lida com seus dados</a>.
         </li>
         <li>
           <strong>Seus direitos</strong>: exportar, apagar ou retirar o
@@ -357,12 +369,16 @@
       <p>
         As informações nutricionais de alimentos embalados vêm do Open Food
         Facts, usadas sob a Open Database License, e as de alimentos do dia a
-        dia vêm do USDA FoodData Central (domínio público). Quando você busca um
-        alimento ou escaneia um código de barras, o texto da busca ou o número
-        do código de barras é enviado a essas bases de dados públicas para a
-        consulta. Nada mais sobre você ou sua conta é enviado junto, embora,
-        como em qualquer requisição na web, esses serviços possam ver seu
-        endereço IP.
+        dia vêm do USDA FoodData Central (domínio público). Quando você escaneia
+        um código de barras ou busca alimentos embalados, o número ou o texto da
+        busca é enviado ao Open Food Facts. Uma busca de alimentos do dia a dia
+        vai para o servidor do Tern (Supabase), que consulta o USDA e guarda o
+        texto da busca e a resposta do USDA por até 90 dias para não precisar
+        perguntar de novo, sem nada que diga quem buscou. Se não for possível
+        falar com o servidor do Tern, seu celular pode consultar o USDA
+        diretamente. Nada mais sobre você ou sua conta é enviado com a busca,
+        embora, como em qualquer requisição na web, esses serviços possam ver seu
+        endereço IP. Isso vale com ou sem conta.
       </p>
 
       <h2>Câmera</h2>
