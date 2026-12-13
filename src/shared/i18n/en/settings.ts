@@ -392,6 +392,7 @@ export const settings = {
     sleepWeek_one: '{{count}} night in the past week',
     sleepWeek_other: '{{count}} nights in the past week',
     noSleepWeek: 'None in the past week',
+    sleepReadError: "Couldn't read sleep: {{error}}",
     workoutsOff: 'Off. Movement you log by hand still counts',
     needsPermission: "Tern can't read these yet",
     allowAccess: 'Allow access',

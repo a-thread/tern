@@ -263,6 +263,18 @@ describe('Health data screen', () => {
     await findByText('1 night in the past week');
   });
 
+  it('shows why sleep could not be read', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const sleepReader = createMemorySleepReader([]);
+    await sleepReader.connect();
+    jest.spyOn(sleepReader, 'getRange').mockRejectedValue(new Error('denied'));
+    const { findByText } = await open(source(HealthAccess.Connected), {
+      sleepReader,
+    });
+    await findByText("Couldn't read sleep: denied");
+  });
+
   it('Sync now says so when reading sleep fails', async () => {
     jest.replaceProperty(Platform, 'OS', 'android');
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});

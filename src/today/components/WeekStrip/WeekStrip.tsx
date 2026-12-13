@@ -16,6 +16,7 @@ import { easeLayout } from '../../utils/easeLayout';
 import { formatDayRange, weekdayLetter } from '@shared/utils/date';
 import { weekOf } from '@/domain/activity/models/dayRecord';
 import { weekRange } from './utils/weekRange';
+import { useShortNight } from './hooks/useShortNight';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { factForDay } from './utils/ternFacts';
@@ -46,6 +47,7 @@ export function WeekStrip({
     showToday,
   } = useViewedDay();
   const { settings } = useSettings();
+  const shortNight = useShortNight();
   const {
     days,
     week: thisWeek,
@@ -194,7 +196,9 @@ export function WeekStrip({
             accessibilityRole='button'
           >
             <Text style={[s.restLink, s.anchored]}>
-              {t('today.weekStrip.takeTodayAsA', { restLeft })}
+              {shortNight
+                ? t('today.weekStrip.shortNight', { restLeft })
+                : t('today.weekStrip.takeTodayAsA', { restLeft })}
             </Text>
           </Pressable>
         </View>

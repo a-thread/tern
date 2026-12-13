@@ -29,6 +29,39 @@ function coveredMinutes(samples: readonly SleepSample[]): number {
   return Math.round(total / 60_000);
 }
 
+const asleepIn = (group: readonly SleepSample[]) =>
+  group.filter((s) => SleepStages.ASLEEP.includes(s.stage));
+
+const span = (group: readonly SleepSample[]) => ({
+  start: Math.min(...group.map((s) => Date.parse(s.start))),
+  end: Math.max(...group.map((s) => Date.parse(s.end))),
+});
+
+/** Joins the parts of a broken night; an evening or morning nap is too short to count as one. */
+function joinBrokenNights(groups: readonly SleepSample[][]): SleepSample[][] {
+  const out: SleepSample[][] = [];
+  // Some trackers only write "in bed"; then that's the best measure there is.
+  const measured = groups.some((g) => asleepIn(g).length > 0);
+  const isLong = (g: SleepSample[]) =>
+    coveredMinutes(measured ? asleepIn(g) : g) >=
+    SleepLimits.LONG_STRETCH_MINUTES;
+  for (const group of groups) {
+    const last = out[out.length - 1];
+    if (
+      last &&
+      span(group).start - span(last).end <=
+        SleepLimits.WAKEFUL_GAP_MINUTES * 60_000 &&
+      span(group).end - span(last).start <=
+        SleepLimits.MAX_JOINED_MINUTES * 60_000 &&
+      isLong(last) &&
+      isLong(group)
+    )
+      last.push(...group);
+    else out.push([...group]);
+  }
+  return out;
+}
+
 function sessionsOf(source: string, samples: SleepSample[]): Session[] {
   const sorted = [...samples].sort((a, b) => a.start.localeCompare(b.start));
   const groups: SleepSample[][] = [];
@@ -40,9 +73,8 @@ function sessionsOf(source: string, samples: SleepSample[]): Session[] {
     groups[groups.length - 1].push(s);
     groupEnd = Math.max(groupEnd, Date.parse(s.end));
   }
-  return groups.map((group) => {
-    const asleep = group.filter((s) => SleepStages.ASLEEP.includes(s.stage));
-    // Some trackers only write "in bed"; then that's the best measure there is.
+  return joinBrokenNights(groups).map((group) => {
+    const asleep = asleepIn(group);
     const counted = asleep.length ? asleep : group;
     const starts = group.map((s) => s.start).sort();
     const ends = group.map((s) => s.end).sort();

@@ -28,6 +28,28 @@ export const postcardColors = {
   backdrop: 'rgba(20,15,10,0.62)',
 } as const;
 
+/**
+ * The digestion check-in's weather, the same in light and dark like the sleep sky. `skies` run
+ * from rating 1 (storm) to 5 (sunny): top, bottom, and the ink for words over it.
+ */
+export const weatherColors = {
+  calm: { top: '#A9C2CE', bottom: '#E1EAED', ink: '#1F2D38' },
+  skies: [
+    { top: '#1F2635', bottom: '#48536A', ink: '#FBFAF7' },
+    { top: '#3F5266', bottom: '#748CA0', ink: '#FBFAF7' },
+    { top: '#98A6B1', bottom: '#CDD5DA', ink: '#1F2D38' },
+    { top: '#8CC0D8', bottom: '#E3F0F2', ink: '#1F2D38' },
+    { top: '#86C5E0', bottom: '#FBE3AC', ink: '#1F2D38' },
+  ],
+  sun: '#F5B942',
+  whiteCloud: '#FFFFFF',
+  greyCloud: '#AAB6BF',
+  rainCloud: '#C3D0DA',
+  stormCloud: '#8791A6',
+  rain: '#CDE6F4',
+  bolt: '#F7D46A',
+} as const;
+
 export const gradients = {
   /** A postcard's sky. */
   dawn: ['#2E4257', '#5C6F92', '#A9849E', '#E0A98C'],

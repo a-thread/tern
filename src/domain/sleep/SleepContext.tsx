@@ -39,6 +39,8 @@ type SleepContextValue = {
   nights: Record<string, SleepNight>;
   /** The health app's nights before any are merged with what was logged by hand. */
   readNights: Record<string, SleepNight>;
+  /** Why the last read of the health app failed; null when it worked. */
+  readError: string | null;
   /** The viewed day's night: the one that ended that morning. */
   onDay: SleepNight | undefined;
   /** The health app usually brings a night, so a missing one may still be on its way. */
@@ -121,6 +123,7 @@ export function SleepProvider({
       connect: read.connect,
       nights,
       readNights: read.nights,
+      readError: read.readError,
       onDay: nights[day],
       waitingForHealth: waiting,
       usual,
@@ -141,6 +144,7 @@ export function SleepProvider({
       read.connect,
       nights,
       read.nights,
+      read.readError,
       day,
       waiting,
       usual,

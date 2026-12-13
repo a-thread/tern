@@ -100,5 +100,20 @@ export function useAdaptiveTarget() {
     [updateSettings, week],
   );
 
-  return { available, on, estimate, suggestion, offer, apply, dismiss };
+  /** Opting out entirely; Settings turns it back on. */
+  const turnOff = useCallback(
+    () => updateSettings({ adaptTarget: false }),
+    [updateSettings],
+  );
+
+  return {
+    available,
+    on,
+    estimate,
+    suggestion,
+    offer,
+    apply,
+    dismiss,
+    turnOff,
+  };
 }

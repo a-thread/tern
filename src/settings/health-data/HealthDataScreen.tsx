@@ -189,9 +189,11 @@ export default function HealthDataScreen() {
       ? t('settings.healthData.sleepOff')
       : sleepRow === HealthRowState.NeedsPermission
         ? t('settings.healthData.needsPermission')
-        : sleepCount > 0
-          ? t('settings.healthData.sleepWeek', { count: sleepCount })
-          : t('settings.healthData.noSleepWeek');
+        : sleep.readError
+          ? t('settings.healthData.sleepReadError', { error: sleep.readError })
+          : sleepCount > 0
+            ? t('settings.healthData.sleepWeek', { count: sleepCount })
+            : t('settings.healthData.noSleepWeek');
 
   return (
     <View
