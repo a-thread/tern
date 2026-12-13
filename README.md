@@ -99,7 +99,7 @@ Copy [.env.example](.env.example) to `.env` (gitignored). Every variable is opti
 | `EXPO_PUBLIC_SUPABASE_URL`                        | Supabase project URL. Blank runs on local sample data.                  |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY`                   | Supabase publishable key (or the legacy anon key). Safe to ship.        |
 | `EXPO_PUBLIC_HEALTH`                              | Set to `1` in a dev build to read Health Connect or Apple Health.       |
-| `EXPO_PUBLIC_USDA_API_KEY`                        | Enables everyday-food search. Blank falls back to Open Food Facts.      |
+| `EXPO_PUBLIC_USDA_API_KEY`                        | Everyday-food search; a fallback once `food-search` is deployed.        |
 | `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` / `_IOS_KEY` | Tern Plus through RevenueCat (dev build). Blank simulates buying, free. |
 
 To run against your own backend, follow [supabase/README.md](supabase/README.md) to create
