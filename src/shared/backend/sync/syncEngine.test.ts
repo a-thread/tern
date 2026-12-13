@@ -154,7 +154,7 @@ describe('sync engine', () => {
     await mood(db, '2026-11-27', 2);
     expect(await outbox(db)).toBe(0);
     await engine.start('u1', false);
-    await engine.quietly(() => mood(db, '2026-11-28', 4));
+    await engine.quietly((tx) => mood(tx, '2026-11-28', 4));
     expect(await outbox(db)).toBe(0);
     await engine.stop();
     await mood(db, '2026-11-28', 5);
@@ -179,6 +179,37 @@ describe('sync engine', () => {
     await a.engine.sync();
     expect(await moodOn(a.db, '2026-11-28')).toBe(8);
     expect(await moodOn(b.db, '2026-11-28')).toBe(8);
+  });
+
+  it('keeps an edit made while the pull was on its way', async () => {
+    const account = createFakeServer();
+    const { db, engine } = await phone(account.server);
+    await mood(db, '2026-11-28', 3);
+    const pull = account.server.pull;
+    account.server.pull = async (since) => {
+      const page = await pull(since);
+      account.server.pull = pull;
+      await mood(db, '2026-11-28', 7);
+      return page;
+    };
+
+    await engine.sync();
+    expect(await moodOn(db, '2026-11-28')).toBe(7);
+    await engine.sync();
+    expect(account.rows('mood_checkins')).toEqual([
+      expect.objectContaining({ mood: 7 }),
+    ]);
+  });
+
+  it('notes a write made while the account’s changes are being applied', async () => {
+    const { db, engine } = await phone(createFakeServer().server);
+    let written: Promise<void> | undefined;
+    await engine.quietly(async (tx) => {
+      written = mood(db, '2026-11-28', 4);
+      await mood(tx, '2026-11-01', 1);
+    });
+    await written;
+    expect(await outbox(db)).toBe(1);
   });
 
   it('deletes on the other phone what one phone deleted', async () => {
@@ -291,7 +322,7 @@ describe('sync engine', () => {
     await mood(a.db, '2026-11-28', 3);
     await a.engine.sync();
     // A row the account no longer has, and no deletion to say so.
-    await a.engine.quietly(() => mood(a.db, '2026-11-01', 1));
+    await a.engine.quietly((tx) => mood(tx, '2026-11-01', 1));
     const old = new Date(
       Date.now() -
         (SyncLimits.DELETIONS_TRUSTED_DAYS + 1) * 24 * 60 * 60 * 1000,

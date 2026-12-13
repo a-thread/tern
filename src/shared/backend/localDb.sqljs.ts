@@ -1,11 +1,11 @@
 import initSqlJs from 'sql.js';
-import { migrateLocalDb, type LocalDb } from './localDb';
+import { createLocalDb, migrateLocalDb, type LocalDb } from './localDb';
 
 /** sql.js for tests: the phone's SQL engine, in memory. */
 export async function createSqlJsDb(): Promise<LocalDb> {
   const SQL = await initSqlJs();
   const db = new SQL.Database();
-  return {
+  return createLocalDb({
     exec: async (sql) => {
       db.exec(sql);
     },
@@ -19,7 +19,7 @@ export async function createSqlJsDb(): Promise<LocalDb> {
       statement.free();
       return out;
     },
-  };
+  });
 }
 
 /** A fresh test database with the app's schema, as a phone has it after opening. */
