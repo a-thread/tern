@@ -2,7 +2,7 @@
   "ios": {
     "CFBundleDisplayName": "Tern",
     "NSCameraUsageDescription": "O Tern usa a câmera para ler códigos de barras de alimentos. Nada é gravado nem salvo.",
-    "NSHealthShareUsageDescription": "O Tern lê seus passos e treinos do app Saúde para mostrar seu movimento diário e sua sequência. Nada é compartilhado nem vendido.",
+    "NSHealthShareUsageDescription": "O Tern lê seus passos, treinos e sono do app Saúde para mostrar seu movimento diário, sua sequência e suas noites. Nada é compartilhado nem vendido.",
     "NSHealthUpdateUsageDescription": "O Tern só lê dados do app Saúde. Ele nunca grava nem altera seus dados de saúde."
   },
   "android": {
