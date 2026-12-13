@@ -15,6 +15,7 @@ import {
   type SavedMealItem,
 } from '@/domain/saved-meals/models/savedMeals';
 import { typedServing } from '@/domain/food/models/servingText';
+import { parseTyped } from '@shared/i18n/typedNumber';
 
 /** A food typed in by hand: what it's called, its serving, and the numbers as entered. */
 export type Homemade = {
@@ -97,7 +98,7 @@ export function batchItem(h: Homemade): SavedMealItem {
 
 /** A calorie or macro figure as typed ("62,5" or "62.5"); 0 when left blank. */
 export function typedNutrient(text: string): number {
-  const n = parseFloat(text.replace(',', '.'));
+  const n = parseTyped(text);
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 

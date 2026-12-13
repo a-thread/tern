@@ -1,6 +1,7 @@
 import { round1 } from '@shared/utils/number';
 import type { Portion } from '../sources/searchResult';
 import { t } from '@shared/i18n/i18n';
+import { parseTyped } from '@shared/i18n/typedNumber';
 import { servingLabelText } from './portionText';
 
 /** "100 g" or "1.5 cup (237 g)"; null for "1 bar". */
@@ -49,7 +50,7 @@ export class TypedLimits {
 
 /** Accepts "40,5"; the cap is on weight, so `gramsPerUnit` scales it (176 oz passes, 177 doesn't). */
 export function parseGrams(text: string, gramsPerUnit = 1): number | null {
-  const n = parseFloat(text.replace(',', '.'));
+  const n = parseTyped(text);
   return Number.isFinite(n) &&
     n > 0 &&
     n * gramsPerUnit <= TypedLimits.MAX_GRAMS
