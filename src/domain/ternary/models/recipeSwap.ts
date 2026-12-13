@@ -1,6 +1,6 @@
 import type { Tier } from '../../food/models/foodEntry';
 import { parseMeasure } from '../../food/models/measure';
-import { Servings } from '../../food/models/servings';
+import { fiberField, Servings } from '../../food/models/servings';
 import {
   type SavedMealItem,
   SavedMealLimits,
@@ -58,6 +58,7 @@ export function cleanSharedItems(raw: unknown): SavedMealItem[] | undefined {
           protein: nonNegative(i.protein),
           carbs: nonNegative(i.carbs),
           fat: nonNegative(i.fat),
+          ...fiberField(finite(i.fiber) && i.fiber >= 0 ? i.fiber : undefined),
           tier,
           measure: parseMeasure(i.measure),
           ...(i.batch === true ? { batch: true } : {}),

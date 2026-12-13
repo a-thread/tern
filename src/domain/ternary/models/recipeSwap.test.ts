@@ -70,4 +70,13 @@ describe('a friend’s recipe as it arrives', () => {
     const [item] = cleanSharedItems([{ name: 'Rice', servings: 2 }])!;
     expect(item.servingLabel).toBe('1 serving');
   });
+
+  it('keeps a food’s fiber, and leaves it unknown when it isn’t a number', () => {
+    const [beans, rice] = cleanSharedItems([
+      { name: 'Beans', servings: 1, fiber: 7.5 },
+      { name: 'Rice', servings: 1, fiber: 'lots' },
+    ])!;
+    expect(beans.fiber).toBe(7.5);
+    expect(rice).not.toHaveProperty('fiber');
+  });
 });
