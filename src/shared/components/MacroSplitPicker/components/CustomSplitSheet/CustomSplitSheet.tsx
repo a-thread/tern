@@ -58,6 +58,7 @@ export function CustomSplitSheet({
             {t('shared.customSplitSheet.customSplit')}
           </Text>
           <Pressable
+            accessibilityRole='button'
             onPress={onClose}
             hitSlop={10}
             accessibilityLabel={t('shared.customSplitSheet.close')}

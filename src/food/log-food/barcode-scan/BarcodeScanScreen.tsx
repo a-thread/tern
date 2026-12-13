@@ -49,6 +49,7 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
     <View style={[s.wrap, { paddingTop: insets.top }]}>
       <View style={s.nav}>
         <Pressable
+          accessibilityRole='button'
           onPress={() =>
             pick ? navigation.goBack() : navigation.getParent()?.goBack()
           }
@@ -110,6 +111,7 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
               {t('food.barcodeScan.ternOnlyUsesThe')}
             </Text>
             <Pressable
+              accessibilityRole='button'
               onPress={() =>
                 permission.canAskAgain
                   ? requestPermission()
@@ -136,6 +138,7 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
             </Text>
             <View style={s.cardActions}>
               <Pressable
+                accessibilityRole='button'
                 onPress={() =>
                   addByHand({ barcode: phase.barcode, name: phase.name })
                 }
@@ -145,7 +148,11 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
                   {t('food.barcodeScan.addItYourself')}
                 </Text>
               </Pressable>
-              <Pressable onPress={scanAgain} hitSlop={8}>
+              <Pressable
+                accessibilityRole='button'
+                onPress={scanAgain}
+                hitSlop={8}
+              >
                 <Text style={s.altAction}>
                   {t('food.barcodeScan.scanAgain')}
                 </Text>
@@ -160,7 +167,11 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
             <Text style={s.cardBody}>
               {t('food.barcodeScan.checkYourConnectionAnd')}
             </Text>
-            <Pressable onPress={scanAgain} hitSlop={8}>
+            <Pressable
+              accessibilityRole='button'
+              onPress={scanAgain}
+              hitSlop={8}
+            >
               <Text style={s.action}>{t('food.barcodeScan.tryAgain')}</Text>
             </Pressable>
           </View>
@@ -183,6 +194,7 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
               accessibilityLabel={t('food.barcodeScan.barcodeNumber')}
             />
             <Pressable
+              accessibilityRole='button'
               onPress={() => lookup(code)}
               disabled={
                 !isValidBarcode(code) || phase.kind === ScanPhaseKind.Looking
@@ -193,12 +205,20 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
             </Pressable>
           </View>
         ) : (
-          <Pressable onPress={() => setTyping(true)} hitSlop={8}>
+          <Pressable
+            accessibilityRole='button'
+            onPress={() => setTyping(true)}
+            hitSlop={8}
+          >
             <Text style={s.alt}>{t('food.barcodeScan.enterCodeManually')}</Text>
           </Pressable>
         )}
 
-        <Pressable onPress={() => addByHand()} hitSlop={8}>
+        <Pressable
+          accessibilityRole='button'
+          onPress={() => addByHand()}
+          hitSlop={8}
+        >
           <Text style={s.altPlain}>{t('food.barcodeScan.orCreateAFood')}</Text>
         </Pressable>
 

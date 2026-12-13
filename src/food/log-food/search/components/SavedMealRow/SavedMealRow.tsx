@@ -9,6 +9,7 @@ import {
 } from '@/domain/saved-meals/models/savedMeals';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 /** A saved meal: its name, how many foods it holds and, if shown, its calories. */
 export function SavedMealRow({
@@ -21,7 +22,9 @@ export function SavedMealRow({
   const { colors } = useTheme();
   const { showCalories } = useFoodDisplay();
   // A recipe shows one serving, since that is what gets logged.
-  const cals = Math.round(savedMealTotals(meal.items).calories / meal.servings);
+  const cals = formatNumber(
+    Math.round(savedMealTotals(meal.items).calories / meal.servings),
+  );
   const n = meal.items.length;
   return (
     <Row

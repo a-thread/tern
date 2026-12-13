@@ -7,7 +7,7 @@
  *   npx tsx scripts/buildFlockIcons.ts "path/to/Arctic Tern Flying Logo"
  *
  * jimp-compact comes with Expo's image tools, so nothing extra needs installing. Change the
- * order here and `FlockIcons.SOURCES` in JourneyMap.tsx together.
+ * order here and `FlockLooks.SOURCES` (src/journey/models/flockLooks.ts) together.
  */
 import { join } from 'node:path';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -40,7 +40,10 @@ async function main() {
     const ink = rgb(flockColors[i]);
     const img = await Jimp.read(join(source, `${pose}.png`));
     const { width, height, data } = img.bitmap;
-    let minX = width, minY = height, maxX = 0, maxY = 0;
+    let minX = width,
+      minY = height,
+      maxX = 0,
+      maxY = 0;
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
         const p = (y * width + x) * 4;
@@ -60,7 +63,11 @@ async function main() {
     const side = Math.max(w, h);
     img.crop(minX, minY, w, h);
     const square = new Jimp(side, side, 0x00000000);
-    square.composite(img, Math.round((side - w) / 2), Math.round((side - h) / 2));
+    square.composite(
+      img,
+      Math.round((side - w) / 2),
+      Math.round((side - h) / 2),
+    );
     square.resize(SIZE, SIZE, Jimp.RESIZE_BICUBIC);
     const name = `flock-${pose.toLowerCase().replace(/\s+/g, '-')}.png`;
     await square.writeAsync(join(OUT, name));

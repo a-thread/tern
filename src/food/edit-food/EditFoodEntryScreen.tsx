@@ -33,6 +33,7 @@ import {
 import { servingLabelText } from '../../domain/food/models/portionText';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'EditFood'>;
 
@@ -135,8 +136,8 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
           <View style={s.calCard}>
             <Text style={s.calBig}>
               {amountText
-                ? Math.round(amountText.calories)
-                : Math.round(entry.calories * servings)}
+                ? formatNumber(Math.round(amountText.calories))
+                : formatNumber(Math.round(entry.calories * servings))}
             </Text>
             <Text style={s.calLabel}>
               {amountText
@@ -204,7 +205,11 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
             disabled={needsAmount}
           />
         </View>
-        <Pressable style={s.deleteBtn} onPress={confirmDelete}>
+        <Pressable
+          accessibilityRole='button'
+          style={s.deleteBtn}
+          onPress={confirmDelete}
+        >
           <Text style={s.deleteText}>
             {t('food.editFoodEntry.removeFromLog')}
           </Text>

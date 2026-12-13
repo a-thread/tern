@@ -46,6 +46,7 @@ import { useRootNavigation } from '../navigation/useAppNavigation';
 import { TipOverlay } from '@shared/components/TipOverlay/TipOverlay';
 import { useFoodTips } from './hooks/useFoodTips';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 export default function FoodScreen() {
   const { colors } = useTheme();
@@ -153,7 +154,7 @@ export default function FoodScreen() {
             const planned = writable
               ? plannedLog.filter((f) => f.meal === key)
               : [];
-            const cals = Math.round(mealTotals(workingLog, key));
+            const cals = formatNumber(Math.round(mealTotals(workingLog, key)));
             const core = Meals.CORE.includes(key);
             const skipped = skippedMeals.includes(key);
             const name = label.toLowerCase();
@@ -390,6 +391,7 @@ function FoodRow({
   const s = useStyles();
   return (
     <Pressable
+      accessibilityRole={onPress ? 'button' : undefined}
       style={[s.foodRow, item.planned && s.plannedRow]}
       android_ripple={onPress ? { color: colors.doveTint } : undefined}
       onPress={onPress}
@@ -423,7 +425,7 @@ function FoodRow({
       ) : null}
       {showCalories ? (
         <Text style={s.foodCals}>
-          {Math.round(item.calories * item.servings)}
+          {formatNumber(Math.round(item.calories * item.servings))}
         </Text>
       ) : null}
       {onPress ? <Chevron /> : null}

@@ -236,10 +236,7 @@ export const settings: Messages<typeof en> = {
     deleteAllYourData: 'Apagar todos os seus dados?',
     thisErasesYourFood:
       'Isso apaga do Tern seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. Você vai sair da conta, e seu login continua para você recomeçar do zero.',
-    thisErasesYourFood2:
-      'Isso apaga do Tern seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. O Tern recomeça do zero.',
-    thisErasesYourFood3:
-      'Isso apaga deste celular seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. Você vai sair da conta, e seu login continua para você recomeçar do zero.',
+
     thisErasesYourFood4:
       'Isso apaga deste celular seu registro de comida, refeições salvas, pesagens, água, movimento, histórico de medicação e humor, histórico de sono e digestão, registros depois das refeições, notas do dia, pontos de rota, dias de descanso e ajustes. Não dá para desfazer. O Tern recomeça do zero.',
     delete: 'Apagar',

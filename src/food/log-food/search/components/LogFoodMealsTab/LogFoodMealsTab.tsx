@@ -30,7 +30,11 @@ export function LogFoodMealsTab({
   const { yourMeals, pastMeals, trimmed } = lookup;
   return (
     <>
-      <Pressable style={s.newMeal} onPress={onNewMeal}>
+      <Pressable
+        accessibilityRole='button'
+        style={s.newMeal}
+        onPress={onNewMeal}
+      >
         <Icon name='plus' size={15} color={colors.coral} />
         <Text style={s.newMealText}>{t('food.logFoodMealsTab.newMeal')}</Text>
       </Pressable>

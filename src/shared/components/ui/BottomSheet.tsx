@@ -94,6 +94,7 @@ export function BottomSheet({
         style={[StyleSheet.absoluteFill, s.scrim, { opacity: fade }]}
       >
         <Pressable
+          accessibilityRole='button'
           style={{ flex: 1 }}
           onPress={onClose}
           accessibilityLabel={t('shared.bottomSheet.close')}

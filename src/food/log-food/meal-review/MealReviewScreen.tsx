@@ -64,7 +64,7 @@ export default function MealReviewScreen({ navigation, route }: Props) {
             {t('food.mealReview.foods', { count: entries.length })}
             {showCalories
               ? t('food.mealReview.cal', {
-                  calories: Math.round(totals.calories),
+                  calories: formatNumber(Math.round(totals.calories)),
                 })
               : ''}
           </Text>
@@ -125,6 +125,7 @@ export default function MealReviewScreen({ navigation, route }: Props) {
         </View>
         {entries.length ? (
           <Pressable
+            accessibilityRole='button'
             onPress={() => root?.navigate('SaveMeal', { meal })}
             hitSlop={8}
             style={s.link}

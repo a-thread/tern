@@ -236,10 +236,7 @@ export const settings: Messages<typeof en> = {
     deleteAllYourData: '¿Borrar todos tus datos?',
     thisErasesYourFood:
       'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
-    thisErasesYourFood2:
-      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
-    thisErasesYourFood3:
-      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
+
     thisErasesYourFood4:
       'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
     delete: 'Borrar',

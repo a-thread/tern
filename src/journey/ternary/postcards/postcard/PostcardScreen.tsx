@@ -86,6 +86,7 @@ export default function PostcardScreen({ navigation, route }: Props) {
     <Pressable
       style={s.overlay}
       onPress={() => navigation.goBack()}
+      accessible={false}
       accessibilityLabel={t('journey.postcard.closeThePostcard')}
     >
       <Pressable

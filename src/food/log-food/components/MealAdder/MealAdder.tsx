@@ -24,6 +24,7 @@ import type { LogFoodStackParamList } from '../../navigation';
 import ItemRow from '@/food/components/ItemRow/ItemRow';
 import { RecipeServings } from '@/food/components/RecipeServings/RecipeServings';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Nav = NativeStackNavigationProp<LogFoodStackParamList>;
 
@@ -51,7 +52,10 @@ export function useMealAdder(
           batch
             ? 'food.mealAdder.foodsCalPerServing'
             : 'food.mealAdder.foodsCal',
-          { count: items.length, calories: Math.round(totals.calories) },
+          {
+            count: items.length,
+            calories: formatNumber(Math.round(totals.calories)),
+          },
         )
       : t('food.mealAdder.foods', { count: items.length })) +
     (showMacros

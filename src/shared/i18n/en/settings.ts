@@ -225,10 +225,7 @@ export const settings = {
     deleteAllYourData: 'Delete all your data?',
     thisErasesYourFood:
       "This erases your food log, saved meals, weigh-ins, water, movement, medication and mood history, sleep and digestion history, after-meal check-ins, day notes, waypoints, rest days and settings from Tern. It can't be undone. You'll be signed out, and your login stays so you can start fresh.",
-    thisErasesYourFood2:
-      "This erases your food log, saved meals, weigh-ins, water, movement, medication and mood history, sleep and digestion history, after-meal check-ins, day notes, waypoints, rest days and settings from Tern. It can't be undone. Tern starts fresh.",
-    thisErasesYourFood3:
-      "This erases your food log, saved meals, weigh-ins, water, movement, medication and mood history, sleep and digestion history, after-meal check-ins, day notes, waypoints, rest days and settings from this phone. It can't be undone. You'll be signed out, and your login stays so you can start fresh.",
+
     thisErasesYourFood4:
       "This erases your food log, saved meals, weigh-ins, water, movement, medication and mood history, sleep and digestion history, after-meal check-ins, day notes, waypoints, rest days and settings from this phone. It can't be undone. Tern starts fresh.",
     delete: 'Delete',

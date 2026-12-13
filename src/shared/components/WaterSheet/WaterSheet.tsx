@@ -22,6 +22,7 @@ export default function WaterSheet({
     <BottomSheet visible={visible} onClose={onClose} onHidden={onHidden}>
       <View style={s.top}>
         <Pressable
+          accessibilityRole='button'
           onPress={onClose}
           hitSlop={10}
           accessibilityLabel={t('shared.action.close')}

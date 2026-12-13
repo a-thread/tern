@@ -99,12 +99,8 @@ export function DataSection() {
     confirm({
       title: t('settings.dataSection.deleteAllYourData'),
       message: signedIn
-        ? signedIn
-          ? t('settings.dataSection.thisErasesYourFood')
-          : t('settings.dataSection.thisErasesYourFood2')
-        : signedIn
-          ? t('settings.dataSection.thisErasesYourFood3')
-          : t('settings.dataSection.thisErasesYourFood4'),
+        ? t('settings.dataSection.thisErasesYourFood')
+        : t('settings.dataSection.thisErasesYourFood4'),
       action: t('settings.dataSection.delete'),
       onConfirm: async () => {
         setBusy(true);

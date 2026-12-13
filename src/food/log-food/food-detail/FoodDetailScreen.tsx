@@ -46,6 +46,7 @@ import {
 import { useFoodSizes } from '../hooks/useFoodSizes';
 import type { LogFoodStackParamList } from '../navigation';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'FoodDetail'>;
 
@@ -183,7 +184,9 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
             {showCalories ? (
               <View>
                 <Text style={s.calBig}>
-                  {sizesLoading ? '–' : Math.round(shown.calories)}
+                  {sizesLoading
+                    ? '–'
+                    : formatNumber(Math.round(shown.calories))}
                 </Text>
                 <Text style={s.calLabel}>{t('food.foodDetail.calories')}</Text>
               </View>

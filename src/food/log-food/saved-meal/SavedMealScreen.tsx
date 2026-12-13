@@ -125,11 +125,21 @@ export default function SavedMealScreen({ navigation, route }: Props) {
           scaleNoun={t('food.savedMeal.saved')}
         />
 
-        <Pressable onPress={editMeal} hitSlop={8} style={s.editBtn}>
+        <Pressable
+          accessibilityRole='button'
+          onPress={editMeal}
+          hitSlop={8}
+          style={s.editBtn}
+        >
           <Text style={s.editText}>{t('food.savedMeal.editMeal')}</Text>
         </Pressable>
 
-        <Pressable onPress={confirmDelete} hitSlop={8} style={s.deleteBtn}>
+        <Pressable
+          accessibilityRole='button'
+          onPress={confirmDelete}
+          hitSlop={8}
+          style={s.deleteBtn}
+        >
           <Text style={s.deleteText}>
             {t('food.savedMeal.deleteSavedMeal2')}
           </Text>

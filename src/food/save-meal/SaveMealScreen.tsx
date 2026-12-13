@@ -33,6 +33,7 @@ import { useFoodDisplay } from '../../domain/food/hooks/useFoodDisplay';
 import ItemRow from '../components/ItemRow/ItemRow';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SaveMeal'>;
 
@@ -150,7 +151,7 @@ export default function SaveMealScreen({ navigation, route }: Props) {
             ? t('food.saveMeal.foodsFromCal', {
                 count: items.length,
                 mealLabel,
-                calories,
+                calories: formatNumber(calories),
               })
             : t('food.saveMeal.foodsFrom', { count: items.length, mealLabel })}
         </GroupLabel>
