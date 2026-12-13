@@ -91,6 +91,7 @@ jobs:
           app-version: ${{ needs.version.outputs.next }}
           expo-token: ${{ secrets.EXPO_TOKEN }}
           source-map-key: ${{ secrets.SOURCE_MAP_KEY }}
+          sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
   # Included once the repo variable IOS_RELEASES is 'true' (after iOS credentials exist in EAS).
   # Builds and uploads in one job: altool needs macOS, and a second macOS job would queue for a
@@ -113,6 +114,7 @@ jobs:
           app-version: ${{ needs.version.outputs.next }}
           expo-token: ${{ secrets.EXPO_TOKEN }}
           source-map-key: ${{ secrets.SOURCE_MAP_KEY }}
+          sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
           linux-runtime: ${{ needs.version.outputs.current-ios }}
       - name: Wait for the checks
         env:
@@ -151,6 +153,7 @@ jobs:
           app-version: ${{ needs.version.outputs.next }}
           expo-token: ${{ secrets.EXPO_TOKEN }}
           source-map-key: ${{ secrets.SOURCE_MAP_KEY }}
+          sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
   # Publish once something shipped and nothing failed.
   publish:

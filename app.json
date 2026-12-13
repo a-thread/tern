@@ -95,7 +95,13 @@
       ],
       "expo-sqlite",
       "expo-asset",
-      "@sentry/react-native",
+      [
+        "@sentry/react-native",
+        {
+          "organization": "purlieus-llc",
+          "project": "tern"
+        }
+      ],
       "./plugins/withNativeDebugSymbols",
       "./plugins/withoutAndroidOrientationLock",
       "./plugins/withXcodeCompilationCache",

@@ -17,6 +17,9 @@ inputs:
   linux-runtime:
     description: The iOS runtime the version job worked out on Linux, to warn if this one differs
     default: ''
+  sentry-auth-token:
+    description: SENTRY_AUTH_TOKEN, to upload source maps; empty skips the upload
+    default: ''
 
 runs:
   using: composite
@@ -55,8 +58,10 @@ runs:
       env:
         EXPO_TOKEN: ${{ inputs.expo-token }}
         APP_VERSION: ${{ inputs.app-version }}
+        SENTRY_AUTH_TOKEN: ${{ inputs.sentry-auth-token }}
         LINUX_RUNTIME: ${{ inputs.linux-runtime }}
       run: |
+        if [ -z "$SENTRY_AUTH_TOKEN" ]; then export SENTRY_DISABLE_AUTO_UPLOAD=true; fi
         export XCODE_CAS_PATH="$RUNNER_TEMP/xcode-cas"
         mkdir -p "$XCODE_CAS_PATH"
         # Restored across lockfiles it only grows, so past 4 GB start over (this build saves anew).
