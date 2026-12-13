@@ -14,6 +14,9 @@ inputs:
   source-map-key:
     description: SOURCE_MAP_KEY, which encrypts the saved source map
     default: ''
+  sentry-auth-token:
+    description: SENTRY_AUTH_TOKEN, to upload source maps; empty skips the upload
+    default: ''
 
 runs:
   using: composite
@@ -32,6 +35,13 @@ runs:
       run: |
         npx -y eas-cli@25.3.0 update --channel production --environment production \
           --platform "$PLATFORM" --message "v$APP_VERSION" --non-interactive
+    # The update is already out, so a failed upload only costs readable stack traces.
+    - shell: bash
+      continue-on-error: true
+      env:
+        SENTRY_AUTH_TOKEN: ${{ inputs.sentry-auth-token }}
+      run: |
+        if [ -n "$SENTRY_AUTH_TOKEN" ]; then npx sentry-expo-upload-sourcemaps dist; fi
     # `eas update` leaves what it published in dist/, source maps included.
     - if: inputs.platform == 'android' || inputs.platform == 'all'
       uses: ./.github/actions/keep-source-map
