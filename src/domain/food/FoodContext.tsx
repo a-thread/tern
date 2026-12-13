@@ -107,12 +107,13 @@ export function FoodProvider({
         food.load(day),
         food.loadSkipped(day),
       ]);
-      return { entries, skipped };
+      return { day, entries, skipped };
     }, [food, day]),
-    ({ entries, skipped }) => {
-      setFoodLog(entries);
-      setSkippedMeals(skipped);
-      setLoadedDay(day);
+    // The day the read was for: a reload after a failed write can come after the day changed.
+    (loaded) => {
+      setFoodLog(loaded.entries);
+      setSkippedMeals(loaded.skipped);
+      setLoadedDay(loaded.day);
     },
     'Could not load food log',
   );
