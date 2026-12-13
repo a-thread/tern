@@ -19,11 +19,11 @@ Android, and `BackendContext` uses those.
   (`npx expo config --type introspect`).
 - **Builds:** a production build compiles on EAS and is accepted by App Store Connect for
   TestFlight. The HealthKit library is built on Nitro Modules, which doesn't compile on iOS with the
-  old architecture (`could not build module 'glog'`), so the app uses the new architecture, Expo
-  54's default.
-- **Not yet verified on a device:** reading steps and workouts on a real iPhone. If HealthKit fails
-  there, the fallback is `react-native-health` behind the same `HealthKitApi`, so only
-  `createHealthKitApi` changes.
+  old architecture (`could not build module 'glog'`), so the app uses the new architecture, Expo's
+  default.
+- **Tested on a real iPhone** with a development build. If HealthKit ever fails on a device, the
+  fallback is `react-native-health` behind the same `HealthKitApi`, so only `createHealthKitApi`
+  changes.
 
 ## Turning it on
 

@@ -79,6 +79,40 @@ the function first and grant anyone who should keep access (below).
 
    Take a grant back with `delete from tern.entitlements where user_id = '<user id>';`.
 
+## Food search
+
+The `food-search` function holds the USDA FoodData Central key and caches USDA's answers for
+everyone ([`20261212000000_food_search_cache.sql`](migrations/20261212000000_food_search_cache.sql)).
+It is public, since people without accounts search too: it takes only a search or a food id,
+and asks USDA at most 900 times an hour.
+
+1. **Run the migration** in the SQL Editor (it needs `pg_cron`, which it turns on). Never
+   `supabase db push` on the live project.
+2. **Set the key and deploy** (a free key from https://fdc.nal.usda.gov/api-key-signup.html;
+   use a new one, not the one built into released apps, so the two don't share a limit):
+
+   ```bash
+   supabase secrets set USDA_API_KEY=<key>
+   supabase functions deploy food-search --no-verify-jwt
+   ```
+
+3. **Test it:**
+
+   ```bash
+   curl -X POST https://<project-ref>.supabase.co/functions/v1/food-search \
+     -H 'Content-Type: application/json' -d '{"query":"apple"}'
+   ```
+
+   Then `select key, fetched_at from tern.food_search_cache;` should show `search:apple`.
+
+The app uses the function whenever it has Supabase keys. If the function is missing or failing
+and the build has `EXPO_PUBLIC_USDA_API_KEY`, it asks USDA directly. Once the function is live,
+new builds can leave that key out; until then they need it for everyday-food search.
+
+A cached row is the search text or food id and USDA's answer, with no account, address or
+device. It is asked for again after 30 days (the old answer is served if USDA can't be
+reached) and deleted after 90; only the newest 20,000 rows are kept.
+
 ## Reports
 
 Reporting a ternary recipe or member name saves a row in `tern.ternary_reports`, and
@@ -131,8 +165,10 @@ how the hook knows an email is Tern's and which language to write it in.
 | `tern.water_entries`   | each drink logged, in fluid ounces (ml is a display choice), by day  |
 | `tern.movement_entries` | movement logged by hand: activity, minutes, optional effort and distance, by day (today or yesterday only). The list of activities lives in the app; the table only checks an id is lowercase letters and underscores. Health Connect workouts are read on the phone, not stored |
 | `tern.common_foods`    | the shared common-foods list search uses (read-only; published by `scripts/publishCommonFoods.ts`) |
+| `tern.food_search_cache` | USDA answers by search text or food id, shared by everyone, nothing about who asked (server only) |
+| `tern.usda_calls`      | how many times USDA was asked each hour (server only)                  |
 
-Every table is row-level-secured to `auth.uid()`; signed-out (`anon`) requests
+A person's tables are row-level-secured to `auth.uid()`; signed-out (`anon`) requests
 get nothing.
 
 ## Waypoints ledger

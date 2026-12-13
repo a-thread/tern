@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/a-thread/tern/actions/workflows/ci.yml/badge.svg)](https://github.com/a-thread/tern/actions/workflows/ci.yml)
 ![Platform: Android | iOS](https://img.shields.io/badge/platform-Android%20%7C%20iOS-3DDC84)
-![Expo SDK 54](https://img.shields.io/badge/Expo-SDK%2054-000020)
+![Expo SDK 58](https://img.shields.io/badge/Expo-SDK%2058-000020)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
 
 Tern is a health tracker built around movement and inspired by the Arctic tern, the bird with the longest regular migration on Earth. Each day you show up, your tern travels a little further along its journey.
@@ -59,14 +59,14 @@ Track all the things that help you meet your goals:
 
 | Layer      | Choice                                                                                              |
 | ---------- | --------------------------------------------------------------------------------------------------- |
-| App        | [Expo](https://expo.dev) SDK 54, React Native 0.81, React 19, TypeScript                            |
+| App        | [Expo](https://expo.dev) SDK 58, React Native 0.88, React 19, TypeScript                            |
 | Navigation | React Navigation 7 (bottom tabs + native stack)                                                     |
 | Backend    | [Supabase](https://supabase.com) (Postgres, auth, row-level security)                               |
 | Steps      | Health Connect (`react-native-health-connect`), Apple Health (`@kingstinct/react-native-healthkit`) |
 | Food data  | Open Food Facts, USDA FoodData Central                                                              |
 | Purchases  | [RevenueCat](https://www.revenuecat.com) (`react-native-purchases`)                                 |
 | Tests      | Jest, `jest-expo`, React Native Testing Library                                                     |
-| Builds     | EAS Build, triggered from GitHub Actions                                                            |
+| Builds     | `eas build --local` on GitHub Actions, with EAS holding the signing credentials                     |
 
 With no Supabase keys the app runs against an in-memory backend seeded with sample data,
 so you can work on the UI without setting anything up.
@@ -99,7 +99,7 @@ Copy [.env.example](.env.example) to `.env` (gitignored). Every variable is opti
 | `EXPO_PUBLIC_SUPABASE_URL`                        | Supabase project URL. Blank runs on local sample data.                  |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY`                   | Supabase publishable key (or the legacy anon key). Safe to ship.        |
 | `EXPO_PUBLIC_HEALTH`                              | Set to `1` in a dev build to read Health Connect or Apple Health.       |
-| `EXPO_PUBLIC_USDA_API_KEY`                        | Enables everyday-food search. Blank falls back to Open Food Facts.      |
+| `EXPO_PUBLIC_USDA_API_KEY`                        | Everyday-food search; a fallback once `food-search` is deployed.        |
 | `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` / `_IOS_KEY` | Tern Plus through RevenueCat (dev build). Blank simulates buying, free. |
 
 To run against your own backend, follow [supabase/README.md](supabase/README.md) to create
@@ -127,7 +127,7 @@ generic UI and helpers in `shared/`. Imports are relative up to two levels (`../
 App.tsx          fonts, providers, navigation
 src/
   navigation/    the root navigator and route types
-  today/ food/ trends/ journey/ settings/ auth/    one folder per tab or flow, screens inside
+  today/ food/ trends/ journey/ settings/ auth/ welcome/    one folder per tab or flow, screens inside
   movement/ check-in/ log-weight/                  modal flows
   domain/        Contexts, repositories and models used across tabs
   shared/        theme tokens, UI components, hooks, helpers
@@ -176,9 +176,9 @@ behavior, never weight or calorie totals**.
 
 ## Status
 
-Android is the tested platform. iPhone support (Apple Health steps and workouts, EAS iOS profiles) is in
-the code and config but hasn't run on a real iPhone yet; see [docs/healthkit.md](docs/healthkit.md) for
-what is verified and what is waiting on an Apple Developer account.
+Android and iPhone have both been tested on real devices. Apple Health steps, workouts and sleep, and the
+EAS iOS builds and TestFlight uploads, are in the code and config; see [docs/healthkit.md](docs/healthkit.md)
+for the details.
 Tern is a tracking tool, not medical advice.
 
 ## License
