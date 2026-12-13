@@ -13,8 +13,14 @@ const KEPT_CONTEXTS = [
   'react_native_context',
   'ota_updates',
 ];
-/** Identifiers, and the phone's name (often its owner's). */
-const DROPPED_CONTEXT_KEYS = ['id', 'name', 'device_app_hash'];
+/** Identifiers, the phone's name (often its owner's), and what was allowed. */
+const DROPPED_CONTEXT_KEYS = [
+  'id',
+  'name',
+  'device_app_hash',
+  // Says whether health and camera access were granted.
+  'permissions',
+];
 
 /**
  * An error message without what it might quote: it can carry a search, a row or an address.

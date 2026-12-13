@@ -45,7 +45,11 @@ it('keeps the crash and leaves everything about the person behind', () => {
     extra: { __serialized__: { food: 'oats' } },
     contexts: {
       device: { model: 'Pixel 9', name: 'Ana’s phone', id: 'install-id' },
-      app: { app_version: '0.1.2', device_app_hash: 'hash' },
+      app: {
+        app_version: '0.1.2',
+        device_app_hash: 'hash',
+        permissions: { READ_SLEEP: 'granted' },
+      },
       os: { name: 'Android', version: '17' },
       state: { state: { type: 'redux', value: { food: 'oats' } } },
     },
