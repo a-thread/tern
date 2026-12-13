@@ -42,8 +42,7 @@ release without one (say, after fixing a secret), run Actions > Release > Run wo
 everything since the last tag as at least a patch.
 
 On each push to `main` the workflow runs typecheck, lint and tests, works out the version from
-the commits since the last `v*` tag, builds, uploads to the Play internal track (and TestFlight
-once iOS is on), and only then creates the `vX.Y.Z` tag and GitHub release with notes from the
+the commits since the last `v*` tag, builds, uploads to the Play internal track and TestFlight, and only then creates the `vX.Y.Z` tag and GitHub release with notes from the
 PR titles. A failed release leaves no tag, so the next merge retries with everything since the
 last one. Merges that land during a release are picked up by the next run.
 
@@ -192,20 +191,17 @@ At launch:
 
 ## iPhone
 
-Not shipped yet. Everything in the repo is ready for a first build; what's left needs an Apple
-Developer Program membership ($99/year), because nothing but Expo Go can run on a real iPhone
-without one, and Expo Go can't load Apple Health.
+The app has been tested on a real iPhone with a development build. Device builds need an Apple
+Developer Program membership ($99/year): nothing but Expo Go can run on a real iPhone without one, and
+Expo Go can't load Apple Health.
 
-One-time setup:
+The Apple setup is in place: the App Store Connect app's Apple ID is `submit.production.ios.ascAppId`
+in `eas.json`, and the repository variable `IOS_RELEASES` is `true`. To register another iPhone for
+development builds, run `npx eas-cli device:create`. If the iOS credentials ever need replacing,
+`npx eas-cli credentials -p ios` manages the distribution certificate, provisioning profile and
+HealthKit capability (from the entitlement in `app.json`).
 
-1. Join the Apple Developer Program, then create the app in App Store Connect with bundle id
-   `com.purlieus.tern`. Note its numeric Apple ID and put it in `eas.json` as
-   `submit.production.ios.ascAppId`.
-2. `npx eas-cli credentials -p ios`: EAS creates the distribution certificate and provisioning profile,
-   and enables the HealthKit capability on the App ID from the entitlement in `app.json`.
-3. Register your iPhone for development builds: `npx eas-cli device:create`.
-
-First build and check (see [healthkit.md](healthkit.md) for what to look at):
+Build and check on an iPhone (see [healthkit.md](healthkit.md) for what to look at):
 
 1. `eas build --profile development --platform ios`, install on the iPhone, run the app with `npx expo start --dev-client`.
 2. Settings > Health data > Connect Apple Health. Steps for the last week should match the Health app,
@@ -214,10 +210,9 @@ First build and check (see [healthkit.md](healthkit.md) for what to look at):
 
 TestFlight:
 
-1. Add the `ASC_API_*` secrets (see the top of this page), then set the repository variable
-   `IOS_RELEASES` to `true`. From then on every release also builds iOS and uploads it to
-   TestFlight (it fails early if any of the secrets is missing).
+1. The `ASC_API_*` secrets (see the top of this page) are set and `IOS_RELEASES` is `true`, so every
+   release also builds iOS and uploads it to TestFlight. The ios job fails early if a secret is missing.
 2. In App Store Connect > TestFlight, add testers to an internal group. Builds expire after 90 days.
 
-App Store: screenshots, the privacy policy URL (https://purlieus.dev/tern/privacy/), the support URL (https://purlieus.dev/tern/support/), App Privacy answers, and review
+Still to do for the App Store listing: screenshots, the privacy policy URL (https://purlieus.dev/tern/privacy/), the support URL (https://purlieus.dev/tern/support/), App Privacy answers, and review
 notes explaining the HealthKit use (guideline 5.1.3).
