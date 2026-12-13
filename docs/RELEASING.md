@@ -20,7 +20,8 @@ What it relies on, if a key ever needs replacing:
   `SOURCE_MAP_KEY` encrypts the source maps ([below](#looking-up-a-stack-position)).
 - EAS: the Android keystore (back it up with `npx eas-cli credentials`) and the environment
   variables `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`,
-  `EXPO_PUBLIC_USDA_API_KEY`.
+  `EXPO_PUBLIC_USDA_API_KEY` (only a fallback for the `food-search` function, see
+  [supabase/README.md](../supabase/README.md)).
 - The Play track is `internal` in `eas.json`; change it there to send builds elsewhere.
 
 ## Every release

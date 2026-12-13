@@ -1,7 +1,7 @@
 import {
-  getUsdaPortionsWithKey,
+  getUsdaPortionsWith,
   measureToPortion,
-  searchUsdaWithKey,
+  searchUsdaWith,
   usdaFoodToResult,
   usdaPortions,
   type UsdaFood,
@@ -478,17 +478,19 @@ describe('getUsdaPortions', () => {
         ],
       }),
     } as Response);
-    expect(await getUsdaPortionsWithKey('usda-747447', 'abc123')).toEqual([
-      { label: 'cup, chopped', grams: 76 },
-    ]);
+    expect(await getUsdaPortionsWith('usda-747447', { key: 'abc123' })).toEqual(
+      [{ label: 'cup, chopped', grams: 76 }],
+    );
     const [url] = spy.mock.calls[0] as [string];
     expect(url).toContain('/fdc/v1/food/747447?api_key=abc123');
   });
 
   it('asks for nothing without a key or for an id that is not USDA', async () => {
     const spy = jest.spyOn(global, 'fetch');
-    expect(await getUsdaPortionsWithKey('usda-1', undefined)).toEqual([]);
-    expect(await getUsdaPortionsWithKey('0851087000687', 'abc')).toEqual([]);
+    expect(await getUsdaPortionsWith('usda-1', {})).toEqual([]);
+    expect(await getUsdaPortionsWith('0851087000687', { key: 'abc' })).toEqual(
+      [],
+    );
     expect(spy).not.toHaveBeenCalled();
   });
 });
@@ -509,7 +511,7 @@ describe('searchUsda request', () => {
         ],
       }),
     } as Response);
-    const r = await searchUsdaWithKey('  chicken breast ', 'abc123');
+    const r = await searchUsdaWith('  chicken breast ', { key: 'abc123' });
     expect(r.map((x) => x.name)).toEqual(['Chicken breast']);
     const [url, init] = spy.mock.calls[0] as [string, RequestInit];
     expect(url).toContain('api_key=abc123');
@@ -524,8 +526,8 @@ describe('searchUsda request', () => {
 
   it('asks for nothing when there is no key', async () => {
     const spy = jest.spyOn(global, 'fetch');
-    expect(await searchUsdaWithKey('apple', undefined)).toEqual([]);
-    expect(await searchUsdaWithKey('apple', '')).toEqual([]);
+    expect(await searchUsdaWith('apple', {})).toEqual([]);
+    expect(await searchUsdaWith('apple', { key: '' })).toEqual([]);
     expect(spy).not.toHaveBeenCalled();
   });
 });

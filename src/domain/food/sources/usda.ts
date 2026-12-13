@@ -1,23 +1,26 @@
 import { round1, toFiniteNumber } from '@shared/utils/number';
-import { getJson } from './http';
 import { nounFor } from '../models/measure';
 import type { Portion, SearchResult } from './searchResult';
 import { FoodSource } from '../models/foodSource';
 import { fiberField } from '../models/servings';
 import { isFoodApiLogOn, logFoodApi, portionsText } from './foodApiLog';
+import {
+  requestUsdaFood,
+  requestUsdaSearch,
+  usdaAccess,
+  type UsdaAccess,
+} from './usdaRequest';
 
 /**
  * USDA FoodData Central: everyday foods with household portions. Branded foods come from Open
- * Food Facts instead. Off without EXPO_PUBLIC_USDA_API_KEY.
+ * Food Facts instead. Off without Supabase or EXPO_PUBLIC_USDA_API_KEY.
  */
-const SEARCH_URL = 'https://api.nal.usda.gov/fdc/v1/foods/search';
-const DETAIL_URL = 'https://api.nal.usda.gov/fdc/v1/food';
-const DATA_TYPES = ['Foundation', 'SR Legacy', 'Survey (FNDDS)'];
-const PAGE_SIZE = 15;
 const MAX_PORTIONS = 8;
 
-export const isUsdaEnabled = () =>
-  Boolean(process.env.EXPO_PUBLIC_USDA_API_KEY);
+export const isUsdaEnabled = () => {
+  const { proxy, key } = usdaAccess();
+  return Boolean(proxy || key);
+};
 
 /** A portion as USDA sends it: `foodMeasures` in search results, `foodPortions` in a food's details. */
 export type UsdaMeasure = {
@@ -233,23 +236,19 @@ export function searchUsda(
   query: string,
   signal?: AbortSignal,
 ): Promise<SearchResult[]> {
-  return searchUsdaWithKey(query, process.env.EXPO_PUBLIC_USDA_API_KEY, signal);
+  return searchUsdaWith(query, usdaAccess(), signal);
 }
 
-// Key passed in because Expo inlines EXPO_PUBLIC_* at build time, so tests can't vary it.
-export async function searchUsdaWithKey(
+// Access passed in because Expo inlines EXPO_PUBLIC_* at build time, so tests can't vary it.
+export async function searchUsdaWith(
   query: string,
-  key: string | undefined,
+  access: UsdaAccess,
   signal?: AbortSignal,
 ): Promise<SearchResult[]> {
-  if (!key) return [];
-  // POST: the GET returned 400 for long multi-word queries.
-  const json = (await getJson(
-    `${SEARCH_URL}?api_key=${encodeURIComponent(key)}`,
-    signal,
-    {},
-    { query: query.trim(), dataType: DATA_TYPES, pageSize: PAGE_SIZE },
-  )) as { foods?: UsdaFood[] };
+  if (!access.proxy && !access.key) return [];
+  const json = (await requestUsdaSearch(query, access, signal)) as {
+    foods?: UsdaFood[];
+  };
   const seen = new Set<string>();
   const out: SearchResult[] = [];
   const log: string[] = [];
@@ -275,22 +274,19 @@ export function getUsdaPortions(
   id: string,
   signal?: AbortSignal,
 ): Promise<Portion[]> {
-  return getUsdaPortionsWithKey(
-    id,
-    process.env.EXPO_PUBLIC_USDA_API_KEY,
-    signal,
-  );
+  return getUsdaPortionsWith(id, usdaAccess(), signal);
 }
 
-export async function getUsdaPortionsWithKey(
+export async function getUsdaPortionsWith(
   id: string,
-  key: string | undefined,
+  access: UsdaAccess,
   signal?: AbortSignal,
 ): Promise<Portion[]> {
   const fdcId = /^usda-(\d+)$/.exec(id)?.[1];
-  if (!key || !fdcId) return [];
-  const food = (await getJson(
-    `${DETAIL_URL}/${fdcId}?api_key=${encodeURIComponent(key)}`,
+  if ((!access.proxy && !access.key) || !fdcId) return [];
+  const food = (await requestUsdaFood(
+    Number(fdcId),
+    access,
     signal,
   )) as UsdaFood;
   const portions = usdaPortions(food);
