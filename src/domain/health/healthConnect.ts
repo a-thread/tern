@@ -42,17 +42,28 @@ export async function readAccess(
   }
 }
 
-/** Asks to read `recordType` if it hasn't been allowed yet, then says where that left it. */
+/** Without this, Health Connect only returns the 30 days before Tern was first allowed. */
+const READ_HISTORY = {
+  accessType: 'read',
+  recordType: 'ReadHealthDataHistory',
+};
+
+/** Ask for read access and history, falling back to the record type for older SDKs. */
 export async function askToRead(
   hc: HealthConnect,
   recordType: string,
 ): Promise<HealthAccess> {
   const now = await readAccess(hc, recordType);
   if (now !== HealthAccess.NeedsPermission) return now;
+  const type = { accessType: 'read', recordType };
   try {
-    await hc.requestPermission([{ accessType: 'read', recordType }]);
-  } catch (e) {
-    console.warn(`Health Connect ${recordType} permission request failed`, e);
+    await hc.requestPermission([type, READ_HISTORY]);
+  } catch {
+    try {
+      await hc.requestPermission([type]);
+    } catch (e) {
+      console.warn(`Health Connect ${recordType} permission request failed`, e);
+    }
   }
   return readAccess(hc, recordType);
 }

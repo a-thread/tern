@@ -24,6 +24,11 @@ export type SleepNight = {
 export class SleepLimits {
   /** Stretches of one source closer than this belong to the same sleep. */
   static readonly GAP_MINUTES = 60;
+  /** So do two longer stretches either side of a wakeful spell in the night. */
+  static readonly WAKEFUL_GAP_MINUTES = 3 * 60;
+  static readonly LONG_STRETCH_MINUTES = 90;
+  /** Joined, they can't span more than this, or a day in bed would all become one night. */
+  static readonly MAX_JOINED_MINUTES = 12 * 60;
   /** A night logged by hand can't be longer than this. */
   static readonly MAX_NIGHT_MINUTES = 16 * 60;
   /** Where a new night's times start before there's any history. */

@@ -4,10 +4,11 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { GroupLabel } from '@shared/components/ui';
-import { useSettings } from '../../domain/settings/SettingsContext';
-import { useAdaptiveTarget } from '../../domain/food/hooks/useAdaptiveTarget';
+import { useSettings } from '@/domain/settings/SettingsContext';
+import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
+import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
 
 /** Only when worth making and unanswered this week. */
 export function TargetSuggestionCard() {
@@ -31,9 +32,13 @@ export function TargetSuggestionCard() {
           })}
         </Text>
         <Text style={s.sub}>
-          {t('today.targetSuggestionCard.youveBeenUsingAbout', {
+          {t('today.targetSuggestionCard.whyYoureSeeingThis', {
             kcal: formatNumber(e.kcal),
+            windowDays: AdaptiveTarget.WINDOW_DAYS,
           })}
+        </Text>
+        <Text style={s.sub}>
+          {t('today.targetSuggestionCard.onlyASuggestion')}
         </Text>
         <View style={s.actions}>
           <Pressable
@@ -55,6 +60,19 @@ export function TargetSuggestionCard() {
             <Text style={s.notNow}>{t('shared.action.notNow')}</Text>
           </Pressable>
         </View>
+        <Pressable
+          onPress={adaptive.turnOff}
+          hitSlop={8}
+          style={s.off}
+          accessibilityRole='button'
+        >
+          <Text style={s.offText}>
+            {t('today.targetSuggestionCard.turnOff')}
+          </Text>
+        </Pressable>
+        <Text style={s.hint}>
+          {t('today.targetSuggestionCard.turnBackOnIn')}
+        </Text>
       </View>
     </>
   );
@@ -88,6 +106,20 @@ const useStyles = themedStyles(({ colors }) =>
       paddingVertical: 8,
     },
     useText: { fontFamily: font.bold, fontSize: 13, color: colors.onAction },
+    off: { alignSelf: 'flex-start', marginTop: space.md },
+    offText: {
+      fontFamily: font.medium,
+      fontSize: 13,
+      color: colors.ink2,
+      textDecorationLine: 'underline',
+    },
+    hint: {
+      fontFamily: font.body,
+      fontSize: 12,
+      lineHeight: 17,
+      color: colors.ink2,
+      marginTop: 2,
+    },
     notNow: { fontFamily: font.medium, fontSize: 13, color: colors.ink2 },
   }),
 );

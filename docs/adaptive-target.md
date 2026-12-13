@@ -40,7 +40,9 @@ a little low too, so the target still produces the change they're aiming for.
 A suggestion is offered only when it differs from the target by 50 or more, at most once a
 week (`lastSuggestionWeek` in settings). It appears on the Calories tab and on Today.
 "Use" applies it, rescaling macro grams so the split holds. "Not now" waits until next
-week. Nothing ever applies automatically.
+week. Nothing ever applies automatically. The card on Today says why it's showing (the
+setting is on, and what the estimate is based on) and carries "Turn off suggestions", which
+sets `adaptTarget` to false in one tap; Settings turns it back on.
 
 ## Guardrails
 

@@ -31,6 +31,7 @@ import WelcomeStack from '../welcome/WelcomeStack';
 import { useSettings } from '../domain/settings/SettingsContext';
 import type { RootStackParamList } from './types';
 import Tabs from './tabs/Tabs';
+import { SheetInsets } from './SheetInsets';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
@@ -63,6 +64,7 @@ export default function RootNavigator() {
 
       {/* Sub Pages displayed as modals for fluid transitions */}
       <RootStack.Group
+        screenLayout={({ children }) => <SheetInsets>{children}</SheetInsets>}
         screenOptions={{
           presentation: 'modal',
           contentStyle: {

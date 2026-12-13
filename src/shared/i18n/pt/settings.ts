@@ -407,6 +407,7 @@ export const settings: Messages<typeof en> = {
     sleepWeek_one: '{{count}} noite na última semana',
     sleepWeek_other: '{{count}} noites na última semana',
     noSleepWeek: 'Nenhuma na última semana',
+    sleepReadError: 'Não foi possível ler o sono: {{error}}',
     workoutsOff:
       'Desligado. O movimento que você registra à mão continua contando',
     needsPermission: 'O Tern ainda não pode ler estes dados',

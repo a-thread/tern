@@ -43,7 +43,8 @@ Simulator has no step history).
   (`workoutToEntry`); the type is mapped from Apple's workout numbering (`activityForWorkoutType`),
   and anything unknown shows as "Other".
 - **Sleep:** each stretch of a night (in bed, asleep, awake, core, deep, REM) and the app that wrote
-  it (`sleep.healthkit.ts`). The night is the longest sleep that ended that day, and when a ring and a
+  it (`sleep.healthkit.ts`). The night is the longest sleep that ended that day (a
+  night broken by up to three hours awake is joined), and when a ring and a
   watch both record it, one source is used: the one with stages, else the one with most sleep
   (`nightsFromSamples`). Nights are read live; only nights logged or rated by hand are stored.
 - Nothing else. Tern asks for read access to steps, workouts and sleep only, and doesn't request write access.
