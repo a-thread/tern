@@ -234,13 +234,13 @@ export const settings: Messages<typeof en> = {
       'No se pudo restaurar ese archivo. No se cambió nada.',
     deleteAllYourData: '¿Borrar todos tus datos?',
     thisErasesYourFood:
-      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
+      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
     thisErasesYourFood2:
-      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
+      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
     thisErasesYourFood3:
-      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
+      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
     thisErasesYourFood4:
-      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
+      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
     delete: 'Borrar',
     couldntDeleteYourData:
       'No se pudieron borrar tus datos. Inténtalo de nuevo.',
@@ -248,9 +248,9 @@ export const settings: Messages<typeof en> = {
       'No se pudo abrir {{storeName}}. Cancela Tern Plus desde su página de suscripciones.',
     deleteYourAccount: '¿Borrar tu cuenta?',
     thisPermanentlyDeletesYour:
-      'Esto borra para siempre tu cuenta y todos tus datos: tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer.\n\nEsto no cancela Tern Plus. Cancélalo primero en {{store}}, o te seguirán cobrando.',
+      'Esto borra para siempre tu cuenta y todos tus datos: tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer.\n\nEsto no cancela Tern Plus. Cancélalo primero en {{store}}, o te seguirán cobrando.',
     thisPermanentlyDeletesYour2:
-      'Esto borra para siempre tu cuenta y todos tus datos: tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, puntos de ruta, días de descanso y ajustes. No se puede deshacer.',
+      'Esto borra para siempre tu cuenta y todos tus datos: tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer.',
     deleteAccount: 'Borrar cuenta',
     open: 'Abrir {{store}}',
     couldntDeleteYourAccount:
