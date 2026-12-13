@@ -155,7 +155,8 @@ export const settings: Messages<typeof en> = {
     from: 'Das',
     until: 'Até',
     every: 'A cada',
-    hours: '{{everyHours}} horas',
+    hours_one: '1 hora',
+    hours_other: '{{everyHours}} horas',
   },
   weightReminderRows: {
     weighInReminder: 'Lembrete de pesagem',
