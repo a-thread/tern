@@ -15,6 +15,7 @@ export const journey = {
   },
   sendPostcard: {
     sendAPostcard: 'Send a postcard',
+    sending: 'Sending…',
     postcardSent: 'Postcard sent',
     couldntSendItTry: 'Couldn’t send it. Try again',
     postcardSentTo: 'Postcard sent to {{name}}',

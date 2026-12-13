@@ -17,6 +17,7 @@ export const journey: Messages<typeof en> = {
   },
   sendPostcard: {
     sendAPostcard: 'Enviar una postal',
+    sending: 'Enviando…',
     postcardSent: 'Postal enviada',
     couldntSendItTry: 'No se pudo enviar. Inténtalo de nuevo',
     postcardSentTo: 'Postal enviada a {{name}}',
