@@ -51,7 +51,7 @@
         <a href="/tern/privacy/pt/" hreflang="pt" lang="pt">Português</a>
       </nav>
       <h1>Tern privacy policy</h1>
-      <p class="updated">Last updated: 12/10/2026</p>
+      <p class="updated">Last updated: 12/12/2026</p>
 
       <p>
         Tern is a personal health tracker for steps, food and weight, made by
@@ -188,6 +188,18 @@
           Tern failed to start last time, the error. It doesn't receive your log
           or your account.
         </li>
+        <li>
+          <strong>Sentry</strong> receives a report when Tern crashes or hits an
+          unexpected error, with or without an account: what failed and where in
+          Tern's code, the app's version, and details of your phone such as its
+          model and system version. It isn't given your name, email, account or
+          log, what you searched for, or a record of what you did in the app.
+          Tern removes web addresses, email addresses, numbers and quoted text
+          from the error messages it handles; a crash in the phone's own system
+          code is sent as the system describes it. As with any web request,
+          Sentry can see your IP address. Purlieus relies on its legitimate
+          interest in keeping Tern working.
+        </li>
       </ul>
 
       <h2>Steps, workouts, sleep and your health app</h2>
@@ -316,8 +328,8 @@
           used for advertising.
         </li>
         <li>
-          <strong>Consent</strong>: nothing leaves your phone for Tern's server
-          until you agree, and you can withdraw that in Settings.
+          <strong>Consent</strong>: none of your log leaves your phone for Tern's server
+          until you agree, and you can withdraw that in Settings. Crash reports are separate: they go to Sentry, as described under <a href="#others">Who else handles it</a>.
         </li>
         <li>
           <strong>Your rights</strong>: export it, delete it, or withdraw
@@ -330,11 +342,15 @@
       <p>
         Nutrition information for packaged foods comes from Open Food Facts,
         used under the Open Database License, and for everyday foods from USDA
-        FoodData Central (public domain). When you search for a food or scan a
-        barcode, the search text or barcode number is sent to these public
-        databases so it can be looked up. Nothing else about you or your account
-        is sent with it, though, as with any web request, the services can see
-        your IP address.
+        FoodData Central (public domain). When you scan a barcode or search
+        packaged foods, the barcode number or search text is sent to Open Food
+        Facts. A search for everyday foods goes to Tern's server (Supabase),
+        which asks USDA and keeps the search text and USDA's answer for up to 90
+        days so it needn't ask again, with nothing that says who searched. If
+        Tern's server can't be reached, your phone may ask USDA directly.
+        Nothing else about you or your account is sent with a search, though, as
+        with any web request, these services can see your IP address. This
+        applies with or without an account.
       </p>
 
       <h2>Camera</h2>
