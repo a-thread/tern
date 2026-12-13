@@ -1,6 +1,10 @@
 import type { LocalDb } from '@shared/backend/localDb';
 import { createMigratedSqlJsDb } from '@shared/backend/localDb.sqljs';
-import { getLocalMeta, LocalMetaKey } from '@shared/backend/localMeta';
+import {
+  getLocalMeta,
+  LocalMetaKey,
+  setLocalMeta,
+} from '@shared/backend/localMeta';
 import { createLocalDataRepository } from './domain/settings/dataRepository.local';
 import { createLocalRestDaysRepository } from './domain/activity/restDays.repository.local';
 import { createLocalSettingsRepository } from './domain/settings/settings.repository.local';
@@ -47,6 +51,14 @@ describe('joinAccount', () => {
       joinAccount(engine, s.phone, s.account, s.phoneDb, userId, moveIn);
     return { ...s, engine, join };
   }
+
+  it('keeps the ternary when a renewal replaces the account’s log', async () => {
+    const s = await joining();
+    await setLocalMeta(s.phoneDb, LocalMetaKey.COPIED_FROM_ACCOUNT, 'me');
+    const erase = jest.spyOn(s.account, 'deleteAll');
+    await s.join();
+    expect(erase).toHaveBeenCalledWith({ keepTernary: true });
+  });
 
   it("sends the phone's log to the account and keeps it on the phone, synced", async () => {
     const s = await joining();

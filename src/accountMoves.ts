@@ -41,7 +41,7 @@ export async function joinAccount(
   } else if (copiedFrom === userId) {
     // Renewing: the phone's copy has edits made since Plus ended, so it replaces the account's
     // rather than merging, which would bring back what was deleted.
-    await account.deleteAll();
+    await account.deleteAll({ keepTernary: true });
     queued = await engine.start(userId, true);
   } else if (moveIn) {
     // The phone's own log moves in. Its settings wait for the account's, which win.
