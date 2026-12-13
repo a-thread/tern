@@ -67,9 +67,22 @@ Tern caches search results in memory for the session
 
 ## USDA FoodData Central (live)
 
-It needs a free API key in `EXPO_PUBLIC_USDA_API_KEY`. Without one it's switched off
-([`isUsdaEnabled`](../src/domain/food/sources/usda.ts)). Branded foods are not searched;
-packaged products come from Open Food Facts.
+One USDA key allows about 1,000 requests an hour, so with Supabase configured the app asks
+Tern's [`food-search`](../supabase/functions/food-search/index.ts) function instead. The
+function holds the key and caches each search and food for everyone
+([setup](../supabase/README.md#food-search)).
+
+- The app sends only the query or food id, with the anon key: no sign-in token.
+- A cached answer is fresh for 30 days, served stale if USDA fails or rate-limits, and deleted
+  after 90.
+- The function asks USDA at most 900 times an hour.
+- If the function is missing, unreachable or broken, a build with `EXPO_PUBLIC_USDA_API_KEY`
+  asks USDA directly ([`usdaRequest.ts`](../src/domain/food/sources/usdaRequest.ts)).
+
+Without Supabase the app needs that key and always asks directly. With neither, USDA is
+switched off ([`isUsdaEnabled`](../src/domain/food/sources/usda.ts)). Branded foods are not
+searched; packaged products come from Open Food Facts, which the phone asks directly since its
+limits are per address.
 
 ## What the user sees
 

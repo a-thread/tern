@@ -15,11 +15,11 @@ import {
 import { AuthBanner } from '../components/AuthBanner';
 import { BulletList } from '../components/BulletList/BulletList';
 import { AuthLayout } from '../components/AuthLayout';
-import { LinkButton } from '../components/LinkButton';
+import { LinkButton } from '@shared/components/LinkButton/LinkButton';
 import { LinkColumn } from '../components/LinkColumn';
 import { SubmitButton } from '../components/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';
-import { LegalLinks } from '../components/LegalLinks/LegalLinks';
+import { LegalLinks } from '@shared/components/LegalLinks/LegalLinks';
 import { PlanChoice } from './components/PlanChoice/PlanChoice';
 import { t } from '@shared/i18n/i18n';
 
