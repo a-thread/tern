@@ -1,5 +1,5 @@
 import { joinSettings } from '@/domain/settings/models/joinSettings';
-import { inTransaction, type LocalDb, type SqlValue } from '../localDb';
+import type { LocalDb, SqlValue } from '../localDb';
 import { fromColumns, toColumn } from '../dataTables';
 import { getLocalMeta, LocalMetaKey, setLocalMeta } from '../localMeta';
 import type {
@@ -53,46 +53,50 @@ const keyParams = (s: SyncTable, key: Row): SqlValue[] =>
 
 export type SyncEngine = ReturnType<typeof createSyncEngine>;
 
+/** One row of a synced table, by its key. */
+export type RowRef = { table: string; key: Row };
+
 /** Keeps the phone's log and the account's in step: newest write to a row wins. I/O only. */
 export function createSyncEngine(db: LocalDb, server: SyncServer) {
   let running: Promise<Set<string>> | null = null;
 
   /** Writes the account's changes here without noting them to send back. */
-  const quietly = (work: () => Promise<void>) =>
-    inTransaction(db, async () => {
-      await setLocalMeta(db, LocalMetaKey.SYNC_APPLYING, '1');
-      await work();
-      await setLocalMeta(db, LocalMetaKey.SYNC_APPLYING, null);
+  const quietly = (work: (tx: LocalDb) => Promise<void>) =>
+    db.transaction(async (tx) => {
+      await setLocalMeta(tx, LocalMetaKey.SYNC_APPLYING, '1');
+      await work(tx);
+      await setLocalMeta(tx, LocalMetaKey.SYNC_APPLYING, null);
     });
 
   const settingsHeld = async () =>
     (await getLocalMeta(db, LocalMetaKey.SETTINGS_HELD)) !== null;
 
   /** Queues the phone's settings, if it has any, in place of any edits already waiting. */
-  async function queueSettings() {
-    await db.run("DELETE FROM sync_outbox WHERE tbl = 'settings'");
-    await db.run(
+  async function queueSettings(tx: LocalDb) {
+    await tx.run("DELETE FROM sync_outbox WHERE tbl = 'settings'");
+    await tx.run(
       "INSERT INTO sync_outbox (tbl, key) SELECT 'settings', '{}' FROM settings",
     );
   }
 
   /** Joins the phone's settings to the account's; true when the phone's changed. */
-  async function settleSettings(row: Row): Promise<boolean> {
+  async function settleSettings(tx: LocalDb, row: Row): Promise<boolean> {
     const s = syncTable('settings')!;
-    const [mine] = await db.all<{ data: string }>(
+    const [mine] = await tx.all<{ data: string }>(
       'SELECT data FROM settings WHERE id = 1',
     );
     const theirs = row.data as Row;
     const joined = joinSettings(mine ? JSON.parse(mine.data) : null, theirs);
     const own = joined === theirs;
     const changed = await writeIfChanged(
+      tx,
       s,
       own
         ? row
         : { ...row, data: joined, updated_at: new Date().toISOString() },
     );
-    if (own) await db.run("DELETE FROM sync_outbox WHERE tbl = 'settings'");
-    else await queueSettings();
+    if (own) await tx.run("DELETE FROM sync_outbox WHERE tbl = 'settings'");
+    else await queueSettings(tx);
     return changed;
   }
 
@@ -133,9 +137,9 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           r.error,
         );
       }
-      await inTransaction(db, async () => {
+      await db.transaction(async (tx) => {
         for (const w of batch) {
-          await db.run(
+          await tx.run(
             'DELETE FROM sync_outbox WHERE tbl = ? AND key = ? AND seq <= ?',
             [w.tbl, w.key, w.seq],
           );
@@ -150,17 +154,21 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     return items.length;
   }
 
-  async function waitingKeys(): Promise<Set<string>> {
-    const rows = await db.all<{ tbl: string; key: string }>(
+  async function waitingKeys(from: LocalDb = db): Promise<Set<string>> {
+    const rows = await from.all<{ tbl: string; key: string }>(
       'SELECT tbl, key FROM sync_outbox',
     );
     return new Set(rows.map((r) => `${r.tbl}|${r.key}`));
   }
 
   /** Writes the account's row here; false when the phone already had it as it is. */
-  async function writeIfChanged(s: SyncTable, row: Row): Promise<boolean> {
+  async function writeIfChanged(
+    tx: LocalDb,
+    s: SyncTable,
+    row: Row,
+  ): Promise<boolean> {
     const values = s.columns.map((c) => toColumn(s, c, row[c]));
-    const [stored] = await db.all<Row>(
+    const [stored] = await tx.all<Row>(
       `SELECT ${s.columns.join(', ')} FROM ${s.table} WHERE ${whereKey(s)}`,
       keyParams(s, row),
     );
@@ -171,7 +179,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       return false;
     }
     const columns = [...Object.keys(s.fixed ?? {}), ...s.columns];
-    await db.run(
+    await tx.run(
       `INSERT OR REPLACE INTO ${s.table} (${columns.join(', ')})
        VALUES (${columns.map(() => '?').join(', ')})`,
       [...Object.values(s.fixed ?? {}), ...values],
@@ -180,13 +188,17 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
   }
 
   /** False when the phone didn't have the row. */
-  async function deleteIfHere(s: SyncTable, key: Row): Promise<boolean> {
-    const found = await db.all(
+  async function deleteIfHere(
+    tx: LocalDb,
+    s: SyncTable,
+    key: Row,
+  ): Promise<boolean> {
+    const found = await tx.all(
       `SELECT 1 FROM ${s.table} WHERE ${whereKey(s)}`,
       keyParams(s, key),
     );
     if (found.length === 0) return false;
-    await db.run(
+    await tx.run(
       `DELETE FROM ${s.table} WHERE ${whereKey(s)}`,
       keyParams(s, key),
     );
@@ -213,7 +225,6 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       cursors[name] = await getLocalMeta(db, cursorKey(name));
     }
     const seen = await getLocalMeta(db, cursorKey(VERSION));
-    const waiting = await waitingKeys();
     const held = await settingsHeld();
     let accountSettings: Row | null = null;
 
@@ -232,7 +243,9 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
         break;
       }
       let full = page.deletions.length >= page.page_size;
-      await quietly(async () => {
+      await quietly(async (tx) => {
+        // Read here, so an edit made while the page was on its way isn't written over.
+        const waiting = await waitingKeys(tx);
         for (const s of SYNC_TABLES) {
           const rows = page.tables[s.table] ?? [];
           if (rows.length >= page.page_size) full = true;
@@ -243,7 +256,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
               continue;
             }
             if (waiting.has(`${s.table}|${keyText(s, row)}`)) continue;
-            if (await writeIfChanged(s, row)) changed.add(s.table);
+            if (await writeIfChanged(tx, s, row)) changed.add(s.table);
           }
         }
         for (const d of page.deletions) {
@@ -252,22 +265,22 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           // Settings erased from the account long ago say nothing about the phone's own.
           if (held && d.tbl === 'settings') continue;
           if (!s || waiting.has(`${d.tbl}|${keyText(s, d.key)}`)) continue;
-          if (await deleteIfHere(s, d.key)) changed.add(s.table);
+          if (await deleteIfHere(tx, s, d.key)) changed.add(s.table);
         }
         // Even with nothing deleted, note the time so a quiet account isn't read again in full.
         cursors[DELETIONS] ??= new Date().toISOString();
         for (const name of names) {
-          await setLocalMeta(db, cursorKey(name), cursors[name]);
+          await setLocalMeta(tx, cursorKey(name), cursors[name]);
         }
         // Only once every page is in: a phone that stops halfway asks again next time.
         if (!full) {
-          await setLocalMeta(db, cursorKey(VERSION), String(page.version));
+          await setLocalMeta(tx, cursorKey(VERSION), String(page.version));
           // Last, so the app reloads them right away rather than saving its old ones over them.
           if (held) {
-            if (!accountSettings) await queueSettings();
-            else if (await settleSettings(accountSettings))
+            if (!accountSettings) await queueSettings(tx);
+            else if (await settleSettings(tx, accountSettings))
               changed.add('settings');
-            await setLocalMeta(db, LocalMetaKey.SETTINGS_HELD, null);
+            await setLocalMeta(tx, LocalMetaKey.SETTINGS_HELD, null);
           }
         }
       });
@@ -281,11 +294,11 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
   }
 
   async function forgetPulled() {
-    await quietly(async () => {
+    await quietly(async (tx) => {
       for (const s of SYNC_TABLES) {
-        await db.run(`DELETE FROM ${s.table}`);
+        await tx.run(`DELETE FROM ${s.table}`);
       }
-      await clearCursors(db);
+      await clearCursors(tx);
     });
   }
 
@@ -329,10 +342,10 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       sendSettings = sendExisting,
     ): Promise<number> {
       let queued = 0;
-      await inTransaction(db, async () => {
-        await setLocalMeta(db, LocalMetaKey.SYNC_USER, userId);
+      await db.transaction(async (tx) => {
+        await setLocalMeta(tx, LocalMetaKey.SYNC_USER, userId);
         await setLocalMeta(
-          db,
+          tx,
           LocalMetaKey.SETTINGS_HELD,
           sendSettings ? null : '1',
         );
@@ -341,14 +354,55 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           const keyJson = s.key.length
             ? `json_object(${s.key.map((k) => `'${k}', ${k}`).join(', ')})`
             : `'{}'`;
-          await db.run(
+          await tx.run(
             `INSERT INTO sync_outbox (tbl, key) SELECT '${s.table}', ${keyJson} FROM ${s.table}`,
           );
         }
-        const [{ count }] = await db.all<{ count: number }>(
+        const [{ count }] = await tx.all<{ count: number }>(
           "SELECT COUNT(*) AS count FROM sync_outbox WHERE tbl <> 'settings'",
         );
         queued = count;
+      });
+      return queued;
+    },
+
+    /**
+     * Starts syncing with only `send` queued (a row not here goes as a deletion), after removing
+     * `drop` from this phone. Without `sendSettings` they wait as in `start`. Returns how many
+     * rows here were queued.
+     */
+    async startWith(
+      userId: string,
+      {
+        send,
+        drop,
+        sendSettings,
+      }: { send: RowRef[]; drop: RowRef[]; sendSettings: boolean },
+    ): Promise<number> {
+      let queued = 0;
+      await quietly(async (tx) => {
+        await setLocalMeta(tx, LocalMetaKey.SYNC_USER, userId);
+        await setLocalMeta(
+          tx,
+          LocalMetaKey.SETTINGS_HELD,
+          sendSettings ? null : '1',
+        );
+        for (const { table, key } of drop) {
+          await deleteIfHere(tx, syncTable(table)!, key);
+        }
+        for (const { table, key } of send) {
+          const s = syncTable(table)!;
+          await tx.run('INSERT INTO sync_outbox (tbl, key) VALUES (?, ?)', [
+            table,
+            keyText(s, key),
+          ]);
+          const here = await tx.all(
+            `SELECT 1 FROM ${s.table} WHERE ${whereKey(s)}`,
+            keyParams(s, key),
+          );
+          if (here.length) queued += 1;
+        }
+        if (sendSettings) await queueSettings(tx);
       });
       return queued;
     },
@@ -361,10 +415,10 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
 
 /** Stops syncing: nothing more is noted or sent, and the next start reads everything again. */
 export async function stopSyncing(db: LocalDb): Promise<void> {
-  await inTransaction(db, async () => {
-    await db.run('DELETE FROM sync_outbox');
-    await setLocalMeta(db, LocalMetaKey.SYNC_USER, null);
-    await setLocalMeta(db, LocalMetaKey.SETTINGS_HELD, null);
-    await clearCursors(db);
+  await db.transaction(async (tx) => {
+    await tx.run('DELETE FROM sync_outbox');
+    await setLocalMeta(tx, LocalMetaKey.SYNC_USER, null);
+    await setLocalMeta(tx, LocalMetaKey.SETTINGS_HELD, null);
+    await clearCursors(tx);
   });
 }

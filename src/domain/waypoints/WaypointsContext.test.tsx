@@ -249,6 +249,25 @@ describe('waypoints for yesterday', () => {
     expect(result.current.celebrations.map((c) => c.day)).toEqual([today]);
   });
 
+  it('takes back what an award paid, whatever amount the revoke names', async () => {
+    const backend = createMemoryBackend();
+    await backend.waypoints.load(today); // seeds the ledger
+    await backend.waypoints.award(WaypointSource.Streak, 25, yesterday);
+    const { result } = await setup(backend);
+    const initial = result.current.waypoints;
+    await act(async () =>
+      result.current.addWaypoints(25, WaypointSource.Streak),
+    );
+
+    // The streak moved on to the next milestone, whose bonus is larger.
+    await act(async () => {
+      result.current.revokeWaypoints(40, WaypointSource.Streak);
+      result.current.revokeWaypoints(40, WaypointSource.Streak, yesterday);
+    });
+
+    expect(result.current.waypoints).toBe(initial - 25);
+  });
+
   it('ignores a day before yesterday', async () => {
     const { result } = await setup();
     const initial = result.current.waypoints;

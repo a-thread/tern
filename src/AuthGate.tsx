@@ -275,6 +275,8 @@ function ConsentGate({
     }
     // The phone gets its copy first, so a later step failing loses nothing.
     await copyToPhone(account, createLocalBackend(db).data!, db, userId);
+    // The account is about to be erased, so renewing has nothing to compare the copy with.
+    await setLocalMeta(db, LocalMetaKey.COPY_BASE, null);
     await consent!.withdraw();
     await remember(null);
     try {

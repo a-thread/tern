@@ -7,6 +7,11 @@ import {
 import { stopSyncing, type SyncEngine } from '@shared/backend/sync/syncEngine';
 import type { DataRepository } from './domain/settings/dataRepository';
 import {
+  copyBase,
+  mergePlan,
+  readCopyBase,
+} from './domain/sync/models/copyMerge';
+import {
   TernExportLists,
   type TernExport,
 } from './domain/settings/models/ternExport';
@@ -39,10 +44,15 @@ export async function joinAccount(
     await phone.deleteAll();
     await engine.start(userId, false);
   } else if (copiedFrom === userId) {
-    // Renewing: the phone's copy has edits made since Plus ended, so it replaces the account's
-    // rather than merging, which would bring back what was deleted.
-    await account.deleteAll();
-    queued = await engine.start(userId, true);
+    // Renewing: both this phone and others may have changed things since the copy was made.
+    const base = readCopyBase(await getLocalMeta(db, LocalMetaKey.COPY_BASE));
+    queued = base
+      ? await engine.startWith(
+          userId,
+          mergePlan(base, await phone.exportAll(), await account.exportAll()),
+        )
+      : // Copied before copies were noted: send everything, remove nothing.
+        await engine.start(userId, true, false);
   } else if (moveIn) {
     // The phone's own log moves in. Its settings wait for the account's, which win.
     queued = await engine.start(userId, true, false);
@@ -53,6 +63,7 @@ export async function joinAccount(
     return null;
   }
   await setLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT, userId);
+  await setLocalMeta(db, LocalMetaKey.COPY_BASE, null);
   return queued;
 }
 
@@ -100,6 +111,11 @@ export async function copyToPhone(
     await phone.deleteAll();
   }
   await phone.importAll!(copy);
+  await setLocalMeta(
+    db,
+    LocalMetaKey.COPY_BASE,
+    JSON.stringify(copyBase(copy, await phone.exportAll())),
+  );
   await setLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT, userId);
   return true;
 }

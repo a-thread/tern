@@ -52,7 +52,7 @@ export function SendPostcard({
   // screen reader, which hears it out of that context.
   const label = {
     [SendState.Idle]: t('journey.sendPostcard.sendAPostcard'),
-    [SendState.Sending]: 'Sending…',
+    [SendState.Sending]: t('journey.sendPostcard.sending'),
     [SendState.Sent]: t('journey.sendPostcard.postcardSent'),
     [SendState.Failed]: t('journey.sendPostcard.couldntSendItTry'),
   }[state];

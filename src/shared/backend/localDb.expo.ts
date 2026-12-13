@@ -1,5 +1,5 @@
 import * as SQLite from 'expo-sqlite';
-import { migrateLocalDb, type LocalDb } from './localDb';
+import { createLocalDb, migrateLocalDb, type LocalDb } from './localDb';
 import { LocalSchema } from './localSchema';
 
 let opening: Promise<LocalDb> | null = null;
@@ -15,13 +15,13 @@ export function openLocalDb(): Promise<LocalDb> {
 
 async function open(): Promise<LocalDb> {
   const native = await SQLite.openDatabaseAsync(LocalSchema.FILE_NAME);
-  const db: LocalDb = {
+  const db = createLocalDb({
     exec: (sql) => native.execAsync(sql),
     run: async (sql, params = []) => {
       await native.runAsync(sql, params);
     },
     all: (sql, params = []) => native.getAllAsync(sql, params),
-  };
+  });
   await migrateLocalDb(db);
   return db;
 }

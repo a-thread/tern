@@ -214,6 +214,16 @@ describe('arriving together', () => {
     );
   });
 
+  it('pays nothing when the bird slips back, or comes forward again', () => {
+    const seen = { stop: `1-${second.id}`, day: '2026-11-01' };
+    // A new friend who hasn't shown up lowers the days still being counted.
+    const back = arrivalDue(first.waypoints, seen, '2026-11-10');
+    expect(back).toEqual({ pay: false, seen });
+    expect(arrivalDue(second.waypoints, back.seen, '2026-11-20').pay).toBe(
+      false,
+    );
+  });
+
   it('pays at most once a week, however fast the bird flies', () => {
     const seen = { stop: `1-${first.id}`, day: '2026-11-08' };
     expect(arrivalDue(second.waypoints, seen, '2026-11-10').pay).toBe(false);

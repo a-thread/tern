@@ -10,7 +10,11 @@ import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { useToast } from '@shared/state/ToastContext';
 import { addDays, isTodayOrYesterday } from '@shared/utils/date';
-import type { LedgerEvent, WaypointSource } from './models/waypoint';
+import {
+  pointsFor,
+  type LedgerEvent,
+  type WaypointSource,
+} from './models/waypoint';
 import { t } from '@shared/i18n/i18n';
 
 export type { WaypointSource };
@@ -75,8 +79,9 @@ export function WaypointsProvider({
   const [celebrations, setCelebrations] = useState<Celebration[]>([]);
   const [ready, setReady] = useState(false);
   const day = useDayKey();
-  // Today's and yesterday's awards, so award and revoke can decide synchronously.
-  const awarded = useRef(new Set<string>());
+  // Today's and yesterday's awards and what each paid, so award and revoke can decide
+  // synchronously and a revoke takes back what was given (a streak bonus varies).
+  const awarded = useRef(new Map<string, number>());
   const nextId = useRef(1);
 
   // Bumped by each read, so a read that finishes after a newer one started is dropped.
@@ -90,11 +95,17 @@ export function WaypointsProvider({
       ]);
       if (id !== readId.current) return;
       const yesterday = addDays(day, -1);
-      awarded.current = new Set([
-        ...snapshot.todaySources.map((s) => awardKey(day, s)),
-        ...history
-          .filter((e) => e.day === yesterday)
-          .map((e) => awardKey(e.day, e.source)),
+      const paid = new Map(
+        history
+          .filter((e) => e.day === day || e.day === yesterday)
+          .map((e) => [awardKey(e.day, e.source), e.points]),
+      );
+      awarded.current = new Map([
+        ...snapshot.todaySources.map((s): [string, number] => {
+          const key = awardKey(day, s);
+          return [key, paid.get(key) ?? pointsFor(s)];
+        }),
+        ...[...paid].filter(([key]) => key.startsWith(`${yesterday}:`)),
       ]);
       ledgerDayRef.current = day;
       setLedgerDay(day);
@@ -131,7 +142,7 @@ export function WaypointsProvider({
       if (ledgerDayRef.current !== day || !isTodayOrYesterday(on, day)) return;
       const key = awardKey(on, source);
       if (points <= 0 || awarded.current.has(key)) return;
-      awarded.current.add(key);
+      awarded.current.set(key, points);
       setWaypoints((w) => w + points);
       setEvents((prev) => [...prev, { source, day: on, points }]);
       enqueue(points, source, on);
@@ -147,8 +158,11 @@ export function WaypointsProvider({
   const revoke = useCallback(
     (points: number, source: WaypointSource, on: string = day) => {
       if (ledgerDayRef.current !== day || !isTodayOrYesterday(on, day)) return;
-      if (!awarded.current.delete(awardKey(on, source))) return;
-      setWaypoints((w) => Math.max(w - points, 0));
+      const key = awardKey(on, source);
+      const paid = awarded.current.get(key);
+      if (paid === undefined) return;
+      awarded.current.delete(key);
+      setWaypoints((w) => Math.max(w - paid, 0));
       setEvents((prev) =>
         prev.filter((e) => !(e.source === source && e.day === on)),
       );

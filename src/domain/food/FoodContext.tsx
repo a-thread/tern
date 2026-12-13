@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { PlanAhead } from '@shared/models/planAhead';
@@ -101,18 +107,29 @@ export function FoodProvider({
   const plannedLog = useMemo(() => dayLog.filter((f) => f.planned), [dayLog]);
   const [loadedDay, setLoadedDay] = useState<string | null>(null);
 
+  // A toast's Undo can add to a day after another is on screen: that's saved, not shown.
+  const viewing = useRef(day);
+  viewing.current = day;
+  const showAdded = useCallback(
+    (to: string, change: (prev: FoodEntry[]) => FoodEntry[]) => {
+      if (to === viewing.current) setFoodLog(change);
+    },
+    [],
+  );
+
   const { ready, reload } = useLoader(
     useCallback(async () => {
       const [entries, skipped] = await Promise.all([
         food.load(day),
         food.loadSkipped(day),
       ]);
-      return { entries, skipped };
+      return { day, entries, skipped };
     }, [food, day]),
-    ({ entries, skipped }) => {
-      setFoodLog(entries);
-      setSkippedMeals(skipped);
-      setLoadedDay(day);
+    // The day the read was for: a reload after a failed write can come after the day changed.
+    (loaded) => {
+      setFoodLog(loaded.entries);
+      setSkippedMeals(loaded.skipped);
+      setLoadedDay(loaded.day);
     },
     'Could not load food log',
   );
@@ -139,10 +156,10 @@ export function FoodProvider({
     (entry: NewFoodEntry) => {
       if (!writable) return;
       const full: FoodEntry = { ...entry, id: newId(), ...plannedIf(planning) };
-      setFoodLog((prev) => [...prev, full]);
+      showAdded(day, (prev) => [...prev, full]);
       persist(food.add(day, full));
     },
-    [food, day, writable, planning, persist],
+    [food, day, writable, planning, persist, showAdded],
   );
 
   const addFoodEntries = useCallback(
@@ -153,12 +170,12 @@ export function FoodProvider({
         id: newId(),
         ...plannedIf(planning),
       }));
-      setFoodLog((prev) => [...prev, ...full]);
+      showAdded(day, (prev) => [...prev, ...full]);
       persist(
         Promise.all(full.map((f) => food.add(day, f))).then(() => undefined),
       );
     },
-    [food, day, writable, planning, persist],
+    [food, day, writable, planning, persist, showAdded],
   );
 
   const updateFoodEntry = useCallback(
@@ -253,7 +270,10 @@ export function FoodProvider({
         id: newId(),
         ...plannedIf(planning),
       }));
-      setFoodLog((prev) => [...prev.filter((f) => !gone.has(f.id)), ...full]);
+      showAdded(day, (prev) => [
+        ...prev.filter((f) => !gone.has(f.id)),
+        ...full,
+      ]);
       persist(
         Promise.all([
           ...ids.map((id) => food.remove(id)),
@@ -262,7 +282,7 @@ export function FoodProvider({
       );
       return full;
     },
-    [food, day, writable, planning, persist],
+    [food, day, writable, planning, persist, showAdded],
   );
 
   const removeFoodEntry = useCallback(

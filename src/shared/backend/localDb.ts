@@ -11,6 +11,45 @@ export interface LocalDb {
   run(sql: string, params?: SqlValue[]): Promise<void>;
   /** Runs a select and returns its rows. A query that matched nothing gives `[]`. */
   all<T>(sql: string, params?: SqlValue[]): Promise<T[]>;
+  /**
+   * Runs `work` in one transaction: it all lands, or none of it does. `work` must use `tx`;
+   * anything else asked of the database waits until it's done.
+   */
+  transaction(work: (tx: LocalDb) => Promise<void>): Promise<void>;
+}
+
+/** The one SQLite connection a `LocalDb` runs on. */
+export type SqlConnection = Pick<LocalDb, 'exec' | 'run' | 'all'>;
+
+/**
+ * Statements take turns. SQLite has one transaction per connection, so a write let in during
+ * another's would be rolled back with it (and, during a sync, never noted to send).
+ */
+export function createLocalDb(connection: SqlConnection): LocalDb {
+  let last: Promise<unknown> = Promise.resolve();
+  const inTurn = <T>(statement: () => Promise<T>): Promise<T> => {
+    const result = last.then(statement);
+    last = result.catch(() => {});
+    return result;
+  };
+  const tx: LocalDb = { ...connection, transaction: (work) => work(tx) };
+  return {
+    exec: (sql) => inTurn(() => connection.exec(sql)),
+    run: (sql, params) => inTurn(() => connection.run(sql, params)),
+    all: <T>(sql: string, params?: SqlValue[]) =>
+      inTurn(() => connection.all<T>(sql, params)),
+    transaction: (work) =>
+      inTurn(async () => {
+        await connection.exec('BEGIN');
+        try {
+          await work(tx);
+          await connection.exec('COMMIT');
+        } catch (error) {
+          await connection.exec('ROLLBACK').catch(() => {});
+          throw error;
+        }
+      }),
+  };
 }
 
 /** `user_version` counts migrations run, so each runs once. */
@@ -31,17 +70,5 @@ export async function migrateLocalDb(
       await db.exec('ROLLBACK').catch(() => {});
       throw error;
     }
-  }
-}
-
-/** Runs `work` in one transaction: it all lands, or none of it does. */
-export async function inTransaction(db: LocalDb, work: () => Promise<void>) {
-  await db.exec('BEGIN');
-  try {
-    await work();
-    await db.exec('COMMIT');
-  } catch (error) {
-    await db.exec('ROLLBACK').catch(() => {});
-    throw error;
   }
 }

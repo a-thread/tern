@@ -1,6 +1,7 @@
 import { addDays } from '@shared/utils/date';
 import {
   latestMilestone,
+  migrationLength,
   type Milestone,
   routeMilestones,
 } from '../../waypoints/models/milestone';
@@ -68,6 +69,13 @@ export function stopNamed(stopId: string) {
   return place ? place.stops[place.i] : undefined;
 }
 
+/** The total that reaches a stop id with its lap ("2-iceland"); 0 for an unknown one. */
+function totalAt(stopId: string, route: RouteId): number {
+  const lap = Number.parseInt(stopId, 10);
+  const stop = routeMilestones(route).find((s) => s.id === withoutLap(stopId));
+  return stop ? (lap - 1) * migrationLength(route) + stop.waypoints : 0;
+}
+
 /**
  * The last arrival seen on this phone or account: which ternary, which stop, and the day it
  * was paid (null if it hasn't been yet).
@@ -100,6 +108,9 @@ export function arrivalDue(
     };
   }
   if (latest === null || latest === seen.stop) return { pay: false, seen };
+  // Days still being counted can lower the total; a stop already seen stays seen.
+  if (seen.stop && total < totalAt(seen.stop, route))
+    return { pay: false, seen };
   if (seen.day && addDays(seen.day, TernaryRules.ARRIVAL_EVERY_DAYS) > today) {
     return { pay: false, seen };
   }

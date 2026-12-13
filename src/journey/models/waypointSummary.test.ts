@@ -38,6 +38,18 @@ describe('earnedOn', () => {
     expect(total).toBe(60);
   });
 
+  it('lists a ternary’s arrival, so the lines add up to the total', () => {
+    const { lines, total } = earnedOn(
+      [ev(WaypointSource.Water, 10), ev(WaypointSource.Arrival, 25)],
+      DAY,
+    );
+    expect(lines).toEqual([
+      { label: 'Water goal', points: 10 },
+      { label: 'Arrived together', points: 25 },
+    ]);
+    expect(total).toBe(35);
+  });
+
   it('reads three meals as a list', () => {
     const { lines } = earnedOn(
       [

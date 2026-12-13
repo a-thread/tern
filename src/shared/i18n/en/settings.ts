@@ -148,7 +148,8 @@ export const settings = {
     from: 'From',
     until: 'Until',
     every: 'Every',
-    hours: '{{everyHours}} hours',
+    hours_one: '1 hour',
+    hours_other: '{{everyHours}} hours',
   },
   weightReminderRows: {
     weighInReminder: 'Weigh-in reminder',

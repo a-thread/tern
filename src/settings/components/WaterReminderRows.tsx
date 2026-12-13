@@ -44,13 +44,10 @@ export function WaterReminderRows() {
       />
       <TimeStepperRow
         label={t('settings.waterReminderRows.every')}
-        value={
-          water.everyHours === 1
-            ? '1 hour'
-            : t('settings.waterReminderRows.hours', {
-                everyHours: water.everyHours,
-              })
-        }
+        value={t('settings.waterReminderRows.hours', {
+          count: water.everyHours,
+          everyHours: water.everyHours,
+        })}
         onStep={(d) =>
           patch(ReminderKey.Water, {
             everyHours: Math.min(

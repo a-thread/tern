@@ -67,6 +67,28 @@ const breakfastAward = (
   day: string,
 ) => events.some((e) => e.source === WaypointSource.Breakfast && e.day === day);
 
+describe('undo after moving to another day', () => {
+  it('puts the food back on its own day, not the one now shown', async () => {
+    const { result, view, repo } = await setup();
+    const yesterday = addDays(today, -1);
+    await view(yesterday);
+    // As a toast's Undo holds them.
+    const { addFoodEntry, replaceFoodEntries } = result.current.food;
+    await view(today);
+
+    await act(async () => {
+      addFoodEntry(oats);
+      replaceFoodEntries([], [{ ...oats, name: 'Stew' }]);
+    });
+
+    expect(result.current.food.foodLog).toEqual([]);
+    expect((await repo.load(yesterday)).map((f) => f.name)).toEqual([
+      'Oats',
+      'Stew',
+    ]);
+  });
+});
+
 describe('planning food ahead', () => {
   it('saves food added on a day ahead as planned, apart from what was eaten', async () => {
     const { result, view, repo } = await setup();
