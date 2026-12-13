@@ -147,10 +147,12 @@ export function stepMeasure(m: Measure, direction: 1 | -1): Measure {
   }
   if (isVolumeUnit(m.unit)) {
     const { step, min } = volumeStep(m.unit);
-    return {
-      ...m,
-      quantity: Math.max(min, Math.round(m.quantity + direction * step)),
-    };
+    // To the next whole step either way, so ½ fl oz goes up to 1, not 2 (rounding 1.5 up).
+    const next =
+      direction > 0
+        ? Math.floor(m.quantity / step + 1e-9) * step + step
+        : Math.ceil(m.quantity / step - 1e-9) * step - step;
+    return { ...m, quantity: Math.max(min, next) };
   }
   if (m.unit === null) {
     return {

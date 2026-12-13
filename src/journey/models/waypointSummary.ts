@@ -84,6 +84,7 @@ export function earnedOn(
     WaypointSource.Weight,
     WaypointSource.Rest,
     WaypointSource.Streak,
+    WaypointSource.Arrival,
   ]) {
     if (has(source))
       lines.push({ label: LABELS[source]!, points: pointsOf(source) });

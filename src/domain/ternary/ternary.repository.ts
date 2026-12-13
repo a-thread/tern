@@ -11,6 +11,7 @@ import {
   TernaryRules,
 } from './models/ternary';
 import { sampleTernary } from './ternary.mock';
+import { dayKey } from '@shared/utils/date';
 
 /**
  * Ternaries: the caller's circle of friends, and what they can do in it. Only an account
@@ -103,7 +104,7 @@ export function createMemoryTernaryRepository(
       if (code !== sample.inviteCode) return JoinOutcome.NotFound;
       const mine = freeLook(sample.members, look);
       current = {
-        ...sampleTernary(new Date().toISOString().slice(0, 10)),
+        ...sampleTernary(dayKey()),
         members: sample.members.map((m) =>
           m.you ? { ...m, name: yourName, look: mine } : m,
         ),

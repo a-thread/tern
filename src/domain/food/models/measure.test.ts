@@ -144,6 +144,11 @@ describe('measuring a drink by volume', () => {
     const flOz = { ...milk, unit: 'fl oz', quantity: 8 };
     expect(stepMeasure(flOz, 1).quantity).toBe(9);
     expect(stepMeasure({ ...flOz, quantity: 1 }, -1).quantity).toBe(0.5);
+    // From the half-ounce minimum, or a typed half, to the next whole ounce.
+    expect(stepMeasure({ ...flOz, quantity: 0.5 }, 1).quantity).toBe(1);
+    expect(stepMeasure({ ...flOz, quantity: 2.5 }, 1).quantity).toBe(3);
+    expect(stepMeasure({ ...flOz, quantity: 2.5 }, -1).quantity).toBe(2);
+    expect(stepMeasure({ ...milk, quantity: 333 }, 1).quantity).toBe(340);
   });
 
   it('keeps a typed amount in the volume unit chosen', () => {
