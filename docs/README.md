@@ -32,7 +32,6 @@ footer, so a change to one goes in all of them (and in the Purlieus home and 404
 - `delete-account.html`, `delete-data.html` — redirects from the old addresses
 - `test.html` — how to join the closed test (Android) and TestFlight (iPhone), linked from social posts; its images are in `assets/testers/`
 
-## Not built yet
+## Still to do
 
-- Onboarding, and the day-one empty states that go with it
-- iPhone testing on a real device and the App Store listing — see [RELEASING.md](RELEASING.md)
+- The App Store listing (screenshots, App Privacy, review notes) — see [RELEASING.md](RELEASING.md#iphone)
