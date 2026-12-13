@@ -138,10 +138,6 @@ export function StepsHero({
           </Text>
         ) : !isToday && record?.state === DayState.Rest ? (
           <Text style={s.stepSub}>{t('today.stepsHero.restDay')}</Text>
-        ) : !isToday && record?.state === DayState.Frozen ? (
-          <Text style={s.stepSub}>
-            {t('today.stepsHero.aStreakFreezeCovered')}
-          </Text>
         ) : !stepsReadable ? (
           noSteps?.opensHealthData ? (
             <Pressable

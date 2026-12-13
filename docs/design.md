@@ -121,7 +121,8 @@ A streak freeze covers one day that would otherwise break a streak. Rest days st
 first: a day under the goal that a rest day holds never uses one. A freeze is earned each
 time a streak reaches a multiple of 7 days, up to two held, and is used automatically for
 the next day that would break it. A frozen day holds the streak without adding to it, and
-shows in blue.
+shows in blue, with a snowflake on its ring in the week strip. Opening one on Today floats in
+an ice float for the tern to land on, in place of the sky card, and it flies off on leaving.
 
 Freezes aren't stored. They're worked out by replaying the day record
 ([`withFreezes`](../src/domain/activity/models/dayRecord.ts)), so the same history always gives the same

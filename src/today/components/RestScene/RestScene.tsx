@@ -12,6 +12,8 @@ import { useScenePose } from './hooks/useScenePose';
 import { SceneBackdrop } from './components/SceneBackdrop';
 import { SpriteBird } from './components/SpriteBird';
 import { RestCaption, type NoteLink } from './components/RestCaption';
+import type { IconName } from '@shared/components/ui/Icon';
+import type { ScenePose } from '@/today/models/restScene';
 import { SceneCanvas } from './models/sceneCanvas';
 
 interface RestSceneProps {
@@ -24,6 +26,9 @@ interface RestSceneProps {
   onLeft: () => void;
   /** Called when the tern's feet touch the log after flying in (or at once if it never flew). */
   onTouchdown?: () => void;
+  /** Everything behind the tern; the driftwood at dusk unless given. */
+  Backdrop?: React.ComponentType<{ pose: ScenePose }>;
+  icon?: IconName;
   title: string;
   line: string;
   detail: string;
@@ -38,6 +43,8 @@ export function RestScene({
   leaving,
   onLeft,
   onTouchdown,
+  Backdrop = SceneBackdrop,
+  icon,
   title,
   line,
   detail,
@@ -61,11 +68,12 @@ export function RestScene({
         style={styles.canvasWrapper}
         onLayout={(e) => setMeasured(e.nativeEvent.layout.width)}
       >
-        <SceneBackdrop pose={pose} />
+        <Backdrop pose={pose} />
         <SpriteBird bird={pose.bird} unit={unit} />
       </View>
 
       <RestCaption
+        icon={icon}
         title={title}
         line={line}
         detail={detail}

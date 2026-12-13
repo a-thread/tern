@@ -85,6 +85,12 @@ export const today: Messages<typeof en> = {
       'Sua sequência está garantida. Hoje você não precisa fazer nada.',
     restDaySettings: 'Ajustes do dia de descanso',
   },
+  frozenDayHero: {
+    frozenDay: 'Dia congelado',
+    lighterDay:
+      'Um dia mais leve usou um protetor de sequência. Sua sequência continuou.',
+    stillEditable: 'Ainda dá tempo',
+  },
   restDayLists: {
     logSomething: 'Registrar algo',
   },
@@ -116,7 +122,6 @@ export const today: Messages<typeof en> = {
     streakFreezes_other: '{{count}} protetores de sequência',
     goalReached: 'Meta atingida · {{movementSummary}}',
     restDay: 'Dia de descanso',
-    aStreakFreezeCovered: 'Um protetor de sequência cobriu este dia',
     goalReachedSteps: 'Meta atingida · {{stepGoal}} passos',
     toGo: 'Faltam {{remaining}}',
     ofSteps: 'de {{stepGoal}} passos',
