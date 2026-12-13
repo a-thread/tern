@@ -39,6 +39,7 @@ export function FoodSearchBar({
         autoFocus
       />
       <Pressable
+        accessibilityRole='button'
         style={s.scan}
         onPress={onScan}
         accessibilityLabel={t('food.foodSearchBar.scanABarcode')}

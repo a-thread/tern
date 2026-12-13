@@ -56,7 +56,7 @@ export function MinutesRuler({
       accessibilityRole='adjustable'
       accessibilityLabel={t('movement.minutesRuler.duration')}
       accessibilityValue={{
-        text: t('movement.minutesRuler.minutes', { minutes: value }),
+        text: t('movement.minutesRuler.minutes', { count: value }),
       }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) =>

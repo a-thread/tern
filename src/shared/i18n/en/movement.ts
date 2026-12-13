@@ -2,7 +2,8 @@
 export const movement = {
   minutesRuler: {
     duration: 'Duration',
-    minutes: '{{minutes}} minutes',
+    minutes_one: '{{count}} minute',
+    minutes_other: '{{count}} minutes',
   },
   stepsRow: {
     steps: 'Steps',

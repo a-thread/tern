@@ -225,10 +225,7 @@ export const settings = {
     deleteAllYourData: 'Delete all your data?',
     thisErasesYourFood:
       "This erases your food log, saved meals, weigh-ins, water, movement, medication and mood history, sleep and digestion history, after-meal check-ins, day notes, waypoints, rest days and settings from Tern. It can't be undone. You'll be signed out, and your login stays so you can start fresh.",
-    thisErasesYourFood2:
-      "This erases your food log, saved meals, weigh-ins, water, movement, medication and mood history, sleep and digestion history, after-meal check-ins, day notes, waypoints, rest days and settings from Tern. It can't be undone. Tern starts fresh.",
-    thisErasesYourFood3:
-      "This erases your food log, saved meals, weigh-ins, water, movement, medication and mood history, sleep and digestion history, after-meal check-ins, day notes, waypoints, rest days and settings from this phone. It can't be undone. You'll be signed out, and your login stays so you can start fresh.",
+
     thisErasesYourFood4:
       "This erases your food log, saved meals, weigh-ins, water, movement, medication and mood history, sleep and digestion history, after-meal check-ins, day notes, waypoints, rest days and settings from this phone. It can't be undone. Tern starts fresh.",
     delete: 'Delete',
@@ -513,7 +510,8 @@ export const settings = {
       '{{thanks}}Change plan or cancel in {{store}}. If Plus ends, your data is kept on this phone.',
   },
   settingsSummary: {
-    on: '{{reminders}} on',
+    on_one: '{{count}} on',
+    on_other: '{{count}} on',
     off: 'Off',
     stepsWord: 'steps',
     workoutsWord: 'workouts',
@@ -623,8 +621,8 @@ export const settings = {
     /** `{{steps}}` is `steps`, in bold. */
     history:
       "You've averaged {{steps}} over the last {{days}} days with step data, and reached your goal on {{goalDays}} of them.",
-    historyWithMovement:
-      "You've averaged {{steps}} over the last {{days}} days with step data, and reached your goal on {{goalDays}} of them, with {{movedDays}} more made goal days by movement.",
+    movedDays_one: 'Movement made {{count}} more goal day.',
+    movedDays_other: 'Movement made {{count}} more goal days.',
     onceTernHasA:
       'Once Tern has a few days of steps, your history shows up here.',
     adjusting: 'Adjusting',

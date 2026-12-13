@@ -1,5 +1,6 @@
 import { round1 } from '@shared/utils/number';
 import type { Portion } from '../sources/searchResult';
+import { formatDecimal } from '@shared/i18n/formatNumber';
 import { t } from '@shared/i18n/i18n';
 import { parseTyped } from '@shared/i18n/typedNumber';
 import { servingLabelText } from './portionText';
@@ -75,10 +76,10 @@ export function servingsText(servings: number, label: string): string {
   if (label.trim().toLowerCase() === Servings.PLAIN)
     return t('domain.servings.servings', {
       count: servings,
-      servings: formatCount(servings),
+      servings: countText(servings),
     });
   const text = servingLabelText(label);
-  return servings === 1 ? text : `${formatCount(servings)} × ${text}`;
+  return servings === 1 ? text : `${countText(servings)} × ${text}`;
 }
 
 export const stepServings = (value: number, delta: number) =>
@@ -94,7 +95,11 @@ export function typedServings(text: string): number | null {
   );
 }
 
+/** For stored labels, which always keep the dot; `countText` is the one for the screen. */
 export const formatCount = (n: number) => String(Math.round(n * 100) / 100);
+
+/** A count with the language's decimal mark: "1.5", or "1,5". */
+export const countText = (n: number) => formatDecimal(formatCount(n));
 
 export const portionGrams = (portion: Portion, count: number) =>
   round1(portion.grams * count);

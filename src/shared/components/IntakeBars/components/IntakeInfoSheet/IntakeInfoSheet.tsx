@@ -42,6 +42,7 @@ export function IntakeInfoSheet({
         <View style={s.top}>
           <Text style={s.title}>{copy.title}</Text>
           <Pressable
+            accessibilityRole='button'
             onPress={onClose}
             hitSlop={10}
             accessibilityLabel={t('shared.intakeInfoSheet.close')}

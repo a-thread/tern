@@ -31,6 +31,7 @@ import type { LogFoodStackParamList } from '../navigation';
 import { Meal } from '@/domain/food/models/foodEntry';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealEditor'>;
 
@@ -154,7 +155,7 @@ export default function MealEditorScreen({ navigation }: Props) {
           {showCalories
             ? t('food.mealEditor.foodsCal', {
                 count: draft.items.length,
-                calories: Math.round(totals.calories),
+                calories: formatNumber(Math.round(totals.calories)),
               })
             : t('food.mealEditor.foods', { count: draft.items.length })}
         </GroupLabel>
@@ -174,7 +175,9 @@ export default function MealEditorScreen({ navigation }: Props) {
                   {servingLabelText(item.servingLabel)}
                   {showCalories
                     ? t('food.mealEditor.cal', {
-                        calories: Math.round(item.calories * item.servings),
+                        calories: formatNumber(
+                          Math.round(item.calories * item.servings),
+                        ),
                       })
                     : ''}
                 </Text>
@@ -193,6 +196,7 @@ export default function MealEditorScreen({ navigation }: Props) {
                 compact
               />
               <Pressable
+                accessibilityRole='button'
                 onPress={() => removeDraftItem(i)}
                 hitSlop={10}
                 accessibilityLabel={t('food.mealEditor.remove', {
@@ -204,6 +208,7 @@ export default function MealEditorScreen({ navigation }: Props) {
             </View>
           ))}
           <Pressable
+            accessibilityRole='button'
             style={s.row}
             android_ripple={{ color: colors.coralTint }}
             onPress={addFood}

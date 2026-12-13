@@ -7,6 +7,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { BigButton, Group, GroupLabel, Stepper } from '@shared/components/ui';
 import { Meals } from '@/domain/food/models/meals';
 import { useFood } from '@/domain/food/FoodContext';
+import { countText } from '@/domain/food/models/servings';
 import { MealPicker } from '@/food/components/MealPicker/MealPicker';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import {
@@ -23,6 +24,7 @@ import type { LogFoodStackParamList } from '../../navigation';
 import ItemRow from '@/food/components/ItemRow/ItemRow';
 import { RecipeServings } from '@/food/components/RecipeServings/RecipeServings';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Nav = NativeStackNavigationProp<LogFoodStackParamList>;
 
@@ -50,7 +52,10 @@ export function useMealAdder(
           batch
             ? 'food.mealAdder.foodsCalPerServing'
             : 'food.mealAdder.foodsCal',
-          { count: items.length, calories: Math.round(totals.calories) },
+          {
+            count: items.length,
+            calories: formatNumber(Math.round(totals.calories)),
+          },
         )
       : t('food.mealAdder.foods', { count: items.length })) +
     (showMacros
@@ -155,14 +160,17 @@ export function MealAdder({
               <Text style={s.scaleTitle}>
                 {scale === 1
                   ? t('food.mealAdder.as', { scaleNoun })
-                  : t('food.mealAdder.as2', { scale, scaleNoun })}
+                  : t('food.mealAdder.as2', {
+                      scale: countText(scale),
+                      scaleNoun,
+                    })}
               </Text>
               <Text style={s.scaleSub}>
                 {t('food.mealAdder.scalesEveryFoodIn')}
               </Text>
             </View>
             <Stepper
-              value={`${scale}×`}
+              value={`${countText(scale)}×`}
               onDecrement={() => setScale((v) => stepScale(v, -1))}
               onIncrement={() => setScale((v) => stepScale(v, 1))}
               decrementLabel={t('food.mealAdder.smallerPortion')}

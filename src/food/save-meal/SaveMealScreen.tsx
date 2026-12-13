@@ -19,7 +19,7 @@ import { useReplaceWithShare } from './hooks/useReplaceWithShare';
 import type { RootStackParamList } from '../../navigation/types';
 import { useToast } from '@shared/state/ToastContext';
 import { Meals } from '../../domain/food/models/meals';
-import { formatCount } from '../../domain/food/models/servings';
+import { countText } from '../../domain/food/models/servings';
 import { useFood } from '../../domain/food/FoodContext';
 import { useSavedMeals } from '../../domain/saved-meals/SavedMealsContext';
 import {
@@ -33,6 +33,7 @@ import { useFoodDisplay } from '../../domain/food/hooks/useFoodDisplay';
 import ItemRow from '../components/ItemRow/ItemRow';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SaveMeal'>;
 
@@ -79,7 +80,7 @@ export default function SaveMealScreen({ navigation, route }: Props) {
             count: share,
             saved,
             mealLabel,
-            total: formatCount(share),
+            total: countText(share),
           }),
           { label: t('shared.action.undo'), onPress: undo },
         );
@@ -150,7 +151,7 @@ export default function SaveMealScreen({ navigation, route }: Props) {
             ? t('food.saveMeal.foodsFromCal', {
                 count: items.length,
                 mealLabel,
-                calories,
+                calories: formatNumber(calories),
               })
             : t('food.saveMeal.foodsFrom', { count: items.length, mealLabel })}
         </GroupLabel>

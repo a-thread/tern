@@ -144,3 +144,20 @@ describe('Delete my account', () => {
     expect(labels).toEqual(['Cancel', 'Delete account']);
   });
 });
+
+describe('Delete my data', () => {
+  const warning = async () => {
+    await show(PLUS);
+    fireEvent.press(screen.getByText('Delete my data'));
+    return jest.mocked(Alert.alert).mock.calls[0][1];
+  };
+
+  it('with an account, says you will be signed out and the login stays', async () => {
+    expect(await warning()).toMatch(/from Tern\..*You'll be signed out/);
+  });
+
+  it('without one, says it erases this phone', async () => {
+    mockSignedIn = false;
+    expect(await warning()).toMatch(/from this phone\..*Tern starts fresh/);
+  });
+});

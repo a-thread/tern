@@ -13,6 +13,7 @@ import { usePlusLapsed } from '../hooks/usePlusLapsed';
 import { LogHomeMark } from './LogHomeMark/LogHomeMark';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
+import { initialOf } from '@shared/utils/initialOf';
 
 /** Signed out, offers sign-in; signed in, shows who and where the data is. */
 export function ProfileSection() {
@@ -94,7 +95,7 @@ function SignedInCard() {
       >
         <View style={s.avatar}>
           <Text style={s.avatarText}>
-            {(name.trim() || email || '?')[0].toUpperCase()}
+            {initialOf(name.trim() || email || '?')}
           </Text>
           {auth?.session ? (
             // On the avatar rather than after the name: the name is a text field, which

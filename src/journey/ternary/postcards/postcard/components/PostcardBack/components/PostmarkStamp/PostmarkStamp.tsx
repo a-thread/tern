@@ -47,8 +47,9 @@ export function PostmarkStamp({ place }: { place: string }) {
           y={top + i * 9}
           textAnchor='middle'
           fontFamily={font.bold}
-          fontSize={line.length > 8 ? 6.5 : 7.5}
-          letterSpacing={0.6}
+          // A line made longer to fit a long name is set small enough for the ring.
+          fontSize={line.length > 11 ? 5.2 : line.length > 8 ? 6.5 : 7.5}
+          letterSpacing={line.length > 11 ? 0 : 0.6}
           fill={postcardColors.postmark}
         >
           {line}

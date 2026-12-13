@@ -236,10 +236,7 @@ export const settings: Messages<typeof en> = {
     deleteAllYourData: '¿Borrar todos tus datos?',
     thisErasesYourFood:
       'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
-    thisErasesYourFood2:
-      'Esto borra de Tern tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
-    thisErasesYourFood3:
-      'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Se cerrará tu sesión, y tus datos de acceso se mantienen para que puedas empezar de nuevo.',
+
     thisErasesYourFood4:
       'Esto borra de este teléfono tu registro de comidas, comidas guardadas, pesajes, agua, movimiento, historial de medicamentos y de ánimo, historial de sueño y de digestión, registros después de comer, notas del día, puntos de ruta, días de descanso y ajustes. No se puede deshacer. Tern empieza de nuevo.',
     delete: 'Borrar',
@@ -332,7 +329,7 @@ export const settings: Messages<typeof en> = {
     trackDigestion: 'Registrar digestión',
     rateEachOne: 'Registra cada deposición y valora cómo fue, del 1 al 5',
     digestionNote:
-      'Aparece en la página de Comida y en Tendencias, junto a tu fibra. No da waypoints, y al desactivarla se conserva lo registrado.',
+      'Aparece en la página de Comida y en Tendencias, junto a tu fibra. No da puntos de ruta, y al desactivarla se conserva lo registrado.',
   },
   foodDisplay: {
     greekYogurtWithBerries: 'Yogur griego con frutos rojos',
@@ -530,7 +527,8 @@ export const settings: Messages<typeof en> = {
       '{{thanks}}Cambia de plan o cancela en {{store}}. Si Plus termina, tus datos se guardan en este teléfono.',
   },
   settingsSummary: {
-    on: '{{reminders}} activos',
+    on_one: '{{count}} activo',
+    on_other: '{{count}} activos',
     off: 'Desactivado',
     stepsWord: 'pasos',
     workoutsWord: 'entrenamientos',
@@ -641,8 +639,8 @@ export const settings: Messages<typeof en> = {
     /** `{{steps}}` is `steps`, in bold. */
     history:
       'Promediaste {{steps}} en los últimos {{days}} días con datos de pasos, y llegaste a tu meta en {{goalDays}} de ellos.',
-    historyWithMovement:
-      'Promediaste {{steps}} en los últimos {{days}} días con datos de pasos, y llegaste a tu meta en {{goalDays}} de ellos, más {{movedDays}} días de meta gracias al movimiento.',
+    movedDays_one: 'El movimiento sumó {{count}} día de meta más.',
+    movedDays_other: 'El movimiento sumó {{count}} días de meta más.',
     onceTernHasA:
       'Cuando Tern tenga algunos días de pasos, tu historial aparecerá aquí.',
     adjusting: 'Ajustar',

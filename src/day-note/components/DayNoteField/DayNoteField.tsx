@@ -38,7 +38,7 @@ export function DayNoteField({
       {/* Only once the end is in sight, so an empty note isn't counting at you. */}
       {left <= 50 ? (
         <Text style={s.count}>
-          {t('dayNote.dayNoteField.charactersLeft', { left })}
+          {t('dayNote.dayNoteField.charactersLeft', { count: left })}
         </Text>
       ) : null}
       {error ? (

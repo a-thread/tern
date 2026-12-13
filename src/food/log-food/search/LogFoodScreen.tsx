@@ -197,6 +197,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
         ) : null}
 
         <Pressable
+          accessibilityRole='button'
           onPress={() =>
             navigation.navigate('ManualFoodEntry', { meal, pick: pickMode })
           }

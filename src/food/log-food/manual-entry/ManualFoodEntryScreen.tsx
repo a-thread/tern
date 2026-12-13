@@ -39,6 +39,7 @@ import { FoodTypeLabel } from '../../components/FoodTypeLabel/FoodTypeLabel';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import type { LogFoodStackParamList } from '../navigation';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'ManualFoodEntry'>;
 
@@ -111,7 +112,9 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
   const each = perServing(homemade);
   const eachLine = [
     tracksCalories
-      ? t('food.manualFoodEntry.cal', { calories: each.calories })
+      ? t('food.manualFoodEntry.cal', {
+          calories: formatNumber(each.calories),
+        })
       : null,
     ...(showMacros
       ? [

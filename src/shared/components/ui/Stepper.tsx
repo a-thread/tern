@@ -47,6 +47,7 @@ export function Stepper({
   return (
     <View style={[s.stepper, style]}>
       <Pressable
+        accessibilityRole='button'
         onPress={onDecrement}
         hitSlop={8}
         accessibilityLabel={decrementLabel}
@@ -81,6 +82,7 @@ export function Stepper({
         </Text>
       )}
       <Pressable
+        accessibilityRole='button'
         onPress={onIncrement}
         hitSlop={8}
         accessibilityLabel={incrementLabel}

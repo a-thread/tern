@@ -4,7 +4,7 @@
 
 [names]
 Egg ; Huevo | blanquillo ; Ovo
-Banana ; Plátano | banana, banano, guineo, cambur ; Banana
+Banana ; Plátano | banana, banano, guineo, cambur ; Banana {f}
 Apple ; Manzana {f} ; Maçã {f}
 Chicken breast ; Pechuga de pollo {f} ; Peito de frango
 Rice ; Arroz ; Arroz

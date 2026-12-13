@@ -13,6 +13,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { t } from '@shared/i18n/i18n';
+import { initialOf } from '@shared/utils/initialOf';
 
 /** A friend to bring a fish to. Their initial hops each time `catches` goes up, as a fish lands. */
 export function FriendTile({
@@ -85,7 +86,7 @@ export function FriendTile({
           },
         ]}
       >
-        <Text style={s.initialText}>{name.slice(0, 1).toUpperCase()}</Text>
+        <Text style={s.initialText}>{initialOf(name)}</Text>
       </Animated.View>
       <Text style={typography.rowTitle} numberOfLines={1}>
         {name}

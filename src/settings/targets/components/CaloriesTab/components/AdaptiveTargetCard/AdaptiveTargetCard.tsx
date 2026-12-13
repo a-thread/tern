@@ -184,6 +184,7 @@ export function AdaptiveTargetCard() {
             {t('settings.adaptiveTargetCard.howTheAdaptiveTarget')}
           </Text>
           <Pressable
+            accessibilityRole='button'
             onPress={() => setInfo(false)}
             hitSlop={10}
             accessibilityLabel={t('shared.action.close')}

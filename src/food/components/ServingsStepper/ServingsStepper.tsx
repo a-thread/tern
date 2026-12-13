@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { Stepper } from '@shared/components/ui';
 import {
-  formatCount,
+  countText,
   Servings,
   stepServings,
   typedServings,
@@ -29,7 +29,7 @@ export function ServingsStepper({
   };
   return (
     <Stepper
-      value={typed ?? formatCount(value)}
+      value={typed ?? countText(value)}
       onDecrement={() => step(-Servings.STEP)}
       onIncrement={() => step(Servings.STEP)}
       decrementLabel={t('food.servingsStepper.fewerServings')}
@@ -38,7 +38,7 @@ export function ServingsStepper({
         const text = v.replace(/[^0-9.,]/g, '');
         const n = typedServings(text);
         const over = n !== null && n > max;
-        setTyped(over ? formatCount(max) : text);
+        setTyped(over ? countText(max) : text);
         if (n !== null) onChange(Math.min(n, max));
       }}
       onEndEditing={() => setTyped(null)}

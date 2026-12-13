@@ -5,7 +5,7 @@ import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, Stepper } from '@shared/components/ui';
 import { Units } from '@shared/utils/units';
-import { formatCount, typedServings } from '@/domain/food/models/servings';
+import { countText, typedServings } from '@/domain/food/models/servings';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { isVolumeUnit, VolumeUnit } from '@/domain/food/models/volume';
 import {
@@ -74,7 +74,7 @@ export function MeasurePicker({
   const { colors } = useTheme();
   const s = useStyles();
   const { units } = useUnits();
-  const [typed, setTyped] = useState(String(formatCount(measure.quantity)));
+  const [typed, setTyped] = useState(countText(measure.quantity));
   // What is being typed into the stepper for a counted size; null shows the amount itself.
   const [typedCountText, setTypedCountText] = useState<string | null>(null);
 
@@ -95,7 +95,7 @@ export function MeasurePicker({
   const chooseUnit = (unit: string | null) => {
     const next = switchUnit(measure, unit);
     setTypedCountText(null);
-    if (isTypedUnit(next.unit)) setTyped(formatCount(next.quantity));
+    if (isTypedUnit(next.unit)) setTyped(countText(next.quantity));
     onChange(next);
   };
 
@@ -148,7 +148,7 @@ export function MeasurePicker({
         </View>
         {counted ? (
           <Stepper
-            value={typedCountText ?? formatCount(measure.quantity)}
+            value={typedCountText ?? countText(measure.quantity)}
             onDecrement={() => {
               setTypedCountText(null);
               onChange(stepMeasure(measure, -1));

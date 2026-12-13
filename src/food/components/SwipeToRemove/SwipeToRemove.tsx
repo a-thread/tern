@@ -92,6 +92,7 @@ export function SwipeToRemove({
         {children}
         {open ? (
           <Pressable
+            accessibilityRole='button'
             style={StyleSheet.absoluteFill}
             onPress={() => settle(0)}
             accessibilityLabel={t('shared.action.close')}

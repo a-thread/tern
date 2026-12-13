@@ -1,4 +1,6 @@
+import { Lang, Language } from '@shared/i18n/i18n';
 import {
+  countText,
   stepServings,
   formatCount,
   gramsOf,
@@ -144,5 +146,18 @@ describe('servingsText', () => {
   it('keeps a sized serving as a count of it', () => {
     expect(servingsText(1, '1 cup')).toBe('1 cup');
     expect(servingsText(2, '1 cup')).toBe('2 × 1 cup');
+  });
+});
+
+describe('counts in a language with a decimal comma', () => {
+  afterEach(() => Language.change(Lang.En));
+
+  it('shows the comma, and keeps the dot in the stored label', async () => {
+    await Language.change(Lang.Pt);
+    expect(countText(1.5)).toBe('1,5');
+    expect(servingsText(1.5, '1 bar')).toBe('1,5 × 1 bar');
+    expect(portionServingLabel({ label: 'cup', grams: 158 }, 1.5)).toBe(
+      '1.5 cup (237 g)',
+    );
   });
 });

@@ -50,11 +50,12 @@ export function PopupCard({
   const toJourney = () => navigation.navigate('Tabs', { screen: 'Journey' });
 
   return (
-    <Pressable style={s.overlay} onPress={close}>
-      <Pressable onPress={() => {}}>
+    <Pressable style={s.overlay} onPress={close} accessible={false}>
+      <Pressable onPress={() => {}} accessible={false}>
         <Animated.View style={{ opacity, transform: [{ scale }] }}>
           <LinearGradient colors={colors} style={s.card}>
             <Pressable
+              accessibilityRole='button'
               style={s.close}
               onPress={close}
               hitSlop={10}

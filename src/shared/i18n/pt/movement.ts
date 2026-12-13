@@ -4,7 +4,8 @@ import type { Messages } from '../messages';
 export const movement: Messages<typeof en> = {
   minutesRuler: {
     duration: 'Duração',
-    minutes: '{{minutes}} minutos',
+    minutes_one: '{{count}} minuto',
+    minutes_other: '{{count}} minutos',
   },
   stepsRow: {
     steps: 'Passos',

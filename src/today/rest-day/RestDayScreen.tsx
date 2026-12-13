@@ -17,12 +17,18 @@ export default function RestDayScreen({ navigation, route }: Props) {
   const { dayName, steps, waypoints } = route.params;
 
   return (
-    <Pressable style={s.overlay} onPress={() => navigation.goBack()}>
-      <Pressable style={s.card} onPress={() => {}}>
+    <Pressable
+      style={s.overlay}
+      onPress={() => navigation.goBack()}
+      accessible={false}
+    >
+      <Pressable style={s.card} onPress={() => {}} accessible={false}>
         <Pressable
+          accessibilityRole='button'
           style={s.close}
           onPress={() => navigation.goBack()}
           hitSlop={10}
+          accessibilityLabel={t('shared.action.close')}
         >
           <Text style={s.closeText}>✕</Text>
         </Pressable>

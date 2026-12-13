@@ -7,6 +7,7 @@ import { TierDot } from '@shared/components/TierDot';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { servingsText } from '@/domain/food/models/servings';
 import { t } from '@shared/i18n/i18n';
+import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Item = Pick<
   FoodEntry,
@@ -40,7 +41,9 @@ export default function ItemRow({
         </Text>
       </View>
       {showCalories ? (
-        <Text style={s.cals}>{Math.round(item.calories * item.servings)}</Text>
+        <Text style={s.cals}>
+          {formatNumber(Math.round(item.calories * item.servings))}
+        </Text>
       ) : null}
     </View>
   );

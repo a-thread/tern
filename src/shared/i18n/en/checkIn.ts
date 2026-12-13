@@ -26,7 +26,8 @@ export const checkIn = {
     whereYouWereWho: 'Where you were, who with, how it tasted…',
     noteAboutThisMeal: 'Note about this meal',
     optional: 'Optional',
-    charactersLeft: '{{left}} characters left',
+    charactersLeft_one: '{{count}} character left',
+    charactersLeft_other: '{{count}} characters left',
   },
   digestion: {
     title: 'Digestion',
