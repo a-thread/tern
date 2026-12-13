@@ -4,6 +4,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { font } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
+import { FrostMark } from './components/FrostMark/FrostMark';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -104,6 +105,10 @@ function DayRingBase({
             transform='rotate(-90 15 15)'
           />
         </Svg>
+        {/* The week strip's button label says "a streak freeze covered it". */}
+        {frozen ? (
+          <FrostMark size={11} replayKey={replayKey} delay={delay + 300} />
+        ) : null}
         {/* The week strip's button label says "goal reached by movement". */}
         {moved ? <View style={cs.moved} /> : null}
       </View>

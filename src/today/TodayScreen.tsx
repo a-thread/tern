@@ -8,6 +8,7 @@ import { useCelebrationPlayback } from './hooks/useCelebrationPlayback';
 import { useMilestoneReward } from './hooks/useMilestoneReward';
 import { useTodayRefresh } from './hooks/useTodayRefresh';
 import { useRestDay } from './hooks/useRestDay';
+import { useFrozenDay } from './hooks/useFrozenDay';
 import { useRestReveal } from './hooks/useRestReveal';
 import { useFlightKey } from './hooks/useFlightKey';
 import { useNoDayAhead } from './hooks/useNoDayAhead';
@@ -16,6 +17,7 @@ import { useWaterSheet } from '@shared/components/WaterSheet/hooks/useWaterSheet
 import { TodayHeader } from './components/TodayHeader';
 import { StepsHero } from './components/StepsHero/StepsHero';
 import { RestDayHero } from './components/RestDayHero';
+import { FrozenDayHero } from './components/FrozenDayHero/FrozenDayHero';
 import { WeekStrip } from './components/WeekStrip/WeekStrip';
 import { RestDayLists } from './components/RestDayLists';
 import { DayLists } from './components/DayLists';
@@ -32,6 +34,7 @@ export default function TodayScreen() {
   const refreshControl = useTodayRefresh();
   useNoDayAhead();
   const rest = useRestDay();
+  const frozen = useFrozenDay();
   const { calm, reveal } = useRestReveal(rest.isRest, rest.leaving);
   const { replayKey, flightKey } = useFlightKey();
 
@@ -65,7 +68,9 @@ export default function TodayScreen() {
             refreshControl={refreshControl}
             contentContainerStyle={s.content}
           >
-            {rest.showScene ? (
+            {frozen.showScene ? (
+              <FrozenDayHero heroRef={heroRef} frozen={frozen} />
+            ) : rest.showScene ? (
               <RestDayHero heroRef={heroRef} rest={rest} />
             ) : (
               <StepsHero heroRef={heroRef} replayKey={flightKey} />

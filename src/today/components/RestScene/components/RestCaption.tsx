@@ -3,18 +3,20 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Icon } from '@shared/components/ui';
+import { Icon, type IconName } from '@shared/components/ui/Icon';
 
 /** A link at the end of the note, to where the thing it mentions can be changed. */
 export type NoteLink = { label: string; onPress: () => void };
 
 export function RestCaption({
+  icon = 'weather-sunset',
   title,
   line,
   detail,
   note,
   noteLink,
 }: {
+  icon?: IconName;
   title: string;
   line: string;
   detail: string;
@@ -26,7 +28,7 @@ export function RestCaption({
   return (
     <View style={styles.container}>
       <View style={styles.headerRow}>
-        <Icon name='weather-sunset' size={16} color={colors.glacier} />
+        <Icon name={icon} size={16} color={colors.glacier} />
         <Text style={styles.titleText}>{title}</Text>
       </View>
 

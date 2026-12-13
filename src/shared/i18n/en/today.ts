@@ -82,6 +82,11 @@ export const today = {
     yourStreakIsSafe: 'Your streak is safe. Nothing you need to do today.',
     restDaySettings: 'Rest day settings',
   },
+  frozenDayHero: {
+    frozenDay: 'Frozen day',
+    lighterDay: 'A lighter day used a streak freeze. Your streak carried on.',
+    stillEditable: 'Still time',
+  },
   restDayLists: {
     logSomething: 'Log something',
   },
@@ -112,7 +117,6 @@ export const today = {
     streakFreezes_other: '{{count}} streak freezes',
     goalReached: 'Goal reached · {{movementSummary}}',
     restDay: 'Rest day',
-    aStreakFreezeCovered: 'A streak freeze covered this day',
     goalReachedSteps: 'Goal reached · {{stepGoal}} steps',
     toGo: '{{remaining}} to go',
     ofSteps: 'of {{stepGoal}} steps',

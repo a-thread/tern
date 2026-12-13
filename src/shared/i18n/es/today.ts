@@ -84,6 +84,12 @@ export const today: Messages<typeof en> = {
     yourStreakIsSafe: 'Tu racha está a salvo. Hoy no tienes nada pendiente.',
     restDaySettings: 'Ajustes de días de descanso',
   },
+  frozenDayHero: {
+    frozenDay: 'Día congelado',
+    lighterDay:
+      'Un día más tranquilo usó un protector de racha. Tu racha sigue.',
+    stillEditable: 'Aún hay tiempo',
+  },
   restDayLists: {
     logSomething: 'Registrar algo',
   },
@@ -115,7 +121,6 @@ export const today: Messages<typeof en> = {
     streakFreezes_other: '{{count}} protectores de racha',
     goalReached: 'Meta alcanzada · {{movementSummary}}',
     restDay: 'Día de descanso',
-    aStreakFreezeCovered: 'Un protector de racha cubrió este día',
     goalReachedSteps: 'Meta alcanzada · {{stepGoal}} pasos',
     toGo: 'Faltan {{remaining}}',
     ofSteps: 'de {{stepGoal}} pasos',

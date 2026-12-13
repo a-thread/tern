@@ -93,6 +93,8 @@ export type ScenePose = {
   sky: { top: string; horizon: string };
   water: { top: string; bottom: string };
   dusk: number;
+  /** Seconds of idle motion, standing still with reduce motion on. */
+  clock: number;
   sunDrop: number;
   haloScale: number;
   haloOpacity: number;
@@ -273,6 +275,7 @@ export function poseAt(
       ),
     },
     dusk,
+    clock,
     sunDrop: dusk * RestScenes.SUN_DROP,
     haloScale: 1 + 0.18 * pulse,
     haloOpacity: 0.9 - 0.35 * pulse,
