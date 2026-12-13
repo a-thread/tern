@@ -23,6 +23,9 @@ What it relies on, if a key ever needs replacing:
   `EXPO_PUBLIC_USDA_API_KEY` (only a fallback for the `food-search` function, see
   [supabase/README.md](../supabase/README.md)).
 - The Play track is `internal` in `eas.json`; change it there to send builds elsewhere.
+- Crash reports go to Sentry when the EAS variable `EXPO_PUBLIC_SENTRY_DSN` is set. Source map
+  upload is off (`SENTRY_DISABLE_AUTO_UPLOAD` in `eas.json`), so JavaScript stacks arrive minified;
+  look them up as [below](#looking-up-a-stack-position).
 
 ## Every release
 

@@ -27,9 +27,12 @@ import { ToastProvider } from '@shared/state/ToastContext';
 import { WindowOrigin } from '@shared/state/WindowOriginContext';
 import CrashBoundary from '@/crash/components/CrashBoundary/CrashBoundary';
 import { installFatalHandler } from '@/crash/fatalErrors';
+import { startCrashReporting } from '@/crash/crashReporting';
 import { useLanguageReload } from '@/useLanguageReload';
 
 enableFreeze(true);
+// Order matters: see startCrashReporting.
+startCrashReporting();
 installFatalHandler();
 
 export default function App() {

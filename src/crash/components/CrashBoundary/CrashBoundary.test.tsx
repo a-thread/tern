@@ -13,6 +13,12 @@ import {
   installFatalHandler,
   resetFatalHandlerForTests,
 } from '../../fatalErrors';
+import { isCrashReportingOn, reportCrash } from '../../crashReporting';
+
+jest.mock('../../crashReporting', () => ({
+  isCrashReportingOn: jest.fn(() => false),
+  reportCrash: jest.fn(),
+}));
 
 let broken = true;
 function Flaky() {
@@ -34,6 +40,7 @@ function renderBoundary(children: React.ReactNode) {
 }
 
 beforeEach(() => {
+  jest.clearAllMocks();
   broken = true;
   resetFatalHandlerForTests();
   jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -91,9 +98,25 @@ it('shows a fatal error from outside render instead of the default crash', () =>
   act(() => handler(new TypeError('x is not a function'), true));
   expect(screen.getByText('x is not a function')).toBeTruthy();
   expect(fallback).not.toHaveBeenCalled();
+  expect(reportCrash).toHaveBeenCalledTimes(1);
 
+  // A soft error stays with the default handler, which reports it (or not) itself.
   act(() => handler(new Error('soft'), false));
   expect(fallback).toHaveBeenCalledWith(expect.any(Error), false);
+  expect(reportCrash).toHaveBeenCalledTimes(1);
+});
+
+it('reports a render error, and says so only when reports are on', () => {
+  renderBoundary(<Flaky />);
+  expect(reportCrash).toHaveBeenCalledWith(
+    expect.objectContaining({ message: 'rows is undefined' }),
+  );
+  expect(screen.queryByText(/sent automatically/)).toBeNull();
+
+  jest.mocked(isCrashReportingOn).mockReturnValue(true);
+  renderBoundary(<Flaky />);
+  expect(screen.getByText(/sent automatically/)).toBeTruthy();
+  jest.mocked(isCrashReportingOn).mockReturnValue(false);
 });
 
 it('leaves the default handler alone in dev', () => {
