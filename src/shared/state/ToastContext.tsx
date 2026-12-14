@@ -8,6 +8,7 @@ import React, {
   useState,
 } from 'react';
 import { Pressable, Text, View, StyleSheet } from 'react-native';
+import { FullWindowOverlay } from 'react-native-screens';
 
 import { font, radius, space } from '../theme';
 import { themedStyles } from '../theme/useTheme';
@@ -57,24 +58,27 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={value}>
       {children}
       {toast ? (
-        <View style={s.wrap} pointerEvents='box-none'>
-          <View style={s.toast} accessibilityLiveRegion='polite'>
-            <Text style={s.text}>{toast.message}</Text>
-            {toast.action ? (
-              <Pressable
-                onPress={() => {
-                  toast.action?.onPress();
-                  hide();
-                }}
-                hitSlop={8}
-                accessibilityRole='button'
-                accessibilityLabel={toast.action.label}
-              >
-                <Text style={s.action}>{toast.action.label}</Text>
-              </Pressable>
-            ) : null}
+        // Its own window on iOS, or a sheet (Settings, Log food) would cover it.
+        <FullWindowOverlay>
+          <View style={s.wrap} pointerEvents='box-none'>
+            <View style={s.toast} accessibilityLiveRegion='polite'>
+              <Text style={s.text}>{toast.message}</Text>
+              {toast.action ? (
+                <Pressable
+                  onPress={() => {
+                    toast.action?.onPress();
+                    hide();
+                  }}
+                  hitSlop={8}
+                  accessibilityRole='button'
+                  accessibilityLabel={toast.action.label}
+                >
+                  <Text style={s.action}>{toast.action.label}</Text>
+                </Pressable>
+              ) : null}
+            </View>
           </View>
-        </View>
+        </FullWindowOverlay>
       ) : null}
     </ToastContext.Provider>
   );
