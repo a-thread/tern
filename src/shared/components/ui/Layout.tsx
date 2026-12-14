@@ -24,7 +24,12 @@ export function GroupLabel({
 /** A quiet note under a group. Text, which may hold a link (a nested pressable `Text`). */
 export function FootNote({ children }: { children: React.ReactNode }) {
   const s = useStyles();
-  return <Text style={s.footNote}>{children}</Text>;
+  return (
+    // push-out: iOS rewraps so the last line isn't one orphaned word.
+    <Text style={s.footNote} lineBreakStrategyIOS='push-out'>
+      {children}
+    </Text>
+  );
 }
 
 /* ---------- containers ---------- */
@@ -113,6 +118,7 @@ export function Row({
           <Text
             style={[s.rowSub, subLink && s.rowSubLink]}
             numberOfLines={subLines}
+            lineBreakStrategyIOS='push-out'
           >
             {sub}
           </Text>
