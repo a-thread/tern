@@ -20,31 +20,29 @@ Each day you show up, your Arctic tern travels a little further along its migrat
 
 No bargaining with calories. No chasing a size. Just regular movement, and goals you choose.
 
-Track the things that help you meet your goals:
-
 MOVEMENT
 • Set a daily step goal and connect Health Connect. Steps, workouts and sleep are read on your phone, never uploaded.
 • Log workouts and how hard they felt.
 • Take rest days that keep your momentum. A rest day counts as showing up, so your streak carries right through it.
-• Raise your goal whenever you're ready, or add rest days when you need a longer break.
+• A streak freeze can cover a day you miss.
 
 FOOD (OPTIONAL)
 • Track calories, macros or neither, and hide calorie counts whenever the numbers get in the way. Nothing warns you for going over, and exercise never earns food back.
 • Foods get a NOVA processing level as information, never a judgment, and you decide whether to show NOVA numbers, colors or neither.
 • Search everyday foods and packaged products, or scan a barcode.
+• Track fiber alongside macros, with a daily minimum.
+• Plan meals up to two weeks ahead. Planned food counts only once you mark it eaten.
 • Log the way you'd say it: a packet, a slice, a cup or a spoonful, or by weight or volume.
 • Add your own foods, or cook a batch: log the whole pot once, say how many servings it makes, then log a bowl at a time.
 • Save meals, or re-log yesterday's dinner in a tap.
 • Didn't have lunch? Mark it "nothing today" and your log still counts as complete.
-• Opt in to a quick "How was it?" after meals to see what sits well.
+• Opt in to a quick "How was it?" after meals, or a digestion log, to see what sits well.
 • Want a hand? Tern can learn how much energy you really use from your log and weight trend and suggest a calorie target. It never changes one on its own.
 • Not counting at all? Turn food tracking off and keep a gentle reminder to eat, with nothing to log.
 
 WEIGHT (OPTIONAL)
 • Track daily, weekly or not at all. Turn weight off and every reference to it goes away.
-• Skip a weigh-in whenever you need to.
 • Gain, lose or hold steady: your log is there for whatever goal you set. Follow the trend, so a single morning never decides how you feel.
-• Pounds or kilograms, your choice.
 
 WATER (OPTIONAL)
 • Set a daily goal and watch it fill up, with reminders if you want them.
@@ -105,20 +103,19 @@ Inspired by the Arctic tern, the bird with the longest migration on Earth, Tern�
 
 No bargaining with calories. No chasing a size. Just regular movement, and goals you choose.
 
-Track the things that help you meet your goals:
-
 MOVEMENT
 • Set a daily step goal and connect Apple Health. Steps, workouts and sleep are read on your iPhone, never uploaded.
-• Log workouts and how hard they felt.
 • Take rest days that keep your momentum. A rest day counts as showing up, so your streak carries right through it.
+• A streak freeze can cover a day you miss.
 
 FOOD (OPTIONAL)
 • Track calories, macros or neither, and hide calorie counts whenever the numbers get in the way. Nothing warns you for going over, and exercise never earns food back.
 • Foods get a NOVA processing level as information, never a judgment, and you decide whether to show NOVA numbers, colors or neither.
 • Search everyday foods and packaged products, or scan a barcode.
-• Add your own foods, or cook a batch: log the whole pot once, say how many servings it makes, then log a bowl at a time.
-• Didn't have lunch? Mark it "nothing today" and your log still counts as complete.
-• Opt in to a quick "How was it?" after meals to see what sits well.
+• Track fiber alongside macros, with a daily minimum.
+• Plan meals up to two weeks ahead. Planned food counts only once you mark it eaten.
+• Add your own foods, or cook a batch and log it a bowl at a time.
+• Opt in to a quick "How was it?" after meals, or a digestion log, to see what sits well.
 • Want a hand? Tern can learn how much energy you really use from your log and weight trend and suggest a calorie target. It never changes one on its own.
 • Not counting at all? Turn food tracking off and keep a gentle reminder to eat, with nothing to log.
 
@@ -186,7 +183,7 @@ _Not shown for the first version; App Store Connect asks for it from the next up
 
 # Spanish and Portuguese
 
-Latin American Spanish (_tú_) and Brazilian Portuguese (_você_), worded as the app words them (see the glossary in [translation.md](translation.md)). In the Play Console add them as **Spanish (Latin America) – es-419** and **Portuguese (Brazil) – pt-BR**; in App Store Connect as **Spanish (Mexico)** and **Portuguese (Brazil)**. Field headings stay in English so they match the consoles. The health app is "Health Connect" in Spanish and "Conexão Saúde" in Portuguese on Android, and "Salud" / "Saúde" on iPhone, as in the app. Both languages run longer than English, so to stay under 4000 characters Play leaves out the "log the way you'd say it" and "raise your goal" bullets, and the App Store also leaves out the "How was it?" bullet and the "Track the things…" line. Run a length check after any edit.
+Latin American Spanish (_tú_) and Brazilian Portuguese (_você_), worded as the app words them (see the glossary in [translation.md](translation.md)). In the Play Console add them as **Spanish (Latin America) – es-419** and **Portuguese (Brazil) – pt-BR**; in App Store Connect as **Spanish (Mexico)** and **Portuguese (Brazil)**. Field headings stay in English so they match the consoles. The health app is "Health Connect" in Spanish and "Conexão Saúde" in Portuguese on Android, and "Salud" / "Saúde" on iPhone, as in the app. Both languages run longer than English, so to stay under 4000 characters they leave out or shorten a few English lines. Run a length check after any edit.
 
 # Google Play: Spanish (es-419)
 
@@ -206,29 +203,27 @@ Cada día que estás presente, tu charrán ártico avanza un poco más en su mig
 
 Sin negociar con las calorías. Sin perseguir una talla. Solo movimiento constante y metas que tú eliges.
 
-Registra lo que te ayuda con tus metas:
-
 MOVIMIENTO
 • Ponte una meta diaria de pasos y conecta Health Connect. Tus pasos, entrenamientos y sueño se leen en tu teléfono y nunca se suben.
 • Registra entrenamientos y qué tan intensos se sintieron.
 • Los días de descanso cuentan como estar presente, así que tu racha sigue intacta.
+• Un protector de racha puede cubrir un día que te saltes.
 
 COMIDA (OPCIONAL)
 • Registra calorías, macros o nada, y oculta las calorías si los números estorban. Nada te advierte si te pasas, y el ejercicio nunca te devuelve calorías.
 • Cada alimento tiene un nivel NOVA de procesamiento, como dato y nunca como juicio; tú decides si mostrar números, colores o nada.
 • Busca alimentos y productos envasados, o escanea un código de barras.
+• Registra la fibra junto a tus macros, con un mínimo diario.
+• Planea comidas hasta dos semanas antes. Solo cuentan cuando confirmas que las comiste.
 • Agrega tus alimentos o cocina en cantidad: registra la olla una vez, indica cuántas porciones rinde y luego registra plato por plato.
-• Guarda comidas, o vuelve a registrar la cena de ayer con un toque.
 • ¿No almorzaste? Marca "nada hoy" y tu registro cuenta como completo.
-• Si quieres, activa un breve "¿Qué tal estuvo?" después de comer para ver qué te cae bien.
+• Si quieres, activa un breve "¿Qué tal estuvo?" después de comer, o un registro de digestión, para ver qué te cae bien.
 • ¿Quieres ayuda? Con tu registro y tu tendencia de peso, Tern puede estimar cuánta energía usas y sugerirte una meta de calorías. Nunca la cambia por su cuenta.
 • ¿Prefieres no contar? Desactiva el registro de comida y conserva solo un recordatorio amable para comer.
 
 PESO (OPCIONAL)
 • A diario, cada semana o nunca. Si lo desactivas, desaparece toda mención al peso.
-• Sáltate un pesaje cuando lo necesites.
 • Subir, bajar o mantenerte: tu registro sirve para la meta que elijas. Sigue la tendencia, para que una sola mañana nunca decida cómo te sientes.
-• Libras o kilos, tú eliges.
 
 AGUA (OPCIONAL)
 • Ponte una meta diaria y mírala llenarse, con recordatorios si los quieres.
@@ -281,29 +276,27 @@ Cada dia em que você marca presença, sua andorinha-do-mar avança mais um pouc
 
 Sem negociar com calorias. Sem correr atrás de um manequim. Só movimento regular e metas que você escolhe.
 
-Registre o que te ajuda nas suas metas:
-
 MOVIMENTO
 • Defina uma meta diária de passos e conecte o app Conexão Saúde. Seus passos, treinos e sono são lidos no celular e nunca são enviados.
 • Registre treinos e como foi o esforço.
 • Dias de descanso contam como presença, então sua sequência segue firme.
+• Um protetor de sequência pode cobrir um dia perdido.
 
 COMIDA (OPCIONAL)
 • Acompanhe calorias, macros ou nada, e esconda as calorias se os números atrapalharem. Nada avisa quando você passa da meta, e exercício nunca vira crédito para comer.
 • Cada alimento tem um nível NOVA de processamento, como informação e nunca julgamento; você decide se vê números, cores ou nada.
 • Busque alimentos e produtos embalados, ou escaneie um código de barras.
-• Adicione seus alimentos ou cozinhe em quantidade: registre a panela inteira uma vez, diga quantas porções rende e registre um prato por vez.
-• Salve refeições ou repita o jantar de ontem com um toque.
+• Acompanhe a fibra junto com os macros, com um mínimo diário.
+• Planeje refeições até duas semanas antes. Só contam quando você confirma que comeu.
+• Adicione alimentos ou cozinhe em quantidade e registre um prato por vez.
 • Não almoçou? Marque "nada hoje" e seu registro conta como completo.
-• Se quiser, ative um rápido "Como foi?" depois das refeições para ver o que cai bem.
+• Se quiser, ative um rápido "Como foi?" depois das refeições, ou um registro de digestão, para ver o que cai bem.
 • Quer uma ajuda? Com seu registro e sua tendência de peso, o Tern pode estimar quanta energia você gasta e sugerir uma meta de calorias. Ele nunca muda a meta sozinho.
 • Não quer contar? Desligue o registro de comida e fique só com um lembrete gentil para comer.
 
 PESO (OPCIONAL)
 • Todo dia, toda semana ou nunca. Desligue o peso e qualquer menção a ele some.
-• Pule uma pesagem sempre que precisar.
 • Ganhar, perder ou manter: o registro serve para a meta que você definir. Siga a tendência: uma única manhã nunca decide como você se sente.
-• Libras ou quilos, você escolhe.
 
 ÁGUA (OPCIONAL)
 • Defina uma meta diária e veja o copo encher, com lembretes se quiser.
@@ -364,15 +357,17 @@ Sin negociar con las calorías. Sin perseguir una talla. Solo movimiento constan
 
 MOVIMIENTO
 • Ponte una meta diaria de pasos y conecta la app Salud. Tus pasos, entrenamientos y sueño se leen en tu iPhone y nunca se suben.
-• Registra entrenamientos y qué tan intensos se sintieron.
 • Los días de descanso cuentan como estar presente, así que tu racha sigue intacta.
+• Un protector de racha puede cubrir un día que te saltes.
 
 COMIDA (OPCIONAL)
 • Registra calorías, macros o nada, y oculta las calorías si los números estorban. Nada te advierte si te pasas, y el ejercicio nunca te devuelve calorías.
 • Cada alimento tiene un nivel NOVA de procesamiento, como dato y nunca como juicio; tú decides si mostrar números, colores o nada.
 • Busca alimentos y productos envasados, o escanea un código de barras.
-• Agrega tus alimentos o cocina en cantidad: registra la olla una vez, indica cuántas porciones rinde y luego registra plato por plato.
-• ¿No almorzaste? Marca "nada hoy" y tu registro cuenta como completo.
+• Registra la fibra junto a tus macros, con un mínimo diario.
+• Planea comidas hasta dos semanas antes. Solo cuentan cuando confirmas que las comiste.
+• Si quieres, registra también tu digestión.
+• Agrega tus alimentos o cocina en cantidad y registra plato por plato.
 • ¿Quieres ayuda? Con tu registro y tu tendencia de peso, Tern puede estimar cuánta energía usas y sugerirte una meta de calorías. Nunca la cambia por su cuenta.
 • ¿Prefieres no contar? Desactiva el registro de comida y conserva solo un recordatorio amable para comer.
 
@@ -394,7 +389,7 @@ TENDENCIAS
 
 UN VIAJE POR ESTAR PRESENTE
 • Tu charrán sigue la ruta real de charranes árticos rastreados: 26 paradas y 71,200 km de Groenlandia al mar de Weddell, ida y vuelta.
-• Ganas puntos de ruta al estar presente con los hábitos que eliges. Al llegar a casa, tu charrán vuelve a partir: el viaje nunca termina.
+• Ganas puntos de ruta por estar presente, y el viaje nunca termina.
 
 TERNAS (CON TERN PLUS)
 • Comparte un ave con un grupo pequeño de amigos, solo por invitación. Envíense peces, postales y recetas. Sin clasificaciones, y tus amigos nunca ven tu registro.
@@ -456,15 +451,17 @@ Sem negociar com calorias. Sem correr atrás de um manequim. Só movimento regul
 
 MOVIMENTO
 • Defina uma meta diária de passos e conecte o app Saúde. Seus passos, treinos e sono são lidos no iPhone e nunca são enviados.
-• Registre treinos e como foi o esforço.
 • Dias de descanso contam como presença, então sua sequência segue firme.
+• Um protetor de sequência pode cobrir um dia perdido.
 
 COMIDA (OPCIONAL)
 • Acompanhe calorias, macros ou nada, e esconda as calorias se os números atrapalharem. Nada avisa quando você passa da meta, e exercício nunca vira crédito para comer.
 • Cada alimento tem um nível NOVA de processamento, como informação e nunca julgamento; você decide se vê números, cores ou nada.
 • Busque alimentos e produtos embalados, ou escaneie um código de barras.
-• Adicione seus alimentos ou cozinhe em quantidade: registre a panela inteira uma vez, diga quantas porções rende e registre um prato por vez.
-• Não almoçou? Marque "nada hoje" e seu registro conta como completo.
+• Acompanhe a fibra junto com os macros, com um mínimo diário.
+• Planeje refeições até duas semanas antes. Só contam quando você confirma que comeu.
+• Se quiser, registre também a digestão.
+• Adicione alimentos ou cozinhe em quantidade e registre um prato por vez.
 • Quer uma ajuda? Com seu registro e sua tendência de peso, o Tern pode estimar quanta energia você gasta e sugerir uma meta de calorias. Ele nunca muda a meta sozinho.
 • Não quer contar? Desligue o registro de comida e fique só com um lembrete gentil para comer.
 
@@ -486,7 +483,7 @@ TENDÊNCIAS
 
 UMA JORNADA FEITA DE PRESENÇA
 • Sua andorinha-do-mar faz a rota real de aves rastreadas: 26 paradas e 71.200 km da Groenlândia ao mar de Weddell, ida e volta.
-• Você ganha pontos de rota marcando presença nos hábitos que escolhe. Ao chegar em casa, sua andorinha-do-mar parte de novo: a jornada nunca acaba.
+• Você ganha pontos de rota marcando presença, e a jornada nunca acaba.
 
 BANDOS (COM TERN PLUS)
 • Voem com um pássaro só, num grupo pequeno de amigos e só por convite. Troquem peixes, cartões-postais e receitas. Sem ranking, e os amigos nunca veem seu registro.
