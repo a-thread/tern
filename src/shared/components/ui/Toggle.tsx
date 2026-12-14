@@ -55,7 +55,12 @@ export function ToggleRow({
       {icon}
       <View style={{ flex: 1 }}>
         <Text style={s.rowTitle}>{title}</Text>
-        {sub ? <Text style={s.rowSub}>{sub}</Text> : null}
+        {sub ? (
+          // push-out: iOS rewraps so the last line isn't one orphaned word.
+          <Text style={s.rowSub} lineBreakStrategyIOS='push-out'>
+            {sub}
+          </Text>
+        ) : null}
       </View>
       <Toggle on={on} onPress={() => onToggle(!on)} label={title} />
     </View>
