@@ -57,7 +57,10 @@ export function AdaptiveTargetCard() {
           <SegmentedControl
             options={AIMS}
             value={settings.aim}
-            onChange={(aim) => updateSettings({ aim })}
+            // A new aim is a new question, so last week's "not now" or "use" no longer hides it.
+            onChange={(aim) =>
+              updateSettings({ aim, lastSuggestionWeek: null })
+            }
             label={(a) => AIM_LABEL[a]}
           />
 
