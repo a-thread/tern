@@ -324,10 +324,6 @@ export const settings = {
     grahamCrackers: 'Graham crackers',
     foodDisplay: 'Food display',
     food: 'Food',
-    friendsFood: 'Friends’ food',
-    hideFriendsFood: 'Hide friends’ food',
-    hidesTheRecipesFriends: 'Hides the recipes friends share in a ternary',
-    forWhenSeeingWhat: 'For when seeing what friends eat isn’t helping.',
     processingLabels: 'Processing labels',
     showProcessingLevel: 'Show processing level',
     colorAndNovaNumber:
