@@ -167,16 +167,20 @@ export function estimateBurn(input: {
   }
 
   const trend = dailyTrend(input.weighs, from, to);
-  const start = trend[from] ?? Object.values(trend)[0];
+  // The trend starts at the first weigh-in, which may be well into the window; the weight
+  // change and the intake must cover that same stretch, not all WINDOW_DAYS.
+  const startDay =
+    trend[from] === undefined ? Object.keys(trend).sort()[0] : from;
+  const span = daysBetween(startDay, to);
+  const change = trend[to] - trend[startDay];
   const end = trend[to];
-  const change = end - start;
 
-  const intakes = logged.map((d) =>
+  const counted = logged.filter((d) => d >= startDay);
+  const intakes = (counted.length ? counted : logged).map((d) =>
     input.foodByDay[d].reduce((sum, e) => sum + e.calories * e.servings, 0),
   );
   const mean = intakes.reduce((a, b) => a + b, 0) / intakes.length;
-  const kcal =
-    mean - (change * AdaptiveTarget.KCAL_PER_LB) / AdaptiveTarget.WINDOW_DAYS;
+  const kcal = mean - (change * AdaptiveTarget.KCAL_PER_LB) / span;
 
   // How sure: the spread of daily intake, plus a little for the weight trend.
   const sd = Math.sqrt(

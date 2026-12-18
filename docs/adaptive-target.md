@@ -12,6 +12,9 @@ Over a 21-day window ending yesterday:
 
 > burn per day ≈ average logged calories − (change in trend weight × 3,500) ÷ 21
 
+If the first weigh-in falls partway into the window, the change and the average intake
+cover only the days since then, and the division uses that many days instead of 21.
+
 - **Trend weight** comes from `dailyTrend`: weigh-ins averaged per day, straight lines
   between them, then a roughly 10-day exponential average. It moves per day, unlike the
   chart's trend, which moves per weigh-in.

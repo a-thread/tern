@@ -107,6 +107,17 @@ describe('estimateBurn', () => {
     }
   });
 
+  it('divides by the days the weight trend covers when weighing only started mid-window', () => {
+    // 0.1 lb a day is 350 kcal a day, so burn is about 2,400 however late the first weigh-in.
+    const r = estimateBurn({
+      foodByDay: eating(2050),
+      weighs: weighing(170, 0.1, 1, 14),
+      today: TODAY,
+    });
+    expect(r.status).toBe('ready');
+    if (r.status === 'ready') expect(Math.abs(r.kcal - 2400)).toBeLessThan(150);
+  });
+
   it('keeps learning without enough logged days', () => {
     const r = estimateBurn({
       foodByDay: eating(2000, 30, (i) => i % 2 === 0),
