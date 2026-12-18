@@ -173,8 +173,7 @@ export function estimateBurn(input: {
   }
 
   const trend = dailyTrend(input.weighs, from, to);
-  // The trend starts at the first weigh-in, which may be well into the window; the weight
-  // change and the intake must cover that same stretch, not all WINDOW_DAYS.
+  // The trend starts at the first weigh-in, possibly mid-window: change and intake cover only that stretch.
   const startDay =
     trend[from] === undefined ? Object.keys(trend).sort()[0] : from;
   const span = daysBetween(startDay, to);
@@ -207,10 +206,10 @@ export function estimateBurn(input: {
   };
 }
 
-/** What the last few weeks already look like, to hold back cuts that would add to a restrictive pattern. */
+/** Recent eating and weight change, used to hold back cuts. */
 export type RecentPattern = { meanIntake: number; weeklyChangeLb: number };
 
-/** Eating little already, or weight already falling at the fastest pace a target aims for. */
+/** Already eating little, or already losing as fast as a target aims for. */
 export function holdsCuts(recent: RecentPattern, weightLb: number): boolean {
   const lossLb = -recent.weeklyChangeLb;
   return (
@@ -219,11 +218,7 @@ export function holdsCuts(recent: RecentPattern, weightLb: number): boolean {
   );
 }
 
-/**
- * Burn plus the aim's offset. Raising a target is never held back; a cut stops at the
- * floor, at `MIN_SHARE_OF_USE` of burn and at `MAX_LOSS_SHARE`, is dropped when `recent`
- * says `holdsCuts`, and every move is at most `MAX_WEEKLY_CHANGE`.
- */
+/** Burn plus the aim's offset. Only cuts are limited or held back; a rise never is. */
 export function suggestTarget(
   burnKcal: number,
   aim: Aim,
@@ -233,13 +228,17 @@ export function suggestTarget(
 ): number {
   const fastest =
     (weightLb * AdaptiveTarget.MAX_LOSS_SHARE * AdaptiveTarget.KCAL_PER_LB) / 7;
-  const lowest = Math.max(
-    AdaptiveTarget.FLOOR,
-    burnKcal * AdaptiveTarget.MIN_SHARE_OF_USE,
-    burnKcal - fastest,
-  );
+  // Rounded up so rounding the result can't dip below it.
+  const lowest =
+    Math.ceil(
+      Math.max(
+        AdaptiveTarget.FLOOR,
+        burnKcal * AdaptiveTarget.MIN_SHARE_OF_USE,
+        burnKcal - fastest,
+      ) / AdaptiveTarget.ROUND,
+    ) * AdaptiveTarget.ROUND;
   let target = burnKcal + AdaptiveTarget.AIM_OFFSET[aim];
-  // Only limits cuts: a target someone set below this is left alone, never raised.
+  // A target already below this is left alone, not raised.
   target = Math.max(target, Math.min(currentTarget, lowest));
   if (recent && holdsCuts(recent, weightLb))
     target = Math.max(target, currentTarget);
@@ -250,7 +249,7 @@ export function suggestTarget(
   return Math.round(target / AdaptiveTarget.ROUND) * AdaptiveTarget.ROUND;
 }
 
-/** The aim asked for a lower target and the guards said no. */
+/** The aim asked for a lower target and the limits left it where it was. */
 export function cutHeldBack(
   burnKcal: number,
   aim: Aim,
@@ -261,9 +260,9 @@ export function cutHeldBack(
   const asked = burnKcal + AdaptiveTarget.AIM_OFFSET[aim];
   const given = suggestTarget(burnKcal, aim, currentTarget, weightLb, recent);
   return (
-    currentTarget - asked >= AdaptiveTarget.MIN_DIFFERENCE &&
-    currentTarget - given < AdaptiveTarget.MIN_DIFFERENCE &&
-    given - asked >= AdaptiveTarget.MIN_DIFFERENCE
+    worthSuggesting(asked, currentTarget) &&
+    asked < currentTarget &&
+    !worthSuggesting(given, currentTarget)
   );
 }
 

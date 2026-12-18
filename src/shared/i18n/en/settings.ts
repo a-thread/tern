@@ -665,7 +665,7 @@ export const settings = {
     use: 'Use {{suggestion}}',
     yourTargetFitsYour: 'Your target fits your aim for now.',
     cutHeldBack:
-      'Tern won’t suggest eating less right now, because your recent eating or weight is already moving down. If food or weight is weighing on you, a doctor or someone you trust can help.',
+      'Tern won’t suggest eating less right now. If food or weight is weighing on you, a doctor or someone you trust can help.',
     howThisWorks: 'How this works',
     suggestionsChangeYourTarget:
       'Suggestions change your target by at most 100 a week and never apply on their own. Exercise is already in here, so workouts never add calories by themselves.',

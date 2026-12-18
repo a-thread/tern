@@ -30,7 +30,9 @@ export class SearchLanguage {
   /** Words that never decide a match: "jugo de naranja" is "jugo naranja". Normalized. */
   static readonly FILLERS: Record<Lang, ReadonlySet<string>> = {
     [Lang.En]: new Set(['and', 'or', 'with', 'of', 'the']),
-    [Lang.Es]: new Set('y e o u con de del el la los las al a en'.split(' ')),
+    [Lang.Es]: new Set(
+      'y e o u con de del el la los las al a en'.split(' '),
+    ),
     [Lang.Pt]: new Set(
       'e ou com de do da dos das o a os as ao em no na nos nas'.split(' '),
     ),
@@ -45,35 +47,8 @@ export class SearchLanguage {
 
   /** Words that make a name a dish or a mix rather than the food itself. */
   static readonly DISH_WORDS: Record<Lang, readonly string[]> = {
-    [Lang.En]: [
-      'and',
-      'with',
-      'sandwich',
-      'salad',
-      'soup',
-      'stew',
-      'casserole',
-      'sauce',
-    ],
-    [Lang.Es]: [
-      'y',
-      'con',
-      'sándwich',
-      'ensalada',
-      'sopa',
-      'guiso',
-      'cazuela',
-      'salsa',
-    ],
-    [Lang.Pt]: [
-      'e',
-      'com',
-      'sanduíche',
-      'salada',
-      'sopa',
-      'ensopado',
-      'caçarola',
-      'molho',
-    ],
+    [Lang.En]: ['and', 'with', 'sandwich', 'salad', 'soup', 'stew', 'casserole', 'sauce'],
+    [Lang.Es]: ['y', 'con', 'sándwich', 'ensalada', 'sopa', 'guiso', 'cazuela', 'salsa'],
+    [Lang.Pt]: ['e', 'com', 'sanduíche', 'salada', 'sopa', 'ensopado', 'caçarola', 'molho'],
   };
 }

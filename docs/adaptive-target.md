@@ -39,15 +39,14 @@ a little low too, so the target still produces the change they're aiming for.
    never below 1,200, never below 80% of the energy they use, and never faster than 1% of
    body weight a week.
 3. **Held-back cuts:** no cut at all while logged intake averages under 1,500 a day or the
-   weight trend is already falling by 1% of body weight a week or more (`holdsCuts`). Tern
-   doesn't judge or lecture: the card just says it won't suggest eating less right now, and
-   that a doctor or someone they trust can help if food or weight is weighing on them.
+   weight trend is already falling by 1% of body weight a week or more (`holdsCuts`). The
+   card just says Tern won't suggest eating less right now, and that a doctor or someone
+   they trust can help if food or weight is weighing on them.
 4. **Weekly change:** never more than 100 away from the current target.
 5. **Rounding:** to the nearest 50.
 
-None of this depends on sex, age or height; it only reads what the person logged and how
-their own weight moved. It's there to keep the feature from becoming a path to restriction,
-so a stricter rule is always preferable to a looser one here.
+None of this depends on sex, age or height, only on the person's own log and weight. It
+keeps the feature from becoming a path to restriction, so lean strict.
 
 A suggestion is offered only when it differs from the target by 50 or more, at most once a
 week (`lastSuggestionWeek` in settings). It appears on the Calories tab and on Today.

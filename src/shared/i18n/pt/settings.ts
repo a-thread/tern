@@ -679,7 +679,7 @@ export const settings: Messages<typeof en> = {
     use: 'Usar {{suggestion}}',
     yourTargetFitsYour: 'Por enquanto, sua meta combina com o seu objetivo.',
     cutHeldBack:
-      'Por enquanto o Tern não vai sugerir comer menos, porque o que você come ou o seu peso já estão caindo. Se a comida ou o peso estiverem pesando para você, um médico ou alguém de confiança pode ajudar.',
+      'Por enquanto o Tern não vai sugerir comer menos. Se a comida ou o peso estiverem pesando para você, um médico ou alguém de confiança pode ajudar.',
     howThisWorks: 'Como funciona',
     suggestionsChangeYourTarget:
       'As sugestões mudam sua meta em no máximo 100 por semana e nunca são aplicadas sozinhas. O exercício já está incluído aqui, então os treinos nunca somam calorias por conta própria.',

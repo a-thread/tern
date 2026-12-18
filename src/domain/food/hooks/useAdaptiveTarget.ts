@@ -67,20 +67,12 @@ export function useAdaptiveTarget() {
 
   const current = settings.calorieTarget;
   const ready = estimate?.status === 'ready' ? estimate : null;
-  const recent = ready && {
-    meanIntake: ready.meanIntake,
-    weeklyChangeLb: ready.weeklyChangeLb,
-  };
-  const suggestion =
-    ready && recent
-      ? suggestTarget(ready.kcal, settings.aim, current, ready.weightLb, recent)
-      : null;
-  /** A lower target was asked for and held back; the card says so kindly. */
+  const suggestion = ready
+    ? suggestTarget(ready.kcal, settings.aim, current, ready.weightLb, ready)
+    : null;
   const heldBack =
-    on &&
     ready !== null &&
-    recent !== null &&
-    cutHeldBack(ready.kcal, settings.aim, current, ready.weightLb, recent);
+    cutHeldBack(ready.kcal, settings.aim, current, ready.weightLb, ready);
   const week = weekStartKey(today);
   const offer =
     on &&
