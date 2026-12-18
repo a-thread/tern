@@ -9,6 +9,7 @@ import { rescaleMacros } from '../models/macroSplit';
 import {
   AdaptiveTarget,
   estimateBurn,
+  cutHeldBack,
   suggestTarget,
   worthSuggesting,
   type BurnEstimate,
@@ -65,10 +66,21 @@ export function useAdaptiveTarget() {
   ]);
 
   const current = settings.calorieTarget;
+  const ready = estimate?.status === 'ready' ? estimate : null;
+  const recent = ready && {
+    meanIntake: ready.meanIntake,
+    weeklyChangeLb: ready.weeklyChangeLb,
+  };
   const suggestion =
-    estimate?.status === 'ready'
-      ? suggestTarget(estimate.kcal, settings.aim, current, estimate.weightLb)
+    ready && recent
+      ? suggestTarget(ready.kcal, settings.aim, current, ready.weightLb, recent)
       : null;
+  /** A lower target was asked for and held back; the card says so kindly. */
+  const heldBack =
+    on &&
+    ready !== null &&
+    recent !== null &&
+    cutHeldBack(ready.kcal, settings.aim, current, ready.weightLb, recent);
   const week = weekStartKey(today);
   const offer =
     on &&
@@ -112,6 +124,7 @@ export function useAdaptiveTarget() {
     estimate,
     suggestion,
     offer,
+    heldBack,
     apply,
     dismiss,
     turnOff,

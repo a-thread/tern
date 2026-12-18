@@ -441,7 +441,8 @@ export const journey: Messages<typeof en> = {
       'A Jornada mantém uma linha para trazê-lo de volta. Para seus amigos, nada muda',
     hideFriendsFood: 'Esconder comida do bando',
     hidesTheRecipesFriends: 'Esconde as receitas que o pessoal compartilha',
-    forWhenSeeingWhat: 'Para quando ver o que os outros comem não estiver ajudando.',
+    forWhenSeeingWhat:
+      'Para quando ver o que os outros comem não estiver ajudando.',
     friends: 'Amigos',
     inviteAFriend: 'Convidar um amigo',
     code: 'Código {{inviteCode}}',

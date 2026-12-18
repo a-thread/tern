@@ -5,6 +5,8 @@ import {
   completeDays,
   dailyTrend,
   estimateBurn,
+  cutHeldBack,
+  holdsCuts,
   suggestTarget,
   weeklyEnergy,
   worthSuggesting,
@@ -162,7 +164,31 @@ describe('suggestTarget', () => {
   it('never aims below the floor or for a faster loss than 1% a week', () => {
     expect(suggestTarget(1500, Aim.Lose, 1250, 120)).toBe(1200);
     // 80 lb × 1% × 3,500 ÷ 7 = 400 a day at most, less than "lose" asks for.
-    expect(suggestTarget(1800, Aim.Lose, 1450, 80)).toBe(1400);
+    expect(suggestTarget(1800, Aim.Lose, 1500, 80)).toBe(1450);
+  });
+
+  it('never cuts below 80% of what someone uses, and leaves a lower target alone', () => {
+    // Lose asks for 1,300 (72% of 1,800); the cut stops at 1,440, so about 1,450.
+    expect(suggestTarget(1800, Aim.Lose, 1900, 170)).toBe(1800);
+    expect(suggestTarget(1800, Aim.Lose, 1500, 170)).toBe(1450);
+    // Already under that: no cut, and no push upwards either.
+    expect(suggestTarget(1800, Aim.Lose, 1350, 170)).toBe(1350);
+  });
+
+  it('holds back cuts when intake is already low or weight is already falling fast', () => {
+    const calm = { meanIntake: 2000, weeklyChangeLb: -0.5 };
+    expect(suggestTarget(2400, Aim.Lose, 2200, 170, calm)).toBe(2100);
+    const low = { meanIntake: 1400, weeklyChangeLb: -0.2 };
+    expect(holdsCuts(low, 170)).toBe(true);
+    expect(suggestTarget(2400, Aim.Lose, 2200, 170, low)).toBe(2200);
+    expect(cutHeldBack(2400, Aim.Lose, 2200, 170, low)).toBe(true);
+    const fast = { meanIntake: 2000, weeklyChangeLb: -1.8 };
+    expect(holdsCuts(fast, 170)).toBe(true);
+    expect(suggestTarget(2400, Aim.Lose, 2200, 170, fast)).toBe(2200);
+    // Raising a target is never held back.
+    expect(suggestTarget(2400, Aim.Maintain, 2000, 170, low)).toBe(2100);
+    expect(cutHeldBack(2400, Aim.Maintain, 2000, 170, low)).toBe(false);
+    expect(cutHeldBack(2400, Aim.Lose, 2200, 170, calm)).toBe(false);
   });
 
   it('only offers a change worth making', () => {

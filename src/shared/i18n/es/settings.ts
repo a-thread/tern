@@ -681,6 +681,8 @@ export const settings: Messages<typeof en> = {
     suggestedTarget: 'Meta sugerida: {{suggestion}}',
     use: 'Usar {{suggestion}}',
     yourTargetFitsYour: 'Por ahora, tu meta va bien con tu objetivo.',
+    cutHeldBack:
+      'Por ahora Tern no sugerirá comer menos, porque lo que comes o tu peso ya van bajando. Si la comida o el peso te pesan, un médico o alguien de confianza puede ayudarte.',
     howThisWorks: 'Cómo funciona',
     suggestionsChangeYourTarget:
       'Las sugerencias cambian tu meta como máximo 100 por semana y nunca se aplican solas. El ejercicio ya está incluido, así que los entrenamientos nunca suman calorías por sí solos.',
@@ -690,7 +692,7 @@ export const settings: Messages<typeof en> = {
     thatIncludesEverythingYou:
       'Eso incluye todo lo que haces, desde entrenar hasta caminar, así que suele ser más preciso que una estimación de cualquier actividad por separado.',
     itNeedsFullyLogged:
-      'Necesita {{minLoggedDays}} días completamente registrados de los últimos {{windowDays}}, y al menos {{minWeighIns}} pesajes. Los días sin registros se omiten. Nunca sugiere menos de 1200, ni perder más del 1% de tu peso por semana.',
+      'Necesita {{minLoggedDays}} días completamente registrados de los últimos {{windowDays}}, y al menos {{minWeighIns}} pesajes. Los días sin registros se omiten. Nunca sugiere menos de 1200, ni menos del 80 % de la energía que usas, ni ningún recorte si comes menos de 1500 al día o bajas de peso rápido.',
   },
   macrosTab: {
     intakeBars: 'Barras de consumo',

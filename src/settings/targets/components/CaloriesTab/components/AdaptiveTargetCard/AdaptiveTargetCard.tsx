@@ -160,7 +160,9 @@ export function AdaptiveTargetCard() {
                   </View>
                 ) : (
                   <Text style={[s.sub, { marginTop: space.sm }]}>
-                    {t('settings.adaptiveTargetCard.yourTargetFitsYour')}
+                    {adaptive.heldBack
+                      ? t('settings.adaptiveTargetCard.cutHeldBack')
+                      : t('settings.adaptiveTargetCard.yourTargetFitsYour')}
                   </Text>
                 )}
               </>

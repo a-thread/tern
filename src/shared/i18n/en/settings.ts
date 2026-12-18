@@ -664,6 +664,8 @@ export const settings = {
     suggestedTarget: 'Suggested target: {{suggestion}}',
     use: 'Use {{suggestion}}',
     yourTargetFitsYour: 'Your target fits your aim for now.',
+    cutHeldBack:
+      'Tern won’t suggest eating less right now, because your recent eating or weight is already moving down. If food or weight is weighing on you, a doctor or someone you trust can help.',
     howThisWorks: 'How this works',
     suggestionsChangeYourTarget:
       'Suggestions change your target by at most 100 a week and never apply on their own. Exercise is already in here, so workouts never add calories by themselves.',
@@ -673,7 +675,7 @@ export const settings = {
     thatIncludesEverythingYou:
       "That includes everything you do, from workouts to walking, so it's often closer than an estimate for any single activity.",
     itNeedsFullyLogged:
-      'It needs {{minLoggedDays}} fully logged days out of the last {{windowDays}}, and at least {{minWeighIns}} weigh-ins. Days with nothing logged are skipped. It never suggests below 1,200, or losing more than 1% of your weight a week.',
+      'It needs {{minLoggedDays}} fully logged days out of the last {{windowDays}}, and at least {{minWeighIns}} weigh-ins. Days with nothing logged are skipped. It never suggests below 1,200, below 80% of the energy you use, or any cut while you’re eating under 1,500 a day or losing weight quickly.',
   },
   macrosTab: {
     intakeBars: 'Intake bars',

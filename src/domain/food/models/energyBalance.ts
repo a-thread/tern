@@ -19,6 +19,10 @@ export class AdaptiveTarget {
   /** The fastest loss a target will aim for: this share of body weight a week. */
   static readonly MAX_LOSS_SHARE = 0.01;
   static readonly FLOOR = 1200;
+  /** A cut never takes the target below this share of the energy someone uses. */
+  static readonly MIN_SHARE_OF_USE = 0.8;
+  /** Already eating less than this a day on logged days: no suggestion lowers the target. */
+  static readonly LOW_INTAKE = 1500;
   static readonly ROUND = 50;
   /** A suggestion closer than this to the current target isn't worth offering. */
   static readonly MIN_DIFFERENCE = 50;
@@ -118,6 +122,8 @@ export type BurnEstimate =
       meanIntake: number;
       /** Change in trend weight over the window, in pounds (negative is a loss). */
       trendChangeLb: number;
+      /** The same change per week, from the days the trend covers. */
+      weeklyChangeLb: number;
       loggedDays: number;
       weightLb: number;
     }
@@ -195,27 +201,70 @@ export function estimateBurn(input: {
     high: Math.round(kcal + margin),
     meanIntake: Math.round(mean),
     trendChangeLb: Math.round(change * 10) / 10,
+    weeklyChangeLb: (change * 7) / span,
     loggedDays: logged.length,
     weightLb: end,
   };
 }
 
-/** Burn plus the aim's offset, clamped by `MAX_LOSS_SHARE`, `FLOOR` and `MAX_WEEKLY_CHANGE`. */
+/** What the last few weeks already look like, to hold back cuts that would add to a restrictive pattern. */
+export type RecentPattern = { meanIntake: number; weeklyChangeLb: number };
+
+/** Eating little already, or weight already falling at the fastest pace a target aims for. */
+export function holdsCuts(recent: RecentPattern, weightLb: number): boolean {
+  const lossLb = -recent.weeklyChangeLb;
+  return (
+    recent.meanIntake < AdaptiveTarget.LOW_INTAKE ||
+    lossLb >= weightLb * AdaptiveTarget.MAX_LOSS_SHARE
+  );
+}
+
+/**
+ * Burn plus the aim's offset. Raising a target is never held back; a cut stops at the
+ * floor, at `MIN_SHARE_OF_USE` of burn and at `MAX_LOSS_SHARE`, is dropped when `recent`
+ * says `holdsCuts`, and every move is at most `MAX_WEEKLY_CHANGE`.
+ */
 export function suggestTarget(
   burnKcal: number,
   aim: Aim,
   currentTarget: number,
   weightLb: number,
+  recent?: RecentPattern,
 ): number {
   const fastest =
     (weightLb * AdaptiveTarget.MAX_LOSS_SHARE * AdaptiveTarget.KCAL_PER_LB) / 7;
+  const lowest = Math.max(
+    AdaptiveTarget.FLOOR,
+    burnKcal * AdaptiveTarget.MIN_SHARE_OF_USE,
+    burnKcal - fastest,
+  );
   let target = burnKcal + AdaptiveTarget.AIM_OFFSET[aim];
-  target = Math.max(target, burnKcal - fastest, AdaptiveTarget.FLOOR);
+  // Only limits cuts: a target someone set below this is left alone, never raised.
+  target = Math.max(target, Math.min(currentTarget, lowest));
+  if (recent && holdsCuts(recent, weightLb))
+    target = Math.max(target, currentTarget);
   target = Math.min(
     Math.max(target, currentTarget - AdaptiveTarget.MAX_WEEKLY_CHANGE),
     currentTarget + AdaptiveTarget.MAX_WEEKLY_CHANGE,
   );
   return Math.round(target / AdaptiveTarget.ROUND) * AdaptiveTarget.ROUND;
+}
+
+/** The aim asked for a lower target and the guards said no. */
+export function cutHeldBack(
+  burnKcal: number,
+  aim: Aim,
+  currentTarget: number,
+  weightLb: number,
+  recent: RecentPattern,
+): boolean {
+  const asked = burnKcal + AdaptiveTarget.AIM_OFFSET[aim];
+  const given = suggestTarget(burnKcal, aim, currentTarget, weightLb, recent);
+  return (
+    currentTarget - asked >= AdaptiveTarget.MIN_DIFFERENCE &&
+    currentTarget - given < AdaptiveTarget.MIN_DIFFERENCE &&
+    given - asked >= AdaptiveTarget.MIN_DIFFERENCE
+  );
 }
 
 export const worthSuggesting = (suggested: number, currentTarget: number) =>
