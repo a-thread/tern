@@ -12,6 +12,9 @@ Over a 21-day window ending yesterday:
 
 > burn per day ≈ average logged calories − (change in trend weight × 3,500) ÷ 21
 
+If the first weigh-in falls partway into the window, the change and the average intake
+cover only the days since then, and the division uses that many days instead of 21.
+
 - **Trend weight** comes from `dailyTrend`: weigh-ins averaged per day, straight lines
   between them, then a roughly 10-day exponential average. It moves per day, unlike the
   chart's trend, which moves per weigh-in.
@@ -32,10 +35,18 @@ a little low too, so the target still produces the change they're aiming for.
 
 1. **Aim:** the burn plus the aim's offset (lose −500, lose slowly −250, maintain 0,
    gain +250).
-2. **Fastest loss:** never more than 1% of body weight a week.
-3. **Floor:** never below 1,200.
+2. **Limits on a cut** (none of these ever lower a target someone set, or stop a rise):
+   never below 1,200, never below 80% of the energy they use, and never faster than 1% of
+   body weight a week.
+3. **Held-back cuts:** no cut at all while logged intake averages under 1,500 a day or the
+   weight trend is already falling by 1% of body weight a week or more (`holdsCuts`). The
+   card just says Tern won't suggest eating less right now, and that a doctor or someone
+   they trust can help if food or weight is weighing on them.
 4. **Weekly change:** never more than 100 away from the current target.
 5. **Rounding:** to the nearest 50.
+
+None of this depends on sex, age or height, only on the person's own log and weight. It
+keeps the feature from becoming a path to restriction, so lean strict.
 
 A suggestion is offered only when it differs from the target by 50 or more, at most once a
 week (`lastSuggestionWeek` in settings). It appears on the Calories tab and on Today.
