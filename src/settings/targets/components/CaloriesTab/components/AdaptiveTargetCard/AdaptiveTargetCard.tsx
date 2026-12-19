@@ -57,7 +57,10 @@ export function AdaptiveTargetCard() {
           <SegmentedControl
             options={AIMS}
             value={settings.aim}
-            onChange={(aim) => updateSettings({ aim })}
+            // A new aim is a new question: this week's earlier answer no longer hides it.
+            onChange={(aim) =>
+              updateSettings({ aim, lastSuggestionWeek: null })
+            }
             label={(a) => AIM_LABEL[a]}
           />
 
@@ -157,7 +160,9 @@ export function AdaptiveTargetCard() {
                   </View>
                 ) : (
                   <Text style={[s.sub, { marginTop: space.sm }]}>
-                    {t('settings.adaptiveTargetCard.yourTargetFitsYour')}
+                    {adaptive.heldBack
+                      ? t('settings.adaptiveTargetCard.cutHeldBack')
+                      : t('settings.adaptiveTargetCard.yourTargetFitsYour')}
                   </Text>
                 )}
               </>

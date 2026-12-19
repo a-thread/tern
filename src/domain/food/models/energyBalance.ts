@@ -19,6 +19,10 @@ export class AdaptiveTarget {
   /** The fastest loss a target will aim for: this share of body weight a week. */
   static readonly MAX_LOSS_SHARE = 0.01;
   static readonly FLOOR = 1200;
+  /** A cut never takes the target below this share of the energy someone uses. */
+  static readonly MIN_SHARE_OF_USE = 0.8;
+  /** Already eating less than this a day on logged days: no suggestion lowers the target. */
+  static readonly LOW_INTAKE = 1500;
   static readonly ROUND = 50;
   /** A suggestion closer than this to the current target isn't worth offering. */
   static readonly MIN_DIFFERENCE = 50;
@@ -118,6 +122,8 @@ export type BurnEstimate =
       meanIntake: number;
       /** Change in trend weight over the window, in pounds (negative is a loss). */
       trendChangeLb: number;
+      /** The same change per week, from the days the trend covers. */
+      weeklyChangeLb: number;
       loggedDays: number;
       weightLb: number;
     }
@@ -167,16 +173,19 @@ export function estimateBurn(input: {
   }
 
   const trend = dailyTrend(input.weighs, from, to);
-  const start = trend[from] ?? Object.values(trend)[0];
+  // The trend starts at the first weigh-in, possibly mid-window: change and intake cover only that stretch.
+  const startDay =
+    trend[from] === undefined ? Object.keys(trend).sort()[0] : from;
+  const span = daysBetween(startDay, to);
+  const change = trend[to] - trend[startDay];
   const end = trend[to];
-  const change = end - start;
 
-  const intakes = logged.map((d) =>
+  const counted = logged.filter((d) => d >= startDay);
+  const intakes = (counted.length ? counted : logged).map((d) =>
     input.foodByDay[d].reduce((sum, e) => sum + e.calories * e.servings, 0),
   );
   const mean = intakes.reduce((a, b) => a + b, 0) / intakes.length;
-  const kcal =
-    mean - (change * AdaptiveTarget.KCAL_PER_LB) / AdaptiveTarget.WINDOW_DAYS;
+  const kcal = mean - (change * AdaptiveTarget.KCAL_PER_LB) / span;
 
   // How sure: the spread of daily intake, plus a little for the weight trend.
   const sd = Math.sqrt(
@@ -191,27 +200,70 @@ export function estimateBurn(input: {
     high: Math.round(kcal + margin),
     meanIntake: Math.round(mean),
     trendChangeLb: Math.round(change * 10) / 10,
+    weeklyChangeLb: (change * 7) / span,
     loggedDays: logged.length,
     weightLb: end,
   };
 }
 
-/** Burn plus the aim's offset, clamped by `MAX_LOSS_SHARE`, `FLOOR` and `MAX_WEEKLY_CHANGE`. */
+/** Recent eating and weight change, used to hold back cuts. */
+export type RecentPattern = { meanIntake: number; weeklyChangeLb: number };
+
+/** Already eating little, or already losing as fast as a target aims for. */
+export function holdsCuts(recent: RecentPattern, weightLb: number): boolean {
+  const lossLb = -recent.weeklyChangeLb;
+  return (
+    recent.meanIntake < AdaptiveTarget.LOW_INTAKE ||
+    lossLb >= weightLb * AdaptiveTarget.MAX_LOSS_SHARE
+  );
+}
+
+/** Burn plus the aim's offset. Only cuts are limited or held back; a rise never is. */
 export function suggestTarget(
   burnKcal: number,
   aim: Aim,
   currentTarget: number,
   weightLb: number,
+  recent?: RecentPattern,
 ): number {
   const fastest =
     (weightLb * AdaptiveTarget.MAX_LOSS_SHARE * AdaptiveTarget.KCAL_PER_LB) / 7;
+  // Rounded up so rounding the result can't dip below it.
+  const lowest =
+    Math.ceil(
+      Math.max(
+        AdaptiveTarget.FLOOR,
+        burnKcal * AdaptiveTarget.MIN_SHARE_OF_USE,
+        burnKcal - fastest,
+      ) / AdaptiveTarget.ROUND,
+    ) * AdaptiveTarget.ROUND;
   let target = burnKcal + AdaptiveTarget.AIM_OFFSET[aim];
-  target = Math.max(target, burnKcal - fastest, AdaptiveTarget.FLOOR);
+  // A target already below this is left alone, not raised.
+  target = Math.max(target, Math.min(currentTarget, lowest));
+  if (recent && holdsCuts(recent, weightLb))
+    target = Math.max(target, currentTarget);
   target = Math.min(
     Math.max(target, currentTarget - AdaptiveTarget.MAX_WEEKLY_CHANGE),
     currentTarget + AdaptiveTarget.MAX_WEEKLY_CHANGE,
   );
   return Math.round(target / AdaptiveTarget.ROUND) * AdaptiveTarget.ROUND;
+}
+
+/** The aim asked for a lower target and the limits left it where it was. */
+export function cutHeldBack(
+  burnKcal: number,
+  aim: Aim,
+  currentTarget: number,
+  weightLb: number,
+  recent: RecentPattern,
+): boolean {
+  const asked = burnKcal + AdaptiveTarget.AIM_OFFSET[aim];
+  const given = suggestTarget(burnKcal, aim, currentTarget, weightLb, recent);
+  return (
+    worthSuggesting(asked, currentTarget) &&
+    asked < currentTarget &&
+    !worthSuggesting(given, currentTarget)
+  );
 }
 
 export const worthSuggesting = (suggested: number, currentTarget: number) =>
