@@ -435,6 +435,9 @@ export const journey = {
     hideTheTernaryFor: 'Hide the ternary for now',
     journeyKeepsOneRow:
       'Journey keeps one row to bring it back. Your friends see nothing change',
+    hideFriendsFood: 'Hide friends’ food',
+    hidesTheRecipesFriends: 'Hides the recipes friends share',
+    forWhenSeeingWhat: 'For when seeing what friends eat isn’t helping.',
     friends: 'Friends',
     inviteAFriend: 'Invite a friend',
     code: 'Code {{inviteCode}}',

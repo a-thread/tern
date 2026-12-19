@@ -61,17 +61,6 @@ export default function FoodDisplayScreen() {
           paddingBottom: 40,
         }}
       >
-        <GroupLabel>{t('settings.foodDisplay.friendsFood')}</GroupLabel>
-        <Group>
-          <ToggleRow
-            title={t('settings.foodDisplay.hideFriendsFood')}
-            sub={t('settings.foodDisplay.hidesTheRecipesFriends')}
-            on={settings.hideFriendsFood}
-            onToggle={(v) => updateSettings({ hideFriendsFood: v })}
-          />
-        </Group>
-        <FootNote>{t('settings.foodDisplay.forWhenSeeingWhat')}</FootNote>
-
         <GroupLabel>{t('settings.foodDisplay.processingLabels')}</GroupLabel>
         <Group>
           <ToggleRow

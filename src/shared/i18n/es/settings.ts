@@ -337,11 +337,6 @@ export const settings: Messages<typeof en> = {
     grahamCrackers: 'Galletas Graham',
     foodDisplay: 'Vista de comida',
     food: 'Comida',
-    friendsFood: 'Comida de tus amigos',
-    hideFriendsFood: 'Ocultar comida de amigos',
-    hidesTheRecipesFriends:
-      'Oculta las recetas que tus amigos comparten en una terna',
-    forWhenSeeingWhat: 'Para cuando ver lo que comen tus amigos no te ayuda.',
     processingLabels: 'Etiquetas de procesamiento',
     showProcessingLevel: 'Mostrar nivel de procesamiento',
     colorAndNovaNumber:
