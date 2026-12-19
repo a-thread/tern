@@ -439,6 +439,9 @@ export const journey: Messages<typeof en> = {
     hideTheTernaryFor: 'Ocultar la terna por ahora',
     journeyKeepsOneRow:
       'Viaje deja una fila para traerla de vuelta. Tus amigos no notan ningún cambio',
+    hideFriendsFood: 'Ocultar comida de amigos',
+    hidesTheRecipesFriends: 'Oculta las recetas que tus amigos comparten',
+    forWhenSeeingWhat: 'Para cuando ver lo que comen tus amigos no te ayuda.',
     friends: 'Amigos',
     inviteAFriend: 'Invitar a alguien',
     code: 'Código {{inviteCode}}',

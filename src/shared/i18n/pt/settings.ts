@@ -337,12 +337,6 @@ export const settings: Messages<typeof en> = {
     grahamCrackers: 'Biscoito de maisena',
     foodDisplay: 'Exibição da comida',
     food: 'Comida',
-    friendsFood: 'Comida do bando',
-    hideFriendsFood: 'Esconder comida do bando',
-    hidesTheRecipesFriends:
-      'Esconde as receitas que o pessoal compartilha no bando',
-    forWhenSeeingWhat:
-      'Para quando ver o que os outros comem não estiver ajudando.',
     processingLabels: 'Rótulos de processamento',
     showProcessingLevel: 'Mostrar nível de processamento',
     colorAndNovaNumber:

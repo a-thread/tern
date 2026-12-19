@@ -168,7 +168,14 @@ export default function TernarySettingsScreen() {
           on={settings.hideTernary}
           onToggle={(v) => updateSettings({ hideTernary: v })}
         />
+        <ToggleRow
+          title={t('journey.ternarySettings.hideFriendsFood')}
+          sub={t('journey.ternarySettings.hidesTheRecipesFriends')}
+          on={settings.hideFriendsFood}
+          onToggle={(v) => updateSettings({ hideFriendsFood: v })}
+        />
       </Group>
+      <FootNote>{t('journey.ternarySettings.forWhenSeeingWhat')}</FootNote>
 
       <GroupLabel>{t('journey.ternarySettings.friends')}</GroupLabel>
       <Group>
