@@ -500,7 +500,7 @@ function SkippedRow({ text, onUndo }: { text: string; onUndo?: () => void }) {
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    header: { paddingBottom: 0 },
+    header: { paddingBottom: space.sm },
     backChip: {
       backgroundColor: colors.coralTint,
       borderRadius: radius.md,
