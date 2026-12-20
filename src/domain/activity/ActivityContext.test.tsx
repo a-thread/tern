@@ -260,17 +260,22 @@ describe('unwell days', () => {
     );
   });
 
-  it('earns no step award on an unwell day, and earns it once the day is cleared', async () => {
+  it('earns the step award on an unwell day when the goal is reached anyway', async () => {
     const { result, backend } = await setup(stepsRepo(9000), [], [todayKey]);
-    await act(async () => {});
-    expect((await backend.waypoints.load(todayKey)).todaySources).not.toContain(
-      'steps',
-    );
-    await act(async () => result.current.unwell.unmarkUnwell());
+    expect(result.current.activity.days.at(-1)!.chosenUnwell).toBe(true);
     await waitFor(async () =>
       expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
         'steps',
       ),
+    );
+  });
+
+  it('earns no step award on an unwell day below the goal', async () => {
+    const { result, backend } = await setup(stepsRepo(1000), [], [todayKey]);
+    await act(async () => {});
+    expect(result.current.activity.todaySteps).toBe(1000);
+    expect((await backend.waypoints.load(todayKey)).todaySources).not.toContain(
+      'steps',
     );
   });
 

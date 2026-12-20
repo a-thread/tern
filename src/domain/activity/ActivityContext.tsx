@@ -197,15 +197,14 @@ export function ActivityProvider({
   const judging = ready && settingsReady;
 
   // Judged against the goal as it ends up, so lowering it and raising it again doesn't keep it.
-  // On an unwell day nothing is earned or taken back: the awards stand as they were.
-  const awardable = judging && !unwell.todayIsUnwell;
   useAward(
     WaypointSource.Steps,
     goalReachedToday || movedToGoalToday,
-    awardable && movement.ready && (stepsReadable || movementGoal > 0),
+    judging && movement.ready && (stepsReadable || movementGoal > 0),
   );
 
-  useAward(WaypointSource.Rest, todayIsRest, awardable);
+  // Marking a rest day unwell neither takes its award back nor, with no rest, earns another.
+  useAward(WaypointSource.Rest, todayIsRest, judging && !unwell.todayIsUnwell);
 
   // Paid on the day the streak reaches a milestone. If today falls short, the streak drops a
   // day and the bonus is revoked at the amount given (the next milestone's).
@@ -215,7 +214,7 @@ export function ActivityProvider({
   useAward(
     WaypointSource.Streak,
     reachedToday && bonus > 0,
-    awardable && movement.ready && (stepsReadable || movementGoal > 0),
+    judging && movement.ready && (stepsReadable || movementGoal > 0),
     { points: bonus > 0 ? bonus : streakBonus(streak + 1) },
   );
 

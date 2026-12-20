@@ -37,8 +37,8 @@ export type BuildDaysInput = {
 
 /**
  * Day-by-day record, oldest to newest, Monday-to-Sunday weeks. An unwell day is decided first: it
- * holds the streak, uses no rest allowance and never adds to it. A chosen rest day stays rest even
- * if the goal is reached. Auto-detect covers past days under the goal within the weekly allowance
+ * holds the streak and uses no rest allowance. Like a chosen rest day, it stays as chosen even if
+ * the goal is reached, and then still adds to the streak. Auto-detect covers past days under the goal within the weekly allowance
  * (chosen days first), starting from the first day with steps so pre-Tern time isn't rest.
  */
 export function buildDays(input: BuildDaysInput): DayRecord[] {
@@ -118,7 +118,7 @@ const isHold = (state: DayState) =>
   state === DayState.Rest || state === DayState.Unwell;
 
 export const addsToStreak = (d: Pick<DayRecord, 'state' | 'reachedGoal'>) =>
-  d.state === DayState.Goal || (d.state === DayState.Rest && d.reachedGoal);
+  d.state === DayState.Goal || (isHold(d.state) && d.reachedGoal);
 
 /** Counted back from today. Rest, unwell and frozen days hold it; today never breaks it. */
 export function computeStreak(days: DayRecord[]): number {

@@ -71,9 +71,20 @@ describe('buildDays with unwell days', () => {
 });
 
 describe('streaks through unwell days', () => {
-  it('holds the streak without adding to it, even when the goal was reached', () => {
+  it('adds to the streak when the goal was reached anyway, like a rest day', () => {
     const days = build({
       steps: { [on(-3)]: 9000, [on(-2)]: 9000, [on(-1)]: 9000 },
+      unwell: [on(-2)],
+      count: 4,
+    });
+    expect(days[1].state).toBe(DayState.Unwell);
+    expect(computeStreak(days)).toBe(3);
+    expect(withFreezes(days).streak).toBe(3);
+  });
+
+  it('holds the streak without adding to it when the goal was missed', () => {
+    const days = build({
+      steps: { [on(-3)]: 9000, [on(-2)]: 300, [on(-1)]: 9000 },
       unwell: [on(-2)],
       count: 4,
     });
