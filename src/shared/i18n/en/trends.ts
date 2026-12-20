@@ -58,6 +58,7 @@ export const trends = {
     unavailable: "Steps can't be read on this phone.",
     goalDays: 'goal days',
     restDays: 'rest days',
+    unwellDays: 'unwell days',
     longestStreak: 'longest streak',
     strongest: '{{steps}} steps — your strongest day',
     quietest: '{{steps}} steps — your quietest',

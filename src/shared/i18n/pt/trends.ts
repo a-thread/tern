@@ -61,6 +61,7 @@ export const trends: Messages<typeof en> = {
     unavailable: 'Não dá para ler os passos neste celular.',
     goalDays: 'dias de meta',
     restDays: 'dias de descanso',
+    unwellDays: 'dias de indisposição',
     longestStreak: 'maior sequência',
     strongest: '{{steps}} passos — seu dia mais ativo',
     quietest: '{{steps}} passos — seu dia mais tranquilo',
