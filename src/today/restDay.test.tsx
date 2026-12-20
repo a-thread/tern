@@ -36,6 +36,8 @@ import { HealthAccess } from '../domain/health/models/healthAccess';
 import { useRestDay } from './hooks/useRestDay';
 import { RestScenes } from './models/restScene';
 import TodayScreen from './TodayScreen';
+import { SickDaysProvider } from '@/domain/sick-days/SickDaysContext';
+import { createMemorySickDaysRepository } from '@/domain/sick-days/sickDays.repository';
 
 // With reduce motion on nothing flies or loops, so the scene is easy to test: it is just
 // there, or not.
@@ -93,16 +95,20 @@ function Providers({
                     <WaterProvider repo={backend.water}>
                       <MoodProvider repo={backend.mood}>
                         <MovementProvider repo={backend.movement}>
-                          <ActivityProvider
-                            steps={backend.steps}
-                            restDays={backend.restDays}
+                          <SickDaysProvider
+                            repo={createMemorySickDaysRepository()}
                           >
-                            <DayNotesProvider repo={backend.dayNotes}>
-                              <SleepProvider repo={backend.sleep}>
-                                {children}
-                              </SleepProvider>
-                            </DayNotesProvider>
-                          </ActivityProvider>
+                            <ActivityProvider
+                              steps={backend.steps}
+                              restDays={backend.restDays}
+                            >
+                              <DayNotesProvider repo={backend.dayNotes}>
+                                <SleepProvider repo={backend.sleep}>
+                                  {children}
+                                </SleepProvider>
+                              </DayNotesProvider>
+                            </ActivityProvider>
+                          </SickDaysProvider>
                         </MovementProvider>
                       </MoodProvider>
                     </WaterProvider>

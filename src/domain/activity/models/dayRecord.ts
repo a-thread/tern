@@ -14,6 +14,8 @@ export type DayRecord = {
   state: DayState;
   /** Chosen by the user, not detected. */
   chosenRest: boolean;
+  /** Chosen by the user: a sick day, which beats a rest day chosen for the same date. */
+  chosenSick: boolean;
   isToday: boolean;
   future: boolean;
 };
@@ -21,6 +23,7 @@ export type DayRecord = {
 export type BuildDaysInput = {
   stepsByDay: Record<string, number>;
   restDays: ReadonlySet<string>;
+  sickDays?: ReadonlySet<string>;
   goalFor: (day: string) => number;
   restPerWeek: number;
   autoDetect: boolean;
@@ -33,7 +36,8 @@ export type BuildDaysInput = {
 };
 
 /**
- * Day-by-day record, oldest to newest, Monday-to-Sunday weeks. A chosen rest day stays rest even
+ * Day-by-day record, oldest to newest, Monday-to-Sunday weeks. A sick day is decided first: it
+ * holds the streak, uses no rest allowance and never adds to it. A chosen rest day stays rest even
  * if the goal is reached. Auto-detect covers past days under the goal within the weekly allowance
  * (chosen days first), starting from the first day with steps so pre-Tern time isn't rest.
  */
@@ -41,6 +45,7 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
   const {
     stepsByDay,
     restDays,
+    sickDays = new Set<string>(),
     goalFor,
     restPerWeek,
     autoDetect,
@@ -59,7 +64,7 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
   // Chosen rest days use the allowance first, so a detected day never crowds one out.
   const chosenPerWeek = new Map<string, number>();
   for (const k of keys) {
-    if (restDays.has(k) && usesRestDay(k, reached(k))) {
+    if (restDays.has(k) && !sickDays.has(k) && usesRestDay(k, reached(k))) {
       const w = weekStartKey(k);
       chosenPerWeek.set(w, (chosenPerWeek.get(w) ?? 0) + 1);
     }
@@ -70,10 +75,13 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
   return keys.map((k) => {
     const steps = stepsByDay[k] ?? 0;
     const goal = goalFor(k);
-    const chosenRest = restDays.has(k);
+    const chosenSick = sickDays.has(k);
+    const chosenRest = restDays.has(k) && !chosenSick;
     const w = weekStartKey(k);
     let state: DayState;
-    if (chosenRest) {
+    if (chosenSick) {
+      state = DayState.Sick;
+    } else if (chosenRest) {
       state = DayState.Rest;
     } else if (reached(k)) {
       state = DayState.Goal;
@@ -98,22 +106,27 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
       reachedGoal: reached(k),
       state,
       chosenRest,
+      chosenSick,
       isToday: k === today,
       future: false,
     };
   });
 }
 
+/** Days the user chose off: they hold the streak and spend no freeze. */
+const isHold = (state: DayState) =>
+  state === DayState.Rest || state === DayState.Sick;
+
 export const addsToStreak = (d: Pick<DayRecord, 'state' | 'reachedGoal'>) =>
   d.state === DayState.Goal || (d.state === DayState.Rest && d.reachedGoal);
 
-/** Counted back from today. Rest and frozen days hold it; today never breaks it. */
+/** Counted back from today. Rest, sick and frozen days hold it; today never breaks it. */
 export function computeStreak(days: DayRecord[]): number {
   let streak = 0;
   for (let i = days.length - 1; i >= 0; i--) {
     const d = days[i];
     if (addsToStreak(d)) streak += 1;
-    else if (d.state === DayState.Rest || d.state === DayState.Frozen) continue;
+    else if (isHold(d.state) || d.state === DayState.Frozen) continue;
     else if (d.isToday)
       continue; // still in progress
     else break;
@@ -159,7 +172,7 @@ export function withFreezes(days: DayRecord[]): StreakSummary {
       }
       return d;
     }
-    if (d.state === DayState.Rest || d.isToday || d.future) return d;
+    if (isHold(d.state) || d.isToday || d.future) return d;
     if (streak > 0 && freezes > 0) {
       freezes -= 1;
       return { ...d, state: DayState.Frozen };
@@ -190,6 +203,7 @@ export function weekOf(
         reachedGoal: false,
         state: DayState.None as DayState,
         chosenRest: false,
+        chosenSick: false,
         isToday: false,
         future: k > today,
       }

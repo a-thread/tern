@@ -11,6 +11,8 @@ import { SettingsProvider } from '../../domain/settings/SettingsContext';
 import { SleepProvider } from '../../domain/sleep/SleepContext';
 import { createMemorySleepReader } from '../../domain/sleep/sleep.health';
 import { useConnectHealth } from './useConnectHealth';
+import { SickDaysProvider } from '@/domain/sick-days/SickDaysContext';
+import { createMemorySickDaysRepository } from '@/domain/sick-days/sickDays.repository';
 
 it('asks for sleep along with steps when Connect is pressed', async () => {
   const backend = createMemoryBackend();
@@ -21,14 +23,16 @@ it('asks for sleep along with steps when Connect is pressed', async () => {
         <WaypointsProvider repo={backend.waypoints}>
           <FoodProvider repo={backend.food}>
             <MovementProvider repo={backend.movement}>
-              <ActivityProvider
-                steps={backend.steps}
-                restDays={backend.restDays}
-              >
-                <SleepProvider repo={backend.sleep} reader={reader}>
-                  {children}
-                </SleepProvider>
-              </ActivityProvider>
+              <SickDaysProvider repo={createMemorySickDaysRepository()}>
+                <ActivityProvider
+                  steps={backend.steps}
+                  restDays={backend.restDays}
+                >
+                  <SleepProvider repo={backend.sleep} reader={reader}>
+                    {children}
+                  </SleepProvider>
+                </ActivityProvider>
+              </SickDaysProvider>
             </MovementProvider>
           </FoodProvider>
         </WaypointsProvider>

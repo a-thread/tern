@@ -92,6 +92,7 @@ describe('summarizeSteps', () => {
     reachedGoal: false,
     state: DayState.Partial,
     chosenRest: false,
+    chosenSick: false,
     isToday: false,
     future: false,
   });
@@ -143,6 +144,7 @@ const dayRecords = (
             ? DayState.Partial
             : DayState.None,
       chosenRest: false,
+      chosenSick: false,
       isToday: i === count - 1,
       future: false,
     };

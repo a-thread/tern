@@ -11,6 +11,8 @@ import { MovementProvider } from '../movement/MovementContext';
 import { type StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
 import { WaypointSource } from '../waypoints/models/waypoint';
+import { SickDaysProvider } from '@/domain/sick-days/SickDaysContext';
+import { createMemorySickDaysRepository } from '@/domain/sick-days/sickDays.repository';
 
 const todayKey = dayKey();
 
@@ -34,9 +36,14 @@ async function setup(steps: StepsRepository, restDays: string[] = []) {
       <WaypointsProvider repo={backend.waypoints}>
         <FoodProvider repo={backend.food}>
           <MovementProvider repo={backend.movement}>
-            <ActivityProvider steps={backend.steps} restDays={backend.restDays}>
-              {children}
-            </ActivityProvider>
+            <SickDaysProvider repo={createMemorySickDaysRepository()}>
+              <ActivityProvider
+                steps={backend.steps}
+                restDays={backend.restDays}
+              >
+                {children}
+              </ActivityProvider>
+            </SickDaysProvider>
           </MovementProvider>
         </FoodProvider>
       </WaypointsProvider>

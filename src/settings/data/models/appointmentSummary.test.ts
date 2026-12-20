@@ -59,6 +59,7 @@ const data = (over: Partial<TernExport> = {}): TernExport => ({
     { id: 'c', day: '2026-09-01', rating: 1, logged_at: '2026-09-01T08:00:00' },
   ],
   sleepNights: [],
+  sickDays: [],
   ...over,
 });
 

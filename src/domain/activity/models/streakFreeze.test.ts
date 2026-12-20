@@ -21,6 +21,7 @@ const record = (states: DayState[]): DayRecord[] =>
     reachedGoal: state === DayState.Goal,
     state,
     chosenRest: state === DayState.Rest,
+    chosenSick: state === DayState.Sick,
     isToday: i === states.length - 1,
     future: false,
   }));

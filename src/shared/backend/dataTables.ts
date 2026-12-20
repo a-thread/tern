@@ -87,6 +87,7 @@ export class DataTables {
       numbers: ['points'],
     },
     { table: 'rest_days', list: 'restDays', key: ['day'], columns: ['day'] },
+    { table: 'sick_days', list: 'sickDays', key: ['day'], columns: ['day'] },
     {
       table: 'saved_meals',
       list: 'savedMeals',

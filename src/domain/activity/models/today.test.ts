@@ -315,6 +315,7 @@ describe('suggestGoal', () => {
       reachedGoal: s >= goal,
       state: s >= goal ? DayState.Goal : DayState.Partial,
       chosenRest: false,
+      chosenSick: false,
       isToday: false,
       future: false,
     }));

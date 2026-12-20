@@ -31,6 +31,7 @@ export const trends: Messages<typeof en> = {
     partial: 'parcial',
     rest: 'descanso',
     frozen: 'protector',
+    sick: 'enfermo',
     none: 'sin pasos',
   },
   tappedDay: {
@@ -38,6 +39,7 @@ export const trends: Messages<typeof en> = {
     partial: 'parcial',
     rest: 'día de descanso',
     frozen: 'cubierto por un protector de racha',
+    sick: 'día de enfermedad',
     none: 'sin pasos',
   },
 
