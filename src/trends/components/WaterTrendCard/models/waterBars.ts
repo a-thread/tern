@@ -19,8 +19,10 @@ const dayKeys = (today: string, count: number): string[] => {
   });
 };
 
-const barState = (oz: number, goalOz: number): WaterBar['state'] =>
-  oz <= 0 ? DayState.None : oz >= goalOz ? DayState.Goal : DayState.Partial;
+function barState(oz: number, goalOz: number): WaterBar['state'] {
+  if (oz <= 0) return DayState.None;
+  return oz >= goalOz ? DayState.Goal : DayState.Partial;
+}
 
 /** Weekly averages for 6 months count only days with something logged. */
 export function bucketWater(

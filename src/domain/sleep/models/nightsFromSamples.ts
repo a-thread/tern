@@ -105,12 +105,11 @@ export function nightsFromSamples(
     bySource.get(s.source)?.push(s);
   }
   const best = new Map<string, Session>();
-  const better = (a: Session, b: Session) =>
-    a.staged !== b.staged
-      ? a.staged
-      : a.measured !== b.measured
-        ? a.measured
-        : a.asleepMinutes > b.asleepMinutes;
+  const better = (a: Session, b: Session) => {
+    if (a.staged !== b.staged) return a.staged;
+    if (a.measured !== b.measured) return a.measured;
+    return a.asleepMinutes > b.asleepMinutes;
+  };
   for (const [name, list] of bySource) {
     // Each source's own night first (its longest), then the best source.
     const longest = new Map<string, Session>();

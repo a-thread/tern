@@ -65,11 +65,12 @@ export function AdaptiveTargetCard() {
           />
 
           <View style={s.card}>
-            {e === null ? (
+            {e === null && (
               <Text style={s.sub}>
                 {t('settings.adaptiveTargetCard.workingItOut')}
               </Text>
-            ) : e.status === 'learning' ? (
+            )}
+            {e !== null && e.status === 'learning' && (
               <>
                 <Text style={s.title}>
                   {t('settings.adaptiveTargetCard.learningYourEnergyUse')}
@@ -97,7 +98,8 @@ export function AdaptiveTargetCard() {
                   {t('settings.adaptiveTargetCard.untilThenYourTarget')}
                 </Text>
               </>
-            ) : (
+            )}
+            {e !== null && e.status !== 'learning' && (
               <>
                 <Text style={s.title}>
                   {t('settings.adaptiveTargetCard.youUseAboutA', {
@@ -105,30 +107,15 @@ export function AdaptiveTargetCard() {
                   })}
                 </Text>
                 <Text style={s.sub}>
-                  {e.trendChangeLb === 0
-                    ? t('settings.adaptiveTargetCard.lastDaysLoggedA', {
-                        windowDays: AdaptiveTarget.WINDOW_DAYS,
-                        meanIntake: formatNumber(e.meanIntake),
-                        low: formatNumber(e.low),
-                        high: formatNumber(e.high),
-                      })
-                    : e.trendChangeLb < 0
-                      ? t('settings.adaptiveTargetCard.lastDaysLoggedA2', {
-                          windowDays: AdaptiveTarget.WINDOW_DAYS,
-                          meanIntake: formatNumber(e.meanIntake),
-                          weight: formatWeight(Math.abs(e.trendChangeLb), 1),
-                          low: formatNumber(e.low),
-                          high: formatNumber(e.high),
-                        })
-                      : t('settings.adaptiveTargetCard.lastDaysLoggedA3', {
-                          windowDays: AdaptiveTarget.WINDOW_DAYS,
-                          meanIntake: formatNumber(e.meanIntake),
-                          weight: formatWeight(Math.abs(e.trendChangeLb), 1),
-                          low: formatNumber(e.low),
-                          high: formatNumber(e.high),
-                        })}
+                  {t(driftKey(e.trendChangeLb), {
+                    windowDays: AdaptiveTarget.WINDOW_DAYS,
+                    meanIntake: formatNumber(e.meanIntake),
+                    weight: formatWeight(Math.abs(e.trendChangeLb), 1),
+                    low: formatNumber(e.low),
+                    high: formatNumber(e.high),
+                  })}
                 </Text>
-                {adaptive.offer && adaptive.suggestion !== null ? (
+                {adaptive.offer && adaptive.suggestion !== null && (
                   <View style={s.suggest}>
                     <Text style={s.title}>
                       {t('settings.adaptiveTargetCard.suggestedTarget', {
@@ -158,13 +145,15 @@ export function AdaptiveTargetCard() {
                       </Pressable>
                     </View>
                   </View>
-                ) : adaptive.holding ? null : (
-                  <Text style={[s.sub, { marginTop: space.sm }]}>
-                    {adaptive.heldBack
-                      ? t('settings.adaptiveTargetCard.cutHeldBack')
-                      : t('settings.adaptiveTargetCard.yourTargetFitsYour')}
-                  </Text>
                 )}
+                {!(adaptive.offer && adaptive.suggestion !== null) &&
+                  !adaptive.holding && (
+                    <Text style={[s.sub, { marginTop: space.sm }]}>
+                      {adaptive.heldBack
+                        ? t('settings.adaptiveTargetCard.cutHeldBack')
+                        : t('settings.adaptiveTargetCard.yourTargetFitsYour')}
+                    </Text>
+                  )}
               </>
             )}
             <Pressable
@@ -284,3 +273,11 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
   }),
 );
+
+function driftKey(change: number) {
+  if (change === 0)
+    return 'settings.adaptiveTargetCard.lastDaysLoggedA' as const;
+  if (change < 0)
+    return 'settings.adaptiveTargetCard.lastDaysLoggedA2' as const;
+  return 'settings.adaptiveTargetCard.lastDaysLoggedA3' as const;
+}

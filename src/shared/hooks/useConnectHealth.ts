@@ -39,15 +39,18 @@ export function useConnectHealth() {
         sleep.available
       )
         await sleep.connect();
-      toast.show(
-        result === HealthAccess.Connected
-          ? workoutsAllowed
-            ? t('shared.useConnectHealth.isConnected', { healthApp })
-            : t('shared.useConnectHealth.isConnectedAllowTern', { healthApp })
-          : result === HealthAccess.Unavailable
-            ? t('shared.useConnectHealth.isntAvailableOnThis', { healthApp })
-            : t('shared.useConnectHealth.ternStillNeedsPermission'),
+      let message: string = t(
+        'shared.useConnectHealth.ternStillNeedsPermission',
       );
+      if (result === HealthAccess.Connected)
+        message = workoutsAllowed
+          ? t('shared.useConnectHealth.isConnected', { healthApp })
+          : t('shared.useConnectHealth.isConnectedAllowTern', { healthApp });
+      else if (result === HealthAccess.Unavailable)
+        message = t('shared.useConnectHealth.isntAvailableOnThis', {
+          healthApp,
+        });
+      toast.show(message);
     } catch (e) {
       console.warn(`Could not connect ${healthApp}`, e);
       toast.show(

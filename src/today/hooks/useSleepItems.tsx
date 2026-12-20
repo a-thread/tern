@@ -24,16 +24,23 @@ export function useSleepItems(): TodayItem[] {
   const times = night?.times;
   const where =
     night && night.source !== SleepSource.Manual ? healthAppName() : null;
-  const detail = times
-    ? night?.rating
-      ? `${sleepRatingWord(night.rating)} · ${bedToWake(times)}`
-      : where
-        ? t('today.doneList.fromHealth', {
-            times: bedToWake(times),
-            healthApp: where,
-          })
-        : bedToWake(times)
-    : undefined;
+  const detail = sleepDetail();
+  function sleepDetail() {
+    if (!times) return undefined;
+    if (night?.rating)
+      return `${sleepRatingWord(night.rating)} · ${bedToWake(times)}`;
+    if (!where) return bedToWake(times);
+    return t('today.doneList.fromHealth', {
+      times: bedToWake(times),
+      healthApp: where,
+    });
+  }
+  function todoTitle() {
+    if (waiting) return t('today.leftToDoList.lastNightsSleep');
+    return isToday
+      ? t('today.leftToDoList.logLastNight')
+      : t('today.leftToDoList.logThatNight');
+  }
 
   return [
     {
@@ -44,11 +51,7 @@ export function useSleepItems(): TodayItem[] {
       todo:
         sleep.enabled && editable && !night
           ? {
-              title: waiting
-                ? t('today.leftToDoList.lastNightsSleep')
-                : isToday
-                  ? t('today.leftToDoList.logLastNight')
-                  : t('today.leftToDoList.logThatNight'),
+              title: todoTitle(),
               sub: waiting
                 ? t('today.leftToDoList.waitingFor', {
                     healthApp: healthAppName(),

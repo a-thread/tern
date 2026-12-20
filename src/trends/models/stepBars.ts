@@ -54,17 +54,15 @@ export function bucketSteps(days: DayRecord[], range: TrendRange): StepBar[] {
     const month = monthName(chunk[0].day);
     const label = month !== lastMonth ? month[0] : '';
     lastMonth = month;
+    let state = DayState.None;
+    if (withData.length > 0)
+      state = value >= goal ? DayState.Goal : DayState.Partial;
     return {
       label,
       week: { from: chunk[0].day, to: chunk[chunk.length - 1].day },
       value,
       goal,
-      state:
-        withData.length === 0
-          ? DayState.None
-          : value >= goal
-            ? DayState.Goal
-            : DayState.Partial,
+      state,
     };
   });
 }

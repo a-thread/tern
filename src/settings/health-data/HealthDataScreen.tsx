@@ -14,7 +14,6 @@ import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { healthAccessPath, healthAppName } from '@shared/utils/healthApp';
-import { formatNumber } from '@shared/i18n/formatNumber';
 import {
   Group,
   GroupLabel,
@@ -25,7 +24,6 @@ import {
   Icon,
 } from '@shared/components/ui';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
-import { formatLoggedAt } from '../../domain/weight/models/weightEntry';
 import {
   useActivity,
   useLastSynced,
@@ -45,6 +43,13 @@ import {
   weekDayCount,
 } from './models/healthRows';
 import { HealthTypeRow } from './components/HealthTypeRow/HealthTypeRow';
+import {
+  sleepSub,
+  statusLine,
+  stepsSub,
+  unavailableNote,
+  workoutsSub,
+} from './models/healthCopy';
 import { useHealthDataActions } from './hooks/useHealthDataActions';
 import { t } from '@shared/i18n/i18n';
 
@@ -115,85 +120,70 @@ export default function HealthDataScreen() {
         }
       : { label: t('settings.healthData.allowAccess'), onPress: ask };
 
-  const statusLine = !activity.ready
-    ? ''
-    : app === HealthAppState.NotInstalled
-      ? t('settings.healthData.notInstalled', { healthApp })
-      : app === HealthAppState.NeedsUpdate
-        ? t('settings.healthData.needsUpdate', { healthApp })
-        : app !== HealthAppState.Ready
-          ? t('settings.healthData.notAvailableOnThis')
-          : action === HealthSummaryAction.Connect
-            ? t('settings.healthData.notConnected')
-            : !reading
-              ? t('settings.settingsSummary.notReadingAnything')
-              : lastSynced
-                ? t('settings.healthData.lastSynced', {
-                    loggedAt: formatLoggedAt(lastSynced.toISOString()),
-                  })
-                : t('settings.healthData.connected');
+  const status = statusLine({
+    ready: activity.ready,
+    app,
+    action,
+    reading,
+    lastSynced,
+    healthApp,
+  });
+  const note = unavailableNote({
+    ready: activity.ready,
+    app,
+    trackMovement: settings.trackMovement,
+    healthApp,
+  });
 
-  const summaryButton =
-    action === HealthSummaryAction.Connect
-      ? {
-          label: t('settings.healthData.connectButton'),
-          a11y: t('settings.healthData.connect', { healthApp }),
-          onPress: connectWaiting,
-        }
-      : action === HealthSummaryAction.Install ||
-          action === HealthSummaryAction.Update
-        ? {
-            label:
-              action === HealthSummaryAction.Install
-                ? t('settings.healthData.install')
-                : t('settings.healthData.update'),
-            a11y:
-              action === HealthSummaryAction.Install
-                ? t('settings.healthData.installApp', { healthApp })
-                : t('settings.healthData.updateApp', { healthApp }),
-            onPress: activity.openHealthStore,
-          }
-        : null;
+  let summaryButton: {
+    label: string;
+    a11y: string;
+    onPress: () => void;
+  } | null = null;
+  if (action === HealthSummaryAction.Connect) {
+    summaryButton = {
+      label: t('settings.healthData.connectButton'),
+      a11y: t('settings.healthData.connect', { healthApp }),
+      onPress: connectWaiting,
+    };
+  } else if (action === HealthSummaryAction.Install) {
+    summaryButton = {
+      label: t('settings.healthData.install'),
+      a11y: t('settings.healthData.installApp', { healthApp }),
+      onPress: activity.openHealthStore,
+    };
+  } else if (action === HealthSummaryAction.Update) {
+    summaryButton = {
+      label: t('settings.healthData.update'),
+      a11y: t('settings.healthData.updateApp', { healthApp }),
+      onPress: activity.openHealthStore,
+    };
+  }
 
-  const stepsSub =
-    stepsRow === HealthRowState.Off
-      ? t('settings.healthData.stepsOff')
-      : stepsRow === HealthRowState.NeedsPermission
-        ? t('settings.healthData.needsPermission')
-        : stepsAverage !== null
-          ? t('settings.healthData.stepsWeek', {
-              steps: formatNumber(stepsAverage),
-            })
-          : !noSteps
-            ? t('settings.healthData.stepsToday', {
-                steps: formatNumber(stepsToday),
-              })
-            : Platform.OS === 'ios'
-              ? t('settings.healthData.noStepsWeekIos', {
-                  healthAccessPath: healthAccessPath(),
-                })
-              : t('settings.healthData.noStepsWeek', { healthApp });
-
-  const workoutsSub = !settings.trackMovement
-    ? t('settings.healthData.workoutsNeedMovement')
-    : workoutsRow === HealthRowState.Off
-      ? t('settings.healthData.workoutsOff')
-      : workoutsRow === HealthRowState.NeedsPermission
-        ? t('settings.healthData.needsPermission')
-        : workoutCount > 0
-          ? t('settings.healthData.workoutsWeek', { count: workoutCount })
-          : t('settings.healthData.noWorkoutsWeek');
-
-  const sleepSub =
-    sleepRow === HealthRowState.Off
-      ? t('settings.healthData.sleepOff')
-      : sleepRow === HealthRowState.NeedsPermission
-        ? t('settings.healthData.needsPermission')
-        : sleep.readError
-          ? t('settings.healthData.sleepReadError', { error: sleep.readError })
-          : sleepCount > 0
-            ? t('settings.healthData.sleepWeek', { count: sleepCount })
-            : t('settings.healthData.noSleepWeek');
+  const stepsAction = () => {
+    if (stepsRow === HealthRowState.NeedsPermission)
+      return askOrOpen(refused.steps, allowSteps);
+    if (stepsRow === HealthRowState.Reading && noSteps && Platform.OS === 'ios')
+      return {
+        label: t('settings.healthData.openSettings'),
+        onPress: () => Linking.openSettings(),
+      };
+    return undefined;
+  };
+  const workoutsAction = () => {
+    if (!settings.trackMovement)
+      return {
+        label: t('settings.healthData.turnOnMovement'),
+        onPress: () => navigation.navigate('ActivitySettings'),
+      };
+    if (workoutsRow === HealthRowState.NeedsPermission)
+      return askOrOpen(refused.workouts, allowWorkouts);
+    return undefined;
+  };
+  const sleepAction = () =>
+    sleepRow === HealthRowState.NeedsPermission
+      ? askOrOpen(refused.sleep, allowSleep)
+      : undefined;
 
   return (
     <View
@@ -217,7 +207,7 @@ export default function HealthDataScreen() {
           </IconBadge>
           <View style={{ flex: 1 }}>
             <Text style={s.rowTitle}>{healthApp}</Text>
-            <Text style={s.rowSub}>{statusLine}</Text>
+            <Text style={s.rowSub}>{status}</Text>
           </View>
           {summaryButton ? (
             <Pressable
@@ -233,73 +223,58 @@ export default function HealthDataScreen() {
           ) : null}
         </View>
 
-        {!activity.ready ? null : app === HealthAppState.Ready ? (
+        {activity.ready && app === HealthAppState.Ready && (
           <>
             <GroupLabel>{t('settings.healthData.whatTernReads')}</GroupLabel>
             <Group>
               <HealthTypeRow
                 title={t('settings.healthData.steps')}
-                sub={stepsSub}
+                sub={stepsSub({
+                  row: stepsRow,
+                  average: stepsAverage,
+                  today: stepsToday,
+                  noSteps,
+                  healthApp,
+                })}
                 on={hd.readSteps}
                 onToggle={(v) => {
                   patchHealthData({ readSteps: v });
                   if (v && activity.status === HealthAccess.NeedsPermission)
                     switchStepsOn();
                 }}
-                action={
-                  stepsRow === HealthRowState.NeedsPermission
-                    ? {
-                        ...askOrOpen(refused.steps, allowSteps),
-                      }
-                    : stepsRow === HealthRowState.Reading &&
-                        noSteps &&
-                        Platform.OS === 'ios'
-                      ? {
-                          label: t('settings.healthData.openSettings'),
-                          onPress: () => Linking.openSettings(),
-                        }
-                      : undefined
-                }
+                action={stepsAction()}
               />
               {workoutsShown ? (
                 <HealthTypeRow
                   title={t('settings.healthData.workouts')}
-                  sub={workoutsSub}
+                  sub={workoutsSub({
+                    trackMovement: settings.trackMovement,
+                    row: workoutsRow,
+                    count: workoutCount,
+                  })}
                   on={settings.trackMovement ? hd.readWorkouts : undefined}
                   onToggle={(v) => {
                     patchHealthData({ readWorkouts: v });
                     // connect() checks access afresh, so a permission removed elsewhere is asked for again.
                     if (v) switchWorkoutsOn();
                   }}
-                  action={
-                    !settings.trackMovement
-                      ? {
-                          label: t('settings.healthData.turnOnMovement'),
-                          onPress: () =>
-                            navigation.navigate('ActivitySettings'),
-                        }
-                      : workoutsRow === HealthRowState.NeedsPermission
-                        ? {
-                            ...askOrOpen(refused.workouts, allowWorkouts),
-                          }
-                        : undefined
-                  }
+                  action={workoutsAction()}
                 />
               ) : null}
               {sleep.available ? (
                 <HealthTypeRow
                   title={t('settings.healthData.sleep')}
-                  sub={sleepSub}
+                  sub={sleepSub({
+                    row: sleepRow,
+                    readError: sleep.readError,
+                    count: sleepCount,
+                  })}
                   on={hd.readSleep}
                   onToggle={(v) => {
                     patchHealthData({ readSleep: v });
                     if (v) switchSleepOn();
                   }}
-                  action={
-                    sleepRow === HealthRowState.NeedsPermission
-                      ? { ...askOrOpen(refused.sleep, allowSleep) }
-                      : undefined
-                  }
+                  action={sleepAction()}
                 />
               ) : null}
             </Group>
@@ -313,21 +288,9 @@ export default function HealthDataScreen() {
               </Group>
             ) : null}
           </>
-        ) : app === HealthAppState.NotInstalled ? (
-          <FootNote>
-            {t('settings.healthData.installNote', { healthApp })}
-          </FootNote>
-        ) : app === HealthAppState.NeedsUpdate ? (
-          <FootNote>
-            {t('settings.healthData.updateNote', { healthApp })}
-          </FootNote>
-        ) : (
-          <FootNote>
-            {settings.trackMovement
-              ? t('settings.healthData.withoutStepsMovementYou')
-              : t('settings.healthData.noStepsTurnOn')}
-          </FootNote>
         )}
+
+        {note !== null && <FootNote>{note}</FootNote>}
 
         {reading ? (
           <FootNote>

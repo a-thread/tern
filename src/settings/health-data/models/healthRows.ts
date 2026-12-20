@@ -9,12 +9,12 @@ export enum HealthRowState {
   Reading = 'reading',
 }
 
-export const healthRowState = (on: boolean, access: HealthAccess) =>
-  !on
-    ? HealthRowState.Off
-    : access === HealthAccess.Connected
-      ? HealthRowState.Reading
-      : HealthRowState.NeedsPermission;
+export function healthRowState(on: boolean, access: HealthAccess) {
+  if (!on) return HealthRowState.Off;
+  return access === HealthAccess.Connected
+    ? HealthRowState.Reading
+    : HealthRowState.NeedsPermission;
+}
 
 /** What the summary card offers: one action at most. Connect is for first-time setup only. */
 export enum HealthSummaryAction {

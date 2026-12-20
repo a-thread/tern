@@ -36,7 +36,7 @@ export function StepsTrendCard({ range }: { range: TrendRange }) {
           changePct === null
             ? null
             : {
-                text: `${changePct > 0 ? '+' : changePct < 0 ? '−' : ''}${Math.abs(changePct)}%`,
+                text: `${changeSign(changePct)}${Math.abs(changePct)}%`,
                 bg: colors.glacierTint,
                 color: colors.glacierDeep,
               }
@@ -55,4 +55,9 @@ export function StepsTrendCard({ range }: { range: TrendRange }) {
       )}
     </TrendCard>
   );
+}
+
+function changeSign(pct: number) {
+  if (pct > 0) return '+';
+  return pct < 0 ? '−' : '';
 }

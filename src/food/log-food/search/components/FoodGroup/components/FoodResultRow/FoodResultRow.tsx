@@ -40,20 +40,21 @@ export function FoodResultRow({
   const { colors, tierColors } = useTheme();
   const s = useStyles();
   const { showTiers, showTierNumber } = useFoodDisplay();
+  function tierIcon() {
+    if (!showTiers) return undefined;
+    // No suggestion yet: an empty slot keeps names lined up; the type is chosen when logging.
+    if (result.tier === null) return <View style={s.tierSlot} />;
+    return (
+      <TierDot
+        tier={result.tier}
+        color={tierColors[result.tier]}
+        showNumber={showTierNumber}
+      />
+    );
+  }
   return (
     <Row
-      icon={
-        !showTiers ? undefined : result.tier === null ? (
-          // No suggestion yet: an empty slot keeps names lined up; the type is chosen when logging.
-          <View style={s.tierSlot} />
-        ) : (
-          <TierDot
-            tier={result.tier}
-            color={tierColors[result.tier]}
-            showNumber={showTierNumber}
-          />
-        )
-      }
+      icon={tierIcon()}
       title={result.name}
       sub={resultSubline(result, from) || undefined}
       onPress={onPress}

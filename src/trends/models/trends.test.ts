@@ -187,6 +187,10 @@ const dayRecords = (
   Array.from({ length: count }, (_, i) => {
     const d = new Date(2026, 8, 20 - (count - 1 - i));
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const stateFor = (n: number) => {
+      if (n >= 5000) return DayState.Goal;
+      return n > 0 ? DayState.Partial : DayState.None;
+    };
     return {
       day: key,
       steps: steps(i),
@@ -194,12 +198,7 @@ const dayRecords = (
       minutes: 0,
       movedToGoal: false,
       reachedGoal: steps(i) >= 5000,
-      state:
-        steps(i) >= 5000
-          ? DayState.Goal
-          : steps(i) > 0
-            ? DayState.Partial
-            : DayState.None,
+      state: stateFor(steps(i)),
       chosenRest: false,
       chosenUnwell: false,
       eased: false,

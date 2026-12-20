@@ -28,14 +28,10 @@ export function formatLoggedAt(iso: string, now: Date = new Date()): string {
     new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
   const daysAgo = Math.round((startOfDay(now) - startOfDay(d)) / 86_400_000);
   const key = dayKey(d);
-  const day =
-    daysAgo === 0
-      ? t('date.today')
-      : daysAgo === 1
-        ? t('date.yesterday')
-        : daysAgo > 1 && daysAgo < 7
-          ? weekdayShort(key)
-          : formatShortDate(key);
+  let day = formatShortDate(key);
+  if (daysAgo === 0) day = t('date.today');
+  else if (daysAgo === 1) day = t('date.yesterday');
+  else if (daysAgo > 1 && daysAgo < 7) day = weekdayShort(key);
   return t('date.dayAndTime', { day, time });
 }
 

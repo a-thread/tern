@@ -10,6 +10,9 @@ import { formatNumber } from '@shared/i18n/formatNumber';
 export function CalorieTargetsRow({ onPress }: { onPress: () => void }) {
   const { colors } = useTheme();
   const { settings } = useSettings();
+  let value: string = t('settings.calorieTargetsRow.off');
+  if (settings.trackCalories) value = formatNumber(settings.calorieTarget);
+  else if (settings.trackMacros) value = t('settings.calorieTargetsRow.macros');
   return (
     <Row
       icon={
@@ -18,13 +21,7 @@ export function CalorieTargetsRow({ onPress }: { onPress: () => void }) {
         </IconBadge>
       }
       title={t('settings.calorieTargetsRow.calorieMacroTargets')}
-      value={
-        settings.trackCalories
-          ? formatNumber(settings.calorieTarget)
-          : settings.trackMacros
-            ? t('settings.calorieTargetsRow.macros')
-            : t('settings.calorieTargetsRow.off')
-      }
+      value={value}
       chevron
       onPress={onPress}
     />

@@ -99,15 +99,15 @@ export function useHealthDataActions(
     ]);
     // Only switched-on types count: a Steps switch left off can't make it say "not connected".
     const stepsOn = stepsRow !== HealthRowState.Off;
-    toast.show(
-      (stepsOn && steps === 'failed') || !workoutsRead || !sleepRead
-        ? t('settings.healthData.couldntSync')
-        : (stepsOn && steps !== HealthAccess.Connected) ||
-            workoutsRow === HealthRowState.NeedsPermission ||
-            sleepRow === HealthRowState.NeedsPermission
-          ? t('settings.healthData.notConnectedYet')
-          : t('settings.healthData.synced'),
-    );
+    const failed =
+      (stepsOn && steps === 'failed') || !workoutsRead || !sleepRead;
+    const waiting =
+      (stepsOn && steps !== HealthAccess.Connected) ||
+      workoutsRow === HealthRowState.NeedsPermission ||
+      sleepRow === HealthRowState.NeedsPermission;
+    if (failed) toast.show(t('settings.healthData.couldntSync'));
+    else if (waiting) toast.show(t('settings.healthData.notConnectedYet'));
+    else toast.show(t('settings.healthData.synced'));
   }, t('settings.healthData.couldntSync'));
 
   const stepsRefused = () => {

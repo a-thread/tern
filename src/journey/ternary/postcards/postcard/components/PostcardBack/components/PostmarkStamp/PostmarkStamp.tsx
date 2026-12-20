@@ -48,7 +48,7 @@ export function PostmarkStamp({ place }: { place: string }) {
           textAnchor='middle'
           fontFamily={font.bold}
           // A line made longer to fit a long name is set small enough for the ring.
-          fontSize={line.length > 11 ? 5.2 : line.length > 8 ? 6.5 : 7.5}
+          fontSize={lineSize(line)}
           letterSpacing={line.length > 11 ? 0 : 0.6}
           fill={postcardColors.postmark}
         >
@@ -66,4 +66,9 @@ export function PostmarkStamp({ place }: { place: string }) {
       ))}
     </Svg>
   );
+}
+
+function lineSize(line: string) {
+  if (line.length > 11) return 5.2;
+  return line.length > 8 ? 6.5 : 7.5;
 }

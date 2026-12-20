@@ -80,11 +80,13 @@ export function TipOverlay({
   };
   // Below what it points at when there's room, else above; with nothing to point at, a
   // little above the middle.
-  const cardPlace = !rect
-    ? { top: '38%' as const }
-    : height === 0 || rect.y + rect.height + CARD_ROOM < height
-      ? { top: rect.y + rect.height + GAP }
-      : { bottom: height - rect.y + GAP };
+  function placeCard() {
+    if (!rect) return { top: '38%' as const };
+    if (height === 0 || rect.y + rect.height + CARD_ROOM < height)
+      return { top: rect.y + rect.height + GAP };
+    return { bottom: height - rect.y + GAP };
+  }
+  const cardPlace = placeCard();
 
   return (
     // A transparent modal, so the dimming covers the whole window, tab bar and all, and

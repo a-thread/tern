@@ -419,23 +419,27 @@ export function JourneyMap({
                 {stops.map((stop, i) => {
                   const p = pointAt(shape, stopIndex(i));
                   const reached = i < next || next < 0;
-                  return i === next ? (
-                    <Circle
-                      key={stop.id}
-                      cx={p.x}
-                      cy={p.y}
-                      r={4 / k}
-                      fill={colors.sun}
-                    />
-                  ) : reached ? (
-                    <Circle
-                      key={stop.id}
-                      cx={p.x}
-                      cy={p.y}
-                      r={2.6 / k}
-                      fill={trail}
-                    />
-                  ) : (
+                  if (i === next)
+                    return (
+                      <Circle
+                        key={stop.id}
+                        cx={p.x}
+                        cy={p.y}
+                        r={4 / k}
+                        fill={colors.sun}
+                      />
+                    );
+                  if (reached)
+                    return (
+                      <Circle
+                        key={stop.id}
+                        cx={p.x}
+                        cy={p.y}
+                        r={2.6 / k}
+                        fill={trail}
+                      />
+                    );
+                  return (
                     <Circle
                       key={stop.id}
                       cx={p.x}

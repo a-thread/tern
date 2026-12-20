@@ -180,21 +180,20 @@ export default function LogFoodScreen({ navigation, route }: Props) {
           />
         ) : null}
 
-        {filter === 'Recent' ? (
-          recent.length ? (
-            <FoodGroup
-              label={t('food.logFood.loggedRecently')}
-              foods={recent}
-              onPick={pickFood}
-            />
-          ) : (
-            <ListNote>
-              {trimmed
-                ? t('food.logFood.nothingRecentMatches', { trimmed })
-                : t('food.logFood.nothingLoggedInThe')}
-            </ListNote>
-          )
-        ) : null}
+        {filter === 'Recent' && recent.length > 0 && (
+          <FoodGroup
+            label={t('food.logFood.loggedRecently')}
+            foods={recent}
+            onPick={pickFood}
+          />
+        )}
+        {filter === 'Recent' && recent.length === 0 && (
+          <ListNote>
+            {trimmed
+              ? t('food.logFood.nothingRecentMatches', { trimmed })
+              : t('food.logFood.nothingLoggedInThe')}
+          </ListNote>
+        )}
 
         <Pressable
           accessibilityRole='button'

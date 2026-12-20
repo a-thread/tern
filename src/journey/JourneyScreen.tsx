@@ -109,6 +109,12 @@ export default function JourneyScreen() {
     ? events.reduce((a, e) => (e.day < a ? e.day : a), events[0].day)
     : null;
 
+  let eyebrow: string = t('journey.journey.yourRoute');
+  if (migration.lap > 1)
+    eyebrow = t('journey.journey.migration', { lap: migration.lap });
+  else if (firstDay)
+    eyebrow = t('journey.journey.since', { monthName: monthName(firstDay) });
+
   return (
     <View
       ref={rootRef}
@@ -121,13 +127,7 @@ export default function JourneyScreen() {
         style={[s.hero, wide && s.column, { paddingTop: insets.top + 8 }]}
       >
         <TabHeader
-          eyebrow={
-            migration.lap > 1
-              ? t('journey.journey.migration', { lap: migration.lap })
-              : firstDay
-                ? t('journey.journey.since', { monthName: monthName(firstDay) })
-                : t('journey.journey.yourRoute')
-          }
+          eyebrow={eyebrow}
           title={t('journey.journey.journey')}
           tone={TabHeaderTone.OnDark}
           style={s.heroHeader}

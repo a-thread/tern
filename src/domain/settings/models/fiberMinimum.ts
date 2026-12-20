@@ -21,15 +21,15 @@ export enum FiberMinimumSource {
   ByHand = 'byHand',
 }
 
-export const fiberMinimumSource = (s: {
+export function fiberMinimumSource(s: {
   fiberMinimum: number | null;
   trackCalories: boolean;
-}) =>
-  s.fiberMinimum !== null
-    ? FiberMinimumSource.ByHand
-    : s.trackCalories
-      ? FiberMinimumSource.CalorieTarget
-      : FiberMinimumSource.Guideline;
+}) {
+  if (s.fiberMinimum !== null) return FiberMinimumSource.ByHand;
+  return s.trackCalories
+    ? FiberMinimumSource.CalorieTarget
+    : FiberMinimumSource.Guideline;
+}
 
 /** The minimum in use: one set by hand, or else one from the calorie target. */
 export const fiberMinimumFor = (s: {

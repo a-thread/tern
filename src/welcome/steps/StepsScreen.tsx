@@ -25,20 +25,48 @@ export default function StepsScreen() {
   const healthApp = healthAppName();
   const connected = status === HealthAccess.Connected;
   // Health Connect can be missing or too old on Android; the store fixes either.
-  const store =
-    app === HealthAppState.NotInstalled
-      ? {
-          sub: t('welcome.steps.installFirst'),
-          label: t('welcome.steps.install2'),
-          a11y: t('welcome.steps.install', { healthApp }),
-        }
-      : app === HealthAppState.NeedsUpdate
-        ? {
-            sub: t('welcome.steps.updateFirst'),
-            label: t('welcome.steps.update2'),
-            a11y: t('welcome.steps.update', { healthApp }),
-          }
-        : null;
+  function storeCopy() {
+    if (app === HealthAppState.NotInstalled)
+      return {
+        sub: t('welcome.steps.installFirst'),
+        label: t('welcome.steps.install2'),
+        a11y: t('welcome.steps.install', { healthApp }),
+      };
+    if (app === HealthAppState.NeedsUpdate)
+      return {
+        sub: t('welcome.steps.updateFirst'),
+        label: t('welcome.steps.update2'),
+        a11y: t('welcome.steps.update', { healthApp }),
+      };
+    return null;
+  }
+  const store = storeCopy();
+
+  function rightAction() {
+    if (connected) return null;
+    if (store)
+      return (
+        <Pressable
+          onPress={openHealthStore}
+          hitSlop={8}
+          accessibilityRole='button'
+          accessibilityLabel={store.a11y}
+        >
+          <Text style={s.connect}>{store.label}</Text>
+        </Pressable>
+      );
+    return (
+      <Pressable
+        onPress={requestAccess}
+        disabled={busy}
+        hitSlop={8}
+        accessibilityRole='button'
+        accessibilityLabel={t('welcome.steps.connect', { healthApp })}
+      >
+        <Text style={s.connect}>{t('welcome.steps.connect2')}</Text>
+      </Pressable>
+    );
+  }
 
   return (
     <WizardStep
@@ -63,28 +91,7 @@ export default function StepsScreen() {
               <Icon name='heart-pulse' size={16} color={colors.glacierDeep} />
             </IconBadge>
           }
-          right={
-            connected ? null : store ? (
-              <Pressable
-                onPress={openHealthStore}
-                hitSlop={8}
-                accessibilityRole='button'
-                accessibilityLabel={store.a11y}
-              >
-                <Text style={s.connect}>{store.label}</Text>
-              </Pressable>
-            ) : (
-              <Pressable
-                onPress={requestAccess}
-                disabled={busy}
-                hitSlop={8}
-                accessibilityRole='button'
-                accessibilityLabel={t('welcome.steps.connect', { healthApp })}
-              >
-                <Text style={s.connect}>{t('welcome.steps.connect2')}</Text>
-              </Pressable>
-            )
-          }
+          right={rightAction()}
         />
       </Group>
 

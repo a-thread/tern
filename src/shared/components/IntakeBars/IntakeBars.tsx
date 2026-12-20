@@ -127,7 +127,7 @@ export function IntakeBars() {
                 );
               }}
             >
-              {p === IntakePage.Calories ? (
+              {p === IntakePage.Calories && (
                 <View>
                   <View style={s.titleRow}>
                     <Text style={s.title}>
@@ -173,15 +173,10 @@ export function IntakeBars() {
                       {formatNumber(zone.min)} – {formatNumber(zone.max)}
                     </Text>
                   </View>
-                  <Text style={s.status}>
-                    {status.kind === 'in'
-                      ? t('shared.intakeBars.withinYourZone')
-                      : status.kind === 'below'
-                        ? t('shared.intakeBars.belowYourZoneSo')
-                        : t('shared.intakeBars.aboveYourZone')}
-                  </Text>
+                  <Text style={s.status}>{zoneText(status.kind)}</Text>
                 </View>
-              ) : p === IntakePage.Processing ? (
+              )}
+              {p === IntakePage.Processing && (
                 <View>
                   <View style={s.titleRow}>
                     <Text style={s.title}>
@@ -213,7 +208,8 @@ export function IntakeBars() {
                     </View>
                   ))}
                 </View>
-              ) : (
+              )}
+              {p === IntakePage.Macros && (
                 <View>
                   <View style={s.titleRow}>
                     <Text style={s.title}>{t('shared.intakeBars.macros')}</Text>
@@ -350,3 +346,9 @@ const useStyles = themedStyles(({ colors, typography }) =>
     dotOn: { backgroundColor: colors.ink },
   }),
 );
+
+function zoneText(kind: 'in' | 'below' | 'above') {
+  if (kind === 'in') return t('shared.intakeBars.withinYourZone');
+  if (kind === 'below') return t('shared.intakeBars.belowYourZoneSo');
+  return t('shared.intakeBars.aboveYourZone');
+}

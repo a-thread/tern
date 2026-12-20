@@ -68,13 +68,15 @@ export function StepsHero({
   const progress = Math.max(stepsProgress, movedProgress);
   const remaining = Math.max(stepGoal - steps, 0);
   const movedOnDay = entriesOn(movement.entries, day);
-  const title = isToday
-    ? settings.firstName
-      ? `${greeting}, ${settings.firstName}`
-      : greeting
-    : day === addDays(today, -1)
-      ? t('today.stepsHero.yesterday')
-      : formatLongDate(day);
+  const title = heroTitle();
+  function heroTitle() {
+    if (isToday)
+      return settings.firstName
+        ? `${greeting}, ${settings.firstName}`
+        : greeting;
+    if (day === addDays(today, -1)) return t('today.stepsHero.yesterday');
+    return formatLongDate(day);
+  }
   const reached = stepsReadable && stepsProgress >= 1;
   const noSteps = stepsReadable
     ? null
@@ -85,6 +87,52 @@ export function StepsHero({
         movementGoal,
       });
   const movedToGoal = !reached && movedProgress >= 1;
+
+  function subLine() {
+    if (movedToGoal)
+      return (
+        <Text style={s.stepSub}>
+          {t('today.stepsHero.goalReached', {
+            movementSummary: movementSummary(movedOnDay),
+          })}
+        </Text>
+      );
+    if (!isToday && record?.state === DayState.Rest)
+      return <Text style={s.stepSub}>{t('today.stepsHero.restDay')}</Text>;
+    if (!isToday && record?.state === DayState.Unwell)
+      return <Text style={s.stepSub}>{t('today.stepsHero.unwellDay')}</Text>;
+    if (!stepsReadable) {
+      if (!noSteps) return null;
+      if (!noSteps.opensHealthData)
+        return <Text style={s.stepSub}>{noSteps.text}</Text>;
+      return (
+        <Pressable
+          onPress={() =>
+            navigation.navigate('Settings', { screen: 'HealthData' })
+          }
+          hitSlop={8}
+          accessibilityRole='button'
+        >
+          <Text style={s.stepSub}>{noSteps.text}</Text>
+        </Pressable>
+      );
+    }
+    if (reached)
+      return (
+        <Text style={s.stepSub}>
+          {t('today.stepsHero.goalReachedSteps', {
+            stepGoal: formatNumber(stepGoal),
+          })}
+        </Text>
+      );
+    return (
+      <Text style={s.stepSub}>
+        {isToday
+          ? t('today.stepsHero.toGo', { remaining: formatNumber(remaining) })
+          : t('today.stepsHero.ofSteps', { stepGoal: formatNumber(stepGoal) })}
+      </Text>
+    );
+  }
 
   return (
     <View ref={heroRef} collapsable={false}>
@@ -136,45 +184,7 @@ export function StepsHero({
         <FlightPath progress={progress} replayKey={replayKey} />
 
         <CountUp target={steps} replayKey={replayKey} style={s.stepBig} />
-        {movedToGoal ? (
-          <Text style={s.stepSub}>
-            {t('today.stepsHero.goalReached', {
-              movementSummary: movementSummary(movedOnDay),
-            })}
-          </Text>
-        ) : !isToday && record?.state === DayState.Rest ? (
-          <Text style={s.stepSub}>{t('today.stepsHero.restDay')}</Text>
-        ) : !isToday && record?.state === DayState.Unwell ? (
-          <Text style={s.stepSub}>{t('today.stepsHero.unwellDay')}</Text>
-        ) : !stepsReadable ? (
-          noSteps?.opensHealthData ? (
-            <Pressable
-              onPress={() =>
-                navigation.navigate('Settings', { screen: 'HealthData' })
-              }
-              hitSlop={8}
-              accessibilityRole='button'
-            >
-              <Text style={s.stepSub}>{noSteps.text}</Text>
-            </Pressable>
-          ) : noSteps ? (
-            <Text style={s.stepSub}>{noSteps.text}</Text>
-          ) : null
-        ) : (
-          <Text style={s.stepSub}>
-            {reached
-              ? t('today.stepsHero.goalReachedSteps', {
-                  stepGoal: formatNumber(stepGoal),
-                })
-              : isToday
-                ? t('today.stepsHero.toGo', {
-                    remaining: formatNumber(remaining),
-                  })
-                : t('today.stepsHero.ofSteps', {
-                    stepGoal: formatNumber(stepGoal),
-                  })}
-          </Text>
-        )}
+        {subLine()}
         {isToday && stepsReadable && easeEndsOn ? (
           <Text style={s.stepSub}>
             {t('today.stepsHero.easingGoal', {

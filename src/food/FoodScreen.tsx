@@ -139,15 +139,20 @@ export default function FoodScreen() {
 
         {planning ? <FootNote>{t('food.food.planningNote')}</FootNote> : null}
 
-        {!dayLoaded ? (
+        {!dayLoaded && (
           // Another day's food never shows under this day's date while it loads.
           <ActivityIndicator
             color={colors.ink3}
             style={{ marginTop: space.xl }}
           />
-        ) : !writable && !foodLog.length && !skippedMeals.length ? (
+        )}
+
+        {dayLoaded && !writable && !foodLog.length && !skippedMeals.length && (
           <FootNote>{t('food.food.nothingLoggedThisDay')}</FootNote>
-        ) : (
+        )}
+
+        {dayLoaded &&
+          (writable || foodLog.length > 0 || skippedMeals.length > 0) &&
           Meals.OPTIONS.map(({ key, label }) => {
             const items = foodLog.filter((f) => f.meal === key);
             // Before yesterday a plan that wasn't eaten is just left out.
@@ -158,6 +163,38 @@ export default function FoodScreen() {
             const core = Meals.CORE.includes(key);
             const skipped = skippedMeals.includes(key);
             const name = label.toLowerCase();
+            const saveOrSkip = [];
+            if (writable && (planning ? planned : items).length) {
+              saveOrSkip.push(
+                <QuietRow
+                  key='save'
+                  icon='bookmark-outline'
+                  text={t('food.food.saveAsMeal')}
+                  onPress={() => navigation.navigate('SaveMeal', { meal: key })}
+                />,
+              );
+            } else if (
+              // A meal with a plan in it isn't one to mark as "nothing".
+              writable &&
+              core &&
+              !skipped &&
+              !planning &&
+              !planned.length
+            ) {
+              saveOrSkip.push(
+                // The first open meal's is where the "counts as logged" tip points.
+                <View
+                  key='skip'
+                  ref={key === tips.skipMeal ? tips.skipMealRef : undefined}
+                  collapsable={false}
+                >
+                  <SkipMealRow
+                    text={t('food.food.no', { name, when })}
+                    onPress={() => setMealSkipped(key, true)}
+                  />
+                </View>,
+              );
+            }
             // A meal with food in it can be checked in on (a past day shows only one that was).
             const showCheckIn =
               mealCheckIns.enabled &&
@@ -274,39 +311,7 @@ export default function FoodScreen() {
                           />,
                         ]
                       : []),
-                    ...(!writable
-                      ? []
-                      : (planning ? planned : items).length
-                        ? [
-                            <QuietRow
-                              key='save'
-                              icon='bookmark-outline'
-                              text={t('food.food.saveAsMeal')}
-                              onPress={() =>
-                                navigation.navigate('SaveMeal', { meal: key })
-                              }
-                            />,
-                          ]
-                        : // A meal with a plan in it isn't one to mark as "nothing".
-                          core && !skipped && !planning && !planned.length
-                          ? [
-                              // The first open meal's is where the "counts as logged" tip points.
-                              <View
-                                key='skip'
-                                ref={
-                                  key === tips.skipMeal
-                                    ? tips.skipMealRef
-                                    : undefined
-                                }
-                                collapsable={false}
-                              >
-                                <SkipMealRow
-                                  text={t('food.food.no', { name, when })}
-                                  onPress={() => setMealSkipped(key, true)}
-                                />
-                              </View>,
-                            ]
-                          : []),
+                    ...saveOrSkip,
                     ...(items.length || planned.length
                       ? [
                           <QuietRow
@@ -323,8 +328,7 @@ export default function FoodScreen() {
                 </Group>
               </View>
             );
-          })
-        )}
+          })}
 
         {dayLoaded && (foodLog.length || (writable && plannedLog.length)) ? (
           <Group style={{ marginTop: space.lg }}>

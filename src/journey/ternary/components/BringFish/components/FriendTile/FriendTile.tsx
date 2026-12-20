@@ -103,12 +103,11 @@ export function FriendTile({
   );
 }
 
-const broughtHint = (n: number) =>
-  !n
-    ? undefined
-    : n === 1
-      ? t('journey.friendTile.youBroughtThemA')
-      : t('journey.friendTile.youBroughtThemFish', { n });
+function broughtHint(n: number) {
+  if (!n) return undefined;
+  if (n === 1) return t('journey.friendTile.youBroughtThemA');
+  return t('journey.friendTile.youBroughtThemFish', { n });
+}
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({

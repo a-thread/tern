@@ -45,6 +45,93 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
 
   const granted = permission?.granted === true;
 
+  function scanBody() {
+    if (!permission)
+      return (
+        <LoadingBird
+          size={44}
+          color='#C9D4D9'
+          style={{ alignSelf: 'center', marginTop: 22 }}
+        />
+      );
+    if (!granted)
+      return (
+        <View style={s.card}>
+          <Text style={s.cardTitle}>
+            {t('food.barcodeScan.cameraAccessNeeded')}
+          </Text>
+          <Text style={s.cardBody}>
+            {t('food.barcodeScan.ternOnlyUsesThe')}
+          </Text>
+          <Pressable
+            accessibilityRole='button'
+            onPress={() =>
+              permission.canAskAgain
+                ? requestPermission()
+                : Linking.openSettings()
+            }
+            hitSlop={8}
+          >
+            <Text style={s.action}>
+              {permission.canAskAgain
+                ? t('food.barcodeScan.allowCamera')
+                : t('food.barcodeScan.openSettings')}
+            </Text>
+          </Pressable>
+        </View>
+      );
+    if (phase.kind === ScanPhaseKind.Miss)
+      return (
+        <View style={s.card}>
+          <Text style={s.cardTitle}>
+            {phase.name
+              ? t('food.barcodeScan.hasNoNutritionInfo', { name: phase.name })
+              : t('food.barcodeScan.weCouldntFindThat')}
+          </Text>
+          <Text style={s.cardBody}>
+            {t('food.barcodeScan.notEveryProductIs')}
+          </Text>
+          <View style={s.cardActions}>
+            <Pressable
+              accessibilityRole='button'
+              onPress={() =>
+                addByHand({ barcode: phase.barcode, name: phase.name })
+              }
+              hitSlop={8}
+            >
+              <Text style={s.action}>
+                {t('food.barcodeScan.addItYourself')}
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole='button'
+              onPress={scanAgain}
+              hitSlop={8}
+            >
+              <Text style={s.altAction}>{t('food.barcodeScan.scanAgain')}</Text>
+            </Pressable>
+          </View>
+        </View>
+      );
+    if (phase.kind === ScanPhaseKind.Error)
+      return (
+        <View style={s.card}>
+          <Text style={s.cardTitle}>
+            {t('food.barcodeScan.couldntReachOpenFood')}
+          </Text>
+          <Text style={s.cardBody}>
+            {t('food.barcodeScan.checkYourConnectionAnd')}
+          </Text>
+          <Pressable accessibilityRole='button' onPress={scanAgain} hitSlop={8}>
+            <Text style={s.action}>{t('food.barcodeScan.tryAgain')}</Text>
+          </Pressable>
+        </View>
+      );
+    return (
+      <Text style={s.hint}>{t('food.barcodeScan.pointAtTheBarcode')}</Text>
+    );
+  }
+
   return (
     <View style={[s.wrap, { paddingTop: insets.top }]}>
       <View style={s.nav}>
@@ -96,88 +183,7 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
 
         {addedMessage ? <AddedBanner message={addedMessage} dark /> : null}
 
-        {!permission ? (
-          <LoadingBird
-            size={44}
-            color='#C9D4D9'
-            style={{ alignSelf: 'center', marginTop: 22 }}
-          />
-        ) : !granted ? (
-          <View style={s.card}>
-            <Text style={s.cardTitle}>
-              {t('food.barcodeScan.cameraAccessNeeded')}
-            </Text>
-            <Text style={s.cardBody}>
-              {t('food.barcodeScan.ternOnlyUsesThe')}
-            </Text>
-            <Pressable
-              accessibilityRole='button'
-              onPress={() =>
-                permission.canAskAgain
-                  ? requestPermission()
-                  : Linking.openSettings()
-              }
-              hitSlop={8}
-            >
-              <Text style={s.action}>
-                {permission.canAskAgain
-                  ? t('food.barcodeScan.allowCamera')
-                  : t('food.barcodeScan.openSettings')}
-              </Text>
-            </Pressable>
-          </View>
-        ) : phase.kind === ScanPhaseKind.Miss ? (
-          <View style={s.card}>
-            <Text style={s.cardTitle}>
-              {phase.name
-                ? t('food.barcodeScan.hasNoNutritionInfo', { name: phase.name })
-                : t('food.barcodeScan.weCouldntFindThat')}
-            </Text>
-            <Text style={s.cardBody}>
-              {t('food.barcodeScan.notEveryProductIs')}
-            </Text>
-            <View style={s.cardActions}>
-              <Pressable
-                accessibilityRole='button'
-                onPress={() =>
-                  addByHand({ barcode: phase.barcode, name: phase.name })
-                }
-                hitSlop={8}
-              >
-                <Text style={s.action}>
-                  {t('food.barcodeScan.addItYourself')}
-                </Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole='button'
-                onPress={scanAgain}
-                hitSlop={8}
-              >
-                <Text style={s.altAction}>
-                  {t('food.barcodeScan.scanAgain')}
-                </Text>
-              </Pressable>
-            </View>
-          </View>
-        ) : phase.kind === ScanPhaseKind.Error ? (
-          <View style={s.card}>
-            <Text style={s.cardTitle}>
-              {t('food.barcodeScan.couldntReachOpenFood')}
-            </Text>
-            <Text style={s.cardBody}>
-              {t('food.barcodeScan.checkYourConnectionAnd')}
-            </Text>
-            <Pressable
-              accessibilityRole='button'
-              onPress={scanAgain}
-              hitSlop={8}
-            >
-              <Text style={s.action}>{t('food.barcodeScan.tryAgain')}</Text>
-            </Pressable>
-          </View>
-        ) : (
-          <Text style={s.hint}>{t('food.barcodeScan.pointAtTheBarcode')}</Text>
-        )}
+        {scanBody()}
 
         {typing ? (
           <View style={s.typeRow}>

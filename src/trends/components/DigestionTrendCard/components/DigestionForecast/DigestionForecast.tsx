@@ -108,9 +108,8 @@ export function DigestionForecast({
                 selected !== null && selected !== i ? s.dimmed : null,
               ]}
             >
-              {rating === null ? (
-                <View style={s.empty} />
-              ) : week ? (
+              {rating === null && <View style={s.empty} />}
+              {rating !== null && week && (
                 <View
                   style={[
                     s.weather,
@@ -127,7 +126,8 @@ export function DigestionForecast({
                     color={colors.glacierDeep}
                   />
                 </View>
-              ) : (
+              )}
+              {rating !== null && !week && (
                 <View
                   style={[
                     s.bar,

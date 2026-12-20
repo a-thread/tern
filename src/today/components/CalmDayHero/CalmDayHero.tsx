@@ -38,16 +38,25 @@ export function CalmDayHero({
   const isUnwell = calm.kind === CalmKind.Unwell;
   // A day outside this week has no record here; it reads as taken, as before.
   const past = pastRestCopy(calm.record?.chosenRest ?? true);
-  const note = isToday
-    ? restReminderNote(
+  const note = heroNote();
+  function heroNote() {
+    if (isToday)
+      return restReminderNote(
         remindersOn(settings.reminders, {
           ...settings,
           readSteps: stepsReadable,
         }),
-      )
-    : isUnwell
-      ? undefined
-      : past.note;
+      );
+    return isUnwell ? undefined : past.note;
+  }
+  const line = heroLine();
+  function heroLine() {
+    if (isUnwell)
+      return isToday
+        ? t('today.unwellDayHero.yourStreakIsSafe')
+        : t('today.unwellDayHero.yourStreakWasHeld');
+    return isToday ? t('today.restDayHero.yourStreakIsSafe') : past.line;
+  }
   const showTomorrow =
     isUnwell && isToday && !unwell.tomorrowMarked && !calm.leaving;
 
@@ -68,15 +77,7 @@ export function CalmDayHero({
           ? t('today.unwellDayHero.unwell')
           : t('today.restDayHero.restDay')
       }
-      line={
-        isUnwell
-          ? isToday
-            ? t('today.unwellDayHero.yourStreakIsSafe')
-            : t('today.unwellDayHero.yourStreakWasHeld')
-          : isToday
-            ? t('today.restDayHero.yourStreakIsSafe')
-            : past.line
-      }
+      line={line}
       detail={restDetail(
         stepsReadable ? (calm.record?.steps ?? todaySteps) : null,
         isToday ? streak : 0,

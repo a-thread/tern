@@ -152,6 +152,20 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
     navigation.goBack();
   };
 
+  function buttonLabel() {
+    if (sizesLoading) return t('food.foodDetail.findingServingSizes');
+    if (needsAmount) return t('food.foodDetail.enterAnAmountTo');
+    if (needsTier) return t('food.foodDetail.chooseAFoodType');
+    if (measure)
+      return t('food.foodDetail.addTo', {
+        amountText: amountText(measure),
+        meal: pick ? t('food.foodDetail.aMeal') : mealWord(meal),
+      });
+    return t('food.foodDetail.addTo2', {
+      meal: pick ? t('food.foodDetail.aMeal') : mealWord(meal),
+    });
+  }
+
   return (
     <View
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
@@ -218,7 +232,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
         ) : null}
 
         <GroupLabel>{t('food.foodDetail.portion')}</GroupLabel>
-        {sizesLoading ? (
+        {sizesLoading && (
           <Group>
             <View style={s.row} accessibilityLiveRegion='polite'>
               <ActivityIndicator size='small' color={colors.ink3} />
@@ -227,14 +241,16 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
               </Text>
             </View>
           </Group>
-        ) : measure ? (
+        )}
+        {!sizesLoading && measure && (
           <MeasurePicker
             // A fresh picker once the sizes arrive, so its typed amount follows the new start.
             key={result === searched ? 'searched' : 'with-sizes'}
             measure={measure}
             onChange={changeMeasure}
           />
-        ) : (
+        )}
+        {!sizesLoading && !measure && (
           <Group>
             <View style={s.row}>
               <Text style={s.rowTitle}>{t('food.foodDetail.servingSize')}</Text>
@@ -284,30 +300,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
         ) : null}
 
         <View style={s.action}>
-          <BigButton
-            label={
-              sizesLoading
-                ? t('food.foodDetail.findingServingSizes')
-                : needsAmount
-                  ? t('food.foodDetail.enterAnAmountTo')
-                  : needsTier
-                    ? t('food.foodDetail.chooseAFoodType')
-                    : measure
-                      ? t('food.foodDetail.addTo', {
-                          amountText: amountText(measure),
-                          meal: pick
-                            ? t('food.foodDetail.aMeal')
-                            : mealWord(meal),
-                        })
-                      : t('food.foodDetail.addTo2', {
-                          meal: pick
-                            ? t('food.foodDetail.aMeal')
-                            : mealWord(meal),
-                        })
-            }
-            onPress={add}
-            disabled={blocked}
-          />
+          <BigButton label={buttonLabel()} onPress={add} disabled={blocked} />
         </View>
       </ScrollView>
     </View>

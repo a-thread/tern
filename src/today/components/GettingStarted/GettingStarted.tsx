@@ -54,17 +54,18 @@ export function GettingStarted() {
     }
   };
 
+  function connectHealthKey() {
+    if (healthApp === HealthAppState.NotInstalled)
+      return 'today.gettingStarted.install' as const;
+    if (healthApp === HealthAppState.NeedsUpdate)
+      return 'today.gettingStarted.update' as const;
+    return 'today.gettingStarted.connect' as const;
+  }
+
   const title: Record<StartItem, string> = {
-    [StartItem.ConnectHealth]:
-      healthApp === HealthAppState.NotInstalled
-        ? t('today.gettingStarted.install', { healthAppName: healthAppName() })
-        : healthApp === HealthAppState.NeedsUpdate
-          ? t('today.gettingStarted.update', {
-              healthAppName: healthAppName(),
-            })
-          : t('today.gettingStarted.connect', {
-              healthAppName: healthAppName(),
-            }),
+    [StartItem.ConnectHealth]: t(connectHealthKey(), {
+      healthAppName: healthAppName(),
+    }),
     [StartItem.StepGoal]: t('today.gettingStarted.setYourStepGoal'),
     [StartItem.Reminders]: t('today.gettingStarted.reviewReminders'),
   };

@@ -27,6 +27,8 @@ export function DoneList({
     items.filter((i) => i.todo).map((i) => i.key),
     done.map((d) => d.key),
   );
+  const belowOnly = (key: string, below: DoneRow['below']) =>
+    below ? [<View key={`${key}-below`}>{below}</View>] : [];
   const rowFor = (key: string, row: DoneRow) => (
     <Arrive arrived={arrived.has(key)} burst={row.burst}>
       <ItemRow row={row} />
@@ -61,9 +63,7 @@ export function DoneList({
           {done.flatMap(({ key, row }) =>
             folded.some((f) => f.key === key)
               ? // Inline controls stay visible while their row is folded.
-                row.below
-                ? [<View key={`${key}-below`}>{row.below}</View>]
-                : []
+                belowOnly(key, row.below)
               : [
                   <View key={key}>
                     {rowFor(key, row)}

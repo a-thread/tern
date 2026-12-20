@@ -48,13 +48,11 @@ export function dayOptions(i: DayOptionsInput): DayOptions {
   if (!i.isToday) return { ...none, entry: DayOptionsEntry.PastDay };
   if (i.todayIsRest) return { ...none, entry: DayOptionsEntry.Instead };
 
-  const rest = i.reached
-    ? RestOption.Hidden
-    : i.restLeft > 0
-      ? RestOption.Available
-      : i.restDaysPerWeek > 0 && i.stepsReadable
-        ? RestOption.Used
-        : RestOption.Hidden;
+  let rest = RestOption.Hidden;
+  if (!i.reached) {
+    if (i.restLeft > 0) rest = RestOption.Available;
+    else if (i.restDaysPerWeek > 0 && i.stepsReadable) rest = RestOption.Used;
+  }
   return {
     entry:
       rest === RestOption.Hidden

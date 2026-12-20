@@ -59,15 +59,17 @@ export function useWeightItems(): TodayItem[] {
           ? ({ navigation }) => navigation.navigate('LogWeight')
           : undefined,
       }
-    : skipped
-      ? {
-          title: t('today.doneList.skippedWeighIn'),
-          brief: t('today.doneList.skippedWeighInBrief'),
-          // Mirrors "Skip" on the Log weight screen: the row is the action, and it puts the weigh-in back.
-          right: editable ? <UndoWord /> : undefined,
-          onPress: editable ? () => setWeighInSkipped(day, false) : undefined,
-        }
-      : undefined;
+    : skippedRow();
+  function skippedRow(): DoneRow | undefined {
+    if (!skipped) return undefined;
+    return {
+      title: t('today.doneList.skippedWeighIn'),
+      brief: t('today.doneList.skippedWeighInBrief'),
+      // Mirrors "Skip" on the Log weight screen: the row is the action, and it puts the weigh-in back.
+      right: editable ? <UndoWord /> : undefined,
+      onPress: editable ? () => setWeighInSkipped(day, false) : undefined,
+    };
+  }
 
   return [
     {

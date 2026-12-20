@@ -156,6 +156,15 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
     navigation.goBack();
   };
 
+  function buttonLabel() {
+    if (needsTier && name.trim())
+      return t('food.manualFoodEntry.chooseAFoodType');
+    if (!batch) return t('food.manualFoodEntry.saveAndLog');
+    return asRecipe
+      ? t('food.manualFoodEntry.saveRecipeAndLog')
+      : t('food.manualFoodEntry.log1Serving');
+  }
+
   return (
     <View
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
@@ -348,19 +357,7 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
         ) : null}
 
         <View style={s.action}>
-          <BigButton
-            label={
-              needsTier && name.trim()
-                ? t('food.manualFoodEntry.chooseAFoodType')
-                : batch
-                  ? asRecipe
-                    ? t('food.manualFoodEntry.saveRecipeAndLog')
-                    : t('food.manualFoodEntry.log1Serving')
-                  : t('food.manualFoodEntry.saveAndLog')
-            }
-            onPress={save}
-            disabled={!canSave}
-          />
+          <BigButton label={buttonLabel()} onPress={save} disabled={!canSave} />
         </View>
       </ScrollView>
     </View>

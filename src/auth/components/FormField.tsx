@@ -32,6 +32,9 @@ export function FormField({
   const s = useStyles();
   const [touched, setTouched] = useState(false);
   const showInvalid = touched && invalid;
+  let capitalize: 'words' | 'characters' | 'none' = 'none';
+  if (kind === 'name') capitalize = 'words';
+  else if (kind === 'code') capitalize = 'characters';
   return (
     <View style={{ marginBottom: space.sm }}>
       <Text style={s.label}>{label}</Text>
@@ -42,9 +45,7 @@ export function FormField({
         onSubmitEditing={onSubmitEditing}
         secureTextEntry={kind === 'password'}
         keyboardType={kind === 'email' ? 'email-address' : 'default'}
-        autoCapitalize={
-          kind === 'name' ? 'words' : kind === 'code' ? 'characters' : 'none'
-        }
+        autoCapitalize={capitalize}
         autoCorrect={kind === 'name'}
         autoComplete={autoComplete}
         accessibilityLabel={label}

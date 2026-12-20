@@ -10,7 +10,10 @@ import { Drift } from '../Drift/Drift';
 /** The main cloud: it darkens toward the storm and leaves the sky when it's sunny. */
 export function FrontCloud({ rating, unit, still }: LayerProps) {
   const gone = rating === 5;
-  const x = useEased((gone ? -190 : rating === 4 ? -10 : 0) * unit, still);
+  let offset = 0;
+  if (gone) offset = -190;
+  else if (rating === 4) offset = -10;
+  const x = useEased(offset * unit, still);
   const y = useEased((rating === 4 ? 6 : 0) * unit, still);
   const opacity = useEased(gone ? 0 : 1, still);
   // Darker clouds fade in over the white one, so the change never shows the sky through it.

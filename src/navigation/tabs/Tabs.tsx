@@ -41,11 +41,10 @@ export default function Tabs() {
   // No Food tab for someone who doesn't log food (Settings › Food › Track food).
   const { settings } = useSettings();
   const waiting = useTernary().unseenFish.length;
-  const journeyLabel = !waiting
-    ? undefined
-    : waiting === 1
-      ? t('navigation.tabs.journeyAFishIs')
-      : t('navigation.tabs.journeyFishAreWaiting', { waiting });
+  let journeyLabel: string | undefined;
+  if (waiting === 1) journeyLabel = t('navigation.tabs.journeyAFishIs');
+  else if (waiting > 1)
+    journeyLabel = t('navigation.tabs.journeyFishAreWaiting', { waiting });
   return (
     // Each tab's button sits in a view the tips on Today can measure and point at.
     <TabAnchorsProvider>

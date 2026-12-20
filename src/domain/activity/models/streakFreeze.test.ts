@@ -10,11 +10,15 @@ import {
 const TODAY = '2026-10-04';
 
 /** Days oldest to newest ending today, from one state per day. */
+const stepsFor = (state: DayState) => {
+  if (state === DayState.Goal) return 9000;
+  return state === DayState.Partial ? 3000 : 0;
+};
+
 const record = (states: DayState[]): DayRecord[] =>
   states.map((state, i) => ({
     day: addDays(TODAY, i - (states.length - 1)),
-    steps:
-      state === DayState.Goal ? 9000 : state === DayState.Partial ? 3000 : 0,
+    steps: stepsFor(state),
     goal: 8000,
     minutes: 0,
     movedToGoal: false,
