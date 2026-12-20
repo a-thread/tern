@@ -37,6 +37,9 @@ class UnwellScene {
 /** Everything but the tern, for one pose. */
 export function UnwellBackdrop({ pose }: { pose: ScenePose }) {
   const { MOON } = UnwellScene;
+  // Rises from the water as the tern lands (and sets as it leaves), then floats a little.
+  const rise = (1 - pose.dusk) * (RestScenes.HORIZON - MOON.y + MOON.r * 2);
+  const moonY = MOON.y + rise + 1.5 * Math.sin((2 * Math.PI * pose.clock) / 12);
   return (
     <Svg width='100%' height='100%' viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
       <Defs>
@@ -69,21 +72,21 @@ export function UnwellBackdrop({ pose }: { pose: ScenePose }) {
             cy={star.y}
             r={star.r}
             fill={SceneCanvas.PAPER}
-            opacity={pose.twinkle[i] ?? 1}
+            opacity={pose.starOpacity * (pose.twinkle[i] ?? 1)}
           />
         ))}
 
         <Circle
           cx={MOON.x}
-          cy={MOON.y}
-          r={MOON.r * 1.6}
+          cy={moonY}
+          r={MOON.r * 1.6 * pose.haloScale}
           fill={UnwellScene.GLOW}
-          opacity={0.12}
+          opacity={pose.haloOpacity * 0.18}
         />
-        <Circle cx={MOON.x} cy={MOON.y} r={MOON.r} fill={MOON.disc} />
+        <Circle cx={MOON.x} cy={moonY} r={MOON.r} fill={MOON.disc} />
         <Circle
           cx={MOON.x + 5}
-          cy={MOON.y - 3}
+          cy={moonY - 3}
           r={MOON.r * 0.9}
           fill={MOON.cut}
           opacity={0.9}

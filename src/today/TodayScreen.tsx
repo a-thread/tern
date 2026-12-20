@@ -90,7 +90,10 @@ export default function TodayScreen() {
               restRef={tips.restRef}
             />
             {calm && unwell.showScene ? (
-              <UnwellDayLists onReveal={reveal} leaving={unwell.leaving} />
+              <UnwellDayLists
+                onReveal={reveal}
+                leaving={unwell.leaving || rest.leaving}
+              />
             ) : calm ? (
               <RestDayLists onReveal={reveal} leaving={rest.leaving} />
             ) : (
