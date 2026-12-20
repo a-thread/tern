@@ -25,6 +25,8 @@ import type { SleepReader } from '../../domain/sleep/sleepReader';
 import { createMemorySleepReader } from '../../domain/sleep/sleep.health';
 import { SleepStage } from '../../domain/sleep/models/sleepSample';
 import HealthDataScreen from './HealthDataScreen';
+import { UnwellDaysProvider } from '../../domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '../../domain/unwell-days/unwellDays.repository';
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
@@ -96,15 +98,17 @@ async function open(
           <WaypointsProvider repo={backend.waypoints}>
             <FoodProvider repo={backend.food}>
               <MovementProvider repo={backend.movement} workouts={workouts}>
-                <ActivityProvider
-                  steps={backend.steps}
-                  restDays={backend.restDays}
-                  healthApp={healthApp}
-                >
-                  <SleepProvider repo={backend.sleep} reader={sleepReader}>
-                    <HealthDataScreen />
-                  </SleepProvider>
-                </ActivityProvider>
+                <UnwellDaysProvider repo={createMemoryUnwellDaysRepository()}>
+                  <ActivityProvider
+                    steps={backend.steps}
+                    restDays={backend.restDays}
+                    healthApp={healthApp}
+                  >
+                    <SleepProvider repo={backend.sleep} reader={sleepReader}>
+                      <HealthDataScreen />
+                    </SleepProvider>
+                  </ActivityProvider>
+                </UnwellDaysProvider>
               </MovementProvider>
             </FoodProvider>
           </WaypointsProvider>

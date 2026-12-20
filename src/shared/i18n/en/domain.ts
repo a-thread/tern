@@ -33,6 +33,9 @@ export const domain = {
     couldntRemoveYourNote: "Couldn't remove your note — please try again.",
     couldntSaveYourNote: "Couldn't save your note — please try again.",
   },
+  unwellDaysContext: {
+    couldntSaveThatDay: "Couldn't save that day — please try again.",
+  },
   foodContext: {
     couldntSaveThatChange:
       "Couldn't save that change — your log was refreshed.",

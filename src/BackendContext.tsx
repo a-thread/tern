@@ -80,6 +80,11 @@ import {
   type MovementRepository,
 } from './domain/movement/movement.repository';
 import {
+  createMemoryUnwellDaysRepository,
+  type UnwellDaysRepository,
+} from './domain/unwell-days/unwellDays.repository';
+import { createLocalUnwellDaysRepository } from './domain/unwell-days/unwellDays.repository.local';
+import {
   createMemoryDayNotesRepository,
   type DayNotesRepository,
 } from './domain/day-notes/dayNotes.repository';
@@ -156,6 +161,7 @@ export type Backend = {
   mealCheckIns: MealCheckInsRepository;
   movement: MovementRepository;
   dayNotes: DayNotesRepository;
+  unwellDays: UnwellDaysRepository;
   barcodeFoods: BarcodeFoodsRepository;
   workouts: WorkoutsSource | null;
   /** Whether the phone's health app is there, and the way to install or update it. */
@@ -197,6 +203,7 @@ export function createMemoryBackend(): Backend {
     commonFoods: createMemoryCommonFoodsRepository(),
     movement: createMemoryMovementRepository(),
     dayNotes: createMemoryDayNotesRepository(),
+    unwellDays: createMemoryUnwellDaysRepository(),
     barcodeFoods: createMemoryBarcodeFoodsRepository(),
     workouts: null,
     healthApp: createMemoryHealthAppRepository(),
@@ -265,6 +272,7 @@ export function createLocalBackend(db: LocalDb): Backend {
     commonFoods: createBundledCommonFoodsRepository(),
     movement: createLocalMovementRepository(db),
     dayNotes: createLocalDayNotesRepository(db),
+    unwellDays: createLocalUnwellDaysRepository(db),
     barcodeFoods: createLocalBarcodeFoodsRepository(db),
     workouts: createPhoneWorkouts(),
     healthApp: createPhoneHealthApp(),

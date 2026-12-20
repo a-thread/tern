@@ -151,6 +151,7 @@ describe('restoring from an export', () => {
         { user_id: 'u1', source: 'steps', day: '2026-10-18', points: 40 },
       ],
       restDays: [],
+      unwellDays: [],
       savedMeals: [
         { id: 'r', user_id: 'u1', name: 'Chili', items: [], servings: '8' },
         { id: 'o', user_id: 'u1', name: 'Old export', items: [] },

@@ -88,6 +88,12 @@ export class DataTables {
     },
     { table: 'rest_days', list: 'restDays', key: ['day'], columns: ['day'] },
     {
+      table: 'unwell_days',
+      list: 'unwellDays',
+      key: ['day'],
+      columns: ['day'],
+    },
+    {
       table: 'saved_meals',
       list: 'savedMeals',
       key: ['id'],

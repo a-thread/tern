@@ -207,6 +207,12 @@ export class LocalSchema {
        )`,
       ...outboxTriggers('sleep_nights', ['day']),
     ].join(';\n'),
+
+    // 12: days marked unwell
+    [
+      `CREATE TABLE unwell_days (day TEXT PRIMARY KEY NOT NULL)`,
+      ...outboxTriggers('unwell_days', ['day']),
+    ].join(';\n'),
   ];
 
   /** Every table holding the person's data, for export and "delete my data". */

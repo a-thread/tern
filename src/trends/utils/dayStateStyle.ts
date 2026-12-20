@@ -29,6 +29,12 @@ export class DayStateLook {
         borderWidth: 1,
         borderColor: colors.glacierDeep,
       },
+      // Violet, chosen over kelp (which reads as "done") for being distinct from the other states.
+      [DayState.Unwell]: {
+        backgroundColor: colors.violetTint,
+        borderWidth: 1,
+        borderColor: colors.violet,
+      },
       [DayState.None]: { backgroundColor: colors.progressTrack },
     };
   }

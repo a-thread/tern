@@ -5,6 +5,7 @@ import { useSettings } from './domain/settings/SettingsContext';
 import { useFood } from './domain/food/FoodContext';
 import { useWeight } from './domain/weight/WeightContext';
 import { useWaypoints } from './domain/waypoints/WaypointsContext';
+import { useUnwellDays } from './domain/unwell-days/UnwellDaysContext';
 import { useActivity } from './domain/activity/ActivityContext';
 import { useSavedMeals } from './domain/saved-meals/SavedMealsContext';
 import { useMedication } from './domain/medication/MedicationContext';
@@ -27,6 +28,7 @@ export function SyncRefresh() {
     skipped_weigh_ins: useWeight().reload,
     waypoint_events: useWaypoints().reload,
     rest_days: useActivity().refresh,
+    unwell_days: useUnwellDays().reload,
     saved_meals: useSavedMeals().reload,
     medication_doses: useMedication().reload,
     water_entries: useWater().reload,

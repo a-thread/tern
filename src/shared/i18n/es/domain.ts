@@ -35,6 +35,9 @@ export const domain: Messages<typeof en> = {
     couldntRemoveYourNote: 'No se pudo quitar tu nota. Inténtalo de nuevo.',
     couldntSaveYourNote: 'No se pudo guardar tu nota. Inténtalo de nuevo.',
   },
+  unwellDaysContext: {
+    couldntSaveThatDay: 'No se pudo guardar ese día. Inténtalo de nuevo.',
+  },
   foodContext: {
     couldntSaveThatChange:
       'No se pudo guardar ese cambio. Se actualizó tu registro.',
