@@ -11,7 +11,10 @@ import { MovementProvider } from '../movement/MovementContext';
 import { type StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
 import { WaypointSource } from '../waypoints/models/waypoint';
-import { SickDaysProvider } from '@/domain/sick-days/SickDaysContext';
+import {
+  SickDaysProvider,
+  useSickDays,
+} from '@/domain/sick-days/SickDaysContext';
 import { createMemorySickDaysRepository } from '@/domain/sick-days/sickDays.repository';
 
 const todayKey = dayKey();
@@ -28,15 +31,21 @@ const stepsRepo = (
 });
 
 /** `restDays` are taken before the app opens, as if on earlier days. */
-async function setup(steps: StepsRepository, restDays: string[] = []) {
+async function setup(
+  steps: StepsRepository,
+  restDays: string[] = [],
+  sickDays: string[] = [],
+) {
   const backend: Backend = { ...createMemoryBackend(), steps };
   for (const day of restDays) await backend.restDays.add(day);
+  const sickRepo = createMemorySickDaysRepository();
+  for (const day of sickDays) await sickRepo.add(day);
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <SettingsProvider repo={backend.settings}>
       <WaypointsProvider repo={backend.waypoints}>
         <FoodProvider repo={backend.food}>
           <MovementProvider repo={backend.movement}>
-            <SickDaysProvider repo={createMemorySickDaysRepository()}>
+            <SickDaysProvider repo={sickRepo}>
               <ActivityProvider
                 steps={backend.steps}
                 restDays={backend.restDays}
@@ -54,6 +63,7 @@ async function setup(steps: StepsRepository, restDays: string[] = []) {
       activity: useActivity(),
       points: useWaypoints(),
       settings: useSettings(),
+      sick: useSickDays(),
     }),
     { wrapper },
   );
@@ -205,6 +215,64 @@ describe('rest days', () => {
     });
     expect(result.current.activity.restLeft).toBe(1);
     expect(result.current.activity.takeRestDay()).toBe(false); // already resting today
+  });
+});
+
+describe('sick days', () => {
+  const yesterday = addDays(todayKey, -1);
+
+  it('a sick day is not rest, takes no rest day, and returns the allowance', async () => {
+    const { result } = await setup(stepsRepo(1000), [yesterday], [yesterday]);
+    const day = result.current.activity.days.find((d) => d.day === yesterday)!;
+    expect(day.chosenSick).toBe(true);
+    expect(day.chosenRest).toBe(false);
+    expect(result.current.activity.restLeft).toBe(2);
+  });
+
+  it('refuses a rest day today while today is sick', async () => {
+    const { result } = await setup(stepsRepo(1000), [], [todayKey]);
+    let taken = true;
+    await act(async () => {
+      taken = result.current.activity.takeRestDay();
+    });
+    expect(taken).toBe(false);
+    expect(result.current.activity.todayIsRest).toBe(false);
+  });
+
+  it('keeps the rest award when a rest day is marked sick', async () => {
+    const { result, backend } = await setup(stepsRepo(1000));
+    await act(async () => {
+      result.current.activity.takeRestDay();
+    });
+    await waitFor(async () =>
+      expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
+        'rest',
+      ),
+    );
+    const before = result.current.points.waypoints;
+    await act(async () => {
+      result.current.sick.markSick();
+    });
+    expect(result.current.activity.todayIsRest).toBe(false);
+    expect(result.current.points.waypoints).toBe(before);
+    expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
+      'rest',
+    );
+  });
+
+  it('keeps the step award when a goal day is marked sick', async () => {
+    const { result, backend } = await setup(stepsRepo(9000));
+    await waitFor(async () =>
+      expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
+        'steps',
+      ),
+    );
+    const before = result.current.points.waypoints;
+    await act(async () => {
+      result.current.sick.markSick();
+    });
+    expect(result.current.activity.days.at(-1)!.chosenSick).toBe(true);
+    expect(result.current.points.waypoints).toBe(before);
   });
 });
 

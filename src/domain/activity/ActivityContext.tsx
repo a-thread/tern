@@ -34,6 +34,7 @@ import { streakBonus, WaypointSource } from '../waypoints/models/waypoint';
 import { useMovement } from '../movement/MovementContext';
 import { useSickDays } from '../sick-days/SickDaysContext';
 import { t } from '@shared/i18n/i18n';
+import { DayState } from '@shared/models/dayState';
 
 /** How much history is read: enough for the 6-month views. */
 const HISTORY_DAYS = 180;
@@ -203,18 +204,22 @@ export function ActivityProvider({
     judging && movement.ready && (stepsReadable || movementGoal > 0),
   );
 
-  useAward(WaypointSource.Rest, todayIsRest, judging);
+  // Judged on the stored day, so marking a rest day sick doesn't take its award back.
+  useAward(WaypointSource.Rest, restSet.has(today), judging);
 
   // Paid on the day the streak reaches a milestone. If today falls short, the streak drops a
   // day and the bonus is revoked at the amount given (the next milestone's).
   const lastDay = days[days.length - 1];
-  const reachedToday = lastDay ? addsToStreak(lastDay) : false;
-  const bonus = streakBonus(streak);
+  // A goal day marked sick adds nothing to the streak, but a bonus it earned stays.
+  const heldGoal = lastDay?.state === DayState.Sick && lastDay.reachedGoal;
+  const reachedToday = lastDay ? addsToStreak(lastDay) || heldGoal : false;
+  const counted = heldGoal ? streak + 1 : streak;
+  const bonus = streakBonus(counted);
   useAward(
     WaypointSource.Streak,
     reachedToday && bonus > 0,
     judging && movement.ready && (stepsReadable || movementGoal > 0),
-    { points: bonus > 0 ? bonus : streakBonus(streak + 1) },
+    { points: bonus > 0 ? bonus : streakBonus(counted + 1) },
   );
 
   const takeRestDay = useCallback(() => {

@@ -1,7 +1,9 @@
 -- Sick days: days the user chose to mark as sick. Like rest days they hold the streak, but they
 -- use no rest-day allowance and no freeze, and they earn and lose no waypoint. One row per user
 -- per day. Never read by ternary or friends features: nothing about being unwell leaves the
--- account. Only today or yesterday can be written except by an import, and adding needs Tern Plus.
+-- account. A week back through three days ahead can be written (a flare can keep someone off the
+-- app for days; "keep going" marks a few days ahead), except by a sync or import, and adding
+-- needs Tern Plus.
 
 create table tern.sick_days (
   user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
@@ -23,9 +25,27 @@ create policy "change own with plus" on tern.sick_days for update to authenticat
 
 grant select, insert, update, delete on tern.sick_days to authenticated;
 
+-- `SickDayWindow` in the app (7 back, 3 ahead), each end given a day of slack for time zones.
+create function tern.require_sick_day_window()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if current_setting('tern.importing', true) = 'on' then
+    return new;
+  end if;
+  if new.day < (now() at time zone 'utc')::date - 8
+     or new.day > (now() at time zone 'utc')::date + 4 then
+    raise exception 'That day can not be marked (got %)', new.day;
+  end if;
+  return new;
+end;
+$$;
+
 create trigger sick_days_recent_day
   before insert or update on tern.sick_days
-  for each row execute function tern.require_today_or_yesterday();
+  for each row execute function tern.require_sick_day_window();
 
 -- Phone-first sync refuses a push naming a table it doesn't list.
 insert into tern.sync_tables (name, key_columns, conflict_columns)

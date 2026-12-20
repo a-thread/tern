@@ -6,11 +6,12 @@ import { useSyncedList } from '@shared/hooks/useSyncedList';
 import { addDays } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';
 import type { SickDaysRepository } from './sickDays.repository';
+import { canEditSickDay, SickDayWindow } from './models/sickDayWindow';
 
 /** How much history is read: enough for the 6-month views. */
 const HISTORY_DAYS = 180;
 const SICK_FAILURE = {
-  log: 'Could not save sick day',
+  log: 'Could not save a day',
   toast: t('domain.sickDaysContext.couldntSaveThatSickDay'),
 };
 
@@ -18,12 +19,14 @@ type SickDaysContextValue = {
   ready: boolean;
   /** Reads the days again from storage. */
   reload: () => Promise<unknown>;
-  /** HISTORY_DAYS days back from today. */
+  /** HISTORY_DAYS days back from today, and any marked ahead. */
   days: ReadonlySet<string>;
   todayIsSick: boolean;
-  /** Today or yesterday only; false for any other day. */
+  /** A week back through a few days ahead (`SickDayWindow`); false for any other day. */
   markSick: (day?: string) => boolean;
-  /** Today or yesterday only. */
+  /** Marks the next `count` days too, up to `SickDayWindow.AHEAD_DAYS`; false if more. */
+  keepSick: (count: number) => boolean;
+  /** Same window as `markSick`. */
   unmarkSick: (day?: string) => void;
 };
 
@@ -45,15 +48,19 @@ export function SickDaysProvider({
   const today = useDayKey();
   const { entries, ready, reload, change } = useSyncedList<string>(
     useCallback(
-      () => repo.load(addDays(today, -(HISTORY_DAYS - 1)), today),
+      () =>
+        repo.load(
+          addDays(today, -(HISTORY_DAYS - 1)),
+          addDays(today, SickDayWindow.AHEAD_DAYS),
+        ),
       [repo, today],
     ),
-    'Could not load sick days',
+    'Could not load days',
   );
   const days = useMemo(() => new Set(entries), [entries]);
 
   const editable = useCallback(
-    (day: string) => day === today || day === addDays(today, -1),
+    (day: string) => canEditSickDay(day, today),
     [today],
   );
 
@@ -68,6 +75,15 @@ export function SickDaysProvider({
       return true;
     },
     [today, editable, repo, change],
+  );
+
+  const keepSick = useCallback(
+    (count: number) => {
+      if (count < 1 || count > SickDayWindow.AHEAD_DAYS) return false;
+      for (let i = 1; i <= count; i++) markSick(addDays(today, i));
+      return true;
+    },
+    [today, markSick],
   );
 
   const unmarkSick = useCallback(
@@ -89,9 +105,10 @@ export function SickDaysProvider({
       days,
       todayIsSick: days.has(today),
       markSick,
+      keepSick,
       unmarkSick,
     }),
-    [ready, reload, days, today, markSick, unmarkSick],
+    [ready, reload, days, today, markSick, keepSick, unmarkSick],
   );
 
   return (

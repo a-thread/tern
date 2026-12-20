@@ -5,6 +5,7 @@ import { ToastProvider } from '@shared/state/ToastContext';
 import { addDays, dayKey } from '@shared/utils/date';
 import { createMemorySickDaysRepository } from './sickDays.repository';
 import { SickDaysProvider, useSickDays } from './SickDaysContext';
+import { SickDayWindow } from './models/sickDayWindow';
 
 const today = dayKey();
 const yesterday = addDays(today, -1);
@@ -48,14 +49,38 @@ describe('SickDaysProvider', () => {
     );
   });
 
-  it('refuses a day before yesterday, or one to come', async () => {
+  it('marks a day up to a week back, but not further', async () => {
+    const { result, repo } = await setup();
+    const week = addDays(today, -SickDayWindow.BACK_DAYS);
+    await act(async () => {
+      expect(result.current.markSick(week)).toBe(true);
+      expect(result.current.markSick(addDays(week, -1))).toBe(false);
+    });
+    expect(result.current.days.has(week)).toBe(true);
+    expect(await repo.load(addDays(week, -3), today)).toEqual([week]);
+  });
+
+  it('refuses a day further ahead than keep going allows', async () => {
     const { result, repo } = await setup();
     await act(async () => {
-      expect(result.current.markSick(addDays(today, -2))).toBe(false);
-      expect(result.current.markSick(addDays(today, 1))).toBe(false);
+      expect(
+        result.current.markSick(addDays(today, SickDayWindow.AHEAD_DAYS + 1)),
+      ).toBe(false);
     });
-    expect(result.current.days.size).toBe(0);
-    expect(await repo.load(addDays(today, -5), addDays(today, 5))).toEqual([]);
+    expect(await repo.load(today, addDays(today, 10))).toEqual([]);
+  });
+
+  it('keeps going: marks the next few days ahead, up to the limit', async () => {
+    const { result, repo } = await setup();
+    await act(async () => {
+      expect(result.current.keepSick(SickDayWindow.AHEAD_DAYS + 1)).toBe(false);
+      expect(result.current.keepSick(2)).toBe(true);
+    });
+    expect((await repo.load(today, addDays(today, 10))).sort()).toEqual([
+      addDays(today, 1),
+      addDays(today, 2),
+    ]);
+    expect(result.current.todayIsSick).toBe(false);
   });
 
   it('marking twice keeps one day', async () => {
@@ -70,7 +95,7 @@ describe('SickDaysProvider', () => {
 
   it('undoes a sick day, and leaves an older one alone', async () => {
     const repo = createMemorySickDaysRepository();
-    const old = addDays(today, -4);
+    const old = addDays(today, -SickDayWindow.BACK_DAYS - 3);
     await repo.add(old);
     await repo.add(today);
     const { result } = await setup(repo);
