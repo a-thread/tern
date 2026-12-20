@@ -187,6 +187,18 @@ const dayRecords = (
 describe('bucketSteps', () => {
   const history = dayRecords(180);
 
+  it('carries each day’s goal, and a week’s average of them', () => {
+    const eased = history.map((d, i) =>
+      i >= history.length - 7 ? { ...d, goal: 2500 } : d,
+    );
+    expect(bucketSteps(eased, TrendRange.Week).map((b) => b.goal)).toEqual(
+      Array(7).fill(2500),
+    );
+    const weekly = bucketSteps(eased, TrendRange.SixMonths);
+    expect(weekly.at(-1)!.goal).toBe(2500);
+    expect(weekly.at(-2)!.goal).toBe(5000);
+  });
+
   it('week: seven daily bars with weekday letters', () => {
     const bars = bucketSteps(history, TrendRange.Week);
     expect(bars).toHaveLength(7);
