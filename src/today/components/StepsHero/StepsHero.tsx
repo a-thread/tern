@@ -17,8 +17,9 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { greetingFor } from './models/greeting';
 import { noStepsLine } from './models/noStepsLine';
+import { easeEndLabel } from './models/easeEndLabel';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
-import { addDays, formatLongDate, weekdayName } from '@shared/utils/date';
+import { addDays, formatLongDate } from '@shared/utils/date';
 import { DayState } from '@shared/models/dayState';
 import { useMovement } from '@/domain/movement/MovementContext';
 import {
@@ -179,7 +180,7 @@ export function StepsHero({
             {t('today.stepsHero.easingGoal', {
               goal: formatNumber(stepGoal),
               full: formatNumber(settings.stepGoal),
-              day: weekdayName(easeEndsOn, { inSentence: true }),
+              day: easeEndLabel(easeEndsOn, today),
             })}
           </Text>
         ) : null}
