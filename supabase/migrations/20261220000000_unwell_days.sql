@@ -1,9 +1,7 @@
--- Unwell days: days the user chose to mark as unwell. Like rest days they hold the streak, but they
--- use no rest-day allowance and no freeze, and they earn and lose no waypoint. One row per user
--- per day. Never read by ternary or friends features: nobody else is shown it, and it stays in the
--- user's own account. A week back through three days ahead can be written (a flare can keep someone off the
--- app for days; "keep going" marks a few days ahead), except by a sync or import, and adding
--- needs Tern Plus.
+-- Unwell days: user-chosen sick days, one per user and day. They hold the streak like rest days,
+-- but use no allowance or freeze and earn or lose no waypoint. Private to the user's account;
+-- never used by ternary or friends features. Tern Plus can write days from one week back through
+-- three days ahead (covering flares and "keep going"), except sync and import operations.
 
 create table tern.unwell_days (
   user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
