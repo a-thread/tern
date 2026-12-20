@@ -30,11 +30,12 @@ export function SceneBackdrop({
   scenery?: number;
 }) {
   const { NIGHT, MOON } = RestScenes;
+  // The extra 24 takes the sun the rest of the way under the water as the sky turns violet.
   const sunY = RestScenes.SUN_DAY_Y + pose.sunDrop + scenery * 24;
   const sun = 1 - scenery;
   const skyTop = mix(pose.sky.top, NIGHT.skyTop, scenery);
   const skyHorizon = mix(pose.sky.horizon, NIGHT.skyHorizon, scenery);
-  // The moon rises as the sky turns, and sets as it leaves.
+  // The moon rises as the sky turns, and sets as it leaves; it floats 1.5 units over 12 s.
   const up = scenery * pose.dusk;
   const moonY =
     MOON.y +
