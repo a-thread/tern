@@ -5,6 +5,7 @@ import {
   completeDays,
   dailyTrend,
   estimateBurn,
+  cutHeldBack,
   suggestTarget,
   weeklyEnergy,
   worthSuggesting,
@@ -107,6 +108,17 @@ describe('estimateBurn', () => {
     }
   });
 
+  it('divides by the days the weight trend covers when weighing only started mid-window', () => {
+    // 0.1 lb a day is 350 kcal a day: burn is about 2,400 however late the first weigh-in.
+    const r = estimateBurn({
+      foodByDay: eating(2050),
+      weighs: weighing(170, 0.1, 1, 14),
+      today: TODAY,
+    });
+    expect(r.status).toBe('ready');
+    if (r.status === 'ready') expect(Math.abs(r.kcal - 2400)).toBeLessThan(150);
+  });
+
   it('keeps learning without enough logged days', () => {
     const r = estimateBurn({
       foodByDay: eating(2000, 30, (i) => i % 2 === 0),
@@ -148,10 +160,24 @@ describe('suggestTarget', () => {
     expect(suggestTarget(2250, Aim.Lose, 2400, 170)).toBe(2300);
   });
 
-  it('never aims below the floor or for a faster loss than 1% a week', () => {
+  it('limits cuts: the floor, 80% of use, and 1% of weight a week; a lower target is left alone', () => {
     expect(suggestTarget(1500, Aim.Lose, 1250, 120)).toBe(1200);
-    // 80 lb × 1% × 3,500 ÷ 7 = 400 a day at most, less than "lose" asks for.
-    expect(suggestTarget(1800, Aim.Lose, 1450, 80)).toBe(1400);
+    expect(suggestTarget(1800, Aim.Lose, 1500, 170)).toBe(1450);
+    expect(suggestTarget(2000, Aim.Lose, 1700, 70)).toBe(1650);
+    expect(suggestTarget(1800, Aim.Lose, 1350, 170)).toBe(1350);
+  });
+
+  it('holds back cuts while eating little or losing fast, never rises', () => {
+    const low = { meanIntake: 1400, weeklyChangeLb: -0.2 };
+    const fast = { meanIntake: 2000, weeklyChangeLb: -1.8 };
+    for (const recent of [low, fast]) {
+      expect(suggestTarget(2400, Aim.Lose, 2200, 170, recent)).toBe(2200);
+      expect(cutHeldBack(2400, Aim.Lose, 2200, 170, recent)).toBe(true);
+      expect(suggestTarget(2400, Aim.Maintain, 2000, 170, recent)).toBe(2100);
+    }
+    const calm = { meanIntake: 2000, weeklyChangeLb: -0.5 };
+    expect(suggestTarget(2400, Aim.Lose, 2200, 170, calm)).toBe(2100);
+    expect(cutHeldBack(2400, Aim.Lose, 2200, 170, calm)).toBe(false);
   });
 
   it('only offers a change worth making', () => {

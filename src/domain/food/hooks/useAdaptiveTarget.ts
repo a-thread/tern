@@ -9,6 +9,7 @@ import { rescaleMacros } from '../models/macroSplit';
 import {
   AdaptiveTarget,
   estimateBurn,
+  cutHeldBack,
   suggestTarget,
   worthSuggesting,
   type BurnEstimate,
@@ -65,10 +66,13 @@ export function useAdaptiveTarget() {
   ]);
 
   const current = settings.calorieTarget;
-  const suggestion =
-    estimate?.status === 'ready'
-      ? suggestTarget(estimate.kcal, settings.aim, current, estimate.weightLb)
-      : null;
+  const ready = estimate?.status === 'ready' ? estimate : null;
+  const suggestion = ready
+    ? suggestTarget(ready.kcal, settings.aim, current, ready.weightLb, ready)
+    : null;
+  const heldBack =
+    ready !== null &&
+    cutHeldBack(ready.kcal, settings.aim, current, ready.weightLb, ready);
   const week = weekStartKey(today);
   const offer =
     on &&
@@ -112,6 +116,7 @@ export function useAdaptiveTarget() {
     estimate,
     suggestion,
     offer,
+    heldBack,
     apply,
     dismiss,
     turnOff,

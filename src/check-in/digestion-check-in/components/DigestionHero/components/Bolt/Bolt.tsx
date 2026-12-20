@@ -3,7 +3,7 @@ import { Animated, StyleSheet } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { weatherColors } from '@shared/theme';
-import { useEased } from '../../hooks/useEased';
+import { useEased } from '@shared/hooks/useEased';
 import { useLoop } from '../../hooks/useLoop';
 import { SkyGrid, type LayerProps } from '../../models/skyLayer';
 

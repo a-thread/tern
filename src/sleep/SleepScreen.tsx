@@ -11,7 +11,11 @@ import { dayWord } from '@shared/utils/date';
 import { healthAppName } from '@shared/utils/healthApp';
 import type { RootStackParamList } from '../navigation/types';
 import { useSleep } from '../domain/sleep/SleepContext';
-import { manualTimes, SleepLimits, SleepSource } from '../domain/sleep/models/sleepNight';
+import {
+  manualTimes,
+  SleepLimits,
+  SleepSource,
+} from '../domain/sleep/models/sleepNight';
 import { SleepScale } from '../domain/sleep/models/sleepScale';
 import { bedToWake, sleepLength } from '../domain/sleep/models/sleepWords';
 import { SleepHero } from './components/SleepHero/SleepHero';
@@ -138,6 +142,7 @@ export default function SleepScreen({ navigation, route }: Props) {
         onChange={setRating}
         color={colors.night}
         tint={colors.nightTint}
+        lively
       />
 
       <Text style={s.hint}>{t('sleep.sleepScreen.onlyForYou')}</Text>

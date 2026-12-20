@@ -3,7 +3,7 @@ import { Animated, StyleSheet } from 'react-native';
 import Svg, { Circle, Line } from 'react-native-svg';
 
 import { weatherColors } from '@shared/theme';
-import { GLIDE_MS, useEased } from '../../hooks/useEased';
+import { GLIDE_MS, useEased } from '@shared/hooks/useEased';
 import { useLingering } from '../../hooks/useLingering';
 import { useLoop } from '../../hooks/useLoop';
 import type { LayerProps } from '../../models/skyLayer';
