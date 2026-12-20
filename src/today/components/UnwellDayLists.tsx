@@ -13,8 +13,8 @@ export function UnwellDayLists({ onReveal }: { onReveal: () => void }) {
 
   return (
     <>
-      <LeftToDoList only={UnwellTrackers.TRACKERS} />
-      <DoneList only={UnwellTrackers.TRACKERS} quietWhenEmpty />
+      <LeftToDoList only={UnwellTrackers.SHOWN} />
+      <DoneList only={UnwellTrackers.SHOWN} quietWhenEmpty />
       {editable ? <LogSomethingLink onPress={onReveal} /> : null}
       <DayNoteCard />
     </>
