@@ -6,11 +6,11 @@ import { confirm } from '@shared/utils/confirm';
 import { storeName } from '@shared/utils/storeApp';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
-import { PlusAction, plusSummary } from '../../../models/plusSummary';
-import { usePlusLapsed } from '../../../hooks/usePlusLapsed';
-import { manageSubscription } from '../../../utils/manageSubscription';
-import { LogHome, logHome } from '../../../models/logHome';
-import { LogHomeMark } from '../../../components/LogHomeMark/LogHomeMark';
+import { PlusAction, plusSummary } from '@/settings/models/plusSummary';
+import { usePlusLapsed } from '@/settings/hooks/usePlusLapsed';
+import { manageSubscription } from '@/settings/utils/manageSubscription';
+import { LogHome, logHome } from '@/settings/models/logHome';
+import { LogHomeMark } from '@/settings/components/LogHomeMark/LogHomeMark';
 import { t } from '@shared/i18n/i18n';
 
 /** One row on the phone so the screen stays short. Needs an account backend. */

@@ -3,7 +3,7 @@ import {
   type DigestionEntry,
 } from '@/domain/digestion/models/digestionEntry';
 import { addDays, weekStartKey } from '@shared/utils/date';
-import { TrendRange, TrendRanges } from '../../../models/trendRange';
+import { TrendRange, TrendRanges } from '@/trends/models/trendRange';
 
 /** One place on the forecast: a day, or a week for half a year. */
 export type DigestionSlot = {
