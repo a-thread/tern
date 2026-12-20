@@ -2,7 +2,7 @@ import React from 'react';
 import { Animated, StyleSheet } from 'react-native';
 
 import { weatherColors } from '@shared/theme';
-import { useEased } from '../../hooks/useEased';
+import { useEased } from '@shared/hooks/useEased';
 import type { LayerProps } from '../../models/skyLayer';
 import { Cloud } from '../Cloud/Cloud';
 import { Drift } from '../Drift/Drift';
