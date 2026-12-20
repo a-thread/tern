@@ -8,9 +8,9 @@ import { ChartTip } from '@shared/components/ChartTip/ChartTip';
 import { addDays, clockTime } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';
 import { SleepScale, sleepRatingWord } from '@/domain/sleep/models/sleepScale';
-import { LegendDot } from '../../../LegendDot';
-import { barDate } from '../../../../models/barDate';
-import { SleepChart, type SleepBar } from '../../../../models/sleepBars';
+import { LegendDot } from '@/trends/components/LegendDot';
+import { barDate } from '@/trends/models/barDate';
+import { SleepChart, type SleepBar } from '@/trends/models/sleepBars';
 
 const HEIGHT = 76;
 

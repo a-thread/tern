@@ -1,7 +1,7 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
-import { TrendRange } from '../../../../models/trendRange';
+import { TrendRange } from '@/trends/models/trendRange';
 import { DigestionForecast } from './DigestionForecast';
 
 const slots = [

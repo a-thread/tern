@@ -3,8 +3,8 @@ import { Animated, StyleSheet } from 'react-native';
 import Svg, { Line } from 'react-native-svg';
 
 import { weatherColors } from '@shared/theme';
-import { useLoop } from '../../../../hooks/useLoop';
-import { SkyGrid } from '../../../../models/skyLayer';
+import { useLoop } from '@/check-in/digestion-check-in/components/DigestionHero/hooks/useLoop';
+import { SkyGrid } from '@/check-in/digestion-check-in/components/DigestionHero/models/skyLayer';
 
 export function Drop({
   x,

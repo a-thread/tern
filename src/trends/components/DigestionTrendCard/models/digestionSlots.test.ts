@@ -1,4 +1,4 @@
-import { TrendRange } from '../../../models/trendRange';
+import { TrendRange } from '@/trends/models/trendRange';
 import { digestionSlots } from './digestionSlots';
 
 const entry = (id: string, day: string, rating: number) => ({

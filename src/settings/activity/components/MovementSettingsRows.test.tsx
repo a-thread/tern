@@ -2,7 +2,7 @@ import React from 'react';
 import { Platform } from 'react-native';
 import { render, fireEvent, act } from '@testing-library/react-native';
 
-import { createMemoryBackend } from '../../../BackendContext';
+import { createMemoryBackend } from '@/BackendContext';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { SettingsProvider } from '@/domain/settings/SettingsContext';
 import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';

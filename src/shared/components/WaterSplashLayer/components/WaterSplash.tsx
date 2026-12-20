@@ -3,7 +3,7 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
 import type { ColorToken } from '@shared/theme/palette';
-import { themedStyles, useTheme } from '../../../theme/useTheme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
 /** How big a splash is: a drink gets a small one, the drink that reaches the goal a big one. */
 export class SplashSize {

@@ -70,4 +70,17 @@ module.exports = [
       ].map((selector) => ({ selector, message: "Read the words from src/shared/i18n/en with t('…')." }))],
     },
   },
+  {
+    // Outside src (supabase functions, scripts) there is no alias to use.
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    rules: {
+      // Three or more levels up is a `@/` (or `@shared/`) import; eas.json sits outside src.
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: ['../../../**', '!../../../eas.json'],
+          message: "Use the '@/' alias (or '@shared/') instead of a long ../ chain.",
+        }],
+      }],
+    },
+  },
 ];
