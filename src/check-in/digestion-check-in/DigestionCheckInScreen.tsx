@@ -48,6 +48,7 @@ export default function DigestionCheckInScreen({ navigation, route }: Props) {
     >
       <DigestionHero rating={rating} />
       <ScoreChoice
+        lively
         words={DigestionScale.WORDS}
         icons={DigestionIcons.BY_RATING}
         label={t('checkIn.digestion.rating')}

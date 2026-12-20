@@ -73,6 +73,7 @@ export const today = {
     due: 'Due {{minutes}}',
     markDueTaken: 'Mark {{name}} due {{minutes}} taken',
     markTaken: 'Mark taken',
+    taken: 'Taken',
     logWeight: 'Log weight',
     last: 'Last: {{weight}}, {{loggedAt}}',
     noWeightLoggedYet: 'No weight logged yet',
