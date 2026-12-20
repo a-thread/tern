@@ -16,6 +16,14 @@ export function useMovementItems(): TodayItem[] {
   const movement = useMovement();
   const onDay = entriesOn(movement.entries, day);
   const summary = movementSummary(onDay);
+  const sub = movementSub();
+  function movementSub() {
+    if (onDay.some((e) => isFromHealthApp(e.source)))
+      return t('today.doneList.includesWorkoutsFrom', {
+        healthAppName: healthAppName(),
+      });
+    return editable ? t('today.doneList.addMoreOrChange') : undefined;
+  }
   return [
     {
       id: TrackerId.Movement,
@@ -25,13 +33,7 @@ export function useMovementItems(): TodayItem[] {
       done: onDay.length
         ? {
             title: t('today.doneList.moved', { movementSummary: summary }),
-            sub: onDay.some((e) => isFromHealthApp(e.source))
-              ? t('today.doneList.includesWorkoutsFrom', {
-                  healthAppName: healthAppName(),
-                })
-              : editable
-                ? t('today.doneList.addMoreOrChange')
-                : undefined,
+            sub,
             brief: t('today.doneList.movedBrief', { movementSummary: summary }),
             chevron: editable,
             onPress: editable

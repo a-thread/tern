@@ -13,12 +13,11 @@ export type MovementBar = BarDays & {
 const daysEnding = (today: string, count: number) =>
   Array.from({ length: count }, (_, i) => addDays(today, i - (count - 1)));
 
-const barState = (minutes: number, goal: number): DayState =>
-  minutes <= 0
-    ? DayState.None
-    : minutes >= goal
-      ? DayState.Goal
-      : DayState.Partial;
+/** None when `total` is empty, otherwise Goal once `counted` reaches the goal. */
+function barState(total: number, counted: number, goal: number): DayState {
+  if (total <= 0) return DayState.None;
+  return counted >= goal ? DayState.Goal : DayState.Partial;
+}
 
 /** A goal day when `goalByDay` minutes (all, if absent) reach the goal. */
 export function bucketMinutes(
@@ -33,12 +32,7 @@ export function bucketMinutes(
       label: range === TrendRange.Week ? weekdayLetter(day) : '',
       day,
       value: byDay[day] ?? 0,
-      state:
-        barState(byDay[day] ?? 0, goal) === DayState.None
-          ? DayState.None
-          : (goalByDay[day] ?? 0) >= goal
-            ? DayState.Goal
-            : DayState.Partial,
+      state: barState(byDay[day] ?? 0, goalByDay[day] ?? 0, goal),
     }));
   }
   const keys = daysEnding(today, 7 * TrendRanges.WEEKLY_BARS);
@@ -50,12 +44,7 @@ export function bucketMinutes(
     const counted = week.reduce((s, d) => s + (goalByDay[d] ?? 0), 0);
     const month = monthName(week[0]);
     // A week is a goal week when it averages the daily goal.
-    const state =
-      total <= 0
-        ? DayState.None
-        : counted / 7 >= goal
-          ? DayState.Goal
-          : DayState.Partial;
+    const state = barState(total, counted / 7, goal);
     bars.push({
       label: month !== lastMonth ? month[0] : '',
       week: { from: week[0], to: week[week.length - 1] },

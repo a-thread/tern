@@ -174,6 +174,18 @@ function MedicationCard({
     if (clean !== med.name) onChange({ name: clean });
   };
 
+  function reminderSub() {
+    if (!med.remind) return t('settings.medication.noReminder');
+    if (med.frequency === Frequency.Weekly)
+      return t('settings.medication.at', {
+        weekdayPlural: weekdayPlural(med.weekday),
+        minutes: formatMinutes(med.at),
+      });
+    return t('settings.medication.everyDayAt', {
+      minutes: formatMinutes(med.at),
+    });
+  }
+
   return (
     <>
       <GroupLabel>{med.name}</GroupLabel>
@@ -228,18 +240,7 @@ function MedicationCard({
         />
         <ToggleRow
           title={t('settings.medication.remindMe')}
-          sub={
-            med.remind
-              ? med.frequency === Frequency.Weekly
-                ? t('settings.medication.at', {
-                    weekdayPlural: weekdayPlural(med.weekday),
-                    minutes: formatMinutes(med.at),
-                  })
-                : t('settings.medication.everyDayAt', {
-                    minutes: formatMinutes(med.at),
-                  })
-              : t('settings.medication.noReminder')
-          }
+          sub={reminderSub()}
           on={med.remind}
           onToggle={(v) => onChange({ remind: v })}
         />

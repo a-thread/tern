@@ -52,12 +52,13 @@ export function DigestionSection() {
             }
           />
         ))}
-        {!editable ? null : onDay.length ? (
+        {editable && onDay.length > 0 && (
           <AddRow
             label={t('food.digestion.logAnother')}
             onPress={() => navigation.navigate('DigestionCheckIn')}
           />
-        ) : (
+        )}
+        {editable && onDay.length === 0 && (
           <Row
             title={t('food.digestion.howDidItGo')}
             sub={t('food.digestion.stormyToSunny')}

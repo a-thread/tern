@@ -152,13 +152,14 @@ export default function RecipeScreen({ route }: Props) {
             ))}
       </Group>
 
-      {yours ? (
+      {yours && (
         <TernaryButton
           label={t('journey.recipe.stopSharing')}
           outline
           onPress={askRemove}
         />
-      ) : items ? (
+      )}
+      {!yours && items && (
         <TernaryButton
           label={
             inMeals
@@ -170,7 +171,8 @@ export default function RecipeScreen({ route }: Props) {
           disabled={inMeals}
           onPress={saveToMeals}
         />
-      ) : (
+      )}
+      {!yours && !items && (
         <TernaryButton
           label={
             kept

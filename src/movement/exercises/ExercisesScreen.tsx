@@ -54,12 +54,10 @@ export default function ExercisesScreen({ navigation, route }: Props) {
 
   const logged = entriesOn(entries, day);
   const canLog = isLoggableDay(day, today);
-  const title =
-    day === today
-      ? t('movement.exercises.logMovement')
-      : day === addDays(today, -1)
-        ? t('movement.exercises.yesterdaysMovement')
-        : t('movement.exercises.movement');
+  let title: string = t('movement.exercises.movement');
+  if (day === today) title = t('movement.exercises.logMovement');
+  else if (day === addDays(today, -1))
+    title = t('movement.exercises.yesterdaysMovement');
   const list = searchActivities(query);
 
   return (

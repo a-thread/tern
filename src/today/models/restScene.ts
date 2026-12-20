@@ -136,6 +136,15 @@ export type ScenePose = {
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const clamp01 = (k: number) => Math.min(Math.max(k, 0), 1);
 const smooth = (k: number) => clamp01(k) ** 2 * (3 - 2 * clamp01(k));
+
+function byMotion<T>(
+  motion: SceneMotion,
+  by: { arriving: () => T; leaving: () => T; settled: T },
+): T {
+  if (motion === SceneMotion.Arriving) return by.arriving();
+  if (motion === SceneMotion.Leaving) return by.leaving();
+  return by.settled;
+}
 const cubic = (a: number, b: number, c: number, d: number, t: number) => {
   const u = 1 - t;
   return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
@@ -165,21 +174,19 @@ export function poseAt(
   const k = flying ? clamp01(sinceMs / RestScenes.FLIGHT_MS) : 1;
   const skyK = flying ? clamp01(sinceMs / RestScenes.SKY_MS) : 1;
 
-  const dusk =
-    motion === SceneMotion.Arriving
-      ? smooth(skyK)
-      : motion === SceneMotion.Leaving
-        ? 1 - smooth(skyK)
-        : 1;
+  const dusk = byMotion(motion, {
+    arriving: () => smooth(skyK),
+    leaving: () => 1 - smooth(skyK),
+    settled: 1,
+  });
   // 1 at the driftwood: stops exactly at touchdown, and stays down through the first launch frames.
-  const t =
-    motion === SceneMotion.Arriving
-      ? 1 - (1 - clamp01(k / RestScenes.TOUCHDOWN_K)) ** 2.2
-      : motion === SceneMotion.Leaving
-        ? 1 -
-          clamp01((k - RestScenes.LIFT_OFF_K) / (1 - RestScenes.LIFT_OFF_K)) **
-            1.8
-        : 1;
+  const t = byMotion(motion, {
+    arriving: () => 1 - (1 - clamp01(k / RestScenes.TOUCHDOWN_K)) ** 2.2,
+    leaving: () =>
+      1 -
+      clamp01((k - RestScenes.LIFT_OFF_K) / (1 - RestScenes.LIFT_OFF_K)) ** 1.8,
+    settled: 1,
+  });
 
   // The lean follows the way it is heading, but the sheet already draws the flare and the
   // touchdown, so the lean fades out before it brakes and builds back only once it is climbing.
@@ -192,12 +199,12 @@ export function poseAt(
     Math.PI;
   const level = motion === SceneMotion.Leaving ? heading : heading - 180;
   const wrapped = ((((level + 180) % 360) + 360) % 360) - 180;
-  const lean =
-    motion === SceneMotion.Arriving
-      ? 1 - smooth((k - 0.35) / (RestScenes.BRAKE_THRESHOLD_K - 0.35))
-      : motion === SceneMotion.Leaving
-        ? smooth((k - 0.3) / 0.3)
-        : 0;
+  const lean = byMotion(motion, {
+    arriving: () =>
+      1 - smooth((k - 0.35) / (RestScenes.BRAKE_THRESHOLD_K - 0.35)),
+    leaving: () => smooth((k - 0.3) / 0.3),
+    settled: 0,
+  });
   // (`+ 0` so a lean of nothing is 0, not -0.)
   const pitch = Math.min(Math.max(wrapped, -35), 35) * 0.4 * lean + 0;
   const facing =
@@ -249,12 +256,11 @@ export function poseAt(
   const log = RestScenes.LOG;
   const bobPhase = (2 * Math.PI * clock) / log.BOB_S;
   const bob = log.BOB * Math.sin(bobPhase);
-  const away =
-    motion === SceneMotion.Arriving
-      ? (1 - clamp01(k / log.ARRIVED_K)) ** 3
-      : motion === SceneMotion.Leaving
-        ? clamp01((k - log.DEPART_K) / (1 - log.DEPART_K)) ** 2
-        : 0;
+  const away = byMotion(motion, {
+    arriving: () => (1 - clamp01(k / log.ARRIVED_K)) ** 3,
+    leaving: () => clamp01((k - log.DEPART_K) / (1 - log.DEPART_K)) ** 2,
+    settled: 0,
+  });
   const driftwood = {
     dx: log.OFFSCREEN * away + 0, // (`+ 0`: in place is 0, not -0)
     dy: bob,
@@ -262,15 +268,15 @@ export function poseAt(
       log.TILT * Math.sin(bobPhase + 1.1) +
       1.5 * away * Math.sin((2 * Math.PI * clock) / 1.1),
   };
-  const ride =
-    motion === SceneMotion.Arriving
-      ? smooth(
-          (k - RestScenes.BRAKE_THRESHOLD_K) /
-            (RestScenes.TOUCHDOWN_K - RestScenes.BRAKE_THRESHOLD_K),
-        )
-      : motion === SceneMotion.Leaving
-        ? 1 - smooth((k - RestScenes.LIFT_OFF_K) / 0.16)
-        : 1;
+  const ride = byMotion(motion, {
+    arriving: () =>
+      smooth(
+        (k - RestScenes.BRAKE_THRESHOLD_K) /
+          (RestScenes.TOUCHDOWN_K - RestScenes.BRAKE_THRESHOLD_K),
+      ),
+    leaving: () => 1 - smooth((k - RestScenes.LIFT_OFF_K) / 0.16),
+    settled: 1,
+  });
 
   const pulse = 0.5 - 0.5 * Math.cos((2 * Math.PI * clock) / 5);
   const breath = Math.sin((2 * Math.PI * clock) / 4.2);

@@ -120,16 +120,16 @@ export function ActivityProvider({
     useCallback(async () => {
       const from = addDays(today, -(HISTORY_DAYS - 1));
       const nextStatus = await stepsRepo.status();
+      const fallbackApp =
+        nextStatus === HealthAccess.Unavailable
+          ? HealthAppState.Unavailable
+          : HealthAppState.Ready;
       const [steps, rest, app] = await Promise.all([
         nextStatus === HealthAccess.Connected
           ? stepsRepo.getRange(from, today)
           : Promise.resolve({} as Record<string, number>),
         restRepo.load(from, today),
-        healthAppRepo
-          ? healthAppRepo.state()
-          : nextStatus === HealthAccess.Unavailable
-            ? HealthAppState.Unavailable
-            : HealthAppState.Ready,
+        healthAppRepo ? healthAppRepo.state() : fallbackApp,
       ]);
       return { status: nextStatus, steps, rest, app };
     }, [stepsRepo, restRepo, healthAppRepo, today]),
@@ -287,13 +287,10 @@ export function ActivityProvider({
     (day: string, on: boolean) => {
       if (!canEditUnwellDay(day, today)) return;
       if (on && day < addDays(today, -1)) return;
-      setRestList((prev) =>
-        on
-          ? prev.includes(day)
-            ? prev
-            : [...prev, day]
-          : prev.filter((d) => d !== day),
-      );
+      setRestList((prev) => {
+        if (!on) return prev.filter((d) => d !== day);
+        return prev.includes(day) ? prev : [...prev, day];
+      });
       persist(on ? restRepo.add(day) : restRepo.remove(day), REST_FAILURE);
     },
     [today, restRepo, persist],

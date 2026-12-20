@@ -140,7 +140,7 @@ export function StepBars({
           ))}
         </View>
       ) : null}
-      {showLabels ? (
+      {showLabels && (
         <View style={[cs.labelRow, { gap }]}>
           {days.map((d, i) => (
             <Text key={i} style={cs.barLabel} numberOfLines={1}>
@@ -148,13 +148,14 @@ export function StepBars({
             </Text>
           ))}
         </View>
-      ) : edges ? (
+      )}
+      {!showLabels && edges && (
         <View style={cs.edgeRow}>
           <Text style={cs.edgeLabel}>{edges.from}</Text>
           <Text style={cs.edgeLabel}>{edges.to}</Text>
         </View>
-      ) : null}
-      {showLegend ? (
+      )}
+      {showLegend && (
         <DayStateLegend
           frozen={days.some((d) => d.state === DayState.Frozen)}
           unwell={days.some((d) => d.state === DayState.Unwell)}
@@ -162,9 +163,10 @@ export function StepBars({
         >
           {extraKeys}
         </DayStateLegend>
-      ) : hasGoal || anyNoted ? (
+      )}
+      {!showLegend && (hasGoal || anyNoted) && (
         <View style={[cs.legendRow, cs.legend]}>{extraKeys}</View>
-      ) : null}
+      )}
     </View>
   );
 }

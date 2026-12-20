@@ -63,16 +63,23 @@ export function mergeNights(
   for (const e of entries) {
     const own = e.bedAt && e.wakeAt ? manualTimes(e.bedAt, e.wakeAt) : null;
     const read = health[e.day];
-    out[e.day] = own
-      ? { day: e.day, times: own, rating: e.rating, source: SleepSource.Manual }
-      : read
-        ? { ...read, rating: e.rating }
-        : {
-            day: e.day,
-            times: null,
-            rating: e.rating,
-            source: SleepSource.Manual,
-          };
+    if (own) {
+      out[e.day] = {
+        day: e.day,
+        times: own,
+        rating: e.rating,
+        source: SleepSource.Manual,
+      };
+    } else if (read) {
+      out[e.day] = { ...read, rating: e.rating };
+    } else {
+      out[e.day] = {
+        day: e.day,
+        times: null,
+        rating: e.rating,
+        source: SleepSource.Manual,
+      };
+    }
   }
   return out;
 }

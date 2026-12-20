@@ -346,11 +346,12 @@ export function FoodProvider({
 
   // Another day's log stays out of sight while the viewed one loads.
   const current = loadedDay === day;
+  const workingSource = planning ? plannedLog : foodLog;
   const value = useMemo<FoodContextValue>(
     () => ({
       foodLog: current ? foodLog : NO_ENTRIES,
       plannedLog: current ? plannedLog : NO_ENTRIES,
-      workingLog: !current ? NO_ENTRIES : planning ? plannedLog : foodLog,
+      workingLog: current ? workingSource : NO_ENTRIES,
       loadedDay,
       ready,
       reload,
@@ -369,7 +370,7 @@ export function FoodProvider({
     }),
     [
       current,
-      planning,
+      workingSource,
       foodLog,
       plannedLog,
       loadedDay,

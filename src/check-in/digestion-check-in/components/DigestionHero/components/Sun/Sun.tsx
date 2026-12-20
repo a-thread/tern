@@ -16,7 +16,8 @@ export function Sun({ rating, unit, still }: LayerProps) {
   const up = rating !== null && rating >= 4;
   // Behind the clouds at 4 it sits off to the right; at 5 it has the middle.
   const x = useEased(rating === 4 ? 36 * unit : 0, still);
-  const y = useEased((up ? (rating === 4 ? -4 : 0) : 90) * unit, still);
+  const raised = rating === 4 ? -4 : 0;
+  const y = useEased((up ? raised : 90) * unit, still);
   const opacity = useEased(up ? 1 : 0, still);
   const spinning = useLingering(up, GLIDE_MS);
   const spin = useLoop(24000, spinning && !still);

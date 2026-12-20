@@ -181,14 +181,10 @@ export async function getProductByBarcode(
       return { status: 'not-found' };
     throw e;
   }
-  logFoodApi(
-    `Open Food Facts barcode ${clean}`,
-    !isFoodApiLogOn()
-      ? []
-      : json.product
-        ? [productLogLine(json.product)]
-        : ['not found'],
-  );
+  let logLines: string[] = [];
+  if (isFoodApiLogOn())
+    logLines = json.product ? [productLogLine(json.product)] : ['not found'];
+  logFoodApi(`Open Food Facts barcode ${clean}`, logLines);
   if (json.status === 0 || !json.product) return { status: 'not-found' };
   const result = productToResult({
     ...json.product,

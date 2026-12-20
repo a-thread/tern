@@ -71,11 +71,13 @@ export default function TodayScreen() {
             refreshControl={refreshControl}
             contentContainerStyle={s.content}
           >
-            {frozen.showScene ? (
+            {frozen.showScene && (
               <FrozenDayHero heroRef={heroRef} frozen={frozen} />
-            ) : calmDay.showScene ? (
+            )}
+            {!frozen.showScene && calmDay.showScene && (
               <CalmDayHero heroRef={heroRef} calm={calmDay} />
-            ) : (
+            )}
+            {!frozen.showScene && !calmDay.showScene && (
               <StepsHero heroRef={heroRef} replayKey={flightKey} />
             )}
             <WeekStrip

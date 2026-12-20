@@ -118,8 +118,9 @@ export function MeasurePicker({
           {unitList.map((unit) => {
             const on = measure.unit === unit;
             const typed = asTypedUnit(unit);
-            const typedName =
-              unit === null ? GRAMS_NAME : typed ? UNIT_NAME[typed] : null;
+            let typedName = null;
+            if (unit === null) typedName = GRAMS_NAME;
+            else if (typed) typedName = UNIT_NAME[typed];
             const portionName = sentence(portionText(unit ?? '', 1));
             return (
               <Pressable

@@ -183,15 +183,16 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
           </View>
         ) : null}
 
-        {bySteps ? (
+        {bySteps && (
           <Text style={s.note}>
             {t('movement.exerciseDetail.addedToYourSteps')}
           </Text>
-        ) : !countsTowardGoal(activity) ? (
+        )}
+        {!bySteps && !countsTowardGoal(activity) && (
           <Text style={s.note}>
             {t('movement.exerciseDetail.alreadyInYourSteps')}
           </Text>
-        ) : null}
+        )}
 
         <View style={s.guide}>
           <Text style={s.guideTitle}>

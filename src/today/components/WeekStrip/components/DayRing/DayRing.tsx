@@ -65,22 +65,19 @@ function DayRingBase({
     inputRange: [0, 1],
     outputRange: [circ, circ * (1 - Math.min(progress, 1))],
   });
-  const stroke = rest
-    ? colors.driftwood
-    : unwell
-      ? colors.violet
-      : frozen
-        ? colors.glacierDeep
-        : today
-          ? colors.sun
-          : colors.glacier;
-  const track = rest
-    ? colors.ringTrackRest
-    : unwell
-      ? colors.ringTrackUnwell
-      : frozen
-        ? colors.ringTrackFrozen
-        : colors.ringTrack;
+  const stroke = ringStroke();
+  function ringStroke() {
+    if (rest) return colors.driftwood;
+    if (unwell) return colors.violet;
+    if (frozen) return colors.glacierDeep;
+    return today ? colors.sun : colors.glacier;
+  }
+  const track = ringTrack();
+  function ringTrack() {
+    if (rest) return colors.ringTrackRest;
+    if (unwell) return colors.ringTrackUnwell;
+    return frozen ? colors.ringTrackFrozen : colors.ringTrack;
+  }
   return (
     <View style={{ alignItems: 'center', gap: 4 }}>
       <View

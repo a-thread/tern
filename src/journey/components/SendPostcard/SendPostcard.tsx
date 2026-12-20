@@ -56,15 +56,14 @@ export function SendPostcard({
     [SendState.Sent]: t('journey.sendPostcard.postcardSent'),
     [SendState.Failed]: t('journey.sendPostcard.couldntSendItTry'),
   }[state];
-  const spoken =
-    state === SendState.Sent
-      ? t('journey.sendPostcard.postcardSentTo', { name: ternary.name })
-      : state === SendState.Idle
-        ? t('journey.sendPostcard.sendAPostcardFrom', {
-            name: ternary.name,
-            name2: name,
-          })
-        : label;
+  let spoken: string = label;
+  if (state === SendState.Sent)
+    spoken = t('journey.sendPostcard.postcardSentTo', { name: ternary.name });
+  else if (state === SendState.Idle)
+    spoken = t('journey.sendPostcard.sendAPostcardFrom', {
+      name: ternary.name,
+      name2: name,
+    });
 
   return (
     <Pressable

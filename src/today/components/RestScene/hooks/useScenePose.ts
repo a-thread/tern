@@ -34,11 +34,9 @@ export function useScenePose({
   useEffect(() => {
     if (!entrance) setLanded(false);
   }, [entrance]);
-  const motion: SceneMotion = leaving
-    ? SceneMotion.Leaving
-    : entrance && !landed && !reduceMotion
-      ? SceneMotion.Arriving
-      : SceneMotion.Settled;
+  let motion = SceneMotion.Settled;
+  if (leaving) motion = SceneMotion.Leaving;
+  else if (entrance && !landed && !reduceMotion) motion = SceneMotion.Arriving;
 
   const { sinceMs, clockMs } = useSceneClock(motion, reduceMotion);
 

@@ -161,7 +161,7 @@ export function WeekStrip({
           : factForDay(todayKey)}
       </Text>
       {/* A rest day taken can always be undone; once the goal is reached a new one can't be taken. */}
-      {!isToday ? (
+      {!isToday && (
         <View style={s.pastLinks}>
           {/* Yesterday's rest day can still be undone; older days are settled. */}
           {undoable ? (
@@ -192,7 +192,8 @@ export function WeekStrip({
             </Text>
           </Pressable>
         </View>
-      ) : todayIsUnwell && unwell.canEdit ? (
+      )}
+      {isToday && todayIsUnwell && unwell.canEdit && (
         <View style={s.restAnchor}>
           <Pressable
             onPress={unwell.clear}
@@ -204,24 +205,28 @@ export function WeekStrip({
             </Text>
           </Pressable>
         </View>
-      ) : restLink && todayIsRest ? (
-        // Wrapped in a view Android won't flatten away, so the tip on Today can measure it;
-        // it hugs the text, so the tip's outline does too.
-        <View ref={restRef} collapsable={false} style={s.restAnchor}>
-          <Pressable
-            onPress={() => {
-              easeLayout(); // the page glides to its new shape
-              undoRestDay();
-            }}
-            hitSlop={8}
-            accessibilityRole='button'
-          >
-            <Text style={[s.restLink, s.anchored]}>
-              {t('today.weekStrip.undoTodaysRestDay')}
-            </Text>
-          </Pressable>
-        </View>
-      ) : null}
+      )}
+      {isToday &&
+        !(todayIsUnwell && unwell.canEdit) &&
+        restLink &&
+        todayIsRest && (
+          // Wrapped in a view Android won't flatten away, so the tip on Today can measure it;
+          // it hugs the text, so the tip's outline does too.
+          <View ref={restRef} collapsable={false} style={s.restAnchor}>
+            <Pressable
+              onPress={() => {
+                easeLayout(); // the page glides to its new shape
+                undoRestDay();
+              }}
+              hitSlop={8}
+              accessibilityRole='button'
+            >
+              <Text style={[s.restLink, s.anchored]}>
+                {t('today.weekStrip.undoTodaysRestDay')}
+              </Text>
+            </Pressable>
+          </View>
+        )}
       <DayOptions restRef={restRef} />
     </>
   );

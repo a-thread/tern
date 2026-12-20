@@ -37,11 +37,9 @@ export default function TargetsScreen() {
   const { trackCalories, trackMacros } = settings;
 
   // With only one of the two tracked there is nothing to switch between.
-  const tab = !trackMacros
-    ? Tab.Calories
-    : !trackCalories
-      ? Tab.Macros
-      : picked;
+  let tab = picked;
+  if (!trackMacros) tab = Tab.Calories;
+  else if (!trackCalories) tab = Tab.Macros;
 
   return (
     <View

@@ -28,6 +28,8 @@ module.exports = [
       'react/no-unescaped-entities': 'off',
       // One import line per module, so the list at the top of a file stays as short as it can.
       'import/no-duplicates': 'error',
+      // A chain of ternaries is a switch in disguise; use if/return or a lookup instead.
+      'no-nested-ternary': 'error',
     },
   },
   {

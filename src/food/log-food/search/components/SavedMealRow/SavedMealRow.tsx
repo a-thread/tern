@@ -26,6 +26,12 @@ export function SavedMealRow({
     Math.round(savedMealTotals(meal.items).calories / meal.servings),
   );
   const n = meal.items.length;
+  function sub() {
+    if (!showCalories) return t('food.savedMealRow.foods', { count: n });
+    return isRecipe(meal)
+      ? t('food.savedMealRow.foodsCalPerServing', { count: n, cals })
+      : t('food.savedMealRow.foodsCal', { count: n, cals });
+  }
   return (
     <Row
       icon={
@@ -34,13 +40,7 @@ export function SavedMealRow({
         </IconBadge>
       }
       title={meal.name}
-      sub={
-        showCalories
-          ? isRecipe(meal)
-            ? t('food.savedMealRow.foodsCalPerServing', { count: n, cals })
-            : t('food.savedMealRow.foodsCal', { count: n, cals })
-          : t('food.savedMealRow.foods', { count: n })
-      }
+      sub={sub()}
       chevron
       onPress={onPress}
     />

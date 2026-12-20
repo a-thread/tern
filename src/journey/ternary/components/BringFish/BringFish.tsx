@@ -46,6 +46,10 @@ export function BringFish() {
   if (!friends.length && !ternary.fish.length) return null;
   const { leap } = fish;
 
+  let footNote: string = t('journey.bringFish.thatsAllTheFish');
+  if (!friends.length) footNote = t('journey.bringFish.onceFriendsJoinYou');
+  else if (left) footNote = t('journey.bringFish.aFishWaitsIn', { left });
+
   return (
     <View ref={fish.room} collapsable={false}>
       {fishBySender(ternary.fish).map((gift) => (
@@ -78,13 +82,7 @@ export function BringFish() {
           />
         ))}
       </View>
-      <FootNote>
-        {!friends.length
-          ? t('journey.bringFish.onceFriendsJoinYou')
-          : left
-            ? t('journey.bringFish.aFishWaitsIn', { left })
-            : t('journey.bringFish.thatsAllTheFish')}
-      </FootNote>
+      <FootNote>{footNote}</FootNote>
       {leap ? (
         <LeapingFish
           key={`${leap.userId}-${fish.catches[leap.userId] ?? 0}`}
