@@ -75,6 +75,7 @@ export const today: Messages<typeof en> = {
     due: 'Às {{minutes}}',
     markDueTaken: 'Marcar a dose de {{name}} das {{minutes}} como tomada',
     markTaken: 'Tomei',
+    taken: 'Tomada',
     logWeight: 'Registrar peso',
     last: 'Último: {{weight}}, {{loggedAt}}',
     noWeightLoggedYet: 'Nenhum peso registrado ainda',

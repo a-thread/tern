@@ -15,6 +15,7 @@ import {
   MealCheckInMetric,
   mealScoreWord,
 } from '@/domain/meal-check-ins/models/mealCheckIn';
+import { BurstLooks } from '@shared/components/PickBurst/models/burstLook';
 import { ScoreChoice } from '@shared/components/ScoreChoice/ScoreChoice';
 import { NoteField } from './components/NoteField/NoteField';
 import { mealWord } from '@/domain/food/models/meals';
@@ -67,6 +68,8 @@ export default function MealCheckInScreen({ navigation, route }: Props) {
     >
       <GroupLabel>{t('checkIn.mealCheckIn.howFullAreYou')}</GroupLabel>
       <ScoreChoice
+        lively
+        burst={BurstLooks.LEAVES}
         words={scoreWords(MealCheckInMetric.Fullness)}
         label={t('checkIn.mealCheckIn.fullness')}
         value={fullness}
@@ -77,6 +80,8 @@ export default function MealCheckInScreen({ navigation, route }: Props) {
 
       <GroupLabel>{t('checkIn.mealCheckIn.howDoYouFeel')}</GroupLabel>
       <ScoreChoice
+        lively
+        burst={BurstLooks.BLOOM}
         words={scoreWords(MealCheckInMetric.Feeling)}
         label={t('checkIn.mealCheckIn.feeling')}
         value={feeling}

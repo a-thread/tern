@@ -4,8 +4,11 @@ import { View } from 'react-native';
 import { FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { dayWord } from '@shared/utils/date';
+import type { DoneRow } from '../../hooks/todayItem';
 import { useTodayItems } from '../../hooks/useTodayItems';
 import { ItemRow } from '../ItemRow/ItemRow';
+import { Arrive } from './components/Arrive/Arrive';
+import { useArrivals } from './hooks/useArrivals';
 import { DoneBadge } from '../ItemRow/components/DoneBadge';
 import { foldedRows, foldLabel, foldSummary } from './models/doneFold';
 import { t } from '@shared/i18n/i18n';
@@ -15,8 +18,19 @@ export function DoneList({
   quietWhenEmpty = false,
 }: { quietWhenEmpty?: boolean } = {}) {
   const { day, today, isToday, editable } = useViewedDay();
-  const done = useTodayItems().flatMap(({ key, done: row }) =>
+  const items = useTodayItems();
+  const done = items.flatMap(({ key, done: row }) =>
     row ? [{ key, row, right: row.right }] : [],
+  );
+  const arrived = useArrivals(
+    day,
+    items.filter((i) => i.todo).map((i) => i.key),
+    done.map((d) => d.key),
+  );
+  const rowFor = (key: string, row: DoneRow) => (
+    <Arrive arrived={arrived.has(key)} burst={row.burst}>
+      <ItemRow row={row} />
+    </Arrive>
   );
   // The day it was opened on, so another day starts folded again.
   const [openedOn, setOpenedOn] = useState<string | null>(null);
@@ -52,7 +66,7 @@ export function DoneList({
                 : []
               : [
                   <View key={key}>
-                    <ItemRow row={row} />
+                    {rowFor(key, row)}
                     {row.below}
                   </View>,
                 ],
@@ -62,7 +76,7 @@ export function DoneList({
         <Group>
           {done.map(({ key, row }) => (
             <View key={key}>
-              <ItemRow row={row} />
+              {rowFor(key, row)}
               {row.below}
             </View>
           ))}

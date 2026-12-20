@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
+import type { BurstLook } from '@shared/components/PickBurst/models/burstLook';
 import type { IconName } from '@shared/components/ui/Icon';
 import type { ColorToken } from '@shared/theme/palette';
 import type { RootStackParamList } from '../../navigation/types';
@@ -32,6 +33,8 @@ export type DoneRow = RowBase & {
   icon?: RowIcon;
   /** Lower-case phrase for the folded summary: "took metformin". */
   brief: string;
+  /** What the row throws when it arrives here; without one, it just drops in. */
+  burst?: BurstLook;
   /** A control under the row; it stays visible while the list is folded. */
   below?: ReactNode;
 };

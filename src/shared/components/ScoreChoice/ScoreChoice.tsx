@@ -5,6 +5,10 @@ import * as Haptics from 'expo-haptics';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon, type IconName } from '@shared/components/ui';
+import {
+  BurstLooks,
+  type BurstLook,
+} from '@shared/components/PickBurst/models/burstLook';
 import { PopOnPick } from './components/PopOnPick/PopOnPick';
 
 /** One question: a choice per word (scored from 1), each with its word, one picked at a time. Check-ins, sleep. */
@@ -18,6 +22,7 @@ export function ScoreChoice({
   icons,
   compact = false,
   lively = false,
+  burst = BurstLooks.STARS,
 }: {
   /** The word for each score, lowest first. */
   words: readonly string[];
@@ -33,6 +38,8 @@ export function ScoreChoice({
   compact?: boolean;
   /** The picked choice springs, with a light tap. */
   lively?: boolean;
+  /** What the pick throws when `lively`. */
+  burst?: BurstLook;
 }) {
   const { colors } = useTheme();
   const s = useStyles();
@@ -63,6 +70,7 @@ export function ScoreChoice({
               picked={on}
               enabled={lively}
               color={color}
+              look={burst}
               flat={compact}
               style={[
                 s.choice,
