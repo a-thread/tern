@@ -14,8 +14,8 @@ import { WaypointSource } from '../waypoints/models/waypoint';
 import {
   UnwellDaysProvider,
   useUnwellDays,
-} from '@/domain/unwell-days/UnwellDaysContext';
-import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
+} from '../unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '../unwell-days/unwellDays.repository';
 
 const todayKey = dayKey();
 
@@ -257,6 +257,20 @@ describe('unwell days', () => {
     expect(result.current.points.waypoints).toBe(before);
     expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
       'rest',
+    );
+  });
+
+  it('earns no step award on an unwell day, and earns it once the day is cleared', async () => {
+    const { result, backend } = await setup(stepsRepo(9000), [], [todayKey]);
+    await act(async () => {});
+    expect((await backend.waypoints.load(todayKey)).todaySources).not.toContain(
+      'steps',
+    );
+    await act(async () => result.current.unwell.unmarkUnwell());
+    await waitFor(async () =>
+      expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
+        'steps',
+      ),
     );
   });
 

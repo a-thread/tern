@@ -22,8 +22,8 @@ import {
   createMemoryMovementRepository,
   createMemoryWorkoutsSource,
 } from './movement.repository';
-import { UnwellDaysProvider } from '@/domain/unwell-days/UnwellDaysContext';
-import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
+import { UnwellDaysProvider } from '../unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '../unwell-days/unwellDays.repository';
 
 async function setup() {
   // No steps at all, so only movement can make today a goal day.

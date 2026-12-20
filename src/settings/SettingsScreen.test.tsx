@@ -18,8 +18,8 @@ import { SubscriptionProvider } from '../domain/subscription/SubscriptionContext
 import WaterSettingsScreen from './water/WaterSettingsScreen';
 import FoodSettingsScreen from './food/FoodSettingsScreen';
 import SettingsScreen from './SettingsScreen';
-import { UnwellDaysProvider } from '@/domain/unwell-days/UnwellDaysContext';
-import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
+import { UnwellDaysProvider } from '../domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '../domain/unwell-days/unwellDays.repository';
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({

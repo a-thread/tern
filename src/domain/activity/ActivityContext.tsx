@@ -34,7 +34,6 @@ import { streakBonus, WaypointSource } from '../waypoints/models/waypoint';
 import { useMovement } from '../movement/MovementContext';
 import { useUnwellDays } from '../unwell-days/UnwellDaysContext';
 import { t } from '@shared/i18n/i18n';
-import { DayState } from '@shared/models/dayState';
 
 /** How much history is read: enough for the 6-month views. */
 const HISTORY_DAYS = 180;
@@ -198,28 +197,26 @@ export function ActivityProvider({
   const judging = ready && settingsReady;
 
   // Judged against the goal as it ends up, so lowering it and raising it again doesn't keep it.
+  // On an unwell day nothing is earned or taken back: the awards stand as they were.
+  const awardable = judging && !unwell.todayIsUnwell;
   useAward(
     WaypointSource.Steps,
     goalReachedToday || movedToGoalToday,
-    judging && movement.ready && (stepsReadable || movementGoal > 0),
+    awardable && movement.ready && (stepsReadable || movementGoal > 0),
   );
 
-  // Judged on the stored day, so marking a rest day unwell doesn't take its award back.
-  useAward(WaypointSource.Rest, restSet.has(today), judging);
+  useAward(WaypointSource.Rest, todayIsRest, awardable);
 
   // Paid on the day the streak reaches a milestone. If today falls short, the streak drops a
   // day and the bonus is revoked at the amount given (the next milestone's).
   const lastDay = days[days.length - 1];
-  // A goal day marked unwell adds nothing to the streak, but a bonus it earned stays.
-  const heldGoal = lastDay?.state === DayState.Unwell && lastDay.reachedGoal;
-  const reachedToday = lastDay ? addsToStreak(lastDay) || heldGoal : false;
-  const counted = heldGoal ? streak + 1 : streak;
-  const bonus = streakBonus(counted);
+  const reachedToday = lastDay ? addsToStreak(lastDay) : false;
+  const bonus = streakBonus(streak);
   useAward(
     WaypointSource.Streak,
     reachedToday && bonus > 0,
-    judging && movement.ready && (stepsReadable || movementGoal > 0),
-    { points: bonus > 0 ? bonus : streakBonus(counted + 1) },
+    awardable && movement.ready && (stepsReadable || movementGoal > 0),
+    { points: bonus > 0 ? bonus : streakBonus(streak + 1) },
   );
 
   const takeRestDay = useCallback(() => {

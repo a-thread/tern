@@ -36,8 +36,8 @@ import { HealthAccess } from '../domain/health/models/healthAccess';
 import { useRestDay } from './hooks/useRestDay';
 import { RestScenes } from './models/restScene';
 import TodayScreen from './TodayScreen';
-import { UnwellDaysProvider } from '@/domain/unwell-days/UnwellDaysContext';
-import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
+import { UnwellDaysProvider } from '../domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '../domain/unwell-days/unwellDays.repository';
 
 // With reduce motion on nothing flies or loops, so the scene is easy to test: it is just
 // there, or not.

@@ -11,8 +11,8 @@ import { SettingsProvider } from '../../domain/settings/SettingsContext';
 import { SleepProvider } from '../../domain/sleep/SleepContext';
 import { createMemorySleepReader } from '../../domain/sleep/sleep.health';
 import { useConnectHealth } from './useConnectHealth';
-import { UnwellDaysProvider } from '@/domain/unwell-days/UnwellDaysContext';
-import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
+import { UnwellDaysProvider } from '../../domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '../../domain/unwell-days/unwellDays.repository';
 
 it('asks for sleep along with steps when Connect is pressed', async () => {
   const backend = createMemoryBackend();
