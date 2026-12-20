@@ -7,6 +7,7 @@ import {
   NotificationLimits,
   NOTHING_DONE,
   planReminders,
+  reminderTimeOn,
   restDayTriggers,
   rotationDays,
   upcomingDates,
@@ -75,17 +76,25 @@ async function cancelScheduled(streak: boolean) {
   );
 }
 
+/** Days to come left quiet, which medication never is. */
+const aheadFor = (r: PlannedReminder, done: DoneToday) =>
+  r.key === 'medication' ? [] : done.quietAhead;
+
 /** Build dated reminders with wording chosen for each day. */
 function rotated(
   r: PlannedReminder,
   now: Date,
   skipToday: boolean,
   days: number,
+  skipDays: readonly string[],
 ): { id: string; title: string; body: string; date: Date }[] {
-  return upcomingDates(r, now, days, skipToday).map((date, i) => {
-    const { title, body } = variantFor(r.variants ?? [r], dayNumber(date));
-    return { id: `${r.id}-${i}`, title, body, date };
-  });
+  const skip = new Set(skipDays.map((d) => reminderTimeOn(r, d).getTime()));
+  return upcomingDates(r, now, days, skipToday)
+    .filter((date) => !skip.has(date.getTime()))
+    .map((date, i) => {
+      const { title, body } = variantFor(r.variants ?? [r], dayNumber(date));
+      return { id: `${r.id}-${i}`, title, body, date };
+    });
 }
 
 type SyncArgs = Parameters<typeof replaceReminders>;
@@ -136,12 +145,13 @@ async function replaceReminders(
     plan,
     Platform.OS === 'ios' ? NotificationLimits.IOS_PENDING : Infinity,
     ROTATE_DAYS,
-    (r) => isQuietToday(r, done),
+    (r) => isQuietToday(r, done) || aheadFor(r, done).length > 0,
   );
   for (const r of plan) {
     const quiet = isQuietToday(r, done);
+    const ahead = aheadFor(r, done);
     if (r.variants) {
-      for (const d of rotated(r, now, quiet, days)) {
+      for (const d of rotated(r, now, quiet, days, ahead)) {
         await Notifications.scheduleNotificationAsync({
           identifier: d.id,
           content: {
@@ -159,7 +169,10 @@ async function replaceReminders(
       continue;
     }
     // Repeating triggers cannot skip today, so use one-off rest-day triggers.
-    const restTriggers = quiet ? restDayTriggers(r, now) : [];
+    const restTriggers =
+      quiet || ahead.length
+        ? restDayTriggers(r, now, { today: quiet, ahead })
+        : [];
     if (restTriggers.length) {
       for (const t of restTriggers) {
         await Notifications.scheduleNotificationAsync({

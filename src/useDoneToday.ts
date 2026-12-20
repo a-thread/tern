@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 
+import { useDayKey } from '@shared/hooks/useDayKey';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useActivity } from './domain/activity/ActivityContext';
 import { useFood } from './domain/food/FoodContext';
@@ -15,6 +16,7 @@ import { remindersDone } from './today/models/remindersDone';
 /** Today's completed goals, from the same items Today shows, and whether their data is loaded. */
 export function useDoneToday(): { done: DoneToday; ready: boolean } {
   const { isToday } = useViewedDay();
+  const today = useDayKey();
   const activity = useActivity();
   const unwell = useUnwellDays();
   const food = useFood();
@@ -40,6 +42,7 @@ export function useDoneToday(): { done: DoneToday; ready: boolean } {
   const done: DoneToday = {
     // An unwell day is as quiet as a rest day; medication reminders still fire on both.
     rest: activity.todayIsRest || unwell.todayIsUnwell,
+    quietAhead: [...unwell.days].filter((d) => d > today).sort(),
     ...viewed.current,
     weighIn: fromItems.weighIn,
     medications: fromItems.medications,

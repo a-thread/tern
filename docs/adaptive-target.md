@@ -71,7 +71,8 @@ Days marked unwell are left out so a bout of illness doesn't move the target:
   then, since it hasn't checked.
 - **Long stretches:** with few clean days left in the 21-day window the estimate drops back
   to _learning_ (it needs 14 fully logged days), so a long illness, or flares close together,
-  leaves the target as it is and says nothing. A suggestion is never forced out of thin data.
+  leaves the target as it is, and the card shows its learning progress, which doesn't count
+  the days left out. A suggestion is never forced out of thin data.
 - **Never inferred:** only days the person marked are excluded. Low intake, steps or sleep
   don't mark anything.
 

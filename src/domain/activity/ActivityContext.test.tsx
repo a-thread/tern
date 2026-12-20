@@ -299,22 +299,31 @@ describe('easing back in after unwell days', () => {
   const yesterday = addDays(todayKey, -1);
 
   it('eases today’s goal the day after an unwell day, and counts reaching it', async () => {
-    const { result, backend } = await setup(stepsRepo(2500), [], [yesterday]);
+    let steps = 0;
+    const repo: StepsRepository = {
+      status: async () => HealthAccess.Connected,
+      connect: async () => HealthAccess.Connected,
+      getRange: async () => ({ [todayKey]: steps }),
+    };
+    const { result, backend } = await setup(repo, [], [yesterday]);
     const goal = result.current.settings.settings.stepGoal;
-    const today = result.current.activity.days.at(-1)!;
+    const eased = result.current.activity.days.at(-1)!;
     expect(result.current.activity.easingToday).toBe(true);
-    expect(today.eased).toBe(true);
-    expect(today.goal).toBeLessThan(goal);
-    expect(today.goal).toBeGreaterThanOrEqual(goal / 2 - 100);
+    expect(eased.eased).toBe(true);
+    expect(eased.goal).toBeLessThan(goal);
+    expect(eased.goal).toBeGreaterThanOrEqual(goal / 2 - 100);
+
     // Judged against the eased goal, so the day counts and earns the award.
-    expect(today.reachedGoal).toBe(today.steps >= today.goal);
-    if (today.reachedGoal) {
-      await waitFor(async () =>
-        expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
-          'steps',
-        ),
-      );
-    }
+    steps = eased.goal;
+    await act(async () => {
+      await result.current.activity.refresh();
+    });
+    expect(result.current.activity.days.at(-1)!.reachedGoal).toBe(true);
+    await waitFor(async () =>
+      expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
+        'steps',
+      ),
+    );
   });
 
   it('leaves the goal alone with no unwell days, and once the climb is over', async () => {

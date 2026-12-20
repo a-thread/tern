@@ -103,6 +103,8 @@ export class NotificationLimits {
 export type DoneToday = {
   /** Rest or unwell day; medication reminders still fire. */
   rest: boolean;
+  /** Days after today already marked unwell, as day keys; medication reminders still fire. */
+  quietAhead: readonly string[];
   /** Core meals logged or marked "nothing today". */
   meals: boolean;
   /** Lunch logged, or marked "nothing today": the midday reminder is about it. */
@@ -121,6 +123,7 @@ export type DoneToday = {
 
 export const NOTHING_DONE: DoneToday = {
   rest: false,
+  quietAhead: [],
   meals: false,
   lunch: false,
   dinner: false,
@@ -493,28 +496,53 @@ export function upcomingDates(
   return out;
 }
 
+/** The reminder's time on a day key. */
+export function reminderTimeOn(
+  r: Pick<PlannedReminder, 'hour' | 'minute'>,
+  day: string,
+): Date {
+  const [y, m, d] = day.split('-').map(Number);
+  return new Date(y, m - 1, d, r.hour, r.minute);
+}
+
 /** Replacement trigger used to silence a reminder on a rest day. */
 export type RestTrigger =
   { id: string; weekday: number } | { id: string; date: Date };
 
-/** Replacement triggers that silence a repeating reminder for the rest of a rest day. */
+/**
+ * Replacement triggers that silence a repeating reminder for the rest of today (`today`) and on
+ * days to come (`ahead`, day keys), each dated a week out. Empty when none of those days has
+ * the reminder due.
+ */
 export function restDayTriggers(
   r: Pick<PlannedReminder, 'id' | 'hour' | 'minute' | 'weekday'>,
   now: Date,
+  {
+    today = true,
+    ahead = [],
+  }: { today?: boolean; ahead?: readonly string[] } = {},
 ): RestTrigger[] {
-  if (!upcomingDates(r, now, 1).length) return [];
-  const today = now.getDay() + 1;
-  const nextWeek = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate() + 7,
-    r.hour,
-    r.minute,
-  );
-  const out: RestTrigger[] = [{ id: `${r.id}-rest-${today}`, date: nextWeek }];
+  const silenced = [
+    ...(today ? upcomingDates(r, now, 1) : []),
+    ...ahead
+      .map((day) => reminderTimeOn(r, day))
+      .filter((d) => d > now && (!r.weekday || d.getDay() + 1 === r.weekday)),
+  ];
+  if (!silenced.length) return [];
+  const out: RestTrigger[] = silenced.map((d) => ({
+    id: `${r.id}-rest-${d.getDay() + 1}`,
+    date: new Date(
+      d.getFullYear(),
+      d.getMonth(),
+      d.getDate() + 7,
+      r.hour,
+      r.minute,
+    ),
+  }));
   if (!r.weekday) {
+    const off = new Set(silenced.map((d) => d.getDay() + 1));
     for (let weekday = 1; weekday <= 7; weekday++) {
-      if (weekday !== today)
+      if (!off.has(weekday))
         out.push({ id: `${r.id}-rest-${weekday}`, weekday });
     }
   }
