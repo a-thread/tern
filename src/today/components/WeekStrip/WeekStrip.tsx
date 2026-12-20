@@ -11,6 +11,7 @@ import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { DayRing } from './components/DayRing/DayRing';
+import { UnwellLink } from './components/UnwellLink/UnwellLink';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { easeLayout } from '../../utils/easeLayout';
 import { formatDayRange, weekdayLetter } from '@shared/utils/date';
@@ -212,6 +213,7 @@ export function WeekStrip({
           {t('today.weekStrip.thisWeeksRestDays')}
         </Text>
       ) : null}
+      <UnwellLink />
     </>
   );
 }

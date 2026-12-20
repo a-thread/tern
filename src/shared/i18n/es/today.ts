@@ -91,6 +91,21 @@ export const today: Messages<typeof en> = {
       'Un día más tranquilo usó un protector de racha. Tu racha sigue.',
     stillEditable: 'Aún hay tiempo',
   },
+  unwellDay: {
+    marked: 'Marcado como malestar',
+  },
+  unwellDayHero: {
+    unwell: 'Malestar',
+    yourStreakIsSafe: 'Tu racha está a salvo.',
+    yourStreakWasHeld: 'Tu racha se mantuvo.',
+    medicationStaysOn: 'Los recordatorios de medicación siguen activos.',
+    markTomorrowToo: 'Marcar también mañana',
+    clearUnwellDay: 'Quitar día de malestar',
+  },
+  unwellLink: {
+    unwellToday: '¿Malestar hoy?',
+    markThisDay: 'Marcar este día como malestar',
+  },
   restDayLists: {
     logSomething: 'Registrar algo',
   },
@@ -123,6 +138,8 @@ export const today: Messages<typeof en> = {
     goalReached: 'Meta alcanzada · {{movementSummary}}',
     restDay: 'Día de descanso',
     unwellDay: 'Día de malestar',
+    easingGoal:
+      'Meta de pasos de hoy: {{goal}}, subiendo a {{full}} para el {{day}}',
     goalReachedSteps: 'Meta alcanzada · {{stepGoal}} pasos',
     toGo: 'Faltan {{remaining}}',
     ofSteps: 'de {{stepGoal}} pasos',

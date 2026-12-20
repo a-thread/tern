@@ -9,6 +9,7 @@ import { useMilestoneReward } from './hooks/useMilestoneReward';
 import { useTodayRefresh } from './hooks/useTodayRefresh';
 import { useRestDay } from './hooks/useRestDay';
 import { useFrozenDay } from './hooks/useFrozenDay';
+import { useUnwellDay } from './hooks/useUnwellDay';
 import { useRestReveal } from './hooks/useRestReveal';
 import { useFlightKey } from './hooks/useFlightKey';
 import { useNoDayAhead } from './hooks/useNoDayAhead';
@@ -17,9 +18,11 @@ import { useWaterSheet } from '@shared/components/WaterSheet/hooks/useWaterSheet
 import { TodayHeader } from './components/TodayHeader';
 import { StepsHero } from './components/StepsHero/StepsHero';
 import { RestDayHero } from './components/RestDayHero';
+import { UnwellDayHero } from './components/UnwellDayHero/UnwellDayHero';
 import { FrozenDayHero } from './components/FrozenDayHero/FrozenDayHero';
 import { WeekStrip } from './components/WeekStrip/WeekStrip';
 import { RestDayLists } from './components/RestDayLists';
+import { UnwellDayLists } from './components/UnwellDayLists';
 import { DayLists } from './components/DayLists';
 import { CelebrationBurst } from './components/CelebrationBurst';
 import WaterSheet from '@shared/components/WaterSheet/WaterSheet';
@@ -35,7 +38,11 @@ export default function TodayScreen() {
   useNoDayAhead();
   const rest = useRestDay();
   const frozen = useFrozenDay();
-  const { calm, reveal } = useRestReveal(rest.isRest, rest.leaving);
+  const unwell = useUnwellDay();
+  const { calm, reveal } = useRestReveal(
+    rest.isRest || unwell.isUnwell,
+    rest.leaving,
+  );
   const { replayKey, flightKey } = useFlightKey();
 
   const waterSheet = useWaterSheet();
@@ -72,6 +79,8 @@ export default function TodayScreen() {
               <FrozenDayHero heroRef={heroRef} frozen={frozen} />
             ) : rest.showScene ? (
               <RestDayHero heroRef={heroRef} rest={rest} />
+            ) : unwell.isUnwell ? (
+              <UnwellDayHero heroRef={heroRef} unwell={unwell} />
             ) : (
               <StepsHero heroRef={heroRef} replayKey={flightKey} />
             )}
@@ -80,10 +89,12 @@ export default function TodayScreen() {
               stripRef={tips.stripRef}
               restRef={tips.restRef}
             />
-            {calm ? (
+            {calm && unwell.isUnwell ? (
+              <UnwellDayLists onReveal={reveal} />
+            ) : calm ? (
               <RestDayLists onReveal={reveal} leaving={rest.leaving} />
             ) : (
-              <DayLists resting={rest.isRest} />
+              <DayLists resting={rest.isRest || unwell.isUnwell} />
             )}
           </ScrollView>
         </WaterSplashLayer>

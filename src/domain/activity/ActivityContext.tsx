@@ -23,7 +23,7 @@ import {
   type DayRecord,
 } from './models/dayRecord';
 import { goalFor, StepGoal } from '../settings/models/stepGoalHistory';
-import { easedGoal, rampShares } from './models/recoveryRamp';
+import { easedGoal, fullGoalDay, rampShares } from './models/recoveryRamp';
 import { StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
 import { type HealthAppRepository } from '../health/healthApp.repository';
@@ -68,6 +68,8 @@ type ActivityContextValue = {
   todayIsRest: boolean;
   /** Today's goal is eased after unwell days; `days` holds the eased goal. */
   easingToday: boolean;
+  /** While easing: the day the goal is back to full. */
+  easeEndsOn: string | null;
   refresh: () => Promise<HealthAccess | 'failed'>;
   connect: () => Promise<HealthAccess>;
   /** False if the week's allowance is used up. */
@@ -215,6 +217,20 @@ export function ActivityProvider({
   const todayIsRest = restSet.has(today) && !unwell.todayIsUnwell;
 
   const easingToday = shares.has(today);
+  const easeEndsOn = useMemo(
+    () =>
+      easingToday
+        ? fullGoalDay(
+            unwell.days,
+            goalChanges
+              .map((c) => c.from)
+              .filter((f) => f !== StepGoal.SINCE_ALWAYS),
+            addDays(today, -(HISTORY_DAYS - 1)),
+            today,
+          )
+        : null,
+    [easingToday, unwell.days, goalChanges, today],
+  );
   const goalReachedToday = todaySteps >= goalOn(today);
   const movedToGoalToday =
     movementGoal > 0 && movement.todayGoalMinutes >= movementGoal;
@@ -299,6 +315,7 @@ export function ActivityProvider({
       restLeft,
       todayIsRest,
       easingToday,
+      easeEndsOn,
       refresh,
       connect,
       takeRestDay,
@@ -321,6 +338,7 @@ export function ActivityProvider({
       restLeft,
       todayIsRest,
       easingToday,
+      easeEndsOn,
       refresh,
       connect,
       takeRestDay,

@@ -88,6 +88,21 @@ export const today = {
     lighterDay: 'A lighter day used a streak freeze. Your streak carried on.',
     stillEditable: 'Still time',
   },
+  unwellDay: {
+    marked: 'Marked unwell',
+  },
+  unwellDayHero: {
+    unwell: 'Unwell',
+    yourStreakIsSafe: 'Your streak is safe.',
+    yourStreakWasHeld: 'Your streak was held.',
+    medicationStaysOn: 'Medication reminders stay on.',
+    markTomorrowToo: 'Mark tomorrow too',
+    clearUnwellDay: 'Clear unwell day',
+  },
+  unwellLink: {
+    unwellToday: 'Unwell today?',
+    markThisDay: 'Mark this day unwell',
+  },
   restDayLists: {
     logSomething: 'Log something',
   },
@@ -119,6 +134,7 @@ export const today = {
     goalReached: 'Goal reached · {{movementSummary}}',
     restDay: 'Rest day',
     unwellDay: 'Unwell day',
+    easingGoal: 'Step goal today: {{goal}}, rising to {{full}} by {{day}}',
     goalReachedSteps: 'Goal reached · {{stepGoal}} steps',
     toGo: '{{remaining}} to go',
     ofSteps: 'of {{stepGoal}} steps',

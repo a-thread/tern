@@ -309,6 +309,7 @@ describe('easing back in after unwell days', () => {
     const goal = result.current.settings.settings.stepGoal;
     const eased = result.current.activity.days.at(-1)!;
     expect(result.current.activity.easingToday).toBe(true);
+    expect(result.current.activity.easeEndsOn).toBe(addDays(todayKey, 2));
     expect(eased.eased).toBe(true);
     expect(eased.goal).toBeLessThan(goal);
     expect(eased.goal).toBeGreaterThanOrEqual(goal / 2 - 100);
@@ -329,6 +330,7 @@ describe('easing back in after unwell days', () => {
   it('leaves the goal alone with no unwell days, and once the climb is over', async () => {
     const none = await setup(stepsRepo(1000));
     expect(none.result.current.activity.easingToday).toBe(false);
+    expect(none.result.current.activity.easeEndsOn).toBeNull();
     expect(none.result.current.activity.days.at(-1)!.eased).toBe(false);
     const old = await setup(stepsRepo(1000), [], [addDays(todayKey, -5)]);
     expect(old.result.current.activity.easingToday).toBe(false);

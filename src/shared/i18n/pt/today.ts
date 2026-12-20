@@ -92,6 +92,21 @@ export const today: Messages<typeof en> = {
       'Um dia mais leve usou um protetor de sequência. Sua sequência continuou.',
     stillEditable: 'Ainda dá tempo',
   },
+  unwellDay: {
+    marked: 'Marcado como indisposição',
+  },
+  unwellDayHero: {
+    unwell: 'Indisposição',
+    yourStreakIsSafe: 'Sua sequência está garantida.',
+    yourStreakWasHeld: 'Sua sequência foi mantida.',
+    medicationStaysOn: 'Os lembretes de medicação continuam ativos.',
+    markTomorrowToo: 'Marcar amanhã também',
+    clearUnwellDay: 'Remover dia de indisposição',
+  },
+  unwellLink: {
+    unwellToday: 'Indisposição hoje?',
+    markThisDay: 'Marcar este dia como indisposição',
+  },
   restDayLists: {
     logSomething: 'Registrar algo',
   },
@@ -124,6 +139,8 @@ export const today: Messages<typeof en> = {
     goalReached: 'Meta atingida · {{movementSummary}}',
     restDay: 'Dia de descanso',
     unwellDay: 'Dia de indisposição',
+    easingGoal:
+      'Meta de passos de hoje: {{goal}}, subindo para {{full}} até {{day}}',
     goalReachedSteps: 'Meta atingida · {{stepGoal}} passos',
     toGo: 'Faltam {{remaining}}',
     ofSteps: 'de {{stepGoal}} passos',

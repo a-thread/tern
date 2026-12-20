@@ -18,7 +18,7 @@ import { useActivity } from '@/domain/activity/ActivityContext';
 import { greetingFor } from './models/greeting';
 import { noStepsLine } from './models/noStepsLine';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
-import { addDays, formatLongDate } from '@shared/utils/date';
+import { addDays, formatLongDate, weekdayName } from '@shared/utils/date';
 import { DayState } from '@shared/models/dayState';
 import { useMovement } from '@/domain/movement/MovementContext';
 import {
@@ -41,8 +41,15 @@ export function StepsHero({
   const s = useStyles();
   const navigation = useRootNavigation();
   const { settings } = useSettings();
-  const { todaySteps, streak, freezes, status, stepsReadable, days } =
-    useActivity();
+  const {
+    todaySteps,
+    streak,
+    freezes,
+    status,
+    stepsReadable,
+    days,
+    easeEndsOn,
+  } = useActivity();
   const greeting = greetingFor();
   const movement = useMovement();
   const { day, today, isToday, editable } = useViewedDay();
@@ -167,6 +174,15 @@ export function StepsHero({
                   })}
           </Text>
         )}
+        {isToday && easeEndsOn ? (
+          <Text style={s.stepSub}>
+            {t('today.stepsHero.easingGoal', {
+              goal: formatNumber(stepGoal),
+              full: formatNumber(settings.stepGoal),
+              day: weekdayName(easeEndsOn, { inSentence: true }),
+            })}
+          </Text>
+        ) : null}
         {/* Movement is the other way to a goal day, so it's logged from here (today and yesterday). */}
         {movement.enabled && editable ? (
           <Pressable

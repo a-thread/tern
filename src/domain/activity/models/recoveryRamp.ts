@@ -65,3 +65,21 @@ export function easedGoal(goal: number, share: number): number {
     Math.round((goal * share) / RecoveryRamp.ROUND) * RecoveryRamp.ROUND;
   return Math.min(goal, Math.max(eased, StepGoal.MIN));
 }
+
+/** The first day at the full goal after today: unwell days marked ahead don't count as one. */
+export function fullGoalDay(
+  unwellDays: ReadonlySet<string>,
+  changedOn: readonly string[],
+  from: string,
+  today: string,
+): string {
+  const shares = rampShares(
+    unwellDays,
+    changedOn,
+    from,
+    addDays(today, RecoveryRamp.MAX_DAYS),
+  );
+  let d = addDays(today, 1);
+  while (shares.has(d) || unwellDays.has(d)) d = addDays(d, 1);
+  return d;
+}
