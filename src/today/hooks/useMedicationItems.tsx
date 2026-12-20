@@ -3,6 +3,7 @@ import React from 'react';
 import { useMedication } from '../../domain/medication/MedicationContext';
 import { formatMinutes } from '../../domain/settings/models/reminderPlan';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
+import { BurstLooks } from '@shared/components/PickBurst/models/burstLook';
 import { t } from '@shared/i18n/i18n';
 import { RowButton } from '../components/RowButton/RowButton';
 import { UndoWord } from '../components/UndoWord/UndoWord';
@@ -36,6 +37,7 @@ export function useMedicationItems(): TodayItem[] {
             right: (
               <RowButton
                 label={t('today.leftToDoList.markTaken')}
+                confirmLabel={t('today.leftToDoList.taken')}
                 accessibilityLabel={t('today.leftToDoList.markDueTaken', {
                   name: m.name,
                   minutes: formatMinutes(m.at),
@@ -51,6 +53,7 @@ export function useMedicationItems(): TodayItem[] {
       done: {
         title: t('today.doneList.took', { name: m.name }),
         brief: t('today.doneList.tookBrief', { name: m.name }),
+        burst: BurstLooks.DIAL,
         // Mirrors "Mark taken" in Left to do: the row is the action (today and yesterday).
         right: editable ? <UndoWord /> : undefined,
         onPress: editable ? () => setTaken(m.id, false) : undefined,
