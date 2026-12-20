@@ -17,8 +17,14 @@ export function useRestReveal(
     setRevealedFor(revealKey);
   }, [revealKey]);
 
-  // A reveal ends with the calm day, so marking it again starts calm.
-  if (!isRest && !leaving && revealedFor !== null) setRevealedFor(null);
+  // A reveal ends when its own day stops being calm, so marking it again starts calm.
+  if (
+    revealedFor !== null &&
+    revealedFor !== revealKey &&
+    revealedFor.startsWith(`${day}|`) &&
+    !leaving
+  )
+    setRevealedFor(null);
   const calm = (isRest || leaving) && revealedFor !== revealKey;
   return { calm, reveal };
 }
