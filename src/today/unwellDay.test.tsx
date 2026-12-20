@@ -13,7 +13,7 @@ import {
   SettingsProvider,
   useSettings,
 } from '../domain/settings/SettingsContext';
-import { WeightProvider } from '../domain/weight/WeightContext';
+import { WeightProvider, useWeight } from '../domain/weight/WeightContext';
 import { MedicationProvider } from '../domain/medication/MedicationContext';
 import { WaterProvider } from '../domain/water/WaterContext';
 import { MoodProvider } from '../domain/mood/MoodContext';
@@ -119,9 +119,11 @@ function Providers({
 
 let activity: ReturnType<typeof useActivity>;
 let settings: ReturnType<typeof useSettings>;
+let weight: ReturnType<typeof useWeight>;
 function Grab() {
   activity = useActivity();
   settings = useSettings();
+  weight = useWeight();
   return null;
 }
 
@@ -149,6 +151,16 @@ const IRON = {
 };
 
 describe('Today on an unwell day', () => {
+  it('keeps everything logged under "Today so far", without the meal actions', async () => {
+    const ui = await open([dayKey()]);
+    await waitFor(() => expect(settings.ready).toBe(true));
+    act(() => settings.updateSettings({ trackWeight: true }));
+    act(() => weight.addWeightEntry(150));
+    await waitFor(() => expect(ui.getByText('Today so far')).toBeTruthy());
+    expect(ui.getByText('Weighed in')).toBeTruthy();
+    expect(ui.queryByText('Log breakfast')).toBeNull();
+  });
+
   it('keeps medication due, and hides the meals until "Log something"', async () => {
     const ui = await open([dayKey()]);
     await waitFor(() => expect(settings.ready).toBe(true));

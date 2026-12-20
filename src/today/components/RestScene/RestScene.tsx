@@ -35,6 +35,8 @@ interface RestSceneProps {
   note?: string;
   /** A link after the note, to where what it says can be changed. */
   noteLink?: NoteLink;
+  /** Under the caption, for links that act on the day. */
+  footer?: React.ReactNode;
 }
 
 export function RestScene({
@@ -50,6 +52,7 @@ export function RestScene({
   detail,
   note,
   noteLink,
+  footer,
 }: RestSceneProps) {
   const styles = useStyles();
   const pose = useScenePose({ entrance, leaving, onLeft, onTouchdown });
@@ -80,6 +83,7 @@ export function RestScene({
         note={note}
         noteLink={noteLink}
       />
+      {footer}
     </View>
   );
 }

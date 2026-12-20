@@ -11,16 +11,14 @@ import { Arrive } from './components/Arrive/Arrive';
 import { useArrivals } from './hooks/useArrivals';
 import { DoneBadge } from '../ItemRow/components/DoneBadge';
 import { foldedRows, foldLabel, foldSummary } from './models/doneFold';
-import type { TrackerId } from '../../models/tracker';
 import { t } from '@shared/i18n/i18n';
 
 /** Read-only before yesterday, except "Meals logged" still opens the day in Food. Past four rows it folds into one. */
 export function DoneList({
   quietWhenEmpty = false,
-  only,
-}: { quietWhenEmpty?: boolean; only?: readonly TrackerId[] } = {}) {
+}: { quietWhenEmpty?: boolean } = {}) {
   const { day, today, isToday, editable } = useViewedDay();
-  const items = useTodayItems().filter((i) => !only || only.includes(i.id));
+  const items = useTodayItems();
   const done = items.flatMap(({ key, done: row }) =>
     row ? [{ key, row, right: row.right }] : [],
   );

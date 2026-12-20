@@ -7,16 +7,21 @@ import {
   type HostInstance,
 } from 'react-native';
 
-import { font, radius, space } from '@shared/theme';
+import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { remindersOn } from '@/domain/settings/models/reminderPlan';
 import { t } from '@shared/i18n/i18n';
+import { RestScene } from '../RestScene/RestScene';
+import { UnwellBackdrop } from './components/UnwellBackdrop/UnwellBackdrop';
+import { restDetail } from '../../models/restDetail';
 import type { UnwellDay } from '../../hooks/useUnwellDay';
 
-/** A calm card in place of the sky: no scene, nothing to reach. */
+const settled = () => {};
+
+/** The rest day's card with a violet night: the tern is already there, nothing flies in. */
 export function UnwellDayHero({
   heroRef,
   unwell,
@@ -27,89 +32,74 @@ export function UnwellDayHero({
   const s = useStyles();
   const { isToday } = useViewedDay();
   const { settings } = useSettings();
-  const { stepsReadable } = useActivity();
+  const { stepsReadable, streak } = useActivity();
   const medicationOn =
     isToday &&
     settings.medications.length > 0 &&
     remindersOn(settings.reminders, { ...settings, readSteps: stepsReadable })
       .medication;
+  const showTomorrow = isToday && !unwell.tomorrowMarked;
 
   return (
-    <View ref={heroRef} collapsable={false} style={s.card}>
-      <View style={s.pill}>
-        <Text style={s.pillText}>{t('today.unwellDayHero.unwell')}</Text>
-      </View>
-      <Text style={s.line}>
-        {isToday
+    <RestScene
+      heroRef={heroRef}
+      entrance={false}
+      leaving={false}
+      onLeft={settled}
+      Backdrop={UnwellBackdrop}
+      icon='weather-night'
+      title={t('today.unwellDayHero.unwell')}
+      line={
+        isToday
           ? t('today.unwellDayHero.yourStreakIsSafe')
-          : t('today.unwellDayHero.yourStreakWasHeld')}
-      </Text>
-      {medicationOn ? (
-        <Text style={s.note}>{t('today.unwellDayHero.medicationStaysOn')}</Text>
-      ) : null}
-      {isToday && !unwell.tomorrowMarked ? (
-        <Pressable
-          onPress={unwell.keepTomorrow}
-          hitSlop={8}
-          accessibilityRole='button'
-        >
-          <Text style={s.link}>{t('today.unwellDayHero.markTomorrowToo')}</Text>
-        </Pressable>
-      ) : null}
-      {unwell.canEdit ? (
-        <Pressable
-          onPress={unwell.clear}
-          hitSlop={8}
-          accessibilityRole='button'
-        >
-          <Text style={s.link}>{t('today.unwellDayHero.clearUnwellDay')}</Text>
-        </Pressable>
-      ) : null}
-    </View>
+          : t('today.unwellDayHero.yourStreakWasHeld')
+      }
+      detail={restDetail(null, isToday ? streak : 0)}
+      note={
+        medicationOn ? t('today.unwellDayHero.medicationStaysOn') : undefined
+      }
+      footer={
+        showTomorrow || unwell.canEdit ? (
+          <View style={s.links}>
+            {showTomorrow ? (
+              <Pressable
+                onPress={unwell.keepTomorrow}
+                hitSlop={8}
+                accessibilityRole='button'
+              >
+                <Text style={s.link}>
+                  {t('today.unwellDayHero.markTomorrowToo')}
+                </Text>
+              </Pressable>
+            ) : null}
+            {unwell.canEdit ? (
+              <Pressable
+                onPress={unwell.clear}
+                hitSlop={8}
+                accessibilityRole='button'
+              >
+                <Text style={s.link}>
+                  {t('today.unwellDayHero.clearUnwellDay')}
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : undefined
+      }
+    />
   );
 }
 
 const useStyles = themedStyles(({ colors }) =>
   StyleSheet.create({
-    card: {
-      backgroundColor: colors.card,
-      borderRadius: radius.lg,
-      borderWidth: 1,
-      borderColor: colors.border,
-      padding: space.lg,
-      marginTop: space.xs,
-      alignItems: 'center',
-      gap: space.sm,
+    links: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      columnGap: space.lg,
+      rowGap: space.xs,
+      marginTop: space.md,
+      paddingHorizontal: space.xs,
     },
-    pill: {
-      backgroundColor: colors.violetTint,
-      borderRadius: radius.pill,
-      paddingHorizontal: 12,
-      paddingVertical: 4,
-    },
-    pillText: {
-      fontFamily: font.semibold,
-      fontSize: 12,
-      color: colors.violet,
-    },
-    line: {
-      fontFamily: font.body,
-      fontSize: 15,
-      color: colors.ink,
-      textAlign: 'center',
-    },
-    note: {
-      fontFamily: font.body,
-      fontSize: 12,
-      color: colors.ink3,
-      textAlign: 'center',
-    },
-    link: {
-      fontFamily: font.semibold,
-      fontSize: 12,
-      color: colors.driftwood,
-      textAlign: 'center',
-      marginTop: space.xs,
-    },
+    link: { fontFamily: font.semibold, fontSize: 12, color: colors.coral },
   }),
 );

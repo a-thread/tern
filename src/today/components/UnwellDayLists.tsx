@@ -7,14 +7,14 @@ import { DayNoteCard } from './DayNoteCard/DayNoteCard';
 import { LogSomethingLink } from './LogSomethingLink';
 import { UnwellTrackers } from '../models/unwellTrackers';
 
-/** Medication, water and the check-in; "Log something" brings back the usual lists. */
+/** What was logged stays in "Today so far"; only medication, water and the check-in are left to do. */
 export function UnwellDayLists({ onReveal }: { onReveal: () => void }) {
   const { editable } = useViewedDay();
 
   return (
     <>
       <LeftToDoList only={UnwellTrackers.SHOWN} />
-      <DoneList only={UnwellTrackers.SHOWN} quietWhenEmpty />
+      <DoneList quietWhenEmpty />
       {editable ? <LogSomethingLink onPress={onReveal} /> : null}
       <DayNoteCard />
     </>
