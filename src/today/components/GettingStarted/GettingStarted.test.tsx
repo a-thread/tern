@@ -14,8 +14,8 @@ import { createMemoryHealthAppRepository } from '@/domain/health/healthApp.repos
 import { HealthAppState } from '@/domain/health/models/healthAppState';
 import { Onboarding } from '@/domain/settings/models/onboarding';
 import { GettingStarted } from './GettingStarted';
-import { SickDaysProvider } from '@/domain/sick-days/SickDaysContext';
-import { createMemorySickDaysRepository } from '@/domain/sick-days/sickDays.repository';
+import { UnwellDaysProvider } from '@/domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
 
 jest.mock('@/navigation/useAppNavigation', () => ({
   useRootNavigation: () => ({ navigate: jest.fn() }),
@@ -37,7 +37,7 @@ async function open(app: HealthAppState) {
         <ViewedDayProvider>
           <WaypointsProvider repo={backend.waypoints}>
             <MovementProvider repo={backend.movement}>
-              <SickDaysProvider repo={createMemorySickDaysRepository()}>
+              <UnwellDaysProvider repo={createMemoryUnwellDaysRepository()}>
                 <ActivityProvider
                   steps={createUnavailableStepsRepository()}
                   restDays={backend.restDays}
@@ -45,7 +45,7 @@ async function open(app: HealthAppState) {
                 >
                   <GettingStarted />
                 </ActivityProvider>
-              </SickDaysProvider>
+              </UnwellDaysProvider>
             </MovementProvider>
           </WaypointsProvider>
         </ViewedDayProvider>

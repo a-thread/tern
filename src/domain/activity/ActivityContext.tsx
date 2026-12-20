@@ -32,7 +32,7 @@ import { sameDays, sameSteps } from './utils/sameData';
 import { addSteps } from './utils/addSteps';
 import { streakBonus, WaypointSource } from '../waypoints/models/waypoint';
 import { useMovement } from '../movement/MovementContext';
-import { useSickDays } from '../sick-days/SickDaysContext';
+import { useUnwellDays } from '../unwell-days/UnwellDaysContext';
 import { t } from '@shared/i18n/i18n';
 import { DayState } from '@shared/models/dayState';
 
@@ -98,7 +98,7 @@ export function ActivityProvider({
   const { settings, ready: settingsReady } = useSettings();
   const today = useDayKey();
   const movement = useMovement();
-  const sick = useSickDays();
+  const unwell = useUnwellDays();
   const movementGoal = movement.enabled ? settings.movementGoalMinutes : 0;
 
   const [status, setStatus] = useState<HealthAccess>(HealthAccess.Unavailable);
@@ -154,7 +154,7 @@ export function ActivityProvider({
       buildDays({
         stepsByDay,
         restDays: restSet,
-        sickDays: sick.days,
+        unwellDays: unwell.days,
         goalFor: (day) =>
           goalFor(settings.stepGoalHistory, settings.stepGoal, day),
         restPerWeek: settings.restDaysPerWeek,
@@ -169,7 +169,7 @@ export function ActivityProvider({
       movementGoal,
       stepsByDay,
       restSet,
-      sick.days,
+      unwell.days,
       settings.stepGoal,
       settings.stepGoalHistory,
       settings.restDaysPerWeek,
@@ -185,8 +185,8 @@ export function ActivityProvider({
   const week = useMemo(() => weekOf(days, today), [days, today]);
   const restLeft = restDaysLeft(days, today, settings.restDaysPerWeek);
   const todaySteps = stepsByDay[today] ?? 0;
-  // A sick day replaces a rest day, so it neither shows as rest nor earns the rest waypoint.
-  const todayIsRest = restSet.has(today) && !sick.todayIsSick;
+  // An unwell day replaces a rest day, so it neither shows as rest nor earns the rest waypoint.
+  const todayIsRest = restSet.has(today) && !unwell.todayIsUnwell;
 
   const goalReachedToday = todaySteps >= settings.stepGoal;
   const movedToGoalToday =
@@ -204,14 +204,14 @@ export function ActivityProvider({
     judging && movement.ready && (stepsReadable || movementGoal > 0),
   );
 
-  // Judged on the stored day, so marking a rest day sick doesn't take its award back.
+  // Judged on the stored day, so marking a rest day unwell doesn't take its award back.
   useAward(WaypointSource.Rest, restSet.has(today), judging);
 
   // Paid on the day the streak reaches a milestone. If today falls short, the streak drops a
   // day and the bonus is revoked at the amount given (the next milestone's).
   const lastDay = days[days.length - 1];
-  // A goal day marked sick adds nothing to the streak, but a bonus it earned stays.
-  const heldGoal = lastDay?.state === DayState.Sick && lastDay.reachedGoal;
+  // A goal day marked unwell adds nothing to the streak, but a bonus it earned stays.
+  const heldGoal = lastDay?.state === DayState.Unwell && lastDay.reachedGoal;
   const reachedToday = lastDay ? addsToStreak(lastDay) || heldGoal : false;
   const counted = heldGoal ? streak + 1 : streak;
   const bonus = streakBonus(counted);
@@ -223,11 +223,11 @@ export function ActivityProvider({
   );
 
   const takeRestDay = useCallback(() => {
-    if (todayIsRest || sick.todayIsSick || restLeft <= 0) return false;
+    if (todayIsRest || unwell.todayIsUnwell || restLeft <= 0) return false;
     setRestList((prev) => [...prev, today]);
     persist(restRepo.add(today), REST_FAILURE);
     return true;
-  }, [todayIsRest, sick.todayIsSick, restLeft, today, restRepo, persist]);
+  }, [todayIsRest, unwell.todayIsUnwell, restLeft, today, restRepo, persist]);
 
   const undoRestDay = useCallback(
     (day: string = today) => {

@@ -36,8 +36,8 @@ import { HealthAccess } from '../domain/health/models/healthAccess';
 import { useRestDay } from './hooks/useRestDay';
 import { RestScenes } from './models/restScene';
 import TodayScreen from './TodayScreen';
-import { SickDaysProvider } from '@/domain/sick-days/SickDaysContext';
-import { createMemorySickDaysRepository } from '@/domain/sick-days/sickDays.repository';
+import { UnwellDaysProvider } from '@/domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
 
 // With reduce motion on nothing flies or loops, so the scene is easy to test: it is just
 // there, or not.
@@ -95,8 +95,8 @@ function Providers({
                     <WaterProvider repo={backend.water}>
                       <MoodProvider repo={backend.mood}>
                         <MovementProvider repo={backend.movement}>
-                          <SickDaysProvider
-                            repo={createMemorySickDaysRepository()}
+                          <UnwellDaysProvider
+                            repo={createMemoryUnwellDaysRepository()}
                           >
                             <ActivityProvider
                               steps={backend.steps}
@@ -108,7 +108,7 @@ function Providers({
                                 </SleepProvider>
                               </DayNotesProvider>
                             </ActivityProvider>
-                          </SickDaysProvider>
+                          </UnwellDaysProvider>
                         </MovementProvider>
                       </MoodProvider>
                     </WaterProvider>

@@ -208,10 +208,10 @@ export class LocalSchema {
       ...outboxTriggers('sleep_nights', ['day']),
     ].join(';\n'),
 
-    // 12: days marked sick
+    // 12: days marked unwell
     [
-      `CREATE TABLE sick_days (day TEXT PRIMARY KEY NOT NULL)`,
-      ...outboxTriggers('sick_days', ['day']),
+      `CREATE TABLE unwell_days (day TEXT PRIMARY KEY NOT NULL)`,
+      ...outboxTriggers('unwell_days', ['day']),
     ].join(';\n'),
   ];
 

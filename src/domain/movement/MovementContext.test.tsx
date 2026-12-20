@@ -22,8 +22,8 @@ import {
   createMemoryMovementRepository,
   createMemoryWorkoutsSource,
 } from './movement.repository';
-import { SickDaysProvider } from '@/domain/sick-days/SickDaysContext';
-import { createMemorySickDaysRepository } from '@/domain/sick-days/sickDays.repository';
+import { UnwellDaysProvider } from '@/domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
 
 async function setup() {
   // No steps at all, so only movement can make today a goal day.
@@ -37,14 +37,14 @@ async function setup() {
         <WaypointsProvider repo={backend.waypoints}>
           <FoodProvider repo={backend.food}>
             <MovementProvider repo={backend.movement}>
-              <SickDaysProvider repo={createMemorySickDaysRepository()}>
+              <UnwellDaysProvider repo={createMemoryUnwellDaysRepository()}>
                 <ActivityProvider
                   steps={backend.steps}
                   restDays={backend.restDays}
                 >
                   {children}
                 </ActivityProvider>
-              </SickDaysProvider>
+              </UnwellDaysProvider>
             </MovementProvider>
           </FoodProvider>
         </WaypointsProvider>

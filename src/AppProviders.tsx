@@ -19,9 +19,9 @@ import {
   useWaypoints,
 } from './domain/waypoints/WaypointsContext';
 import {
-  SickDaysProvider,
-  useSickDays,
-} from './domain/sick-days/SickDaysContext';
+  UnwellDaysProvider,
+  useUnwellDays,
+} from './domain/unwell-days/UnwellDaysContext';
 import {
   ActivityProvider,
   useActivity,
@@ -91,14 +91,16 @@ const PROVIDERS: readonly Entry[] = [
     ),
   },
   {
-    // Above Activity and Food, which leave sick days out of what they compute.
-    name: 'sickDays',
+    // Above Activity and Food, which leave unwell days out of what they compute.
+    name: 'unwellDays',
     needs: [],
-    wrap: (c, b) => <SickDaysProvider repo={b.sickDays}>{c}</SickDaysProvider>,
+    wrap: (c, b) => (
+      <UnwellDaysProvider repo={b.unwellDays}>{c}</UnwellDaysProvider>
+    ),
   },
   {
     name: 'food',
-    needs: ['waypoints', 'sickDays'],
+    needs: ['waypoints', 'unwellDays'],
     wrap: (c, b) => <FoodProvider repo={b.food}>{c}</FoodProvider>,
   },
   {
@@ -177,7 +179,7 @@ const PROVIDERS: readonly Entry[] = [
   },
   {
     name: 'activity',
-    needs: ['settings', 'waypoints', 'movement', 'sickDays'],
+    needs: ['settings', 'waypoints', 'movement', 'unwellDays'],
     wrap: (c, b) => (
       <ActivityProvider
         steps={b.steps}
@@ -225,7 +227,7 @@ function LoadGate({ children }: { children: React.ReactNode }) {
   const ready = [
     useSettings().ready,
     useFood().ready,
-    useSickDays().ready,
+    useUnwellDays().ready,
     useWeight().ready,
     useMedication().ready,
     useWater().ready,

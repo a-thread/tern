@@ -29,7 +29,7 @@ export const trends = {
     partial: 'partial',
     rest: 'rest',
     frozen: 'freeze',
-    sick: 'sick',
+    unwell: 'unwell',
     none: 'no steps',
   },
   tappedDay: {
@@ -37,7 +37,7 @@ export const trends = {
     partial: 'partial',
     rest: 'rest day',
     frozen: 'covered by a streak freeze',
-    sick: 'sick day',
+    unwell: 'marked unwell',
     none: 'no steps',
   },
 

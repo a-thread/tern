@@ -12,10 +12,10 @@ import { type StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
 import { WaypointSource } from '../waypoints/models/waypoint';
 import {
-  SickDaysProvider,
-  useSickDays,
-} from '@/domain/sick-days/SickDaysContext';
-import { createMemorySickDaysRepository } from '@/domain/sick-days/sickDays.repository';
+  UnwellDaysProvider,
+  useUnwellDays,
+} from '@/domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
 
 const todayKey = dayKey();
 
@@ -34,25 +34,25 @@ const stepsRepo = (
 async function setup(
   steps: StepsRepository,
   restDays: string[] = [],
-  sickDays: string[] = [],
+  unwellDays: string[] = [],
 ) {
   const backend: Backend = { ...createMemoryBackend(), steps };
   for (const day of restDays) await backend.restDays.add(day);
-  const sickRepo = createMemorySickDaysRepository();
-  for (const day of sickDays) await sickRepo.add(day);
+  const unwellRepo = createMemoryUnwellDaysRepository();
+  for (const day of unwellDays) await unwellRepo.add(day);
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <SettingsProvider repo={backend.settings}>
       <WaypointsProvider repo={backend.waypoints}>
         <FoodProvider repo={backend.food}>
           <MovementProvider repo={backend.movement}>
-            <SickDaysProvider repo={sickRepo}>
+            <UnwellDaysProvider repo={unwellRepo}>
               <ActivityProvider
                 steps={backend.steps}
                 restDays={backend.restDays}
               >
                 {children}
               </ActivityProvider>
-            </SickDaysProvider>
+            </UnwellDaysProvider>
           </MovementProvider>
         </FoodProvider>
       </WaypointsProvider>
@@ -63,7 +63,7 @@ async function setup(
       activity: useActivity(),
       points: useWaypoints(),
       settings: useSettings(),
-      sick: useSickDays(),
+      unwell: useUnwellDays(),
     }),
     { wrapper },
   );
@@ -218,18 +218,18 @@ describe('rest days', () => {
   });
 });
 
-describe('sick days', () => {
+describe('unwell days', () => {
   const yesterday = addDays(todayKey, -1);
 
-  it('a sick day is not rest, takes no rest day, and returns the allowance', async () => {
+  it('an unwell day is not rest, takes no rest day, and returns the allowance', async () => {
     const { result } = await setup(stepsRepo(1000), [yesterday], [yesterday]);
     const day = result.current.activity.days.find((d) => d.day === yesterday)!;
-    expect(day.chosenSick).toBe(true);
+    expect(day.chosenUnwell).toBe(true);
     expect(day.chosenRest).toBe(false);
     expect(result.current.activity.restLeft).toBe(2);
   });
 
-  it('refuses a rest day today while today is sick', async () => {
+  it('refuses a rest day today while today is unwell', async () => {
     const { result } = await setup(stepsRepo(1000), [], [todayKey]);
     let taken = true;
     await act(async () => {
@@ -239,7 +239,7 @@ describe('sick days', () => {
     expect(result.current.activity.todayIsRest).toBe(false);
   });
 
-  it('keeps the rest award when a rest day is marked sick', async () => {
+  it('keeps the rest award when a rest day is marked unwell', async () => {
     const { result, backend } = await setup(stepsRepo(1000));
     await act(async () => {
       result.current.activity.takeRestDay();
@@ -251,7 +251,7 @@ describe('sick days', () => {
     );
     const before = result.current.points.waypoints;
     await act(async () => {
-      result.current.sick.markSick();
+      result.current.unwell.markUnwell();
     });
     expect(result.current.activity.todayIsRest).toBe(false);
     expect(result.current.points.waypoints).toBe(before);
@@ -260,7 +260,7 @@ describe('sick days', () => {
     );
   });
 
-  it('keeps the step award when a goal day is marked sick', async () => {
+  it('keeps the step award when a goal day is marked unwell', async () => {
     const { result, backend } = await setup(stepsRepo(9000));
     await waitFor(async () =>
       expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
@@ -269,9 +269,9 @@ describe('sick days', () => {
     );
     const before = result.current.points.waypoints;
     await act(async () => {
-      result.current.sick.markSick();
+      result.current.unwell.markUnwell();
     });
-    expect(result.current.activity.days.at(-1)!.chosenSick).toBe(true);
+    expect(result.current.activity.days.at(-1)!.chosenUnwell).toBe(true);
     expect(result.current.points.waypoints).toBe(before);
   });
 });

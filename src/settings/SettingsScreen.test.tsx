@@ -18,8 +18,8 @@ import { SubscriptionProvider } from '../domain/subscription/SubscriptionContext
 import WaterSettingsScreen from './water/WaterSettingsScreen';
 import FoodSettingsScreen from './food/FoodSettingsScreen';
 import SettingsScreen from './SettingsScreen';
-import { SickDaysProvider } from '@/domain/sick-days/SickDaysContext';
-import { createMemorySickDaysRepository } from '@/domain/sick-days/sickDays.repository';
+import { UnwellDaysProvider } from '@/domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDays.repository';
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
@@ -52,7 +52,9 @@ async function open(screen: React.ReactElement) {
               <DataProvider repo={backend.data}>
                 <WaypointsProvider repo={backend.waypoints}>
                   <MovementProvider repo={backend.movement}>
-                    <SickDaysProvider repo={createMemorySickDaysRepository()}>
+                    <UnwellDaysProvider
+                      repo={createMemoryUnwellDaysRepository()}
+                    >
                       <ActivityProvider
                         steps={backend.steps}
                         restDays={backend.restDays}
@@ -63,7 +65,7 @@ async function open(screen: React.ReactElement) {
                           {screen}
                         </SleepProvider>
                       </ActivityProvider>
-                    </SickDaysProvider>
+                    </UnwellDaysProvider>
                   </MovementProvider>
                 </WaypointsProvider>
               </DataProvider>

@@ -1,32 +1,32 @@
--- Sick days: days the user chose to mark as sick. Like rest days they hold the streak, but they
+-- Unwell days: days the user chose to mark as unwell. Like rest days they hold the streak, but they
 -- use no rest-day allowance and no freeze, and they earn and lose no waypoint. One row per user
--- per day. Never read by ternary or friends features: nothing about being unwell leaves the
--- account. A week back through three days ahead can be written (a flare can keep someone off the
+-- per day. Never read by ternary or friends features: nobody else is shown it, and it stays in the
+-- user's own account. A week back through three days ahead can be written (a flare can keep someone off the
 -- app for days; "keep going" marks a few days ahead), except by a sync or import, and adding
 -- needs Tern Plus.
 
-create table tern.sick_days (
+create table tern.unwell_days (
   user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
   day        date not null,
   created_at timestamptz not null default now(),
   primary key (user_id, day)
 );
 
-alter table tern.sick_days enable row level security;
+alter table tern.unwell_days enable row level security;
 
-create policy "read own" on tern.sick_days for select to authenticated
+create policy "read own" on tern.unwell_days for select to authenticated
   using (user_id = (select auth.uid()));
-create policy "delete own" on tern.sick_days for delete to authenticated
+create policy "delete own" on tern.unwell_days for delete to authenticated
   using (user_id = (select auth.uid()));
-create policy "add own with plus" on tern.sick_days for insert to authenticated
+create policy "add own with plus" on tern.unwell_days for insert to authenticated
   with check (user_id = (select auth.uid()) and (select tern.has_plus()));
-create policy "change own with plus" on tern.sick_days for update to authenticated
+create policy "change own with plus" on tern.unwell_days for update to authenticated
   using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()) and (select tern.has_plus()));
 
-grant select, insert, update, delete on tern.sick_days to authenticated;
+grant select, insert, update, delete on tern.unwell_days to authenticated;
 
--- `SickDayWindow` in the app (7 back, 3 ahead), each end given a day of slack for time zones.
-create function tern.require_sick_day_window()
+-- `UnwellDayWindow` in the app (7 back, 3 ahead), each end given a day of slack for time zones.
+create function tern.require_unwell_day_window()
 returns trigger
 language plpgsql
 set search_path = ''
@@ -43,30 +43,30 @@ begin
 end;
 $$;
 
-create trigger sick_days_recent_day
-  before insert or update on tern.sick_days
-  for each row execute function tern.require_sick_day_window();
+create trigger unwell_days_recent_day
+  before insert or update on tern.unwell_days
+  for each row execute function tern.require_unwell_day_window();
 
 -- Phone-first sync refuses a push naming a table it doesn't list.
 insert into tern.sync_tables (name, key_columns, conflict_columns)
-values ('sick_days', '{day}', '{user_id,day}');
+values ('unwell_days', '{day}', '{user_id,day}');
 
-alter table tern.sick_days add column synced_at timestamptz not null default now();
-create index sick_days_synced_idx on tern.sick_days (user_id, synced_at);
-create trigger sick_days_synced_at before insert or update on tern.sick_days
+alter table tern.unwell_days add column synced_at timestamptz not null default now();
+create index unwell_days_synced_idx on tern.unwell_days (user_id, synced_at);
+create trigger unwell_days_synced_at before insert or update on tern.unwell_days
   for each row execute function tern.stamp_synced_at();
-create trigger sick_days_note_deletion after delete on tern.sick_days
+create trigger unwell_days_note_deletion after delete on tern.unwell_days
   for each row execute function tern.note_deletion();
-create trigger sick_days_clear_deletion after insert on tern.sick_days
+create trigger unwell_days_clear_deletion after insert on tern.unwell_days
   for each row execute function tern.clear_deletion();
-create trigger sick_days_count_insert after insert on tern.sick_days
+create trigger unwell_days_count_insert after insert on tern.unwell_days
   referencing new table as changed_rows for each statement execute function tern.note_sync_change();
-create trigger sick_days_count_update after update on tern.sick_days
+create trigger unwell_days_count_update after update on tern.unwell_days
   referencing new table as changed_rows for each statement execute function tern.note_sync_change();
-create trigger sick_days_count_delete after delete on tern.sick_days
+create trigger unwell_days_count_delete after delete on tern.unwell_days
   referencing old table as changed_rows for each statement execute function tern.note_sync_change();
 
--- The import again (20261210010000_sleep.sql), now reading sickDays too.
+-- The import again (20261210010000_sleep.sql), now reading unwellDays too.
 create or replace function tern.import_my_data(copy jsonb)
 returns integer
 language plpgsql
@@ -303,9 +303,9 @@ begin
     end;
   end loop;
 
-  for r in select * from jsonb_array_elements(coalesce(copy -> 'sickDays', '[]')) loop
+  for r in select * from jsonb_array_elements(coalesce(copy -> 'unwellDays', '[]')) loop
     begin
-      insert into tern.sick_days (user_id, day)
+      insert into tern.unwell_days (user_id, day)
       values (me, (r ->> 'day')::date)
       on conflict do nothing;
       get diagnostics n = row_count;

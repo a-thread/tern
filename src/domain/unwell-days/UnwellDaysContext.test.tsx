@@ -3,46 +3,46 @@ import { renderHook, act, waitFor } from '@testing-library/react-native';
 
 import { ToastProvider } from '@shared/state/ToastContext';
 import { addDays, dayKey } from '@shared/utils/date';
-import { createMemorySickDaysRepository } from './sickDays.repository';
-import { SickDaysProvider, useSickDays } from './SickDaysContext';
-import { SickDayWindow } from './models/sickDayWindow';
+import { createMemoryUnwellDaysRepository } from './unwellDays.repository';
+import { UnwellDaysProvider, useUnwellDays } from './UnwellDaysContext';
+import { UnwellDayWindow } from './models/unwellDayWindow';
 
 const today = dayKey();
 const yesterday = addDays(today, -1);
 
-async function setup(repo = createMemorySickDaysRepository()) {
+async function setup(repo = createMemoryUnwellDaysRepository()) {
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <ToastProvider>
-      <SickDaysProvider repo={repo}>{children}</SickDaysProvider>
+      <UnwellDaysProvider repo={repo}>{children}</UnwellDaysProvider>
     </ToastProvider>
   );
-  const hook = renderHook(() => useSickDays(), { wrapper });
+  const hook = renderHook(() => useUnwellDays(), { wrapper });
   await waitFor(() => expect(hook.result.current.ready).toBe(true));
   return { ...hook, repo };
 }
 
-describe('SickDaysProvider', () => {
-  it('starts with no sick days', async () => {
+describe('UnwellDaysProvider', () => {
+  it('starts with no unwell days', async () => {
     const { result } = await setup();
     expect(result.current.days.size).toBe(0);
-    expect(result.current.todayIsSick).toBe(false);
+    expect(result.current.todayIsUnwell).toBe(false);
   });
 
   it('loads the days already stored', async () => {
-    const repo = createMemorySickDaysRepository();
+    const repo = createMemoryUnwellDaysRepository();
     await repo.add(yesterday);
     const { result } = await setup(repo);
     expect(result.current.days.has(yesterday)).toBe(true);
-    expect(result.current.todayIsSick).toBe(false);
+    expect(result.current.todayIsUnwell).toBe(false);
   });
 
-  it('marks today and yesterday sick, and saves them', async () => {
+  it('marks today and yesterday unwell, and saves them', async () => {
     const { result, repo } = await setup();
     await act(async () => {
-      expect(result.current.markSick()).toBe(true);
-      expect(result.current.markSick(yesterday)).toBe(true);
+      expect(result.current.markUnwell()).toBe(true);
+      expect(result.current.markUnwell(yesterday)).toBe(true);
     });
-    expect(result.current.todayIsSick).toBe(true);
+    expect(result.current.todayIsUnwell).toBe(true);
     expect(result.current.days.has(yesterday)).toBe(true);
     expect((await repo.load(addDays(today, -5), today)).sort()).toEqual(
       [yesterday, today].sort(),
@@ -51,10 +51,10 @@ describe('SickDaysProvider', () => {
 
   it('marks a day up to a week back, but not further', async () => {
     const { result, repo } = await setup();
-    const week = addDays(today, -SickDayWindow.BACK_DAYS);
+    const week = addDays(today, -UnwellDayWindow.BACK_DAYS);
     await act(async () => {
-      expect(result.current.markSick(week)).toBe(true);
-      expect(result.current.markSick(addDays(week, -1))).toBe(false);
+      expect(result.current.markUnwell(week)).toBe(true);
+      expect(result.current.markUnwell(addDays(week, -1))).toBe(false);
     });
     expect(result.current.days.has(week)).toBe(true);
     expect(await repo.load(addDays(week, -3), today)).toEqual([week]);
@@ -64,7 +64,9 @@ describe('SickDaysProvider', () => {
     const { result, repo } = await setup();
     await act(async () => {
       expect(
-        result.current.markSick(addDays(today, SickDayWindow.AHEAD_DAYS + 1)),
+        result.current.markUnwell(
+          addDays(today, UnwellDayWindow.AHEAD_DAYS + 1),
+        ),
       ).toBe(false);
     });
     expect(await repo.load(today, addDays(today, 10))).toEqual([]);
@@ -73,37 +75,39 @@ describe('SickDaysProvider', () => {
   it('keeps going: marks the next few days ahead, up to the limit', async () => {
     const { result, repo } = await setup();
     await act(async () => {
-      expect(result.current.keepSick(SickDayWindow.AHEAD_DAYS + 1)).toBe(false);
-      expect(result.current.keepSick(2)).toBe(true);
+      expect(result.current.keepUnwell(UnwellDayWindow.AHEAD_DAYS + 1)).toBe(
+        false,
+      );
+      expect(result.current.keepUnwell(2)).toBe(true);
     });
     expect((await repo.load(today, addDays(today, 10))).sort()).toEqual([
       addDays(today, 1),
       addDays(today, 2),
     ]);
-    expect(result.current.todayIsSick).toBe(false);
+    expect(result.current.todayIsUnwell).toBe(false);
   });
 
   it('marking twice keeps one day', async () => {
     const { result, repo } = await setup();
     await act(async () => {
-      result.current.markSick();
-      result.current.markSick();
+      result.current.markUnwell();
+      result.current.markUnwell();
     });
     expect(result.current.days.size).toBe(1);
     expect(await repo.load(today, today)).toEqual([today]);
   });
 
-  it('undoes a sick day, and leaves an older one alone', async () => {
-    const repo = createMemorySickDaysRepository();
-    const old = addDays(today, -SickDayWindow.BACK_DAYS - 3);
+  it('undoes an unwell day, and leaves an older one alone', async () => {
+    const repo = createMemoryUnwellDaysRepository();
+    const old = addDays(today, -UnwellDayWindow.BACK_DAYS - 3);
     await repo.add(old);
     await repo.add(today);
     const { result } = await setup(repo);
     await act(async () => {
-      result.current.unmarkSick(old);
-      result.current.unmarkSick();
+      result.current.unmarkUnwell(old);
+      result.current.unmarkUnwell();
     });
-    expect(result.current.todayIsSick).toBe(false);
+    expect(result.current.todayIsUnwell).toBe(false);
     expect(result.current.days.has(old)).toBe(true);
     expect(await repo.load(today, today)).toEqual([]);
   });
@@ -114,6 +118,6 @@ describe('SickDaysProvider', () => {
     await act(async () => {
       await result.current.reload();
     });
-    expect(result.current.todayIsSick).toBe(true);
+    expect(result.current.todayIsUnwell).toBe(true);
   });
 });

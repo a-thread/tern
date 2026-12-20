@@ -14,8 +14,8 @@ export type DayRecord = {
   state: DayState;
   /** Chosen by the user, not detected. */
   chosenRest: boolean;
-  /** Chosen by the user: a sick day, which beats a rest day chosen for the same date. */
-  chosenSick: boolean;
+  /** Chosen by the user: an unwell day, which beats a rest day chosen for the same date. */
+  chosenUnwell: boolean;
   isToday: boolean;
   future: boolean;
 };
@@ -23,7 +23,7 @@ export type DayRecord = {
 export type BuildDaysInput = {
   stepsByDay: Record<string, number>;
   restDays: ReadonlySet<string>;
-  sickDays?: ReadonlySet<string>;
+  unwellDays?: ReadonlySet<string>;
   goalFor: (day: string) => number;
   restPerWeek: number;
   autoDetect: boolean;
@@ -36,7 +36,7 @@ export type BuildDaysInput = {
 };
 
 /**
- * Day-by-day record, oldest to newest, Monday-to-Sunday weeks. A sick day is decided first: it
+ * Day-by-day record, oldest to newest, Monday-to-Sunday weeks. An unwell day is decided first: it
  * holds the streak, uses no rest allowance and never adds to it. A chosen rest day stays rest even
  * if the goal is reached. Auto-detect covers past days under the goal within the weekly allowance
  * (chosen days first), starting from the first day with steps so pre-Tern time isn't rest.
@@ -45,7 +45,7 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
   const {
     stepsByDay,
     restDays,
-    sickDays = new Set<string>(),
+    unwellDays = new Set<string>(),
     goalFor,
     restPerWeek,
     autoDetect,
@@ -64,7 +64,7 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
   // Chosen rest days use the allowance first, so a detected day never crowds one out.
   const chosenPerWeek = new Map<string, number>();
   for (const k of keys) {
-    if (restDays.has(k) && !sickDays.has(k) && usesRestDay(k, reached(k))) {
+    if (restDays.has(k) && !unwellDays.has(k) && usesRestDay(k, reached(k))) {
       const w = weekStartKey(k);
       chosenPerWeek.set(w, (chosenPerWeek.get(w) ?? 0) + 1);
     }
@@ -75,12 +75,12 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
   return keys.map((k) => {
     const steps = stepsByDay[k] ?? 0;
     const goal = goalFor(k);
-    const chosenSick = sickDays.has(k);
-    const chosenRest = restDays.has(k) && !chosenSick;
+    const chosenUnwell = unwellDays.has(k);
+    const chosenRest = restDays.has(k) && !chosenUnwell;
     const w = weekStartKey(k);
     let state: DayState;
-    if (chosenSick) {
-      state = DayState.Sick;
+    if (chosenUnwell) {
+      state = DayState.Unwell;
     } else if (chosenRest) {
       state = DayState.Rest;
     } else if (reached(k)) {
@@ -106,7 +106,7 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
       reachedGoal: reached(k),
       state,
       chosenRest,
-      chosenSick,
+      chosenUnwell,
       isToday: k === today,
       future: false,
     };
@@ -115,12 +115,12 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
 
 /** Days the user chose off: they hold the streak and spend no freeze. */
 const isHold = (state: DayState) =>
-  state === DayState.Rest || state === DayState.Sick;
+  state === DayState.Rest || state === DayState.Unwell;
 
 export const addsToStreak = (d: Pick<DayRecord, 'state' | 'reachedGoal'>) =>
   d.state === DayState.Goal || (d.state === DayState.Rest && d.reachedGoal);
 
-/** Counted back from today. Rest, sick and frozen days hold it; today never breaks it. */
+/** Counted back from today. Rest, unwell and frozen days hold it; today never breaks it. */
 export function computeStreak(days: DayRecord[]): number {
   let streak = 0;
   for (let i = days.length - 1; i >= 0; i--) {
@@ -203,7 +203,7 @@ export function weekOf(
         reachedGoal: false,
         state: DayState.None as DayState,
         chosenRest: false,
-        chosenSick: false,
+        chosenUnwell: false,
         isToday: false,
         future: k > today,
       }

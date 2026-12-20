@@ -157,7 +157,7 @@ how the hook knows an email is Tern's and which language to write it in.
 | `tern.skipped_weigh_ins` | days marked "not weighing in" (one row per day)                     |
 | `tern.waypoint_events` | the waypoints ledger: one row per award                                |
 | `tern.rest_days`       | the days you chose to rest (one row per day)                           |
-| `tern.sick_days`       | the days you marked as sick (one row per day; a week back to three days ahead). Never read by friends or ternary features |
+| `tern.unwell_days`       | the days you marked as unwell (one row per day; a week back to three days ahead). Never read by friends or ternary features |
 | `tern.saved_meals`     | named groups of foods you saved (a snapshot of the items and portions) |
 | `tern.medication_doses` | which medications were taken on which day (the medications themselves live in settings) |
 | `tern.mood_checkins`  | one mood and stress check-in (each 1 to 10) per day                 |

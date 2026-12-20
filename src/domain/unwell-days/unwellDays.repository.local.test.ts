@@ -1,19 +1,19 @@
 import { createMigratedSqlJsDb } from '@shared/backend/localDb.sqljs';
-import { createLocalSickDaysRepository } from './sickDays.repository.local';
+import { createLocalUnwellDaysRepository } from './unwellDays.repository.local';
 import {
-  createMemorySickDaysRepository,
-  type SickDaysRepository,
-} from './sickDays.repository';
+  createMemoryUnwellDaysRepository,
+  type UnwellDaysRepository,
+} from './unwellDays.repository';
 
 // The local repository has to behave like the memory one the Contexts are tested against.
-describe.each<[string, () => Promise<SickDaysRepository>]>([
-  ['memory', async () => createMemorySickDaysRepository()],
+describe.each<[string, () => Promise<UnwellDaysRepository>]>([
+  ['memory', async () => createMemoryUnwellDaysRepository()],
   [
     'local',
-    async () => createLocalSickDaysRepository(await createMigratedSqlJsDb()),
+    async () => createLocalUnwellDaysRepository(await createMigratedSqlJsDb()),
   ],
-])('%s sick days repository', (_name, create) => {
-  it('loads the sick days in a range, ends included', async () => {
+])('%s unwell days repository', (_name, create) => {
+  it('loads the unwell days in a range, ends included', async () => {
     const repo = await create();
     for (const day of ['2026-10-01', '2026-10-05', '2026-10-09'])
       await repo.add(day);
