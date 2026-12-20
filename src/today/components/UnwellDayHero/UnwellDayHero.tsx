@@ -17,17 +17,16 @@ import { t } from '@shared/i18n/i18n';
 import { RestScene } from '../RestScene/RestScene';
 import { UnwellBackdrop } from './components/UnwellBackdrop/UnwellBackdrop';
 import { restDetail } from '../../models/restDetail';
-import type { UnwellDay } from '../../hooks/useUnwellDay';
+import { easeLayout } from '../../utils/easeLayout';
+import type { UnwellScene } from '../../hooks/useUnwellScene';
 
-const settled = () => {};
-
-/** The rest day's card with a violet night: the tern is already there, nothing flies in. */
+/** The rest day's card with a violet night, and the same flight in and out. */
 export function UnwellDayHero({
   heroRef,
   unwell,
 }: {
   heroRef: React.RefObject<HostInstance | null>;
-  unwell: UnwellDay;
+  unwell: UnwellScene;
 }) {
   const s = useStyles();
   const { isToday } = useViewedDay();
@@ -38,14 +37,18 @@ export function UnwellDayHero({
     settings.medications.length > 0 &&
     remindersOn(settings.reminders, { ...settings, readSteps: stepsReadable })
       .medication;
-  const showTomorrow = isToday && !unwell.tomorrowMarked;
+  const showTomorrow = isToday && !unwell.tomorrowMarked && !unwell.leaving;
+  const canClear = unwell.canEdit && !unwell.leaving;
 
   return (
     <RestScene
       heroRef={heroRef}
-      entrance={false}
-      leaving={false}
-      onLeft={settled}
+      entrance={unwell.entrance}
+      leaving={unwell.leaving}
+      onLeft={() => {
+        easeLayout(); // the taller scene card gives way to the sky card
+        unwell.finishLeaving();
+      }}
       Backdrop={UnwellBackdrop}
       icon='weather-night'
       title={t('today.unwellDayHero.unwell')}
@@ -59,7 +62,7 @@ export function UnwellDayHero({
         medicationOn ? t('today.unwellDayHero.medicationStaysOn') : undefined
       }
       footer={
-        showTomorrow || unwell.canEdit ? (
+        showTomorrow || canClear ? (
           <View style={s.links}>
             {showTomorrow ? (
               <Pressable
@@ -72,7 +75,7 @@ export function UnwellDayHero({
                 </Text>
               </Pressable>
             ) : null}
-            {unwell.canEdit ? (
+            {canClear ? (
               <Pressable
                 onPress={unwell.clear}
                 hitSlop={8}

@@ -9,7 +9,7 @@ import { useMilestoneReward } from './hooks/useMilestoneReward';
 import { useTodayRefresh } from './hooks/useTodayRefresh';
 import { useRestDay } from './hooks/useRestDay';
 import { useFrozenDay } from './hooks/useFrozenDay';
-import { useUnwellDay } from './hooks/useUnwellDay';
+import { useUnwellScene } from './hooks/useUnwellScene';
 import { useRestReveal } from './hooks/useRestReveal';
 import { useFlightKey } from './hooks/useFlightKey';
 import { useNoDayAhead } from './hooks/useNoDayAhead';
@@ -38,10 +38,10 @@ export default function TodayScreen() {
   useNoDayAhead();
   const rest = useRestDay();
   const frozen = useFrozenDay();
-  const unwell = useUnwellDay();
+  const unwell = useUnwellScene();
   const { calm, reveal } = useRestReveal(
     rest.isRest || unwell.isUnwell,
-    rest.leaving,
+    rest.leaving || unwell.leaving,
   );
   const { replayKey, flightKey } = useFlightKey();
 
@@ -79,7 +79,7 @@ export default function TodayScreen() {
               <FrozenDayHero heroRef={heroRef} frozen={frozen} />
             ) : rest.showScene ? (
               <RestDayHero heroRef={heroRef} rest={rest} />
-            ) : unwell.isUnwell ? (
+            ) : unwell.showScene ? (
               <UnwellDayHero heroRef={heroRef} unwell={unwell} />
             ) : (
               <StepsHero heroRef={heroRef} replayKey={flightKey} />
@@ -89,8 +89,8 @@ export default function TodayScreen() {
               stripRef={tips.stripRef}
               restRef={tips.restRef}
             />
-            {calm && unwell.isUnwell ? (
-              <UnwellDayLists onReveal={reveal} />
+            {calm && unwell.showScene ? (
+              <UnwellDayLists onReveal={reveal} leaving={unwell.leaving} />
             ) : calm ? (
               <RestDayLists onReveal={reveal} leaving={rest.leaving} />
             ) : (

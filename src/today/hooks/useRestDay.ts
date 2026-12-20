@@ -1,73 +1,27 @@
-import { useCallback, useEffect, useState } from 'react';
-
 import { DayState } from '@shared/models/dayState';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useActivity } from '../../domain/activity/ActivityContext';
 import type { DayRecord } from '../../domain/activity/models/dayRecord';
-import { RestScenes } from '../models/restScene';
+import { useScenePresence, type ScenePresence } from './useScenePresence';
 
-/**
- * `entrance` is `arrive` only when the rest is taken on this screen; otherwise it's settled.
- * `holdCelebrations` waits for the landing (`markTouchedDown`).
- */
-export type RestDay = {
+/** `entrance` is `arrive` only when the rest is taken on this screen; otherwise it's settled. */
+export type RestDay = ScenePresence & {
   isRest: boolean;
   record: DayRecord | undefined;
   showScene: boolean;
-  entrance: boolean;
-  leaving: boolean;
-  finishLeaving: () => void;
-  holdCelebrations: boolean;
-  markTouchedDown: () => void;
 };
 
 export function useRestDay(): RestDay {
-  const { day, isToday } = useViewedDay();
+  const { day } = useViewedDay();
   const { days, ready } = useActivity();
   const record = days.find((d) => d.day === day);
   const isRest = record?.state === DayState.Rest;
-
-  // Noticed while rendering (React's way of adjusting state to a change in what it reads), so
-  // the scene never drops out for a frame between the two states.
-  const [before, setBefore] = useState({ day, isRest, ready });
-  const [entrance, setEntrance] = useState(false);
-  const [leavingFlag, setLeavingFlag] = useState(false);
-  const [touchedDown, setTouchedDown] = useState(false);
-  if (
-    before.day !== day ||
-    before.isRest !== isRest ||
-    before.ready !== ready
-  ) {
-    // Not while the rest days are still loading: an existing rest day appearing isn't a new one.
-    const sameToday = isToday && before.day === day && before.ready && ready;
-    setBefore({ day, isRest, ready });
-    setEntrance(sameToday && isRest && !before.isRest);
-    setLeavingFlag(sameToday && !isRest && before.isRest);
-    setTouchedDown(false);
-  }
-  const leaving = leavingFlag && !isRest;
-  const finishLeaving = useCallback(() => setLeavingFlag(false), []);
-  const markTouchedDown = useCallback(() => setTouchedDown(true), []);
-
-  const holdCelebrations = entrance && isRest && !touchedDown;
-  // Whatever happens to the scene, the waypoints are never kept waiting for long.
-  useEffect(() => {
-    if (!holdCelebrations) return;
-    const timer = setTimeout(
-      () => setTouchedDown(true),
-      RestScenes.FLIGHT_MS + 1000,
-    );
-    return () => clearTimeout(timer);
-  }, [holdCelebrations]);
+  const presence = useScenePresence(isRest, ready);
 
   return {
+    ...presence,
     isRest,
     record,
-    showScene: isRest || leaving,
-    entrance,
-    leaving,
-    finishLeaving,
-    holdCelebrations,
-    markTouchedDown,
+    showScene: isRest || presence.leaving,
   };
 }
