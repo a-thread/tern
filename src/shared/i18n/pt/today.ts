@@ -106,6 +106,15 @@ export const today: Messages<typeof en> = {
     unwellToday: 'Indisposição hoje?',
     markThisDay: 'Marcar este dia como indisposição',
   },
+  dayOptions: {
+    restOrUnwellToday: 'Descanso ou indisposição hoje?',
+    unwellInstead: 'Indisposição em vez de descanso?',
+    today: 'Hoje',
+    restLeft_one: 'Resta {{count}} esta semana. Mantém sua sequência.',
+    restLeft_other: 'Restam {{count}} esta semana. Mantém sua sequência.',
+    unwellSub: 'Sem limite. Mantém sua sequência.',
+    remindersNote: 'Os lembretes ficam em silêncio, exceto os de medicação.',
+  },
   restDayLists: {
     logSomething: 'Registrar algo',
   },
@@ -199,10 +208,6 @@ export const today: Messages<typeof en> = {
     undoTodaysRestDay: 'Desfazer o dia de descanso de hoje',
     undoTodaysUnwellDay: 'Desfazer o dia de indisposição de hoje',
     undoThisUnwellDay: 'Desfazer este dia de indisposição',
-    takeTodayAsA_one:
-      'Tornar hoje um dia de descanso · resta {{count}} nesta semana',
-    takeTodayAsA_other:
-      'Tornar hoje um dia de descanso · restam {{count}} nesta semana',
     thisWeeksRestDays:
       'Os dias de descanso desta semana já foram usados · mais na segunda',
   },

@@ -12,13 +12,12 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { DayRing } from './components/DayRing/DayRing';
 import { useUnwellDay } from '../../hooks/useUnwellDay';
-import { UnwellLink } from './components/UnwellLink/UnwellLink';
+import { DayOptions } from './components/DayOptions/DayOptions';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { easeLayout } from '../../utils/easeLayout';
 import { formatDayRange, weekdayLetter } from '@shared/utils/date';
 import { weekOf } from '@/domain/activity/models/dayRecord';
 import { weekRange } from './utils/weekRange';
-import { useShortNight } from './hooks/useShortNight';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { useUnwellDays } from '@/domain/unwell-days/UnwellDaysContext';
@@ -52,14 +51,11 @@ export function WeekStrip({
   const { settings } = useSettings();
   const { todayIsUnwell } = useUnwellDays();
   const unwell = useUnwellDay();
-  const shortNight = useShortNight();
   const {
     days,
     week: thisWeek,
-    stepsReadable,
     restLeft,
     todayIsRest,
-    takeRestDay,
     undoRestDay,
   } = useActivity();
   const reached = thisWeek.find((d) => d.isToday)?.reachedGoal ?? false;
@@ -215,30 +211,8 @@ export function WeekStrip({
             </Text>
           </Pressable>
         </View>
-      ) : restLink ? (
-        <View ref={restRef} collapsable={false} style={s.restAnchor}>
-          <Pressable
-            onPress={() => {
-              easeLayout(); // the page glides to its new shape
-              takeRestDay();
-            }}
-            hitSlop={8}
-            accessibilityRole='button'
-          >
-            <Text style={[s.restLink, s.anchored]}>
-              {shortNight
-                ? t('today.weekStrip.shortNight', { count: restLeft })
-                : t('today.weekStrip.takeTodayAsA', { count: restLeft })}
-            </Text>
-          </Pressable>
-        </View>
-      ) : !reached && stepsReadable && settings.restDaysPerWeek > 0 ? (
-        // Only once a week's allowance is spent: with none allowed there's nothing "used".
-        <Text style={[s.restLink, s.restNote]}>
-          {t('today.weekStrip.thisWeeksRestDays')}
-        </Text>
       ) : null}
-      <UnwellLink />
+      <DayOptions restRef={restRef} />
     </>
   );
 }

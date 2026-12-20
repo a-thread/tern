@@ -102,6 +102,15 @@ export const today = {
     unwellToday: 'Unwell today?',
     markThisDay: 'Mark this day unwell',
   },
+  dayOptions: {
+    restOrUnwellToday: 'Rest or unwell today?',
+    unwellInstead: 'Unwell instead?',
+    today: 'Today',
+    restLeft_one: '{{count}} left this week. Holds your streak.',
+    restLeft_other: '{{count}} left this week. Holds your streak.',
+    unwellSub: 'No limit. Holds your streak.',
+    remindersNote: 'Reminders stay quiet, except medication.',
+  },
   restDayLists: {
     logSomething: 'Log something',
   },
@@ -192,8 +201,6 @@ export const today = {
     undoTodaysRestDay: "Undo today's rest day",
     undoTodaysUnwellDay: "Undo today's unwell day",
     undoThisUnwellDay: 'Undo this unwell day',
-    takeTodayAsA_one: 'Take today as a rest day · {{count}} left this week',
-    takeTodayAsA_other: 'Take today as a rest day · {{count}} left this week',
     thisWeeksRestDays: "This week's rest days are used · more on Monday",
   },
   useDayItems: {

@@ -36,6 +36,16 @@ import {
 jest.mock('@shared/hooks/useReduceMotion', () => ({
   useReduceMotion: () => false,
 }));
+// The real sheet closes with a native-driver animation that never finishes under jest.
+jest.mock('@shared/components/ui/BottomSheet', () => ({
+  BottomSheet: ({
+    visible,
+    children,
+  }: {
+    visible: boolean;
+    children: React.ReactNode;
+  }) => (visible ? children : null),
+}));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useNavigation: () => ({ navigate: jest.fn(), goBack: jest.fn() }),
@@ -135,6 +145,8 @@ async function open(unwellDays: string[] = [], restDays: string[] = []) {
   return ui;
 }
 
+const ENTRY = 'Rest or unwell today?';
+
 const wait = (ms: number) =>
   act(async () => {
     await new Promise((r) => setTimeout(r, ms));
@@ -155,7 +167,7 @@ describe('the tern on an unwell day, with motion on', () => {
 
     await wait(RestScenes.FLIGHT_MS + 800);
     expect(ui.queryByTestId('rest-scene')).toBeNull();
-    expect(ui.getByText('Unwell today?')).toBeTruthy();
+    expect(ui.getByText(ENTRY)).toBeTruthy();
   }, 20000);
 
   it('swaps a rest day for an unwell one with the tern staying on the log', async () => {
@@ -164,7 +176,7 @@ describe('the tern on an unwell day, with motion on', () => {
     expect(activity.storedRestDays.has(dayKey())).toBe(true);
     const scene = ui.getByTestId('rest-scene');
 
-    fireEvent.press(ui.getByText('Unwell today?'));
+    fireEvent.press(ui.getByText('Unwell instead?'));
     await act(async () => {});
     // Straight to the unwell card: no take-off, the same scene, and the rest day is gone.
     expect(ui.getByText('Unwell')).toBeTruthy();

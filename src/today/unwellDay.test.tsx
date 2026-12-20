@@ -51,6 +51,16 @@ import {
 jest.mock('@shared/hooks/useReduceMotion', () => ({
   useReduceMotion: () => true,
 }));
+// The real sheet closes with a native-driver animation that never finishes under jest.
+jest.mock('@shared/components/ui/BottomSheet', () => ({
+  BottomSheet: ({
+    visible,
+    children,
+  }: {
+    visible: boolean;
+    children: React.ReactNode;
+  }) => (visible ? children : null),
+}));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useNavigation: () => ({ navigate: jest.fn(), goBack: jest.fn() }),
@@ -163,6 +173,19 @@ const IRON = {
   remind: false,
 };
 
+const ENTRY = 'Rest or unwell today?';
+
+/** Opens the sheet from the line under the week strip and picks a row. */
+async function pickFromSheet(ui: ReturnType<typeof render>, row: string) {
+  fireEvent.press(ui.getByText(ENTRY));
+  await waitFor(() =>
+    expect(
+      ui.getByText('Reminders stay quiet, except medication.'),
+    ).toBeTruthy(),
+  );
+  fireEvent.press(ui.getByText(row));
+}
+
 describe('Today on an unwell day', () => {
   it('keeps everything logged under "Today so far", without the meal actions', async () => {
     const ui = await open([dayKey()]);
@@ -186,23 +209,40 @@ describe('Today on an unwell day', () => {
     expect(ui.getByText('Take Iron')).toBeTruthy();
   });
 
+  it('explains rest and unwell in a sheet, and takes a rest day from it', async () => {
+    const ui = await open();
+    await waitFor(() => expect(ui.getByText(ENTRY)).toBeTruthy());
+    fireEvent.press(ui.getByText(ENTRY));
+    await waitFor(() =>
+      expect(ui.getByText(/left this week\. Holds your streak\./)).toBeTruthy(),
+    );
+    expect(ui.getByText('No limit. Holds your streak.')).toBeTruthy();
+
+    fireEvent.press(ui.getByText('Rest day'));
+    await waitFor(() => expect(ui.getByText(/Nothing you need/)).toBeTruthy(), {
+      timeout: 3000,
+    });
+    expect(activity.todayIsRest).toBe(true);
+  });
+
   it('asks, and marks nothing until it is tapped', async () => {
     const ui = await open();
-    await waitFor(() => expect(ui.getByText('Unwell today?')).toBeTruthy());
+    await waitFor(() => expect(ui.getByText(ENTRY)).toBeTruthy());
     expect(ui.queryByText('Your streak is safe.')).toBeNull();
     expect(ui.getByText('Left to do')).toBeTruthy();
   });
 
   it('shrinks to medication, water and the check-in, with logging one tap away', async () => {
     const ui = await open();
-    await waitFor(() => expect(ui.getByText('Unwell today?')).toBeTruthy());
+    await waitFor(() => expect(ui.getByText(ENTRY)).toBeTruthy());
 
-    fireEvent.press(ui.getByText('Unwell today?'));
-    await waitFor(() =>
-      expect(ui.getByText('Your streak is safe.')).toBeTruthy(),
+    await pickFromSheet(ui, 'Unwell');
+    await waitFor(
+      () => expect(ui.getByText('Your streak is safe.')).toBeTruthy(),
+      { timeout: 3000 },
     );
     expect(ui.getByText('Unwell')).toBeTruthy();
-    expect(ui.queryByText('Unwell today?')).toBeNull();
+    expect(ui.queryByText(ENTRY)).toBeNull();
     expect(ui.queryByText('Left to do')).toBeNull();
     expect(ui.queryByText('Log breakfast')).toBeNull();
     expect(ui.queryByText('Log weight')).toBeNull();
@@ -222,7 +262,7 @@ describe('Today on an unwell day', () => {
     fireEvent.press(ui.getByText("Undo today's unwell day"));
     await waitFor(() => expect(ui.getByText('Left to do')).toBeTruthy());
     expect(ui.queryByText('Your streak is safe.')).toBeNull();
-    expect(ui.getByText('Unwell today?')).toBeTruthy();
+    expect(ui.getByText(ENTRY)).toBeTruthy();
   });
 
   it('marks tomorrow too, once', async () => {
