@@ -7,7 +7,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { useCelebrationPlayback } from './hooks/useCelebrationPlayback';
 import { useMilestoneReward } from './hooks/useMilestoneReward';
 import { useTodayRefresh } from './hooks/useTodayRefresh';
-import { useCalmDay, CalmKind } from './hooks/useCalmDay';
+import { useCalmDay } from './hooks/useCalmDay';
 import { useFrozenDay } from './hooks/useFrozenDay';
 import { useRestReveal } from './hooks/useRestReveal';
 import { useFlightKey } from './hooks/useFlightKey';
@@ -19,8 +19,7 @@ import { StepsHero } from './components/StepsHero/StepsHero';
 import { CalmDayHero } from './components/CalmDayHero/CalmDayHero';
 import { FrozenDayHero } from './components/FrozenDayHero/FrozenDayHero';
 import { WeekStrip } from './components/WeekStrip/WeekStrip';
-import { RestDayLists } from './components/RestDayLists';
-import { UnwellDayLists } from './components/UnwellDayLists';
+import { CalmDayLists } from './components/CalmDayLists';
 import { DayLists } from './components/DayLists';
 import { CelebrationBurst } from './components/CelebrationBurst';
 import WaterSheet from '@shared/components/WaterSheet/WaterSheet';
@@ -84,10 +83,12 @@ export default function TodayScreen() {
               stripRef={tips.stripRef}
               restRef={tips.restRef}
             />
-            {calm && calmDay.kind === CalmKind.Unwell ? (
-              <UnwellDayLists onReveal={reveal} leaving={calmDay.leaving} />
-            ) : calm ? (
-              <RestDayLists onReveal={reveal} leaving={calmDay.leaving} />
+            {calm ? (
+              <CalmDayLists
+                kind={calmDay.kind}
+                onReveal={reveal}
+                leaving={calmDay.leaving}
+              />
             ) : (
               <DayLists resting={calmDay.isRest || calmDay.isUnwell} />
             )}

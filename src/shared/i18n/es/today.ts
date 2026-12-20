@@ -207,6 +207,11 @@ export const today: Messages<typeof en> = {
     undoTodaysRestDay: 'Deshacer el día de descanso de hoy',
     undoTodaysUnwellDay: 'Deshacer el día de malestar de hoy',
     undoThisUnwellDay: 'Deshacer este día de malestar',
+    undoThisUnwellDay2: '¿Deshacer este día de malestar?',
+    youReachedYourGoalUnwell:
+      'Alcanzaste tu meta de todos modos, así que el día sigue contando.',
+    thisDayBecomesAMissed:
+      'Este día pasa a ser un día perdido, lo que puede terminar tu racha.',
     thisWeeksRestDays:
       'Ya usaste los días de descanso de esta semana · hay más el lunes',
   },

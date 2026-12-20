@@ -93,6 +93,16 @@ export function WeekStrip({
         undoRestDay(selectedDay);
       },
     });
+  const undoUnwellDay = () =>
+    confirm({
+      title: t('today.weekStrip.undoThisUnwellDay2'),
+      message: viewed?.reachedGoal
+        ? t('today.weekStrip.youReachedYourGoalUnwell')
+        : t('today.weekStrip.thisDayBecomesAMissed'),
+      action: t('shared.action.undo'),
+      destructive: !viewed?.reachedGoal,
+      onConfirm: unwell.clear,
+    });
   const movementGoal = settings.trackMovement
     ? settings.movementGoalMinutes
     : 0;
@@ -167,7 +177,7 @@ export function WeekStrip({
           ) : null}
           {unwell.isUnwell && unwell.canEdit ? (
             <Pressable
-              onPress={unwell.clear}
+              onPress={undoUnwellDay}
               hitSlop={8}
               accessibilityRole='button'
             >

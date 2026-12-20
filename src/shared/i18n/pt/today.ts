@@ -208,6 +208,11 @@ export const today: Messages<typeof en> = {
     undoTodaysRestDay: 'Desfazer o dia de descanso de hoje',
     undoTodaysUnwellDay: 'Desfazer o dia de indisposição de hoje',
     undoThisUnwellDay: 'Desfazer este dia de indisposição',
+    undoThisUnwellDay2: 'Desfazer este dia de indisposição?',
+    youReachedYourGoalUnwell:
+      'Você atingiu sua meta mesmo assim, então o dia continua valendo.',
+    thisDayBecomesAMissed:
+      'Este dia passa a ser um dia perdido, o que pode encerrar sua sequência.',
     thisWeeksRestDays:
       'Os dias de descanso desta semana já foram usados · mais na segunda',
   },

@@ -150,8 +150,8 @@ function Grab() {
   return null;
 }
 
-async function open(unwellDays: string[] = []) {
-  const backend = quietBackend();
+async function open(unwellDays: string[] = [], restDays: string[] = []) {
+  const backend = quietBackend(restDays);
   const unwellRepo = createMemoryUnwellDaysRepository();
   await Promise.all(unwellDays.map((d) => unwellRepo.add(d)));
   const ui = render(
@@ -276,6 +276,38 @@ describe('Today on an unwell day', () => {
     const ui = await open([addDays(dayKey(), -1)]);
     await waitFor(() => expect(activity?.easingToday).toBe(true));
     expect(ui.getByText(/Step goal today: .*, rising to .* by /)).toBeTruthy();
+  });
+});
+
+describe('rest and unwell days list things in the same order', () => {
+  /** The screen's words, top to bottom. */
+  const words = (node: unknown): string[] => {
+    if (typeof node === 'string') return [node];
+    if (Array.isArray(node)) return node.flatMap(words);
+    const children = (node as { children?: unknown } | null)?.children;
+    return children ? words(children) : [];
+  };
+  const order = (ui: ReturnType<typeof render>) => {
+    const all = words(ui.toJSON());
+    return [all.indexOf('Log something'), all.indexOf('Today so far')];
+  };
+
+  it('puts "Log something" above "Today so far" on both', async () => {
+    for (const [unwellDays, restDays] of [
+      [[dayKey()], []],
+      [[], [dayKey()]],
+    ]) {
+      const ui = await open(unwellDays, restDays);
+      await waitFor(() => expect(ui.getByText('Log something')).toBeTruthy());
+      await waitFor(() => expect(settings.ready).toBe(true));
+      act(() => settings.updateSettings({ trackWeight: true }));
+      act(() => weight.addWeightEntry(150));
+      await waitFor(() => expect(ui.getByText('Today so far')).toBeTruthy());
+      const [link, summary] = order(ui);
+      expect(link).toBeGreaterThan(-1);
+      expect(link).toBeLessThan(summary);
+      ui.unmount();
+    }
   });
 });
 

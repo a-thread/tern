@@ -201,6 +201,11 @@ export const today = {
     undoTodaysRestDay: "Undo today's rest day",
     undoTodaysUnwellDay: "Undo today's unwell day",
     undoThisUnwellDay: 'Undo this unwell day',
+    undoThisUnwellDay2: 'Undo this unwell day?',
+    youReachedYourGoalUnwell:
+      'You reached your goal anyway, so the day still counts.',
+    thisDayBecomesAMissed:
+      'This day becomes a missed day, which can end your streak.',
     thisWeeksRestDays: "This week's rest days are used · more on Monday",
   },
   useDayItems: {

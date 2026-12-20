@@ -14,7 +14,7 @@ export type UnwellDay = {
   /** The viewed day can be marked or cleared (`UnwellDayWindow`). */
   canEdit: boolean;
   tomorrowMarked: boolean;
-  /** Marks the viewed day, with an undo on the toast. */
+  /** Marks the viewed day; replacing a rest day comes with an undo on a toast. */
   mark: () => void;
   clear: () => void;
   keepTomorrow: () => void;
@@ -37,12 +37,15 @@ export function useUnwellDay(): UnwellDay {
     // A day is rest or unwell, never both; undoing the marking brings the rest day back.
     const hadRest = storedRestDays.has(day);
     if (!markUnwell(day)) return;
-    if (hadRest) setRestDay(day, false);
+    if (!hadRest) return;
+    // Taking a day either way is undone from the link under the week strip; replacing a rest day
+    // also offers to bring it back.
+    setRestDay(day, false);
     toast.show(t('today.unwellDay.marked'), {
       label: t('shared.action.undo'),
       onPress: () => {
         unmarkUnwell(day);
-        if (hadRest) setRestDay(day, true);
+        setRestDay(day, true);
       },
     });
   }, [day, markUnwell, unmarkUnwell, storedRestDays, setRestDay, toast]);
