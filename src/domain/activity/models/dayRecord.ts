@@ -120,7 +120,7 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
 }
 
 /** Days the user chose off: they hold the streak and spend no freeze. */
-const isHold = (state: DayState) =>
+export const isHold = (state: DayState) =>
   state === DayState.Rest || state === DayState.Unwell;
 
 export const addsToStreak = (d: Pick<DayRecord, 'state' | 'reachedGoal'>) =>

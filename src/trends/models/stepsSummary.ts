@@ -1,6 +1,7 @@
 import { DayState } from '@shared/models/dayState';
 import {
   addsToStreak,
+  isHold,
   type DayRecord,
 } from '../../domain/activity/models/dayRecord';
 
@@ -15,8 +16,7 @@ export function longestConsecutiveStreak(
       current += 1;
       longest = Math.max(longest, current);
     } else if (
-      d.state !== DayState.Rest &&
-      d.state !== DayState.Unwell &&
+      !isHold(d.state) &&
       d.state !== DayState.Frozen &&
       !d.isToday
     ) {

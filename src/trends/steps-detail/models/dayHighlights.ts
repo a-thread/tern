@@ -1,5 +1,4 @@
-import { DayState } from '@shared/models/dayState';
-import type { DayRecord } from '@/domain/activity/models/dayRecord';
+import { isHold, type DayRecord } from '@/domain/activity/models/dayRecord';
 
 type Day = Pick<DayRecord, 'day' | 'steps' | 'state'>;
 
@@ -20,12 +19,7 @@ export function dayHighlights<T extends Day>(
     null,
   );
   const quietest = withSteps
-    .filter(
-      (d) =>
-        d.state !== DayState.Rest &&
-        d.state !== DayState.Unwell &&
-        d !== strongest,
-    )
+    .filter((d) => !isHold(d.state) && d !== strongest)
     .reduce<T | null>((a, d) => (!a || d.steps < a.steps ? d : a), null);
   return { strongest, quietest };
 }

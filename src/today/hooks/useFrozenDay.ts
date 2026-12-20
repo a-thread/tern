@@ -3,7 +3,10 @@ import { useCallback, useState } from 'react';
 import { DayState } from '@shared/models/dayState';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useActivity } from '../../domain/activity/ActivityContext';
-import type { DayRecord } from '../../domain/activity/models/dayRecord';
+import {
+  isHold,
+  type DayRecord,
+} from '../../domain/activity/models/dayRecord';
 
 /** `record` stays the frozen day's while the tern leaves it. */
 export type FrozenDay = {
@@ -44,11 +47,7 @@ export function useFrozenDay(): FrozenDay {
     [],
   );
   // A rest or unwell day has its own hero, which takes over at once.
-  const leaving =
-    scene.leaving &&
-    !isFrozen &&
-    state !== DayState.Rest &&
-    state !== DayState.Unwell;
+  const leaving = scene.leaving && !isFrozen && !(state && isHold(state));
 
   return {
     record: days.find((d) => d.day === scene.shownDay),
