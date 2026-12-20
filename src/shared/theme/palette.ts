@@ -14,10 +14,11 @@ export const lightColors = {
   controlOff: '#878D8B',
   /** The empty part of a progress bar: visible at zero, yet still clearly apart from every fill. */
   progressTrack: '#CBCECB',
-  /** Week ring tracks: the empty ring for a normal, rest and frozen day. */
+  /** Week ring tracks: the empty ring for a normal, rest, frozen and unwell day. */
   ringTrack: '#B7BCBA',
   ringTrackRest: '#CDBFA8',
   ringTrackFrozen: '#A9CAD2',
+  ringTrackUnwell: '#CFC9E3',
   doveTint: '#EEEFEC',
   /** The recessed fill behind steppers, segmented controls and search fields. */
   track: '#E8E5DD',
@@ -139,6 +140,7 @@ export const darkColors: Palette = {
   ringTrack: '#4A5761',
   ringTrackRest: '#5E5244',
   ringTrackFrozen: '#35606C',
+  ringTrackUnwell: '#554F78',
   doveTint: '#232E37',
   track: '#232E37',
   segment: '#3A4852',

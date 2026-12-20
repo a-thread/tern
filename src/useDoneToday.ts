@@ -5,6 +5,7 @@ import { useActivity } from './domain/activity/ActivityContext';
 import { useFood } from './domain/food/FoodContext';
 import { useMedication } from './domain/medication/MedicationContext';
 import { useMood } from './domain/mood/MoodContext';
+import { useUnwellDays } from './domain/unwell-days/UnwellDaysContext';
 import { type DoneToday } from './domain/settings/models/reminderPlan';
 import { useWater } from './domain/water/WaterContext';
 import { useWeight } from './domain/weight/WeightContext';
@@ -15,6 +16,7 @@ import { remindersDone } from './today/models/remindersDone';
 export function useDoneToday(): { done: DoneToday; ready: boolean } {
   const { isToday } = useViewedDay();
   const activity = useActivity();
+  const unwell = useUnwellDays();
   const food = useFood();
   const weight = useWeight();
   const water = useWater();
@@ -36,13 +38,15 @@ export function useDoneToday(): { done: DoneToday; ready: boolean } {
   }
 
   const done: DoneToday = {
-    rest: activity.todayIsRest,
+    // An unwell day is as quiet as a rest day; medication reminders still fire on both.
+    rest: activity.todayIsRest || unwell.todayIsUnwell,
     ...viewed.current,
     weighIn: fromItems.weighIn,
     medications: fromItems.medications,
   };
   const ready =
     activity.ready &&
+    unwell.ready &&
     food.ready &&
     weight.ready &&
     water.ready &&

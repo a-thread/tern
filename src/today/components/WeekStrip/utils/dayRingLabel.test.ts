@@ -56,3 +56,17 @@ describe('dayRingLabel', () => {
     expect(dayRingLabel({ ...base, future: true }, 0)).toMatch(/not yet$/);
   });
 });
+
+describe('dayRingLabel on an unwell day', () => {
+  const unwell = { ...base, state: DayState.Unwell, chosenRest: false };
+
+  it('says so instead of counting steps', () => {
+    expect(dayRingLabel(unwell, 0)).toBe('Tuesday, Oct 20, unwell day');
+  });
+
+  it('says when the goal was reached anyway', () => {
+    expect(dayRingLabel({ ...unwell, reachedGoal: true }, 0)).toBe(
+      'Tuesday, Oct 20, unwell day, goal reached',
+    );
+  });
+});

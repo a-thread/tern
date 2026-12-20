@@ -7,6 +7,7 @@ import {
   estimateBurn,
   cutHeldBack,
   suggestTarget,
+  unwellExclusion,
   weeklyEnergy,
   worthSuggesting,
 } from './energyBalance';
@@ -200,5 +201,65 @@ describe('weeklyEnergy', () => {
     const latest = weeks[weeks.length - 1];
     expect(latest.weekEnd).toBe(addDays(TODAY, -1));
     expect(Math.abs((latest.burn ?? 0) - 2250)).toBeLessThan(20);
+  });
+});
+
+describe('unwell days in the estimate', () => {
+  it('leaves each unwell day and the two after it out', () => {
+    expect([...unwellExclusion(['2026-10-10'])].sort()).toEqual([
+      '2026-10-10',
+      '2026-10-11',
+      '2026-10-12',
+    ]);
+  });
+
+  it('drops excluded days from the fully logged days', () => {
+    const food = eating(2100, 5);
+    const all = completeDays(food);
+    const excluded = new Set([addDays(TODAY, -2)]);
+    expect(completeDays(food, {}, excluded)).toEqual(
+      all.filter((d) => !excluded.has(d)),
+    );
+  });
+
+  it('counts fewer logged days, keeps the weigh-ins, and can fall back to learning', () => {
+    const input = {
+      foodByDay: eating(2100, 30),
+      weighs: weighing(170, 0),
+      today: TODAY,
+    };
+    const base = estimateBurn(input);
+    const withUnwell = estimateBurn({
+      ...input,
+      excludedDays: unwellExclusion([addDays(TODAY, -10)]),
+    });
+    if (base.status !== 'ready' || withUnwell.status !== 'ready')
+      throw new Error('expected a ready estimate');
+    expect(withUnwell.loggedDays).toBe(base.loggedDays - 3);
+    expect(withUnwell.kcal).toBe(base.kcal);
+
+    const mostly = unwellExclusion(
+      Array.from({ length: 11 }, (_, i) => addDays(TODAY, -(1 + i * 3))),
+    );
+    expect(estimateBurn({ ...input, excludedDays: mostly }).status).toBe(
+      'learning',
+    );
+  });
+
+  it('leaves excluded days out of a the week’s intake too', () => {
+    const food = eating(2050, 60);
+    // A week with every day excluded has no intake.
+    const weekDays = Array.from({ length: 7 }, (_, i) =>
+      addDays(TODAY, -(1 + i)),
+    );
+    const weeks = weeklyEnergy({
+      foodByDay: food,
+      weighs: weighing(170, 0, 1, 70),
+      today: TODAY,
+      weeks: 2,
+      excludedDays: new Set(weekDays),
+    });
+    expect(weeks[1].intake).toBeNull();
+    expect(weeks[0].intake).toBe(2050);
   });
 });

@@ -8,6 +8,7 @@ import { useAnimatedNumber } from '@shared/hooks/useAnimatedNumber';
 import type { RootStackParamList } from '../../navigation/types';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
+import { useUnwellDays } from '../../domain/unwell-days/UnwellDaysContext';
 import { useFood } from '@/domain/food/FoodContext';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useWaypoints } from '../../domain/waypoints/WaypointsContext';
@@ -39,6 +40,7 @@ export default function WaypointsScreen({ route }: Props) {
   const { waypoints, events } = useWaypoints();
   const { settings } = useSettings();
   const { goalReachable, todayIsRest } = useActivity();
+  const { todayIsUnwell } = useUnwellDays();
   // The food log follows the viewed day, so its skips only count while that's today.
   const food = useFood();
   const { isToday } = useViewedDay();
@@ -51,17 +53,18 @@ export default function WaypointsScreen({ route }: Props) {
   useEffect(() => () => remember(latest.current), [remember]);
 
   const { lines, total: todayTotal } = earnedOn(events, today);
-  // Nothing is pressed on a rest day: it's a day off, not a day with things left to do.
-  const open = todayIsRest
-    ? []
-    : stillOpen(events, today, {
-        goal: goalReachable,
-        food: settings.trackFood,
-        mood: settings.trackMood,
-        water: settings.trackWater,
-        movement: settings.trackMovement,
-        skippedMeals: isToday ? food.skippedMeals : [],
-      });
+  // Nothing is pressed on a rest or unwell day: it's a day off, not a day with things left to do.
+  const open =
+    todayIsRest || todayIsUnwell
+      ? []
+      : stillOpen(events, today, {
+          goal: goalReachable,
+          food: settings.trackFood,
+          mood: settings.trackMood,
+          water: settings.trackWater,
+          movement: settings.trackMovement,
+          skippedMeals: isToday ? food.skippedMeals : [],
+        });
   // Where the count starts, fixed once read: the last total seen here, or (the first time)
   // the total before today's awards.
   const [start, setStart] = useState<number | null>(null);

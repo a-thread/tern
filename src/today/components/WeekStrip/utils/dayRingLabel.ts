@@ -52,6 +52,10 @@ function dayStatus(
       return d.chosenRest
         ? t('today.dayRingLabel.restDay')
         : t('today.dayRingLabel.restDaySetAutomatically');
+    case DayState.Unwell:
+      return d.reachedGoal
+        ? t('today.dayRingLabel.unwellDayGoalReached')
+        : t('today.dayRingLabel.unwellDay');
     case DayState.Frozen:
       return t('today.dayRingLabel.coveredByAStreak');
     case DayState.Goal:

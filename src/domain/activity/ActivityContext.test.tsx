@@ -295,6 +295,48 @@ describe('unwell days', () => {
   });
 });
 
+describe('easing back in after unwell days', () => {
+  const yesterday = addDays(todayKey, -1);
+
+  it('eases today’s goal the day after an unwell day, and counts reaching it', async () => {
+    const { result, backend } = await setup(stepsRepo(2500), [], [yesterday]);
+    const goal = result.current.settings.settings.stepGoal;
+    const today = result.current.activity.days.at(-1)!;
+    expect(result.current.activity.easingToday).toBe(true);
+    expect(today.eased).toBe(true);
+    expect(today.goal).toBeLessThan(goal);
+    expect(today.goal).toBeGreaterThanOrEqual(goal / 2 - 100);
+    // Judged against the eased goal, so the day counts and earns the award.
+    expect(today.reachedGoal).toBe(today.steps >= today.goal);
+    if (today.reachedGoal) {
+      await waitFor(async () =>
+        expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
+          'steps',
+        ),
+      );
+    }
+  });
+
+  it('leaves the goal alone with no unwell days, and once the climb is over', async () => {
+    const none = await setup(stepsRepo(1000));
+    expect(none.result.current.activity.easingToday).toBe(false);
+    expect(none.result.current.activity.days.at(-1)!.eased).toBe(false);
+    const old = await setup(stepsRepo(1000), [], [addDays(todayKey, -5)]);
+    expect(old.result.current.activity.easingToday).toBe(false);
+  });
+
+  it('is cancelled when the goal is changed by hand', async () => {
+    const { result } = await setup(stepsRepo(1000), [], [yesterday]);
+    expect(result.current.activity.easingToday).toBe(true);
+    await act(async () => {
+      result.current.settings.updateSettings({
+        stepGoal: result.current.settings.settings.stepGoal + 1000,
+      });
+    });
+    expect(result.current.activity.easingToday).toBe(false);
+  });
+});
+
 describe('refreshing', () => {
   it('a refresh that finds the same data changes nothing screens can see', async () => {
     // getRange returns a brand-new (but equal) object each call, like a real read would.

@@ -101,7 +101,7 @@ export class NotificationLimits {
 
 /** Items completed today; related reminders stay quiet until tomorrow. */
 export type DoneToday = {
-  /** Rest day; medication reminders still fire. */
+  /** Rest or unwell day; medication reminders still fire. */
   rest: boolean;
   /** Core meals logged or marked "nothing today". */
   meals: boolean;

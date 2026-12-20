@@ -16,6 +16,7 @@ export function longestConsecutiveStreak(
       longest = Math.max(longest, current);
     } else if (
       d.state !== DayState.Rest &&
+      d.state !== DayState.Unwell &&
       d.state !== DayState.Frozen &&
       !d.isToday
     ) {

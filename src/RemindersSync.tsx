@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { useToast } from '@shared/state/ToastContext';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { useActivity } from './domain/activity/ActivityContext';
+import { useUnwellDays } from './domain/unwell-days/UnwellDaysContext';
 import { useDoneToday } from './useDoneToday';
 import { DayState } from '@shared/models/dayState';
 import { useSettings } from './domain/settings/SettingsContext';
@@ -19,6 +20,7 @@ export function RemindersSync() {
   const toast = useToast();
   const today = useDayKey();
   const activity = useActivity();
+  const { todayIsUnwell } = useUnwellDays();
   const {
     reminders,
     weighInFrequency,
@@ -115,11 +117,12 @@ export function RemindersSync() {
   }, [ready, doneReady, key, toast, waiting]);
 
   // Plan streak alerts only when steps are readable; clear them at the goal (by steps or by
-  // movement) or on a rest day.
+  // movement) or on a rest or unwell day.
   const todayState = activity.days[activity.days.length - 1]?.state;
   const todayOpen =
     activity.stepsReadable &&
     !activity.todayIsRest &&
+    !todayIsUnwell &&
     todayState !== DayState.Goal;
   // An open day that ends under the goal becomes a rest day by itself while auto-detect has
   // allowance left, so no freeze is spent.

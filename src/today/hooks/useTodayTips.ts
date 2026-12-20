@@ -5,6 +5,7 @@ import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useTips } from '@shared/hooks/useTips';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
+import { useUnwellDays } from '../../domain/unwell-days/UnwellDaysContext';
 import { Tip, Tips } from '@/domain/settings/models/onboarding';
 import { showsRestLink } from '../models/restLink';
 import { todayTipText } from '../models/todayTips';
@@ -30,10 +31,12 @@ export function useTodayTips({
   const { settings } = useSettings();
   const { isToday } = useViewedDay();
   const activity = useActivity();
+  const { todayIsUnwell } = useUnwellDays();
   const restLink = showsRestLink({
     todayReached: activity.week.find((d) => d.isToday)?.reachedGoal ?? false,
     todayIsRest: activity.todayIsRest,
     restLeft: activity.restLeft,
+    todayIsUnwell,
   });
 
   const tips = useTips({

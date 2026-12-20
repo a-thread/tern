@@ -13,6 +13,7 @@ function DayRingBase({
   label,
   today,
   rest,
+  unwell,
   frozen,
   selected,
   moved,
@@ -24,6 +25,8 @@ function DayRingBase({
   label: string;
   today?: boolean;
   rest?: boolean;
+  /** The day was marked unwell. */
+  unwell?: boolean;
   /** A streak freeze covered this day. */
   frozen?: boolean;
   /** The day being looked at: drawn with a thin outline. */
@@ -64,16 +67,20 @@ function DayRingBase({
   });
   const stroke = rest
     ? colors.driftwood
-    : frozen
-      ? colors.glacierDeep
-      : today
-        ? colors.sun
-        : colors.glacier;
+    : unwell
+      ? colors.violet
+      : frozen
+        ? colors.glacierDeep
+        : today
+          ? colors.sun
+          : colors.glacier;
   const track = rest
     ? colors.ringTrackRest
-    : frozen
-      ? colors.ringTrackFrozen
-      : colors.ringTrack;
+    : unwell
+      ? colors.ringTrackUnwell
+      : frozen
+        ? colors.ringTrackFrozen
+        : colors.ringTrack;
   return (
     <View style={{ alignItems: 'center', gap: 4 }}>
       <View

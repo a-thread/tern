@@ -316,6 +316,7 @@ describe('suggestGoal', () => {
       state: s >= goal ? DayState.Goal : DayState.Partial,
       chosenRest: false,
       chosenUnwell: false,
+      eased: false,
       isToday: false,
       future: false,
     }));
@@ -335,6 +336,20 @@ describe('suggestGoal', () => {
   it('stays quiet when the goal fits', () => {
     const steps = Array.from({ length: 20 }, (_, i) => (i % 2 ? 9000 : 6000));
     expect(suggestGoal(series(steps), 8000)).toBeNull();
+  });
+
+  it('leaves unwell days and days with an eased goal out', () => {
+    // 14 days at the goal; an unwell stretch and an eased stretch of misses must not lower it.
+    const days = [
+      ...series(Array(14).fill(9000)),
+      ...series(Array(6).fill(500)).map((d) => ({
+        ...d,
+        state: DayState.Unwell,
+        chosenUnwell: true,
+      })),
+      ...series(Array(6).fill(2000), 4000).map((d) => ({ ...d, eased: true })),
+    ];
+    expect(suggestGoal(days, 8000)).toBe(9000);
   });
 
   it('does not count goal days made by movement as misses', () => {

@@ -18,6 +18,13 @@ describe('showsRestLink', () => {
     );
   });
 
+  it('offers nothing on an unwell day, which replaces a rest day', () => {
+    expect(showsRestLink({ ...open, todayIsUnwell: true })).toBe(false);
+    expect(
+      showsRestLink({ ...open, todayIsRest: true, todayIsUnwell: true }),
+    ).toBe(false);
+  });
+
   it('offers no new rest day once the goal is reached', () => {
     expect(showsRestLink({ ...open, todayReached: true })).toBe(false);
   });

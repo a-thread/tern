@@ -20,7 +20,12 @@ export function dayHighlights<T extends Day>(
     null,
   );
   const quietest = withSteps
-    .filter((d) => d.state !== DayState.Rest && d !== strongest)
+    .filter(
+      (d) =>
+        d.state !== DayState.Rest &&
+        d.state !== DayState.Unwell &&
+        d !== strongest,
+    )
     .reduce<T | null>((a, d) => (!a || d.steps < a.steps ? d : a), null);
   return { strongest, quietest };
 }

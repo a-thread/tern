@@ -114,6 +114,7 @@ export default function StepsDetailScreen({ navigation }: Props) {
           <ConsistencyGrid days={inRange} />
           <DayStateLegend
             frozen={inRange.some((d) => d.state === DayState.Frozen)}
+            unwell={inRange.some((d) => d.state === DayState.Unwell)}
             style={s.legend}
           />
         </Card>

@@ -22,7 +22,8 @@ import {
   withFreezes,
   type DayRecord,
 } from './models/dayRecord';
-import { goalFor } from '../settings/models/stepGoalHistory';
+import { goalFor, StepGoal } from '../settings/models/stepGoalHistory';
+import { easedGoal, rampShares } from './models/recoveryRamp';
 import { StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
 import { type HealthAppRepository } from '../health/healthApp.repository';
@@ -65,6 +66,8 @@ type ActivityContextValue = {
   freezes: number;
   restLeft: number;
   todayIsRest: boolean;
+  /** Today's goal is eased after unwell days; `days` holds the eased goal. */
+  easingToday: boolean;
   refresh: () => Promise<HealthAccess | 'failed'>;
   connect: () => Promise<HealthAccess>;
   /** False if the week's allowance is used up. */
@@ -148,14 +151,38 @@ export function ActivityProvider({
     [readSteps, rawStepsByDay, manualSteps],
   );
 
+  // Derived from the unwell days, never stored. A manual goal change cancels the climb.
+  const goalChanges = settings.stepGoalHistory;
+  const shares = useMemo(
+    () =>
+      rampShares(
+        unwell.days,
+        goalChanges
+          .map((c) => c.from)
+          .filter((f) => f !== StepGoal.SINCE_ALWAYS),
+        addDays(today, -(HISTORY_DAYS - 1)),
+        today,
+      ),
+    [unwell.days, goalChanges, today],
+  );
+  const goalOn = useCallback(
+    (day: string) =>
+      easedGoal(
+        goalFor(settings.stepGoalHistory, settings.stepGoal, day),
+        shares.get(day) ?? 1,
+      ),
+    [settings.stepGoalHistory, settings.stepGoal, shares],
+  );
+  const easedDays = useMemo(() => new Set(shares.keys()), [shares]);
+
   const recorded = useMemo(
     () =>
       buildDays({
         stepsByDay,
         restDays: restSet,
         unwellDays: unwell.days,
-        goalFor: (day) =>
-          goalFor(settings.stepGoalHistory, settings.stepGoal, day),
+        easedDays,
+        goalFor: goalOn,
         restPerWeek: settings.restDaysPerWeek,
         autoDetect: settings.autoDetectRestDays,
         today,
@@ -169,8 +196,8 @@ export function ActivityProvider({
       stepsByDay,
       restSet,
       unwell.days,
-      settings.stepGoal,
-      settings.stepGoalHistory,
+      easedDays,
+      goalOn,
       settings.restDaysPerWeek,
       settings.autoDetectRestDays,
       today,
@@ -187,7 +214,8 @@ export function ActivityProvider({
   // An unwell day replaces a rest day, so it neither shows as rest nor earns the rest waypoint.
   const todayIsRest = restSet.has(today) && !unwell.todayIsUnwell;
 
-  const goalReachedToday = todaySteps >= settings.stepGoal;
+  const easingToday = shares.has(today);
+  const goalReachedToday = todaySteps >= goalOn(today);
   const movedToGoalToday =
     movementGoal > 0 && movement.todayGoalMinutes >= movementGoal;
   // Unreadable steps leave what was earned alone.
@@ -270,6 +298,7 @@ export function ActivityProvider({
       freezes,
       restLeft,
       todayIsRest,
+      easingToday,
       refresh,
       connect,
       takeRestDay,
@@ -291,6 +320,7 @@ export function ActivityProvider({
       freezes,
       restLeft,
       todayIsRest,
+      easingToday,
       refresh,
       connect,
       takeRestDay,

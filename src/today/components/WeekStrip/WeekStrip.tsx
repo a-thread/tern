@@ -19,6 +19,7 @@ import { weekRange } from './utils/weekRange';
 import { useShortNight } from './hooks/useShortNight';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
+import { useUnwellDays } from '@/domain/unwell-days/UnwellDaysContext';
 import { factForDay } from './utils/ternFacts';
 import { dayRingLabel } from './utils/dayRingLabel';
 import { DayState } from '@shared/models/dayState';
@@ -47,6 +48,7 @@ export function WeekStrip({
     showToday,
   } = useViewedDay();
   const { settings } = useSettings();
+  const { todayIsUnwell } = useUnwellDays();
   const shortNight = useShortNight();
   const {
     days,
@@ -69,6 +71,7 @@ export function WeekStrip({
     todayReached: reached,
     todayIsRest,
     restLeft,
+    todayIsUnwell,
   });
   // Yesterday's rest day, if undoing it would change anything: a day short of the goal would
   // just be covered again by auto-detect. Looked up in all days, as yesterday may be last week.
@@ -130,6 +133,7 @@ export function WeekStrip({
               delay={i * 80}
               label={weekdayLetter(d.day)}
               rest={d.state === DayState.Rest}
+              unwell={d.state === DayState.Unwell}
               frozen={d.state === DayState.Frozen}
               today={d.isToday}
               selected={d.day === selectedDay}

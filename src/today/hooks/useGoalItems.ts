@@ -16,9 +16,8 @@ export function useGoalItems(): TodayItem[] {
 
   const record = days.find((d) => d.day === day);
   const steps = isToday ? todaySteps : (record?.steps ?? 0);
-  const stepGoal = isToday
-    ? settings.stepGoal
-    : (record?.goal ?? settings.stepGoal);
+  // The day's own goal: a past day keeps the one it had, and today's may be eased.
+  const stepGoal = record?.goal ?? settings.stepGoal;
   const stepsReached = steps / stepGoal >= 1;
   // A goal day reached by movement rather than steps.
   const movedToGoal = isToday

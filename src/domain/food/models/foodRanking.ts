@@ -84,9 +84,7 @@ export function scoreResult(
   const q = keyWords(query);
   if (!q.length) return 0;
   const lang = Language.current;
-  const typed = wordsOf(
-    query.replace(/&/g, ` ${SearchLanguage.AND[lang]} `),
-  );
+  const typed = wordsOf(query.replace(/&/g, ` ${SearchLanguage.AND[lang]} `));
   const nameWords = wordsOf(r.name);
   const detailWords = wordsOf(r.detail ?? '');
   const brandWords = wordsOf(r.brand ?? '');

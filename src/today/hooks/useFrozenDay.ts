@@ -43,8 +43,12 @@ export function useFrozenDay(): FrozenDay {
     () => setScene((s) => ({ ...s, leaving: false })),
     [],
   );
-  // A rest day has its own scene, which takes over at once.
-  const leaving = scene.leaving && !isFrozen && state !== DayState.Rest;
+  // A rest or unwell day has its own hero, which takes over at once.
+  const leaving =
+    scene.leaving &&
+    !isFrozen &&
+    state !== DayState.Rest &&
+    state !== DayState.Unwell;
 
   return {
     record: days.find((d) => d.day === scene.shownDay),

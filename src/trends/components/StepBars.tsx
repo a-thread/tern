@@ -137,6 +137,7 @@ export function StepBars({
       {showLegend ? (
         <DayStateLegend
           frozen={days.some((d) => d.state === DayState.Frozen)}
+          unwell={days.some((d) => d.state === DayState.Unwell)}
           style={cs.legend}
         >
           {extraKeys}

@@ -82,6 +82,38 @@ describe('longestConsecutiveStreak', () => {
   });
 });
 
+describe('longestConsecutiveStreak through unwell days', () => {
+  it('holds across an unwell day like a rest day', () => {
+    const base = {
+      steps: 0,
+      goal: 8000,
+      minutes: 0,
+      movedToGoal: false,
+      reachedGoal: false,
+      chosenRest: false,
+      chosenUnwell: false,
+      eased: false,
+      isToday: false,
+      future: false,
+    };
+    const goal = (i: number): DayRecord => ({
+      ...base,
+      day: `d${i}`,
+      state: DayState.Goal,
+      reachedGoal: true,
+    });
+    const unwell = (i: number): DayRecord => ({
+      ...base,
+      day: `d${i}`,
+      state: DayState.Unwell,
+      chosenUnwell: true,
+    });
+    expect(
+      longestConsecutiveStreak([goal(0), goal(1), unwell(2), goal(3), goal(4)]),
+    ).toBe(4);
+  });
+});
+
 describe('summarizeSteps', () => {
   const rec = (i: number, steps: number): DayRecord => ({
     day: `d${i}`,
@@ -93,6 +125,7 @@ describe('summarizeSteps', () => {
     state: DayState.Partial,
     chosenRest: false,
     chosenUnwell: false,
+    eased: false,
     isToday: false,
     future: false,
   });
@@ -145,6 +178,7 @@ const dayRecords = (
             : DayState.None,
       chosenRest: false,
       chosenUnwell: false,
+      eased: false,
       isToday: i === count - 1,
       future: false,
     };
