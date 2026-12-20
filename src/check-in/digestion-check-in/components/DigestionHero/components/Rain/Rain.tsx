@@ -1,7 +1,7 @@
 import React from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 
-import { GLIDE_MS, useEased } from '../../hooks/useEased';
+import { GLIDE_MS, useEased } from '@shared/hooks/useEased';
 import { useLingering } from '../../hooks/useLingering';
 import type { LayerProps } from '../../models/skyLayer';
 import { Drop } from './components/Drop/Drop';

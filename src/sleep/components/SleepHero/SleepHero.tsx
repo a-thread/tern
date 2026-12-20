@@ -1,15 +1,19 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
+import { useEased } from '@shared/hooks/useEased';
+import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { sleepRatingWord } from '@/domain/sleep/models/sleepScale';
 import { t } from '@shared/i18n/i18n';
 
 const MOON = 56;
 /** How far the shadow sits from the moon, by rating: a thin crescent at 1, full at 5. */
 const SHADOW_OFFSET = [10, 20, 30, 42, MOON + 4];
+/** Before a rating: almost new. */
+const UNRATED_OFFSET = 6;
 
 /**
  * Where the stars sit, as percentages of the sky. Fixed, so the sky looks the same each night, and
@@ -32,7 +36,7 @@ const STARS: readonly { x: number; y: number; size: number; glow: number }[] = [
   { x: 91, y: 78, size: 2, glow: 0.8 },
 ];
 
-/** The night sky: a moon that fills as the rating goes up, the night's length and its word. */
+/** The night sky: a moon that waxes or wanes to the rating, the night's length and its word. */
 export function SleepHero({
   length,
   times,
@@ -46,7 +50,11 @@ export function SleepHero({
 }) {
   const { colors } = useTheme();
   const s = useStyles();
-  const offset = rating === null ? 6 : SHADOW_OFFSET[rating - 1];
+  const still = useReduceMotion();
+  const shadowX = useEased(
+    rating === null ? UNRATED_OFFSET : SHADOW_OFFSET[rating - 1],
+    still,
+  );
   return (
     <LinearGradient
       colors={[colors.nightSkyTop, colors.nightSkyBottom]}
@@ -72,7 +80,10 @@ export function SleepHero({
         />
       ))}
       <View style={s.moon}>
-        <View style={[s.shadow, { left: offset }]} />
+        <Animated.View
+          testID='moon-shadow'
+          style={[s.shadow, { transform: [{ translateX: shadowX }] }]}
+        />
       </View>
       <Text style={s.length}>{length ?? t('sleep.sleepScreen.noTimes')}</Text>
       {times ? <Text style={s.times}>{times}</Text> : null}
@@ -107,6 +118,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     shadow: {
       position: 'absolute',
       top: -2,
+      left: 0,
       width: MOON + 4,
       height: MOON + 4,
       borderRadius: (MOON + 4) / 2,

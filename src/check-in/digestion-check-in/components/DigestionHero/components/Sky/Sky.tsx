@@ -2,7 +2,7 @@ import React from 'react';
 import { Animated, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { useEased } from '../../hooks/useEased';
+import { useEased } from '@shared/hooks/useEased';
 
 /** One rating's gradient, faded in and out. */
 export function Sky({
