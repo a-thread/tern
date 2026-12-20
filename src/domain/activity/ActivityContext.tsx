@@ -23,6 +23,7 @@ import {
   type DayRecord,
 } from './models/dayRecord';
 import { goalFor, StepGoal } from '../settings/models/stepGoalHistory';
+import { canEditUnwellDay } from '../unwell-days/models/unwellDayWindow';
 import { easedGoal, fullGoalDay, rampShares } from './models/recoveryRamp';
 import { StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
@@ -76,6 +77,10 @@ type ActivityContextValue = {
   takeRestDay: () => boolean;
   /** Today (default) or yesterday only. */
   undoRestDay: (day?: string) => void;
+  /** Rest days as stored, including any an unwell day has replaced. */
+  storedRestDays: ReadonlySet<string>;
+  /** Drops or restores a stored rest day when a day is marked unwell, or that is undone. Only days that can be marked unwell. */
+  setRestDay: (day: string, on: boolean) => void;
 };
 
 const [ActivityContext, useActivity] =
@@ -278,6 +283,21 @@ export function ActivityProvider({
     [today, restRepo, persist],
   );
 
+  const setRestDay = useCallback(
+    (day: string, on: boolean) => {
+      if (!canEditUnwellDay(day, today)) return;
+      setRestList((prev) =>
+        on
+          ? prev.includes(day)
+            ? prev
+            : [...prev, day]
+          : prev.filter((d) => d !== day),
+      );
+      persist(on ? restRepo.add(day) : restRepo.remove(day), REST_FAILURE);
+    },
+    [today, restRepo, persist],
+  );
+
   const refresh = useCallback(async () => {
     forgetSteps();
     return (await load())?.status ?? 'failed';
@@ -320,6 +340,8 @@ export function ActivityProvider({
       connect,
       takeRestDay,
       undoRestDay,
+      storedRestDays: restSet,
+      setRestDay,
     }),
     [
       ready,
@@ -343,6 +365,8 @@ export function ActivityProvider({
       connect,
       takeRestDay,
       undoRestDay,
+      restSet,
+      setRestDay,
     ],
   );
 

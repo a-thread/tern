@@ -77,6 +77,20 @@ export class RestScenes {
     waterTop: '#3E6272',
     waterBottom: '#20384A',
   };
+  /** An unwell day's night: violet, with a moon in place of the sun. */
+  static readonly NIGHT = {
+    skyTop: '#2E2650',
+    skyHorizon: '#6B5B9A',
+    waterTop: '#4A3F7A',
+    waterBottom: '#241E40',
+  };
+  static readonly MOON = {
+    x: 214,
+    y: 32,
+    radius: 11,
+    disc: '#E5E0EF',
+    glow: '#CFC9E3',
+  };
   /** The sun's disc and its glow, and the colour of its shimmer on the water. */
   static readonly SUN = { disc: '#FBE8C8', glow: '#EFA25E' };
 }

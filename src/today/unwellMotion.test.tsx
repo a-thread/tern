@@ -143,12 +143,14 @@ const wait = (ms: number) =>
 describe('the tern on an unwell day, with motion on', () => {
   it('flies off when the day is cleared, then the sky card comes back', async () => {
     const ui = await open([dayKey()]);
-    await waitFor(() => expect(ui.getByText('Clear unwell day')).toBeTruthy());
+    await waitFor(() =>
+      expect(ui.getByText("Undo today's unwell day")).toBeTruthy(),
+    );
 
-    fireEvent.press(ui.getByText('Clear unwell day'));
+    fireEvent.press(ui.getByText("Undo today's unwell day"));
     await act(async () => {});
     expect(ui.queryByTestId('rest-scene')).toBeTruthy(); // still there, taking off
-    expect(ui.queryByText('Clear unwell day')).toBeNull();
+    expect(ui.queryByText("Undo today's unwell day")).toBeNull();
     expect(ui.queryByText('Left to do')).toBeNull(); // the lists wait for it
 
     await wait(RestScenes.FLIGHT_MS + 800);
@@ -156,19 +158,24 @@ describe('the tern on an unwell day, with motion on', () => {
     expect(ui.getByText('Unwell today?')).toBeTruthy();
   }, 20000);
 
-  it('lets the rest day tern go before the unwell one arrives', async () => {
+  it('swaps a rest day for an unwell one with the tern staying on the log', async () => {
     const ui = await open([], [dayKey()]);
     await waitFor(() => expect(ui.getByText('Rest day')).toBeTruthy());
+    expect(activity.storedRestDays.has(dayKey())).toBe(true);
+    const scene = ui.getByTestId('rest-scene');
 
     fireEvent.press(ui.getByText('Unwell today?'));
     await act(async () => {});
-    expect(ui.getByText('Rest day')).toBeTruthy(); // taking off
-    expect(ui.queryByText('Clear unwell day')).toBeNull();
-    expect(ui.queryByText('Log something')).toBeNull();
-
-    await wait(RestScenes.FLIGHT_MS + 800);
-    await waitFor(() => expect(ui.getByText('Clear unwell day')).toBeTruthy());
+    // Straight to the unwell card: no take-off, the same scene, and the rest day is gone.
+    expect(ui.getByText('Unwell')).toBeTruthy();
     expect(ui.queryByText('Rest day')).toBeNull();
-    expect(ui.getByText('Your streak is safe.')).toBeTruthy();
+    expect(ui.getByTestId('rest-scene')).toBe(scene);
+    expect(activity.storedRestDays.has(dayKey())).toBe(false);
+
+    // Undoing it brings the rest day back, again without a flight.
+    fireEvent.press(ui.getByText('Undo'));
+    await waitFor(() => expect(ui.getByText('Rest day')).toBeTruthy());
+    expect(activity.storedRestDays.has(dayKey())).toBe(true);
+    expect(ui.getByTestId('rest-scene')).toBe(scene);
   }, 20000);
 });

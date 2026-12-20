@@ -100,9 +100,7 @@ export const today: Messages<typeof en> = {
     unwell: 'Indisposição',
     yourStreakIsSafe: 'Sua sequência está garantida.',
     yourStreakWasHeld: 'Sua sequência foi mantida.',
-    medicationStaysOn: 'Os lembretes de medicação continuam ativos.',
     markTomorrowToo: 'Marcar amanhã também',
-    clearUnwellDay: 'Remover dia de indisposição',
   },
   unwellLink: {
     unwellToday: 'Indisposição hoje?',
@@ -199,6 +197,8 @@ export const today: Messages<typeof en> = {
     undoYesterdaysRestDay2: 'Desfazer o dia de descanso de ontem',
     backToToday: 'Voltar para hoje',
     undoTodaysRestDay: 'Desfazer o dia de descanso de hoje',
+    undoTodaysUnwellDay: 'Desfazer o dia de indisposição de hoje',
+    undoThisUnwellDay: 'Desfazer este dia de indisposição',
     takeTodayAsA_one:
       'Tornar hoje um dia de descanso · resta {{count}} nesta semana',
     takeTodayAsA_other:

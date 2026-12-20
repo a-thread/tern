@@ -96,9 +96,7 @@ export const today = {
     unwell: 'Unwell',
     yourStreakIsSafe: 'Your streak is safe.',
     yourStreakWasHeld: 'Your streak was held.',
-    medicationStaysOn: 'Medication reminders stay on.',
     markTomorrowToo: 'Mark tomorrow too',
-    clearUnwellDay: 'Clear unwell day',
   },
   unwellLink: {
     unwellToday: 'Unwell today?',
@@ -192,6 +190,8 @@ export const today = {
     undoYesterdaysRestDay2: "Undo yesterday's rest day",
     backToToday: 'Back to today',
     undoTodaysRestDay: "Undo today's rest day",
+    undoTodaysUnwellDay: "Undo today's unwell day",
+    undoThisUnwellDay: 'Undo this unwell day',
     takeTodayAsA_one: 'Take today as a rest day · {{count}} left this week',
     takeTodayAsA_other: 'Take today as a rest day · {{count}} left this week',
     thisWeeksRestDays: "This week's rest days are used · more on Monday",

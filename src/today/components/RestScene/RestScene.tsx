@@ -27,7 +27,9 @@ interface RestSceneProps {
   /** Called when the tern's feet touch the log after flying in (or at once if it never flew). */
   onTouchdown?: () => void;
   /** Everything behind the tern; the driftwood at dusk unless given. */
-  Backdrop?: React.ComponentType<{ pose: ScenePose }>;
+  Backdrop?: React.ComponentType<{ pose: ScenePose; scenery?: number }>;
+  /** 0 is the rest day's dusk, 1 an unwell day's night; see `SceneBackdrop`. */
+  scenery?: number;
   icon?: IconName;
   title: string;
   line: string;
@@ -46,6 +48,7 @@ export function RestScene({
   onLeft,
   onTouchdown,
   Backdrop = SceneBackdrop,
+  scenery,
   icon,
   title,
   line,
@@ -71,7 +74,7 @@ export function RestScene({
         style={styles.canvasWrapper}
         onLayout={(e) => setMeasured(e.nativeEvent.layout.width)}
       >
-        <Backdrop pose={pose} />
+        <Backdrop pose={pose} scenery={scenery} />
         <SpriteBird bird={pose.bird} unit={unit} />
       </View>
 

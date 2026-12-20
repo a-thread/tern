@@ -1,10 +1,19 @@
 import React from 'react';
-import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  waitFor,
+} from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { createMemoryBackend } from '../BackendContext';
 import { ToastProvider } from '@shared/state/ToastContext';
-import { ViewedDayProvider } from '@shared/state/ViewedDayContext';
+import {
+  ViewedDayProvider,
+  useViewedDay,
+} from '@shared/state/ViewedDayContext';
 import { addDays, dayKey } from '@shared/utils/date';
 import { FoodProvider } from '../domain/food/FoodContext';
 import { createMemoryFoodRepository } from '../domain/food/food.repository';
@@ -27,6 +36,9 @@ import {
 import { type StepsRepository } from '../domain/activity/steps.repository';
 import { HealthAccess } from '../domain/health/models/healthAccess';
 import { Frequency } from '@shared/models/frequency';
+import { UnwellDayWindow } from '../domain/unwell-days/models/unwellDayWindow';
+import { useUnwellDay } from './hooks/useUnwellDay';
+import { useCalmDay, CalmKind } from './hooks/useCalmDay';
 import TodayScreen from './TodayScreen';
 import { UnwellDaysProvider } from '../domain/unwell-days/UnwellDaysContext';
 import {
@@ -56,7 +68,7 @@ const metrics = {
 };
 
 /** An empty food log, so there is something left to do, and a quiet day of steps (short of any goal). */
-function quietBackend() {
+function quietBackend(restDays: string[] = []) {
   const steps: StepsRepository = {
     status: async () => HealthAccess.Connected,
     connect: async () => HealthAccess.Connected,
@@ -67,6 +79,7 @@ function quietBackend() {
     food: createMemoryFoodRepository([]),
     steps,
   };
+  restDays.forEach((d) => backend.restDays.add(d));
   return backend;
 }
 
@@ -206,7 +219,7 @@ describe('Today on an unwell day', () => {
     );
     expect(ui.getByText('Mark tomorrow too')).toBeTruthy();
 
-    fireEvent.press(ui.getByText('Clear unwell day'));
+    fireEvent.press(ui.getByText("Undo today's unwell day"));
     await waitFor(() => expect(ui.getByText('Left to do')).toBeTruthy());
     expect(ui.queryByText('Your streak is safe.')).toBeNull();
     expect(ui.getByText('Unwell today?')).toBeTruthy();
@@ -223,5 +236,103 @@ describe('Today on an unwell day', () => {
     const ui = await open([addDays(dayKey(), -1)]);
     await waitFor(() => expect(activity?.easingToday).toBe(true));
     expect(ui.getByText(/Step goal today: .*, rising to .* by /)).toBeTruthy();
+  });
+});
+
+describe('the unwell day hooks', () => {
+  async function setup(unwellDays: string[] = [], restDays: string[] = []) {
+    const backend = quietBackend(restDays);
+    const unwellRepo = createMemoryUnwellDaysRepository();
+    await Promise.all(unwellDays.map((d) => unwellRepo.add(d)));
+    const hook = renderHook(
+      () => ({
+        unwell: useUnwellDay(),
+        calm: useCalmDay(),
+        viewed: useViewedDay(),
+        activity: useActivity(),
+      }),
+      {
+        wrapper: ({ children }) => (
+          <Providers backend={backend} unwellRepo={unwellRepo}>
+            {children}
+          </Providers>
+        ),
+      },
+    );
+    await waitFor(() => expect(hook.result.current.activity.ready).toBe(true));
+    return hook;
+  }
+
+  it('can edit today and a week back, not a day earlier or ahead', async () => {
+    const { result } = await setup();
+    expect(result.current.unwell.canEdit).toBe(true);
+
+    act(() =>
+      result.current.viewed.setDay(
+        addDays(dayKey(), -UnwellDayWindow.BACK_DAYS),
+      ),
+    );
+    expect(result.current.unwell.canEdit).toBe(true);
+
+    act(() =>
+      result.current.viewed.setDay(
+        addDays(dayKey(), -UnwellDayWindow.BACK_DAYS - 1),
+      ),
+    );
+    expect(result.current.unwell.canEdit).toBe(false);
+
+    act(() => result.current.viewed.setDay(addDays(dayKey(), 1)));
+    expect(result.current.unwell.canEdit).toBe(false);
+  });
+
+  it('marks and clears the viewed day, and marks tomorrow too', async () => {
+    const { result } = await setup();
+    act(() => result.current.unwell.mark());
+    await waitFor(() => expect(result.current.unwell.isUnwell).toBe(true));
+    act(() => result.current.unwell.keepTomorrow());
+    await waitFor(() =>
+      expect(result.current.unwell.tomorrowMarked).toBe(true),
+    );
+    act(() => result.current.unwell.clear());
+    await waitFor(() => expect(result.current.unwell.isUnwell).toBe(false));
+  });
+
+  it('drops the rest day it replaces, and keeps the tern settled', async () => {
+    const { result } = await setup([], [dayKey()]);
+    await waitFor(() => expect(result.current.calm.isRest).toBe(true));
+    const leftBefore = result.current.activity.restLeft;
+
+    act(() => result.current.unwell.mark());
+    await waitFor(() => expect(result.current.calm.isUnwell).toBe(true));
+    expect(result.current.calm).toMatchObject({
+      kind: CalmKind.Unwell,
+      showScene: true,
+      entrance: false,
+      leaving: false,
+    });
+    expect(result.current.activity.storedRestDays.has(dayKey())).toBe(false);
+    expect(result.current.activity.restLeft).toBeGreaterThan(leftBefore);
+  });
+
+  it('flies in when a day is marked here, and keeps what it was while leaving', async () => {
+    const { result } = await setup();
+    act(() => result.current.unwell.mark());
+    await waitFor(() => expect(result.current.calm.isUnwell).toBe(true));
+    expect(result.current.calm.entrance).toBe(true);
+
+    act(() => result.current.unwell.clear());
+    await waitFor(() => expect(result.current.calm.leaving).toBe(true));
+    expect(result.current.calm).toMatchObject({
+      kind: CalmKind.Unwell,
+      showScene: true,
+    });
+    act(() => result.current.calm.finishLeaving());
+    expect(result.current.calm.showScene).toBe(false);
+  });
+
+  it('opens settled on a day that was already unwell', async () => {
+    const { result } = await setup([dayKey()]);
+    await waitFor(() => expect(result.current.calm.isUnwell).toBe(true));
+    expect(result.current.calm.entrance).toBe(false);
   });
 });

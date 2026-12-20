@@ -11,6 +11,7 @@ import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { DayRing } from './components/DayRing/DayRing';
+import { useUnwellDay } from '../../hooks/useUnwellDay';
 import { UnwellLink } from './components/UnwellLink/UnwellLink';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { easeLayout } from '../../utils/easeLayout';
@@ -50,6 +51,7 @@ export function WeekStrip({
   } = useViewedDay();
   const { settings } = useSettings();
   const { todayIsUnwell } = useUnwellDays();
+  const unwell = useUnwellDay();
   const shortNight = useShortNight();
   const {
     days,
@@ -167,9 +169,32 @@ export function WeekStrip({
               </Text>
             </Pressable>
           ) : null}
+          {unwell.isUnwell && unwell.canEdit ? (
+            <Pressable
+              onPress={unwell.clear}
+              hitSlop={8}
+              accessibilityRole='button'
+            >
+              <Text style={s.restLink}>
+                {t('today.weekStrip.undoThisUnwellDay')}
+              </Text>
+            </Pressable>
+          ) : null}
           <Pressable onPress={showToday} hitSlop={8} accessibilityRole='button'>
             <Text style={[s.restLink, s.backLink]}>
               {t('today.weekStrip.backToToday')}
+            </Text>
+          </Pressable>
+        </View>
+      ) : todayIsUnwell && unwell.canEdit ? (
+        <View style={s.restAnchor}>
+          <Pressable
+            onPress={unwell.clear}
+            hitSlop={8}
+            accessibilityRole='button'
+          >
+            <Text style={[s.restLink, s.anchored]}>
+              {t('today.weekStrip.undoTodaysUnwellDay')}
             </Text>
           </Pressable>
         </View>
