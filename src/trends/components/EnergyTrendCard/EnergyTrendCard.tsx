@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
 
@@ -13,8 +13,10 @@ import { useChartSelection } from '@shared/hooks/useChartSelection';
 import { addDays } from '@shared/utils/date';
 import { useFood } from '@/domain/food/FoodContext';
 import { useWeight } from '@/domain/weight/WeightContext';
+import { useUnwellDays } from '@/domain/unwell-days/UnwellDaysContext';
 import {
   AdaptiveTarget,
+  unwellExclusion,
   weeklyEnergy,
   type EnergyWeek,
 } from '@/domain/food/models/energyBalance';
@@ -36,6 +38,8 @@ export function EnergyTrendCard({
   const s = useStyles();
   const { loadHistory, loadSkippedHistory, foodLog } = useFood();
   const { weightEntries } = useWeight();
+  const { days: unwellDays } = useUnwellDays();
+  const excludedDays = useMemo(() => unwellExclusion(unwellDays), [unwellDays]);
   const today = useDayKey();
   const [weeks, setWeeks] = useState<EnergyWeek[]>([]);
 
@@ -51,12 +55,14 @@ export function EnergyTrendCard({
           weighs: weightEntries,
           today,
           weeks: WEEKS,
+          excludedDays,
         }),
       ),
     [
       loadHistory,
       loadSkippedHistory,
       weightEntries,
+      excludedDays,
       today,
       foodLog.length,
       refreshKey,

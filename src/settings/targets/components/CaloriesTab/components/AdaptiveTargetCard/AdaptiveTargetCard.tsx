@@ -158,7 +158,7 @@ export function AdaptiveTargetCard() {
                       </Pressable>
                     </View>
                   </View>
-                ) : (
+                ) : adaptive.holding ? null : (
                   <Text style={[s.sub, { marginTop: space.sm }]}>
                     {adaptive.heldBack
                       ? t('settings.adaptiveTargetCard.cutHeldBack')

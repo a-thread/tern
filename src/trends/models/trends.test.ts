@@ -82,6 +82,38 @@ describe('longestConsecutiveStreak', () => {
   });
 });
 
+describe('longestConsecutiveStreak through unwell days', () => {
+  it('holds across an unwell day like a rest day', () => {
+    const base = {
+      steps: 0,
+      goal: 8000,
+      minutes: 0,
+      movedToGoal: false,
+      reachedGoal: false,
+      chosenRest: false,
+      chosenUnwell: false,
+      eased: false,
+      isToday: false,
+      future: false,
+    };
+    const goal = (i: number): DayRecord => ({
+      ...base,
+      day: `d${i}`,
+      state: DayState.Goal,
+      reachedGoal: true,
+    });
+    const unwell = (i: number): DayRecord => ({
+      ...base,
+      day: `d${i}`,
+      state: DayState.Unwell,
+      chosenUnwell: true,
+    });
+    expect(
+      longestConsecutiveStreak([goal(0), goal(1), unwell(2), goal(3), goal(4)]),
+    ).toBe(4);
+  });
+});
+
 describe('summarizeSteps', () => {
   const rec = (i: number, steps: number): DayRecord => ({
     day: `d${i}`,
@@ -93,6 +125,7 @@ describe('summarizeSteps', () => {
     state: DayState.Partial,
     chosenRest: false,
     chosenUnwell: false,
+    eased: false,
     isToday: false,
     future: false,
   });
@@ -145,6 +178,7 @@ const dayRecords = (
             : DayState.None,
       chosenRest: false,
       chosenUnwell: false,
+      eased: false,
       isToday: i === count - 1,
       future: false,
     };
@@ -152,6 +186,18 @@ const dayRecords = (
 
 describe('bucketSteps', () => {
   const history = dayRecords(180);
+
+  it('carries each day’s goal, and a week’s average of them', () => {
+    const eased = history.map((d, i) =>
+      i >= history.length - 7 ? { ...d, goal: 2500 } : d,
+    );
+    expect(bucketSteps(eased, TrendRange.Week).map((b) => b.goal)).toEqual(
+      Array(7).fill(2500),
+    );
+    const weekly = bucketSteps(eased, TrendRange.SixMonths);
+    expect(weekly.at(-1)!.goal).toBe(2500);
+    expect(weekly.at(-2)!.goal).toBe(5000);
+  });
 
   it('week: seven daily bars with weekday letters', () => {
     const bars = bucketSteps(history, TrendRange.Week);

@@ -8,9 +8,10 @@ import { useFood } from './domain/food/FoodContext';
 import { createMemoryFoodRepository } from './domain/food/food.repository';
 import { Meal } from './domain/food/models/foodEntry';
 import { useWeight } from './domain/weight/WeightContext';
+import { createMemoryUnwellDaysRepository } from './domain/unwell-days/unwellDays.repository';
 import { createMemoryWeightRepository } from './domain/weight/weight.repository';
 import { ToastProvider } from '@shared/state/ToastContext';
-import { dayKey } from '@shared/utils/date';
+import { addDays, dayKey } from '@shared/utils/date';
 
 jest.mock('./RemindersSync', () => ({ RemindersSync: () => null }));
 
@@ -28,9 +29,13 @@ const entry = (meal: Meal) => ({
   tier: 1 as const,
 });
 
-async function setup() {
+async function setup(unwellToday = false, ahead: string[] = []) {
+  const unwellDays = createMemoryUnwellDaysRepository();
+  if (unwellToday) await unwellDays.add(today);
+  for (const day of ahead) await unwellDays.add(day);
   const backend = {
     ...createMemoryBackend(),
+    unwellDays,
     food: createMemoryFoodRepository([]),
     weight: createMemoryWeightRepository([]),
   };
@@ -60,6 +65,18 @@ describe('useDoneToday', () => {
       mood: false,
       medications: [],
     });
+  });
+
+  it('is as quiet as a rest day while today is unwell', async () => {
+    const { result } = await setup(true);
+    expect(result.current.today.done.rest).toBe(true);
+  });
+
+  it('lists the days ahead marked unwell, in order, and not today', async () => {
+    const later = addDays(today, 3);
+    const soon = addDays(today, 1);
+    const { result } = await setup(true, [later, soon]);
+    expect(result.current.today.done.quietAhead).toEqual([soon, later]);
   });
 
   it('counts a weigh-in, or a skipped one, as the weigh-in being done', async () => {

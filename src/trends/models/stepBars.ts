@@ -10,11 +10,15 @@ import { formatNumber } from '@shared/i18n/formatNumber';
 export type StepBar = BarDays & {
   label: string;
   value: number;
+  /** The day's goal, or a week's average of them. */
+  goal: number;
   state: DayState;
 };
 
 /** A tapped step bar's value: "8,410 steps", or "8,410 steps a day" for a week's average. */
-export const stepsValue = (bar: StepBar): string =>
+export const stepsValue = (
+  bar: Pick<StepBar, 'week' | 'value'> & Partial<StepBar>,
+): string =>
   t(bar.week ? 'trends.steps.valueADay' : 'trends.steps.value', {
     steps: formatNumber(bar.value),
   });
@@ -26,6 +30,7 @@ export function bucketSteps(days: DayRecord[], range: TrendRange): StepBar[] {
       label: range === TrendRange.Week ? weekdayLetter(d.day) : '',
       day: d.day,
       value: d.steps,
+      goal: d.goal,
       // The steps chart is about steps: a rest day that reached the goal anyway is drawn as one,
       // matching the goal days counted beside it.
       state: d.reachedGoal ? DayState.Goal : d.state,
@@ -53,6 +58,7 @@ export function bucketSteps(days: DayRecord[], range: TrendRange): StepBar[] {
       label,
       week: { from: chunk[0].day, to: chunk[chunk.length - 1].day },
       value,
+      goal,
       state:
         withData.length === 0
           ? DayState.None

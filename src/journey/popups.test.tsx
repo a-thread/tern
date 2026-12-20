@@ -17,6 +17,8 @@ import {
 import { createMemorySubscriptionRepository } from '../domain/subscription/subscription.repository';
 import { SubscriptionProvider } from '../domain/subscription/SubscriptionContext';
 import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
+import { UnwellDaysProvider } from '../domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from '../domain/unwell-days/unwellDays.repository';
 import WaypointsScreen from './waypoints/WaypointsScreen';
 import MilestoneScreen from './milestone/MilestoneScreen';
 import DestinationScreen from './destination/DestinationScreen';
@@ -77,8 +79,10 @@ function open(
         >
           <SettingsProvider repo={backend.settings}>
             <WaypointsProvider repo={backend.waypoints}>
-              <TernaryProvider repo={ternary}>{screen}</TernaryProvider>
-              <TrailProbe />
+              <UnwellDaysProvider repo={createMemoryUnwellDaysRepository()}>
+                <TernaryProvider repo={ternary}>{screen}</TernaryProvider>
+                <TrailProbe />
+              </UnwellDaysProvider>
             </WaypointsProvider>
           </SettingsProvider>
         </SubscriptionProvider>

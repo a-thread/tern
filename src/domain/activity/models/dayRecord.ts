@@ -16,6 +16,8 @@ export type DayRecord = {
   chosenRest: boolean;
   /** Chosen by the user: an unwell day, which beats a rest day chosen for the same date. */
   chosenUnwell: boolean;
+  /** `goal` is an eased one, from the days after unwell days (see `rampShares`). */
+  eased: boolean;
   isToday: boolean;
   future: boolean;
 };
@@ -24,6 +26,8 @@ export type BuildDaysInput = {
   stepsByDay: Record<string, number>;
   restDays: ReadonlySet<string>;
   unwellDays?: ReadonlySet<string>;
+  /** Days whose `goalFor` is an eased goal. */
+  easedDays?: ReadonlySet<string>;
   goalFor: (day: string) => number;
   restPerWeek: number;
   autoDetect: boolean;
@@ -46,6 +50,7 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
     stepsByDay,
     restDays,
     unwellDays = new Set<string>(),
+    easedDays = new Set<string>(),
     goalFor,
     restPerWeek,
     autoDetect,
@@ -107,6 +112,7 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
       state,
       chosenRest,
       chosenUnwell,
+      eased: easedDays.has(k) && !chosenUnwell,
       isToday: k === today,
       future: false,
     };
@@ -114,7 +120,7 @@ export function buildDays(input: BuildDaysInput): DayRecord[] {
 }
 
 /** Days the user chose off: they hold the streak and spend no freeze. */
-const isHold = (state: DayState) =>
+export const isHold = (state: DayState) =>
   state === DayState.Rest || state === DayState.Unwell;
 
 export const addsToStreak = (d: Pick<DayRecord, 'state' | 'reachedGoal'>) =>
@@ -204,6 +210,7 @@ export function weekOf(
         state: DayState.None as DayState,
         chosenRest: false,
         chosenUnwell: false,
+        eased: false,
         isToday: false,
         future: k > today,
       }

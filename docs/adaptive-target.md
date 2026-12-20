@@ -21,6 +21,9 @@ cover only the days since then, and the division uses that many days instead of 
 - **Logged calories** come only from fully logged days (`completeDays`). A fully logged day
   has food in two or more meals, or every core meal accounted for. Days with nothing logged
   are left out, never counted as eating nothing.
+- **Unwell days:** a day marked unwell and the 2 days after it (`unwellExclusion`) are left
+  out of the intake side, since eating then isn't a pattern to follow. Weigh-ins stay. See
+  [Unwell days](#unwell-days).
 - **Learning:** the estimate waits until there are 14 fully logged days and 6 weigh-ins, at
   least 2 in each half of the window. Until then the card shows progress.
 - **Range:** a likely range is shown with the estimate, based on how much daily intake
@@ -55,12 +58,31 @@ week. Nothing ever applies automatically. The card on Today says why it's showin
 setting is on, and what the estimate is based on) and carries "Turn off suggestions", which
 sets `adaptTarget` to false in one tap; Settings turns it back on.
 
+## Unwell days
+
+Days marked unwell are left out so a bout of illness doesn't move the target:
+
+- **The estimate:** `completeDays` skips each unwell day and the 2 days after it
+  (`AdaptiveTarget.UNWELL_AFTER_DAYS`), so `estimateBurn`, and `weeklyEnergy` on the Energy
+  estimate card, average intake only over the other days. Weigh-ins are not excluded; the
+  trend is the trend.
+- **Suggestions:** none is offered while today is unwell or within those 2 days
+  (`holding` in `useAdaptiveTarget`). The settings card shows no "your target fits" line
+  then, since it hasn't checked.
+- **Long stretches:** with few clean days left in the 21-day window the estimate drops back
+  to _learning_ (it needs 14 fully logged days), so a long illness, or flares close together,
+  leaves the target as it is, and the card shows its learning progress, which doesn't count
+  the days left out. A suggestion is never forced out of thin data.
+- **Never inferred:** only days the person marked are excluded. Low intake, steps or sleep
+  don't mark anything.
+
 ## Guardrails
 
 - **Off by default.** It needs both calories and weight tracked.
 - **Movement stays calorie-free.** Exercise shows up in the estimate on its own, so logged
   workouts never add calories to the target (see [design.md](design.md)).
-- **No new data.** It reads food entries, skipped meals and weigh-ins only.
+- **No new data.** It reads food entries, skipped meals, weigh-ins and the days marked
+  unwell, nothing else.
 - **Local mode always shows learning.** The in-memory food log keeps one day, so the
   estimate can't be shown there.
 

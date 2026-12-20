@@ -13,6 +13,7 @@ bright mark on a mostly-white bird. Every other domain has its own hue:
 | Streaks, goal moments | midnight sun `#E0A32E`                |
 | Whole foods           | kelp `#5C6B4E`                        |
 | Rest days             | driftwood `#5B4636`                   |
+| Unwell days           | twilight `#6B5B9A`                    |
 | Sleep                 | night `#45457A`                       |
 
 If you find yourself reaching for coral to make something stand out, reach for the

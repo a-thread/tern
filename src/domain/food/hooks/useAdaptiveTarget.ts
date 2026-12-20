@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays, weekStartKey } from '@shared/utils/date';
 import { useSettings } from '../../settings/SettingsContext';
 import { useWeight } from '../../weight/WeightContext';
+import { useUnwellDays } from '../../unwell-days/UnwellDaysContext';
 import { useFood } from '../FoodContext';
 import { rescaleMacros } from '../models/macroSplit';
 import {
@@ -11,6 +12,7 @@ import {
   estimateBurn,
   cutHeldBack,
   suggestTarget,
+  unwellExclusion,
   worthSuggesting,
   type BurnEstimate,
 } from '../models/energyBalance';
@@ -24,7 +26,11 @@ export function useAdaptiveTarget() {
   const { settings, updateSettings } = useSettings();
   const { loadHistory, loadSkippedHistory, foodLog } = useFood();
   const { weightEntries } = useWeight();
+  const { days: unwellDays } = useUnwellDays();
   const today = useDayKey();
+  const excludedDays = useMemo(() => unwellExclusion(unwellDays), [unwellDays]);
+  // No new suggestion while unwell or in the days after: eating then isn't a pattern to follow.
+  const holding = excludedDays.has(today);
 
   const available =
     settings.trackFood && settings.trackCalories && settings.trackWeight;
@@ -49,6 +55,7 @@ export function useAdaptiveTarget() {
             skippedByDay,
             weighs: weightEntries,
             today,
+            excludedDays,
           }),
         );
       })
@@ -63,6 +70,7 @@ export function useAdaptiveTarget() {
     loadSkippedHistory,
     weightEntries,
     foodLog.length,
+    excludedDays,
   ]);
 
   const current = settings.calorieTarget;
@@ -76,6 +84,7 @@ export function useAdaptiveTarget() {
   const week = weekStartKey(today);
   const offer =
     on &&
+    !holding &&
     suggestion !== null &&
     worthSuggesting(suggestion, current) &&
     settings.lastSuggestionWeek !== week;
@@ -117,6 +126,7 @@ export function useAdaptiveTarget() {
     suggestion,
     offer,
     heldBack,
+    holding,
     apply,
     dismiss,
     turnOff,

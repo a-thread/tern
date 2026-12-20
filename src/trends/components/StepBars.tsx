@@ -16,6 +16,8 @@ export type DayBar = {
   label: string;
   value: number;
   state: DayState;
+  /** That bar's goal, which may differ from its neighbours' (eased after unwell days). */
+  goal?: number;
   /** Daily bars only: the day, so a day with a note gets a dot under its bar. */
   day?: string;
   /** Weekly bars only: the days the bar covers. */
@@ -33,7 +35,7 @@ export function StepBars({
 }: {
   days: DayBar[];
   height?: number;
-  /** Step-count goal; renders a dashed reference line at that height, named in the legend. */
+  /** Goal for bars with none of their own: a dashed reference line, named in the legend. */
   goal?: number;
   showLegend?: boolean;
   showLabels?: boolean;
@@ -50,8 +52,14 @@ export function StepBars({
     formatValue ? `${dates[i]} · ${formatValue(d)}` : dates[i];
   const isNoted = (d: DayBar) => d.day !== undefined && noted.has(d.day);
   const anyNoted = days.some(isNoted);
-  const max = Math.max(...days.map((d) => d.value), goal ?? 0, 1);
-  const goalPct = goal ? Math.min((goal / max) * 100, 100) : null;
+  // One line when every bar has the same goal; a tick on each bar when they differ.
+  const goals = days.map((d) => d.goal ?? goal ?? 0);
+  const known = goals.filter((g) => g > 0);
+  const varied = new Set(known).size > 1;
+  const max = Math.max(...days.map((d) => d.value), ...known, 1);
+  const pct = (g: number) => Math.min((g / max) * 100, 100);
+  const goalPct = known.length && !varied ? pct(known[0]) : null;
+  const hasGoal = known.length > 0;
   // Many thin bars (a month, half a year) sit closer together.
   const gap = days.length > 14 ? 2 : 5;
   const edges =
@@ -60,7 +68,7 @@ export function StepBars({
       : null;
   const extraKeys = (
     <>
-      {goalPct !== null ? <GoalKey /> : null}
+      {hasGoal ? <GoalKey /> : null}
       {anyNoted ? (
         <LegendDot color={colors.driftwood} label={t('trends.legend.note')} />
       ) : null}
@@ -70,9 +78,19 @@ export function StepBars({
     <View>
       <View style={[cs.bars, { height, gap }]}>
         {goalPct !== null ? (
-          <View style={[cs.goalLine, { bottom: `${goalPct}%` }]} />
+          <View
+            testID='goal-line'
+            style={[cs.goalLine, { bottom: `${goalPct}%` }]}
+          />
         ) : null}
         {days.map((d, i) => {
+          const tick = (n: number) =>
+            varied && goals[n] > 0 ? (
+              <View
+                testID='goal-tick'
+                style={[cs.goalTick, { bottom: `${pct(goals[n])}%` }]}
+              />
+            ) : null;
           const h = Math.max((d.value / max) * 100, 4);
           const bar = (
             <View
@@ -96,10 +114,12 @@ export function StepBars({
               accessibilityState={{ selected: selected === i }}
             >
               {bar}
+              {tick(i)}
             </Pressable>
           ) : (
             <View key={i} style={cs.barCol}>
               {bar}
+              {tick(i)}
             </View>
           );
         })}
@@ -137,11 +157,12 @@ export function StepBars({
       {showLegend ? (
         <DayStateLegend
           frozen={days.some((d) => d.state === DayState.Frozen)}
+          unwell={days.some((d) => d.state === DayState.Unwell)}
           style={cs.legend}
         >
           {extraKeys}
         </DayStateLegend>
-      ) : goalPct !== null || anyNoted ? (
+      ) : hasGoal || anyNoted ? (
         <View style={[cs.legendRow, cs.legend]}>{extraKeys}</View>
       ) : null}
     </View>
@@ -163,6 +184,13 @@ const useCs = themedStyles(({ colors, typography }) =>
       borderTopWidth: 1.5,
       borderTopColor: colors.dove,
       borderStyle: 'dashed',
+    },
+    goalTick: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      borderTopWidth: 1.5,
+      borderTopColor: colors.dove,
     },
     goalKey: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     goalKeyLine: {

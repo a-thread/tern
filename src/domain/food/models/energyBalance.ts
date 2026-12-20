@@ -26,6 +26,8 @@ export class AdaptiveTarget {
   static readonly ROUND = 50;
   /** A suggestion closer than this to the current target isn't worth offering. */
   static readonly MIN_DIFFERENCE = 50;
+  /** Days after an unwell day that also stay out of the intake window. */
+  static readonly UNWELL_AFTER_DAYS = 2;
   /** Days the daily weight trend averages over. */
   static readonly TREND_DAYS = 10;
   static readonly AIM_OFFSET: Record<Aim, number> = {
@@ -94,13 +96,29 @@ const daysBetween = (a: string, b: string) =>
     (Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000,
   );
 
-/** Food in two meals, or every core meal accounted for. Empty days are never read as zero. */
+/** Unwell days and the days right after them, which eating isn't read from. */
+export function unwellExclusion(unwellDays: Iterable<string>): Set<string> {
+  const out = new Set<string>();
+  for (const d of unwellDays) {
+    for (let i = 0; i <= AdaptiveTarget.UNWELL_AFTER_DAYS; i++) {
+      out.add(addDays(d, i));
+    }
+  }
+  return out;
+}
+
+/**
+ * Food in two meals, or every core meal accounted for, outside `excluded`. Empty days are
+ * never read as zero.
+ */
 export function completeDays(
   byDay: Record<string, readonly Logged[]>,
   skippedByDay: Record<string, readonly Meal[]> = {},
+  excluded: ReadonlySet<string> = new Set(),
 ): string[] {
   return Object.keys(byDay)
     .filter((d) => {
+      if (excluded.has(d)) return false;
       const entries = byDay[d];
       if (!entries.length) return false;
       const meals = new Set(entries.map((e) => e.meal));
@@ -141,6 +159,8 @@ export function estimateBurn(input: {
   skippedByDay?: Record<string, readonly Meal[]>;
   weighs: readonly Weigh[];
   today: string;
+  /** Days eating isn't read from (see `unwellExclusion`); weigh-ins stay. */
+  excludedDays?: ReadonlySet<string>;
 }): BurnEstimate {
   const to = addDays(input.today, -1);
   // WINDOW_DAYS of change: the trend from the day before the window to yesterday.
@@ -148,9 +168,11 @@ export function estimateBurn(input: {
   const mid = addDays(from, Math.floor(AdaptiveTarget.WINDOW_DAYS / 2));
 
   const inWindow = (d: string) => d >= from && d <= to;
-  const logged = completeDays(input.foodByDay, input.skippedByDay).filter(
-    inWindow,
-  );
+  const logged = completeDays(
+    input.foodByDay,
+    input.skippedByDay,
+    input.excludedDays,
+  ).filter(inWindow);
   const weighDays = input.weighs
     .map((w) => dayKey(new Date(w.loggedAt)))
     .filter(inWindow);
@@ -282,8 +304,11 @@ export function weeklyEnergy(input: {
   weighs: readonly Weigh[];
   today: string;
   weeks: number;
+  excludedDays?: ReadonlySet<string>;
 }): EnergyWeek[] {
-  const complete = new Set(completeDays(input.foodByDay, input.skippedByDay));
+  const complete = new Set(
+    completeDays(input.foodByDay, input.skippedByDay, input.excludedDays),
+  );
   return Array.from({ length: input.weeks }, (_, k) => {
     const w = input.weeks - 1 - k;
     // The estimate as it stood the day after this week ended.

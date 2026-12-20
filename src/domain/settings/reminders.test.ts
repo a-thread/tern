@@ -89,6 +89,35 @@ describe('syncReminders on a rest day', () => {
   });
 });
 
+describe('syncReminders with days ahead marked unwell', () => {
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(new Date(2026, 9, 10, 10, 0));
+    schedule.mockClear();
+  });
+  afterEach(() => jest.useRealTimers());
+  const AHEAD = { ...NOTHING_DONE, quietAhead: ['2026-10-12'] };
+
+  it('keeps today as usual and leaves the marked day out of a repeating reminder', async () => {
+    await syncReminders(config, { trackMood: true }, AHEAD);
+    expect(ids()).toHaveLength(7);
+    expect(ids().every((id) => id.startsWith('tern-mood-rest-'))).toBe(true);
+    const dates = schedule.mock.calls.filter(
+      ([r]) => r.trigger.type === 'date',
+    );
+    expect(dates).toHaveLength(1);
+    expect(dates[0][0].trigger.date).toEqual(new Date(2026, 9, 19, 12, 0));
+  });
+
+  it('leaves medication reminders on', async () => {
+    await syncReminders(
+      { ...config, mood: { on: false, at: 0 } },
+      { medications: [med] },
+      AHEAD,
+    );
+    expect(schedule.mock.calls.map(([r]) => r.trigger.type)).toEqual(['daily']);
+  });
+});
+
 describe('syncReminders when the goal is already met', () => {
   beforeEach(() => {
     jest.useFakeTimers().setSystemTime(new Date(2026, 9, 10, 10, 0));

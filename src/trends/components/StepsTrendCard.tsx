@@ -45,7 +45,6 @@ export function StepsTrendCard({ range }: { range: TrendRange }) {
       {stepsReadable ? (
         <StepBars
           days={bars}
-          goal={settings.stepGoal}
           showLabels={range !== TrendRange.Month}
           formatValue={stepsValue}
         />

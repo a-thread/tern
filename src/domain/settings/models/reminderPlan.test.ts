@@ -428,6 +428,49 @@ describe('restDayTriggers', () => {
   });
 });
 
+describe('restDayTriggers for days to come', () => {
+  // Saturday 10 October 2026, 10:00 (weekday 7).
+  const now = new Date(2026, 9, 10, 10, 0);
+  const daily = { id: 'x', hour: 12, minute: 30 };
+
+  it('silences a coming day: a date a week on, and weekly repeats for the rest', () => {
+    const t = restDayTriggers(daily, now, {
+      today: false,
+      ahead: ['2026-10-12'], // a Monday
+    });
+    expect(t).toHaveLength(7);
+    expect(t.filter((x) => 'date' in x)).toEqual([
+      { id: 'x-rest-2', date: new Date(2026, 9, 19, 12, 30) },
+    ]);
+    const weekdays = t
+      .filter((x) => 'weekday' in x)
+      .map((x) => (x as { weekday: number }).weekday);
+    expect(weekdays.sort()).toEqual([1, 3, 4, 5, 6, 7]);
+  });
+
+  it('silences today and a coming day together', () => {
+    const t = restDayTriggers(daily, now, { ahead: ['2026-10-11'] });
+    expect(t.filter((x) => 'date' in x)).toHaveLength(2);
+    expect(t.filter((x) => 'weekday' in x)).toHaveLength(5);
+  });
+
+  it('leaves a weekly reminder alone unless its weekday is silenced', () => {
+    const weekly = { ...daily, weekday: 2 };
+    expect(
+      restDayTriggers(weekly, now, { today: false, ahead: ['2026-10-13'] }),
+    ).toEqual([]);
+    expect(
+      restDayTriggers(weekly, now, { today: false, ahead: ['2026-10-12'] }),
+    ).toEqual([{ id: 'x-rest-2', date: new Date(2026, 9, 19, 12, 30) }]);
+  });
+
+  it('ignores days that are already past', () => {
+    expect(
+      restDayTriggers(daily, now, { today: false, ahead: ['2026-10-09'] }),
+    ).toEqual([]);
+  });
+});
+
 describe('rotationDays', () => {
   const rotating = (id: string): PlannedReminder => ({
     id,

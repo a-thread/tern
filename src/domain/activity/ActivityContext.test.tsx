@@ -295,6 +295,57 @@ describe('unwell days', () => {
   });
 });
 
+describe('easing back in after unwell days', () => {
+  const yesterday = addDays(todayKey, -1);
+
+  it('eases today’s goal the day after an unwell day, and counts reaching it', async () => {
+    let steps = 0;
+    const repo: StepsRepository = {
+      status: async () => HealthAccess.Connected,
+      connect: async () => HealthAccess.Connected,
+      getRange: async () => ({ [todayKey]: steps }),
+    };
+    const { result, backend } = await setup(repo, [], [yesterday]);
+    const goal = result.current.settings.settings.stepGoal;
+    const eased = result.current.activity.days.at(-1)!;
+    expect(result.current.activity.easingToday).toBe(true);
+    expect(eased.eased).toBe(true);
+    expect(eased.goal).toBeLessThan(goal);
+    expect(eased.goal).toBeGreaterThanOrEqual(goal / 2 - 100);
+
+    // Judged against the eased goal, so the day counts and earns the award.
+    steps = eased.goal;
+    await act(async () => {
+      await result.current.activity.refresh();
+    });
+    expect(result.current.activity.days.at(-1)!.reachedGoal).toBe(true);
+    await waitFor(async () =>
+      expect((await backend.waypoints.load(todayKey)).todaySources).toContain(
+        'steps',
+      ),
+    );
+  });
+
+  it('leaves the goal alone with no unwell days, and once the climb is over', async () => {
+    const none = await setup(stepsRepo(1000));
+    expect(none.result.current.activity.easingToday).toBe(false);
+    expect(none.result.current.activity.days.at(-1)!.eased).toBe(false);
+    const old = await setup(stepsRepo(1000), [], [addDays(todayKey, -5)]);
+    expect(old.result.current.activity.easingToday).toBe(false);
+  });
+
+  it('is cancelled when the goal is changed by hand', async () => {
+    const { result } = await setup(stepsRepo(1000), [], [yesterday]);
+    expect(result.current.activity.easingToday).toBe(true);
+    await act(async () => {
+      result.current.settings.updateSettings({
+        stepGoal: result.current.settings.settings.stepGoal + 1000,
+      });
+    });
+    expect(result.current.activity.easingToday).toBe(false);
+  });
+});
+
 describe('refreshing', () => {
   it('a refresh that finds the same data changes nothing screens can see', async () => {
     // getRange returns a brand-new (but equal) object each call, like a real read would.

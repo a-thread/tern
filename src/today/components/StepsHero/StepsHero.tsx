@@ -48,10 +48,8 @@ export function StepsHero({
   const { day, today, isToday, editable } = useViewedDay();
   const record = days.find((d) => d.day === day);
   const steps = isToday ? todaySteps : (record?.steps ?? 0);
-  // A past day keeps the goal it had then.
-  const stepGoal = isToday
-    ? settings.stepGoal
-    : (record?.goal ?? settings.stepGoal);
+  // The day's own goal: a past day keeps the one it had, and today's may be eased.
+  const stepGoal = record?.goal ?? settings.stepGoal;
   const goalMinutes = isToday
     ? movement.todayGoalMinutes
     : (record?.minutes ?? 0);
@@ -138,6 +136,8 @@ export function StepsHero({
           </Text>
         ) : !isToday && record?.state === DayState.Rest ? (
           <Text style={s.stepSub}>{t('today.stepsHero.restDay')}</Text>
+        ) : !isToday && record?.state === DayState.Unwell ? (
+          <Text style={s.stepSub}>{t('today.stepsHero.unwellDay')}</Text>
         ) : !stepsReadable ? (
           noSteps?.opensHealthData ? (
             <Pressable

@@ -60,6 +60,43 @@ describe('StepBars note marks', () => {
   });
 });
 
+describe('StepBars goal marks', () => {
+  const withGoal = (goal: number, day = '2026-08-01'): DayBar => ({
+    ...bar(day),
+    goal,
+  });
+
+  it('draws one dashed line when every bar has the same goal, and names it', async () => {
+    const ui = await show(
+      [withGoal(5000), withGoal(5000, '2026-08-02')],
+      false,
+    );
+    await waitFor(() => expect(ui.getByText('goal')).toBeTruthy());
+    expect(ui.getAllByTestId('goal-line')).toHaveLength(1);
+    expect(ui.queryAllByTestId('goal-tick')).toHaveLength(0);
+  });
+
+  it('marks each bar with its own goal when they differ, like days eased after an unwell day', async () => {
+    const ui = await show(
+      [
+        withGoal(5000),
+        withGoal(2500, '2026-08-02'),
+        withGoal(5000, '2026-08-03'),
+      ],
+      false,
+    );
+    await waitFor(() => expect(ui.getByText('goal')).toBeTruthy());
+    expect(ui.queryAllByTestId('goal-line')).toHaveLength(0);
+    expect(ui.getAllByTestId('goal-tick')).toHaveLength(3);
+  });
+
+  it('shows no goal when no bar has one', async () => {
+    const ui = await show([bar('2026-08-01')], false);
+    await waitFor(() => expect(ui.queryByText('goal')).toBeNull());
+    expect(ui.queryAllByTestId('goal-line')).toHaveLength(0);
+  });
+});
+
 describe('StepBars taps', () => {
   const steps = (b: DayBar) => `${b.value} steps`;
 

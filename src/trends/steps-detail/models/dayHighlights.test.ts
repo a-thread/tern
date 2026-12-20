@@ -27,6 +27,15 @@ describe('dayHighlights', () => {
     expect(quietest?.day).toBe('2026-11-05');
   });
 
+  it('never calls an unwell day the quietest', () => {
+    const { quietest } = dayHighlights([
+      day('2026-11-03', 11884, DayState.Goal),
+      day('2026-11-04', 300, DayState.Unwell),
+      day('2026-11-05', 5000),
+    ]);
+    expect(quietest?.day).toBe('2026-11-05');
+  });
+
   it('has no quietest when the only other days are rest days', () => {
     expect(
       dayHighlights([

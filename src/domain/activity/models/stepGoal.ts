@@ -1,15 +1,24 @@
+import { DayState } from '@shared/models/dayState';
 import type { DayRecord } from './dayRecord';
 import { StepGoal } from '../../settings/models/stepGoalHistory';
 
 /**
  * A step goal suggestion from the last 30 days with steps, only when it's clearly too easy or
- * too hard. Days made goal days by movement are left out.
+ * too hard. Days made goal days by movement, unwell days and days with an eased goal are left out.
  */
 export function suggestGoal(
   days: DayRecord[],
   currentGoal: number,
 ): number | null {
-  const recent = days.slice(-30).filter((d) => d.steps > 0 && !d.movedToGoal);
+  const recent = days
+    .slice(-30)
+    .filter(
+      (d) =>
+        d.steps > 0 &&
+        !d.movedToGoal &&
+        d.state !== DayState.Unwell &&
+        !d.eased,
+    );
   if (recent.length < 14) return null;
   const hitRate =
     recent.filter((d) => d.steps >= d.goal).length / recent.length;

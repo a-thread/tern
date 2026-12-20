@@ -41,11 +41,17 @@ const mockFoodContext = {
   loadSkippedHistory: async () => ({}),
 };
 jest.mock('../FoodContext', () => ({ useFood: () => mockFoodContext }));
+// A fresh set only when the test sets one, so the hook sees a stable value between renders.
+let mockUnwell = new Set<string>();
+jest.mock('../../unwell-days/UnwellDaysContext', () => ({
+  useUnwellDays: () => ({ days: mockUnwell }),
+}));
 jest.mock('../../weight/WeightContext', () => ({
   useWeight: () => ({ weightEntries: mockWeights }),
 }));
 
 beforeEach(() => {
+  mockUnwell = new Set<string>();
   mockUpdate.mockReset();
   mockSettings = {
     trackFood: true,
@@ -72,6 +78,40 @@ describe('useAdaptiveTarget', () => {
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
     expect(result.current.suggestion).toBe(2000);
     expect(result.current.offer).toBe(true);
+  });
+
+  it('leaves unwell days, and the two after, out of the estimate', async () => {
+    const base = await settle();
+    await waitFor(() =>
+      expect(base.result.current.estimate?.status).toBe('ready'),
+    );
+    const full =
+      base.result.current.estimate?.status === 'ready'
+        ? base.result.current.estimate.loggedDays
+        : 0;
+    mockUnwell = new Set([addDays(TODAY, -10)]);
+    const { result } = await settle();
+    await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
+    const used =
+      result.current.estimate?.status === 'ready'
+        ? result.current.estimate.loggedDays
+        : 0;
+    expect(used).toBe(full - 3);
+  });
+
+  it('offers nothing while unwell or in the two days after, and again later', async () => {
+    mockUnwell = new Set([addDays(TODAY, -2)]);
+    const during = await settle();
+    await waitFor(() =>
+      expect(during.result.current.estimate?.status).toBe('ready'),
+    );
+    expect(during.result.current.holding).toBe(true);
+    expect(during.result.current.offer).toBe(false);
+
+    mockUnwell = new Set([addDays(TODAY, -3)]);
+    const after = await settle();
+    await waitFor(() => expect(after.result.current.offer).toBe(true));
+    expect(after.result.current.holding).toBe(false);
   });
 
   it('uses the suggestion: new target, macros rescaled, and no more offers this week', async () => {
