@@ -94,6 +94,7 @@ export const today: Messages<typeof en> = {
   },
   unwellDay: {
     marked: 'Marcado como indisposição',
+    markedTomorrow: 'Amanhã marcado como indisposição',
   },
   unwellDayHero: {
     unwell: 'Indisposição',

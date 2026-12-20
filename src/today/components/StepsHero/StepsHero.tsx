@@ -174,7 +174,7 @@ export function StepsHero({
                   })}
           </Text>
         )}
-        {isToday && easeEndsOn ? (
+        {isToday && stepsReadable && easeEndsOn ? (
           <Text style={s.stepSub}>
             {t('today.stepsHero.easingGoal', {
               goal: formatNumber(stepGoal),

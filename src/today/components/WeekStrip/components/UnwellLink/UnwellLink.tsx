@@ -5,7 +5,7 @@ import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { t } from '@shared/i18n/i18n';
-import { useUnwellDay } from '../../../../hooks/useUnwellDay';
+import { useUnwellDay } from '@/today/hooks/useUnwellDay';
 
 /** Asking, never assuming: only a tap on this marks a day. */
 export function UnwellLink() {

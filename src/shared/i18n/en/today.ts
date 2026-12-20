@@ -90,6 +90,7 @@ export const today = {
   },
   unwellDay: {
     marked: 'Marked unwell',
+    markedTomorrow: 'Tomorrow marked unwell',
   },
   unwellDayHero: {
     unwell: 'Unwell',

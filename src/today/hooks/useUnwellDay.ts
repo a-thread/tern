@@ -40,8 +40,12 @@ export function useUnwellDay(): UnwellDay {
   }, [day, markUnwell, unmarkUnwell, toast]);
 
   const keepTomorrow = useCallback(() => {
-    keepUnwell(1);
-  }, [keepUnwell]);
+    if (!keepUnwell(1)) return;
+    toast.show(t('today.unwellDay.markedTomorrow'), {
+      label: t('shared.action.undo'),
+      onPress: () => unmarkUnwell(tomorrow),
+    });
+  }, [keepUnwell, unmarkUnwell, toast, tomorrow]);
 
   return {
     isUnwell: days.has(day),

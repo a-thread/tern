@@ -5,7 +5,7 @@ import { LeftToDoList } from './LeftToDoList';
 import { DoneList } from './DoneList/DoneList';
 import { DayNoteCard } from './DayNoteCard/DayNoteCard';
 import { LogSomethingLink } from './LogSomethingLink';
-import { UnwellDay } from '../models/unwellDay';
+import { UnwellTrackers } from '../models/unwellTrackers';
 
 /** Medication, water and the check-in; "Log something" brings back the usual lists. */
 export function UnwellDayLists({ onReveal }: { onReveal: () => void }) {
@@ -13,8 +13,8 @@ export function UnwellDayLists({ onReveal }: { onReveal: () => void }) {
 
   return (
     <>
-      <LeftToDoList only={UnwellDay.TRACKERS} />
-      <DoneList only={UnwellDay.TRACKERS} quietWhenEmpty />
+      <LeftToDoList only={UnwellTrackers.TRACKERS} />
+      <DoneList only={UnwellTrackers.TRACKERS} quietWhenEmpty />
       {editable ? <LogSomethingLink onPress={onReveal} /> : null}
       <DayNoteCard />
     </>
