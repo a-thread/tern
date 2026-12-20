@@ -91,6 +91,29 @@ export const today: Messages<typeof en> = {
       'Un día más tranquilo usó un protector de racha. Tu racha sigue.',
     stillEditable: 'Aún hay tiempo',
   },
+  unwellDay: {
+    marked: 'Marcado como malestar',
+    markedTomorrow: 'Mañana marcado como malestar',
+  },
+  unwellDayHero: {
+    unwell: 'Malestar',
+    yourStreakIsSafe: 'Tu racha está a salvo.',
+    yourStreakWasHeld: 'Tu racha se mantuvo.',
+    markTomorrowToo: 'Marcar también mañana',
+  },
+  unwellLink: {
+    unwellToday: '¿Malestar hoy?',
+    markThisDay: 'Marcar este día como malestar',
+  },
+  dayOptions: {
+    restOrUnwellToday: '¿Descanso o malestar hoy?',
+    unwellInstead: '¿Malestar en vez de descanso?',
+    today: 'Hoy',
+    restLeft_one: 'Te queda {{count}} esta semana. Mantiene tu racha.',
+    restLeft_other: 'Te quedan {{count}} esta semana. Mantiene tu racha.',
+    unwellSub: 'Sin límite. Mantiene tu racha.',
+    remindersNote: 'Los recordatorios se silencian, salvo los de medicación.',
+  },
   restDayLists: {
     logSomething: 'Registrar algo',
   },
@@ -123,6 +146,8 @@ export const today: Messages<typeof en> = {
     goalReached: 'Meta alcanzada · {{movementSummary}}',
     restDay: 'Día de descanso',
     unwellDay: 'Día de malestar',
+    easingGoal:
+      'Meta de pasos de hoy: {{goal}}, subiendo a {{full}} para el {{day}}',
     goalReachedSteps: 'Meta alcanzada · {{stepGoal}} pasos',
     toGo: 'Faltan {{remaining}}',
     ofSteps: 'de {{stepGoal}} pasos',
@@ -180,10 +205,13 @@ export const today: Messages<typeof en> = {
     undoYesterdaysRestDay2: 'Deshacer el día de descanso de ayer',
     backToToday: 'Volver a hoy',
     undoTodaysRestDay: 'Deshacer el día de descanso de hoy',
-    takeTodayAsA_one:
-      'Tomar hoy como día de descanso · queda {{count}} esta semana',
-    takeTodayAsA_other:
-      'Tomar hoy como día de descanso · quedan {{count}} esta semana',
+    undoTodaysUnwellDay: 'Deshacer el día de malestar de hoy',
+    undoThisUnwellDay: 'Deshacer este día de malestar',
+    undoThisUnwellDay2: '¿Deshacer este día de malestar?',
+    youReachedYourGoalUnwell:
+      'Alcanzaste tu meta de todos modos, así que el día sigue contando.',
+    thisDayBecomesAMissed:
+      'Este día pasa a ser un día perdido, lo que puede terminar tu racha.',
     thisWeeksRestDays:
       'Ya usaste los días de descanso de esta semana · hay más el lunes',
   },

@@ -1,9 +1,33 @@
 import { TrendRanges, TrendRange } from './trendRange';
 import { bucketSteps, stepsValue } from './stepBars';
-import { longestConsecutiveStreak, summarizeSteps } from './stepsSummary';
+import {
+  countHeldDays,
+  longestConsecutiveStreak,
+  summarizeSteps,
+} from './stepsSummary';
 import { weightTrendDaysFor, weightTrendFor } from './weightTrend';
 import { DayRecord } from '../../domain/activity/models/dayRecord';
 import { DayState } from '@shared/models/dayState';
+
+describe('countHeldDays', () => {
+  const held = (state: DayState, reachedGoal = false) => ({
+    state,
+    reachedGoal,
+  });
+  const days = [
+    held(DayState.Rest),
+    held(DayState.Rest, true),
+    held(DayState.Unwell),
+    held(DayState.Unwell),
+    held(DayState.Unwell, true),
+    held(DayState.Goal, true),
+  ];
+
+  it('counts each kind apart, leaving out days that reached the goal anyway', () => {
+    expect(countHeldDays(days, DayState.Rest)).toBe(1);
+    expect(countHeldDays(days, DayState.Unwell)).toBe(2);
+  });
+});
 
 describe('longestConsecutiveStreak', () => {
   const day = (

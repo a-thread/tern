@@ -1,5 +1,10 @@
 import { addDays } from '@shared/utils/date';
-import { easedGoal, rampShares, RecoveryRamp } from './recoveryRamp';
+import {
+  easedGoal,
+  fullGoalDay,
+  rampShares,
+  RecoveryRamp,
+} from './recoveryRamp';
 
 const FROM = '2026-10-01';
 const day = (n: number) => addDays(FROM, n);
@@ -70,5 +75,16 @@ describe('easedGoal', () => {
   it('never goes below the lowest goal allowed, or above a small one', () => {
     expect(easedGoal(500, 0.5)).toBe(400);
     expect(easedGoal(400, 0.5)).toBe(400);
+  });
+});
+
+describe('fullGoalDay', () => {
+  it('is the first day back at the full goal', () => {
+    expect(fullGoalDay(unwell(4), [], FROM, day(5))).toBe(day(7));
+    expect(fullGoalDay(unwell(3, 4), [], FROM, day(5))).toBe(day(8));
+  });
+
+  it('skips unwell days marked ahead', () => {
+    expect(fullGoalDay(unwell(4, 6), [], FROM, day(5))).toBe(day(9));
   });
 });

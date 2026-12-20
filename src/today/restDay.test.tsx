@@ -33,7 +33,7 @@ import {
 } from '../domain/activity/ActivityContext';
 import { type StepsRepository } from '../domain/activity/steps.repository';
 import { HealthAccess } from '../domain/health/models/healthAccess';
-import { useRestDay } from './hooks/useRestDay';
+import { useCalmDay } from './hooks/useCalmDay';
 import { RestScenes } from './models/restScene';
 import TodayScreen from './TodayScreen';
 import { UnwellDaysProvider } from '../domain/unwell-days/UnwellDaysContext';
@@ -191,11 +191,11 @@ describe('Today on a rest day', () => {
   });
 });
 
-describe('useRestDay', () => {
+describe('useCalmDay on a rest day', () => {
   function setup(backend = quietBackend()) {
     return renderHook(
       () => ({
-        rest: useRestDay(),
+        rest: useCalmDay(),
         activity: useActivity(),
         viewed: useViewedDay(),
       }),

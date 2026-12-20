@@ -11,12 +11,13 @@ import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { DayRing } from './components/DayRing/DayRing';
+import { useUnwellDay } from '../../hooks/useUnwellDay';
+import { DayOptions } from './components/DayOptions/DayOptions';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { easeLayout } from '../../utils/easeLayout';
 import { formatDayRange, weekdayLetter } from '@shared/utils/date';
 import { weekOf } from '@/domain/activity/models/dayRecord';
 import { weekRange } from './utils/weekRange';
-import { useShortNight } from './hooks/useShortNight';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { useUnwellDays } from '@/domain/unwell-days/UnwellDaysContext';
@@ -49,14 +50,12 @@ export function WeekStrip({
   } = useViewedDay();
   const { settings } = useSettings();
   const { todayIsUnwell } = useUnwellDays();
-  const shortNight = useShortNight();
+  const unwell = useUnwellDay();
   const {
     days,
     week: thisWeek,
-    stepsReadable,
     restLeft,
     todayIsRest,
-    takeRestDay,
     undoRestDay,
   } = useActivity();
   const reached = thisWeek.find((d) => d.isToday)?.reachedGoal ?? false;
@@ -93,6 +92,16 @@ export function WeekStrip({
         easeLayout(); // the page glides to its new shape
         undoRestDay(selectedDay);
       },
+    });
+  const undoUnwellDay = () =>
+    confirm({
+      title: t('today.weekStrip.undoThisUnwellDay2'),
+      message: viewed?.reachedGoal
+        ? t('today.weekStrip.youReachedYourGoalUnwell')
+        : t('today.weekStrip.thisDayBecomesAMissed'),
+      action: t('shared.action.undo'),
+      destructive: !viewed?.reachedGoal,
+      onConfirm: unwell.clear,
     });
   const movementGoal = settings.trackMovement
     ? settings.movementGoalMinutes
@@ -166,9 +175,32 @@ export function WeekStrip({
               </Text>
             </Pressable>
           ) : null}
+          {unwell.isUnwell && unwell.canEdit ? (
+            <Pressable
+              onPress={undoUnwellDay}
+              hitSlop={8}
+              accessibilityRole='button'
+            >
+              <Text style={s.restLink}>
+                {t('today.weekStrip.undoThisUnwellDay')}
+              </Text>
+            </Pressable>
+          ) : null}
           <Pressable onPress={showToday} hitSlop={8} accessibilityRole='button'>
             <Text style={[s.restLink, s.backLink]}>
               {t('today.weekStrip.backToToday')}
+            </Text>
+          </Pressable>
+        </View>
+      ) : todayIsUnwell && unwell.canEdit ? (
+        <View style={s.restAnchor}>
+          <Pressable
+            onPress={unwell.clear}
+            hitSlop={8}
+            accessibilityRole='button'
+          >
+            <Text style={[s.restLink, s.anchored]}>
+              {t('today.weekStrip.undoTodaysUnwellDay')}
             </Text>
           </Pressable>
         </View>
@@ -189,29 +221,8 @@ export function WeekStrip({
             </Text>
           </Pressable>
         </View>
-      ) : restLink ? (
-        <View ref={restRef} collapsable={false} style={s.restAnchor}>
-          <Pressable
-            onPress={() => {
-              easeLayout(); // the page glides to its new shape
-              takeRestDay();
-            }}
-            hitSlop={8}
-            accessibilityRole='button'
-          >
-            <Text style={[s.restLink, s.anchored]}>
-              {shortNight
-                ? t('today.weekStrip.shortNight', { count: restLeft })
-                : t('today.weekStrip.takeTodayAsA', { count: restLeft })}
-            </Text>
-          </Pressable>
-        </View>
-      ) : !reached && stepsReadable && settings.restDaysPerWeek > 0 ? (
-        // Only once a week's allowance is spent: with none allowed there's nothing "used".
-        <Text style={[s.restLink, s.restNote]}>
-          {t('today.weekStrip.thisWeeksRestDays')}
-        </Text>
       ) : null}
+      <DayOptions restRef={restRef} />
     </>
   );
 }

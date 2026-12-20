@@ -132,7 +132,7 @@ describe('a count of one', () => {
 
   const said = () => [
     t('checkIn.noteField.charactersLeft', { count: 1 }),
-    t('today.weekStrip.takeTodayAsA', { count: 1 }),
+    t('today.dayOptions.restLeft', { count: 1 }),
     t('settings.settingsSummary.on', { count: 1 }),
     t('settings.stepGoal.movedDays', { count: 1 }),
   ];
@@ -140,21 +140,21 @@ describe('a count of one', () => {
   it('reads as one in every language', async () => {
     expect(said()).toEqual([
       '1 character left',
-      'Take today as a rest day · 1 left this week',
+      '1 left this week. Holds your streak.',
       '1 on',
       'Movement made 1 more goal day.',
     ]);
     await Language.change(Lang.Es);
     expect(said()).toEqual([
       'Queda 1 carácter',
-      'Tomar hoy como día de descanso · queda 1 esta semana',
+      'Te queda 1 esta semana. Mantiene tu racha.',
       '1 activo',
       'El movimiento sumó 1 día de meta más.',
     ]);
     await Language.change(Lang.Pt);
     expect(said()).toEqual([
       '1 caractere restante',
-      'Tornar hoje um dia de descanso · resta 1 nesta semana',
+      'Resta 1 esta semana. Mantém sua sequência.',
       'Ativos: 1',
       'O movimento garantiu mais 1 dia de meta.',
     ]);

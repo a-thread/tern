@@ -15,15 +15,19 @@ export function longestConsecutiveStreak(
     if (addsToStreak(d)) {
       current += 1;
       longest = Math.max(longest, current);
-    } else if (
-      !isHold(d.state) &&
-      d.state !== DayState.Frozen &&
-      !d.isToday
-    ) {
+    } else if (!isHold(d.state) && d.state !== DayState.Frozen && !d.isToday) {
       current = 0;
     }
   }
   return longest;
+}
+
+/** Days held in `state` with the goal missed: one reached anyway already counts as a goal day. */
+export function countHeldDays(
+  days: readonly Pick<DayRecord, 'state' | 'reachedGoal'>[],
+  state: DayState.Rest | DayState.Unwell,
+): number {
+  return days.filter((d) => d.state === state && !d.reachedGoal).length;
 }
 
 export type StepsSummary = {

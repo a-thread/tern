@@ -88,6 +88,29 @@ export const today = {
     lighterDay: 'A lighter day used a streak freeze. Your streak carried on.',
     stillEditable: 'Still time',
   },
+  unwellDay: {
+    marked: 'Marked unwell',
+    markedTomorrow: 'Tomorrow marked unwell',
+  },
+  unwellDayHero: {
+    unwell: 'Unwell',
+    yourStreakIsSafe: 'Your streak is safe.',
+    yourStreakWasHeld: 'Your streak was held.',
+    markTomorrowToo: 'Mark tomorrow too',
+  },
+  unwellLink: {
+    unwellToday: 'Unwell today?',
+    markThisDay: 'Mark this day unwell',
+  },
+  dayOptions: {
+    restOrUnwellToday: 'Rest or unwell today?',
+    unwellInstead: 'Unwell instead?',
+    today: 'Today',
+    restLeft_one: '{{count}} left this week. Holds your streak.',
+    restLeft_other: '{{count}} left this week. Holds your streak.',
+    unwellSub: 'No limit. Holds your streak.',
+    remindersNote: 'Reminders stay quiet, except medication.',
+  },
   restDayLists: {
     logSomething: 'Log something',
   },
@@ -119,6 +142,7 @@ export const today = {
     goalReached: 'Goal reached · {{movementSummary}}',
     restDay: 'Rest day',
     unwellDay: 'Unwell day',
+    easingGoal: 'Step goal today: {{goal}}, rising to {{full}} by {{day}}',
     goalReachedSteps: 'Goal reached · {{stepGoal}} steps',
     toGo: '{{remaining}} to go',
     ofSteps: 'of {{stepGoal}} steps',
@@ -175,8 +199,13 @@ export const today = {
     undoYesterdaysRestDay2: "Undo yesterday's rest day",
     backToToday: 'Back to today',
     undoTodaysRestDay: "Undo today's rest day",
-    takeTodayAsA_one: 'Take today as a rest day · {{count}} left this week',
-    takeTodayAsA_other: 'Take today as a rest day · {{count}} left this week',
+    undoTodaysUnwellDay: "Undo today's unwell day",
+    undoThisUnwellDay: 'Undo this unwell day',
+    undoThisUnwellDay2: 'Undo this unwell day?',
+    youReachedYourGoalUnwell:
+      'You reached your goal anyway, so the day still counts.',
+    thisDayBecomesAMissed:
+      'This day becomes a missed day, which can end your streak.',
     thisWeeksRestDays: "This week's rest days are used · more on Monday",
   },
   useDayItems: {

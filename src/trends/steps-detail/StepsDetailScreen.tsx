@@ -23,6 +23,7 @@ import { weekdayName } from '@shared/utils/date';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { bucketSteps, stepsValue } from '../models/stepBars';
 import {
+  countHeldDays,
   longestConsecutiveStreak,
   summarizeSteps,
 } from '../models/stepsSummary';
@@ -47,9 +48,8 @@ export default function StepsDetailScreen({ navigation }: Props) {
   const { average } = summarizeSteps(days, TrendRanges.DAYS[range]);
   // A rest day on which the goal was reached anyway counts as a goal day here.
   const goalDays = inRange.filter((d) => d.reachedGoal).length;
-  const restDays = inRange.filter(
-    (d) => d.state === DayState.Rest && !d.reachedGoal,
-  ).length;
+  const restDays = countHeldDays(inRange, DayState.Rest);
+  const unwellDays = countHeldDays(inRange, DayState.Unwell);
   const streak = longestConsecutiveStreak(inRange);
 
   const last7 = days.slice(-7);
@@ -103,6 +103,13 @@ export default function StepsDetailScreen({ navigation }: Props) {
           <View style={s.statGrid}>
             <StatBox value={goalDays} label={t('trends.steps.goalDays')} />
             <StatBox value={restDays} label={t('trends.steps.restDays')} />
+            {/* Only once there are some, so the usual three stay as wide as they were. */}
+            {unwellDays > 0 ? (
+              <StatBox
+                value={unwellDays}
+                label={t('trends.steps.unwellDays')}
+              />
+            ) : null}
             <StatBox value={streak} label={t('trends.steps.longestStreak')} />
           </View>
         </Card>

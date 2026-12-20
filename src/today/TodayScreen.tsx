@@ -7,7 +7,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { useCelebrationPlayback } from './hooks/useCelebrationPlayback';
 import { useMilestoneReward } from './hooks/useMilestoneReward';
 import { useTodayRefresh } from './hooks/useTodayRefresh';
-import { useRestDay } from './hooks/useRestDay';
+import { useCalmDay } from './hooks/useCalmDay';
 import { useFrozenDay } from './hooks/useFrozenDay';
 import { useRestReveal } from './hooks/useRestReveal';
 import { useFlightKey } from './hooks/useFlightKey';
@@ -16,10 +16,10 @@ import { WaterSheetContext } from './hooks/useOpenWaterSheet';
 import { useWaterSheet } from '@shared/components/WaterSheet/hooks/useWaterSheet';
 import { TodayHeader } from './components/TodayHeader';
 import { StepsHero } from './components/StepsHero/StepsHero';
-import { RestDayHero } from './components/RestDayHero';
+import { CalmDayHero } from './components/CalmDayHero/CalmDayHero';
 import { FrozenDayHero } from './components/FrozenDayHero/FrozenDayHero';
 import { WeekStrip } from './components/WeekStrip/WeekStrip';
-import { RestDayLists } from './components/RestDayLists';
+import { CalmDayLists } from './components/CalmDayLists';
 import { DayLists } from './components/DayLists';
 import { CelebrationBurst } from './components/CelebrationBurst';
 import WaterSheet from '@shared/components/WaterSheet/WaterSheet';
@@ -33,9 +33,12 @@ export default function TodayScreen() {
   const insets = useSafeAreaInsets();
   const refreshControl = useTodayRefresh();
   useNoDayAhead();
-  const rest = useRestDay();
+  const calmDay = useCalmDay();
   const frozen = useFrozenDay();
-  const { calm, reveal } = useRestReveal(rest.isRest, rest.leaving);
+  const { calm, reveal } = useRestReveal(
+    calmDay.isRest || calmDay.isUnwell,
+    calmDay.leaving,
+  );
   const { replayKey, flightKey } = useFlightKey();
 
   const waterSheet = useWaterSheet();
@@ -43,14 +46,14 @@ export default function TodayScreen() {
   // The waypoints for resting wait for the tern to land, and every award waits for the
   // water sheet to close: nothing may open over its modal.
   const { rootRef, heroRef, chipRef, playing, finish } = useCelebrationPlayback(
-    rest.holdCelebrations || waterSheet.showing,
+    calmDay.holdCelebrations || waterSheet.showing,
   );
   useMilestoneReward(playing !== null || waterSheet.showing);
   // The one-time tips wait for the same things, and for any celebration to finish.
   const tips = useTodayTips({
     rootRef,
     chipRef,
-    hold: rest.holdCelebrations || waterSheet.showing || playing !== null,
+    hold: calmDay.holdCelebrations || waterSheet.showing || playing !== null,
   });
 
   return (
@@ -70,8 +73,8 @@ export default function TodayScreen() {
           >
             {frozen.showScene ? (
               <FrozenDayHero heroRef={heroRef} frozen={frozen} />
-            ) : rest.showScene ? (
-              <RestDayHero heroRef={heroRef} rest={rest} />
+            ) : calmDay.showScene ? (
+              <CalmDayHero heroRef={heroRef} calm={calmDay} />
             ) : (
               <StepsHero heroRef={heroRef} replayKey={flightKey} />
             )}
@@ -81,9 +84,13 @@ export default function TodayScreen() {
               restRef={tips.restRef}
             />
             {calm ? (
-              <RestDayLists onReveal={reveal} leaving={rest.leaving} />
+              <CalmDayLists
+                kind={calmDay.kind}
+                onReveal={reveal}
+                leaving={calmDay.leaving}
+              />
             ) : (
-              <DayLists resting={rest.isRest} />
+              <DayLists resting={calmDay.isRest || calmDay.isUnwell} />
             )}
           </ScrollView>
         </WaterSplashLayer>

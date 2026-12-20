@@ -23,7 +23,8 @@ import {
   type DayRecord,
 } from './models/dayRecord';
 import { goalFor, StepGoal } from '../settings/models/stepGoalHistory';
-import { easedGoal, rampShares } from './models/recoveryRamp';
+import { canEditUnwellDay } from '../unwell-days/models/unwellDayWindow';
+import { easedGoal, fullGoalDay, rampShares } from './models/recoveryRamp';
 import { StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
 import { type HealthAppRepository } from '../health/healthApp.repository';
@@ -68,12 +69,18 @@ type ActivityContextValue = {
   todayIsRest: boolean;
   /** Today's goal is eased after unwell days; `days` holds the eased goal. */
   easingToday: boolean;
+  /** While easing: the day the goal is back to full. */
+  easeEndsOn: string | null;
   refresh: () => Promise<HealthAccess | 'failed'>;
   connect: () => Promise<HealthAccess>;
   /** False if the week's allowance is used up. */
   takeRestDay: () => boolean;
   /** Today (default) or yesterday only. */
   undoRestDay: (day?: string) => void;
+  /** Rest days as stored, including any an unwell day has replaced. */
+  storedRestDays: ReadonlySet<string>;
+  /** Drops or restores a stored rest day when a day is marked unwell, or that is undone. Dropping works for any day that can be marked unwell; a rest day can only come back for today or yesterday, as the server takes no older. */
+  setRestDay: (day: string, on: boolean) => void;
 };
 
 const [ActivityContext, useActivity] =
@@ -215,6 +222,20 @@ export function ActivityProvider({
   const todayIsRest = restSet.has(today) && !unwell.todayIsUnwell;
 
   const easingToday = shares.has(today);
+  const easeEndsOn = useMemo(
+    () =>
+      easingToday
+        ? fullGoalDay(
+            unwell.days,
+            goalChanges
+              .map((c) => c.from)
+              .filter((f) => f !== StepGoal.SINCE_ALWAYS),
+            addDays(today, -(HISTORY_DAYS - 1)),
+            today,
+          )
+        : null,
+    [easingToday, unwell.days, goalChanges, today],
+  );
   const goalReachedToday = todaySteps >= goalOn(today);
   const movedToGoalToday =
     movementGoal > 0 && movement.todayGoalMinutes >= movementGoal;
@@ -262,6 +283,22 @@ export function ActivityProvider({
     [today, restRepo, persist],
   );
 
+  const setRestDay = useCallback(
+    (day: string, on: boolean) => {
+      if (!canEditUnwellDay(day, today)) return;
+      if (on && day < addDays(today, -1)) return;
+      setRestList((prev) =>
+        on
+          ? prev.includes(day)
+            ? prev
+            : [...prev, day]
+          : prev.filter((d) => d !== day),
+      );
+      persist(on ? restRepo.add(day) : restRepo.remove(day), REST_FAILURE);
+    },
+    [today, restRepo, persist],
+  );
+
   const refresh = useCallback(async () => {
     forgetSteps();
     return (await load())?.status ?? 'failed';
@@ -299,10 +336,13 @@ export function ActivityProvider({
       restLeft,
       todayIsRest,
       easingToday,
+      easeEndsOn,
       refresh,
       connect,
       takeRestDay,
       undoRestDay,
+      storedRestDays: restSet,
+      setRestDay,
     }),
     [
       ready,
@@ -321,10 +361,13 @@ export function ActivityProvider({
       restLeft,
       todayIsRest,
       easingToday,
+      easeEndsOn,
       refresh,
       connect,
       takeRestDay,
       undoRestDay,
+      restSet,
+      setRestDay,
     ],
   );
 

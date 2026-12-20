@@ -27,7 +27,9 @@ interface RestSceneProps {
   /** Called when the tern's feet touch the log after flying in (or at once if it never flew). */
   onTouchdown?: () => void;
   /** Everything behind the tern; the driftwood at dusk unless given. */
-  Backdrop?: React.ComponentType<{ pose: ScenePose }>;
+  Backdrop?: React.ComponentType<{ pose: ScenePose; scenery?: number }>;
+  /** 0 is the rest day's dusk, 1 an unwell day's night; see `SceneBackdrop`. */
+  scenery?: number;
   icon?: IconName;
   title: string;
   line: string;
@@ -35,6 +37,8 @@ interface RestSceneProps {
   note?: string;
   /** A link after the note, to where what it says can be changed. */
   noteLink?: NoteLink;
+  /** Under the caption, for links that act on the day. */
+  footer?: React.ReactNode;
 }
 
 export function RestScene({
@@ -44,12 +48,14 @@ export function RestScene({
   onLeft,
   onTouchdown,
   Backdrop = SceneBackdrop,
+  scenery,
   icon,
   title,
   line,
   detail,
   note,
   noteLink,
+  footer,
 }: RestSceneProps) {
   const styles = useStyles();
   const pose = useScenePose({ entrance, leaving, onLeft, onTouchdown });
@@ -68,7 +74,7 @@ export function RestScene({
         style={styles.canvasWrapper}
         onLayout={(e) => setMeasured(e.nativeEvent.layout.width)}
       >
-        <Backdrop pose={pose} />
+        <Backdrop pose={pose} scenery={scenery} />
         <SpriteBird bird={pose.bird} unit={unit} />
       </View>
 
@@ -80,6 +86,7 @@ export function RestScene({
         note={note}
         noteLink={noteLink}
       />
+      {footer}
     </View>
   );
 }

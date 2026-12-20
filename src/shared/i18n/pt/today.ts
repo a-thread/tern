@@ -92,6 +92,29 @@ export const today: Messages<typeof en> = {
       'Um dia mais leve usou um protetor de sequência. Sua sequência continuou.',
     stillEditable: 'Ainda dá tempo',
   },
+  unwellDay: {
+    marked: 'Marcado como indisposição',
+    markedTomorrow: 'Amanhã marcado como indisposição',
+  },
+  unwellDayHero: {
+    unwell: 'Indisposição',
+    yourStreakIsSafe: 'Sua sequência está garantida.',
+    yourStreakWasHeld: 'Sua sequência foi mantida.',
+    markTomorrowToo: 'Marcar amanhã também',
+  },
+  unwellLink: {
+    unwellToday: 'Indisposição hoje?',
+    markThisDay: 'Marcar este dia como indisposição',
+  },
+  dayOptions: {
+    restOrUnwellToday: 'Descanso ou indisposição hoje?',
+    unwellInstead: 'Indisposição em vez de descanso?',
+    today: 'Hoje',
+    restLeft_one: 'Resta {{count}} esta semana. Mantém sua sequência.',
+    restLeft_other: 'Restam {{count}} esta semana. Mantém sua sequência.',
+    unwellSub: 'Sem limite. Mantém sua sequência.',
+    remindersNote: 'Os lembretes ficam em silêncio, exceto os de medicação.',
+  },
   restDayLists: {
     logSomething: 'Registrar algo',
   },
@@ -124,6 +147,8 @@ export const today: Messages<typeof en> = {
     goalReached: 'Meta atingida · {{movementSummary}}',
     restDay: 'Dia de descanso',
     unwellDay: 'Dia de indisposição',
+    easingGoal:
+      'Meta de passos de hoje: {{goal}}, subindo para {{full}} até {{day}}',
     goalReachedSteps: 'Meta atingida · {{stepGoal}} passos',
     toGo: 'Faltam {{remaining}}',
     ofSteps: 'de {{stepGoal}} passos',
@@ -181,10 +206,13 @@ export const today: Messages<typeof en> = {
     undoYesterdaysRestDay2: 'Desfazer o dia de descanso de ontem',
     backToToday: 'Voltar para hoje',
     undoTodaysRestDay: 'Desfazer o dia de descanso de hoje',
-    takeTodayAsA_one:
-      'Tornar hoje um dia de descanso · resta {{count}} nesta semana',
-    takeTodayAsA_other:
-      'Tornar hoje um dia de descanso · restam {{count}} nesta semana',
+    undoTodaysUnwellDay: 'Desfazer o dia de indisposição de hoje',
+    undoThisUnwellDay: 'Desfazer este dia de indisposição',
+    undoThisUnwellDay2: 'Desfazer este dia de indisposição?',
+    youReachedYourGoalUnwell:
+      'Você atingiu sua meta mesmo assim, então o dia continua valendo.',
+    thisDayBecomesAMissed:
+      'Este dia passa a ser um dia perdido, o que pode encerrar sua sequência.',
     thisWeeksRestDays:
       'Os dias de descanso desta semana já foram usados · mais na segunda',
   },
