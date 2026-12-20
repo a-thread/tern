@@ -16,6 +16,7 @@ export function useScenery(target: number): number {
       return;
     }
     const from = current.current;
+    if (from === target) return;
     const started = Date.now();
     let last = 0;
     let frame = requestAnimationFrame(function tick() {

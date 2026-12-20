@@ -59,7 +59,7 @@ These are deliberate and worth preserving as the app grows:
    remains one tap away and nothing is hidden or locked. A rest day with little logged is
    left out of the adaptive target like any lightly logged day.
    Unwell days sit beside them, with one rule: **Tern asks, never assumes.** The only way
-   to one is a link the person taps ("Unwell today?"); nothing is inferred from steps, sleep
+   to one is a line the person taps ("Rest or unwell today?"); nothing is inferred from steps, sleep
    or logging, and nothing is diagnosed, advised or named ("you seem…", symptoms, "get well").
    An unwell day holds the streak without using a rest day or a freeze, keeps only medication
    reminders, shrinks Today to medication, water and the check-in (logging stays one tap

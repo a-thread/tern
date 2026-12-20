@@ -79,7 +79,7 @@ type ActivityContextValue = {
   undoRestDay: (day?: string) => void;
   /** Rest days as stored, including any an unwell day has replaced. */
   storedRestDays: ReadonlySet<string>;
-  /** Drops or restores a stored rest day when a day is marked unwell, or that is undone. Only days that can be marked unwell. */
+  /** Drops or restores a stored rest day when a day is marked unwell, or that is undone. Dropping works for any day that can be marked unwell; a rest day can only come back for today or yesterday, as the server takes no older. */
   setRestDay: (day: string, on: boolean) => void;
 };
 
@@ -286,6 +286,7 @@ export function ActivityProvider({
   const setRestDay = useCallback(
     (day: string, on: boolean) => {
       if (!canEditUnwellDay(day, today)) return;
+      if (on && day < addDays(today, -1)) return;
       setRestList((prev) =>
         on
           ? prev.includes(day)

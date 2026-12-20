@@ -218,6 +218,34 @@ describe('rest days', () => {
   });
 });
 
+describe('dropping and restoring a rest day for an unwell day', () => {
+  const yesterday = addDays(todayKey, -1);
+  const fiveAgo = addDays(todayKey, -5);
+  const tenAgo = addDays(todayKey, -10);
+
+  it('drops a stored rest day for any day that can be marked, and restores today and yesterday', async () => {
+    const { result } = await setup(stepsRepo(1000), [fiveAgo, yesterday]);
+    expect(result.current.activity.storedRestDays.has(fiveAgo)).toBe(true);
+
+    await act(async () => result.current.activity.setRestDay(fiveAgo, false));
+    await act(async () => result.current.activity.setRestDay(yesterday, false));
+    expect(result.current.activity.storedRestDays.has(fiveAgo)).toBe(false);
+    expect(result.current.activity.storedRestDays.has(yesterday)).toBe(false);
+
+    await act(async () => result.current.activity.setRestDay(yesterday, true));
+    expect(result.current.activity.storedRestDays.has(yesterday)).toBe(true);
+    // Older than yesterday the server takes no rest day, so one doesn't come back.
+    await act(async () => result.current.activity.setRestDay(fiveAgo, true));
+    expect(result.current.activity.storedRestDays.has(fiveAgo)).toBe(false);
+  });
+
+  it('leaves days outside the unwell window alone', async () => {
+    const { result } = await setup(stepsRepo(1000), [tenAgo]);
+    await act(async () => result.current.activity.setRestDay(tenAgo, false));
+    expect(result.current.activity.storedRestDays.has(tenAgo)).toBe(true);
+  });
+});
+
 describe('unwell days', () => {
   const yesterday = addDays(todayKey, -1);
 
