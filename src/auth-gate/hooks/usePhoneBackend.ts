@@ -14,7 +14,13 @@ import { copyToPhone, lapsedData } from '@/accountMoves';
 import { type LapsedAccount } from '../models/lapsedAccount';
 
 /** Opened once and kept across sign-ins; `lapsed` copies the account's log down first. */
-export function usePhoneBackend(lapsed?: LapsedAccount) {
+export function usePhoneBackend({
+  lapsed,
+  signedOut = false,
+}: {
+  lapsed?: LapsedAccount;
+  signedOut?: boolean;
+}) {
   const toast = useToast();
   const [backend, setBackend] = useState<Backend | null>(null);
   const lapsedFor = lapsed?.userId;
@@ -32,7 +38,7 @@ export function usePhoneBackend(lapsed?: LapsedAccount) {
       const local = createLocalBackend(db);
       // Signed out of a synced account: a fully sent log is removed from the phone. One with
       // unsent changes is kept, for that account to send when it signs back in.
-      if (!lapsedFor && (await getLocalMeta(db, LocalMetaKey.SYNC_USER))) {
+      if (signedOut && (await getLocalMeta(db, LocalMetaKey.SYNC_USER))) {
         const [{ waiting }] = await db.all<{ waiting: number }>(
           'SELECT COUNT(*) AS waiting FROM sync_outbox',
         );
@@ -77,7 +83,7 @@ export function usePhoneBackend(lapsed?: LapsedAccount) {
     return () => {
       live = false;
     };
-  }, [toast, lapsedFor, account, notice, failedNotice, always]);
+  }, [toast, lapsedFor, account, notice, failedNotice, always, signedOut]);
 
   return { backend, lapsedFor };
 }

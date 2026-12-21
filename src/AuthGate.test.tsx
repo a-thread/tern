@@ -141,7 +141,10 @@ function Probe() {
         <Text>Erase</Text>
       </Pressable>
       {consent?.given ? (
-        <Pressable onPress={consent.withdraw} accessibilityRole='button'>
+        <Pressable
+          onPress={() => consent.withdraw().catch(() => {})}
+          accessibilityRole='button'
+        >
           <Text>Withdraw</Text>
         </Pressable>
       ) : null}
@@ -407,6 +410,76 @@ describe('AuthGate signed in', () => {
   });
 });
 
+describe('AuthGate when setting up the account fails', () => {
+  let warn: jest.SpyInstance;
+  beforeEach(() => {
+    mockAuth.session = { user: { id: 'me', email: 'me@example.com' } };
+    mockPlus = createMemorySubscriptionRepository(PLUS);
+    warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+  afterEach(() => warn.mockRestore());
+
+  /** Makes building the synced backend throw, as a passing database error would. */
+  const breakAccount = () => {
+    mockAccount = { ...mockAccount };
+    Object.defineProperty(mockAccount, 'commonFoods', {
+      get: () => {
+        throw new Error('database is locked');
+      },
+    });
+  };
+
+  it("keeps a signed-in user's log on the phone", async () => {
+    await accountRest().add('2026-10-18');
+    const first = render(app());
+    await screen.findByText('1 rest days');
+    first.unmount();
+
+    breakAccount();
+    render(app());
+    expect(await screen.findByText('1 rest days')).toBeTruthy();
+    expect(await phoneRestDays()).toEqual(['2026-10-18']);
+    expect(await syncsWith()).toBe('me');
+  });
+
+  it('says nothing about it once they have signed out', async () => {
+    let finish = () => {};
+    const syncPlus = jest.fn(
+      () => new Promise<boolean>((resolve) => (finish = () => resolve(true))),
+    );
+    breakAccount();
+    Object.defineProperty(mockAccount, 'syncPlus', { value: syncPlus });
+    const ui = render(app());
+    await waitFor(() => expect(syncPlus).toHaveBeenCalled());
+
+    mockAuth.session = null;
+    await act(async () => ui.rerender(app()));
+    await screen.findByText('0 rest days');
+    await act(async () => finish());
+    await waitFor(() => expect(warn).toHaveBeenCalled());
+    expect(screen.queryByText(/Couldn't move this phone/)).toBeNull();
+  });
+
+  it('moves over to the account once the store confirms Plus', async () => {
+    let report: Parameters<SubscriptionRepository['onChange']>[0] = () => {};
+    mockPlus.identify = async () => {
+      throw new Error('offline');
+    };
+    mockPlus.onChange = (listener) => {
+      report = listener;
+      return () => {};
+    };
+    await createLocalBackend(mockPhoneDb).restDays.add('2026-10-17');
+    await accountRest().add('2026-10-18');
+    render(app());
+    await screen.findByText('1 rest days');
+
+    await act(async () => report(PLUS));
+    expect(await screen.findByText('2 rest days')).toBeTruthy();
+    expect(await syncsWith()).toBe('me');
+  });
+});
+
 describe('AuthGate logging out of a synced account', () => {
   beforeEach(() => {
     mockAuth.session = { user: { id: 'me', email: 'me@example.com' } };
@@ -610,6 +683,29 @@ describe('AuthGate health data consent', () => {
     expect(await screen.findByText(/Consent withdrawn/)).toBeTruthy();
     expect(await phoneRestDays()).toEqual(['2026-10-18']);
   });
+
+  it.each(['the server cannot be read', 'consent cannot be withdrawn'])(
+    'keeps syncing when withdrawing fails because %s',
+    async (failure) => {
+      await consent.give(HealthConsent.POLICY_VERSION);
+      await accountRest().add('2026-10-18');
+      render(app());
+      await screen.findByText('1 rest days');
+      const fail = jest.fn(async () => {
+        throw new Error('offline');
+      });
+      if (failure === 'the server cannot be read') {
+        mockAccount.data.exportAll = fail;
+      } else {
+        consent.withdraw = fail;
+      }
+
+      await act(async () => fireEvent.press(screen.getByText('Withdraw')));
+      await waitFor(() => expect(fail).toHaveBeenCalled());
+      expect(await syncsWith()).toBe('me');
+      expect(await accountRestDays()).toEqual(['2026-10-18']);
+    },
+  );
 
   it('withdrawing copies the log to the phone, then erases the account and stops syncing', async () => {
     await consent.give(HealthConsent.POLICY_VERSION);

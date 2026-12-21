@@ -108,7 +108,7 @@ function ChooseBackend({ children }: { children: React.ReactNode }) {
         onClose={auth.closeSignIn}
         screens={<AuthFlow />}
       >
-        <PhoneBackend>{children}</PhoneBackend>
+        <PhoneBackend signedOut>{children}</PhoneBackend>
       </SignInOver>
     );
   }
