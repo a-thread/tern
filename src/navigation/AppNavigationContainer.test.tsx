@@ -25,6 +25,10 @@ import {
   NotificationTarget,
 } from '../domain/settings/models/notificationTarget';
 
+jest.mock('@/domain/subscription/SubscriptionContext', () =>
+  jest.requireActual('@/domain/subscription/subscription.mock')
+    .subscriptionContextMock,
+);
 jest.mock('../domain/settings/reminders', () => ({
   SyncResult: { Ok: 'ok', Denied: 'denied' },
   syncReminders: jest.fn(async () => 'ok'),

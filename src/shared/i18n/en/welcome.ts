@@ -1,12 +1,15 @@
 /** The setup wizard. */
 export const welcome = {
   account: {
-    syncedAndBackedUp: 'Synced and backed up, so a lost phone loses nothing',
+    onlineFoodSearch: 'Find packaged foods and more by name',
+    targetThatLearns: 'A calorie target that learns from your log',
+    ternariesWithFriends: 'Fly a shared bird with friends',
+    ternPlusIsOn: 'Tern Plus is on',
+    getMoreFromTern: 'Get more from Tern',
+    makeAnAccountToSync: 'Make an account to sync and fly with friends, or keep going on this phone.',
+    trackingIsFree: 'Tracking is free and stays on this phone. Tern Plus adds:',
+    seeTernPlus: 'See Tern Plus',
     theSameTernOn: 'The same Tern on more than one phone',
-    yoursNoAdsAnd: 'Yours: no ads, and nothing sold',
-    keepYourDataSafe: 'Keep your data safe',
-    youCanUseTern:
-      'You can use Tern without an account. Create one with Tern Plus to back up your data and use Tern on other phones.',
     createAnAccount: 'Create an account',
     iAlreadyHaveAn: 'I already have an account',
     skip: 'Skip',

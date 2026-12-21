@@ -121,7 +121,7 @@ describe('AuthFlow and Tern Plus', () => {
 
   it('goes on to the sign-up form once a plan is bought', async () => {
     app();
-    fireEvent.press(await screen.findByText('Continue'));
+    fireEvent.press(await screen.findByText('Start free trial'));
     expect(await screen.findByText("Let's get started")).toBeTruthy();
   });
 

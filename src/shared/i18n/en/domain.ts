@@ -7,7 +7,12 @@ export const domain = {
       '“{{name}}” is a recipe. Pick another name to save these foods as a meal.',
   },
   /** What Android's settings call Tern's notifications. */
-  reminders: { channel: 'Reminders' },
+  reminders: {
+    channel: 'Reminders',
+    trialTitle: 'Your free trial ends in 3 days',
+    trialBody:
+      'Tern Plus is billed after that unless you cancel in your app store.',
+  },
   fiber: {
     /** A total with "+" when some foods had no fiber figure. */
     grams: '{{grams}}g',
@@ -327,6 +332,14 @@ export const domain = {
       "Couldn't save your settings — they may not stick.",
   },
   subscription: {
+    freeDays_one: '{{count}} day free, then {{price}}',
+    freeDays_other: '{{count}} days free, then {{price}}',
+    freeWeeks_one: '{{count}} week free, then {{price}}',
+    freeWeeks_other: '{{count}} weeks free, then {{price}}',
+    freeMonths_one: '{{count}} month free, then {{price}}',
+    freeMonths_other: '{{count}} months free, then {{price}}',
+    freeYears_one: '{{count}} year free, then {{price}}',
+    freeYears_other: '{{count}} years free, then {{price}}',
     aYear: '{{price}} a year',
     aMonth: '{{price}} a month',
     saveAYear: 'Save {{money}} a year',

@@ -5,6 +5,7 @@ import { useToast } from '@shared/state/ToastContext';
 import { confirm } from '@shared/utils/confirm';
 import { storeName } from '@shared/utils/storeApp';
 import { useAuth } from '@/domain/auth/AuthContext';
+import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { PlusAction, plusSummary } from '@/settings/models/plusSummary';
 import { usePlusLapsed } from '@/settings/hooks/usePlusLapsed';
@@ -19,6 +20,7 @@ export function PlusSection() {
   const plus = useSubscription();
   const lapsed = usePlusLapsed();
   const toast = useToast();
+  const navigation = useRootNavigation();
   if (!auth) return null;
 
   const store = storeName();
@@ -41,8 +43,8 @@ export function PlusSection() {
   const press = () => {
     switch (action) {
       case PlusAction.Subscribe:
-        // Making an account shows the paywall first when there's no Plus to skip it.
-        auth.openSignIn({ toSignUp: true });
+        // Buying needs no account; a signed-out buyer is offered one from this row after.
+        navigation.navigate('Plus');
         return;
       case PlusAction.MakeAccount:
         // Bought, but no account yet: making one is the usual next step, and changing plan

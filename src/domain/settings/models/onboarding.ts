@@ -44,6 +44,10 @@ export type OnboardingState = {
   notificationsAsked: boolean;
   /** The invitation to make an account has been answered (any answer), so it isn't shown again. */
   accountOffered: boolean;
+  /** "Tern can now estimate your energy use" was turned down. */
+  estimateOfferHidden: boolean;
+  /** The ternary preview on Journey (without Plus) was hidden. */
+  ternaryPreviewHidden: boolean;
 };
 
 export class Onboarding {
@@ -54,6 +58,8 @@ export class Onboarding {
     checklistHidden: false,
     notificationsAsked: false,
     accountOffered: false,
+    estimateOfferHidden: false,
+    ternaryPreviewHidden: false,
   };
 
   /** Someone already using Tern before getting started existed: none of it is shown. */
@@ -63,6 +69,8 @@ export class Onboarding {
     checklistHidden: true,
     notificationsAsked: true,
     accountOffered: true,
+    estimateOfferHidden: false,
+    ternaryPreviewHidden: false,
   };
 }
 
@@ -85,5 +93,7 @@ export function loadOnboarding(
     checklistHidden: flag(s.checklistHidden, true),
     notificationsAsked: flag(s.notificationsAsked, true),
     accountOffered: flag(s.accountOffered, true),
+    estimateOfferHidden: flag(s.estimateOfferHidden, false),
+    ternaryPreviewHidden: flag(s.ternaryPreviewHidden, false),
   };
 }

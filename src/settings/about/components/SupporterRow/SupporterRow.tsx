@@ -5,6 +5,7 @@ import { space } from '@shared/theme';
 import { useTheme } from '@shared/theme/useTheme';
 import { Group, Icon, IconBadge, Row } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
+import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { usePlusLapsed } from '@/settings/hooks/usePlusLapsed';
 import { SupportOffer, supportOffer } from '../../models/supportOffer';
@@ -16,6 +17,7 @@ export function SupporterRow() {
   const auth = useAuth();
   const { active } = useSubscription();
   const lapsed = usePlusLapsed();
+  const navigation = useRootNavigation();
   const offer = supportOffer({
     accounts: auth !== null,
     signedIn: Boolean(auth?.session),
@@ -24,10 +26,7 @@ export function SupporterRow() {
   });
   if (!auth || offer === SupportOffer.None) return null;
 
-  // Renewing signs back in; otherwise it's a new account. Either way the paywall shows
-  // first, since there's no Plus to skip it.
-  const join = () =>
-    auth.session ? auth.openSignIn() : auth.openSignIn({ toSignUp: true });
+  const join = () => navigation.navigate('Plus');
 
   return (
     <Group style={s.apart}>

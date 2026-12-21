@@ -10,6 +10,8 @@ import {
   reminderTimeOn,
   restDayTriggers,
   rotationDays,
+  TrialReminder,
+  trialReminderAt,
   upcomingDates,
   type DoneToday,
   type PlanExtras,
@@ -67,7 +69,11 @@ async function cancelScheduled(streak: boolean) {
     await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
   await Promise.all(
     scheduled
-      .filter((n) => StreakAlerts.ALL_IDS.includes(n.identifier) === streak)
+      .filter(
+        (n) =>
+          n.identifier !== TrialReminder.ID &&
+          StreakAlerts.ALL_IDS.includes(n.identifier) === streak,
+      )
       .map((n) =>
         Notifications.cancelScheduledNotificationAsync(n.identifier).catch(
           () => {},
@@ -264,4 +270,27 @@ async function replaceStreakAlerts(
       },
     });
   }
+}
+
+/** Replaces the trial-ending reminder; `null` (no trial, or cancelled) just clears it. */
+export async function syncTrialReminder(
+  trialEndsAt: string | null,
+): Promise<void> {
+  await Notifications.cancelScheduledNotificationAsync(TrialReminder.ID).catch(
+    () => {},
+  );
+  const at = trialEndsAt ? trialReminderAt(trialEndsAt, new Date()) : null;
+  if (!at || !(await ensurePermission())) return;
+  await Notifications.scheduleNotificationAsync({
+    identifier: TrialReminder.ID,
+    content: {
+      title: t('domain.reminders.trialTitle'),
+      body: t('domain.reminders.trialBody'),
+    },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.DATE,
+      date: at,
+      channelId: CHANNEL_ID,
+    },
+  });
 }

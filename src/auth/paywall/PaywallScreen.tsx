@@ -6,10 +6,12 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { storeName } from '@shared/utils/storeApp';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import {
+  hasTrial,
   Plan,
   type PlanOption,
   savingsLabel,
   Tier,
+  trialLabel,
   yearlySavings,
 } from '@/domain/subscription/models/subscription';
 import { AuthBanner } from '../components/AuthBanner';
@@ -27,9 +29,10 @@ const STORE = storeName();
 /** What Supporter adds, said plainly under its name. */
 const SUPPORTER_THANKS = t('auth.paywall.everythingInPlusWith');
 
-// Honest about what's free: the phone's own backup and export already keep a log safe, so
-// Plus is the log on every phone, and keeping Tern going.
 const WHAT_PLUS_ADDS = [
+  t('auth.paywall.onlineFoodSearch'),
+  t('auth.paywall.calorieTargetThatLearns'),
+  t('auth.paywall.ternariesWithFriends'),
   t('auth.paywall.yourLogOnEvery'),
   t('auth.paywall.ternKeptGoingWith'),
 ];
@@ -37,8 +40,8 @@ const WHAT_PLUS_ADDS = [
 const FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
 
 /**
- * Tern Plus, before making an account. Everything else in Tern stays free, and leaving here
- * changes nothing. Once Plus is on (bought or restored) the flow moves on by itself.
+ * Tern Plus. Leaving here changes nothing. Once Plus is on (bought or restored) whoever
+ * showed it moves on.
  */
 export default function PaywallScreen({ onBack }: { onBack: () => void }) {
   const s = useStyles();
@@ -75,6 +78,15 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
   };
 
   const unavailable = ready && !plans.length;
+  const chosenPlan = plans.find((p) => p.id === chosen);
+  const trialChosen = Boolean(chosenPlan?.trial);
+  const describe = (option: PlanOption) =>
+    [
+      hasTrial(option) ? trialLabel(option) : null,
+      option.tier === Tier.Supporter ? SUPPORTER_THANKS : null,
+    ]
+      .filter(Boolean)
+      .join('. ') || undefined;
   // What yearly saves over paying monthly, worked out from the store's own prices.
   const savings = yearlySavings(plans);
   const yearlyNote = savings ? savingsLabel(savings) : undefined;
@@ -90,7 +102,7 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
     <AuthLayout
       showMark
       title={t('auth.paywall.ternPlus')}
-      subtitle={t('auth.paywall.everythingInTernStays')}
+      subtitle={t('auth.paywall.trackingStaysFree')}
       onBack={onBack}
     >
       <AuthBanner variant='error' message={error || null} />
@@ -107,15 +119,17 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
           option={option}
           chosen={option.id === chosen}
           note={noteFor(option)}
-          description={
-            option.tier === Tier.Supporter ? SUPPORTER_THANKS : undefined
-          }
+          description={describe(option)}
           onChoose={() => setChosen(option.id)}
         />
       ))}
 
       <SubmitButton
-        label={t('auth.paywall.continue')}
+        label={
+          trialChosen
+            ? t('auth.paywall.startFreeTrial')
+            : t('auth.paywall.continue')
+        }
         busyLabel={t('auth.paywall.waitingForTheStore')}
         busy={busy}
         disabled={!chosen}
@@ -124,6 +138,9 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
       <Text style={s.fine}>
         {t('auth.paywall.paidThroughRenewsUntil', { store: STORE })}
       </Text>
+      {trialChosen ? (
+        <Text style={s.fine}>{t('auth.paywall.reminderBeforeTrialEnds')}</Text>
+      ) : null}
       <LegalLinks />
 
       <LinkColumn>

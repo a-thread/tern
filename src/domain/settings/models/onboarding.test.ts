@@ -19,6 +19,8 @@ describe('loadOnboarding', () => {
           checklistHidden: false,
           notificationsAsked: false,
           accountOffered: false,
+          estimateOfferHidden: false,
+          ternaryPreviewHidden: false,
         },
         true,
       ),
@@ -28,6 +30,8 @@ describe('loadOnboarding', () => {
       checklistHidden: false,
       notificationsAsked: false,
       accountOffered: false,
+      estimateOfferHidden: false,
+      ternaryPreviewHidden: false,
     });
   });
 
@@ -43,6 +47,8 @@ describe('loadOnboarding', () => {
       checklistHidden: true,
       notificationsAsked: true,
       accountOffered: true,
+      estimateOfferHidden: false,
+      ternaryPreviewHidden: false,
     });
   });
 });

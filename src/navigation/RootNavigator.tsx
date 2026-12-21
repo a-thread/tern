@@ -27,6 +27,7 @@ import TrailScreen from '../journey/trail/TrailScreen';
 import StreakScreen from '../today/streak/StreakScreen';
 import SettingsStack from '../settings/SettingsStack';
 import TernaryStack from '../journey/ternary/TernaryStack';
+import PlusScreen from '../auth/paywall/PlusScreen';
 import WelcomeStack from '../welcome/WelcomeStack';
 import { useSettings } from '../domain/settings/SettingsContext';
 import type { RootStackParamList } from './types';
@@ -89,6 +90,7 @@ export default function RootNavigator() {
         <RootStack.Screen name='CopyFood' component={CopyFoodScreen} />
         <RootStack.Screen name='Settings' component={SettingsStack} />
         <RootStack.Screen name='Ternary' component={TernaryStack} />
+        <RootStack.Screen name='Plus' component={PlusScreen} />
       </RootStack.Group>
 
       {/* Actual modals */}

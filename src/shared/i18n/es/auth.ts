@@ -86,6 +86,13 @@ export const auth: Messages<typeof en> = {
     createAnAccount: 'Crear una cuenta',
   },
   paywall: {
+    onlineFoodSearch: 'Busca productos envasados y del USDA por nombre',
+    calorieTargetThatLearns: 'Un objetivo de calorías que aprende de tu registro',
+    ternariesWithFriends: 'Ternarias: vuelen un ave compartida entre amigos',
+    trackingStaysFree: 'Registrar en Tern es gratis. Tern Plus añade más.',
+    startFreeTrial: 'Empezar la prueba gratis',
+    reminderBeforeTrialEnds:
+      'Si las notificaciones están activadas, Tern te avisa 3 días antes de que termine la prueba.',
     everythingInPlusWith:
       'Todo lo de Plus, con un agradecimiento: el color que elijas para la estela de tu charrán en Viaje.',
     yourLogOnEvery:
@@ -99,8 +106,6 @@ export const auth: Messages<typeof en> = {
     noTernPlusPurchase:
       'No se encontró ninguna compra de Tern Plus en esta cuenta de {{store}}.',
     ternPlus: 'Tern Plus',
-    everythingInTernStays:
-      'Todo en Tern sigue siendo gratis. Plus agrega una cuenta que mantiene tus datos a salvo.',
     ternPlusCantBe:
       'Tern Plus no se puede comprar en este momento. Inténtalo de nuevo más tarde.',
     continue: 'Continuar',

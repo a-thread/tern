@@ -18,6 +18,7 @@ import { isPlusLapsed } from './domain/subscription/models/subscription';
 import AuthFlow from './auth/AuthFlow';
 import PaywallScreen from './auth/paywall/PaywallScreen';
 import ResetPasswordScreen from './auth/reset-password/ResetPasswordScreen';
+import { TrialReminderSync } from './TrialReminderSync';
 import { rememberNavigation } from './navigation/navigationMemory';
 import { ConsentGate } from './auth-gate/components/ConsentGate/ConsentGate';
 import { PhoneBackend } from './auth-gate/components/PhoneBackend/PhoneBackend';
@@ -60,6 +61,7 @@ function Plus({
       userId={userId}
       serverGrant={userId ? serverGrant : undefined}
     >
+      <TrialReminderSync />
       {children}
     </SubscriptionProvider>
   );

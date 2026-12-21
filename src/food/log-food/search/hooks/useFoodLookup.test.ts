@@ -4,12 +4,17 @@ import { searchProducts } from '../../sources/openFoodFacts';
 import { isUsdaEnabled, searchUsda } from '@/domain/food/sources/usda';
 import { FoodApiError } from '@/domain/food/sources/http';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
+import { mockPlus } from '@/domain/subscription/subscription.mock';
 import { commonFoodsSeed } from '@/domain/common-foods/commonFoods.seed';
 import { buildCommonIndex } from '@/domain/common-foods/models/commonFoods';
 import { clearSearchCache, FoodSearch } from './useFoodSearch';
 import { useFoodLookup } from './useFoodLookup';
 import { FoodSource } from '@/domain/food/models/foodSource';
 
+jest.mock('@/domain/subscription/SubscriptionContext', () =>
+  jest.requireActual('@/domain/subscription/subscription.mock')
+    .subscriptionContextMock,
+);
 jest.mock('../../sources/openFoodFacts', () => ({
   ...jest.requireActual('../../sources/openFoodFacts'),
   searchProducts: jest.fn(),
@@ -90,6 +95,7 @@ const pause = async () => {
 };
 
 beforeEach(() => {
+  mockPlus.active = true;
   jest.useFakeTimers();
   clearSearchCache();
   off.mockReset();
@@ -183,5 +189,35 @@ describe('useFoodLookup', () => {
     expect(result.current.failedLabels).toEqual(['packaged foods']);
     expect(result.current.foods[0].name).toBe('Egg');
     expect(result.current.nothingFound).toBe(false);
+  });
+});
+
+describe('useFoodLookup without Tern Plus', () => {
+  beforeEach(() => {
+    mockPlus.active = false;
+  });
+
+  it('never asks the network', async () => {
+    const { result } = lookup('quinoa');
+    await pause();
+    expect(off).not.toHaveBeenCalled();
+    expect(usda).not.toHaveBeenCalled();
+    expect(result.current.pending).toBe(false);
+  });
+
+  it('says where else to look when little turns up', () => {
+    const { result } = lookup('zzzz');
+    expect(result.current.nothingFound).toBe(true);
+    expect(result.current.failedAll).toBe(false);
+    expect(result.current.offerOnline).toBe(true);
+  });
+
+  it('keeps quiet when the phone has plenty', () => {
+    mockLogged.mine = [
+      food('Egg salad', { id: 'a' }),
+      food('Egg bake', { id: 'b' }),
+    ];
+    const { result } = lookup('egg');
+    expect(result.current.offerOnline).toBe(false);
   });
 });

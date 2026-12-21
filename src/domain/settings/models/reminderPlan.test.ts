@@ -18,6 +18,7 @@ import {
   type ReminderConfig,
   Reminders,
   ReminderKey,
+  trialReminderAt,
 } from './reminderPlan';
 import { Frequency } from '@shared/models/frequency';
 
@@ -597,5 +598,19 @@ describe('isQuietToday', () => {
     expect(isQuietToday(dose('a'), rest)).toBe(false);
     // Nothing is logged, so only a rest day quiets a reminder to eat.
     expect(isQuietToday(eat, { ...NOTHING_DONE, meals: true })).toBe(false);
+  });
+});
+
+describe('trialReminderAt', () => {
+  const now = new Date('2026-12-21T12:00:00');
+
+  it('is three days before the trial ends', () => {
+    expect(trialReminderAt('2027-01-20T12:00:00', now)).toEqual(
+      new Date('2027-01-17T12:00:00'),
+    );
+  });
+
+  it('is nothing once that has passed', () => {
+    expect(trialReminderAt('2026-12-23T12:00:00', now)).toBeNull();
   });
 });

@@ -41,6 +41,10 @@ import { createMemoryUnwellDaysRepository } from '../domain/unwell-days/unwellDa
 
 // With reduce motion on nothing flies or loops, so the scene is easy to test: it is just
 // there, or not.
+jest.mock('@/domain/subscription/SubscriptionContext', () =>
+  jest.requireActual('@/domain/subscription/subscription.mock')
+    .subscriptionContextMock,
+);
 jest.mock('@shared/hooks/useReduceMotion', () => ({
   useReduceMotion: () => true,
 }));

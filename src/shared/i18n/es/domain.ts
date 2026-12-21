@@ -10,7 +10,12 @@ export const domain: Messages<typeof en> = {
       '“{{name}}” es una receta. Elige otro nombre para guardar estos alimentos como comida.',
   },
   /** What Android's settings call Tern's notifications. */
-  reminders: { channel: 'Recordatorios' },
+  reminders: {
+    channel: 'Recordatorios',
+    trialTitle: 'Tu prueba gratis termina en 3 días',
+    trialBody:
+      'Después se cobra Tern Plus, a menos que canceles en tu tienda de apps.',
+  },
   fiber: {
     grams: '{{grams}} g',
     atLeast: '{{grams}} g+',
@@ -333,6 +338,14 @@ export const domain: Messages<typeof en> = {
       'No se pudieron guardar tus ajustes. Es posible que no se mantengan.',
   },
   subscription: {
+    freeDays_one: '{{count}} día gratis, después {{price}}',
+    freeDays_other: '{{count}} días gratis, después {{price}}',
+    freeWeeks_one: '{{count}} semana gratis, después {{price}}',
+    freeWeeks_other: '{{count}} semanas gratis, después {{price}}',
+    freeMonths_one: '{{count}} mes gratis, después {{price}}',
+    freeMonths_other: '{{count}} meses gratis, después {{price}}',
+    freeYears_one: '{{count}} año gratis, después {{price}}',
+    freeYears_other: '{{count}} años gratis, después {{price}}',
     aYear: '{{price}} al año',
     aMonth: '{{price}} al mes',
     saveAYear: 'Ahorra {{money}} al año',

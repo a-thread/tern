@@ -24,6 +24,9 @@ export const journey: Messages<typeof en> = {
     sendAPostcardFrom: 'Enviar um cartão-postal de {{name2}} para {{name}}',
   },
   ternaryCard: {
+    ternariesShareABird: 'Alguns amigos, uma ave compartilhada',
+    withTernPlus: 'Vem com o Tern Plus',
+    hide: 'Ocultar',
     you: 'você',
     flyWithFriends: 'Voe com amigos',
     startOrJoinA: 'Crie um bando ou entre em um',

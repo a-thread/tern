@@ -29,6 +29,7 @@ import {
   type SearchState,
 } from './useFoodSearch';
 import { FoodSource } from '@/domain/food/models/foodSource';
+import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { t } from '@shared/i18n/i18n';
 
 export const FOOD_FILTERS = ['All', 'Meals', 'Recent'] as const;
@@ -38,6 +39,8 @@ export type FoodFilter = (typeof FOOD_FILTERS)[number];
 export class LookupRules {
   /** Live USDA is a fallback: only when the phone has fewer matches than this. */
   static readonly USDA_BELOW = 3;
+  /** Without Plus, this few results brings up the line about online search. */
+  static readonly FEW_RESULTS = 3;
 }
 
 /** What a source has to show for `query`: its answer, or its last answer narrowed to the new words. */
@@ -47,7 +50,10 @@ function rowsFor(state: SearchState, query: string): SearchResult[] {
   return state.results.filter((r) => matchesQuery(r, query));
 }
 
-/** Local results first, then OFF and USDA (when local is thin), folded in without reordering. */
+/**
+ * Local results first. With Tern Plus, then OFF and USDA (when local is thin), folded in
+ * without reordering.
+ */
 export function useFoodLookup({
   query,
   filter,
@@ -100,19 +106,23 @@ export function useFoodLookup({
   );
   const local = mine.length + common.length;
 
-  // Over the network, after a pause in typing.
+  // Over the network, after a pause in typing. Barcodes are looked up apart, and are free.
+  const { active: online } = useSubscription();
   const all = filter === 'All';
-  const usdaOn = isUsdaEnabled() && all && local < LookupRules.USDA_BELOW;
+  const usdaOn =
+    online && isUsdaEnabled() && all && local < LookupRules.USDA_BELOW;
   const everyday = useFoodSearch(query, usdaOn, usdaSource);
   // When the phone already has matches, a foreign-language retry isn't worth a second request.
   const packaged = useFoodSearch(
     query,
-    all,
+    online && all,
     local ? offOwnLanguageSource : offSource,
   );
   const sources = [
     ...(usdaOn ? [{ label: 'USDA', ...everyday }] : []),
-    { label: t('food.useFoodLookup.packagedFoods'), ...packaged },
+    ...(online
+      ? [{ label: t('food.useFoodLookup.packagedFoods'), ...packaged }]
+      : []),
   ];
   const pending = sources.some((x) => x.state.status === 'loading');
   const failed = sources.filter((x) => x.state.status === 'error');
@@ -187,7 +197,9 @@ export function useFoodLookup({
     foods: sized,
     pending,
     failedLabels: failed.map((x) => x.label),
-    failedAll: failed.length === sources.length,
+    failedAll: failed.length > 0 && failed.length === sources.length,
+    // Little turned up and only the phone was asked: say where else to look.
+    offerOnline: !online && searching && foods.length < LookupRules.FEW_RESULTS,
     retryFailed,
     nothingFound,
   };

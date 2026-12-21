@@ -24,7 +24,7 @@ export const settings = {
     withFeedbackFromMy:
       'With feedback from my partner, I added safeguards for other traps around tracking, food and movement, more ways to keep notes, and ternaries, so we could send each other recipes and little fish.',
     myHopeIsThat:
-      'My hope is that Tern itself stays free, with Tern Plus covering the account and syncing, so people like us can keep flying toward our goals, and past them.',
+      'My hope is that tracking in Tern stays free, with Tern Plus covering the extras that keep it going, so people like us can keep flying toward our goals, and past them.',
     ifYoureAFellow:
       'If you’re a fellow programmer (or just curious) feel free to check out the source code on Github. And if Tern speaks to you, I’d love to hear from you!',
     iHopeYouGet:
@@ -643,6 +643,7 @@ export const settings = {
       'The range shown on your intake bars. It starts around your calorie target, and you can set your own.',
   },
   adaptiveTargetCard: {
+    comesWithTernPlus: 'Comes with Tern Plus',
     adaptiveTarget: 'Adaptive target',
     adaptMyTarget: 'Adapt my target',
     learnsHowMuchEnergy:

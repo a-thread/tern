@@ -6,52 +6,67 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
+import { useSubscription } from '@/domain/subscription/SubscriptionContext';
+import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { useWizard } from '../hooks/useWizard';
 import { WizardStep as Step } from '../models/wizardSteps';
 import { t } from '@shared/i18n/i18n';
 
-const WHAT_AN_ACCOUNT_DOES = [
-  {
-    icon: 'cloud-check-outline',
-    text: t('welcome.account.syncedAndBackedUp'),
-  },
+const WHAT_PLUS_ADDS = [
+  { icon: 'magnify', text: t('welcome.account.onlineFoodSearch') },
+  { icon: 'target', text: t('welcome.account.targetThatLearns') },
+  { icon: 'feather', text: t('welcome.account.ternariesWithFriends') },
   { icon: 'cellphone-link', text: t('welcome.account.theSameTernOn') },
-  { icon: 'lock-outline', text: t('welcome.account.yoursNoAdsAnd') },
 ] as const;
 
-/** Shown once: "Keep on this phone" or having an account settles it. */
+/** Tern Plus, offered once: "Keep on this phone", or making an account, settles it. */
 export default function AccountScreen() {
   const { colors } = useTheme();
   const s = useStyles();
   const wizard = useWizard(Step.Account);
   const auth = useAuth();
+  const { active } = useSubscription();
+  const navigation = useRootNavigation();
+  const keep = () => wizard.answerAccount();
 
   return (
     <WizardStep
       step={Step.Account}
-      title={t('welcome.account.keepYourDataSafe')}
-      body={t('welcome.account.youCanUseTern')}
+      title={
+        active
+          ? t('welcome.account.ternPlusIsOn')
+          : t('welcome.account.getMoreFromTern')
+      }
+      body={
+        active
+          ? t('welcome.account.makeAnAccountToSync')
+          : t('welcome.account.trackingIsFree')
+      }
       // These open over the wizard and leave it here, so backing out comes back to this screen.
-      primary={{
-        label: t('welcome.account.createAnAccount'),
-        onPress: () => auth?.openSignIn({ toSignUp: true }),
-      }}
+      primary={
+        active
+          ? {
+              label: t('welcome.account.createAnAccount'),
+              onPress: () => auth?.openSignIn({ toSignUp: true }),
+            }
+          : {
+              label: t('welcome.account.seeTernPlus'),
+              onPress: () => navigation.navigate('Plus'),
+            }
+      }
       secondary={{
         label: t('welcome.account.iAlreadyHaveAn'),
         onPress: () => auth?.openSignIn(),
       }}
       // Either way out settles the question, so it isn't asked again.
-      skip={{
-        label: t('welcome.account.skip'),
-        onPress: () => wizard.answerAccount(),
-      }}
+      skip={{ label: t('welcome.account.skip'), onPress: keep }}
       tertiary={{
         label: t('welcome.account.keepOnThisPhone'),
-        onPress: () => wizard.answerAccount(),
+        onPress: keep,
       }}
     >
       <View style={s.list}>
-        {WHAT_AN_ACCOUNT_DOES.map(({ icon, text }) => (
+        {WHAT_PLUS_ADDS.map(({ icon, text }) => (
           <View key={icon} style={s.row}>
             <View style={s.badge}>
               <Icon name={icon} size={18} color={colors.water} />

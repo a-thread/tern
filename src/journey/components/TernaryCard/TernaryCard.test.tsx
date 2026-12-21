@@ -8,8 +8,13 @@ import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
 import { TernaryProvider } from '@/domain/ternary/TernaryContext';
 import { createMemoryTernaryRepository } from '@/domain/ternary/ternary.repository';
 import { sampleTernary } from '@/domain/ternary/ternary.mock';
+import { mockPlus } from '@/domain/subscription/subscription.mock';
 import { TernaryCard } from './TernaryCard';
 
+jest.mock('@/domain/subscription/SubscriptionContext', () =>
+  jest.requireActual('@/domain/subscription/subscription.mock')
+    .subscriptionContextMock,
+);
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
@@ -44,5 +49,28 @@ describe('TernaryCard', () => {
     expect(screen.queryByText('Sunday Walkers')).toBeNull();
     fireEvent.press(await screen.findByText('Your ternary is hidden'));
     expect(await screen.findByText('Sunday Walkers')).toBeTruthy();
+  });
+});
+
+describe('TernaryCard without an account with Plus', () => {
+  it('says what a ternary is, leads to Plus, and can be hidden', async () => {
+    mockPlus.active = false;
+    const backend = createMemoryBackend();
+    await backend.settings.save(initialSettings);
+    render(
+      <SettingsProvider repo={backend.settings}>
+        <WaypointsProvider repo={backend.waypoints}>
+          <TernaryProvider>
+            <TernaryCard />
+          </TernaryProvider>
+        </WaypointsProvider>
+      </SettingsProvider>,
+    );
+    fireEvent.press(
+      await screen.findByText('A few friends, one shared bird'),
+    );
+    expect(mockNavigate).toHaveBeenCalledWith('Plus');
+    fireEvent.press(screen.getByText('Hide'));
+    expect(screen.queryByText('A few friends, one shared bird')).toBeNull();
   });
 });

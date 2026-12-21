@@ -22,6 +22,10 @@ import { syncReminders } from '../domain/settings/reminders';
 import { useSettings } from '../domain/settings/SettingsContext';
 import { Tips } from '../domain/settings/models/onboarding';
 
+jest.mock('@/domain/subscription/SubscriptionContext', () =>
+  jest.requireActual('@/domain/subscription/subscription.mock')
+    .subscriptionContextMock,
+);
 jest.mock('../domain/settings/reminders', () => ({
   SyncResult: { Ok: 'ok', Denied: 'denied' },
   syncReminders: jest.fn(async () => 'ok'),

@@ -348,6 +348,11 @@ export const food: Messages<typeof en> = {
     foods_one: '{{count}} alimento',
     foods_other: '{{count}} alimentos',
   },
+  onlineSearchNote: {
+    scanOrAdd:
+      'Não encontrou? Tente escanear o código de barras. O Tern Plus também busca produtos embalados online.',
+    seeTernPlus: 'Ver o Tern Plus',
+  },
   useFoodLookup: {
     packagedFoods: 'alimentos embalados',
   },

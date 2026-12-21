@@ -148,6 +148,12 @@ npx metro-symbolicate android.map 1 12345   # the numbers after the bundle's nam
 If the line isn't in the reported function, the report came from a failed release that reused the
 version: get that run's map with `gh run download` (kept 90 days).
 
+## Store setup for Tern Plus
+
+In App Store Connect and the Play Console, give the yearly Plus product a one-month free
+introductory offer for new subscribers, and no offer on monthly. The app shows whatever the
+store reports.
+
 ## Testers and Tern Plus
 
 - **Play internal testing** (the production build, installed from Play): add the tester's

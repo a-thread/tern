@@ -22,6 +22,9 @@ export const journey = {
     sendAPostcardFrom: 'Send {{name}} a postcard from {{name2}}',
   },
   ternaryCard: {
+    ternariesShareABird: 'A few friends, one shared bird',
+    withTernPlus: 'Comes with Tern Plus',
+    hide: 'Hide',
     you: 'you',
     flyWithFriends: 'Fly with friends',
     startOrJoinA: 'Start or join a ternary',

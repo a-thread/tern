@@ -6,11 +6,13 @@ import { useSettings } from '../../settings/SettingsContext';
 import { useWeight } from '../../weight/WeightContext';
 import { useUnwellDays } from '../../unwell-days/UnwellDaysContext';
 import { useFood } from '../FoodContext';
+import { useSubscription } from '../../subscription/SubscriptionContext';
 import { rescaleMacros } from '../models/macroSplit';
 import {
   AdaptiveTarget,
   estimateBurn,
   cutHeldBack,
+  holdsCuts,
   suggestTarget,
   unwellExclusion,
   worthSuggesting,
@@ -21,7 +23,10 @@ import {
 const TARGET_MIN = 1200;
 const TARGET_MAX = 3500;
 
-/** Weekly target suggestions; needs calories and weight tracked and "Adapt my target" on. */
+/**
+ * Weekly target suggestions; needs calories and weight tracked, "Adapt my target" on and Tern
+ * Plus. Without Plus the estimate is still worked out, only to say when the log could power it.
+ */
 export function useAdaptiveTarget() {
   const { settings, updateSettings } = useSettings();
   const { loadHistory, loadSkippedHistory, foodLog } = useFood();
@@ -34,12 +39,16 @@ export function useAdaptiveTarget() {
 
   const available =
     settings.trackFood && settings.trackCalories && settings.trackWeight;
-  const on = available && settings.adaptTarget;
+  const { active: plus, checkedFor } = useSubscription();
+  const on = available && plus && settings.adaptTarget;
+  // Not before the store has answered, or subscribers would see the offer flash by.
+  const locked = available && !plus && checkedFor !== undefined;
+  const compute = on || locked;
   const [estimate, setEstimate] = useState<BurnEstimate | null>(null);
 
   // Recomputed when the log or weigh-ins change (they're triggers, not inputs).
   useEffect(() => {
-    if (!on) {
+    if (!compute) {
       setEstimate(null);
       return;
     }
@@ -64,7 +73,7 @@ export function useAdaptiveTarget() {
       cancelled = true;
     };
   }, [
-    on,
+    compute,
     today,
     loadHistory,
     loadSkippedHistory,
@@ -81,6 +90,9 @@ export function useAdaptiveTarget() {
   const heldBack =
     ready !== null &&
     cutHeldBack(ready.kcal, settings.aim, current, ready.weightLb, ready);
+  // Never put in front of someone unwell, or already eating little or losing fast.
+  const worthOffering =
+    locked && !holding && ready !== null && !holdsCuts(ready, ready.weightLb);
   const week = weekStartKey(today);
   const offer =
     on &&
@@ -122,6 +134,8 @@ export function useAdaptiveTarget() {
   return {
     available,
     on,
+    locked,
+    worthOffering,
     estimate,
     suggestion,
     offer,

@@ -1,18 +1,23 @@
+import { Platform } from 'react-native';
+
 import {
   Plan,
   SubscriptionConfig,
   Tier,
   TipResult,
+  TrialUnit,
 } from './models/subscription';
 import {
   createRevenueCatSubscriptionRepository,
   type PurchasesApi,
+  statusFrom,
 } from './subscription.revenuecat';
 
 type Entitlement = {
   isActive: boolean;
   willRenew: boolean;
   expirationDate: string | null;
+  periodType?: string;
 };
 
 const info = (active: boolean, willRenew = true) => {
@@ -313,5 +318,73 @@ describe('RevenueCat subscription repository', () => {
     );
     stop();
     expect(api.removeCustomerInfoUpdateListener).toHaveBeenCalledWith(handle);
+  });
+});
+
+describe('free trials', () => {
+  const monthFree = (price = 0) => ({
+    ...pkg('$rc_annual', 'ANNUAL', '$39.99'),
+    product: {
+      ...pkg('$rc_annual', 'ANNUAL', '$39.99').product,
+      identifier: 'plus_yearly',
+      introPrice: {
+        price,
+        periodUnit: 'MONTH',
+        periodNumberOfUnits: 1,
+        cycles: 1,
+      },
+    },
+  });
+  const repoFor = (
+    intro: ReturnType<typeof monthFree>,
+    extra: Partial<PurchasesApi> = {},
+  ) =>
+    createRevenueCatSubscriptionRepository(
+      fakeApi({
+        getOfferings: jest
+          .fn()
+          .mockResolvedValue({ current: { availablePackages: [intro] } }),
+        ...extra,
+      }),
+      'k',
+    );
+  const eligible = (status: number) => ({
+    checkTrialOrIntroductoryPriceEligibility: jest
+      .fn()
+      .mockResolvedValue({ plus_yearly: { status } }),
+  });
+
+  afterEach(() => jest.restoreAllMocks());
+  const onPlatform = (os: string) =>
+    jest.replaceProperty(Platform, 'OS', os as typeof Platform.OS);
+
+  it('is read from the store product on Android', async () => {
+    onPlatform('android');
+    const [plan] = await repoFor(monthFree()).plans();
+    expect(plan.trial).toEqual({ count: 1, unit: TrialUnit.Month });
+  });
+
+  it('is not a discounted first period', async () => {
+    onPlatform('android');
+    const [plan] = await repoFor(monthFree(0.99)).plans();
+    expect(plan.trial).toBeUndefined();
+  });
+
+  it('on iPhone is promised only to someone eligible', async () => {
+    onPlatform('ios');
+    const [yes] = await repoFor(monthFree(), eligible(2)).plans();
+    expect(yes.trial).toBeDefined();
+    const [no] = await repoFor(monthFree(), eligible(1)).plans();
+    expect(no.trial).toBeUndefined();
+    const [unsure] = await repoFor(monthFree()).plans();
+    expect(unsure.trial).toBeUndefined();
+  });
+
+  it('says when a running trial ends', () => {
+    const trial = info(true);
+    trial.entitlements.active[SubscriptionConfig.ENTITLEMENT].periodType =
+      'TRIAL';
+    expect(statusFrom(trial).trialEndsAt).toBe('2027-10-20T00:00:00Z');
+    expect(statusFrom(info(true)).trialEndsAt).toBeUndefined();
   });
 });

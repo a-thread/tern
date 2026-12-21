@@ -9,6 +9,7 @@ import {
   Group,
   GroupLabel,
   ProgressBar,
+  Row,
   SegmentedControl,
   ToggleRow,
 } from '@shared/components/ui';
@@ -16,6 +17,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
+import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
@@ -27,6 +29,7 @@ export function AdaptiveTargetCard() {
   const s = useStyles();
   const { settings, updateSettings } = useSettings();
   const adaptive = useAdaptiveTarget();
+  const navigation = useRootNavigation();
   const { formatWeight } = useUnits();
   const [info, setInfo] = useState(false);
   const e = adaptive.estimate;
@@ -35,18 +38,27 @@ export function AdaptiveTargetCard() {
     <>
       <GroupLabel>{t('settings.adaptiveTargetCard.adaptiveTarget')}</GroupLabel>
       <Group>
-        <ToggleRow
-          title={t('settings.adaptiveTargetCard.adaptMyTarget')}
-          sub={
-            adaptive.available
-              ? t('settings.adaptiveTargetCard.learnsHowMuchEnergy')
-              : t('settings.adaptiveTargetCard.needsWeightTracked')
-          }
-          on={adaptive.available && settings.adaptTarget}
-          onToggle={(v) =>
-            adaptive.available && updateSettings({ adaptTarget: v })
-          }
-        />
+        {adaptive.locked ? (
+          <Row
+            title={t('settings.adaptiveTargetCard.adaptMyTarget')}
+            sub={t('settings.adaptiveTargetCard.comesWithTernPlus')}
+            chevron
+            onPress={() => navigation.navigate('Plus')}
+          />
+        ) : (
+          <ToggleRow
+            title={t('settings.adaptiveTargetCard.adaptMyTarget')}
+            sub={
+              adaptive.available
+                ? t('settings.adaptiveTargetCard.learnsHowMuchEnergy')
+                : t('settings.adaptiveTargetCard.needsWeightTracked')
+            }
+            on={adaptive.available && settings.adaptTarget}
+            onToggle={(v) =>
+              adaptive.available && updateSettings({ adaptTarget: v })
+            }
+          />
+        )}
       </Group>
 
       {adaptive.on ? (

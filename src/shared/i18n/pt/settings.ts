@@ -28,7 +28,7 @@ export const settings: Messages<typeof en> = {
     withFeedbackFromMy:
       'Com o retorno da minha cara-metade, acrescentei proteções contra outras armadilhas em torno de registros, comida e movimento, mais jeitos de fazer anotações, e os bandos, para a gente poder mandar receitas e peixinhos um para o outro.',
     myHopeIsThat:
-      'Minha esperança é que o Tern continue gratuito, com o Tern Plus cobrindo a conta e a sincronização, para que pessoas como nós possam seguir voando rumo às nossas metas, e além delas.',
+      'Minha esperança é que registrar no Tern continue gratuito, com o Tern Plus cobrindo os extras que o mantêm voando, para que pessoas como nós possam seguir voando rumo às nossas metas, e além delas.',
     ifYoureAFellow:
       'Se você também programa (ou só tem curiosidade), fique à vontade para dar uma olhada no código-fonte no GitHub. E se o Tern fizer sentido para você, vou adorar ter notícias suas!',
     iHopeYouGet:
@@ -657,6 +657,7 @@ export const settings: Messages<typeof en> = {
       'A faixa mostrada nas barras de consumo. Ela começa em torno da sua meta de calorias, e dá para definir a sua.',
   },
   adaptiveTargetCard: {
+    comesWithTernPlus: 'Vem com o Tern Plus',
     adaptiveTarget: 'Meta adaptativa',
     adaptMyTarget: 'Adaptar minha meta',
     learnsHowMuchEnergy:
