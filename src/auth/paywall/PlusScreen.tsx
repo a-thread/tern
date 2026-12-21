@@ -1,17 +1,30 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import { useSettings } from '@/domain/settings/SettingsContext';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
-import { useRootNavigation } from '@/navigation/useAppNavigation';
+import type { RootStackParamList } from '@/navigation/types';
 import PaywallScreen from './PaywallScreen';
 
+type Props = NativeStackScreenProps<RootStackParamList, 'Plus'>;
+
 /** The paywall as a route, for whatever in the app is tapped that needs Tern Plus. */
-export default function PlusScreen() {
-  const navigation = useRootNavigation();
+export default function PlusScreen({ navigation, route }: Props) {
   const { active } = useSubscription();
+  const { updateSettings } = useSettings();
+  const showTarget = route.params?.showTarget;
+  const done = useRef(false);
 
   useEffect(() => {
-    if (active) navigation.goBack();
-  }, [active, navigation]);
+    if (!active || done.current) return;
+    done.current = true;
+    if (showTarget) {
+      updateSettings({ adaptTarget: true });
+      navigation.replace('Settings', { screen: 'Targets' });
+      return;
+    }
+    navigation.goBack();
+  }, [active, showTarget, updateSettings, navigation]);
 
   return <PaywallScreen onBack={() => navigation.goBack()} />;
 }

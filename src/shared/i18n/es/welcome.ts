@@ -9,7 +9,7 @@ export const welcome: Messages<typeof en> = {
     ternPlusIsOn: 'Tern Plus está activo',
     getMoreFromTern: 'Aprovecha más Tern',
     makeAnAccountToSync: 'Crea una cuenta para sincronizar y volar con amigos, o sigue en este teléfono.',
-    trackingIsFree: 'Registrar es gratis y se queda en este teléfono. Tern Plus añade:',
+    trackingIsFree: 'Registrar es gratis y se queda en este teléfono. Tern Plus agrega:',
     seeTernPlus: 'Ver Tern Plus',
     theSameTernOn: 'El mismo Tern en más de un teléfono',
     createAnAccount: 'Crear una cuenta',
@@ -23,10 +23,6 @@ export const welcome: Messages<typeof en> = {
     showIt: 'Mostrarlo',
     showIntakeBars: 'Mostrar barras de consumo',
     caloriesAgainstASoft: 'Calorías frente a una zona flexible en Comida y Hoy',
-    adaptMyTarget: 'Adaptar mi meta',
-    learnsHowMuchEnergy:
-      'Aprende cuánta energía gastas a partir de tu registro y la tendencia de tu peso',
-    aimingTo: 'Quiero',
   },
   wizardStep: {
     skip: 'Omitir',

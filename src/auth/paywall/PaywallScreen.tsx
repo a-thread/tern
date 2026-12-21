@@ -45,12 +45,16 @@ const FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
  */
 export default function PaywallScreen({ onBack }: { onBack: () => void }) {
   const s = useStyles();
-  const { ready, plans, purchase, restore } = useSubscription();
+  const { ready, plans, refreshPlans, purchase, restore } = useSubscription();
   const [chosen, setChosen] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const { busy, error, run } = useSubmit(
     t('auth.paywall.couldntReachPleaseTry', { store: STORE }),
   );
+
+  useEffect(() => {
+    refreshPlans();
+  }, [refreshPlans]);
 
   // The first plan (yearly when there is one) starts out chosen.
   useEffect(() => {

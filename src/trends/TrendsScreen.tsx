@@ -34,7 +34,7 @@ export default function TrendsScreen() {
   const { settings } = useSettings();
   // Calorie figures follow "show calorie counts" here as on every food screen.
   const { showCalories, showMacros } = useFoodDisplay();
-  const { active: plus } = useSubscription();
+  const { unlocked: plus } = useSubscription();
   const todayKey = useDayKey();
   const { refreshControl, refreshKey } = useTrendsRefresh();
 

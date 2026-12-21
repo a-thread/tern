@@ -271,6 +271,7 @@ export const journey = {
       'Fly with me in Tern: join my ternary “{{name}}” here: {{joinLinkFor}} (or enter the code {{inviteCode}}).',
   },
   needsPlus: {
+    makeAccount: 'Make your account',
     ternariesComeWithTern: 'Ternaries come with Tern Plus',
     friendsFlyTogetherThrough:
       'Friends fly together through Tern’s server, so everyone in a ternary has an account with Tern Plus. Your invite is kept, and you’ll come straight back here to join once you’re in.',

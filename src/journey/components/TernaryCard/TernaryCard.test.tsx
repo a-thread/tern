@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { createMemoryBackend } from '@/BackendContext';
 import { SettingsProvider } from '@/domain/settings/SettingsContext';
@@ -16,6 +16,10 @@ jest.mock('@/domain/subscription/SubscriptionContext', () =>
     .subscriptionContextMock,
 );
 const mockNavigate = jest.fn();
+let mockSession: object | null = null;
+jest.mock('@/domain/auth/AuthContext', () => ({
+  useAuth: () => ({ session: mockSession, openSignIn: jest.fn() }),
+}));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useNavigation: () => ({ navigate: mockNavigate, goBack: jest.fn() }),
@@ -73,4 +77,24 @@ describe('TernaryCard without an account with Plus', () => {
     fireEvent.press(screen.getByText('Hide'));
     expect(screen.queryByText('A few friends, one shared bird')).toBeNull();
   });
+
+  it('offers nothing to a subscriber whose account is running on the phone', async () => {
+    mockPlus.active = true;
+    mockSession = { user: { id: 'me' } };
+    const backend = createMemoryBackend();
+    await backend.settings.save(initialSettings);
+    render(
+      <SettingsProvider repo={backend.settings}>
+        <WaypointsProvider repo={backend.waypoints}>
+          <TernaryProvider>
+            <TernaryCard />
+          </TernaryProvider>
+        </WaypointsProvider>
+      </SettingsProvider>,
+    );
+    await act(async () => {});
+    expect(screen.queryByText('A few friends, one shared bird')).toBeNull();
+    mockSession = null;
+  });
 });
+

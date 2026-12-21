@@ -25,7 +25,7 @@ const TARGET_MAX = 3500;
 
 /**
  * Weekly target suggestions; needs calories and weight tracked, "Adapt my target" on and Tern
- * Plus. Without Plus the estimate is still worked out, only to say when the log could power it.
+ * Plus. While off, the estimate is still worked out to say when the log could power it.
  */
 export function useAdaptiveTarget() {
   const { settings, updateSettings } = useSettings();
@@ -39,11 +39,12 @@ export function useAdaptiveTarget() {
 
   const available =
     settings.trackFood && settings.trackCalories && settings.trackWeight;
-  const { active: plus, checkedFor } = useSubscription();
-  const on = available && plus && settings.adaptTarget;
-  // Not before the store has answered, or subscribers would see the offer flash by.
-  const locked = available && !plus && checkedFor !== undefined;
-  const compute = on || locked;
+  const plus = useSubscription();
+  const on = available && plus.unlocked && settings.adaptTarget;
+  const locked = available && plus.locked;
+  // Not in use yet, for want of Plus or of turning it on.
+  const idle = locked || (available && plus.unlocked && !settings.adaptTarget);
+  const compute = on || idle;
   const [estimate, setEstimate] = useState<BurnEstimate | null>(null);
 
   // Recomputed when the log or weigh-ins change (they're triggers, not inputs).
@@ -90,9 +91,14 @@ export function useAdaptiveTarget() {
   const heldBack =
     ready !== null &&
     cutHeldBack(ready.kcal, settings.aim, current, ready.weightLb, ready);
-  // Never put in front of someone unwell, or already eating little or losing fast.
+  // Never put in front of someone who hides calories, is unwell, or is already eating little
+  // or losing fast.
   const worthOffering =
-    locked && !holding && ready !== null && !holdsCuts(ready, ready.weightLb);
+    idle &&
+    settings.showCalories &&
+    !holding &&
+    ready !== null &&
+    !holdsCuts(ready, ready.weightLb);
   const week = weekStartKey(today);
   const offer =
     on &&
@@ -125,10 +131,14 @@ export function useAdaptiveTarget() {
     [updateSettings, week],
   );
 
-  /** Opting out entirely; Settings turns it back on. */
+  /** Opting out entirely, offer included; Settings turns it back on. */
   const turnOff = useCallback(
-    () => updateSettings({ adaptTarget: false }),
-    [updateSettings],
+    () =>
+      updateSettings({
+        adaptTarget: false,
+        onboarding: { ...settings.onboarding, estimateOfferHidden: true },
+      }),
+    [settings.onboarding, updateSettings],
   );
 
   return {

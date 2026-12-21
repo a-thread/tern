@@ -15,11 +15,8 @@ import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 
 /**
- * Your ternary on Journey: who's flying with the shared bird today, and any fish waiting.
- * Without an account with Plus, one quiet row saying what it is, which can be hidden. Out of
- * a ternary, one quiet row to start or join one. While taking a break, one quiet row to show
- * it again: this card is the only way into the ternary, so hiding it mustn't lock the person
- * out.
+ * Your ternary on Journey. While taking a break it keeps one quiet row, since this card is the
+ * only way into the ternary and hiding it mustn't lock the person out.
  */
 export function TernaryCard() {
   const { colors } = useTheme();
@@ -30,10 +27,13 @@ export function TernaryCard() {
   const plus = useSubscription();
 
   if (!available) {
+    // Plus bought on the phone only needs the account friends can fly with. Signed in with
+    // Plus but on the phone's log (consent, sync trouble) there is nothing to offer.
+    const needsAccount = plus.active && auth !== null && !auth.session;
     if (settings.onboarding.ternaryPreviewHidden) return null;
-    // Plus bought on the phone only needs the account friends can fly with.
+    if (!plus.locked && !needsAccount) return null;
     const open = () =>
-      plus.active && auth && !auth.session
+      needsAccount
         ? auth.openSignIn({ toSignUp: true })
         : navigation.navigate('Plus');
     return (

@@ -28,11 +28,12 @@ jest.mock('@shared/hooks/useDayKey', () => ({
   useDayKey: () => '2026-10-07',
 }));
 jest.mock('@/domain/saved-meals/SavedMealsContext', () => ({
-  useSavedMeals: () => ({ meals: [] }),
+  useSavedMeals: () => ({ meals: mockMeals }),
 }));
 jest.mock('../../hooks/useLoggedFoods', () => ({
   useLoggedFoods: () => mockLogged,
 }));
+let mockMeals: { id: string; name: string; items: [] }[] = [];
 // Read lazily inside the mock, so it is set by the time the hook runs.
 const mockIndex = buildCommonIndex(commonFoodsSeed);
 jest.mock('@/domain/common-foods/CommonFoodsContext', () => ({
@@ -220,4 +221,16 @@ describe('useFoodLookup without Tern Plus', () => {
     const { result } = lookup('egg');
     expect(result.current.offerOnline).toBe(false);
   });
+
+  it('counts matching saved meals before saying it is missing', () => {
+    mockMeals = [{ id: 'm', name: 'Zzzz stew', items: [] }];
+    mockLogged.mine = [
+      food('Zzzz one', { id: 'a' }),
+      food('Zzzz two', { id: 'b' }),
+    ];
+    const { result } = lookup('zzzz');
+    expect(result.current.offerOnline).toBe(false);
+    mockMeals = [];
+  });
 });
+

@@ -5,6 +5,7 @@ import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Card } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
+import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { TernaryRules } from '@/domain/ternary/models/ternary';
 import { rememberJoin } from '@/navigation/pendingJoin';
 import { useTernaryNavigation } from '@/navigation/useAppNavigation';
@@ -19,6 +20,7 @@ export function NeedsPlus({ code }: { code: string }) {
   const { typography } = useTheme();
   const s = useStyles();
   const auth = useAuth();
+  const plus = useSubscription();
   const navigation = useTernaryNavigation();
   const hasCode = code.length === TernaryRules.INVITE_LENGTH;
 
@@ -31,6 +33,13 @@ export function NeedsPlus({ code }: { code: string }) {
     // Signed in with Plus ended: the paywall. Otherwise a new account, paywall first.
     if (auth.session) auth.openSignIn();
     else auth.openSignIn({ toSignUp: true });
+  };
+
+  const label = () => {
+    if (auth?.session) return t('journey.needsPlus.renewTernPlus');
+    // Bought on this phone already: only the account is missing.
+    if (plus.active) return t('journey.needsPlus.makeAccount');
+    return t('journey.needsPlus.getTernPlus');
   };
 
   return (
@@ -56,14 +65,7 @@ export function NeedsPlus({ code }: { code: string }) {
         ) : null}
       </Card>
       {auth ? (
-        <TernaryButton
-          label={
-            auth.session
-              ? t('journey.needsPlus.renewTernPlus')
-              : t('journey.needsPlus.getTernPlus')
-          }
-          onPress={getPlus}
-        />
+        <TernaryButton label={label()} onPress={getPlus} />
       ) : null}
       <TernaryButton
         label={t('shared.action.notNow')}

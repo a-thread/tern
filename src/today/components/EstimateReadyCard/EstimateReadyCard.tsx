@@ -10,11 +10,11 @@ import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 
-/** Without Plus, once the log holds enough to estimate energy use. "Not now" is for good. */
+/** Once the log can estimate energy use and nothing is using it. "Not now" is for good. */
 export function EstimateReadyCard() {
   const { colors } = useTheme();
   const { settings, updateSettings } = useSettings();
-  const { worthOffering } = useAdaptiveTarget();
+  const { worthOffering, locked } = useAdaptiveTarget();
   const navigation = useRootNavigation();
   if (!worthOffering || settings.onboarding.estimateOfferHidden) return null;
 
@@ -23,19 +23,32 @@ export function EstimateReadyCard() {
       onboarding: { ...settings.onboarding, estimateOfferHidden: true },
     });
 
+  const open = () => {
+    if (locked) {
+      navigation.navigate('Plus', { showTarget: true });
+      return;
+    }
+    updateSettings({ adaptTarget: true });
+    navigation.navigate('Settings', { screen: 'Targets' });
+  };
+
   return (
     <>
       <Group style={s.card}>
         <Row
           title={t('today.estimateReadyCard.ternCanNowEstimate')}
-          sub={t('today.estimateReadyCard.comesWithTernPlus')}
+          sub={
+            locked
+              ? t('today.estimateReadyCard.comesWithTernPlus')
+              : t('today.estimateReadyCard.turnOnSuggestions')
+          }
           icon={
             <IconBadge bg={colors.auroraTint}>
               <Icon name='target' size={17} color={colors.aurora} />
             </IconBadge>
           }
           chevron
-          onPress={() => navigation.navigate('Plus')}
+          onPress={open}
         />
       </Group>
       <View style={s.notNow}>

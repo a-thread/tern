@@ -8,11 +8,14 @@ export const subscriptionContextMock = {
   useSubscription: () => ({
     ready: true,
     active: mockPlus.active,
+    unlocked: mockPlus.active,
+    locked: !mockPlus.active,
     supporter: false,
     checkedFor: null,
     known: true,
     status: NO_SUBSCRIPTION,
     plans: [],
+    refreshPlans: async () => {},
     tips: [],
   }),
 };

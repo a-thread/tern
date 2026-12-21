@@ -156,6 +156,7 @@ export const today: Messages<typeof en> = {
     logMovement2: '+ Registrar movimiento',
   },
   estimateReadyCard: {
+    turnOnSuggestions: 'Activar sugerencias de meta',
     ternCanNowEstimate: 'Tern ya puede estimar tu gasto de energía',
     comesWithTernPlus: 'Con tu propio registro, con Tern Plus',
   },

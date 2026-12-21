@@ -58,6 +58,7 @@ function fakeApi(overrides: Partial<PurchasesApi> = {}) {
     }),
     purchasePackage: jest.fn().mockResolvedValue({ customerInfo: info(true) }),
     restorePurchases: jest.fn().mockResolvedValue(info(false)),
+    syncPurchases: jest.fn().mockResolvedValue(undefined),
     logIn: jest.fn().mockResolvedValue({ customerInfo: info(true) }),
     logOut: jest.fn().mockResolvedValue(info(false)),
     isAnonymous: jest.fn().mockResolvedValue(false),
@@ -386,5 +387,35 @@ describe('free trials', () => {
       'TRIAL';
     expect(statusFrom(trial).trialEndsAt).toBe('2027-10-20T00:00:00Z');
     expect(statusFrom(info(true)).trialEndsAt).toBeUndefined();
+  });
+});
+
+describe('signing in after buying on the phone', () => {
+  const anonymousWithPlus = (afterSync: boolean) =>
+    fakeApi({
+      isAnonymous: jest.fn().mockResolvedValue(true),
+      getCustomerInfo: jest
+        .fn()
+        .mockResolvedValueOnce(info(true))
+        .mockResolvedValue(info(afterSync)),
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(false) }),
+    });
+
+  it('moves the purchase to an account that did not have it', async () => {
+    const api = anonymousWithPlus(true);
+    const next = await createRevenueCatSubscriptionRepository(api, 'k').identify(
+      'me',
+    );
+    expect(api.syncPurchases).toHaveBeenCalled();
+    expect(next.active).toBe(true);
+  });
+
+  it('leaves the receipt alone when the phone had no Plus', async () => {
+    const api = fakeApi({
+      isAnonymous: jest.fn().mockResolvedValue(true),
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(false) }),
+    });
+    await createRevenueCatSubscriptionRepository(api, 'k').identify('me');
+    expect(api.syncPurchases).not.toHaveBeenCalled();
   });
 });

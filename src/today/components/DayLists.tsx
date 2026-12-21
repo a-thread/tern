@@ -5,7 +5,7 @@ import { IntakeBars } from '@shared/components/IntakeBars/IntakeBars';
 import { LeftToDoList } from './LeftToDoList';
 import { DoneList } from './DoneList/DoneList';
 import { DayNoteCard } from './DayNoteCard/DayNoteCard';
-import { EstimateReadyCard } from './EstimateReadyCard';
+import { EstimateReadyCard } from './EstimateReadyCard/EstimateReadyCard';
 import { TargetSuggestionCard } from './TargetSuggestionCard';
 import { GettingStarted } from './GettingStarted/GettingStarted';
 

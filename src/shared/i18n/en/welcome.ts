@@ -21,10 +21,6 @@ export const welcome = {
     showIt: 'Show it',
     showIntakeBars: 'Show intake bars',
     caloriesAgainstASoft: 'Calories against a soft zone on Food and Today',
-    adaptMyTarget: 'Adapt my target',
-    learnsHowMuchEnergy:
-      'Learns how much energy you use from your log and weight trend',
-    aimingTo: 'Aiming to',
   },
   wizardStep: {
     skip: 'Skip',

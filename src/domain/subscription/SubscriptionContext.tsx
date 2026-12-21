@@ -25,6 +25,10 @@ type SubscriptionContextValue = {
   ready: boolean;
   /** Tern Plus is on, so an account can be made and synced. */
   active: boolean;
+  /** Let Plus features run: it is on, or an account's status couldn't be checked. */
+  unlocked: boolean;
+  /** The store has answered that there is no Plus. Only then is it offered unasked. */
+  locked: boolean;
   /** Plus is on as Tern Plus Supporter: the thank-you (a trail colour on Journey) is theirs. */
   supporter: boolean;
   /** Account id, null for the phone, undefined before the first answer. Act on `active` only once it matches. */
@@ -34,6 +38,8 @@ type SubscriptionContextValue = {
   status: SubscriptionStatus;
   /** What can be bought, yearly first; empty when the store has nothing to offer. */
   plans: PlanOption[];
+  /** Asks again, since a used trial stops being offered. */
+  refreshPlans: () => Promise<void>;
   /** Buys a plan. True once Plus is on; false if the person backed out. Throws if the store failed. */
   purchase: (id: string) => Promise<boolean>;
   /** Looks for an earlier purchase. True if one was found. Throws if the store failed. */
@@ -145,6 +151,15 @@ export function SubscriptionProvider({
     [repo],
   );
 
+  const refreshPlans = useCallback(
+    () =>
+      repo.plans().then(
+        (offered) => setPlans(sortPlans(offered)),
+        (e) => console.warn('Could not reload Tern Plus plans', e),
+      ),
+    [repo],
+  );
+
   const purchase = useCallback(
     async (id: string) => {
       let next = await repo.purchase(id);
@@ -176,16 +191,31 @@ export function SubscriptionProvider({
       ready,
       active: status.active,
       supporter: status.active && Boolean(status.supporter),
+      // Signed in and unreachable gets the benefit of the doubt, as the sync does.
+      unlocked:
+        status.active || (typeof checked.for === 'string' && !checked.known),
+      locked: checked.for !== undefined && checked.known && !status.active,
       checkedFor: checked.for,
       known: checked.known,
       status,
       plans,
+      refreshPlans,
       purchase,
       restore,
       tips,
       tip,
     }),
-    [ready, status, checked, plans, purchase, restore, tips, tip],
+    [
+      ready,
+      status,
+      checked,
+      plans,
+      refreshPlans,
+      purchase,
+      restore,
+      tips,
+      tip,
+    ],
   );
   return (
     <SubscriptionContext.Provider value={value}>

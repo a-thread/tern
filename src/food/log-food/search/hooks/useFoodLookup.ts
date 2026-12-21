@@ -107,7 +107,7 @@ export function useFoodLookup({
   const local = mine.length + common.length;
 
   // Over the network, after a pause in typing. Barcodes are looked up apart, and are free.
-  const { active: online } = useSubscription();
+  const { unlocked: online, locked } = useSubscription();
   const all = filter === 'All';
   const usdaOn =
     online && isUsdaEnabled() && all && local < LookupRules.USDA_BELOW;
@@ -199,7 +199,10 @@ export function useFoodLookup({
     failedLabels: failed.map((x) => x.label),
     failedAll: failed.length > 0 && failed.length === sources.length,
     // Little turned up and only the phone was asked: say where else to look.
-    offerOnline: !online && searching && foods.length < LookupRules.FEW_RESULTS,
+    offerOnline:
+      locked &&
+      searching &&
+      foods.length + yourMeals.length < LookupRules.FEW_RESULTS,
     retryFailed,
     nothingFound,
   };

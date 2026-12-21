@@ -61,6 +61,8 @@ export interface PurchasesApi {
   }>;
   purchasePackage(pkg: StorePackage): Promise<{ customerInfo: CustomerInfo }>;
   restorePurchases(): Promise<CustomerInfo>;
+  /** Sends the store's receipt again, without the sign-in prompt restoring can raise. */
+  syncPurchases(): Promise<void>;
   logIn(appUserID: string): Promise<{ customerInfo: CustomerInfo }>;
   logOut(): Promise<CustomerInfo>;
   isAnonymous(): Promise<boolean>;
@@ -171,6 +173,9 @@ export function createRevenueCatSubscriptionRepository(
         : undefined,
     );
   };
+  const phoneHasPlus = async () =>
+    (await api.isAnonymous()) &&
+    statusFrom(await api.getCustomerInfo()).active;
   const tipPackages = async () =>
     (await api.getOfferings()).all?.[SubscriptionConfig.TIPS_OFFERING]
       ?.availablePackages ?? [];
@@ -220,7 +225,24 @@ export function createRevenueCatSubscriptionRepository(
       }
     },
     async identify(userId) {
-      if (userId) return statusFrom((await api.logIn(userId)).customerInfo);
+      if (userId) {
+        // Bought on the phone before signing in: RevenueCat doesn't always carry that into
+        // an account it already knows.
+        const carried = await phoneHasPlus().catch((e) => {
+          // Signing in matters more than moving a purchase.
+          console.warn('Could not check for a purchase on the phone', e);
+          return false;
+        });
+        const next = statusFrom((await api.logIn(userId)).customerInfo);
+        if (!carried || next.active) return next;
+        try {
+          await api.syncPurchases();
+          return statusFrom(await api.getCustomerInfo());
+        } catch (e) {
+          console.warn('Could not move the purchase to the account', e);
+          return next;
+        }
+      }
       // Logging out an anonymous user is an error in RevenueCat; there's nothing to undo.
       if (await api.isAnonymous())
         return statusFrom(await api.getCustomerInfo());

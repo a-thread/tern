@@ -88,8 +88,8 @@ export const auth: Messages<typeof en> = {
   paywall: {
     onlineFoodSearch: 'Busca productos envasados y del USDA por nombre',
     calorieTargetThatLearns: 'Un objetivo de calorías que aprende de tu registro',
-    ternariesWithFriends: 'Ternarias: vuelen un ave compartida entre amigos',
-    trackingStaysFree: 'Registrar en Tern es gratis. Tern Plus añade más.',
+    ternariesWithFriends: 'Ternas: vuelen un ave compartida entre amigos',
+    trackingStaysFree: 'Registrar en Tern es gratis. Tern Plus agrega más.',
     startFreeTrial: 'Empezar la prueba gratis',
     reminderBeforeTrialEnds:
       'Si las notificaciones están activadas, Tern te avisa 3 días antes de que termine la prueba.',

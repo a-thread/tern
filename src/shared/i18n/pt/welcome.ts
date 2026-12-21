@@ -8,8 +8,8 @@ export const welcome: Messages<typeof en> = {
     ternariesWithFriends: 'Voe uma ave compartilhada com amigos',
     ternPlusIsOn: 'O Tern Plus está ativo',
     getMoreFromTern: 'Aproveite mais o Tern',
-    makeAnAccountToSync: 'Crie uma conta para sincronizar e voar com amigos, ou continue neste telefone.',
-    trackingIsFree: 'Registrar é grátis e fica neste telefone. O Tern Plus adiciona:',
+    makeAnAccountToSync: 'Crie uma conta para sincronizar e voar com amigos, ou continue neste celular.',
+    trackingIsFree: 'Registrar é grátis e fica neste celular. O Tern Plus adiciona:',
     seeTernPlus: 'Ver o Tern Plus',
     theSameTernOn: 'O mesmo Tern em mais de um celular',
     createAnAccount: 'Criar uma conta',
@@ -23,10 +23,6 @@ export const welcome: Messages<typeof en> = {
     showIt: 'Mostrar',
     showIntakeBars: 'Mostrar barras de consumo',
     caloriesAgainstASoft: 'Calorias numa zona flexível, em Comida e Hoje',
-    adaptMyTarget: 'Adaptar minha meta',
-    learnsHowMuchEnergy:
-      'Aprende quanta energia você gasta com base no seu registro e na tendência de peso',
-    aimingTo: 'Objetivo',
   },
   wizardStep: {
     skip: 'Pular',

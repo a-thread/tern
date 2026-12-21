@@ -50,16 +50,20 @@ export enum SyncResult {
   Denied = 'denied',
 }
 
-async function ensurePermission(): Promise<boolean> {
-  let { granted } = await Notifications.getPermissionsAsync();
-  if (!granted) ({ granted } = await Notifications.requestPermissionsAsync());
-  if (!granted) return false;
+async function setChannel(): Promise<void> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
       name: t('domain.reminders.channel'),
       importance: Notifications.AndroidImportance.DEFAULT,
     });
   }
+}
+
+async function ensurePermission(): Promise<boolean> {
+  let { granted } = await Notifications.getPermissionsAsync();
+  if (!granted) ({ granted } = await Notifications.requestPermissionsAsync());
+  if (!granted) return false;
+  await setChannel();
   return true;
 }
 
@@ -272,15 +276,27 @@ async function replaceStreakAlerts(
   }
 }
 
-/** Replaces the trial-ending reminder; `null` (no trial, or cancelled) just clears it. */
-export async function syncTrialReminder(
-  trialEndsAt: string | null,
-): Promise<void> {
+let lastTrialSync: Promise<unknown> = Promise.resolve();
+
+/**
+ * Replaces the trial-ending reminder; `null` (no trial, or cancelled) just clears it. Never
+ * asks for permission: that waits for a reminder to be chosen. One at a time, like reminders.
+ */
+export function syncTrialReminder(trialEndsAt: string | null): Promise<void> {
+  const sync = lastTrialSync.then(() => replaceTrialReminder(trialEndsAt));
+  lastTrialSync = sync.catch(() => {});
+  return sync;
+}
+
+async function replaceTrialReminder(trialEndsAt: string | null): Promise<void> {
+  const at = trialEndsAt ? trialReminderAt(trialEndsAt, new Date()) : null;
+  // Its time has come: leave one the phone may still be holding back.
+  if (trialEndsAt && !at) return;
   await Notifications.cancelScheduledNotificationAsync(TrialReminder.ID).catch(
     () => {},
   );
-  const at = trialEndsAt ? trialReminderAt(trialEndsAt, new Date()) : null;
-  if (!at || !(await ensurePermission())) return;
+  if (!at || !(await Notifications.getPermissionsAsync()).granted) return;
+  await setChannel();
   await Notifications.scheduleNotificationAsync({
     identifier: TrialReminder.ID,
     content: {

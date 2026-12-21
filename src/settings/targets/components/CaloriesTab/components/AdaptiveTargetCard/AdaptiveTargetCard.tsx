@@ -55,7 +55,15 @@ export function AdaptiveTargetCard() {
             }
             on={adaptive.available && settings.adaptTarget}
             onToggle={(v) =>
-              adaptive.available && updateSettings({ adaptTarget: v })
+              adaptive.available &&
+              updateSettings({
+                adaptTarget: v,
+                // Someone who has used the switch needn't be told about it on Today.
+                onboarding: {
+                  ...settings.onboarding,
+                  estimateOfferHidden: true,
+                },
+              })
             }
           />
         )}

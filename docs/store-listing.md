@@ -218,7 +218,7 @@ COMIDA (OPCIONAL)
 • Agrega tus alimentos o cocina en cantidad: registra la olla una vez, indica cuántas porciones rinde y luego registra plato por plato.
 • ¿No almorzaste? Marca "nada hoy" y tu registro cuenta como completo.
 • Si quieres, activa un breve "¿Qué tal estuvo?" después de comer, o un registro de digestión, para ver qué te cae bien.
-• ¿Quieres ayuda? Con tu registro y tu tendencia de peso, Tern puede estimar cuánta energía usas y sugerirte una meta de calorías. Nunca la cambia por su cuenta.
+• Con Tern Plus, Tern usa tu registro y tu peso para estimar tu energía y sugerir una meta de calorías. No la cambia solo.
 • ¿Prefieres no contar? Desactiva el registro de comida y conserva solo un recordatorio amable para comer.
 
 PESO (OPCIONAL)
@@ -291,7 +291,7 @@ COMIDA (OPCIONAL)
 • Adicione alimentos ou cozinhe em quantidade e registre um prato por vez.
 • Não almoçou? Marque "nada hoje" e seu registro conta como completo.
 • Se quiser, ative um rápido "Como foi?" depois das refeições, ou um registro de digestão, para ver o que cai bem.
-• Quer uma ajuda? Com seu registro e sua tendência de peso, o Tern pode estimar quanta energia você gasta e sugerir uma meta de calorias. Ele nunca muda a meta sozinho.
+• Com o Tern Plus, o Tern usa seu registro e peso para estimar sua energia e sugerir uma meta. Nunca muda sozinho.
 • Não quer contar? Desligue o registro de comida e fique só com um lembrete gentil para comer.
 
 PESO (OPCIONAL)
