@@ -98,7 +98,7 @@ export function syncedData(
  * account's copy is cleared first, so logs never mix.
  */
 export async function copyToPhone(
-  account: DataRepository,
+  account: Pick<DataRepository, 'exportAll'>,
   phone: DataRepository,
   db: LocalDb,
   userId: string,

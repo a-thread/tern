@@ -96,6 +96,9 @@ export function useHealthConsent(userId: string, backend: Account) {
 
   const withdraw = useCallback(async () => {
     const account = backend.data;
+    // Both need the server, so they go before anything changes here: offline, syncing carries on.
+    const copy = await account.exportAll();
+    await consent!.withdraw();
     const db = await openLocalDb();
     // Stop sending, and make copyToPhone copy this account afresh. Another account's copy is
     // left for copyToPhone to clear, so logs never mix.
@@ -104,10 +107,14 @@ export function useHealthConsent(userId: string, backend: Account) {
       await setLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT, null);
     }
     // The phone gets its copy first, so a later step failing loses nothing.
-    await copyToPhone(account, createLocalBackend(db).data!, db, userId);
+    await copyToPhone(
+      { exportAll: async () => copy },
+      createLocalBackend(db).data!,
+      db,
+      userId,
+    );
     // The account is about to be erased, so renewing has nothing to compare the copy with.
     await setLocalMeta(db, LocalMetaKey.COPY_BASE, null);
-    await consent!.withdraw();
     await remember(null);
     try {
       await account.deleteAll();

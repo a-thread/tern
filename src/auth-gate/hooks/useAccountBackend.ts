@@ -33,6 +33,8 @@ export function useAccountBackend({
 
   useEffect(() => {
     let live = true;
+    // An earlier try may have settled on the phone; `moveIn` changing gets a fresh answer.
+    setFallback(null);
     // null when offline: benefit of the doubt, since nothing reaches it until it's back anyway.
     const plusSynced = async () => {
       try {
@@ -95,8 +97,9 @@ export function useAccountBackend({
       .catch((e) => {
         // Nothing on the phone was cleared, so it's tried again next time.
         console.warn("Could not set up the account's log on this phone", e);
+        if (!live) return;
         toast.show(t('app.authGate.couldntMoveThisPhones'));
-        if (live) setFallback(AccountFallback.Unconfirmed);
+        setFallback(AccountFallback.Unconfirmed);
       });
     return () => {
       live = false;
