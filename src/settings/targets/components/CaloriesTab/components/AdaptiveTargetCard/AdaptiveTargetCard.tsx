@@ -38,7 +38,7 @@ export function AdaptiveTargetCard() {
     <>
       <GroupLabel>{t('settings.adaptiveTargetCard.adaptiveTarget')}</GroupLabel>
       <Group>
-        {adaptive.locked ? (
+        {!adaptive.unlocked ? (
           <Row
             title={t('settings.adaptiveTargetCard.adaptMyTarget')}
             sub={t('settings.adaptiveTargetCard.comesWithTernPlus')}
@@ -76,13 +76,19 @@ export function AdaptiveTargetCard() {
           </Text>
           <SegmentedControl
             options={AIMS}
-            value={settings.aim}
+            value={settings.askAim ? null : settings.aim}
             // A new aim is a new question: this week's earlier answer no longer hides it.
             onChange={(aim) =>
-              updateSettings({ aim, lastSuggestionWeek: null })
+              updateSettings({ aim, askAim: false, lastSuggestionWeek: null })
             }
             label={(a) => AIM_LABEL[a]}
           />
+
+          {settings.askAim ? (
+            <Text style={s.label}>
+              {t('settings.adaptiveTargetCard.pickAnAim')}
+            </Text>
+          ) : null}
 
           <View style={s.card}>
             {e === null && (
@@ -167,7 +173,8 @@ export function AdaptiveTargetCard() {
                   </View>
                 )}
                 {!(adaptive.offer && adaptive.suggestion !== null) &&
-                  !adaptive.holding && (
+                  !adaptive.holding &&
+                  !settings.askAim && (
                     <Text style={[s.sub, { marginTop: space.sm }]}>
                       {adaptive.heldBack
                         ? t('settings.adaptiveTargetCard.cutHeldBack')

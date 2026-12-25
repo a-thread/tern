@@ -18,8 +18,10 @@ import {
   type ReminderConfig,
   Reminders,
   ReminderKey,
+  trialGetsReminder,
   trialReminderAt,
 } from './reminderPlan';
+import { TrialUnit } from '../../subscription/models/subscription';
 import { Frequency } from '@shared/models/frequency';
 
 const config = (
@@ -612,5 +614,13 @@ describe('trialReminderAt', () => {
 
   it('is nothing once that has passed', () => {
     expect(trialReminderAt('2026-12-23T12:00:00', now)).toBeNull();
+  });
+});
+
+describe('trialGetsReminder', () => {
+  it('is not promised for a trial too short to warn about', () => {
+    expect(trialGetsReminder({ count: 3, unit: TrialUnit.Day })).toBe(false);
+    expect(trialGetsReminder({ count: 4, unit: TrialUnit.Day })).toBe(true);
+    expect(trialGetsReminder({ count: 1, unit: TrialUnit.Week })).toBe(true);
   });
 });

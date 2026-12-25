@@ -276,6 +276,8 @@ export const journey: Messages<typeof en> = {
       'Vuela conmigo en Tern: únete a mi terna “{{name}}” aquí: {{joinLinkFor}} (o ingresa el código {{inviteCode}}).',
   },
   needsPlus: {
+    notSyncing:
+      'Tienes Tern Plus, pero este registro se queda en este teléfono, así que todavía no puede unirse a una terna.',
     makeAccount: 'Crea tu cuenta',
     ternariesComeWithTern: 'Las ternas vienen con Tern Plus',
     friendsFlyTogetherThrough:

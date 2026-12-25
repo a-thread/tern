@@ -274,6 +274,8 @@ export const journey: Messages<typeof en> = {
       'Voe comigo no Tern: entre no meu bando “{{name}}” aqui: {{joinLinkFor}} (ou digite o código {{inviteCode}}).',
   },
   needsPlus: {
+    notSyncing:
+      'Você tem o Tern Plus, mas este registro fica neste celular, então ainda não pode entrar em um bando.',
     makeAccount: 'Criar sua conta',
     ternariesComeWithTern: 'Os bandos vêm com o Tern Plus',
     friendsFlyTogetherThrough:

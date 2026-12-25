@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import { useAuth } from '@/domain/auth/AuthContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import type { RootStackParamList } from '@/navigation/types';
@@ -11,7 +12,8 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Plus'>;
 /** The paywall as a route, for whatever in the app is tapped that needs Tern Plus. */
 export default function PlusScreen({ navigation, route }: Props) {
   const { active } = useSubscription();
-  const { updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettings();
+  const auth = useAuth();
   const showTarget = route.params?.showTarget;
   const done = useRef(false);
 
@@ -19,12 +21,20 @@ export default function PlusScreen({ navigation, route }: Props) {
     if (!active || done.current) return;
     done.current = true;
     if (showTarget) {
-      updateSettings({ adaptTarget: true });
+      updateSettings({ adaptTarget: true, askAim: true });
       navigation.replace('Settings', { screen: 'Targets' });
       return;
     }
     navigation.goBack();
   }, [active, showTarget, updateSettings, navigation]);
 
-  return <PaywallScreen onBack={() => navigation.goBack()} />;
+  return (
+    <PaywallScreen
+      onBack={() => navigation.goBack()}
+      onSignIn={auth && !auth.session ? () => auth.openSignIn() : undefined}
+      calorieTarget={
+        settings.trackFood && settings.trackCalories && settings.showCalories
+      }
+    />
+  );
 }

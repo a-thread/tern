@@ -12,6 +12,7 @@ import {
   TrialUnit,
 } from './models/subscription';
 import type { SubscriptionRepository } from './subscription.repository';
+import { type PendingMove, storedPendingMove } from './pendingMove';
 
 /** What `react-native-purchases` rejects with; `code` is one of its `PURCHASES_ERROR_CODE`s. */
 type PurchasesError = { userCancelled?: boolean; code?: string };
@@ -61,8 +62,8 @@ export interface PurchasesApi {
   }>;
   purchasePackage(pkg: StorePackage): Promise<{ customerInfo: CustomerInfo }>;
   restorePurchases(): Promise<CustomerInfo>;
-  /** Sends the store's receipt again, without the sign-in prompt restoring can raise. */
-  syncPurchases(): Promise<void>;
+  /** Sends the store's receipt again, without restoring's sign-in prompt. Waits, unlike `syncPurchases`. */
+  syncPurchasesForResult(): Promise<{ customerInfo: CustomerInfo }>;
   logIn(appUserID: string): Promise<{ customerInfo: CustomerInfo }>;
   logOut(): Promise<CustomerInfo>;
   isAnonymous(): Promise<boolean>;
@@ -139,6 +140,7 @@ const optionFrom = (
 export function createRevenueCatSubscriptionRepository(
   api: PurchasesApi,
   apiKey: string,
+  pending: PendingMove = storedPendingMove,
 ): SubscriptionRepository {
   api.configure({ apiKey });
 
@@ -174,8 +176,7 @@ export function createRevenueCatSubscriptionRepository(
     );
   };
   const phoneHasPlus = async () =>
-    (await api.isAnonymous()) &&
-    statusFrom(await api.getCustomerInfo()).active;
+    (await api.isAnonymous()) && statusFrom(await api.getCustomerInfo()).active;
   const tipPackages = async () =>
     (await api.getOfferings()).all?.[SubscriptionConfig.TIPS_OFFERING]
       ?.availablePackages ?? [];
@@ -228,19 +229,29 @@ export function createRevenueCatSubscriptionRepository(
       if (userId) {
         // Bought on the phone before signing in: RevenueCat doesn't always carry that into
         // an account it already knows.
-        const carried = await phoneHasPlus().catch((e) => {
+        const onPhone = await phoneHasPlus().catch((e) => {
           // Signing in matters more than moving a purchase.
           console.warn('Could not check for a purchase on the phone', e);
           return false;
         });
+        const note = (e: unknown) =>
+          console.warn('Could not keep track of the purchase to move', e);
+        // Noted first: after logIn the phone no longer looks like it holds a purchase.
+        if (onPhone) await pending.set(userId).catch(note);
+        const carried =
+          onPhone || (await pending.get().catch(() => null)) === userId;
         const next = statusFrom((await api.logIn(userId)).customerInfo);
-        if (!carried || next.active) return next;
+        if (!carried) return next;
+        // Even with Plus of its own, or the phone's subscription is lost when that ends.
         try {
-          await api.syncPurchases();
-          return statusFrom(await api.getCustomerInfo());
+          const { customerInfo } = await api.syncPurchasesForResult();
+          await pending.clear().catch(note);
+          return statusFrom(customerInfo);
         } catch (e) {
           console.warn('Could not move the purchase to the account', e);
-          return next;
+          // Without Plus of its own, "no Plus" would be a guess about someone who paid.
+          if (next.active) return next;
+          throw e;
         }
       }
       // Logging out an anonymous user is an error in RevenueCat; there's nothing to undo.

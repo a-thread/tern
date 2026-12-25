@@ -45,7 +45,10 @@ describe('EstimateReadyCard', () => {
     mockLocked = false;
     render(<EstimateReadyCard />);
     fireEvent.press(screen.getByText('Turn on target suggestions'));
-    expect(mockUpdate).toHaveBeenCalledWith({ adaptTarget: true });
+    expect(mockUpdate).toHaveBeenCalledWith({
+      adaptTarget: true,
+      askAim: true,
+    });
     expect(mockNavigate).toHaveBeenCalledWith('Settings', {
       screen: 'Targets',
     });

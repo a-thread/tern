@@ -86,8 +86,11 @@ export const auth: Messages<typeof en> = {
     createAnAccount: 'Criar uma conta',
   },
   paywall: {
+    iAlreadyHaveAn: 'Já tenho uma conta',
+    alreadySubscribed: 'Já tem uma assinatura? Entre ou restaure sua compra.',
     onlineFoodSearch: 'Busque produtos embalados e do USDA pelo nome',
-    calorieTargetThatLearns: 'Uma meta de calorias que aprende com o seu registro',
+    calorieTargetThatLearns:
+      'Uma meta de calorias que aprende com o seu registro',
     ternariesWithFriends: 'Bandos: voem uma ave compartilhada com amigos',
     trackingStaysFree: 'Registrar no Tern é grátis. O Tern Plus adiciona mais.',
     startFreeTrial: 'Começar o teste grátis',

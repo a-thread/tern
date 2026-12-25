@@ -4,14 +4,17 @@ import { render } from '@testing-library/react-native';
 import { mockPlus } from '@/domain/subscription/subscription.mock';
 import PlusScreen from './PlusScreen';
 
-jest.mock('@/domain/subscription/SubscriptionContext', () =>
-  jest.requireActual('@/domain/subscription/subscription.mock')
-    .subscriptionContextMock,
+jest.mock(
+  '@/domain/subscription/SubscriptionContext',
+  () =>
+    jest.requireActual('@/domain/subscription/subscription.mock')
+      .subscriptionContextMock,
 );
 const mockUpdate = jest.fn();
 jest.mock('@/domain/settings/SettingsContext', () => ({
-  useSettings: () => ({ updateSettings: mockUpdate }),
+  useSettings: () => ({ settings: {}, updateSettings: mockUpdate }),
 }));
+jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => null }));
 jest.mock('./PaywallScreen', () => () => null);
 
 const navigation = { goBack: jest.fn(), replace: jest.fn() };
@@ -42,7 +45,10 @@ describe('PlusScreen', () => {
   it('turns the adaptive target on and opens it, when bought for that', () => {
     mockPlus.active = true;
     open({ showTarget: true });
-    expect(mockUpdate).toHaveBeenCalledWith({ adaptTarget: true });
+    expect(mockUpdate).toHaveBeenCalledWith({
+      adaptTarget: true,
+      askAim: true,
+    });
     expect(navigation.replace).toHaveBeenCalledWith('Settings', {
       screen: 'Targets',
     });

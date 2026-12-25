@@ -643,6 +643,7 @@ export const settings = {
       'The range shown on your intake bars. It starts around your calorie target, and you can set your own.',
   },
   adaptiveTargetCard: {
+    pickAnAim: 'Pick an aim to get suggestions.',
     comesWithTernPlus: 'Comes with Tern Plus',
     adaptiveTarget: 'Adaptive target',
     adaptMyTarget: 'Adapt my target',

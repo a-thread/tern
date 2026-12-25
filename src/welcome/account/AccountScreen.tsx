@@ -5,6 +5,7 @@ import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
+import { useSettings } from '@/domain/settings/SettingsContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
@@ -26,6 +27,10 @@ export default function AccountScreen() {
   const wizard = useWizard(Step.Account);
   const auth = useAuth();
   const { active } = useSubscription();
+  const { settings } = useSettings();
+  // No calorie pitch to someone who just chose not to count or see them.
+  const calories =
+    settings.trackFood && settings.trackCalories && settings.showCalories;
   const navigation = useRootNavigation();
   const keep = () => wizard.answerAccount();
 
@@ -66,14 +71,16 @@ export default function AccountScreen() {
       }}
     >
       <View style={s.list}>
-        {WHAT_PLUS_ADDS.map(({ icon, text }) => (
-          <View key={icon} style={s.row}>
-            <View style={s.badge}>
-              <Icon name={icon} size={18} color={colors.water} />
+        {WHAT_PLUS_ADDS.filter(({ icon }) => calories || icon !== 'target').map(
+          ({ icon, text }) => (
+            <View key={icon} style={s.row}>
+              <View style={s.badge}>
+                <Icon name={icon} size={18} color={colors.water} />
+              </View>
+              <Text style={s.text}>{text}</Text>
             </View>
-            <Text style={s.text}>{text}</Text>
-          </View>
-        ))}
+          ),
+        )}
       </View>
     </WizardStep>
   );

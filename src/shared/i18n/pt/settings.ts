@@ -657,6 +657,7 @@ export const settings: Messages<typeof en> = {
       'A faixa mostrada nas barras de consumo. Ela começa em torno da sua meta de calorias, e dá para definir a sua.',
   },
   adaptiveTargetCard: {
+    pickAnAim: 'Escolha um objetivo para receber sugestões.',
     comesWithTernPlus: 'Vem com o Tern Plus',
     adaptiveTarget: 'Meta adaptativa',
     adaptMyTarget: 'Adaptar minha meta',

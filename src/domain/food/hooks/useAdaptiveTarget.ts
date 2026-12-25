@@ -102,6 +102,7 @@ export function useAdaptiveTarget() {
   const week = weekStartKey(today);
   const offer =
     on &&
+    !settings.askAim &&
     !holding &&
     suggestion !== null &&
     worthSuggesting(suggestion, current) &&
@@ -145,6 +146,7 @@ export function useAdaptiveTarget() {
     available,
     on,
     locked,
+    unlocked: plus.unlocked,
     worthOffering,
     estimate,
     suggestion,

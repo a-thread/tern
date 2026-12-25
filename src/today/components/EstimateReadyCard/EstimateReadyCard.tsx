@@ -28,7 +28,7 @@ export function EstimateReadyCard() {
       navigation.navigate('Plus', { showTarget: true });
       return;
     }
-    updateSettings({ adaptTarget: true });
+    updateSettings({ adaptTarget: true, askAim: true });
     navigation.navigate('Settings', { screen: 'Targets' });
   };
 

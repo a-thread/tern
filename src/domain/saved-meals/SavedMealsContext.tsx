@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 
 import type { SavedMealsRepository } from './savedMeals.repository';
+import { RemountMemory } from '@shared/state/remountMemory';
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useLoader } from '@shared/hooks/useLoader';
 import { usePersist } from '@shared/hooks/usePersist';
@@ -92,6 +93,8 @@ const [SavedMealsContext, useSavedMeals] =
 export { useSavedMeals };
 
 /** Optimistic edits; a failed write reloads the list. */
+const DRAFT = 'mealDraft';
+
 export function SavedMealsProvider({
   repo,
   children,
@@ -100,8 +103,10 @@ export function SavedMealsProvider({
   children: React.ReactNode;
 }) {
   const [meals, setMeals] = useState<SavedMeal[]>([]);
-  const [draft, setDraft] = useState<MealDraft | null>(null);
-  const draftRef = useRef<MealDraft | null>(null);
+  const [draft, setDraft] = useState<MealDraft | null>(
+    () => RemountMemory.get<MealDraft | null>(DRAFT) ?? null,
+  );
+  const draftRef = useRef<MealDraft | null>(draft);
   // The latest list, so saveMeal/renameMeal can decide synchronously.
   const latest = useRef<SavedMeal[]>([]);
   latest.current = meals;
@@ -262,6 +267,7 @@ export function SavedMealsProvider({
   // change in the same moment see each other's result.
   const changeDraft = useCallback((next: MealDraft | null) => {
     draftRef.current = next;
+    RemountMemory.set(DRAFT, next);
     setDraft(next);
   }, []);
 

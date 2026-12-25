@@ -6,11 +6,12 @@ import { useSubscription } from './domain/subscription/SubscriptionContext';
 
 /** Keeps the trial-ending reminder matched to what the store says. */
 export function TrialReminderSync() {
-  const { known, status } = useSubscription();
+  const { status } = useSubscription();
   // A cancelled trial charges nothing, so there's nothing to warn about.
   const endsAt = status.renews ? (status.trialEndsAt ?? null) : null;
   // "No Plus" can just mean logged out, with the trial still running in the store.
-  const answered = known && status.active;
+  // Only ever true on the store's say-so, so a failed check can't cancel a reminder.
+  const answered = status.active;
   // Notifications may have been allowed since the last try.
   const [returns, setReturns] = useState(0);
 

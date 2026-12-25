@@ -660,6 +660,7 @@ export const settings: Messages<typeof en> = {
       'El rango que se muestra en tus barras de consumo. Empieza alrededor de tu meta de calorías, y puedes ajustarlo a tu gusto.',
   },
   adaptiveTargetCard: {
+    pickAnAim: 'Elige un objetivo para recibir sugerencias.',
     comesWithTernPlus: 'Viene con Tern Plus',
     adaptiveTarget: 'Meta adaptativa',
     adaptMyTarget: 'Adaptar mi meta',

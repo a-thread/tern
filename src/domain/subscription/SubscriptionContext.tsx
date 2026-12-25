@@ -8,6 +8,7 @@ import React, {
 
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useLoader } from '@shared/hooks/useLoader';
+import { StoreSheet } from '@shared/state/storeSheet';
 import type { SubscriptionRepository } from './subscription.repository';
 import {
   NO_SUBSCRIPTION,
@@ -85,11 +86,12 @@ export function SubscriptionProvider({
     known: boolean;
   }>({ for: undefined, known: false });
   const [plans, setPlans] = useState<PlanOption[]>([]);
+  const [plansLoaded, setPlansLoaded] = useState(false);
   const [tips, setTips] = useState<TipOption[]>([]);
   const granted = useRef(false);
 
   // Identifying first means the status read is the account's, not the phone's.
-  const { ready } = useLoader(
+  const { ready: statusReady } = useLoader(
     useCallback(async () => {
       let identified = await repo.identify(userId).catch((e) => {
         // Unknown, not "no Plus": nothing is moved on a status the store didn't give.
@@ -110,21 +112,37 @@ export function SubscriptionProvider({
           identified = null;
         }
       }
-      const offered = await repo.plans().catch((e) => {
-        // A store that can't be reached doesn't stop the status from counting.
-        console.warn('Could not load Tern Plus plans', e);
-        return [];
-      });
-      return { identified, offered, userId, byGrant };
+      return { identified, userId, byGrant };
     }, [repo, userId, serverGrant]),
-    ({ identified, offered, userId: forUser, byGrant }) => {
+    ({ identified, userId: forUser, byGrant }) => {
       granted.current = byGrant;
       setStatus(identified ?? NO_SUBSCRIPTION);
       setChecked({ for: forUser, known: identified !== null });
-      setPlans(sortPlans(offered));
     },
     'Could not load Tern Plus',
   );
+
+  // Its own load, so what can be bought never holds up whether Plus is on. After the
+  // status, since trial eligibility is the identified person's.
+  useLoader(
+    useCallback(
+      async () =>
+        checked.for === undefined
+          ? null
+          : repo.plans().catch((e) => {
+              console.warn('Could not load Tern Plus plans', e);
+              return [];
+            }),
+      [repo, checked.for],
+    ),
+    (offered) => {
+      if (!offered) return;
+      setPlans(sortPlans(offered));
+      setPlansLoaded(true);
+    },
+    'Could not load Tern Plus plans',
+  );
+  const ready = statusReady && plansLoaded;
 
   // Its own load, so a slow tip jar never holds up whether Plus is on.
   useLoader(
@@ -162,7 +180,7 @@ export function SubscriptionProvider({
 
   const purchase = useCallback(
     async (id: string) => {
-      let next = await repo.purchase(id);
+      let next = await StoreSheet.during(() => repo.purchase(id));
       if (!next) return false;
       const bought = plans.find((p) => p.id === id);
       if (next.active && !next.supporter && bought?.tier === Tier.Supporter) {
@@ -205,17 +223,7 @@ export function SubscriptionProvider({
       tips,
       tip,
     }),
-    [
-      ready,
-      status,
-      checked,
-      plans,
-      refreshPlans,
-      purchase,
-      restore,
-      tips,
-      tip,
-    ],
+    [ready, status, checked, plans, refreshPlans, purchase, restore, tips, tip],
   );
   return (
     <SubscriptionContext.Provider value={value}>

@@ -30,7 +30,8 @@ export function TernaryCard() {
     // Plus bought on the phone only needs the account friends can fly with. Signed in with
     // Plus but on the phone's log (consent, sync trouble) there is nothing to offer.
     const needsAccount = plus.active && auth !== null && !auth.session;
-    if (settings.onboarding.ternaryPreviewHidden) return null;
+    if (settings.hideTernary || settings.onboarding.ternaryPreviewHidden)
+      return null;
     if (!plus.locked && !needsAccount) return null;
     const open = () =>
       needsAccount

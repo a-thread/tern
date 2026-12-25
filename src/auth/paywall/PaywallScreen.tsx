@@ -14,6 +14,7 @@ import {
   trialLabel,
   yearlySavings,
 } from '@/domain/subscription/models/subscription';
+import { trialGetsReminder } from '@/domain/settings/models/reminderPlan';
 import { AuthBanner } from '../components/AuthBanner';
 import { BulletList } from '../components/BulletList/BulletList';
 import { AuthLayout } from '../components/AuthLayout';
@@ -29,9 +30,10 @@ const STORE = storeName();
 /** What Supporter adds, said plainly under its name. */
 const SUPPORTER_THANKS = t('auth.paywall.everythingInPlusWith');
 
+const CALORIE_TARGET = t('auth.paywall.calorieTargetThatLearns');
 const WHAT_PLUS_ADDS = [
   t('auth.paywall.onlineFoodSearch'),
-  t('auth.paywall.calorieTargetThatLearns'),
+  CALORIE_TARGET,
   t('auth.paywall.ternariesWithFriends'),
   t('auth.paywall.yourLogOnEvery'),
   t('auth.paywall.ternKeptGoingWith'),
@@ -43,7 +45,17 @@ const FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
  * Tern Plus. Leaving here changes nothing. Once Plus is on (bought or restored) whoever
  * showed it moves on.
  */
-export default function PaywallScreen({ onBack }: { onBack: () => void }) {
+export default function PaywallScreen({
+  onBack,
+  onSignIn,
+  calorieTarget = true,
+}: {
+  onBack: () => void;
+  /** Given where someone signed out may already have an account. */
+  onSignIn?: () => void;
+  /** False for someone who doesn't count calories, so none is pitched to them. */
+  calorieTarget?: boolean;
+}) {
   const s = useStyles();
   const { ready, plans, refreshPlans, purchase, restore } = useSubscription();
   const [chosen, setChosen] = useState<string | null>(null);
@@ -84,6 +96,12 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
   const unavailable = ready && !plans.length;
   const chosenPlan = plans.find((p) => p.id === chosen);
   const trialChosen = Boolean(chosenPlan?.trial);
+  const reminded = Boolean(
+    chosenPlan?.trial && trialGetsReminder(chosenPlan.trial),
+  );
+  const adds = WHAT_PLUS_ADDS.filter(
+    (text) => calorieTarget || text !== CALORIE_TARGET,
+  );
   const describe = (option: PlanOption) =>
     [
       hasTrial(option) ? trialLabel(option) : null,
@@ -115,7 +133,7 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
         message={unavailable ? t('auth.paywall.ternPlusCantBe') : info}
       />
 
-      <BulletList items={WHAT_PLUS_ADDS.map((text) => ({ text }))} />
+      <BulletList items={adds.map((text) => ({ text }))} />
 
       {plans.map((option) => (
         <PlanChoice
@@ -142,12 +160,21 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
       <Text style={s.fine}>
         {t('auth.paywall.paidThroughRenewsUntil', { store: STORE })}
       </Text>
-      {trialChosen ? (
+      {reminded ? (
         <Text style={s.fine}>{t('auth.paywall.reminderBeforeTrialEnds')}</Text>
       ) : null}
       <LegalLinks />
 
+      {onSignIn ? (
+        <Text style={s.fine}>{t('auth.paywall.alreadySubscribed')}</Text>
+      ) : null}
       <LinkColumn>
+        {onSignIn ? (
+          <LinkButton
+            label={t('auth.paywall.iAlreadyHaveAn')}
+            onPress={onSignIn}
+          />
+        ) : null}
         <LinkButton
           label={t('auth.paywall.restoreAPurchase')}
           onPress={restorePurchase}

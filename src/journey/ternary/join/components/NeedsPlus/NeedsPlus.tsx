@@ -27,6 +27,9 @@ export function NeedsPlus({ code }: { code: string }) {
   // Back to wherever they were before the ternary opened.
   const leave = () => navigation.getParent()?.goBack();
 
+  // Plus is on, yet this log is staying on the phone: there is nothing to sell or sign in to.
+  const notSyncing = Boolean(auth?.session) && plus.active;
+
   const getPlus = () => {
     if (!auth) return;
     if (hasCode) rememberJoin(code);
@@ -53,6 +56,9 @@ export function NeedsPlus({ code }: { code: string }) {
             ? t('journey.needsPlus.friendsFlyTogetherThrough')
             : t('journey.needsPlus.friendsFlyTogetherThrough2')}
         </Text>
+        {notSyncing ? (
+          <Text style={s.para}>{t('journey.needsPlus.notSyncing')}</Text>
+        ) : null}
         {hasCode ? (
           <Text
             style={s.code}
@@ -64,7 +70,7 @@ export function NeedsPlus({ code }: { code: string }) {
           </Text>
         ) : null}
       </Card>
-      {auth ? (
+      {auth && !notSyncing ? (
         <TernaryButton label={label()} onPress={getPlus} />
       ) : null}
       <TernaryButton

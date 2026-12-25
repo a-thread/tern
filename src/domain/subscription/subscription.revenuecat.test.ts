@@ -58,7 +58,9 @@ function fakeApi(overrides: Partial<PurchasesApi> = {}) {
     }),
     purchasePackage: jest.fn().mockResolvedValue({ customerInfo: info(true) }),
     restorePurchases: jest.fn().mockResolvedValue(info(false)),
-    syncPurchases: jest.fn().mockResolvedValue(undefined),
+    syncPurchasesForResult: jest
+      .fn()
+      .mockResolvedValue({ customerInfo: info(true) }),
     logIn: jest.fn().mockResolvedValue({ customerInfo: info(true) }),
     logOut: jest.fn().mockResolvedValue(info(false)),
     isAnonymous: jest.fn().mockResolvedValue(false),
@@ -391,23 +393,60 @@ describe('free trials', () => {
 });
 
 describe('signing in after buying on the phone', () => {
-  const anonymousWithPlus = (afterSync: boolean) =>
+  const pendingMove = (kept: string | null = null) => {
+    let value = kept;
+    return {
+      get: jest.fn(async () => value),
+      set: jest.fn(async (id: string) => {
+        value = id;
+      }),
+      clear: jest.fn(async () => {
+        value = null;
+      }),
+    };
+  };
+  const anonymousWithPlus = (account = false) =>
     fakeApi({
       isAnonymous: jest.fn().mockResolvedValue(true),
-      getCustomerInfo: jest
-        .fn()
-        .mockResolvedValueOnce(info(true))
-        .mockResolvedValue(info(afterSync)),
-      logIn: jest.fn().mockResolvedValue({ customerInfo: info(false) }),
+      getCustomerInfo: jest.fn().mockResolvedValue(info(true)),
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(account) }),
     });
+  const signIn = (api: PurchasesApi, pending: ReturnType<typeof pendingMove>) =>
+    createRevenueCatSubscriptionRepository(api, 'k', pending).identify('me');
 
   it('moves the purchase to an account that did not have it', async () => {
+    const api = anonymousWithPlus();
+    const pending = pendingMove();
+    expect((await signIn(api, pending)).active).toBe(true);
+    expect(api.syncPurchasesForResult).toHaveBeenCalled();
+    expect(pending.clear).toHaveBeenCalled();
+  });
+
+  it('moves it even to an account with Plus of its own', async () => {
     const api = anonymousWithPlus(true);
-    const next = await createRevenueCatSubscriptionRepository(api, 'k').identify(
-      'me',
-    );
-    expect(api.syncPurchases).toHaveBeenCalled();
-    expect(next.active).toBe(true);
+    await signIn(api, pendingMove());
+    expect(api.syncPurchasesForResult).toHaveBeenCalled();
+  });
+
+  it('calls a failed move unknown, and tries again next time', async () => {
+    const pending = pendingMove();
+    const api = anonymousWithPlus();
+    api.syncPurchasesForResult.mockRejectedValueOnce(new Error('offline'));
+    await expect(signIn(api, pending)).rejects.toThrow('offline');
+
+    const later = fakeApi({
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(false) }),
+    });
+    expect((await signIn(later, pending)).active).toBe(true);
+    expect(later.syncPurchasesForResult).toHaveBeenCalled();
+  });
+
+  it("keeps the account's own Plus when the move fails", async () => {
+    const api = anonymousWithPlus(true);
+    api.syncPurchasesForResult.mockRejectedValueOnce(new Error('offline'));
+    const pending = pendingMove();
+    expect((await signIn(api, pending)).active).toBe(true);
+    expect(pending.clear).not.toHaveBeenCalled();
   });
 
   it('leaves the receipt alone when the phone had no Plus', async () => {
@@ -415,7 +454,7 @@ describe('signing in after buying on the phone', () => {
       isAnonymous: jest.fn().mockResolvedValue(true),
       logIn: jest.fn().mockResolvedValue({ customerInfo: info(false) }),
     });
-    await createRevenueCatSubscriptionRepository(api, 'k').identify('me');
-    expect(api.syncPurchases).not.toHaveBeenCalled();
+    await signIn(api, pendingMove('someone-else'));
+    expect(api.syncPurchasesForResult).not.toHaveBeenCalled();
   });
 });
