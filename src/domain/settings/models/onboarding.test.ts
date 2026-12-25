@@ -52,3 +52,14 @@ describe('loadOnboarding', () => {
     });
   });
 });
+
+describe('an opt-out from before the estimate offer', () => {
+  it('keeps the offer hidden, unless the person has since said', () => {
+    expect(loadOnboarding({}, true, true).estimateOfferHidden).toBe(true);
+    expect(
+      loadOnboarding({ estimateOfferHidden: false }, true, true)
+        .estimateOfferHidden,
+    ).toBe(false);
+    expect(loadOnboarding({}, true).estimateOfferHidden).toBe(false);
+  });
+});

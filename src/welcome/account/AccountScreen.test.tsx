@@ -16,9 +16,11 @@ import { ToastProvider } from '@shared/state/ToastContext';
 import RootNavigator from '../../navigation/RootNavigator';
 import { Onboarding } from '../../domain/settings/models/onboarding';
 
-jest.mock('@/domain/subscription/SubscriptionContext', () =>
-  jest.requireActual('@/domain/subscription/subscription.mock')
-    .subscriptionContextMock,
+jest.mock(
+  '../../domain/subscription/SubscriptionContext',
+  () =>
+    jest.requireActual('../../domain/subscription/subscription.mock')
+      .subscriptionContextMock,
 );
 jest.mock('../../domain/settings/reminders', () => ({
   SyncResult: { Ok: 'ok', Denied: 'denied' },

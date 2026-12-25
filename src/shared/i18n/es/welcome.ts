@@ -4,12 +4,14 @@ import type { Messages } from '../messages';
 export const welcome: Messages<typeof en> = {
   account: {
     onlineFoodSearch: 'Busca productos envasados y más por nombre',
-    targetThatLearns: 'Un objetivo de calorías que aprende de tu registro',
+    targetThatLearns: 'Una meta de calorías que aprende de tu registro',
     ternariesWithFriends: 'Vuela un ave compartida con amigos',
     ternPlusIsOn: 'Tern Plus está activo',
     getMoreFromTern: 'Aprovecha más Tern',
-    makeAnAccountToSync: 'Crea una cuenta para sincronizar y volar con amigos, o sigue en este teléfono.',
-    trackingIsFree: 'Registrar es gratis y se queda en este teléfono. Tern Plus agrega:',
+    makeAnAccountToSync:
+      'Crea una cuenta para sincronizar y volar con amigos, o sigue en este teléfono.',
+    trackingIsFree:
+      'Registrar es gratis y se queda en este teléfono. Tern Plus agrega:',
     seeTernPlus: 'Ver Tern Plus',
     theSameTernOn: 'El mismo Tern en más de un teléfono',
     createAnAccount: 'Crear una cuenta',

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { syncTrialReminder } from './domain/settings/reminders';
-import { useSubscription } from './domain/subscription/SubscriptionContext';
+import { syncTrialReminder } from '@/domain/settings/reminders';
+import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 
 /** Keeps the trial-ending reminder matched to what the store says. */
 export function TrialReminderSync() {

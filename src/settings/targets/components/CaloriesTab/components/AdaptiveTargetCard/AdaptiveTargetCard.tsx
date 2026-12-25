@@ -33,26 +33,27 @@ export function AdaptiveTargetCard() {
   const { formatWeight } = useUnits();
   const [info, setInfo] = useState(false);
   const e = adaptive.estimate;
+  let toggleSub: string = t('settings.adaptiveTargetCard.needsWeightTracked');
+  if (!adaptive.unlocked)
+    toggleSub = t('settings.adaptiveTargetCard.comesWithTernPlus');
+  else if (adaptive.available)
+    toggleSub = t('settings.adaptiveTargetCard.learnsHowMuchEnergy');
 
   return (
     <>
       <GroupLabel>{t('settings.adaptiveTargetCard.adaptiveTarget')}</GroupLabel>
       <Group>
-        {!adaptive.unlocked ? (
+        {!adaptive.unlocked && !settings.adaptTarget ? (
           <Row
             title={t('settings.adaptiveTargetCard.adaptMyTarget')}
             sub={t('settings.adaptiveTargetCard.comesWithTernPlus')}
             chevron
-            onPress={() => navigation.navigate('Plus')}
+            onPress={() => navigation.navigate('Plus', { showTarget: true })}
           />
         ) : (
           <ToggleRow
             title={t('settings.adaptiveTargetCard.adaptMyTarget')}
-            sub={
-              adaptive.available
-                ? t('settings.adaptiveTargetCard.learnsHowMuchEnergy')
-                : t('settings.adaptiveTargetCard.needsWeightTracked')
-            }
+            sub={toggleSub}
             on={adaptive.available && settings.adaptTarget}
             onToggle={(v) =>
               adaptive.available &&

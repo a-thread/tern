@@ -30,8 +30,9 @@ export function TernaryCard() {
     // Plus bought on the phone only needs the account friends can fly with. Signed in with
     // Plus but on the phone's log (consent, sync trouble) there is nothing to offer.
     const needsAccount = plus.active && auth !== null && !auth.session;
-    if (settings.hideTernary || settings.onboarding.ternaryPreviewHidden)
-      return null;
+    // Hiding the offer of Plus doesn't hide the way in once they have it.
+    const dismissed = settings.onboarding.ternaryPreviewHidden && !needsAccount;
+    if (settings.hideTernary || dismissed) return null;
     if (!plus.locked && !needsAccount) return null;
     const open = () =>
       needsAccount
@@ -43,7 +44,11 @@ export function TernaryCard() {
         <Group>
           <Row
             title={t('journey.ternaryCard.ternariesShareABird')}
-            sub={t('journey.ternaryCard.withTernPlus')}
+            sub={
+              needsAccount
+                ? t('journey.ternaryCard.makeAnAccount')
+                : t('journey.ternaryCard.withTernPlus')
+            }
             icon={
               <IconBadge bg={colors.auroraTint}>
                 <Icon name='feather' size={17} color={colors.aurora} />

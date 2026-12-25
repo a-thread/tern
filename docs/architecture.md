@@ -77,7 +77,7 @@ Ternaries, health data consent, the Plus check and the shared common foods stay 
 Tracking is free. Tern Plus adds online food search (`useFoodLookup`), the adaptive calorie
 target (`useAdaptiveTarget`), ternaries and sync; barcode scanning stays free. Buying needs no
 account, which only sync and ternaries do. A free trial is shown only as the store reports it,
-and [`TrialReminderSync`](../src/TrialReminderSync.tsx) warns before it ends. The store is
+and [`TrialReminderSync`](../src/auth-gate/components/TrialReminderSync/TrialReminderSync.tsx) warns before it ends. The store is
 the source of truth: [`SubscriptionContext`](../src/domain/subscription/SubscriptionContext.tsx)
 reads the `plus` entitlement from RevenueCat. The server is asked too, so Plus granted by hand
 in `tern.entitlements` counts. Without a RevenueCat key, buying is free in development (see

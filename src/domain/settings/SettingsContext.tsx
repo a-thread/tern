@@ -126,7 +126,13 @@ export function SettingsProvider({
           // A setting added later inside health data takes its default.
           healthData: { ...defaults.healthData, ...saved?.healthData },
           // Decided here, before anything saves: nothing saved and nothing logged is a new install.
-          onboarding: loadOnboarding(saved?.onboarding, inUse),
+          onboarding: loadOnboarding(
+            saved?.onboarding,
+            inUse,
+            // Only answering a suggestion sets the week, so they've had it on.
+            saved?.adaptTarget === false &&
+              typeof saved.lastSuggestionWeek === 'string',
+          ),
           trackWeight: flag(saved?.trackWeight, defaults.trackWeight),
           trackFood: flag(saved?.trackFood, defaults.trackFood),
           trackCalories: flag(saved?.trackCalories, defaults.trackCalories),

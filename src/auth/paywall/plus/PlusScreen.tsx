@@ -5,7 +5,7 @@ import { useAuth } from '@/domain/auth/AuthContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import type { RootStackParamList } from '@/navigation/types';
-import PaywallScreen from './PaywallScreen';
+import PaywallScreen from '../PaywallScreen';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Plus'>;
 
@@ -22,7 +22,8 @@ export default function PlusScreen({ navigation, route }: Props) {
     done.current = true;
     if (showTarget) {
       updateSettings({ adaptTarget: true, askAim: true });
-      navigation.replace('Settings', { screen: 'Targets' });
+      // Back to Targets where it was opened from there, rather than a second copy.
+      navigation.popTo('Settings', { screen: 'Targets' });
       return;
     }
     navigation.goBack();

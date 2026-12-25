@@ -27,7 +27,7 @@ import TrailScreen from '../journey/trail/TrailScreen';
 import StreakScreen from '../today/streak/StreakScreen';
 import SettingsStack from '../settings/SettingsStack';
 import TernaryStack from '../journey/ternary/TernaryStack';
-import PlusScreen from '../auth/paywall/PlusScreen';
+import PlusScreen from '../auth/paywall/plus/PlusScreen';
 import WelcomeStack from '../welcome/WelcomeStack';
 import { useSettings } from '../domain/settings/SettingsContext';
 import type { RootStackParamList } from './types';

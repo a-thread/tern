@@ -78,9 +78,12 @@ export class Onboarding {
 export function loadOnboarding(
   saved: unknown,
   inUse: boolean,
+  /** Turned suggestions off before there was an offer to hide. */
+  optedOut = false,
 ): OnboardingState {
   if (!inUse) return Onboarding.NEW;
-  if (!saved || typeof saved !== 'object') return Onboarding.DONE;
+  if (!saved || typeof saved !== 'object')
+    return { ...Onboarding.DONE, estimateOfferHidden: optedOut };
   const s = saved as Partial<Record<keyof OnboardingState, unknown>>;
   const flag = (value: unknown, fallback: boolean) =>
     typeof value === 'boolean' ? value : fallback;
@@ -93,7 +96,7 @@ export function loadOnboarding(
     checklistHidden: flag(s.checklistHidden, true),
     notificationsAsked: flag(s.notificationsAsked, true),
     accountOffered: flag(s.accountOffered, true),
-    estimateOfferHidden: flag(s.estimateOfferHidden, false),
+    estimateOfferHidden: flag(s.estimateOfferHidden, optedOut),
     ternaryPreviewHidden: flag(s.ternaryPreviewHidden, false),
   };
 }

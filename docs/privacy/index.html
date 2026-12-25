@@ -51,7 +51,7 @@
         <a href="/tern/privacy/pt/" hreflang="pt" lang="pt">Português</a>
       </nav>
       <h1>Tern privacy policy</h1>
-      <p class="updated">Last updated: 12/12/2026</p>
+      <p class="updated">Last updated: 12/25/2026</p>
 
       <p>
         Tern is a personal health tracker for steps, food and weight, made by
@@ -134,8 +134,9 @@
         on. None of it is sent to Purlieus.
       </p>
       <p>
-        <strong>With Tern Plus</strong>, an account keeps your log on every
-        phone you sign in to. Before anything is uploaded, Tern asks for your
+        <strong>With Tern Plus</strong>, you can buy it without an account, and
+        your log stays on your phone. An account keeps your log on every phone
+        you sign in to. Before anything is uploaded, Tern asks for your
         explicit consent to keep this health data on its server, and nothing is
         uploaded unless you agree. It is stored with Supabase, a hosted
         database, encrypted in transit and at rest, and protected so that no
@@ -163,9 +164,14 @@
           your log.
         </li>
         <li>
-          <strong>RevenueCat</strong> checks your Tern Plus purchase with the App
-          Store or Google Play. It receives your account ID and purchase
-          status, not your log.
+          <strong>RevenueCat</strong> checks purchases (Tern Plus and tips) with
+          the App Store or Google Play. Tern contacts it when it opens, with or
+          without an account. Without one, RevenueCat knows you only by a random
+          ID it makes on your phone; once you sign in, it receives your account
+          ID, and a purchase made before then moves to your account. It receives
+          your purchases and their status, details such as your phone's system
+          and Tern's version, and, as with any web request, your IP address. It
+          doesn't receive your name, email or log.
         </li>
         <li>
           <strong>Open Food Facts</strong> and <strong>USDA FoodData

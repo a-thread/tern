@@ -14,7 +14,7 @@ import {
   trialLabel,
   yearlySavings,
 } from '@/domain/subscription/models/subscription';
-import { trialGetsReminder } from '@/domain/settings/models/reminderPlan';
+import { trialGetsReminder } from '../../domain/settings/models/reminderPlan';
 import { AuthBanner } from '../components/AuthBanner';
 import { BulletList } from '../components/BulletList/BulletList';
 import { AuthLayout } from '../components/AuthLayout';

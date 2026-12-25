@@ -15,9 +15,9 @@ jest.mock('@/domain/settings/SettingsContext', () => ({
   useSettings: () => ({ settings: {}, updateSettings: mockUpdate }),
 }));
 jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => null }));
-jest.mock('./PaywallScreen', () => () => null);
+jest.mock('../PaywallScreen', () => () => null);
 
-const navigation = { goBack: jest.fn(), replace: jest.fn() };
+const navigation = { goBack: jest.fn(), popTo: jest.fn() };
 const open = (params?: { showTarget?: boolean }) =>
   render(
     <PlusScreen
@@ -49,7 +49,7 @@ describe('PlusScreen', () => {
       adaptTarget: true,
       askAim: true,
     });
-    expect(navigation.replace).toHaveBeenCalledWith('Settings', {
+    expect(navigation.popTo).toHaveBeenCalledWith('Settings', {
       screen: 'Targets',
     });
     expect(navigation.goBack).not.toHaveBeenCalled();
