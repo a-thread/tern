@@ -58,19 +58,21 @@ export function TernaryCard() {
             onPress={open}
           />
         </Group>
-        <View style={s.hide}>
-          <LinkButton
-            label={t('journey.ternaryCard.hide')}
-            onPress={() =>
-              updateSettings({
-                onboarding: {
-                  ...settings.onboarding,
-                  ternaryPreviewHidden: true,
-                },
-              })
-            }
-          />
-        </View>
+        {needsAccount ? null : (
+          <View style={s.hide}>
+            <LinkButton
+              label={t('journey.ternaryCard.hide')}
+              onPress={() =>
+                updateSettings({
+                  onboarding: {
+                    ...settings.onboarding,
+                    ternaryPreviewHidden: true,
+                  },
+                })
+              }
+            />
+          </View>
+        )}
       </>
     );
   }

@@ -11,9 +11,11 @@ import { sampleTernary } from '@/domain/ternary/ternary.mock';
 import { mockPlus } from '@/domain/subscription/subscription.mock';
 import { TernaryCard } from './TernaryCard';
 
-jest.mock('@/domain/subscription/SubscriptionContext', () =>
-  jest.requireActual('@/domain/subscription/subscription.mock')
-    .subscriptionContextMock,
+jest.mock(
+  '@/domain/subscription/SubscriptionContext',
+  () =>
+    jest.requireActual('@/domain/subscription/subscription.mock')
+      .subscriptionContextMock,
 );
 const mockNavigate = jest.fn();
 let mockSession: object | null = null;
@@ -70,12 +72,31 @@ describe('TernaryCard without an account with Plus', () => {
         </WaypointsProvider>
       </SettingsProvider>,
     );
-    fireEvent.press(
-      await screen.findByText('A few friends, one shared bird'),
-    );
+    fireEvent.press(await screen.findByText('A few friends, one shared bird'));
     expect(mockNavigate).toHaveBeenCalledWith('Plus');
     fireEvent.press(screen.getByText('Hide'));
     expect(screen.queryByText('A few friends, one shared bird')).toBeNull();
+  });
+
+  it('asks someone with Plus to make an account, with nothing to hide', async () => {
+    mockPlus.active = true;
+    const backend = createMemoryBackend();
+    await backend.settings.save(initialSettings);
+    render(
+      <SettingsProvider repo={backend.settings}>
+        <WaypointsProvider repo={backend.waypoints}>
+          <TernaryProvider>
+            <TernaryCard />
+          </TernaryProvider>
+        </WaypointsProvider>
+      </SettingsProvider>,
+    );
+    expect(
+      await screen.findByText(
+        'You have Plus. Make an account to fly with friends.',
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText('Hide')).toBeNull();
   });
 
   it('offers nothing to a subscriber whose account is running on the phone', async () => {
@@ -97,4 +118,3 @@ describe('TernaryCard without an account with Plus', () => {
     mockSession = null;
   });
 });
-
