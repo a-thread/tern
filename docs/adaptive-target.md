@@ -90,4 +90,4 @@ Days marked unwell are left out so a bout of illness doesn't move the target:
 
 The "Energy estimate" card (`EnergyTrendCard`) draws the estimate as it stood at the end of
 each of the last 8 weeks, next to that week's average logged intake (`weeklyEnergy`). It's
-shown only while the adaptive target is on.
+shown only while the adaptive target is on, which needs Tern Plus.

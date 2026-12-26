@@ -346,6 +346,11 @@ export const food = {
     foods_one: '{{count}} food',
     foods_other: '{{count}} foods',
   },
+  onlineSearchNote: {
+    scanOrAdd:
+      'Not here? Try scanning its barcode. Tern Plus also searches packaged foods online.',
+    seeTernPlus: 'See Tern Plus',
+  },
   useFoodLookup: {
     packagedFoods: 'packaged foods',
   },

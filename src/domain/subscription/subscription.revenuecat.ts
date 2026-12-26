@@ -8,8 +8,11 @@ import {
   type SubscriptionStatus,
   Tier,
   TipResult,
+  type Trial,
+  TrialUnit,
 } from './models/subscription';
 import type { SubscriptionRepository } from './subscription.repository';
+import { type PendingMove, storedPendingMove } from './pendingMove';
 
 /** What `react-native-purchases` rejects with; `code` is one of its `PURCHASES_ERROR_CODE`s. */
 type PurchasesError = { userCancelled?: boolean; code?: string };
@@ -20,13 +23,29 @@ type Entitlement = {
   isActive: boolean;
   willRenew: boolean;
   expirationDate: string | null;
+  periodType?: string;
 };
 type CustomerInfo = { entitlements: { active: Record<string, Entitlement> } };
 type StorePackage = {
   identifier: string;
   packageType: string;
-  product: { priceString: string; price: number; currencyCode: string };
+  product: {
+    identifier?: string;
+    priceString: string;
+    price: number;
+    currencyCode: string;
+    /** On Android the store only sends it to people who can have it; iOS needs asking. */
+    introPrice?: {
+      price: number;
+      periodUnit: string;
+      periodNumberOfUnits: number;
+      cycles: number;
+    } | null;
+  };
 };
+
+/** `INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE`. */
+const INTRO_ELIGIBLE = 2;
 
 /** Small on purpose so the adapter tests without the native module. */
 export interface PurchasesApi {
@@ -43,9 +62,14 @@ export interface PurchasesApi {
   }>;
   purchasePackage(pkg: StorePackage): Promise<{ customerInfo: CustomerInfo }>;
   restorePurchases(): Promise<CustomerInfo>;
+  /** Sends the store's receipt again, without restoring's sign-in prompt. Waits, unlike `syncPurchases`. */
+  syncPurchasesForResult(): Promise<{ customerInfo: CustomerInfo }>;
   logIn(appUserID: string): Promise<{ customerInfo: CustomerInfo }>;
   logOut(): Promise<CustomerInfo>;
   isAnonymous(): Promise<boolean>;
+  checkTrialOrIntroductoryPriceEligibility?(
+    productIdentifiers: string[],
+  ): Promise<Record<string, { status: number }>>;
   addCustomerInfoUpdateListener(listener: (info: CustomerInfo) => void): void;
   removeCustomerInfoUpdateListener(
     listener: (info: CustomerInfo) => void,
@@ -70,11 +94,34 @@ export function statusFrom(info: CustomerInfo): SubscriptionStatus {
     renews: plus.willRenew,
     expiresAt: plus.expirationDate,
     supporter: Boolean(supporter?.isActive),
+    ...(plus.periodType === 'TRIAL' && plus.expirationDate
+      ? { trialEndsAt: plus.expirationDate }
+      : {}),
   };
 }
 
+const TRIAL_UNITS: Record<string, TrialUnit> = {
+  DAY: TrialUnit.Day,
+  WEEK: TrialUnit.Week,
+  MONTH: TrialUnit.Month,
+  YEAR: TrialUnit.Year,
+};
+
+/** A free intro period only: a discounted first period isn't a trial. */
+function trialOf(product: StorePackage['product']): Trial | undefined {
+  const intro = product.introPrice;
+  if (!intro || intro.price !== 0) return undefined;
+  const unit = TRIAL_UNITS[intro.periodUnit];
+  const count = intro.periodNumberOfUnits * intro.cycles;
+  return unit && count > 0 ? { count, unit } : undefined;
+}
+
 /** Supporter is a custom yearly package; founding pricing is Plus-only. */
-const optionFrom = (pkg: StorePackage, founding: boolean): PlanOption => {
+const optionFrom = (
+  pkg: StorePackage,
+  founding: boolean,
+  trial: Trial | undefined,
+): PlanOption => {
   const supporter = pkg.identifier === SubscriptionConfig.SUPPORTER_PACKAGE;
   const plan = supporter ? Plan.Annual : (PLANS[pkg.packageType] ?? Plan.Other);
   return {
@@ -85,6 +132,7 @@ const optionFrom = (pkg: StorePackage, founding: boolean): PlanOption => {
     price: pkg.product.priceString,
     amount: pkg.product.price,
     currency: pkg.product.currencyCode,
+    ...(trial ? { trial } : {}),
   };
 };
 
@@ -92,6 +140,7 @@ const optionFrom = (pkg: StorePackage, founding: boolean): PlanOption => {
 export function createRevenueCatSubscriptionRepository(
   api: PurchasesApi,
   apiKey: string,
+  pending: PendingMove = storedPendingMove,
 ): SubscriptionRepository {
   api.configure({ apiKey });
 
@@ -106,6 +155,28 @@ export function createRevenueCatSubscriptionRepository(
     };
   };
   const packages = async () => (await offering()).packages;
+  /** Each package's free trial, only where this person would actually get it. */
+  const trials = async (offered: StorePackage[]) => {
+    const found = offered.map((p) => trialOf(p.product));
+    if (Platform.OS !== 'ios' || !found.some(Boolean)) return found;
+    const eligibility = await api
+      .checkTrialOrIntroductoryPriceEligibility?.(
+        offered.map((p) => p.product.identifier ?? ''),
+      )
+      .catch((e) => {
+        console.warn('Could not check trial eligibility', e);
+        return undefined;
+      });
+    // Unsure means no promise of a free trial.
+    return found.map((trial, i) =>
+      eligibility?.[offered[i].product.identifier ?? '']?.status ===
+      INTRO_ELIGIBLE
+        ? trial
+        : undefined,
+    );
+  };
+  const phoneHasPlus = async () =>
+    (await api.isAnonymous()) && statusFrom(await api.getCustomerInfo()).active;
   const tipPackages = async () =>
     (await api.getOfferings()).all?.[SubscriptionConfig.TIPS_OFFERING]
       ?.availablePackages ?? [];
@@ -114,7 +185,8 @@ export function createRevenueCatSubscriptionRepository(
     status: async () => statusFrom(await api.getCustomerInfo()),
     async plans() {
       const { packages: offered, founding } = await offering();
-      return offered.map((p) => optionFrom(p, founding));
+      const free = await trials(offered);
+      return offered.map((p, i) => optionFrom(p, founding, free[i]));
     },
     async purchase(id) {
       const pkg = (await packages()).find((p) => p.identifier === id);
@@ -154,7 +226,34 @@ export function createRevenueCatSubscriptionRepository(
       }
     },
     async identify(userId) {
-      if (userId) return statusFrom((await api.logIn(userId)).customerInfo);
+      if (userId) {
+        // Bought on the phone before signing in: RevenueCat doesn't always carry that into
+        // an account it already knows.
+        const onPhone = await phoneHasPlus().catch((e) => {
+          // Signing in matters more than moving a purchase.
+          console.warn('Could not check for a purchase on the phone', e);
+          return false;
+        });
+        const note = (e: unknown) =>
+          console.warn('Could not keep track of the purchase to move', e);
+        // Noted first: after logIn the phone no longer looks like it holds a purchase.
+        if (onPhone) await pending.set(userId).catch(note);
+        const carried =
+          onPhone || (await pending.get().catch(() => null)) === userId;
+        const next = statusFrom((await api.logIn(userId)).customerInfo);
+        if (!carried) return next;
+        // Even with Plus of its own, or the phone's subscription is lost when that ends.
+        try {
+          const { customerInfo } = await api.syncPurchasesForResult();
+          await pending.clear().catch(note);
+          return statusFrom(customerInfo);
+        } catch (e) {
+          console.warn('Could not move the purchase to the account', e);
+          // Without Plus of its own, "no Plus" would be a guess about someone who paid.
+          if (next.active) return next;
+          throw e;
+        }
+      }
       // Logging out an anonymous user is an error in RevenueCat; there's nothing to undo.
       if (await api.isAnonymous())
         return statusFrom(await api.getCustomerInfo());

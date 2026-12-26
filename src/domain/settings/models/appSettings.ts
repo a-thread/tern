@@ -88,6 +88,8 @@ export type AppSettings = {
   adaptTarget: boolean;
   /** Which way the adaptive target aims. */
   aim: Aim;
+  /** Turned on without seeing the aim: nothing is suggested until one is picked. */
+  askAim: boolean;
   /** The week (its Monday) a target suggestion was last offered, so it's offered at most weekly. */
   lastSuggestionWeek: string | null;
   /** Null until first checked, then set to what's already passed so it isn't re-celebrated. */
@@ -152,6 +154,7 @@ export const initialSettings: AppSettings = {
   movementGoalMinutes: MovementGoal.DEFAULT,
   adaptTarget: false,
   aim: Aim.Maintain,
+  askAim: false,
   lastSuggestionWeek: null,
   celebratedMilestone: null,
   journeyView: JourneyView.Map,

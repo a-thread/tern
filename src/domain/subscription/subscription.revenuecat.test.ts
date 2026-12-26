@@ -1,18 +1,23 @@
+import { Platform } from 'react-native';
+
 import {
   Plan,
   SubscriptionConfig,
   Tier,
   TipResult,
+  TrialUnit,
 } from './models/subscription';
 import {
   createRevenueCatSubscriptionRepository,
   type PurchasesApi,
+  statusFrom,
 } from './subscription.revenuecat';
 
 type Entitlement = {
   isActive: boolean;
   willRenew: boolean;
   expirationDate: string | null;
+  periodType?: string;
 };
 
 const info = (active: boolean, willRenew = true) => {
@@ -53,6 +58,9 @@ function fakeApi(overrides: Partial<PurchasesApi> = {}) {
     }),
     purchasePackage: jest.fn().mockResolvedValue({ customerInfo: info(true) }),
     restorePurchases: jest.fn().mockResolvedValue(info(false)),
+    syncPurchasesForResult: jest
+      .fn()
+      .mockResolvedValue({ customerInfo: info(true) }),
     logIn: jest.fn().mockResolvedValue({ customerInfo: info(true) }),
     logOut: jest.fn().mockResolvedValue(info(false)),
     isAnonymous: jest.fn().mockResolvedValue(false),
@@ -313,5 +321,140 @@ describe('RevenueCat subscription repository', () => {
     );
     stop();
     expect(api.removeCustomerInfoUpdateListener).toHaveBeenCalledWith(handle);
+  });
+});
+
+describe('free trials', () => {
+  const monthFree = (price = 0) => ({
+    ...pkg('$rc_annual', 'ANNUAL', '$39.99'),
+    product: {
+      ...pkg('$rc_annual', 'ANNUAL', '$39.99').product,
+      identifier: 'plus_yearly',
+      introPrice: {
+        price,
+        periodUnit: 'MONTH',
+        periodNumberOfUnits: 1,
+        cycles: 1,
+      },
+    },
+  });
+  const repoFor = (
+    intro: ReturnType<typeof monthFree>,
+    extra: Partial<PurchasesApi> = {},
+  ) =>
+    createRevenueCatSubscriptionRepository(
+      fakeApi({
+        getOfferings: jest
+          .fn()
+          .mockResolvedValue({ current: { availablePackages: [intro] } }),
+        ...extra,
+      }),
+      'k',
+    );
+  const eligible = (status: number) => ({
+    checkTrialOrIntroductoryPriceEligibility: jest
+      .fn()
+      .mockResolvedValue({ plus_yearly: { status } }),
+  });
+
+  afterEach(() => jest.restoreAllMocks());
+  const onPlatform = (os: string) =>
+    jest.replaceProperty(Platform, 'OS', os as typeof Platform.OS);
+
+  it('is read from the store product on Android', async () => {
+    onPlatform('android');
+    const [plan] = await repoFor(monthFree()).plans();
+    expect(plan.trial).toEqual({ count: 1, unit: TrialUnit.Month });
+  });
+
+  it('is not a discounted first period', async () => {
+    onPlatform('android');
+    const [plan] = await repoFor(monthFree(0.99)).plans();
+    expect(plan.trial).toBeUndefined();
+  });
+
+  it('on iPhone is promised only to someone eligible', async () => {
+    onPlatform('ios');
+    const [yes] = await repoFor(monthFree(), eligible(2)).plans();
+    expect(yes.trial).toBeDefined();
+    const [no] = await repoFor(monthFree(), eligible(1)).plans();
+    expect(no.trial).toBeUndefined();
+    const [unsure] = await repoFor(monthFree()).plans();
+    expect(unsure.trial).toBeUndefined();
+  });
+
+  it('says when a running trial ends', () => {
+    const trial = info(true);
+    trial.entitlements.active[SubscriptionConfig.ENTITLEMENT].periodType =
+      'TRIAL';
+    expect(statusFrom(trial).trialEndsAt).toBe('2027-10-20T00:00:00Z');
+    expect(statusFrom(info(true)).trialEndsAt).toBeUndefined();
+  });
+});
+
+describe('signing in after buying on the phone', () => {
+  const pendingMove = (kept: string | null = null) => {
+    let value = kept;
+    return {
+      get: jest.fn(async () => value),
+      set: jest.fn(async (id: string) => {
+        value = id;
+      }),
+      clear: jest.fn(async () => {
+        value = null;
+      }),
+    };
+  };
+  const anonymousWithPlus = (account = false) =>
+    fakeApi({
+      isAnonymous: jest.fn().mockResolvedValue(true),
+      getCustomerInfo: jest.fn().mockResolvedValue(info(true)),
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(account) }),
+    });
+  const signIn = (api: PurchasesApi, pending: ReturnType<typeof pendingMove>) =>
+    createRevenueCatSubscriptionRepository(api, 'k', pending).identify('me');
+
+  it('moves the purchase to an account that did not have it', async () => {
+    const api = anonymousWithPlus();
+    const pending = pendingMove();
+    expect((await signIn(api, pending)).active).toBe(true);
+    expect(api.syncPurchasesForResult).toHaveBeenCalled();
+    expect(pending.clear).toHaveBeenCalled();
+  });
+
+  it('moves it even to an account with Plus of its own', async () => {
+    const api = anonymousWithPlus(true);
+    await signIn(api, pendingMove());
+    expect(api.syncPurchasesForResult).toHaveBeenCalled();
+  });
+
+  it('calls a failed move unknown, and tries again next time', async () => {
+    const pending = pendingMove();
+    const api = anonymousWithPlus();
+    api.syncPurchasesForResult.mockRejectedValueOnce(new Error('offline'));
+    await expect(signIn(api, pending)).rejects.toThrow('offline');
+
+    const later = fakeApi({
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(false) }),
+    });
+    expect((await signIn(later, pending)).active).toBe(true);
+    expect(later.syncPurchasesForResult).toHaveBeenCalled();
+  });
+
+  it("keeps the account's own Plus when the move fails", async () => {
+    const api = anonymousWithPlus(true);
+    api.syncPurchasesForResult.mockRejectedValueOnce(new Error('offline'));
+    const pending = pendingMove();
+    expect((await signIn(api, pending)).active).toBe(true);
+    expect(pending.clear).not.toHaveBeenCalled();
+  });
+
+  it('leaves the receipt alone when the phone had no Plus', async () => {
+    const api = fakeApi({
+      isAnonymous: jest.fn().mockResolvedValue(true),
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(false) }),
+    });
+    await signIn(api, pendingMove('someone-else'));
+    expect(api.syncPurchasesForResult).not.toHaveBeenCalled();
   });
 });

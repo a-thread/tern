@@ -3,13 +3,17 @@ import type { Messages } from '../messages';
 
 export const welcome: Messages<typeof en> = {
   account: {
-    syncedAndBackedUp:
-      'Sincronizado y respaldado: si pierdes el teléfono, no pierdes nada',
+    onlineFoodSearch: 'Busca productos envasados y más por nombre',
+    targetThatLearns: 'Una meta de calorías que aprende de tu registro',
+    ternariesWithFriends: 'Vuela un ave compartida con amigos',
+    ternPlusIsOn: 'Tern Plus está activo',
+    getMoreFromTern: 'Aprovecha más Tern',
+    makeAnAccountToSync:
+      'Crea una cuenta para sincronizar y volar con amigos, o sigue en este teléfono.',
+    trackingIsFree:
+      'Registrar es gratis y se queda en este teléfono. Tern Plus agrega:',
+    seeTernPlus: 'Ver Tern Plus',
     theSameTernOn: 'El mismo Tern en más de un teléfono',
-    yoursNoAdsAnd: 'Es tuyo: sin anuncios y sin vender tus datos',
-    keepYourDataSafe: 'Protege tus datos',
-    youCanUseTern:
-      'Puedes usar Tern sin una cuenta. Crea una con Tern Plus para respaldar tus datos y usar Tern en otros teléfonos.',
     createAnAccount: 'Crear una cuenta',
     iAlreadyHaveAn: 'Ya tengo una cuenta',
     skip: 'Omitir',
@@ -21,10 +25,6 @@ export const welcome: Messages<typeof en> = {
     showIt: 'Mostrarlo',
     showIntakeBars: 'Mostrar barras de consumo',
     caloriesAgainstASoft: 'Calorías frente a una zona flexible en Comida y Hoy',
-    adaptMyTarget: 'Adaptar mi meta',
-    learnsHowMuchEnergy:
-      'Aprende cuánta energía gastas a partir de tu registro y la tendencia de tu peso',
-    aimingTo: 'Quiero',
   },
   wizardStep: {
     skip: 'Omitir',

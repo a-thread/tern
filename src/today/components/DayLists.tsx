@@ -5,6 +5,7 @@ import { IntakeBars } from '@shared/components/IntakeBars/IntakeBars';
 import { LeftToDoList } from './LeftToDoList';
 import { DoneList } from './DoneList/DoneList';
 import { DayNoteCard } from './DayNoteCard/DayNoteCard';
+import { EstimateReadyCard } from './EstimateReadyCard/EstimateReadyCard';
 import { TargetSuggestionCard } from './TargetSuggestionCard';
 import { GettingStarted } from './GettingStarted/GettingStarted';
 
@@ -20,7 +21,12 @@ export function DayLists({ resting }: { resting: boolean }) {
       <DayNoteCard />
       {/* Empty while neither calories nor macros are tracked. */}
       <IntakeBars />
-      {isToday && !resting ? <TargetSuggestionCard /> : null}
+      {isToday && !resting ? (
+        <>
+          <TargetSuggestionCard />
+          <EstimateReadyCard />
+        </>
+      ) : null}
     </>
   );
 }

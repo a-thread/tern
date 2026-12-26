@@ -150,6 +150,11 @@ export const today = {
     moreMovement: '+ More movement',
     logMovement2: '+ Log movement',
   },
+  estimateReadyCard: {
+    turnOnSuggestions: 'Turn on target suggestions',
+    ternCanNowEstimate: 'Tern can now estimate your energy use',
+    comesWithTernPlus: 'From your own log, with Tern Plus',
+  },
   targetSuggestionCard: {
     yourCalorieTarget: 'Your calorie target',
     yourTargetCouldBe:

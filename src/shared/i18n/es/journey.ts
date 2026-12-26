@@ -24,6 +24,10 @@ export const journey: Messages<typeof en> = {
     sendAPostcardFrom: 'Envía a {{name}} una postal desde {{name2}}',
   },
   ternaryCard: {
+    makeAnAccount: 'Tienes Plus. Crea una cuenta para volar con amigos.',
+    ternariesShareABird: 'Unos amigos, un ave compartida',
+    withTernPlus: 'Viene con Tern Plus',
+    hide: 'Ocultar',
     you: 'tú',
     flyWithFriends: 'Vuela con amigos',
     startOrJoinA: 'Crea una terna o únete a una',
@@ -273,6 +277,9 @@ export const journey: Messages<typeof en> = {
       'Vuela conmigo en Tern: únete a mi terna “{{name}}” aquí: {{joinLinkFor}} (o ingresa el código {{inviteCode}}).',
   },
   needsPlus: {
+    notSyncing:
+      'Tienes Tern Plus, pero este registro se queda en este teléfono, así que todavía no puede unirse a una terna.',
+    makeAccount: 'Crea tu cuenta',
     ternariesComeWithTern: 'Las ternas vienen con Tern Plus',
     friendsFlyTogetherThrough:
       'Los amigos vuelan en grupo a través del servidor de Tern, así que todas las personas de una terna tienen una cuenta con Tern Plus. Tu invitación queda guardada y, cuando tengas tu cuenta, volverás directo aquí para unirte.',

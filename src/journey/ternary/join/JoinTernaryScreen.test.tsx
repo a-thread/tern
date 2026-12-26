@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { createMemoryBackend } from '@/BackendContext';
 import { SettingsProvider } from '@/domain/settings/SettingsContext';
+import { mockPlus } from '@/domain/subscription/subscription.mock';
 import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
 import { TernaryProvider } from '@/domain/ternary/TernaryContext';
 import {
@@ -19,6 +20,10 @@ import {
 import { takeRememberedJoin } from '@/navigation/pendingJoin';
 import JoinTernaryScreen from './JoinTernaryScreen';
 
+jest.mock('@/domain/subscription/SubscriptionContext', () =>
+  jest.requireActual('@/domain/subscription/subscription.mock')
+    .subscriptionContextMock,
+);
 const mockAuth = { session: null as object | null, openSignIn: jest.fn() };
 jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => mockAuth }));
 const mockGoBack = jest.fn();
@@ -60,6 +65,10 @@ function open(repo?: TernaryRepository) {
   );
 }
 
+beforeEach(() => {
+  mockPlus.active = false;
+});
+
 describe('joining without Tern Plus', () => {
   beforeEach(async () => {
     mockAuth.openSignIn.mockClear();
@@ -77,6 +86,14 @@ describe('joining without Tern Plus', () => {
     fireEvent.press(screen.getByText('Get Tern Plus'));
     expect(mockAuth.openSignIn).toHaveBeenCalledWith({ toSignUp: true });
     expect(await takeRememberedJoin()).toBe('KTW4QP');
+  });
+
+  it('asks only for an account from someone who bought on this phone', () => {
+    mockPlus.active = true;
+    mockAuth.session = null;
+    open();
+    fireEvent.press(screen.getByText('Make your account'));
+    expect(mockAuth.openSignIn).toHaveBeenCalledWith({ toSignUp: true });
   });
 
   it('renews for an account whose Plus has ended', () => {

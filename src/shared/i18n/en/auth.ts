@@ -79,6 +79,15 @@ export const auth = {
     createAnAccount: 'Create an account',
   },
   paywall: {
+    iAlreadyHaveAn: 'I already have an account',
+    alreadySubscribed: 'Already subscribed? Sign in, or restore your purchase.',
+    onlineFoodSearch: 'Search packaged foods and USDA by name',
+    calorieTargetThatLearns: 'A calorie target that learns from your own log',
+    ternariesWithFriends: 'Ternaries: fly one shared bird with friends',
+    trackingStaysFree: 'Tracking in Tern is free. Tern Plus adds more.',
+    startFreeTrial: 'Start free trial',
+    reminderBeforeTrialEnds:
+      'If notifications are on, Tern reminds you 3 days before the free trial ends.',
     everythingInPlusWith:
       "Everything in Plus, with a thank-you: a color of your choosing for your tern's trail on Journey.",
     yourLogOnEvery:
@@ -89,8 +98,6 @@ export const auth = {
     noTernPlusPurchase:
       'No Tern Plus purchase was found on this {{store}} account.',
     ternPlus: 'Tern Plus',
-    everythingInTernStays:
-      'Everything in Tern stays free. Plus adds an account that keeps your data safe.',
     ternPlusCantBe:
       "Tern Plus can't be bought right now. Please try again later.",
     continue: 'Continue',

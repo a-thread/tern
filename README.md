@@ -30,7 +30,7 @@ Track all the things that help you meet your goals:
     - foods get a NOVA processing level as information, never a judgment
     - decide whether to display NOVA processing numbers, colors or neither
     - hide calories so that numbers don't keep you from showing up
-  - search everyday foods (USDA) and packaged products (Open Food Facts)
+  - search everyday foods on the phone; with Tern Plus, also USDA and packaged products (Open Food Facts) by name
   - scan a barcode, save meals, or re-log yesterday's dinner in a tap
   - opt into check-ins after meals to see how each one leaves you feeling
 - **Weight** (optional)

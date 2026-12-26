@@ -22,6 +22,10 @@ export const journey = {
     sendAPostcardFrom: 'Send {{name}} a postcard from {{name2}}',
   },
   ternaryCard: {
+    makeAnAccount: 'You have Plus. Make an account to fly with friends.',
+    ternariesShareABird: 'A few friends, one shared bird',
+    withTernPlus: 'Comes with Tern Plus',
+    hide: 'Hide',
     you: 'you',
     flyWithFriends: 'Fly with friends',
     startOrJoinA: 'Start or join a ternary',
@@ -268,6 +272,9 @@ export const journey = {
       'Fly with me in Tern: join my ternary “{{name}}” here: {{joinLinkFor}} (or enter the code {{inviteCode}}).',
   },
   needsPlus: {
+    notSyncing:
+      'You have Tern Plus, but this log is staying on this phone, so it can’t join a ternary yet.',
+    makeAccount: 'Make your account',
     ternariesComeWithTern: 'Ternaries come with Tern Plus',
     friendsFlyTogetherThrough:
       'Friends fly together through Tern’s server, so everyone in a ternary has an account with Tern Plus. Your invite is kept, and you’ll come straight back here to join once you’re in.',

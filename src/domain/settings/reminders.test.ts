@@ -7,7 +7,11 @@ import {
   Reminders,
   type ReminderConfig,
 } from './models/reminderPlan';
-import { syncReminders, syncStreakAlerts } from './reminders';
+import {
+  syncReminders,
+  syncStreakAlerts,
+  syncTrialReminder,
+} from './reminders';
 
 jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
@@ -282,3 +286,42 @@ describe('overlapping syncs', () => {
     expect(set.size).toBe(0);
   });
 });
+
+describe('syncTrialReminder', () => {
+  const allowed = Notifications.getPermissionsAsync as jest.Mock;
+  const ask = Notifications.requestPermissionsAsync as jest.Mock;
+  const cancel = Notifications.cancelScheduledNotificationAsync as jest.Mock;
+
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(new Date(2026, 9, 10, 10, 0));
+    jest.clearAllMocks();
+    // An earlier describe resets it, dropping the promise it returns.
+    cancel.mockResolvedValue(undefined);
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('schedules one reminder before the trial ends', async () => {
+    await syncTrialReminder(new Date(2026, 10, 10, 10, 0).toISOString());
+    expect(ids()).toEqual(['tern-trial']);
+  });
+
+  it('never asks for permission', async () => {
+    allowed.mockResolvedValueOnce({ granted: false });
+    await syncTrialReminder(new Date(2026, 10, 10, 10, 0).toISOString());
+    expect(ask).not.toHaveBeenCalled();
+    expect(schedule).not.toHaveBeenCalled();
+  });
+
+  it('only clears it without a trial', async () => {
+    await syncTrialReminder(null);
+    expect(cancel).toHaveBeenCalledWith('tern-trial');
+    expect(schedule).not.toHaveBeenCalled();
+  });
+
+  it('leaves a due reminder for the phone to deliver', async () => {
+    await syncTrialReminder(new Date(2026, 9, 11, 10, 0).toISOString());
+    expect(cancel).not.toHaveBeenCalled();
+    expect(schedule).not.toHaveBeenCalled();
+  });
+});
+

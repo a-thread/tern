@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
+import { RemountMemory } from '@shared/state/remountMemory';
 import { isBackendConfigured } from '@shared/backend/supabase';
 import {
   BackendProvider,
@@ -18,6 +19,7 @@ import { isPlusLapsed } from './domain/subscription/models/subscription';
 import AuthFlow from './auth/AuthFlow';
 import PaywallScreen from './auth/paywall/PaywallScreen';
 import ResetPasswordScreen from './auth/reset-password/ResetPasswordScreen';
+import { TrialReminderSync } from './auth-gate/components/TrialReminderSync/TrialReminderSync';
 import { rememberNavigation } from './navigation/navigationMemory';
 import { ConsentGate } from './auth-gate/components/ConsentGate/ConsentGate';
 import { PhoneBackend } from './auth-gate/components/PhoneBackend/PhoneBackend';
@@ -60,6 +62,7 @@ function Plus({
       userId={userId}
       serverGrant={userId ? serverGrant : undefined}
     >
+      <TrialReminderSync />
       {children}
     </SubscriptionProvider>
   );
@@ -77,6 +80,10 @@ function RequireSession({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (userId) rememberNavigation(undefined);
   }, [userId]);
+  // Before the store is asked: a session still loading would look like signing out.
+  if (auth.loading) return <LoadingScreen />;
+  // During render, so it's settled before the screens below read it.
+  RemountMemory.ownedBy(userId ?? null);
   return (
     <Plus userId={userId ?? null}>
       <ChooseBackend>{children}</ChooseBackend>
@@ -98,8 +105,6 @@ function ChooseBackend({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (userId && plus.active && signingIn) closeSignIn();
   }, [userId, plus.active, signingIn, closeSignIn]);
-
-  if (auth.loading) return <LoadingScreen />;
 
   if (!userId || !remote) {
     return (

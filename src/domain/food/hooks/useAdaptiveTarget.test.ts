@@ -2,9 +2,14 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import { addDays, weekStartKey } from '@shared/utils/date';
 import { Meal } from '../models/foodEntry';
+import { mockPlus } from '../../subscription/subscription.mock';
 import { useAdaptiveTarget } from './useAdaptiveTarget';
 import { Aim } from '../../settings/models/aim';
 
+jest.mock('../../subscription/SubscriptionContext', () =>
+  jest.requireActual('../../subscription/subscription.mock')
+    .subscriptionContextMock,
+);
 const TODAY = '2026-10-29';
 
 const mockUpdate = jest.fn();
@@ -51,11 +56,13 @@ jest.mock('../../weight/WeightContext', () => ({
 }));
 
 beforeEach(() => {
+  mockPlus.active = true;
   mockUnwell = new Set<string>();
   mockUpdate.mockReset();
   mockSettings = {
     trackFood: true,
     trackCalories: true,
+    showCalories: true,
     trackWeight: true,
     adaptTarget: true,
     aim: Aim.LoseSlowly,
@@ -139,7 +146,10 @@ describe('useAdaptiveTarget', () => {
     const { result } = await settle();
     await waitFor(() => expect(result.current.offer).toBe(true));
     act(() => result.current.turnOff());
-    expect(mockUpdate).toHaveBeenCalledWith({ adaptTarget: false });
+    expect(mockUpdate).toHaveBeenCalledWith({
+      adaptTarget: false,
+      onboarding: { estimateOfferHidden: true },
+    });
   });
 
   it('does nothing while off, and is unavailable without weight tracking', async () => {
@@ -152,5 +162,50 @@ describe('useAdaptiveTarget', () => {
     const noWeight = renderHook(() => useAdaptiveTarget());
     expect(noWeight.result.current.available).toBe(false);
     expect(noWeight.result.current.offer).toBe(false);
+  });
+});
+
+describe('useAdaptiveTarget without Tern Plus', () => {
+  beforeEach(() => {
+    mockPlus.active = false;
+  });
+
+  it('offers no target, but says the log could power one', async () => {
+    const { result } = await settle();
+    expect(result.current.locked).toBe(true);
+    expect(result.current.offer).toBe(false);
+    expect(result.current.worthOffering).toBe(true);
+  });
+
+  it('stays quiet for someone unwell', async () => {
+    mockUnwell = new Set([TODAY]);
+    const { result } = await settle();
+    expect(result.current.worthOffering).toBe(false);
+  });
+
+  it('stays quiet for someone already eating little', async () => {
+    const usual = { ...mockFood };
+    for (const day of Object.keys(mockFood)) {
+      mockFood[day] = usual[day].map((f) => ({ ...f, calories: 400 }));
+    }
+    const { result } = await settle();
+    expect(result.current.estimate?.status).toBe('ready');
+    expect(result.current.worthOffering).toBe(false);
+    Object.assign(mockFood, usual);
+  });
+
+  it('stays quiet for someone who hides calories', async () => {
+    mockSettings.showCalories = false;
+    const { result } = await settle();
+    expect(result.current.worthOffering).toBe(false);
+  });
+});
+
+describe('useAdaptiveTarget with Plus and the target off', () => {
+  it('says the log could power it', async () => {
+    mockSettings.adaptTarget = false;
+    const { result } = await settle();
+    expect(result.current.offer).toBe(false);
+    expect(result.current.worthOffering).toBe(true);
   });
 });
