@@ -61,7 +61,7 @@ export default function PaywallScreen({
 }) {
   const s = useStyles();
   const { ready, plans, refreshPlans, purchase, restore } = useSubscription();
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const { busy, error, run } = useSubmit(
     t('auth.paywall.couldntReachPleaseTry', { store: STORE }),
@@ -71,17 +71,16 @@ export default function PaywallScreen({
     refreshPlans();
   }, [refreshPlans]);
 
-  // The first plan (yearly when there is one) starts out chosen.
-  useEffect(() => {
-    if (!chosen && plans.length) setChosen(plans[0].id);
-  }, [chosen, plans]);
+  // The first plan (yearly when there is one) starts out chosen. Worked out while rendering,
+  // so the plans are never drawn with none chosen.
+  const chosen = plans.find((p) => p.id === picked) ?? plans[0];
 
   const buy = async () => {
     if (!chosen) return;
     setInfo(null);
     // Backing out of the store's sheet just leaves the paywall where it was.
     await run(async () => {
-      await purchase(chosen);
+      await purchase(chosen.id);
     });
   };
 
@@ -97,7 +96,7 @@ export default function PaywallScreen({
   };
 
   const unavailable = ready && !plans.length;
-  const trial = plans.find((p) => p.id === chosen)?.trial;
+  const trial = chosen?.trial;
   const reminded = trial && trialGetsReminder(trial);
   const adds = WHAT_PLUS_ADDS.filter(
     (text) => calorieTarget || text !== CALORIE_TARGET,
@@ -138,10 +137,10 @@ export default function PaywallScreen({
         <PlanChoice
           key={option.id}
           option={option}
-          chosen={option.id === chosen}
+          chosen={option.id === chosen?.id}
           note={noteFor(option)}
           description={describe(option)}
-          onChoose={() => setChosen(option.id)}
+          onChoose={() => setPicked(option.id)}
         />
       ))}
 

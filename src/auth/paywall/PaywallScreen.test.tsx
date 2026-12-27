@@ -8,6 +8,7 @@ import {
 } from '@/domain/subscription/models/subscription';
 import { createMemorySubscriptionRepository } from '@/domain/subscription/subscription.repository';
 import { SubscriptionProvider } from '@/domain/subscription/SubscriptionContext';
+import * as planChoice from './components/PlanChoice/PlanChoice';
 import PaywallScreen from './PaywallScreen';
 
 const REMINDER = /Tern reminds you 3 days before the free trial ends/;
@@ -33,6 +34,16 @@ async function paywall(trial?: Trial) {
 }
 
 describe('PaywallScreen free trial', () => {
+  // The button and reminder follow the chosen plan, so plans with none chosen read "Continue".
+  it('never draws the plans before one is chosen', async () => {
+    const drawn = jest.spyOn(planChoice, 'PlanChoice');
+    await paywall({ count: 1, unit: TrialUnit.Month });
+    expect(drawn.mock.calls.map(([props]) => props.chosen)).not.toContain(
+      false,
+    );
+    drawn.mockRestore();
+  });
+
   it('says what is free, what follows and that a reminder comes', async () => {
     await paywall({ count: 1, unit: TrialUnit.Month });
     expect(screen.getByText('1 month free, then $39.99 a year')).toBeTruthy();
