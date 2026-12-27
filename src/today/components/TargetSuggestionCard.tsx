@@ -9,6 +9,7 @@ import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
+import { TargetPrompt } from '@/domain/food/models/targetPrompt';
 
 /** Only when worth making and unanswered this week. */
 export function TargetSuggestionCard() {
@@ -17,7 +18,7 @@ export function TargetSuggestionCard() {
   const adaptive = useAdaptiveTarget();
   const e = adaptive.estimate;
   if (
-    !adaptive.showSuggestion ||
+    adaptive.prompt !== TargetPrompt.Suggestion ||
     adaptive.suggestion === null ||
     e?.status !== 'ready'
   )

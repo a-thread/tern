@@ -18,6 +18,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
+import { TargetAccess, TargetPrompt } from '@/domain/food/models/targetPrompt';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
 import { t } from '@shared/i18n/i18n';
@@ -34,13 +35,16 @@ export function AdaptiveTargetCard() {
   const { formatWeight } = useUnits();
   const [info, setInfo] = useState(false);
   const e = adaptive.estimate;
+  const tracked = adaptive.access !== TargetAccess.NotTracked;
+  const suggested =
+    adaptive.prompt === TargetPrompt.Suggestion ? adaptive.suggestion : null;
 
   return (
     <>
       <GroupLabel>{t('settings.adaptiveTargetCard.adaptiveTarget')}</GroupLabel>
       <Group>
         {/* Only where it would work once bought. */}
-        {adaptive.locked ? (
+        {adaptive.access === TargetAccess.Locked ? (
           <Row
             title={t('settings.adaptiveTargetCard.adaptMyTarget')}
             sub={
@@ -59,13 +63,13 @@ export function AdaptiveTargetCard() {
           <ToggleRow
             title={t('settings.adaptiveTargetCard.adaptMyTarget')}
             sub={
-              adaptive.available
+              tracked
                 ? t('settings.adaptiveTargetCard.learnsHowMuchEnergy')
                 : t('settings.adaptiveTargetCard.needsWeightTracked')
             }
-            on={adaptive.available && settings.adaptTarget}
+            on={tracked && settings.adaptTarget}
             onToggle={(v) =>
-              adaptive.available &&
+              tracked &&
               updateSettings({
                 adaptTarget: v,
                 // Someone who has used the switch needn't be told about it on Today.
@@ -79,7 +83,7 @@ export function AdaptiveTargetCard() {
         )}
       </Group>
 
-      {adaptive.on ? (
+      {adaptive.access === TargetAccess.On ? (
         <>
           <Text style={s.label}>
             {t('settings.adaptiveTargetCard.aimingTo')}
@@ -163,11 +167,11 @@ export function AdaptiveTargetCard() {
                       high: formatNumber(e.high),
                     })}
                   </Text>
-                  {adaptive.showSuggestion && adaptive.suggestion !== null && (
+                  {suggested !== null && (
                     <View style={s.suggest}>
                       <Text style={s.title}>
                         {t('settings.adaptiveTargetCard.suggestedTarget', {
-                          suggestion: formatNumber(adaptive.suggestion),
+                          suggestion: formatNumber(suggested),
                         })}
                       </Text>
                       <View style={s.actions}>
@@ -178,7 +182,7 @@ export function AdaptiveTargetCard() {
                         >
                           <Text style={s.useText}>
                             {t('settings.adaptiveTargetCard.use', {
-                              suggestion: formatNumber(adaptive.suggestion),
+                              suggestion: formatNumber(suggested),
                             })}
                           </Text>
                         </Pressable>
@@ -194,7 +198,7 @@ export function AdaptiveTargetCard() {
                       </View>
                     </View>
                   )}
-                  {!(adaptive.showSuggestion && adaptive.suggestion !== null) &&
+                  {suggested === null &&
                     !adaptive.holding &&
                     !settings.askAim && (
                       <Text style={[s.sub, { marginTop: space.sm }]}>
