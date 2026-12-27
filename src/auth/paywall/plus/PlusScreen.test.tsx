@@ -11,8 +11,9 @@ jest.mock(
       .subscriptionContextMock,
 );
 const mockUpdate = jest.fn();
+let mockSettings = {};
 jest.mock('@/domain/settings/SettingsContext', () => ({
-  useSettings: () => ({ settings: {}, updateSettings: mockUpdate }),
+  useSettings: () => ({ settings: mockSettings, updateSettings: mockUpdate }),
 }));
 jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => null }));
 jest.mock('../PaywallScreen', () => () => null);
@@ -53,5 +54,14 @@ describe('PlusScreen', () => {
       screen: 'Targets',
     });
     expect(navigation.goBack).not.toHaveBeenCalled();
+  });
+
+  it('keeps the aim of a target that was already on', () => {
+    mockPlus.active = true;
+    mockSettings = { adaptTarget: true };
+    open({ showTarget: true });
+    expect(mockUpdate).not.toHaveBeenCalled();
+    expect(navigation.popTo).toHaveBeenCalled();
+    mockSettings = {};
   });
 });

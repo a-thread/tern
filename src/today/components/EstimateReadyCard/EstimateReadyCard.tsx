@@ -10,13 +10,18 @@ import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 
-/** Once the log can estimate energy use and nothing is using it. "Not now" is for good. */
+/**
+ * What stands between the log and target suggestions: turning them on, once the log can
+ * estimate energy use, then picking an aim. "Not now" is for good.
+ */
 export function EstimateReadyCard() {
   const { colors } = useTheme();
   const { settings, updateSettings } = useSettings();
-  const { worthOffering, locked } = useAdaptiveTarget();
+  const { worthOffering, locked, on, holding, turnOff } = useAdaptiveTarget();
   const navigation = useRootNavigation();
-  if (!worthOffering || settings.onboarding.estimateOfferHidden) return null;
+  // Turned on from here or by buying Plus, and Targets left without an answer.
+  const needsAim = on && settings.askAim && settings.showCalories && !holding;
+  if (!worthOffering && !needsAim) return null;
 
   const hide = () =>
     updateSettings({
@@ -28,20 +33,25 @@ export function EstimateReadyCard() {
       navigation.navigate('Plus', { showTarget: true });
       return;
     }
-    updateSettings({ adaptTarget: true, askAim: true });
+    if (!needsAim) updateSettings({ adaptTarget: true, askAim: true });
     navigation.navigate('Settings', { screen: 'Targets' });
   };
+
+  let title: string = t('today.estimateReadyCard.ternCanNowEstimate');
+  let sub: string = locked
+    ? t('today.estimateReadyCard.comesWithTernPlus')
+    : t('today.estimateReadyCard.turnOnSuggestions');
+  if (needsAim) {
+    title = t('settings.adaptiveTargetCard.adaptiveTarget');
+    sub = t('settings.adaptiveTargetCard.pickAnAim');
+  }
 
   return (
     <>
       <Group style={s.card}>
         <Row
-          title={t('today.estimateReadyCard.ternCanNowEstimate')}
-          sub={
-            locked
-              ? t('today.estimateReadyCard.comesWithTernPlus')
-              : t('today.estimateReadyCard.turnOnSuggestions')
-          }
+          title={title}
+          sub={sub}
           icon={
             <IconBadge bg={colors.auroraTint}>
               <Icon name='target' size={17} color={colors.aurora} />
@@ -52,7 +62,10 @@ export function EstimateReadyCard() {
         />
       </Group>
       <View style={s.notNow}>
-        <LinkButton label={t('shared.action.notNow')} onPress={hide} />
+        <LinkButton
+          label={t('shared.action.notNow')}
+          onPress={needsAim ? turnOff : hide}
+        />
       </View>
     </>
   );

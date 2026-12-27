@@ -65,6 +65,7 @@ beforeEach(() => {
     trackFood: true,
     trackCalories: true,
     showCalories: true,
+    onboarding: { estimateOfferHidden: false },
     trackWeight: true,
     adaptTarget: true,
     aim: Aim.LoseSlowly,
@@ -177,6 +178,13 @@ describe('useAdaptiveTarget without Tern Plus', () => {
     expect(result.current.locked).toBe(true);
     expect(result.current.offer).toBe(false);
     expect(result.current.worthOffering).toBe(true);
+  });
+
+  it('stops working it out once the offer is turned down', async () => {
+    mockSettings.onboarding = { estimateOfferHidden: true };
+    const { result } = await settle();
+    expect(result.current.estimate).toBeNull();
+    expect(result.current.worthOffering).toBe(false);
   });
 
   it('stays quiet for someone unwell', async () => {

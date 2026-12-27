@@ -51,12 +51,12 @@ const FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
 export default function PaywallScreen({
   onBack,
   onSignIn,
-  calorieTarget = true,
+  calorieTarget = false,
 }: {
   onBack: () => void;
   /** Given where someone signed out may already have an account. */
   onSignIn?: () => void;
-  /** False for someone who doesn't count calories, so none is pitched to them. */
+  /** Only where settings show they count calories: the sign-up screens can't read them. */
   calorieTarget?: boolean;
 }) {
   const s = useStyles();

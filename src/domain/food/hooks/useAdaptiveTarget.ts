@@ -43,8 +43,9 @@ export function useAdaptiveTarget() {
   const on = available && plus.unlocked && settings.adaptTarget;
   const locked = available && plus.locked;
   const switchedOff = available && plus.unlocked && !settings.adaptTarget;
-  // Today can offer it to someone without Plus, or with Plus and the switch off.
-  const offerable = locked || switchedOff;
+  // Today can offer it, until turned down, to someone without Plus or with the switch off.
+  const offerable =
+    (locked || switchedOff) && !settings.onboarding.estimateOfferHidden;
   // The estimate also runs before then, to know when the log is enough to offer it.
   const compute = on || offerable;
   const [estimate, setEstimate] = useState<BurnEstimate | null>(null);

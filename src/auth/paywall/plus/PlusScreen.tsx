@@ -21,20 +21,26 @@ export default function PlusScreen({ navigation, route }: Props) {
     if (!active || done.current) return;
     done.current = true;
     if (showTarget) {
-      updateSettings({ adaptTarget: true, askAim: true });
+      // A target that was already on keeps the aim picked for it.
+      if (!settings.adaptTarget) {
+        updateSettings({ adaptTarget: true, askAim: true });
+      }
       // Back to Targets where it was opened from there, rather than a second copy.
       navigation.popTo('Settings', { screen: 'Targets' });
       return;
     }
     navigation.goBack();
-  }, [active, showTarget, updateSettings, navigation]);
+  }, [active, showTarget, settings.adaptTarget, updateSettings, navigation]);
 
   return (
     <PaywallScreen
       onBack={() => navigation.goBack()}
       onSignIn={auth && !auth.session ? () => auth.openSignIn() : undefined}
       calorieTarget={
-        settings.trackFood && settings.trackCalories && settings.showCalories
+        settings.trackFood &&
+        settings.trackCalories &&
+        settings.showCalories &&
+        settings.trackWeight
       }
     />
   );
