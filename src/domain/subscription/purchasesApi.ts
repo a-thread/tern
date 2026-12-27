@@ -27,6 +27,8 @@ export interface PurchasesApi {
   }>;
   purchasePackage(pkg: StorePackage): Promise<{ customerInfo: CustomerInfo }>;
   restorePurchases(): Promise<CustomerInfo>;
+  /** Sends the store's receipt again, without restoring's sign-in prompt. Waits, unlike `syncPurchases`. */
+  syncPurchasesForResult(): Promise<{ customerInfo: CustomerInfo }>;
   logIn(appUserID: string): Promise<{ customerInfo: CustomerInfo }>;
   logOut(): Promise<CustomerInfo>;
   isAnonymous(): Promise<boolean>;

@@ -86,6 +86,8 @@ export const auth: Messages<typeof en> = {
     createAnAccount: 'Criar uma conta',
   },
   paywall: {
+    iAlreadyHaveAn: 'Já tenho uma conta',
+    alreadySubscribed: 'Já tem uma assinatura? Entre ou restaure sua compra.',
     everythingInPlusWith:
       'Tudo do Plus, com um agradecimento: uma cor à sua escolha para o rastro da sua andorinha-do-mar na Jornada.',
     yourLogOnEvery:

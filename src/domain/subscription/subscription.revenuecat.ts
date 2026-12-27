@@ -2,6 +2,8 @@ import { Platform } from 'react-native';
 
 import { createRevenueCatTipJarRepository } from '../tip-jar/tipJar.revenuecat';
 import type { TipJarRepository } from '../tip-jar/tipJar.repository';
+import type { PendingMove } from './models/purchaseMove';
+import { storedPendingMove } from './pendingMove';
 import type { CustomerInfo, PurchasesApi } from './purchasesApi';
 import { findPlan, loadPlans } from './revenuecatPlans';
 import { revenueCatSignIn } from './revenuecatSignIn';
@@ -12,6 +14,7 @@ import type { SubscriptionRepository } from './subscription.repository';
 export function createRevenueCatSubscriptionRepository(
   api: PurchasesApi,
   apiKey: string,
+  pending: PendingMove = storedPendingMove,
 ): SubscriptionRepository {
   api.configure({ apiKey });
 
@@ -30,7 +33,7 @@ export function createRevenueCatSubscriptionRepository(
       }
     },
     restore: async () => statusFrom(await api.restorePurchases()),
-    identify: revenueCatSignIn(api),
+    identify: revenueCatSignIn(api, pending),
     onChange(listener) {
       const handle = (info: CustomerInfo) => listener(statusFrom(info));
       api.addCustomerInfoUpdateListener(handle);

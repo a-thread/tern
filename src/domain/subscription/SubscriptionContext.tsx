@@ -8,6 +8,7 @@ import React, {
 
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useLoader } from '@shared/hooks/useLoader';
+import { StoreSheet } from '@shared/state/storeSheet';
 import type { SubscriptionRepository } from './subscription.repository';
 import {
   NO_SUBSCRIPTION,
@@ -124,7 +125,7 @@ export function SubscriptionProvider({
 
   const purchase = useCallback(
     async (id: string) => {
-      let next = await repo.purchase(id);
+      let next = await StoreSheet.during(() => repo.purchase(id));
       if (!next) return false;
       const bought = plans.find((p) => p.id === id);
       if (next.active && !next.supporter && bought?.tier === Tier.Supporter) {

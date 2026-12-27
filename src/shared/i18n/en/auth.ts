@@ -79,6 +79,8 @@ export const auth = {
     createAnAccount: 'Create an account',
   },
   paywall: {
+    iAlreadyHaveAn: 'I already have an account',
+    alreadySubscribed: 'Already subscribed? Sign in, or restore your purchase.',
     everythingInPlusWith:
       "Everything in Plus, with a thank-you: a color of your choosing for your tern's trail on Journey.",
     yourLogOnEvery:
