@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 
 import { BackendProvider, createMemoryBackend } from '../../BackendContext';
+import { mockPlus } from '../../domain/subscription/subscription.mock';
 import { AppProviders } from '../../AppProviders';
 import { ToastProvider } from '@shared/state/ToastContext';
 import RootNavigator from '../../navigation/RootNavigator';
@@ -81,6 +82,7 @@ async function toAccount() {
 }
 
 beforeEach(() => {
+  mockPlus.active = false;
   mockAuth.openSignIn.mockClear();
   mockAuth.session = null;
 });
@@ -89,7 +91,7 @@ describe('account invitation', () => {
   it('comes just before reminders, and "Keep on this phone" settles it', async () => {
     const backend = await openWizard();
     await toAccount();
-    expect(await screen.findByText('Keep your data safe')).toBeTruthy();
+    expect(await screen.findByText('Get more from Tern')).toBeTruthy();
 
     await press('Keep on this phone');
     expect(await screen.findByText('A nudge now and then?')).toBeTruthy();
@@ -101,7 +103,8 @@ describe('account invitation', () => {
     expect(mockAuth.openSignIn).not.toHaveBeenCalled();
   });
 
-  it('opens account creation (Tern Plus first) and stays put, so backing out returns here', async () => {
+  it('offers an account to someone who has Plus, and stays put, so backing out returns here', async () => {
+    mockPlus.active = true;
     await openWizard();
     await toAccount();
     await press('Create an account');
@@ -109,8 +112,15 @@ describe('account invitation', () => {
     await press('I already have an account');
     expect(mockAuth.openSignIn).toHaveBeenLastCalledWith();
 
-    expect(screen.getByText('Keep your data safe')).toBeTruthy();
+    expect(screen.getByText('Tern Plus is on')).toBeTruthy();
     expect(screen.queryByText('A nudge now and then?')).toBeNull();
+  });
+
+  it('shows what Plus adds without it, with no account asked for', async () => {
+    await openWizard();
+    await toAccount();
+    expect(screen.getByText('See Tern Plus')).toBeTruthy();
+    expect(screen.queryByText('Create an account')).toBeNull();
   });
 
   it('is never shown after "I already have an account" on the first screen', async () => {
@@ -120,7 +130,7 @@ describe('account invitation', () => {
 
     await toAccount();
     expect(await screen.findByText('A nudge now and then?')).toBeTruthy();
-    expect(screen.queryByText('Keep your data safe')).toBeNull();
+    expect(screen.queryByText('Get more from Tern')).toBeNull();
   });
 
   it('ends once signed in, so signing in partway through lands on Today', async () => {
