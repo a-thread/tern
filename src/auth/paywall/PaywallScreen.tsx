@@ -37,10 +37,17 @@ const WHAT_PLUS_ADDS = [
 const FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
 
 /**
- * Tern Plus, before making an account. Everything else in Tern stays free, and leaving here
- * changes nothing. Once Plus is on (bought or restored) the flow moves on by itself.
+ * Tern Plus. Leaving here changes nothing. Once Plus is on (bought or restored) whoever
+ * showed it moves on.
  */
-export default function PaywallScreen({ onBack }: { onBack: () => void }) {
+export default function PaywallScreen({
+  onBack,
+  onSignIn,
+}: {
+  onBack: () => void;
+  /** Given where someone signed out may already have an account. */
+  onSignIn?: () => void;
+}) {
   const s = useStyles();
   const { ready, plans, purchase, restore } = useSubscription();
   const [chosen, setChosen] = useState<string | null>(null);
@@ -126,7 +133,16 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
       </Text>
       <LegalLinks />
 
+      {onSignIn && (
+        <Text style={s.fine}>{t('auth.paywall.alreadySubscribed')}</Text>
+      )}
       <LinkColumn>
+        {onSignIn && (
+          <LinkButton
+            label={t('auth.paywall.iAlreadyHaveAn')}
+            onPress={onSignIn}
+          />
+        )}
         <LinkButton
           label={t('auth.paywall.restoreAPurchase')}
           onPress={restorePurchase}

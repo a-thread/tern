@@ -16,9 +16,10 @@ import AboutScreen from './AboutScreen';
 let mockAuth: { session: null; openSignIn: jest.Mock } | null = null;
 jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => mockAuth }));
 
+const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ goBack: jest.fn() }),
+  useNavigation: () => ({ goBack: jest.fn(), navigate: mockNavigate }),
 }));
 
 const metrics = {
@@ -126,11 +127,10 @@ describe('AboutScreen', () => {
   });
 
   it('offers Supporter to someone signed out, through the paywall', async () => {
-    const openSignIn = jest.fn();
-    mockAuth = { session: null, openSignIn };
+    mockAuth = { session: null, openSignIn: jest.fn() };
     open(NO_PLUS);
     fireEvent.press(await screen.findByText('Become a Supporter'));
-    expect(openSignIn).toHaveBeenCalledWith({ toSignUp: true });
+    expect(mockNavigate).toHaveBeenCalledWith('Plus');
   });
 
   it('asks nothing of someone with Plus or Supporter, and leaves the trail to Journey', async () => {

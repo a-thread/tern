@@ -148,6 +148,11 @@ npx metro-symbolicate android.map 1 12345   # the numbers after the bundle's nam
 If the line isn't in the reported function, the report came from a failed release that reused the
 version: get that run's map with `gh run download` (kept 90 days).
 
+## Store setup for Tern Plus
+
+People buy without an account, so in RevenueCat leave **Transfer to new App User ID** (the
+default) on: it lets a phone purchase move to the account they then sign in to.
+
 ## Testers and Tern Plus
 
 - **Play internal testing** (the production build, installed from Play): add the tester's
