@@ -4,10 +4,8 @@ import {
   Tier,
   TipResult,
 } from './models/subscription';
-import {
-  createRevenueCatSubscriptionRepository,
-  type PurchasesApi,
-} from './subscription.revenuecat';
+import type { PurchasesApi } from './purchasesApi';
+import { createRevenueCatSubscriptionRepository } from './subscription.revenuecat';
 
 type Entitlement = {
   isActive: boolean;
