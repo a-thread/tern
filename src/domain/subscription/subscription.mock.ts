@@ -16,6 +16,5 @@ export const subscriptionContextMock = {
     status: NO_SUBSCRIPTION,
     plans: [],
     refreshPlans: async () => {},
-    tips: [],
   }),
 };

@@ -4,14 +4,11 @@ import {
   Plan,
   SubscriptionConfig,
   Tier,
-  TipResult,
   TrialUnit,
 } from './models/subscription';
-import {
-  createRevenueCatSubscriptionRepository,
-  type PurchasesApi,
-  statusFrom,
-} from './subscription.revenuecat';
+import type { PurchasesApi } from './purchasesApi';
+import { statusFrom } from './revenuecatStatus';
+import { createRevenueCatSubscriptionRepository } from './subscription.revenuecat';
 
 type Entitlement = {
   isActive: boolean;
@@ -173,72 +170,6 @@ describe('RevenueCat subscription repository', () => {
       'k',
     ).plans();
     expect(after.some((p) => p.founding)).toBe(false);
-  });
-
-  describe('the tip jar', () => {
-    const withTips = (overrides: Partial<PurchasesApi> = {}) =>
-      fakeApi({
-        getOfferings: jest.fn().mockResolvedValue({
-          current: {
-            availablePackages: [pkg('$rc_annual', 'ANNUAL', '$39.99')],
-          },
-          all: {
-            [SubscriptionConfig.TIPS_OFFERING]: {
-              availablePackages: [
-                pkg('tip_large', 'CUSTOM', '$9.99'),
-                pkg('tip_small', 'CUSTOM', '$2.99'),
-              ],
-            },
-          },
-        }),
-        ...overrides,
-      });
-
-    it('reads the tips offering, smallest first, apart from the plans', async () => {
-      const repo = createRevenueCatSubscriptionRepository(withTips(), 'k');
-      expect((await repo.tips()).map((t) => t.id)).toEqual([
-        'tip_small',
-        'tip_large',
-      ]);
-      expect((await repo.plans()).map((p) => p.id)).toEqual(['$rc_annual']);
-    });
-
-    it('has no tips when there is no tips offering', async () => {
-      expect(
-        await createRevenueCatSubscriptionRepository(fakeApi(), 'k').tips(),
-      ).toEqual([]);
-    });
-
-    it('buys a tip, and treats backing out as a choice', async () => {
-      const api = withTips();
-      const repo = createRevenueCatSubscriptionRepository(api, 'k');
-      expect(await repo.tip('tip_small')).toBe(TipResult.Paid);
-      expect(api.purchasePackage).toHaveBeenCalledWith(
-        pkg('tip_small', 'CUSTOM', '$2.99'),
-      );
-      api.purchasePackage.mockRejectedValueOnce({ userCancelled: true });
-      expect(await repo.tip('tip_small')).toBe(TipResult.Cancelled);
-    });
-
-    it('treats a payment the store is holding as pending, not a failure', async () => {
-      const api = withTips();
-      const repo = createRevenueCatSubscriptionRepository(api, 'k');
-      api.purchasePackage.mockRejectedValueOnce({
-        code: '20',
-        userCancelled: false,
-      });
-      expect(await repo.tip('tip_small')).toBe(TipResult.Pending);
-      api.purchasePackage.mockRejectedValueOnce({ code: '2' });
-      await expect(repo.tip('tip_small')).rejects.toEqual({ code: '2' });
-    });
-
-    it('will not sell a plan as a tip', async () => {
-      await expect(
-        createRevenueCatSubscriptionRepository(withTips(), 'k').tip(
-          '$rc_annual',
-        ),
-      ).rejects.toThrow('No tip $rc_annual');
-    });
   });
 
   it('will not buy a lifetime package, even by id', async () => {

@@ -15,6 +15,8 @@ import { ActivityProvider } from '../domain/activity/ActivityContext';
 import { SleepProvider } from '../domain/sleep/SleepContext';
 import { createMemorySubscriptionRepository } from '../domain/subscription/subscription.repository';
 import { SubscriptionProvider } from '../domain/subscription/SubscriptionContext';
+import { createMemoryTipJarRepository } from '../domain/tip-jar/tipJar.repository';
+import { TipJarProvider } from '../domain/tip-jar/TipJarContext';
 import WaterSettingsScreen from './water/WaterSettingsScreen';
 import FoodSettingsScreen from './food/FoodSettingsScreen';
 import SettingsScreen from './SettingsScreen';
@@ -47,30 +49,32 @@ async function open(screen: React.ReactElement) {
           repo={createMemorySubscriptionRepository()}
           userId={null}
         >
-          <BackendProvider backend={backend}>
-            <SettingsProvider repo={backend.settings}>
-              <DataProvider repo={backend.data}>
-                <WaypointsProvider repo={backend.waypoints}>
-                  <MovementProvider repo={backend.movement}>
-                    <UnwellDaysProvider
-                      repo={createMemoryUnwellDaysRepository()}
-                    >
-                      <ActivityProvider
-                        steps={backend.steps}
-                        restDays={backend.restDays}
-                        healthApp={backend.healthApp}
+          <TipJarProvider repo={createMemoryTipJarRepository()}>
+            <BackendProvider backend={backend}>
+              <SettingsProvider repo={backend.settings}>
+                <DataProvider repo={backend.data}>
+                  <WaypointsProvider repo={backend.waypoints}>
+                    <MovementProvider repo={backend.movement}>
+                      <UnwellDaysProvider
+                        repo={createMemoryUnwellDaysRepository()}
                       >
-                        <SleepProvider repo={backend.sleep}>
-                          <Grab />
-                          {screen}
-                        </SleepProvider>
-                      </ActivityProvider>
-                    </UnwellDaysProvider>
-                  </MovementProvider>
-                </WaypointsProvider>
-              </DataProvider>
-            </SettingsProvider>
-          </BackendProvider>
+                        <ActivityProvider
+                          steps={backend.steps}
+                          restDays={backend.restDays}
+                          healthApp={backend.healthApp}
+                        >
+                          <SleepProvider repo={backend.sleep}>
+                            <Grab />
+                            {screen}
+                          </SleepProvider>
+                        </ActivityProvider>
+                      </UnwellDaysProvider>
+                    </MovementProvider>
+                  </WaypointsProvider>
+                </DataProvider>
+              </SettingsProvider>
+            </BackendProvider>
+          </TipJarProvider>
         </SubscriptionProvider>
       </ToastProvider>
     </SafeAreaProvider>,

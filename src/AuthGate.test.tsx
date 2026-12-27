@@ -66,7 +66,12 @@ let mockPlus: SubscriptionRepository;
 jest.mock('./BackendContext', () => ({
   ...jest.requireActual('./BackendContext'),
   createAccount: () => mockAccount,
-  createSubscriptionRepository: () => mockPlus,
+  createPurchaseRepositories: () => ({
+    subscription: mockPlus,
+    tipJar: jest
+      .requireActual('./domain/tip-jar/tipJar.repository')
+      .createMemoryTipJarRepository(),
+  }),
 }));
 
 const mockAuth = {

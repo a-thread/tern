@@ -14,15 +14,12 @@ import {
   NO_SUBSCRIPTION,
   type PlanOption,
   sortPlans,
-  sortTips,
   type SubscriptionStatus,
   Tier,
-  type TipOption,
-  type TipResult,
 } from './models/subscription';
 
 type SubscriptionContextValue = {
-  /** False until the status and plans have loaded once. The tip jar loads apart and never holds this up. */
+  /** False until the status and plans have loaded once. */
   ready: boolean;
   /** Tern Plus is on, so an account can be made and synced. */
   active: boolean;
@@ -45,10 +42,6 @@ type SubscriptionContextValue = {
   purchase: (id: string) => Promise<boolean>;
   /** Looks for an earlier purchase. True if one was found. Throws if the store failed. */
   restore: () => Promise<boolean>;
-  /** The tip jar's amounts, smallest first; empty when the store has none. */
-  tips: TipOption[];
-  /** Leaves a tip: paid, backed out of, or waiting on the payment. Throws if the store failed. */
-  tip: (id: string) => Promise<TipResult>;
 };
 
 const [SubscriptionContext, useSubscription] =
@@ -87,7 +80,6 @@ export function SubscriptionProvider({
   }>({ for: undefined, known: false });
   const [plans, setPlans] = useState<PlanOption[]>([]);
   const [plansLoaded, setPlansLoaded] = useState(false);
-  const [tips, setTips] = useState<TipOption[]>([]);
   const granted = useRef(false);
 
   // Identifying first means the status read is the account's, not the phone's.
@@ -144,21 +136,6 @@ export function SubscriptionProvider({
   );
   const ready = statusReady && plansLoaded;
 
-  // Its own load, so a slow tip jar never holds up whether Plus is on.
-  useLoader(
-    useCallback(
-      () =>
-        repo.tips().catch((e) => {
-          // No tip jar is just no tip jar.
-          console.warn('Could not load the tip jar', e);
-          return [];
-        }),
-      [repo],
-    ),
-    (jar) => setTips(sortTips(jar)),
-    'Could not load the tip jar',
-  );
-
   useEffect(
     () =>
       repo.onChange((next) => {
@@ -202,8 +179,6 @@ export function SubscriptionProvider({
     return next.active;
   }, [repo]);
 
-  const tip = useCallback((id: string) => repo.tip(id), [repo]);
-
   const value = useMemo(
     () => ({
       ready,
@@ -220,10 +195,8 @@ export function SubscriptionProvider({
       refreshPlans,
       purchase,
       restore,
-      tips,
-      tip,
     }),
-    [ready, status, checked, plans, refreshPlans, purchase, restore, tips, tip],
+    [ready, status, checked, plans, refreshPlans, purchase, restore],
   );
   return (
     <SubscriptionContext.Provider value={value}>

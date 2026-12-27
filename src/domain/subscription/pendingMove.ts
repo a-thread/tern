@@ -1,13 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const KEY = 'tern:plus:pending-move';
+import type { PendingMove } from './models/purchaseMove';
 
-/** The account a phone purchase still has to move to, kept until the store takes it. */
-export interface PendingMove {
-  get(): Promise<string | null>;
-  set(userId: string): Promise<void>;
-  clear(): Promise<void>;
-}
+const KEY = 'tern:plus:pending-move';
 
 export const storedPendingMove: PendingMove = {
   get: () => AsyncStorage.getItem(KEY),
