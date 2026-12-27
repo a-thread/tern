@@ -78,7 +78,10 @@ export function DataSection() {
         setBusy(true);
         try {
           // Tern reloads itself once the rows are in.
-          const added = await data.importAll(parsed.copy);
+          const added = await data.importAll(parsed.copy, {
+            // What the dialog above promised.
+            keepSettings: !onPhone,
+          });
           toast.show(
             added
               ? t('settings.dataSection.restoredEntries', { count: added })
