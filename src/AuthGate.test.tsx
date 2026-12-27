@@ -37,6 +37,10 @@ import { HealthConsent } from './domain/consent/models/healthConsent';
 jest.setTimeout(15000);
 
 // Supabase configured: the real gate, with its sign-in states.
+// Its notifications aren't what's under test.
+jest.mock('./auth-gate/components/TrialReminderSync/TrialReminderSync', () => ({
+  TrialReminderSync: () => null,
+}));
 jest.mock('@shared/backend/supabase', () => ({
   isBackendConfigured: true,
   supabase: null,

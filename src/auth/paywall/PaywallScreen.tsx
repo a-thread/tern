@@ -6,12 +6,15 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { storeName } from '@shared/utils/storeApp';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import {
+  hasTrial,
   Plan,
   type PlanOption,
   savingsLabel,
   Tier,
+  trialLabel,
   yearlySavings,
 } from '@/domain/subscription/models/subscription';
+import { trialGetsReminder } from '../../domain/settings/models/reminderPlan';
 import { AuthBanner } from '../components/AuthBanner';
 import { BulletList } from '../components/BulletList/BulletList';
 import { AuthLayout } from '../components/AuthLayout';
@@ -49,12 +52,16 @@ export default function PaywallScreen({
   onSignIn?: () => void;
 }) {
   const s = useStyles();
-  const { ready, plans, purchase, restore } = useSubscription();
+  const { ready, plans, refreshPlans, purchase, restore } = useSubscription();
   const [chosen, setChosen] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const { busy, error, run } = useSubmit(
     t('auth.paywall.couldntReachPleaseTry', { store: STORE }),
   );
+
+  useEffect(() => {
+    refreshPlans();
+  }, [refreshPlans]);
 
   // The first plan (yearly when there is one) starts out chosen.
   useEffect(() => {
@@ -82,15 +89,23 @@ export default function PaywallScreen({
   };
 
   const unavailable = ready && !plans.length;
-  // What yearly saves over paying monthly, worked out from the store's own prices.
-  const savings = yearlySavings(plans);
-  const yearlyNote = savings ? savingsLabel(savings) : undefined;
+  const trial = plans.find((p) => p.id === chosen)?.trial;
+  const reminded = trial && trialGetsReminder(trial);
+  const describe = (option: PlanOption) =>
+    [
+      hasTrial(option) && trialLabel(option),
+      option.tier === Tier.Supporter && SUPPORTER_THANKS,
+    ]
+      .filter(Boolean)
+      .join('. ') || undefined;
   // Plus yearly carries the founding price while it's on sale, else what it saves.
   // Supporter gets no badge: nothing on the paywall leans towards it.
   const noteFor = (option: PlanOption) => {
     if (option.tier !== Tier.Plus || option.plan !== Plan.Annual)
       return undefined;
-    return option.founding ? FOUNDING_NOTE : yearlyNote;
+    if (option.founding) return FOUNDING_NOTE;
+    const savings = yearlySavings(plans);
+    if (savings) return savingsLabel(savings);
   };
 
   return (
@@ -114,15 +129,15 @@ export default function PaywallScreen({
           option={option}
           chosen={option.id === chosen}
           note={noteFor(option)}
-          description={
-            option.tier === Tier.Supporter ? SUPPORTER_THANKS : undefined
-          }
+          description={describe(option)}
           onChoose={() => setChosen(option.id)}
         />
       ))}
 
       <SubmitButton
-        label={t('auth.paywall.continue')}
+        label={
+          trial ? t('auth.paywall.startFreeTrial') : t('auth.paywall.continue')
+        }
         busyLabel={t('auth.paywall.waitingForTheStore')}
         busy={busy}
         disabled={!chosen}
@@ -131,6 +146,9 @@ export default function PaywallScreen({
       <Text style={s.fine}>
         {t('auth.paywall.paidThroughRenewsUntil', { store: STORE })}
       </Text>
+      {reminded && (
+        <Text style={s.fine}>{t('auth.paywall.reminderBeforeTrialEnds')}</Text>
+      )}
       <LegalLinks />
 
       {onSignIn && (

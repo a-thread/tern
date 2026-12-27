@@ -13,6 +13,16 @@ export enum Tier {
   Supporter = 'supporter',
 }
 
+export enum TrialUnit {
+  Day = 'day',
+  Week = 'week',
+  Month = 'month',
+  Year = 'year',
+}
+
+/** A free introductory period: "1 month". */
+export type Trial = { count: number; unit: TrialUnit };
+
 /** One way to buy Tern Plus, as the store prices it for this person. */
 export type PlanOption = {
   /** The store's id for it, passed back to buy it. */
@@ -27,6 +37,8 @@ export type PlanOption = {
   amount: number;
   /** ISO 4217 code: "USD", "EUR". */
   currency: string;
+  /** Set only when the store says this person would get it free. */
+  trial?: Trial;
 };
 
 /** A one-off tip; unlocks nothing. */
@@ -52,6 +64,8 @@ export type SubscriptionStatus = {
   expiresAt: string | null;
   /** Bought as Tern Plus Supporter. Absent or false for plain Plus and for a grant. */
   supporter?: boolean;
+  /** When a free trial turns into a paid plan; absent outside one. */
+  trialEndsAt?: string;
 };
 
 export const NO_SUBSCRIPTION: SubscriptionStatus = {
@@ -145,6 +159,25 @@ export function savingsLabel(savings: {
     return t('domain.subscription.save', { percent: savings.percent });
   }
 }
+
+/** "1 month free, then $39.99 a year" */
+export function trialLabel(option: PlanOption & { trial: Trial }): string {
+  const values = { count: option.trial.count, price: priceLabel(option) };
+  switch (option.trial.unit) {
+    case TrialUnit.Day:
+      return t('domain.subscription.freeDays', values);
+    case TrialUnit.Week:
+      return t('domain.subscription.freeWeeks', values);
+    case TrialUnit.Month:
+      return t('domain.subscription.freeMonths', values);
+    case TrialUnit.Year:
+      return t('domain.subscription.freeYears', values);
+  }
+}
+
+export const hasTrial = (
+  option: PlanOption,
+): option is PlanOption & { trial: Trial } => Boolean(option.trial);
 
 export function planName(option: Pick<PlanOption, 'plan' | 'tier'>): string {
   if (option.tier === Tier.Supporter) return t('domain.subscription.supporter');
