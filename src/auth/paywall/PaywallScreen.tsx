@@ -33,9 +33,9 @@ const STORE = storeName();
 /** What Supporter adds, said plainly under its name. */
 const SUPPORTER_THANKS = t('auth.paywall.everythingInPlusWith');
 
-// Honest about what's free: the phone's own backup and export already keep a log safe, so
-// Plus is the log on every phone, and keeping Tern going.
 const WHAT_PLUS_ADDS = [
+  t('auth.paywall.onlineFoodSearch'),
+  t('auth.paywall.ternariesWithFriends'),
   t('auth.paywall.yourLogOnEvery'),
   t('auth.paywall.ternKeptGoingWith'),
 ];
@@ -115,7 +115,7 @@ export default function PaywallScreen({
     <AuthLayout
       showMark
       title={t('auth.paywall.ternPlus')}
-      subtitle={t('auth.paywall.everythingInTernStays')}
+      subtitle={t('auth.paywall.trackingStaysFree')}
       onBack={onBack}
     >
       <AuthBanner variant='error' message={error || null} />

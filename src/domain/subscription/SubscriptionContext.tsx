@@ -23,6 +23,10 @@ type SubscriptionContextValue = {
   ready: boolean;
   /** Tern Plus is on, so an account can be made and synced. */
   active: boolean;
+  /** Let Plus features run: it is on, or an account's status couldn't be checked. */
+  unlocked: boolean;
+  /** The store has answered that there is no Plus. Only then is it offered unasked. */
+  locked: boolean;
   /** Plus is on as Tern Plus Supporter: the thank-you (a trail colour on Journey) is theirs. */
   supporter: boolean;
   /** Account id, null for the phone, undefined before the first answer. Act on `active` only once it matches. */
@@ -190,6 +194,10 @@ export function SubscriptionProvider({
       ready,
       active: status.active,
       supporter: status.active && Boolean(status.supporter),
+      // Signed in and unreachable gets the benefit of the doubt, as the sync does.
+      unlocked:
+        status.active || (typeof checked.for === 'string' && !checked.known),
+      locked: checked.for !== undefined && checked.known && !status.active,
       checkedFor: checked.for,
       known: checked.known,
       status,

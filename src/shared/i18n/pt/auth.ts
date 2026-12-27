@@ -88,6 +88,9 @@ export const auth: Messages<typeof en> = {
   paywall: {
     iAlreadyHaveAn: 'Já tenho uma conta',
     alreadySubscribed: 'Já tem uma assinatura? Entre ou restaure sua compra.',
+    onlineFoodSearch: 'Busque produtos embalados e do USDA pelo nome',
+    ternariesWithFriends: 'Bandos: voem uma ave compartilhada com amigos',
+    trackingStaysFree: 'Registrar no Tern é grátis. O Tern Plus adiciona mais.',
     startFreeTrial: 'Começar o teste grátis',
     reminderBeforeTrialEnds_one:
       'Se as notificações estiverem ativadas, o Tern avisa {{count}} dia antes do fim do teste.',
@@ -105,8 +108,6 @@ export const auth: Messages<typeof en> = {
     noTernPlusPurchase:
       'Consultamos {{store}}, mas não há compra do Tern Plus nesta conta.',
     ternPlus: 'Tern Plus',
-    everythingInTernStays:
-      'Tudo no Tern continua grátis. O Plus traz uma conta que guarda seus dados com segurança.',
     ternPlusCantBe:
       'Não é possível comprar o Tern Plus agora. Tente de novo mais tarde.',
     continue: 'Continuar',
