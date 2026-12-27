@@ -2,8 +2,8 @@ import React from 'react';
 
 import { useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, Icon, IconBadge, Row } from '@shared/components/ui';
-import { normalizeText } from '@/domain/food/models/foodQuery';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
+import { unsaidBrand } from '../../models/packagedMatches';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 
@@ -18,11 +18,7 @@ export function PackagedMatches({ matches }: { matches: SearchResult[] }) {
   const unlock = more
     ? t('food.packagedMatches.unlockMore', { count: more })
     : t('food.packagedMatches.unlock');
-  // "Hannaford Eggs" has said its brand already.
-  const brand =
-    best.brand &&
-    !normalizeText(best.name).includes(normalizeText(best.brand)) &&
-    best.brand;
+  const brand = unsaidBrand(best.name, best.brand);
 
   return (
     <>

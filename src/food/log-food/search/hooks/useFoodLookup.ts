@@ -17,7 +17,7 @@ import {
 import { filterFoods } from '../../models/recentFoods';
 import { filterRecentMeals } from '../../models/recentMeals';
 import { filterMeals } from '@/domain/saved-meals/models/savedMeals';
-import { normalizeText } from '@/domain/food/models/foodQuery';
+import { asExamples } from '../models/packagedMatches';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import { useLoggedFoods } from '../../hooks/useLoggedFoods';
 import { useListSizes } from '../../hooks/useFoodSizes';
@@ -47,18 +47,6 @@ function rowsFor(state: SearchState, query: string): SearchResult[] {
   if (state.status === 'idle') return [];
   if (state.query === query) return state.results;
   return state.results.filter((r) => matchesQuery(r, query));
-}
-
-/**
- * Ranked as Plus would list them, so the count holds up. One named only for what was typed
- * (a store, a brand) shows nothing of what's there, so it isn't put first.
- */
-function asExamples(query: string, results: SearchResult[]): RankedFood[] {
-  const typed = normalizeText(query);
-  const vague = (r: SearchResult) => Number(normalizeText(r.name) === typed);
-  return rankFoods(query, [{ from: FoodSource.Off, foods: results }]).sort(
-    (a, b) => vague(a) - vague(b),
-  );
 }
 
 /**
@@ -132,7 +120,7 @@ export function useFoodLookup({
   // Without Plus, a miss is checked quietly, so Plus is offered only when it has something.
   // Open Food Facts only: USDA's request limit is shared by everyone.
   const missed = locked && all && searching && !local && !yourMeals.length;
-  const withPlus = useFoodSearch(query, missed, offOwnLanguageSource);
+  const withPlus = useFoodSearch(query, missed, offSource);
   const sources = [
     ...(usdaOn ? [{ label: 'USDA', ...everyday }] : []),
     ...(online

@@ -29,7 +29,7 @@ MOVEMENT
 FOOD (OPTIONAL)
 • Track calories, macros or neither, and hide calorie counts whenever the numbers get in the way. Nothing warns you for going over, and exercise never earns food back.
 • Foods get a NOVA processing level as information, never a judgment, and you decide whether to show NOVA numbers, colors or neither.
-• Search everyday foods and packaged products, or scan a barcode.
+• Search everyday foods or scan a barcode. Tern Plus adds search for packaged products.
 • Track fiber alongside macros, with a daily minimum.
 • Plan meals up to two weeks ahead. Planned food counts only once you mark it eaten.
 • Log the way you'd say it: a packet, a slice, a cup or a spoonful, or by weight or volume.
@@ -69,7 +69,7 @@ GENTLE REMINDERS
 YOUR DATA IS YOURS
 • No ads, nothing sold.
 • No account required: stay anonymous and keep everything on your phone, free.
-• Tern Plus is the one paid part: an account that keeps your log on every phone you sign in to, plus ternaries with friends. Supporter is the same, with a thank-you.
+• Tern Plus is the paid part: packaged food search, ternaries, and your log on every phone. Supporter adds a thank-you.
 • Export everything and restore it on a new phone, or delete your data or your account any time, right from Settings.
 • Seeing a dietitian, therapist or doctor? Share a plain summary of the last 2 or 4 weeks, with only what you track and show and none of your notes. Nothing is uploaded.
 
@@ -111,7 +111,7 @@ MOVEMENT
 FOOD (OPTIONAL)
 • Track calories, macros or neither, and hide calorie counts whenever the numbers get in the way. Nothing warns you for going over, and exercise never earns food back.
 • Foods get a NOVA processing level as information, never a judgment, and you decide whether to show NOVA numbers, colors or neither.
-• Search everyday foods and packaged products, or scan a barcode.
+• Search everyday foods or scan a barcode. Tern Plus adds search for packaged products.
 • Track fiber alongside macros, with a daily minimum.
 • Plan meals up to two weeks ahead. Planned food counts only once you mark it eaten.
 • Add your own foods, or cook a batch and log it a bowl at a time.
@@ -148,7 +148,7 @@ GENTLE REMINDERS
 YOUR DATA IS YOURS
 • No ads, nothing sold.
 • No account required: stay anonymous and keep everything on your iPhone, free.
-• Tern Plus is the one paid part: an account that keeps your log on every iPhone you sign in to, plus ternaries with friends. Supporter is the same, with a thank-you.
+• Tern Plus is the paid part: packaged food search, ternaries, and your log on every iPhone. Supporter adds a thank-you.
 • Export, restore or delete your data, or share a summary with your doctor, all from Settings.
 
 TERN PLUS
@@ -212,7 +212,7 @@ MOVIMIENTO
 COMIDA (OPCIONAL)
 • Registra calorías, macros o nada, y oculta las calorías si los números estorban. Nada te advierte si te pasas, y el ejercicio nunca te devuelve calorías.
 • Cada alimento tiene un nivel NOVA de procesamiento, como dato y nunca como juicio; tú decides si mostrar números, colores o nada.
-• Busca alimentos y productos envasados, o escanea un código de barras.
+• Busca alimentos comunes o escanea códigos. Con Tern Plus, también envasados.
 • Registra la fibra junto a tus macros, con un mínimo diario.
 • Planea comidas hasta dos semanas antes. Solo cuentan cuando confirmas que las comiste.
 • Agrega tus alimentos o cocina en cantidad: registra la olla una vez, indica cuántas porciones rinde y luego registra plato por plato.
@@ -250,7 +250,7 @@ RECORDATORIOS AMABLES
 TUS DATOS SON TUYOS
 • Sin anuncios, y tus datos no se venden.
 • No necesitas cuenta: usa Tern de forma anónima y guarda todo en tu teléfono, gratis.
-• Tern Plus es lo único de pago: tu registro en cada teléfono donde inicies sesión, y ternas con amigos. Supporter es lo mismo, con un agradecimiento.
+• Tern Plus es lo único de pago: envasados, ternas y tu registro en cada teléfono. Supporter es igual, con un agradecimiento.
 • Exporta todo y restáuralo en un teléfono nuevo, o borra tus datos o tu cuenta cuando quieras, desde Ajustes.
 • ¿Tienes una cita médica, de nutrición o de terapia? Comparte un resumen sencillo de las últimas 2 o 4 semanas, solo con lo que registras y muestras, y sin ninguna de tus notas. No se sube nada.
 
@@ -285,7 +285,7 @@ MOVIMENTO
 COMIDA (OPCIONAL)
 • Acompanhe calorias, macros ou nada, e esconda as calorias se os números atrapalharem. Nada avisa quando você passa da meta, e exercício nunca vira crédito para comer.
 • Cada alimento tem um nível NOVA de processamento, como informação e nunca julgamento; você decide se vê números, cores ou nada.
-• Busque alimentos e produtos embalados, ou escaneie um código de barras.
+• Busque alimentos comuns ou escaneie códigos. Com o Tern Plus, também embalados.
 • Acompanhe a fibra junto com os macros, com um mínimo diário.
 • Planeje refeições até duas semanas antes. Só contam quando você confirma que comeu.
 • Adicione alimentos ou cozinhe em quantidade e registre um prato por vez.
@@ -323,7 +323,7 @@ LEMBRETES GENTIS
 SEUS DADOS SÃO SEUS
 • Sem anúncios, e seus dados nunca são vendidos.
 • Não precisa de conta: use o Tern de forma anônima e guarde tudo no seu celular, de graça.
-• O Tern Plus é a única parte paga: seu registro em todo celular em que você entrar na conta, e bandos com amigos. O Supporter é igual, com um agradecimento.
+• O Tern Plus é a parte paga: embalados, bandos e seu registro em todo celular. O Supporter é igual, com um agradecimento.
 • Exporte tudo e restaure num celular novo, ou apague seus dados ou exclua sua conta quando quiser, direto nos Ajustes.
 • Tem consulta com nutricionista, terapeuta ou médico? Compartilhe um resumo simples das últimas 2 ou 4 semanas, só com o que você acompanha e mostra, sem suas notas. Nada vai para nenhum servidor.
 
@@ -363,7 +363,7 @@ MOVIMIENTO
 COMIDA (OPCIONAL)
 • Registra calorías, macros o nada, y oculta las calorías si los números estorban. Nada te advierte si te pasas, y el ejercicio nunca te devuelve calorías.
 • Cada alimento tiene un nivel NOVA de procesamiento, como dato y nunca como juicio; tú decides si mostrar números, colores o nada.
-• Busca alimentos y productos envasados, o escanea un código de barras.
+• Busca alimentos comunes o escanea códigos. Con Tern Plus, también envasados.
 • Registra la fibra junto a tus macros, con un mínimo diario.
 • Planea comidas hasta dos semanas antes. Solo cuentan cuando confirmas que las comiste.
 • Si quieres, registra también tu digestión.
@@ -400,7 +400,7 @@ RECORDATORIOS AMABLES
 TUS DATOS SON TUYOS
 • Sin anuncios, y tus datos no se venden.
 • No necesitas cuenta: usa Tern de forma anónima y guarda todo en tu iPhone, gratis.
-• Tern Plus es lo único de pago: tu registro en cada iPhone donde inicies sesión, y ternas con amigos. Supporter es lo mismo, con un agradecimiento.
+• Tern Plus es lo único de pago: envasados, ternas y tu registro en cada iPhone. Supporter es igual, con un agradecimiento.
 • Exporta, restaura o borra tus datos, o comparte un resumen con tu equipo de salud, todo desde Ajustes.
 
 TERN PLUS
@@ -457,7 +457,7 @@ MOVIMENTO
 COMIDA (OPCIONAL)
 • Acompanhe calorias, macros ou nada, e esconda as calorias se os números atrapalharem. Nada avisa quando você passa da meta, e exercício nunca vira crédito para comer.
 • Cada alimento tem um nível NOVA de processamento, como informação e nunca julgamento; você decide se vê números, cores ou nada.
-• Busque alimentos e produtos embalados, ou escaneie um código de barras.
+• Busque alimentos comuns ou escaneie códigos. Com o Tern Plus, também embalados.
 • Acompanhe a fibra junto com os macros, com um mínimo diário.
 • Planeje refeições até duas semanas antes. Só contam quando você confirma que comeu.
 • Se quiser, registre também a digestão.
@@ -494,7 +494,7 @@ LEMBRETES GENTIS
 SEUS DADOS SÃO SEUS
 • Sem anúncios, e seus dados nunca são vendidos.
 • Não precisa de conta: use o Tern de forma anônima e guarde tudo no seu iPhone, de graça.
-• O Tern Plus é a única parte paga: seu registro em todo iPhone em que você entrar na conta, e bandos com amigos. O Supporter é igual, com um agradecimento.
+• O Tern Plus é a parte paga: embalados, bandos e seu registro em todo iPhone. O Supporter é igual, com um agradecimento.
 • Exporte, restaure ou apague seus dados, ou compartilhe um resumo com quem cuida da sua saúde, tudo nos Ajustes.
 
 TERN PLUS

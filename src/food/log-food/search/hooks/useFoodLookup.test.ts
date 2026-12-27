@@ -221,6 +221,14 @@ describe('useFoodLookup without Tern Plus', () => {
     expect(usda).not.toHaveBeenCalled();
   });
 
+  it('checks all languages, as Plus would', async () => {
+    off.mockResolvedValue([]);
+    lookup('zzzz');
+    await pause();
+    expect(off).toHaveBeenCalledTimes(1);
+    expect(off.mock.calls[0][2]).toBeUndefined(); // no { fallback: false }
+  });
+
   it('does not lead with a product named only for what was typed', async () => {
     off.mockResolvedValue([
       food('Zzzz', { id: 'vague' }),

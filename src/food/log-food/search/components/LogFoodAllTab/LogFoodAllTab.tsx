@@ -10,7 +10,6 @@ import { ListNote } from '@/food/log-food/components/ListNote/ListNote';
 import { MealGroup } from '../MealGroup/MealGroup';
 import { RecentMealRow } from '../RecentMealRow/RecentMealRow';
 import { SavedMealRow } from '../SavedMealRow/SavedMealRow';
-import { PackagedMatches } from './components/PackagedMatches/PackagedMatches';
 import { SearchStatus } from './components/SearchStatus/SearchStatus';
 import { t } from '@shared/i18n/i18n';
 
@@ -100,7 +99,6 @@ export function LogFoodAllTab({
           {t('food.logFoodAllTab.noMatches', { trimmed: l.trimmed })}
         </ListNote>
       ) : null}
-      <PackagedMatches matches={l.lockedMatches} />
     </>
   );
 }
