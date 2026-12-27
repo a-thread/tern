@@ -18,12 +18,18 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
+import { TargetAccess, TargetNote } from '@/domain/food/models/targetPrompt';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
 const AIMS = Object.values(Aim);
+const NOTE_KEY = {
+  [TargetNote.Fits]: 'settings.adaptiveTargetCard.yourTargetFitsYour',
+  [TargetNote.CutHeldBack]: 'settings.adaptiveTargetCard.cutHeldBack',
+  [TargetNote.NextWeek]: 'settings.adaptiveTargetCard.noNewSuggestion',
+} as const;
 
 export function AdaptiveTargetCard() {
   const { colors } = useTheme();
@@ -34,13 +40,14 @@ export function AdaptiveTargetCard() {
   const { formatWeight } = useUnits();
   const [info, setInfo] = useState(false);
   const e = adaptive.estimate;
+  const tracked = adaptive.access !== TargetAccess.NotTracked;
 
   return (
     <>
       <GroupLabel>{t('settings.adaptiveTargetCard.adaptiveTarget')}</GroupLabel>
       <Group>
         {/* Only where it would work once bought. */}
-        {adaptive.locked ? (
+        {adaptive.access === TargetAccess.Locked ? (
           <Row
             title={t('settings.adaptiveTargetCard.adaptMyTarget')}
             sub={
@@ -59,13 +66,13 @@ export function AdaptiveTargetCard() {
           <ToggleRow
             title={t('settings.adaptiveTargetCard.adaptMyTarget')}
             sub={
-              adaptive.available
+              tracked
                 ? t('settings.adaptiveTargetCard.learnsHowMuchEnergy')
                 : t('settings.adaptiveTargetCard.needsWeightTracked')
             }
-            on={adaptive.available && settings.adaptTarget}
+            on={tracked && settings.adaptTarget}
             onToggle={(v) =>
-              adaptive.available &&
+              tracked &&
               updateSettings({
                 adaptTarget: v,
                 // Someone who has used the switch needn't be told about it on Today.
@@ -79,7 +86,7 @@ export function AdaptiveTargetCard() {
         )}
       </Group>
 
-      {adaptive.on ? (
+      {adaptive.access === TargetAccess.On ? (
         <>
           <Text style={s.label}>
             {t('settings.adaptiveTargetCard.aimingTo')}
@@ -163,7 +170,7 @@ export function AdaptiveTargetCard() {
                       high: formatNumber(e.high),
                     })}
                   </Text>
-                  {adaptive.showSuggestion && adaptive.suggestion !== null && (
+                  {adaptive.suggestion !== null && (
                     <View style={s.suggest}>
                       <Text style={s.title}>
                         {t('settings.adaptiveTargetCard.suggestedTarget', {
@@ -194,15 +201,11 @@ export function AdaptiveTargetCard() {
                       </View>
                     </View>
                   )}
-                  {!(adaptive.showSuggestion && adaptive.suggestion !== null) &&
-                    !adaptive.holding &&
-                    !settings.askAim && (
-                      <Text style={[s.sub, { marginTop: space.sm }]}>
-                        {adaptive.heldBack
-                          ? t('settings.adaptiveTargetCard.cutHeldBack')
-                          : t('settings.adaptiveTargetCard.yourTargetFitsYour')}
-                      </Text>
-                    )}
+                  {adaptive.note !== TargetNote.None && (
+                    <Text style={[s.sub, { marginTop: space.sm }]}>
+                      {t(NOTE_KEY[adaptive.note])}
+                    </Text>
+                  )}
                 </>
               )}
               <Pressable

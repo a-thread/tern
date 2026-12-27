@@ -1,11 +1,13 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { TargetAccess, TargetPrompt } from '@/domain/food/models/targetPrompt';
 import { AdaptiveTargetCard } from './AdaptiveTargetCard';
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
+
 const mockNavigate = jest.fn();
 jest.mock('@/navigation/useAppNavigation', () => ({
   useRootNavigation: () => ({ navigate: mockNavigate }),
@@ -33,9 +35,8 @@ jest.mock('@/domain/food/hooks/useAdaptiveTarget', () => ({
 beforeEach(() => {
   mockShowCalories = true;
   mockAdaptive = {
-    available: true,
-    locked: true,
-    on: false,
+    access: TargetAccess.Locked,
+    prompt: TargetPrompt.None,
     estimate: null,
     failed: false,
     retry: mockRetry,
@@ -61,14 +62,13 @@ describe('AdaptiveTargetCard without Tern Plus', () => {
   });
 
   it("isn't sold while the store hasn't answered", () => {
-    mockAdaptive.locked = false;
+    mockAdaptive.access = TargetAccess.Checking;
     render(<AdaptiveTargetCard />);
     expect(screen.queryByText('Comes with Tern Plus')).toBeNull();
   });
 
   it("isn't sold where it wouldn't work", () => {
-    mockAdaptive.available = false;
-    mockAdaptive.locked = false;
+    mockAdaptive.access = TargetAccess.NotTracked;
     render(<AdaptiveTargetCard />);
     expect(screen.queryByText('Comes with Tern Plus')).toBeNull();
     expect(screen.getByText(/weight tracked/i)).toBeTruthy();
@@ -77,7 +77,7 @@ describe('AdaptiveTargetCard without Tern Plus', () => {
 
 describe('AdaptiveTargetCard when on', () => {
   beforeEach(() => {
-    Object.assign(mockAdaptive, { locked: false, on: true });
+    mockAdaptive.access = TargetAccess.On;
   });
 
   it('offers to try again when the log could not be read', () => {

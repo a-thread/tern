@@ -1,13 +1,13 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { TargetAccess, TargetPrompt } from '@/domain/food/models/targetPrompt';
 import { EstimateReadyCard } from './EstimateReadyCard';
 
 const mockNavigate = jest.fn();
 jest.mock('@/navigation/useAppNavigation', () => ({
   useRootNavigation: () => ({ navigate: mockNavigate }),
 }));
-let mockNeedsAim = false;
 const mockTurnOff = jest.fn();
 const mockUpdate = jest.fn();
 jest.mock('@/domain/settings/SettingsContext', () => ({
@@ -16,13 +16,12 @@ jest.mock('@/domain/settings/SettingsContext', () => ({
     updateSettings: mockUpdate,
   }),
 }));
-let mockOfferEstimate = true;
-let mockLocked = true;
+let mockAccess: TargetAccess;
+let mockPrompt: TargetPrompt;
 jest.mock('@/domain/food/hooks/useAdaptiveTarget', () => ({
   useAdaptiveTarget: () => ({
-    offerEstimate: mockOfferEstimate,
-    needsAim: mockNeedsAim,
-    locked: mockLocked,
+    access: mockAccess,
+    prompt: mockPrompt,
     turnOff: mockTurnOff,
   }),
 }));
@@ -30,9 +29,8 @@ jest.mock('@/domain/food/hooks/useAdaptiveTarget', () => ({
 const TITLE = 'Tern can now estimate your energy use';
 
 beforeEach(() => {
-  mockNeedsAim = false;
-  mockOfferEstimate = true;
-  mockLocked = true;
+  mockAccess = TargetAccess.Locked;
+  mockPrompt = TargetPrompt.Offer;
   mockTurnOff.mockClear();
   mockNavigate.mockClear();
   mockUpdate.mockClear();
@@ -46,7 +44,7 @@ describe('EstimateReadyCard', () => {
   });
 
   it('turns the target on and opens it for someone who already has Plus', () => {
-    mockLocked = false;
+    mockAccess = TargetAccess.Off;
     render(<EstimateReadyCard />);
     fireEvent.press(screen.getByText('Turn on target suggestions'));
     expect(mockUpdate).toHaveBeenCalledWith({
@@ -67,9 +65,8 @@ describe('EstimateReadyCard', () => {
   });
 
   it('keeps asking for an aim until one is picked', () => {
-    mockOfferEstimate = false;
-    mockLocked = false;
-    mockNeedsAim = true;
+    mockAccess = TargetAccess.On;
+    mockPrompt = TargetPrompt.PickAim;
     render(<EstimateReadyCard />);
     fireEvent.press(screen.getByText('Pick an aim to get suggestions.'));
     expect(mockNavigate).toHaveBeenCalledWith('Settings', {
@@ -81,7 +78,7 @@ describe('EstimateReadyCard', () => {
   });
 
   it('shows nothing when there is nothing to offer', () => {
-    mockOfferEstimate = false;
+    mockPrompt = TargetPrompt.None;
     render(<EstimateReadyCard />);
     expect(screen.queryByText(TITLE)).toBeNull();
   });
