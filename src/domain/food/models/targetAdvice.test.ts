@@ -19,6 +19,7 @@ describe('adviseTarget', () => {
     expect(adviseTarget(ready, Aim.Maintain, 2000)).toEqual({
       suggestion: 2100,
       heldBack: false,
+      cutsHeld: false,
     });
   });
 
@@ -27,6 +28,7 @@ describe('adviseTarget', () => {
     expect(adviseTarget(little, Aim.Lose, 2000)).toEqual({
       suggestion: 2000,
       heldBack: true,
+      cutsHeld: true,
     });
   });
 });

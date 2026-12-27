@@ -2,9 +2,16 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import { addDays, weekStartKey } from '@shared/utils/date';
 import { Meal } from '../models/foodEntry';
+import { mockPlus } from '../../subscription/subscription.mock';
 import { useAdaptiveTarget } from './useAdaptiveTarget';
 import { Aim } from '../../settings/models/aim';
 
+jest.mock(
+  '../../subscription/SubscriptionContext',
+  () =>
+    jest.requireActual('../../subscription/subscription.mock')
+      .subscriptionContextMock,
+);
 const TODAY = '2026-10-29';
 
 const mockUpdate = jest.fn();
@@ -34,10 +41,14 @@ const mockWeights = Array.from({ length: 45 }, (_, k) => {
     loggedAt: `${addDays(TODAY, -i)}T12:00:00`,
   };
 }).reverse();
+let mockReadFails = false;
 // Stable functions, like the real context's callbacks: new ones each render would reload forever.
 const mockFoodContext = {
   foodLog: [],
-  loadHistory: async () => mockFood,
+  loadHistory: async () => {
+    if (mockReadFails) throw new Error('offline');
+    return mockFood;
+  },
   loadSkippedHistory: async () => ({}),
 };
 jest.mock('../FoodContext', () => ({ useFood: () => mockFoodContext }));
@@ -51,11 +62,15 @@ jest.mock('../../weight/WeightContext', () => ({
 }));
 
 beforeEach(() => {
+  mockPlus.active = true;
+  mockReadFails = false;
   mockUnwell = new Set<string>();
   mockUpdate.mockReset();
   mockSettings = {
     trackFood: true,
     trackCalories: true,
+    showCalories: true,
+    onboarding: { estimateOfferHidden: false },
     trackWeight: true,
     adaptTarget: true,
     aim: Aim.LoseSlowly,
@@ -128,6 +143,26 @@ describe('useAdaptiveTarget', () => {
     expect(macroTargets.protein).toBeLessThan(131);
   });
 
+  it('suggests nothing to someone who hides calorie counts', async () => {
+    mockSettings.showCalories = false;
+    const { result } = await settle();
+    await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
+    expect(result.current.showSuggestion).toBe(false);
+  });
+
+  it('says when the log could not be read, and reads it again on retry', async () => {
+    jest.spyOn(console, 'warn').mockImplementationOnce(() => {});
+    mockReadFails = true;
+    const { result } = await settle();
+    expect(result.current.failed).toBe(true);
+    expect(result.current.estimate).toBeNull();
+
+    mockReadFails = false;
+    await act(async () => result.current.retry());
+    expect(result.current.failed).toBe(false);
+    expect(result.current.estimate?.status).toBe('ready');
+  });
+
   it('holds off after "Not now" until next week', async () => {
     mockSettings.lastSuggestionWeek = weekStartKey(TODAY);
     const { result } = await settle();
@@ -139,7 +174,10 @@ describe('useAdaptiveTarget', () => {
     const { result } = await settle();
     await waitFor(() => expect(result.current.showSuggestion).toBe(true));
     act(() => result.current.turnOff());
-    expect(mockUpdate).toHaveBeenCalledWith({ adaptTarget: false });
+    expect(mockUpdate).toHaveBeenCalledWith({
+      adaptTarget: false,
+      onboarding: { estimateOfferHidden: true },
+    });
   });
 
   it('does nothing while off, and is unavailable without weight tracking', async () => {
@@ -152,5 +190,57 @@ describe('useAdaptiveTarget', () => {
     const noWeight = renderHook(() => useAdaptiveTarget());
     expect(noWeight.result.current.available).toBe(false);
     expect(noWeight.result.current.showSuggestion).toBe(false);
+  });
+});
+
+describe('useAdaptiveTarget without Tern Plus', () => {
+  beforeEach(() => {
+    mockPlus.active = false;
+  });
+
+  it('offers no target, but says the log could power one', async () => {
+    const { result } = await settle();
+    expect(result.current.locked).toBe(true);
+    expect(result.current.showSuggestion).toBe(false);
+    expect(result.current.offerEstimate).toBe(true);
+  });
+
+  it('stops working it out once the offer is turned down', async () => {
+    mockSettings.onboarding = { estimateOfferHidden: true };
+    const { result } = await settle();
+    expect(result.current.estimate).toBeNull();
+    expect(result.current.offerEstimate).toBe(false);
+  });
+
+  it('stays quiet for someone unwell', async () => {
+    mockUnwell = new Set([TODAY]);
+    const { result } = await settle();
+    expect(result.current.offerEstimate).toBe(false);
+  });
+
+  it('stays quiet for someone already eating little', async () => {
+    const usual = { ...mockFood };
+    for (const day of Object.keys(mockFood)) {
+      mockFood[day] = usual[day].map((f) => ({ ...f, calories: 400 }));
+    }
+    const { result } = await settle();
+    expect(result.current.estimate?.status).toBe('ready');
+    expect(result.current.offerEstimate).toBe(false);
+    Object.assign(mockFood, usual);
+  });
+
+  it('stays quiet for someone who hides calories', async () => {
+    mockSettings.showCalories = false;
+    const { result } = await settle();
+    expect(result.current.offerEstimate).toBe(false);
+  });
+});
+
+describe('useAdaptiveTarget with Plus and the target off', () => {
+  it('says the log could power it', async () => {
+    mockSettings.adaptTarget = false;
+    const { result } = await settle();
+    expect(result.current.showSuggestion).toBe(false);
+    expect(result.current.offerEstimate).toBe(true);
   });
 });

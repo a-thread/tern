@@ -38,10 +38,14 @@ export function useTargetActions(suggestion: number | null) {
     [updateSettings, week],
   );
 
-  /** Opting out entirely; Settings turns it back on. */
+  /** Opting out entirely, offer included; Settings turns it back on. */
   const turnOff = useCallback(
-    () => updateSettings({ adaptTarget: false }),
-    [updateSettings],
+    () =>
+      updateSettings({
+        adaptTarget: false,
+        onboarding: { ...settings.onboarding, estimateOfferHidden: true },
+      }),
+    [settings.onboarding, updateSettings],
   );
 
   return { apply, dismiss, turnOff };

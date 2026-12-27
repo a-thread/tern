@@ -660,12 +660,18 @@ export const settings: Messages<typeof en> = {
       'El rango que se muestra en tus barras de consumo. Empieza alrededor de tu meta de calorías, y puedes ajustarlo a tu gusto.',
   },
   adaptiveTargetCard: {
+    pickAnAim: 'Elige un objetivo para recibir sugerencias.',
+    comesWithTernPlus: 'Viene con Tern Plus',
     adaptiveTarget: 'Meta adaptativa',
     adaptMyTarget: 'Adaptar mi meta',
     learnsHowMuchEnergy:
       'Aprende cuánta energía gastas a partir de tu registro y tu tendencia de peso',
     needsWeightTracked: 'Requiere registrar el peso',
     aimingTo: 'Quiero',
+    couldNotReadLog: 'No se pudo leer tu registro.',
+    tryAgain: 'Reintentar',
+    countsHidden:
+      'Las sugerencias están en pausa mientras las calorías están ocultas.',
     workingItOut: 'Calculando…',
     learningYourEnergyUse: 'Aprendiendo cuánta energía gastas',
     ofDaysLoggedOf:

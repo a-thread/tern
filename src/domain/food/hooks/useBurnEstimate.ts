@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays } from '@shared/utils/date';
@@ -20,11 +20,14 @@ export function useBurnEstimate(enabled: boolean) {
   const today = useDayKey();
   const excludedDays = useMemo(() => unwellExclusion(unwellDays), [unwellDays]);
   const [estimate, setEstimate] = useState<BurnEstimate | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   // Recomputed when the log or weigh-ins change (they're triggers, not inputs).
   useEffect(() => {
     if (!enabled) {
       setEstimate(null);
+      setFailed(false);
       return;
     }
     let cancelled = false;
@@ -33,6 +36,7 @@ export function useBurnEstimate(enabled: boolean) {
     Promise.all([loadHistory(from, to), loadSkippedHistory(from, to)])
       .then(([foodByDay, skippedByDay]) => {
         if (cancelled) return;
+        setFailed(false);
         setEstimate(
           estimateBurn({
             foodByDay,
@@ -43,7 +47,10 @@ export function useBurnEstimate(enabled: boolean) {
           }),
         );
       })
-      .catch((e) => console.warn('Could not work out the adaptive target', e));
+      .catch((e) => {
+        console.warn('Could not work out the adaptive target', e);
+        if (!cancelled) setFailed(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -55,10 +62,18 @@ export function useBurnEstimate(enabled: boolean) {
     weightEntries,
     foodLog.length,
     excludedDays,
+    attempt,
   ]);
+
+  const retry = useCallback(() => {
+    setFailed(false);
+    setAttempt((n) => n + 1);
+  }, []);
 
   return {
     estimate,
+    failed,
+    retry,
     // Unwell, or just after: eating then isn't a pattern to follow.
     holding: excludedDays.has(today),
   };

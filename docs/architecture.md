@@ -75,7 +75,8 @@ Ternaries, health data consent, the Plus check and the shared common foods stay 
 
 ## Tern Plus
 
-Tracking is free. Tern Plus adds online food search (`useFoodLookup`), ternaries and sync; barcode scanning stays free. Buying needs no
+Tracking is free. Tern Plus adds online food search (`useFoodLookup`), the adaptive calorie
+target (`useAdaptiveTarget`), ternaries and sync; barcode scanning stays free. Buying needs no
 account, which only sync and ternaries do. A free trial is shown only as the store reports it,
 and [`TrialReminderSync`](../src/auth-gate/components/TrialReminderSync/TrialReminderSync.tsx) warns before it ends. The store is
 the source of truth: [`SubscriptionContext`](../src/domain/subscription/SubscriptionContext.tsx)

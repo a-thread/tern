@@ -21,10 +21,6 @@ export const welcome: Messages<typeof en> = {
     showIt: 'Mostrar',
     showIntakeBars: 'Mostrar barras de consumo',
     caloriesAgainstASoft: 'Calorias numa zona flexível, em Comida e Hoje',
-    adaptMyTarget: 'Adaptar minha meta',
-    learnsHowMuchEnergy:
-      'Aprende quanta energia você gasta com base no seu registro e na tendência de peso',
-    aimingTo: 'Objetivo',
   },
   wizardStep: {
     skip: 'Pular',
