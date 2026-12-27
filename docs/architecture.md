@@ -50,7 +50,8 @@ migrations. Every data table is listed once in
 all read that list.
 
 Settings › Your data exports a `.json` file, which "Restore from a file" merges back in. Rows
-already on the phone win. The phone's files are also covered by Android Auto Backup and iCloud.
+already on the phone win; settings are the file's, except on a synced account, which keeps its
+own. The phone's files are also covered by Android Auto Backup and iCloud.
 
 Tern doesn't encrypt the database itself: the OS encrypts app files at rest. The sign-in
 session is the exception. [`secureSessionStorage.ts`](../src/shared/backend/secureSessionStorage.ts)

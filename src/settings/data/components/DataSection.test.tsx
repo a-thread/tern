@@ -1,6 +1,12 @@
 import React from 'react';
 import { Alert, Platform, Text } from 'react-native';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react-native';
 
 import { ToastProvider } from '@shared/state/ToastContext';
 import { DataProvider } from '@/domain/settings/DataContext';
@@ -11,9 +17,20 @@ import {
   SubscriptionProvider,
   useSubscription,
 } from '@/domain/subscription/SubscriptionContext';
+import { createMigratedSqlJsDb } from '@shared/backend/localDb.sqljs';
+import { syncedData } from '@/accountMoves';
+import {
+  BackendProvider,
+  createMemoryBackend,
+  useBackend,
+} from '@/BackendContext';
+import { createLocalDataRepository } from '@/domain/settings/dataRepository.local';
 import { DataSection } from './DataSection';
 
-jest.mock('../utils/backupFile', () => ({}));
+let mockFile = '';
+jest.mock('../utils/backupFile', () => ({
+  pickExport: async () => mockFile,
+}));
 let mockSignedIn = true;
 jest.mock('@/domain/auth/AuthContext', () => ({
   useAuth: () => ({
@@ -159,5 +176,72 @@ describe('Delete my data', () => {
   it('without one, says it erases this phone', async () => {
     mockSignedIn = false;
     expect(await warning()).toMatch(/from this phone\..*Tern starts fresh/);
+  });
+});
+
+describe('Restore from a file', () => {
+  // The app's own chain: the section, the backend's reload wrapper, then the phone's database.
+  function FromBackend() {
+    return (
+      <DataProvider repo={useBackend().data}>
+        <Checked />
+        <DataSection />
+      </DataProvider>
+    );
+  }
+
+  /** Restores a file holding one setting; returns the settings saved before and after. */
+  async function restore(status: SubscriptionStatus, saved: object | null) {
+    const db = await createMigratedSqlJsDb();
+    if (saved) {
+      await db.run(
+        "INSERT INTO settings (id, data, updated_at) VALUES (1, ?, '2026-10-01')",
+        [JSON.stringify(saved)],
+      );
+    }
+    const phone = createLocalDataRepository(db);
+    const data = mockSignedIn
+      ? syncedData(phone, repo, db, 'me')
+      : createLocalDataRepository(db);
+    mockFile = JSON.stringify({
+      ...(await phone.exportAll()),
+      settings: { stepGoal: 3000 },
+      restDays: [{ day: '2026-10-18' }],
+    });
+    render(
+      <ToastProvider>
+        <SubscriptionProvider
+          repo={createMemorySubscriptionRepository(status)}
+          userId={mockSignedIn ? 'me' : null}
+        >
+          <BackendProvider backend={{ ...createMemoryBackend(), data }}>
+            <FromBackend />
+          </BackendProvider>
+        </SubscriptionProvider>
+      </ToastProvider>,
+    );
+    await screen.findByText('checked');
+    fireEvent.press(screen.getByText('Restore from a file'));
+    await waitFor(() => expect(Alert.alert).toHaveBeenCalled());
+    const [, , buttons] = jest.mocked(Alert.alert).mock.calls[0];
+    await act(async () => {
+      buttons!.find((b) => b.text === 'Restore')!.onPress!();
+    });
+    await screen.findByText(/Restored 1/);
+    return (await phone.exportAll()).settings;
+  }
+
+  it('with an account, keeps your settings, as the dialog says', async () => {
+    const mine = { stepGoal: 8000, firstName: 'Sam' };
+    expect(await restore(PLUS, mine)).toEqual(mine);
+  });
+
+  it('with an account that never saved settings, saves none', async () => {
+    expect(await restore(PLUS, null)).toBeNull();
+  });
+
+  it("without one, replaces them with the file's, as the dialog says", async () => {
+    mockSignedIn = false;
+    expect(await restore(NONE, { stepGoal: 8000 })).toEqual({ stepGoal: 3000 });
   });
 });

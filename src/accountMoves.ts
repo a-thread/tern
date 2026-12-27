@@ -76,7 +76,7 @@ export function syncedData(
 ): DataRepository {
   return {
     exportAll: () => phone.exportAll(),
-    importAll: (copy) => phone.importAll!(copy),
+    importAll: (copy, options) => phone.importAll!(copy, options),
     async deleteAll() {
       // The account first, so a failure leaves the phone as it was.
       await account.deleteAll();
@@ -135,6 +135,6 @@ export function lapsedData(
       await account.deleteAccount();
       await phone.deleteAll();
     },
-    importAll: (copy) => phone.importAll!(copy),
+    importAll: (copy, options) => phone.importAll!(copy, options),
   };
 }

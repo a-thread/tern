@@ -62,7 +62,7 @@ export function createLocalDataRepository(db: LocalDb): DataRepository {
     // There is no account on the phone: deleting it is deleting what it holds.
     deleteAccount: deleteAll,
 
-    async importAll(copy) {
+    async importAll(copy, options) {
       const before = await rowCount();
       await db.transaction(async (tx) => {
         for (const spec of DataTables.ALL) {
@@ -78,7 +78,11 @@ export function createLocalDataRepository(db: LocalDb): DataRepository {
             );
           }
         }
-        if (copy.settings && typeof copy.settings === 'object') {
+        if (
+          !options?.keepSettings &&
+          copy.settings &&
+          typeof copy.settings === 'object'
+        ) {
           await tx.run(
             'INSERT OR REPLACE INTO settings (id, data, updated_at) VALUES (1, ?, ?)',
             [JSON.stringify(copy.settings), now()],
