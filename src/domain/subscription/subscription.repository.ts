@@ -7,9 +7,10 @@ import {
   type TipOption,
   TipResult,
 } from './models/subscription';
+import type { TipJarRepository } from './tipJar.repository';
 
 /** The store is the source of truth; nothing is kept in Tern's database. */
-export interface SubscriptionRepository {
+export interface SubscriptionRepository extends TipJarRepository {
   status(): Promise<SubscriptionStatus>;
   /** What can be bought, as priced for this person; empty when the store has nothing to offer. */
   plans(): Promise<PlanOption[]>;
@@ -21,10 +22,6 @@ export interface SubscriptionRepository {
   identify(userId: string | null): Promise<SubscriptionStatus>;
   /** Calls `listener` when the status changes outside the app (a renewal, a refund); returns the unsubscribe. */
   onChange(listener: (status: SubscriptionStatus) => void): () => void;
-  /** The tip jar's amounts, as priced for this person; empty when the store has none. */
-  tips(): Promise<TipOption[]>;
-  /** Leaves a tip: paid, backed out of, or waiting on the payment. Throws if the store failed. */
-  tip(id: string): Promise<TipResult>;
 }
 
 const SAMPLE_TIPS: TipOption[] = [2.99, 4.99, 9.99].map((amount) => ({
