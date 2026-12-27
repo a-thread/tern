@@ -4,6 +4,7 @@ import {
   type PlanOption,
   type SubscriptionStatus,
   Tier,
+  TrialUnit,
 } from './models/subscription';
 
 /** The store is the source of truth; nothing is kept in Tern's database. */
@@ -37,7 +38,10 @@ const sample = (
 });
 
 const SAMPLE_PLANS: PlanOption[] = [
-  sample('sample_annual', Plan.Annual, Tier.Plus, 39.99),
+  {
+    ...sample('sample_annual', Plan.Annual, Tier.Plus, 39.99),
+    trial: { count: 1, unit: TrialUnit.Month },
+  },
   sample('sample_monthly', Plan.Monthly, Tier.Plus, 4.99),
   sample('sample_supporter', Plan.Annual, Tier.Supporter, 59.99),
 ];

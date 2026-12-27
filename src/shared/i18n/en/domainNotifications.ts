@@ -1,7 +1,13 @@
 /** The `domain` words that go out as notifications. */
 export const domainNotifications = {
   /** What Android's settings call Tern's notifications. */
-  reminders: { channel: 'Reminders' },
+  reminders: {
+    channel: 'Reminders',
+    trialTitle_one: 'Your free trial ends in {{count}} day',
+    trialTitle_other: 'Your free trial ends in {{count}} days',
+    trialBody:
+      'Tern Plus is billed after that unless you cancel in your app store.',
+  },
   mealMessages: {
     lunch: 'Lunch',
     wheneverYoureReadyLog: 'Whenever you’re ready, log what you had.',

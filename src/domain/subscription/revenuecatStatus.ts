@@ -15,5 +15,8 @@ export function statusFrom(info: CustomerInfo): SubscriptionStatus {
     renews: plus.willRenew,
     expiresAt: plus.expirationDate,
     supporter: Boolean(supporter?.isActive),
+    ...(plus.periodType === 'TRIAL' && plus.expirationDate
+      ? { trialEndsAt: plus.expirationDate }
+      : {}),
   };
 }

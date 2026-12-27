@@ -81,6 +81,11 @@ export const auth = {
   paywall: {
     iAlreadyHaveAn: 'I already have an account',
     alreadySubscribed: 'Already subscribed? Sign in, or restore your purchase.',
+    startFreeTrial: 'Start free trial',
+    reminderBeforeTrialEnds_one:
+      'If notifications are on, Tern reminds you {{count}} day before the free trial ends.',
+    reminderBeforeTrialEnds_other:
+      'If notifications are on, Tern reminds you {{count}} days before the free trial ends.',
     everythingInPlusWith:
       "Everything in Plus, with a thank-you: a color of your choosing for your tern's trail on Journey.",
     yourLogOnEvery:

@@ -207,10 +207,6 @@ export const domain: Messages<typeof en> = {
     maintain: 'Manter',
     gain: 'Ganhar',
   },
-  medication: {
-    giveTheMedicationA: 'Dê um nome à medicação.',
-    keepTheNameUnder: 'Use menos de {{maxNameLength}} caracteres no nome.',
-  },
   ternExport: {
     thisFileIsntA: 'Este arquivo não é uma exportação do Tern.',
     thisExportsWeightsAre:
@@ -226,7 +222,19 @@ export const domain: Messages<typeof en> = {
     couldntSaveYourSettings:
       'Não foi possível salvar seus ajustes — talvez eles não fiquem salvos.',
   },
+  medication: {
+    giveTheMedicationA: 'Dê um nome à medicação.',
+    keepTheNameUnder: 'Use menos de {{maxNameLength}} caracteres no nome.',
+  },
   subscription: {
+    freeDays_one: '{{count}} dia grátis, depois {{price}}',
+    freeDays_other: '{{count}} dias grátis, depois {{price}}',
+    freeWeeks_one: '{{count}} semana grátis, depois {{price}}',
+    freeWeeks_other: '{{count}} semanas grátis, depois {{price}}',
+    freeMonths_one: '{{count}} mês grátis, depois {{price}}',
+    freeMonths_other: '{{count}} meses grátis, depois {{price}}',
+    freeYears_one: '{{count}} ano grátis, depois {{price}}',
+    freeYears_other: '{{count}} anos grátis, depois {{price}}',
     aYear: '{{price}} por ano',
     aMonth: '{{price}} por mês',
     saveAYear: 'Economize {{money}} por ano',

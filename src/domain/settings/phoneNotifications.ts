@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 
+import { TrialReminder } from './models/trialReminder';
 import { StreakAlerts } from './models/streakAlerts';
 import { t } from '@shared/i18n/i18n';
 
@@ -22,7 +23,7 @@ Notifications.setNotificationHandler({
   }),
 });
 
-async function setChannel(): Promise<void> {
+export async function setChannel(): Promise<void> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
       name: t('domain.reminders.channel'),
@@ -50,7 +51,7 @@ export async function prepareToNotify(): Promise<boolean> {
   return true;
 }
 
-/** Cancels one group's notifications, leaving the other's. */
+/** Cancels one group's notifications; the trial reminder belongs to neither. */
 export async function cancelScheduled(group: ScheduleGroup) {
   const scheduled =
     await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
@@ -58,8 +59,9 @@ export async function cancelScheduled(group: ScheduleGroup) {
     scheduled
       .filter(
         (n) =>
+          n.identifier !== TrialReminder.ID &&
           StreakAlerts.ALL_IDS.includes(n.identifier) ===
-          (group === ScheduleGroup.StreakAlerts),
+            (group === ScheduleGroup.StreakAlerts),
       )
       .map((n) =>
         Notifications.cancelScheduledNotificationAsync(n.identifier).catch(

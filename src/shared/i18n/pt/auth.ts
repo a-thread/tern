@@ -88,6 +88,11 @@ export const auth: Messages<typeof en> = {
   paywall: {
     iAlreadyHaveAn: 'Já tenho uma conta',
     alreadySubscribed: 'Já tem uma assinatura? Entre ou restaure sua compra.',
+    startFreeTrial: 'Começar o teste grátis',
+    reminderBeforeTrialEnds_one:
+      'Se as notificações estiverem ativadas, o Tern avisa {{count}} dia antes do fim do teste.',
+    reminderBeforeTrialEnds_other:
+      'Se as notificações estiverem ativadas, o Tern avisa {{count}} dias antes do fim do teste.',
     everythingInPlusWith:
       'Tudo do Plus, com um agradecimento: uma cor à sua escolha para o rastro da sua andorinha-do-mar na Jornada.',
     yourLogOnEvery:

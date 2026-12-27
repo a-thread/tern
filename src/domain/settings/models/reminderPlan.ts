@@ -22,6 +22,8 @@ export class NotificationLimits {
   static readonly IOS_PENDING = 64;
   /** Reserved for separately scheduled streak alerts. */
   static readonly STREAK_RESERVE = 4;
+  /** And for the trial-ending reminder, which may be weeks out. */
+  static readonly TRIAL_RESERVE = 1;
   /** Triggers needed to silence a repeating reminder for a rest day. */
   static readonly REST_DAY_TRIGGERS = 7;
 }
@@ -41,7 +43,11 @@ export function rotationDays(
       (n, r) => n + (quiet?.(r) ? NotificationLimits.REST_DAY_TRIGGERS : 1),
       0,
     );
-  const budget = limit - NotificationLimits.STREAK_RESERVE - fixed;
+  const budget =
+    limit -
+    NotificationLimits.STREAK_RESERVE -
+    NotificationLimits.TRIAL_RESERVE -
+    fixed;
   return Math.max(1, Math.min(maxDays, Math.floor(budget / rotating)));
 }
 

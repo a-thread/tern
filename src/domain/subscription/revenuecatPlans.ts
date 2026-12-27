@@ -3,8 +3,10 @@ import {
   type PlanOption,
   SubscriptionConfig,
   Tier,
+  type Trial,
 } from './models/subscription';
 import type { PurchasesApi, StorePackage } from './purchasesApi';
+import { loadTrials } from './revenuecatTrials';
 
 const PLANS: Record<string, Plan> = {
   MONTHLY: Plan.Monthly,
@@ -15,7 +17,11 @@ const PLANS: Record<string, Plan> = {
 const NOT_OFFERED = new Set(['LIFETIME']);
 
 /** Supporter is a custom yearly package; founding pricing is Plus-only. */
-const optionFrom = (pkg: StorePackage, founding: boolean): PlanOption => {
+const optionFrom = (
+  pkg: StorePackage,
+  founding: boolean,
+  trial: Trial | undefined,
+): PlanOption => {
   const supporter = pkg.identifier === SubscriptionConfig.SUPPORTER_PACKAGE;
   const plan = supporter ? Plan.Annual : (PLANS[pkg.packageType] ?? Plan.Other);
   return {
@@ -26,6 +32,7 @@ const optionFrom = (pkg: StorePackage, founding: boolean): PlanOption => {
     price: pkg.product.priceString,
     amount: pkg.product.price,
     currency: pkg.product.currencyCode,
+    ...(trial ? { trial } : {}),
   };
 };
 
@@ -43,7 +50,8 @@ async function offering(api: PurchasesApi) {
 
 export async function loadPlans(api: PurchasesApi): Promise<PlanOption[]> {
   const { packages, founding } = await offering(api);
-  return packages.map((p) => optionFrom(p, founding));
+  const free = await loadTrials(api, packages);
+  return packages.map((p, i) => optionFrom(p, founding, free[i]));
 }
 
 export const findPlan = async (api: PurchasesApi, id: string) =>

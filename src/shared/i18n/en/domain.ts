@@ -199,10 +199,6 @@ export const domain = {
     maintain: 'Maintain',
     gain: 'Gain',
   },
-  medication: {
-    giveTheMedicationA: 'Give the medication a name.',
-    keepTheNameUnder: 'Keep the name under {{maxNameLength}} characters.',
-  },
   ternExport: {
     thisFileIsntA: "This file isn't a Tern export.",
     thisExportsWeightsAre:
@@ -218,7 +214,19 @@ export const domain = {
     couldntSaveYourSettings:
       "Couldn't save your settings — they may not stick.",
   },
+  medication: {
+    giveTheMedicationA: 'Give the medication a name.',
+    keepTheNameUnder: 'Keep the name under {{maxNameLength}} characters.',
+  },
   subscription: {
+    freeDays_one: '{{count}} day free, then {{price}}',
+    freeDays_other: '{{count}} days free, then {{price}}',
+    freeWeeks_one: '{{count}} week free, then {{price}}',
+    freeWeeks_other: '{{count}} weeks free, then {{price}}',
+    freeMonths_one: '{{count}} month free, then {{price}}',
+    freeMonths_other: '{{count}} months free, then {{price}}',
+    freeYears_one: '{{count}} year free, then {{price}}',
+    freeYears_other: '{{count}} years free, then {{price}}',
     aYear: '{{price}} a year',
     aMonth: '{{price}} a month',
     saveAYear: 'Save {{money}} a year',
