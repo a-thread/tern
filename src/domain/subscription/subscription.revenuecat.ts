@@ -177,6 +177,45 @@ export function createRevenueCatSubscriptionRepository(
   };
   const phoneHasPlus = async () =>
     (await api.isAnonymous()) && statusFrom(await api.getCustomerInfo()).active;
+  const note = (e: unknown) =>
+    console.warn('Could not keep track of the purchase to move', e);
+  /** Whether a purchase made on the phone still has to move to this account. Ask before logIn. */
+  const hasPurchaseToMove = async (userId: string) => {
+    const onPhone = await phoneHasPlus().catch((e) => {
+      // Signing in matters more than moving a purchase.
+      console.warn('Could not check for a purchase on the phone', e);
+      return false;
+    });
+    // Kept, since after logIn the phone no longer looks like it holds one.
+    if (onPhone) await pending.set(userId).catch(note);
+    return onPhone || (await pending.get().catch(() => null)) === userId;
+  };
+  const movePurchase = async (account: SubscriptionStatus) => {
+    try {
+      const { customerInfo } = await api.syncPurchasesForResult();
+      await pending.clear().catch(note);
+      return statusFrom(customerInfo);
+    } catch (e) {
+      console.warn('Could not move the purchase to the account', e);
+      // Without Plus of its own, "no Plus" would be a guess about someone who paid.
+      if (account.active) return account;
+      throw e;
+    }
+  };
+  const signIn = async (userId: string) => {
+    // RevenueCat doesn't always carry a phone purchase into an account it already knows.
+    const move = await hasPurchaseToMove(userId);
+    const account = statusFrom((await api.logIn(userId)).customerInfo);
+    // Moved even if the account has Plus, or the phone's subscription is lost when that ends.
+    return move ? movePurchase(account) : account;
+  };
+  const signOut = async () =>
+    // Logging out an anonymous user is an error in RevenueCat; there's nothing to undo.
+    statusFrom(
+      (await api.isAnonymous())
+        ? await api.getCustomerInfo()
+        : await api.logOut(),
+    );
   const tipPackages = async () =>
     (await api.getOfferings()).all?.[SubscriptionConfig.TIPS_OFFERING]
       ?.availablePackages ?? [];
@@ -225,40 +264,7 @@ export function createRevenueCatSubscriptionRepository(
         throw error;
       }
     },
-    async identify(userId) {
-      if (userId) {
-        // Bought on the phone before signing in: RevenueCat doesn't always carry that into
-        // an account it already knows.
-        const onPhone = await phoneHasPlus().catch((e) => {
-          // Signing in matters more than moving a purchase.
-          console.warn('Could not check for a purchase on the phone', e);
-          return false;
-        });
-        const note = (e: unknown) =>
-          console.warn('Could not keep track of the purchase to move', e);
-        // Noted first: after logIn the phone no longer looks like it holds a purchase.
-        if (onPhone) await pending.set(userId).catch(note);
-        const carried =
-          onPhone || (await pending.get().catch(() => null)) === userId;
-        const next = statusFrom((await api.logIn(userId)).customerInfo);
-        if (!carried) return next;
-        // Even with Plus of its own, or the phone's subscription is lost when that ends.
-        try {
-          const { customerInfo } = await api.syncPurchasesForResult();
-          await pending.clear().catch(note);
-          return statusFrom(customerInfo);
-        } catch (e) {
-          console.warn('Could not move the purchase to the account', e);
-          // Without Plus of its own, "no Plus" would be a guess about someone who paid.
-          if (next.active) return next;
-          throw e;
-        }
-      }
-      // Logging out an anonymous user is an error in RevenueCat; there's nothing to undo.
-      if (await api.isAnonymous())
-        return statusFrom(await api.getCustomerInfo());
-      return statusFrom(await api.logOut());
-    },
+    identify: (userId) => (userId ? signIn(userId) : signOut()),
     onChange(listener) {
       const handle = (info: CustomerInfo) => listener(statusFrom(info));
       api.addCustomerInfoUpdateListener(handle);
