@@ -22,6 +22,14 @@ export const shared = {
     more: 'More',
   },
   tabHeader: { settings: 'Settings' },
+  paceReason: {
+    losing: 'You’re losing about {{amount}} a week.',
+    gaining: 'You’re gaining about {{amount}} a week.',
+    steady: 'Your weight is holding about steady.',
+    aimLose: 'This aim is for losing about {{amount}} a week.',
+    aimSteady: 'This aim is for holding steady.',
+    aimGain: 'This aim is for gaining about {{amount}} a week.',
+  },
   calorieTargetPicker: {
     caloriesPerDay: 'calories per day',
   },

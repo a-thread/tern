@@ -39,6 +39,7 @@ export function useAdaptiveTarget() {
     estimate,
     suggestion,
     note: targetNote({ prompt, settings, advice, holding, week }),
+    paceGap: advice?.paceGap ?? null,
     failed,
     retry,
     ...useTargetActions(suggestion),

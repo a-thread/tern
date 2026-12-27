@@ -27,7 +27,12 @@ const PLUS = { unlocked: true, locked: false };
 const NO_PLUS = { unlocked: false, locked: true };
 const UNKNOWN = { unlocked: false, locked: false };
 
-const advice = { suggestion: 2000, heldBack: false, cutsHeld: false };
+const advice = {
+  suggestion: 2000,
+  heldBack: false,
+  cutsHeld: false,
+  paceGap: null,
+};
 
 const prompt = (
   access: TargetAccess,
