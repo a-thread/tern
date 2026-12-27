@@ -44,9 +44,17 @@ export function AdaptiveTargetCard() {
         {adaptive.locked ? (
           <Row
             title={t('settings.adaptiveTargetCard.adaptMyTarget')}
-            sub={t('settings.adaptiveTargetCard.comesWithTernPlus')}
-            chevron
-            onPress={() => navigation.navigate('Plus', { showTarget: true })}
+            sub={
+              settings.showCalories
+                ? t('settings.adaptiveTargetCard.comesWithTernPlus')
+                : t('settings.adaptiveTargetCard.countsHidden')
+            }
+            chevron={settings.showCalories}
+            onPress={
+              settings.showCalories
+                ? () => navigation.navigate('Plus', { showTarget: true })
+                : undefined
+            }
           />
         ) : (
           <ToggleRow

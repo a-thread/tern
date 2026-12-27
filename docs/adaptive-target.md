@@ -58,6 +58,8 @@ week. Nothing ever applies automatically. The card on Today says why it's showin
 setting is on, and what the estimate is based on) and carries "Turn off suggestions", which
 sets `adaptTarget` to false in one tap; Settings turns it back on.
 
+While calorie counts are hidden, nothing is estimated on screen, suggested or sold.
+
 ## Unwell days
 
 Days marked unwell are left out so a bout of illness doesn't move the target:

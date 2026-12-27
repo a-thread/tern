@@ -51,6 +51,15 @@ describe('AdaptiveTargetCard without Tern Plus', () => {
     expect(mockNavigate).toHaveBeenCalledWith('Plus', { showTarget: true });
   });
 
+  it("isn't sold to someone who hides calorie counts, who'd get nothing", () => {
+    mockShowCalories = false;
+    render(<AdaptiveTargetCard />);
+    expect(screen.queryByText('Comes with Tern Plus')).toBeNull();
+    expect(screen.getByText(/calorie counts are hidden/i)).toBeTruthy();
+    fireEvent.press(screen.getByText('Adapt my target'));
+    expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
   it("isn't sold while the store hasn't answered", () => {
     mockAdaptive.locked = false;
     render(<AdaptiveTargetCard />);

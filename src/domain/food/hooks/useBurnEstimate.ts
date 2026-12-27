@@ -27,6 +27,7 @@ export function useBurnEstimate(enabled: boolean) {
   useEffect(() => {
     if (!enabled) {
       setEstimate(null);
+      setFailed(false);
       return;
     }
     let cancelled = false;

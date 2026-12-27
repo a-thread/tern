@@ -16,11 +16,7 @@ jest.mock('@/domain/settings/SettingsContext', () => ({
   useSettings: () => ({ settings: mockSettings, updateSettings: mockUpdate }),
 }));
 jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => null }));
-const mockPaywall = jest.fn();
-jest.mock('../PaywallScreen', () => (props: object) => {
-  mockPaywall(props);
-  return null;
-});
+jest.mock('../PaywallScreen', () => () => null);
 
 const navigation = { goBack: jest.fn(), popTo: jest.fn() };
 const open = (params?: { showTarget?: boolean }) =>
@@ -38,14 +34,6 @@ describe('PlusScreen', () => {
     mockPlus.active = false;
     open();
     expect(navigation.goBack).not.toHaveBeenCalled();
-  });
-
-  it('lists the target for someone who tapped it, even with counts hidden', () => {
-    mockPlus.active = false;
-    open({ showTarget: true });
-    expect(mockPaywall).toHaveBeenLastCalledWith(
-      expect.objectContaining({ calorieTarget: true }),
-    );
   });
 
   it('goes back once Plus is on', () => {
