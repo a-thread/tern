@@ -687,6 +687,7 @@ export const settings: Messages<typeof en> = {
     suggestedTarget: 'Meta sugerida: {{suggestion}}',
     use: 'Usar {{suggestion}}',
     yourTargetFitsYour: 'Por ahora, tu meta va bien con tu objetivo.',
+    noNewSuggestion: 'No habrá otra sugerencia hasta la próxima semana.',
     cutHeldBack:
       'Por ahora Tern no sugerirá comer menos. Si la comida o el peso te pesan, un médico o alguien de confianza puede ayudarte.',
     howThisWorks: 'Cómo funciona',

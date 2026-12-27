@@ -220,19 +220,23 @@ doesn't ask for notification permission until a reminder is chosen.
 
 ## Your data
 
-Signed-in accounts get Settings → _Your data_: **Export my data** shares a JSON
-copy (weights in pounds) through the system share sheet, and **Delete my data**
-erases every `tern.*` row for the account and signs you out, keeping the login.
+Everyone gets Settings → _Your data_. **Export my data** saves a JSON copy (weights in
+pounds) of what's on the phone: to a folder you choose on Android, through the share sheet on
+iPhone. **Delete my data** erases the phone's log, and for a signed-in account every `tern.*`
+row too, then signs you out, keeping the login.
 **Delete my account** removes the login too, through the `tern.delete_my_account()`
 function (`20260922000000_delete_account.sql`; run it in the SQL Editor). The public
 instructions Google Play asks for are at `docs/delete-account/` (https://purlieus.dev/tern/delete-account/).
 
-**Restore from a file** writes to the phone, which syncs to the account. Older app
-versions instead call `tern.import_my_data(copy jsonb)`
-(`20261022000000_import_my_data.sql`), so keep it. It adds an export's rows to the caller's
-account, keeping anything already there and skipping rows that don't fit, and lets the "only
-today" triggers on waypoints, rest days and movement stand aside for that one transaction
-so past days can come in. Points must still match their source.
+**Restore from a file** adds an export's rows to the phone's database, keeping anything
+already there and skipping rows that don't fit. With Tern Plus they then reach the account
+by sync, as does a phone's log when someone first takes out Plus: `tern.sync_push`
+(`20261129000000_phone_first_sync.sql`) lets the "only today" triggers stand aside so past
+days can come in. Run that migration before shipping, or nothing syncs.
+
+The app no longer calls `tern.import_my_data(copy jsonb)`, which restored straight into the
+account. It stays in the database for older versions, and `dataTables.test.ts` still checks
+that its newest definition reads every data table.
 
 ## Step goal
 

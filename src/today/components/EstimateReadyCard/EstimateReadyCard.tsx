@@ -7,6 +7,7 @@ import { Group, Icon, IconBadge, Row } from '@shared/components/ui';
 import { LinkButton } from '@shared/components/LinkButton/LinkButton';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
+import { TargetAccess, TargetPrompt } from '@/domain/food/models/targetPrompt';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 
@@ -17,9 +18,11 @@ import { t } from '@shared/i18n/i18n';
 export function EstimateReadyCard() {
   const { colors } = useTheme();
   const { settings, updateSettings } = useSettings();
-  const { offerEstimate, needsAim, locked, turnOff } = useAdaptiveTarget();
+  const { access, prompt, turnOff } = useAdaptiveTarget();
   const navigation = useRootNavigation();
-  if (!offerEstimate && !needsAim) return null;
+  const needsAim = prompt === TargetPrompt.PickAim;
+  if (!needsAim && prompt !== TargetPrompt.Offer) return null;
+  const locked = access === TargetAccess.Locked;
 
   const hide = () =>
     updateSettings({
