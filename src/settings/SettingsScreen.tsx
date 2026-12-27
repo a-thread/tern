@@ -35,7 +35,7 @@ import { dataSummary } from './models/dataSummary';
 import { logHome } from './models/logHome';
 import { usePlusLapsed } from './hooks/usePlusLapsed';
 import { useAuth } from '../domain/auth/AuthContext';
-import { useSubscription } from '../domain/subscription/SubscriptionContext';
+import { useTipJar } from '../domain/tip-jar/TipJarContext';
 import { aboutSummary } from './about/models/aboutSummary';
 import { t } from '@shared/i18n/i18n';
 
@@ -51,7 +51,7 @@ export default function SettingsScreen({ navigation }: Props) {
   const sleepLine = useSleepSummary();
   const auth = useAuth();
   const lapsed = usePlusLapsed();
-  const hasTips = useSubscription().tips.length > 0;
+  const hasTips = useTipJar().tips.length > 0;
   const home = auth
     ? logHome({ signedIn: Boolean(auth.session), lapsed })
     : null;
