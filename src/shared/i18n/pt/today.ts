@@ -156,6 +156,11 @@ export const today: Messages<typeof en> = {
     moreMovement: '+ Mais movimento',
     logMovement2: '+ Registrar movimento',
   },
+  estimateReadyCard: {
+    turnOnSuggestions: 'Ativar sugestões de meta',
+    ternCanNowEstimate: 'O Tern já pode estimar seu gasto de energia',
+    comesWithTernPlus: 'Com o seu próprio registro, com o Tern Plus',
+  },
   targetSuggestionCard: {
     yourCalorieTarget: 'Sua meta de calorias',
     yourTargetCouldBe:

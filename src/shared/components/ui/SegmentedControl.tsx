@@ -19,7 +19,8 @@ export function SegmentedControl<T extends string>({
   style,
 }: {
   options: readonly T[];
-  value: T;
+  /** Null while nothing has been picked. */
+  value: T | null;
   onChange: (option: T) => void;
   /** The text shown for an option; defaults to the option itself. */
   label?: (option: T) => string;

@@ -30,9 +30,11 @@ const STORE = storeName();
 /** What Supporter adds, said plainly under its name. */
 const SUPPORTER_THANKS = t('auth.paywall.everythingInPlusWith');
 
-// Honest about what's free: the phone's own backup and export already keep a log safe, so
-// Plus is the log on every phone, and keeping Tern going.
+const CALORIE_TARGET = t('auth.paywall.calorieTargetThatLearns');
 const WHAT_PLUS_ADDS = [
+  t('auth.paywall.onlineFoodSearch'),
+  CALORIE_TARGET,
+  t('auth.paywall.ternariesWithFriends'),
   t('auth.paywall.yourLogOnEvery'),
   t('auth.paywall.ternKeptGoingWith'),
 ];
@@ -46,10 +48,13 @@ const FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
 export default function PaywallScreen({
   onBack,
   onSignIn,
+  calorieTarget = true,
 }: {
   onBack: () => void;
   /** Given where someone signed out may already have an account. */
   onSignIn?: () => void;
+  /** False for someone who doesn't count calories, so none is pitched to them. */
+  calorieTarget?: boolean;
 }) {
   const s = useStyles();
   const { ready, plans, refreshPlans, purchase, restore } = useSubscription();
@@ -91,6 +96,9 @@ export default function PaywallScreen({
   const unavailable = ready && !plans.length;
   const trial = plans.find((p) => p.id === chosen)?.trial;
   const reminded = trial && trialGetsReminder(trial);
+  const adds = WHAT_PLUS_ADDS.filter(
+    (text) => calorieTarget || text !== CALORIE_TARGET,
+  );
   const describe = (option: PlanOption) =>
     [
       hasTrial(option) && trialLabel(option),
@@ -112,7 +120,7 @@ export default function PaywallScreen({
     <AuthLayout
       showMark
       title={t('auth.paywall.ternPlus')}
-      subtitle={t('auth.paywall.everythingInTernStays')}
+      subtitle={t('auth.paywall.trackingStaysFree')}
       onBack={onBack}
     >
       <AuthBanner variant='error' message={error || null} />
@@ -121,7 +129,7 @@ export default function PaywallScreen({
         message={unavailable ? t('auth.paywall.ternPlusCantBe') : info}
       />
 
-      <BulletList items={WHAT_PLUS_ADDS.map((text) => ({ text }))} />
+      <BulletList items={adds.map((text) => ({ text }))} />
 
       {plans.map((option) => (
         <PlanChoice
