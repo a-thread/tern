@@ -91,6 +91,3 @@ Days marked unwell are left out so a bout of illness doesn't move the target:
 The "Energy estimate" card (`EnergyTrendCard`) draws the estimate as it stood at the end of
 each of the last 8 weeks, next to that week's average logged intake (`weeklyEnergy`). It's
 shown only while the adaptive target is on, which requires Tern Plus.
-
-When a suggestion would move the target because weight is changing faster or slower than the
-aim, the card says so (`PaceReason`). Otherwise it gives no reason rather than a wrong one.

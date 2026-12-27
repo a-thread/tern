@@ -20,7 +20,6 @@ describe('adviseTarget', () => {
       suggestion: 2100,
       heldBack: false,
       cutsHeld: false,
-      paceGap: null,
     });
   });
 
@@ -30,20 +29,6 @@ describe('adviseTarget', () => {
       suggestion: 2000,
       heldBack: true,
       cutsHeld: true,
-      paceGap: null,
     });
-  });
-
-  it('gives the pace as the reason for a raise when losing too fast', () => {
-    const fast = { ...ready, weeklyChangeLb: -1.4 } as BurnEstimate;
-    expect(adviseTarget(fast, Aim.Lose, 1600)?.paceGap).toEqual({
-      actualLb: -1.4,
-      aimLb: -1,
-    });
-  });
-
-  it('gives no pace reason where the pace points the other way', () => {
-    const slow = { ...ready, weeklyChangeLb: -0.5 } as BurnEstimate;
-    expect(adviseTarget(slow, Aim.Lose, 1600)?.paceGap).toBeNull();
   });
 });
