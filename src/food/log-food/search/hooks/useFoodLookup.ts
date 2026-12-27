@@ -17,6 +17,7 @@ import {
 import { filterFoods } from '../../models/recentFoods';
 import { filterRecentMeals } from '../../models/recentMeals';
 import { filterMeals } from '@/domain/saved-meals/models/savedMeals';
+import { asExamples, isFreeMiss } from '../models/packagedMatches';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import { useLoggedFoods } from '../../hooks/useLoggedFoods';
 import { useListSizes } from '../../hooks/useFoodSizes';
@@ -39,8 +40,6 @@ export type FoodFilter = (typeof FOOD_FILTERS)[number];
 export class LookupRules {
   /** Live USDA is a fallback: only when the phone has fewer matches than this. */
   static readonly USDA_BELOW = 3;
-  /** Without Plus, this few results brings up the line about online search. */
-  static readonly FEW_RESULTS = 3;
 }
 
 /** What a source has to show for `query`: its answer, or its last answer narrowed to the new words. */
@@ -118,6 +117,14 @@ export function useFoodLookup({
     online && all,
     local ? offOwnLanguageSource : offSource,
   );
+  // Without Plus, a miss is checked quietly, so Plus is offered only when it has something.
+  // Open Food Facts only: USDA's request limit is shared by everyone.
+  const missed = isFreeMiss({
+    locked,
+    searching: all && searching,
+    onPhone: local + yourMeals.length,
+  });
+  const withPlus = useFoodSearch(query, missed, offSource);
   const sources = [
     ...(usdaOn ? [{ label: 'USDA', ...everyday }] : []),
     ...(online
@@ -198,11 +205,12 @@ export function useFoodLookup({
     pending,
     failedLabels: failed.map((x) => x.label),
     failedAll: failed.length > 0 && failed.length === sources.length,
-    // Little turned up and only the phone was asked: say where else to look.
-    offerOnline:
-      locked &&
-      searching &&
-      foods.length + yourMeals.length < LookupRules.FEW_RESULTS,
+    lockedMatches:
+      missed &&
+      withPlus.state.status === 'done' &&
+      withPlus.state.query === trimmed
+        ? asExamples(trimmed, withPlus.state.results)
+        : [],
     retryFailed,
     nothingFound,
   };

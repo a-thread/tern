@@ -250,7 +250,7 @@ RECORDATORIOS AMABLES
 TUS DATOS SON TUYOS
 • Sin anuncios, y tus datos no se venden.
 • No necesitas cuenta: usa Tern de forma anónima y guarda todo en tu teléfono, gratis.
-• Tern Plus es lo de pago: envasados, meta que aprende, ternas y tu registro en cada teléfono. Supporter es igual, con un gracias.
+• Tern Plus es lo único de pago: envasados, meta que aprende, ternas y tu registro en cada teléfono. Supporter es igual, con un agradecimiento.
 • Exporta todo y restáuralo en un teléfono nuevo, o borra tus datos o tu cuenta cuando quieras, desde Ajustes.
 • ¿Tienes una cita médica, de nutrición o de terapia? Comparte un resumen sencillo de las últimas 2 o 4 semanas, solo con lo que registras y muestras, y sin ninguna de tus notas. No se sube nada.
 
@@ -323,7 +323,7 @@ LEMBRETES GENTIS
 SEUS DADOS SÃO SEUS
 • Sem anúncios, e seus dados nunca são vendidos.
 • Não precisa de conta: use o Tern de forma anônima e guarde tudo no seu celular, de graça.
-• O Tern Plus é a parte paga: embalados, meta que aprende, bandos e seu registro em todo celular. O Supporter é igual, com um obrigado.
+• O Tern Plus é a parte paga: embalados, meta que aprende, bandos e seu registro em todo celular. O Supporter é igual, com um agradecimento.
 • Exporte tudo e restaure num celular novo, ou apague seus dados ou exclua sua conta quando quiser, direto nos Ajustes.
 • Tem consulta com nutricionista, terapeuta ou médico? Compartilhe um resumo simples das últimas 2 ou 4 semanas, só com o que você acompanha e mostra, sem suas notas. Nada vai para nenhum servidor.
 
@@ -400,7 +400,7 @@ RECORDATORIOS AMABLES
 TUS DATOS SON TUYOS
 • Sin anuncios, y tus datos no se venden.
 • No necesitas cuenta: usa Tern de forma anónima y guarda todo en tu iPhone, gratis.
-• Tern Plus es lo de pago: envasados, meta que aprende, ternas y tu registro en cada iPhone. Supporter es igual, con un gracias.
+• Tern Plus es lo único de pago: envasados, meta que aprende, ternas y tu registro en cada iPhone. Supporter es igual, con un agradecimiento.
 • Exporta, restaura o borra tus datos, o comparte un resumen con tu equipo de salud, todo desde Ajustes.
 
 TERN PLUS
@@ -494,7 +494,7 @@ LEMBRETES GENTIS
 SEUS DADOS SÃO SEUS
 • Sem anúncios, e seus dados nunca são vendidos.
 • Não precisa de conta: use o Tern de forma anônima e guarde tudo no seu iPhone, de graça.
-• O Tern Plus é a parte paga: embalados, meta que aprende, bandos e seu registro em todo iPhone. O Supporter é igual, com um obrigado.
+• O Tern Plus é a parte paga: embalados, meta que aprende, bandos e seu registro em todo iPhone. O Supporter é igual, com um agradecimento.
 • Exporte, restaure ou apague seus dados, ou compartilhe um resumo com quem cuida da sua saúde, tudo nos Ajustes.
 
 TERN PLUS

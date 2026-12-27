@@ -200,38 +200,69 @@ describe('useFoodLookup without Tern Plus', () => {
     mockPlus.active = false;
   });
 
-  it('never asks the network', async () => {
-    const { result } = lookup('quinoa');
+  it('asks nothing while the phone has matches', async () => {
+    const { result } = lookup('egg');
     await pause();
     expect(off).not.toHaveBeenCalled();
     expect(usda).not.toHaveBeenCalled();
     expect(result.current.pending).toBe(false);
+    expect(result.current.lockedMatches).toEqual([]);
   });
 
-  it('says where else to look when little turns up', () => {
+  it('offers Plus for a miss that packaged foods could answer', async () => {
+    off.mockResolvedValue([food('Zzzz bar', { id: 'off-1', brand: 'X' })]);
     const { result } = lookup('zzzz');
+    expect(result.current.lockedMatches).toEqual([]); // not known yet
+    await pause();
+    expect(result.current.lockedMatches.map((f) => f.id)).toEqual(['off-1']);
     expect(result.current.nothingFound).toBe(true);
-    expect(result.current.failedAll).toBe(false);
-    expect(result.current.offerOnline).toBe(true);
+    expect(result.current.foods).toEqual([]);
+    expect(result.current.pending).toBe(false);
+    expect(usda).not.toHaveBeenCalled();
   });
 
-  it('keeps quiet when the phone has plenty', () => {
-    mockLogged.mine = [
-      food('Egg salad', { id: 'a' }),
-      food('Egg bake', { id: 'b' }),
-    ];
-    const { result } = lookup('egg');
-    expect(result.current.offerOnline).toBe(false);
+  it('checks all languages, as Plus would', async () => {
+    off.mockResolvedValue([]);
+    lookup('zzzz');
+    await pause();
+    expect(off).toHaveBeenCalledTimes(1);
+    expect(off.mock.calls[0][2]).toBeUndefined(); // no { fallback: false }
   });
 
-  it('counts matching saved meals before saying it is missing', () => {
-    mockMeals = [{ id: 'm', name: 'Zzzz stew', items: [] }];
-    mockLogged.mine = [
-      food('Zzzz one', { id: 'a' }),
-      food('Zzzz two', { id: 'b' }),
-    ];
+  it('does not lead with a product named only for what was typed', async () => {
+    off.mockResolvedValue([
+      food('Zzzz', { id: 'vague' }),
+      food('Zzzz eggs', { id: 'eggs', brand: 'X' }),
+    ]);
     const { result } = lookup('zzzz');
-    expect(result.current.offerOnline).toBe(false);
+    await pause();
+    expect(result.current.lockedMatches.map((f) => f.id)).toEqual([
+      'eggs',
+      'vague',
+    ]);
+  });
+
+  it('keeps quiet when there is nothing to find', async () => {
+    off.mockResolvedValue([]);
+    const { result } = lookup('zzzz');
+    await pause();
+    expect(result.current.lockedMatches).toEqual([]);
+  });
+
+  it('keeps quiet, with no error, when it cannot check', async () => {
+    off.mockRejectedValue(new FoodApiError('network', 'down'));
+    const { result } = lookup('zzzz');
+    await pause();
+    expect(result.current.lockedMatches).toEqual([]);
+    expect(result.current.failedLabels).toEqual([]);
+  });
+
+  it('asks nothing when a saved meal matches', async () => {
+    mockMeals = [{ id: 'm', name: 'Zzzz stew', items: [] }];
+    const { result } = lookup('zzzz');
+    await pause();
+    expect(off).not.toHaveBeenCalled();
+    expect(result.current.lockedMatches).toEqual([]);
     mockMeals = [];
   });
 });
