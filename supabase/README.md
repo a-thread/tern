@@ -209,6 +209,7 @@ uses a streak freeze if one is held.
 
 Local notifications only, no server involved, scheduled on the device
 ([src/domain/settings/reminders.ts](../src/domain/settings/reminders.ts),
+[streakAlertSync.ts](../src/domain/settings/streakAlertSync.ts),
 [reminderPlan.ts](../src/domain/settings/models/reminderPlan.ts)): meals (12:30 pm and
 7:00 pm), a weigh-in (Sundays at 8:00 am, or daily), water, a mood check-in, each
 medication, and streak reminders (an evening heads-up while today's goal is open, and a
