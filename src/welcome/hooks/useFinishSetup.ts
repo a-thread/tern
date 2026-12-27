@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { Onboarding } from '@/domain/settings/models/onboarding';
-import { remindersOff } from '@/domain/settings/models/reminderPlan';
+import { remindersOff } from '@/domain/settings/models/reminderConfig';
 
 /** Ends setup and routes to Today. */
 export function useFinishSetup() {

@@ -52,11 +52,14 @@ None of this depends on sex, age or height, only on the person's own log and wei
 keeps the feature from becoming a path to restriction, so lean strict.
 
 A suggestion is offered only when it differs from the target by 50 or more, at most once a
-week (`lastSuggestionWeek` in settings). It appears on the Calories tab and on Today.
+week (`lastSuggestionWeek` in settings). It appears on the Calories tab and on Today. Once it
+is answered, the Calories tab says there is no new one until next week.
 "Use" applies it, rescaling macro grams so the split holds. "Not now" waits until next
 week. Nothing ever applies automatically. The card on Today says why it's showing (the
 setting is on, and what the estimate is based on) and carries "Turn off suggestions", which
 sets `adaptTarget` to false in one tap; Settings turns it back on.
+
+While calorie counts are hidden, nothing is estimated on screen, suggested or sold.
 
 ## Unwell days
 
@@ -90,4 +93,7 @@ Days marked unwell are left out so a bout of illness doesn't move the target:
 
 The "Energy estimate" card (`EnergyTrendCard`) draws the estimate as it stood at the end of
 each of the last 8 weeks, next to that week's average logged intake (`weeklyEnergy`). It's
-shown only while the adaptive target is on.
+shown only while the adaptive target is on, which requires Tern Plus.
+
+When a suggestion would move the target because weight is changing faster or slower than the
+aim, the card says so (`PaceReason`). Otherwise it gives no reason rather than a wrong one.

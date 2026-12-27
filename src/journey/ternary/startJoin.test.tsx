@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { createMemoryBackend } from '@/BackendContext';
 import { SettingsProvider } from '@/domain/settings/SettingsContext';
+import { mockPlus } from '../../domain/subscription/subscription.mock';
 import { initialSettings } from '@/domain/settings/models/appSettings';
 import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
 import { TernaryProvider } from '@/domain/ternary/TernaryContext';
@@ -17,6 +18,12 @@ import { TernaryIntro } from './components/TernaryIntro/TernaryIntro';
 import StartTernaryScreen from './start/StartTernaryScreen';
 import JoinTernaryScreen from './join/JoinTernaryScreen';
 
+jest.mock(
+  '../../domain/subscription/SubscriptionContext',
+  () =>
+    jest.requireActual('../../domain/subscription/subscription.mock')
+      .subscriptionContextMock,
+);
 const mockNav = { navigate: jest.fn(), popTo: jest.fn(), goBack: jest.fn() };
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
@@ -47,6 +54,10 @@ function open(screenEl: React.ReactElement, repo: TernaryRepository) {
 }
 
 beforeEach(() => Object.values(mockNav).forEach((f) => f.mockClear()));
+
+beforeEach(() => {
+  mockPlus.active = false;
+});
 
 describe('Fly with friends', () => {
   it('explains a ternary, then offers starting one or joining one', () => {

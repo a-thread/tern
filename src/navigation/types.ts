@@ -84,6 +84,11 @@ export type RootStackParamList = {
   RestDay: RestDayParams;
   /** Your ternary, from its card on Journey. */
   Ternary: NavigatorScreenParams<TernaryStackParamList> | undefined;
+  /**
+   * The Tern Plus paywall, from anything that needs Plus. `showTarget`: once bought, turn the
+   * adaptive target on and open it.
+   */
+  Plus: { showTarget?: boolean } | undefined;
 };
 
 declare global {

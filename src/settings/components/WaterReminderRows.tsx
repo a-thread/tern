@@ -3,12 +3,9 @@ import React from 'react';
 import { useReminders } from '../hooks/useReminders';
 import TimeStepperRow from './TimeStepperRow';
 import { ReminderBlock } from './ReminderBlock/ReminderBlock';
-import {
-  formatMinutes,
-  Reminders,
-  ReminderKey,
-} from '../../domain/settings/models/reminderPlan';
+import { Reminders, ReminderKey } from '../../domain/settings/models/reminder';
 import { t } from '@shared/i18n/i18n';
+import { clockTime } from '@shared/utils/date';
 
 const LAST_HOUR = 23 * 60;
 const clampMinutes = (minutes: number) =>
@@ -28,7 +25,7 @@ export function WaterReminderRows() {
     >
       <TimeStepperRow
         label={t('settings.waterReminderRows.from')}
-        value={formatMinutes(water.start)}
+        value={clockTime(water.start)}
         onStep={(d) => {
           const start = clampMinutes(water.start + d * 60);
           patch(ReminderKey.Water, { start, end: Math.max(water.end, start) });
@@ -36,7 +33,7 @@ export function WaterReminderRows() {
       />
       <TimeStepperRow
         label={t('settings.waterReminderRows.until')}
-        value={formatMinutes(water.end)}
+        value={clockTime(water.end)}
         onStep={(d) => {
           const end = clampMinutes(water.end + d * 60);
           patch(ReminderKey.Water, { end, start: Math.min(water.start, end) });

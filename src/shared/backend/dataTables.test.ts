@@ -14,7 +14,7 @@ const sql = fs
   .sort()
   .map((f) => fs.readFileSync(path.join(migrations, f), 'utf8'));
 
-/** The newest definition of `import_my_data`, which an account restore runs. */
+/** The newest definition of `import_my_data`, which older app versions restore through. */
 const latestImport = sql
   .filter((s) => s.includes('function tern.import_my_data'))
   .at(-1)!;
@@ -80,7 +80,7 @@ describe('the data table registry', () => {
   );
 
   it.each(DataTables.ALL.map((t) => [t.table, t] as const))(
-    '%s exists in the account and is read by an account restore',
+    '%s exists in the account and is read by import_my_data',
     (table, spec) => {
       expect(sql.some((s) => s.includes(`create table tern.${table} (`))).toBe(
         true,

@@ -9,6 +9,8 @@ import { SettingsProvider } from '@/domain/settings/SettingsContext';
 import type { SubscriptionStatus } from '@/domain/subscription/models/subscription';
 import { createMemorySubscriptionRepository } from '@/domain/subscription/subscription.repository';
 import { SubscriptionProvider } from '@/domain/subscription/SubscriptionContext';
+import { createMemoryTipJarRepository } from '@/domain/tip-jar/tipJar.repository';
+import { TipJarProvider } from '@/domain/tip-jar/TipJarContext';
 import { AboutLinks } from './models/aboutLinks';
 import AboutScreen from './AboutScreen';
 
@@ -16,9 +18,10 @@ import AboutScreen from './AboutScreen';
 let mockAuth: { session: null; openSignIn: jest.Mock } | null = null;
 jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => mockAuth }));
 
+const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ goBack: jest.fn() }),
+  useNavigation: () => ({ goBack: jest.fn(), navigate: mockNavigate }),
 }));
 
 const metrics = {
@@ -48,9 +51,11 @@ function open(status: SubscriptionStatus) {
           repo={createMemorySubscriptionRepository(status)}
           userId={null}
         >
-          <SettingsProvider repo={backend.settings}>
-            <AboutScreen />
-          </SettingsProvider>
+          <TipJarProvider repo={createMemoryTipJarRepository()}>
+            <SettingsProvider repo={backend.settings}>
+              <AboutScreen />
+            </SettingsProvider>
+          </TipJarProvider>
         </SubscriptionProvider>
       </ToastProvider>
     </SafeAreaProvider>,
@@ -126,11 +131,10 @@ describe('AboutScreen', () => {
   });
 
   it('offers Supporter to someone signed out, through the paywall', async () => {
-    const openSignIn = jest.fn();
-    mockAuth = { session: null, openSignIn };
+    mockAuth = { session: null, openSignIn: jest.fn() };
     open(NO_PLUS);
     fireEvent.press(await screen.findByText('Become a Supporter'));
-    expect(openSignIn).toHaveBeenCalledWith({ toSignUp: true });
+    expect(mockNavigate).toHaveBeenCalledWith('Plus');
   });
 
   it('asks nothing of someone with Plus or Supporter, and leaves the trail to Journey', async () => {

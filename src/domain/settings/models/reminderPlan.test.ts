@@ -1,24 +1,19 @@
 import {
-  isQuietToday,
-  NOTHING_DONE,
   rotationDays,
   NotificationLimits,
-  type PlannedReminder,
-  restDayTriggers,
-  upcomingDates,
-  describeReminders,
-  formatMinutes,
-  mergeReminders,
-  medicationReminderId,
   planReminders,
+} from './reminderPlan';
+import {
+  type PlannedReminder,
+  medicationReminderId,
   waterReminderId,
-  waterTimes,
-  stepMinutes,
-  stepWeekday,
   type ReminderConfig,
   Reminders,
   ReminderKey,
-} from './reminderPlan';
+} from './reminder';
+import { describeReminders } from './reminderDescriptions';
+import { mergeReminders } from './reminderConfig';
+import { waterTimes } from './reminderTimes';
 import { Frequency } from '@shared/models/frequency';
 
 const config = (
@@ -185,71 +180,6 @@ describe('medication reminders', () => {
   });
 });
 
-describe('time helpers', () => {
-  it('steps and wraps around midnight', () => {
-    expect(stepMinutes(23 * 60 + 45, 15)).toBe(0);
-    expect(stepMinutes(0, -15)).toBe(23 * 60 + 45);
-    expect(stepMinutes(750, 15)).toBe(765);
-  });
-
-  it('wraps weekdays', () => {
-    expect(stepWeekday(7, 1)).toBe(1);
-    expect(stepWeekday(1, -1)).toBe(7);
-    expect(stepWeekday(3, 2)).toBe(5);
-  });
-
-  it('formats times and schedules', () => {
-    expect(formatMinutes(0)).toBe('12:00 am');
-    expect(formatMinutes(750)).toBe('12:30 pm');
-    expect(formatMinutes(19 * 60 + 5)).toBe('7:05 pm');
-    expect(describeReminders(Reminders.DEFAULTS)).toEqual({
-      meals: '12:30 pm and 7:00 pm',
-      eat: '12:30 pm and 7:00 pm',
-      weighIn: 'Sundays, 8:00 am',
-      water: 'Every 2 hours, 9:00 am to 7:00 pm',
-      streak:
-        'An evening nudge if today’s goal isn’t met yet, and a morning note when a freeze was used',
-      mood: 'Every day, 8:00 pm',
-    });
-  });
-});
-
-describe('mergeReminders', () => {
-  it('fills in defaults for an older save that only had text times', () => {
-    const merged = mergeReminders({
-      mealLog: { on: false, time: '12:30 pm, 7:00 pm' },
-      weeklyWeighIn: { on: true, time: 'Sundays, 8:00 am' },
-    });
-    expect(merged.mealLog).toEqual({
-      ...Reminders.DEFAULTS.mealLog,
-      on: false,
-    });
-    expect(merged.weighIn).toEqual(Reminders.DEFAULTS.weighIn);
-  });
-
-  it('carries over a setting saved under the old weeklyWeighIn key', () => {
-    const merged = mergeReminders({
-      weeklyWeighIn: { on: false, weekday: 4, at: 420 },
-    });
-    expect(merged.weighIn).toEqual({ on: false, weekday: 4, at: 420 });
-  });
-
-  it('prefers the new weighIn key when both are present', () => {
-    const merged = mergeReminders({
-      weighIn: { on: true, weekday: 2, at: 600 },
-      weeklyWeighIn: { on: false, weekday: 4, at: 420 },
-    });
-    expect(merged.weighIn).toEqual({ on: true, weekday: 2, at: 600 });
-  });
-
-  it('keeps valid saved values and ignores junk', () => {
-    const merged = mergeReminders({ mealLog: { midday: 600, evening: 'x' } });
-    expect(merged.mealLog.midday).toBe(600);
-    expect(merged.mealLog.evening).toBe(Reminders.DEFAULTS.mealLog.evening);
-    expect(mergeReminders(null)).toEqual(Reminders.DEFAULTS);
-  });
-});
-
 describe('water reminders', () => {
   const water = (
     over: Partial<ReminderConfig['water']> = {},
@@ -350,127 +280,6 @@ describe('check-in reminder', () => {
   });
 });
 
-describe('upcomingDates', () => {
-  // Saturday 10 October 2026, 10:00. Weekdays run 1 = Sunday … 7 = Saturday.
-  const now = new Date(2026, 9, 10, 10, 0);
-
-  it('lists a daily reminder from today (if its time is still to come) for the days asked', () => {
-    const dates = upcomingDates({ hour: 12, minute: 30 }, now, 3);
-    expect(
-      dates.map((d) => [d.getDate(), d.getHours(), d.getMinutes()]),
-    ).toEqual([
-      [10, 12, 30],
-      [11, 12, 30],
-      [12, 12, 30],
-    ]);
-  });
-
-  it('starts tomorrow once its time has passed today', () => {
-    expect(
-      upcomingDates({ hour: 8, minute: 0 }, now, 2).map((d) => d.getDate()),
-    ).toEqual([11]);
-  });
-
-  it('leaves today out on a rest day, even with its time still to come', () => {
-    expect(
-      upcomingDates({ hour: 12, minute: 30 }, now, 3, true).map((d) =>
-        d.getDate(),
-      ),
-    ).toEqual([11, 12]);
-  });
-
-  it('only falls on the weekday for a weekly reminder', () => {
-    const sundays = upcomingDates({ hour: 8, minute: 0, weekday: 1 }, now, 14);
-    expect(sundays.map((d) => d.getDay())).toEqual([0, 0]);
-    expect(sundays.map((d) => d.getDate())).toEqual([11, 18]);
-    // A weekly reminder for today (Saturday), on a rest day, skips today and comes next week.
-    const saturdays = upcomingDates(
-      { hour: 18, minute: 0, weekday: 7 },
-      now,
-      14,
-      true,
-    );
-    expect(saturdays.map((d) => d.getDate())).toEqual([17]);
-  });
-});
-
-describe('restDayTriggers', () => {
-  // Saturday 10 October 2026, 10:00 (weekday 7).
-  const now = new Date(2026, 9, 10, 10, 0);
-
-  it("keeps a weekly repeat for six weekdays and dates today's a week out", () => {
-    const t = restDayTriggers({ id: 'x', hour: 12, minute: 30 }, now);
-    expect(t).toHaveLength(7);
-    const dated = t.filter((x) => 'date' in x);
-    expect(dated).toHaveLength(1);
-    expect((dated[0] as { date: Date }).date).toEqual(
-      new Date(2026, 9, 17, 12, 30),
-    );
-    const weekdays = t
-      .filter((x) => 'weekday' in x)
-      .map((x) => (x as { weekday: number }).weekday);
-    expect(weekdays.sort()).toEqual([1, 2, 3, 4, 5, 6]);
-  });
-
-  it("is empty once today's time has passed, or a weekly reminder is not due today", () => {
-    expect(restDayTriggers({ id: 'x', hour: 8, minute: 0 }, now)).toEqual([]);
-    expect(
-      restDayTriggers({ id: 'x', hour: 12, minute: 0, weekday: 1 }, now),
-    ).toEqual([]);
-  });
-
-  it("is just next week's date for a weekly reminder due today", () => {
-    const t = restDayTriggers(
-      { id: 'x', hour: 18, minute: 0, weekday: 7 },
-      now,
-    );
-    expect(t).toEqual([{ id: 'x-rest-7', date: new Date(2026, 9, 17, 18, 0) }]);
-  });
-});
-
-describe('restDayTriggers for days to come', () => {
-  // Saturday 10 October 2026, 10:00 (weekday 7).
-  const now = new Date(2026, 9, 10, 10, 0);
-  const daily = { id: 'x', hour: 12, minute: 30 };
-
-  it('silences a coming day: a date a week on, and weekly repeats for the rest', () => {
-    const t = restDayTriggers(daily, now, {
-      today: false,
-      ahead: ['2026-10-12'], // a Monday
-    });
-    expect(t).toHaveLength(7);
-    expect(t.filter((x) => 'date' in x)).toEqual([
-      { id: 'x-rest-2', date: new Date(2026, 9, 19, 12, 30) },
-    ]);
-    const weekdays = t
-      .filter((x) => 'weekday' in x)
-      .map((x) => (x as { weekday: number }).weekday);
-    expect(weekdays.sort()).toEqual([1, 3, 4, 5, 6, 7]);
-  });
-
-  it('silences today and a coming day together', () => {
-    const t = restDayTriggers(daily, now, { ahead: ['2026-10-11'] });
-    expect(t.filter((x) => 'date' in x)).toHaveLength(2);
-    expect(t.filter((x) => 'weekday' in x)).toHaveLength(5);
-  });
-
-  it('leaves a weekly reminder alone unless its weekday is silenced', () => {
-    const weekly = { ...daily, weekday: 2 };
-    expect(
-      restDayTriggers(weekly, now, { today: false, ahead: ['2026-10-13'] }),
-    ).toEqual([]);
-    expect(
-      restDayTriggers(weekly, now, { today: false, ahead: ['2026-10-12'] }),
-    ).toEqual([{ id: 'x-rest-2', date: new Date(2026, 9, 19, 12, 30) }]);
-  });
-
-  it('ignores days that are already past', () => {
-    expect(
-      restDayTriggers(daily, now, { today: false, ahead: ['2026-10-09'] }),
-    ).toEqual([]);
-  });
-});
-
 describe('rotationDays', () => {
   const rotating = (id: string): PlannedReminder => ({
     id,
@@ -544,58 +353,5 @@ describe('rotationDays', () => {
         14,
       ),
     ).toBe(1);
-  });
-});
-
-describe('isQuietToday', () => {
-  const meals = { id: 'tern-meals-midday', key: ReminderKey.Meals };
-  const weighIn = { id: 'tern-weigh-in', key: ReminderKey.WeighIn };
-  const water = { id: 'tern-water-0', key: ReminderKey.Water };
-  const mood = { id: 'tern-mood', key: ReminderKey.Mood };
-  const dose = (id: string) => ({
-    id: medicationReminderId(id),
-    key: 'medication' as const,
-  });
-
-  it('is never quiet when nothing is done', () => {
-    for (const r of [meals, weighIn, water, mood, dose('a')]) {
-      expect(isQuietToday(r, NOTHING_DONE)).toBe(false);
-    }
-  });
-
-  it('quietens a meal reminder once its own meal is done, without waiting for the rest', () => {
-    const lunch = { id: 'tern-meals-midday', key: ReminderKey.Meals };
-    const dinner = { id: 'tern-meals-evening', key: ReminderKey.Meals };
-    const lunchDone = { ...NOTHING_DONE, lunch: true };
-    expect(isQuietToday(lunch, lunchDone)).toBe(true);
-    expect(isQuietToday(dinner, lunchDone)).toBe(false);
-    expect(isQuietToday(dinner, { ...NOTHING_DONE, dinner: true })).toBe(true);
-  });
-
-  it('quietens each reminder only for its own goal', () => {
-    expect(isQuietToday(meals, { ...NOTHING_DONE, meals: true })).toBe(true);
-    expect(isQuietToday(weighIn, { ...NOTHING_DONE, meals: true })).toBe(false);
-    expect(isQuietToday(weighIn, { ...NOTHING_DONE, weighIn: true })).toBe(
-      true,
-    );
-    expect(isQuietToday(water, { ...NOTHING_DONE, water: true })).toBe(true);
-    expect(isQuietToday(mood, { ...NOTHING_DONE, mood: true })).toBe(true);
-    expect(isQuietToday(mood, { ...NOTHING_DONE, water: true })).toBe(false);
-  });
-
-  it('quietens a dose only when that medication was taken', () => {
-    const done = { ...NOTHING_DONE, medications: ['a'] };
-    expect(isQuietToday(dose('a'), done)).toBe(true);
-    expect(isQuietToday(dose('b'), done)).toBe(false);
-  });
-
-  it('quietens everything but medication on a rest day', () => {
-    const rest = { ...NOTHING_DONE, rest: true };
-    const eat = { id: Reminders.EVENING_EAT_ID, key: ReminderKey.Eat };
-    for (const r of [meals, eat, weighIn, water, mood])
-      expect(isQuietToday(r, rest)).toBe(true);
-    expect(isQuietToday(dose('a'), rest)).toBe(false);
-    // Nothing is logged, so only a rest day quiets a reminder to eat.
-    expect(isQuietToday(eat, { ...NOTHING_DONE, meals: true })).toBe(false);
   });
 });

@@ -69,36 +69,10 @@ src/
 - **Keep import lists short**: one import line per module (lint enforces it), and when a screen pulls
   in many Contexts just to wire one behaviour (pull to refresh across six of them), put that in a hook
   beside the screen (`useTodayRefresh`) so the screen imports one thing.
-- **Words come from language files**: anything a person reads or hears is a key in
-  `src/shared/i18n/en/`, read with `t('tab.group.key', { value })`; lint rejects words written into
-  JSX. Whole sentences, `_one`/`_other` for plurals, and never a stored value on screen
-  (`mealWord(meal)`). Numbers go through `formatNumber`. See `docs/translation.md`.
-- **Light and dark**: colors and typography come from `useTheme()`, and a stylesheet that uses them
-  from `themedStyles(({ colors }) => StyleSheet.create({…}))` (`@shared/theme/useTheme`). Outside a
-  component, store a `ColorToken` name and look it up when rendering.
-- **Tokens, not literals**: use the theme's `colors.danger` and `typography.caption`, and fonts, radii
-  and spacing from `@shared/theme` (`space.md`). Don't hand-write a font/size/color combo that
-  a `typography` token already covers.
-- **Repositories**: `ok(query)` for writes and `rows<T>(query)` for selects (`@shared/backend/query`).
-- **Contexts** load with `useLoader`, save with `usePersist`, or use `useSyncedList` for an
-  optimistic list. Create them with `createRequiredContext`; one that is deliberately optional
-  (null outside its provider, like `tabAnchors`) uses `createContext` and says why.
-- **Confirmations** use `confirm()` from `@shared/utils/confirm`, not `Alert.alert` directly.
-- **Health data**: steps and workouts come from the phone's health app through `createHealthStepsRepository`
-  / `createHealthWorkouts` (Apple Health on iPhone, Health Connect on Android); adapters take a small
-  interface (`HealthKitApi`) so they test without the native library. Say "Apple Health" or "Health
-  Connect" in the UI with `healthAppName()`, never a literal.
-- Navigation: `useRootNavigation()` / `useSettingsNavigation()` / `useTrendsNavigation()`, not a hand-typed `useNavigation<…>()`.
-- One component, one responsibility; if it does two things, split it.
+- **Split by reason to change**: when a component would be edited for two unrelated reasons, make it two.
 - **Comments say why, briefly**: one or two lines for a non-obvious rule, a magic number or a
   workaround. Don't restate the name or the code, walk through a function, or repeat product
   reasoning that belongs in `docs/design.md`.
-
-## Accessibility
-
-- Every icon-only button gets an `accessibilityLabel`; buttons get `accessibilityRole='button'`.
-- Inputs have an `accessibilityLabel`. Errors are shown next to the field, not only as a color.
-- Touch targets use `hitSlop` when the visible control is small.
 
 ## Anti-patterns
 
@@ -109,6 +83,16 @@ src/
 - A string-literal union for a value compared more than once.
 - A `../../../` chain (three or more levels up) instead of `@/`, or a relative path into `shared/` instead of `@shared/`.
 
+## Changes and pull requests
+
+- A bug fix starts with a test that fails because of the bug, above all in sync and consent.
+- A PR does one thing, small enough to review in a sitting: about 400 lines, not counting tests,
+  translations or generated files. Say so early when a task won't fit, and offer smaller steps.
+- A refactor gets a PR of its own and changes nothing a person can see.
+- A database migration gets a PR of its own, merged before the code that needs it
+  (`.claude/rules/supabase.md`).
+- PR titles are Conventional Commits; CI checks them and the release notes are written from them.
+
 ## Verification
 
 Run all three before calling a change done:
@@ -118,6 +102,11 @@ Run all three before calling a change done:
 - `npx jest --ci`
 
 Anything visual also needs a look in the app (`npx expo start`).
+
+## Rules for one part of the code
+
+UI, data, Supabase and translation rules are in `.claude/rules/`, and load when a matching file is read
+or edited. Before changing files with a shell command, read the matching rule yourself.
 
 ## References
 

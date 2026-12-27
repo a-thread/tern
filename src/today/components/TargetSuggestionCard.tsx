@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { GroupLabel } from '@shared/components/ui';
+import { PaceReason } from '@shared/components/PaceReason/PaceReason';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { t } from '@shared/i18n/i18n';
@@ -16,8 +17,7 @@ export function TargetSuggestionCard() {
   const { settings } = useSettings();
   const adaptive = useAdaptiveTarget();
   const e = adaptive.estimate;
-  if (!adaptive.offer || adaptive.suggestion === null || e?.status !== 'ready')
-    return null;
+  if (adaptive.suggestion === null || e?.status !== 'ready') return null;
 
   return (
     <>
@@ -31,6 +31,7 @@ export function TargetSuggestionCard() {
             calorieTarget: formatNumber(settings.calorieTarget),
           })}
         </Text>
+        <PaceReason gap={adaptive.paceGap} style={s.sub} />
         <Text style={s.sub}>
           {t('today.targetSuggestionCard.whyYoureSeeingThis', {
             kcal: formatNumber(e.kcal),

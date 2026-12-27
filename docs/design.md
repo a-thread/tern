@@ -42,7 +42,7 @@ These are deliberate and worth preserving as the app grows:
 2. **No compensatory mechanics.** Exercise never "earns back" food. There is no
    equivalent of banking steps for a treat. Movement is logged in minutes, never as
    calories burned.
-3. **The calorie target can learn, from your own data.** With the adaptive target on,
+3. **The calorie target can learn, from your own data.** With the adaptive target on (part of Tern Plus),
    Tern estimates how much energy you actually use from what you log and how your trend weight
    moves, so all activity counts without per-workout estimates. It only ever suggests a
    new target, at most once a week and by at most 100 calories; nothing changes until

@@ -6,12 +6,18 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { storeName } from '@shared/utils/storeApp';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import {
+  hasTrial,
   Plan,
   type PlanOption,
   savingsLabel,
   Tier,
+  trialLabel,
   yearlySavings,
 } from '@/domain/subscription/models/subscription';
+import {
+  TrialReminder,
+  trialGetsReminder,
+} from '../../domain/settings/models/trialReminder';
 import { AuthBanner } from '../components/AuthBanner';
 import { BulletList } from '../components/BulletList/BulletList';
 import { AuthLayout } from '../components/AuthLayout';
@@ -27,9 +33,11 @@ const STORE = storeName();
 /** What Supporter adds, said plainly under its name. */
 const SUPPORTER_THANKS = t('auth.paywall.everythingInPlusWith');
 
-// Honest about what's free: the phone's own backup and export already keep a log safe, so
-// Plus is the log on every phone, and keeping Tern going.
+const CALORIE_TARGET = t('auth.paywall.calorieTargetThatLearns');
 const WHAT_PLUS_ADDS = [
+  t('auth.paywall.onlineFoodSearch'),
+  CALORIE_TARGET,
+  t('auth.paywall.ternariesWithFriends'),
   t('auth.paywall.yourLogOnEvery'),
   t('auth.paywall.ternKeptGoingWith'),
 ];
@@ -37,29 +45,42 @@ const WHAT_PLUS_ADDS = [
 const FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
 
 /**
- * Tern Plus, before making an account. Everything else in Tern stays free, and leaving here
- * changes nothing. Once Plus is on (bought or restored) the flow moves on by itself.
+ * Tern Plus. Leaving here changes nothing. Once Plus is on (bought or restored) whoever
+ * showed it moves on.
  */
-export default function PaywallScreen({ onBack }: { onBack: () => void }) {
+export default function PaywallScreen({
+  onBack,
+  onSignIn,
+  calorieTarget = false,
+}: {
+  onBack: () => void;
+  /** Given where someone signed out may already have an account. */
+  onSignIn?: () => void;
+  /** Only where settings show they count calories: the sign-up screens can't read them. */
+  calorieTarget?: boolean;
+}) {
   const s = useStyles();
-  const { ready, plans, purchase, restore } = useSubscription();
-  const [chosen, setChosen] = useState<string | null>(null);
+  const { ready, plans, refreshPlans, purchase, restore } = useSubscription();
+  const [picked, setPicked] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const { busy, error, run } = useSubmit(
     t('auth.paywall.couldntReachPleaseTry', { store: STORE }),
   );
 
-  // The first plan (yearly when there is one) starts out chosen.
   useEffect(() => {
-    if (!chosen && plans.length) setChosen(plans[0].id);
-  }, [chosen, plans]);
+    refreshPlans();
+  }, [refreshPlans]);
+
+  // The first plan (yearly when there is one) starts out chosen. Worked out while rendering,
+  // so the plans are never drawn with none chosen.
+  const chosen = plans.find((p) => p.id === picked) ?? plans[0];
 
   const buy = async () => {
     if (!chosen) return;
     setInfo(null);
     // Backing out of the store's sheet just leaves the paywall where it was.
     await run(async () => {
-      await purchase(chosen);
+      await purchase(chosen.id);
     });
   };
 
@@ -75,22 +96,33 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
   };
 
   const unavailable = ready && !plans.length;
-  // What yearly saves over paying monthly, worked out from the store's own prices.
-  const savings = yearlySavings(plans);
-  const yearlyNote = savings ? savingsLabel(savings) : undefined;
+  const trial = chosen?.trial;
+  const reminded = trial && trialGetsReminder(trial);
+  const adds = WHAT_PLUS_ADDS.filter(
+    (text) => calorieTarget || text !== CALORIE_TARGET,
+  );
+  const describe = (option: PlanOption) =>
+    [
+      hasTrial(option) && trialLabel(option),
+      option.tier === Tier.Supporter && SUPPORTER_THANKS,
+    ]
+      .filter(Boolean)
+      .join('. ') || undefined;
   // Plus yearly carries the founding price while it's on sale, else what it saves.
   // Supporter gets no badge: nothing on the paywall leans towards it.
   const noteFor = (option: PlanOption) => {
     if (option.tier !== Tier.Plus || option.plan !== Plan.Annual)
       return undefined;
-    return option.founding ? FOUNDING_NOTE : yearlyNote;
+    if (option.founding) return FOUNDING_NOTE;
+    const savings = yearlySavings(plans);
+    if (savings) return savingsLabel(savings);
   };
 
   return (
     <AuthLayout
       showMark
       title={t('auth.paywall.ternPlus')}
-      subtitle={t('auth.paywall.everythingInTernStays')}
+      subtitle={t('auth.paywall.trackingStaysFree')}
       onBack={onBack}
     >
       <AuthBanner variant='error' message={error || null} />
@@ -99,23 +131,23 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
         message={unavailable ? t('auth.paywall.ternPlusCantBe') : info}
       />
 
-      <BulletList items={WHAT_PLUS_ADDS.map((text) => ({ text }))} />
+      <BulletList items={adds.map((text) => ({ text }))} />
 
       {plans.map((option) => (
         <PlanChoice
           key={option.id}
           option={option}
-          chosen={option.id === chosen}
+          chosen={option.id === chosen?.id}
           note={noteFor(option)}
-          description={
-            option.tier === Tier.Supporter ? SUPPORTER_THANKS : undefined
-          }
-          onChoose={() => setChosen(option.id)}
+          description={describe(option)}
+          onChoose={() => setPicked(option.id)}
         />
       ))}
 
       <SubmitButton
-        label={t('auth.paywall.continue')}
+        label={
+          trial ? t('auth.paywall.startFreeTrial') : t('auth.paywall.continue')
+        }
         busyLabel={t('auth.paywall.waitingForTheStore')}
         busy={busy}
         disabled={!chosen}
@@ -124,9 +156,25 @@ export default function PaywallScreen({ onBack }: { onBack: () => void }) {
       <Text style={s.fine}>
         {t('auth.paywall.paidThroughRenewsUntil', { store: STORE })}
       </Text>
+      {reminded && (
+        <Text style={s.fine}>
+          {t('auth.paywall.reminderBeforeTrialEnds', {
+            count: TrialReminder.DAYS_BEFORE,
+          })}
+        </Text>
+      )}
       <LegalLinks />
 
+      {onSignIn && (
+        <Text style={s.fine}>{t('auth.paywall.alreadySubscribed')}</Text>
+      )}
       <LinkColumn>
+        {onSignIn && (
+          <LinkButton
+            label={t('auth.paywall.iAlreadyHaveAn')}
+            onPress={onSignIn}
+          />
+        )}
         <LinkButton
           label={t('auth.paywall.restoreAPurchase')}
           onPress={restorePurchase}

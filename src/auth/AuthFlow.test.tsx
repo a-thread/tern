@@ -22,7 +22,10 @@ jest.mock('../domain/auth/AuthContext', () => ({
   useAuth: () => mockAuth,
 }));
 
-function app(status: SubscriptionStatus = NO_SUBSCRIPTION) {
+function app(
+  status: SubscriptionStatus = NO_SUBSCRIPTION,
+  repo = createMemorySubscriptionRepository(status),
+) {
   return render(
     <SafeAreaProvider
       initialMetrics={{
@@ -30,10 +33,7 @@ function app(status: SubscriptionStatus = NO_SUBSCRIPTION) {
         insets: { top: 0, left: 0, right: 0, bottom: 0 },
       }}
     >
-      <SubscriptionProvider
-        repo={createMemorySubscriptionRepository(status)}
-        userId={null}
-      >
+      <SubscriptionProvider repo={repo} userId={null}>
         <AuthFlow />
       </SubscriptionProvider>
     </SafeAreaProvider>,
@@ -121,7 +121,7 @@ describe('AuthFlow and Tern Plus', () => {
 
   it('goes on to the sign-up form once a plan is bought', async () => {
     app();
-    fireEvent.press(await screen.findByText('Continue'));
+    fireEvent.press(await screen.findByText('Start free trial'));
     expect(await screen.findByText("Let's get started")).toBeTruthy();
   });
 
@@ -129,6 +129,14 @@ describe('AuthFlow and Tern Plus', () => {
     app({ active: true, renews: true, expiresAt: null });
     expect(await screen.findByText("Let's get started")).toBeTruthy();
     expect(screen.queryByText('Tern Plus')).toBeNull();
+  });
+
+  it('does not keep someone with Plus waiting for the plans', async () => {
+    const status = { active: true, renews: true, expiresAt: null };
+    const repo = createMemorySubscriptionRepository(status);
+    repo.plans = () => new Promise(() => {});
+    app(status, repo);
+    expect(await screen.findByText("Let's get started")).toBeTruthy();
   });
 
   it('"Not now" from Settings goes back to the app', async () => {

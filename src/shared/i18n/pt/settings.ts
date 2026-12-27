@@ -28,7 +28,7 @@ export const settings: Messages<typeof en> = {
     withFeedbackFromMy:
       'Com o retorno da minha cara-metade, acrescentei proteções contra outras armadilhas em torno de registros, comida e movimento, mais jeitos de fazer anotações, e os bandos, para a gente poder mandar receitas e peixinhos um para o outro.',
     myHopeIsThat:
-      'Minha esperança é que o Tern continue gratuito, com o Tern Plus cobrindo a conta e a sincronização, para que pessoas como nós possam seguir voando rumo às nossas metas, e além delas.',
+      'Minha esperança é que registrar no Tern continue gratuito, com o Tern Plus cobrindo os extras que o mantêm voando, para que pessoas como nós possam seguir voando rumo às nossas metas, e além delas.',
     ifYoureAFellow:
       'Se você também programa (ou só tem curiosidade), fique à vontade para dar uma olhada no código-fonte no GitHub. E se o Tern fizer sentido para você, vou adorar ter notícias suas!',
     iHopeYouGet:
@@ -657,12 +657,18 @@ export const settings: Messages<typeof en> = {
       'A faixa mostrada nas barras de consumo. Ela começa em torno da sua meta de calorias, e dá para definir a sua.',
   },
   adaptiveTargetCard: {
+    pickAnAim: 'Escolha um objetivo para receber sugestões.',
+    comesWithTernPlus: 'Vem com o Tern Plus',
     adaptiveTarget: 'Meta adaptativa',
     adaptMyTarget: 'Adaptar minha meta',
     learnsHowMuchEnergy:
       'Aprende quanta energia você gasta com base no seu registro e na tendência de peso',
     needsWeightTracked: 'Precisa do registro de peso',
     aimingTo: 'Objetivo',
+    couldNotReadLog: 'Não foi possível ler seu registro.',
+    tryAgain: 'Tentar de novo',
+    countsHidden:
+      'As sugestões ficam pausadas enquanto as calorias estão ocultas.',
     workingItOut: 'Calculando…',
     learningYourEnergyUse: 'Aprendendo seu gasto de energia',
     ofDaysLoggedOf:
@@ -678,6 +684,7 @@ export const settings: Messages<typeof en> = {
     suggestedTarget: 'Meta sugerida: {{suggestion}}',
     use: 'Usar {{suggestion}}',
     yourTargetFitsYour: 'Por enquanto, sua meta combina com o seu objetivo.',
+    noNewSuggestion: 'Não haverá nova sugestão até a próxima semana.',
     cutHeldBack:
       'Por enquanto o Tern não vai sugerir comer menos. Se a comida ou o peso estiverem pesando para você, um médico ou alguém de confiança pode ajudar.',
     howThisWorks: 'Como funciona',

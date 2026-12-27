@@ -36,6 +36,10 @@ import { HealthConsent } from './domain/consent/models/healthConsent';
 // pass Jest's 5s default on a cold CI runner.
 jest.setTimeout(15000);
 
+// Its notifications aren't what's under test.
+jest.mock('./auth-gate/components/TrialReminderSync/TrialReminderSync', () => ({
+  TrialReminderSync: () => null,
+}));
 // Supabase configured: the real gate, with its sign-in states.
 jest.mock('@shared/backend/supabase', () => ({
   isBackendConfigured: true,
@@ -62,7 +66,12 @@ let mockPlus: SubscriptionRepository;
 jest.mock('./BackendContext', () => ({
   ...jest.requireActual('./BackendContext'),
   createAccount: () => mockAccount,
-  createSubscriptionRepository: () => mockPlus,
+  createPurchaseRepositories: () => ({
+    subscription: mockPlus,
+    tipJar: jest
+      .requireActual('./domain/tip-jar/tipJar.repository')
+      .createMemoryTipJarRepository(),
+  }),
 }));
 
 const mockAuth = {

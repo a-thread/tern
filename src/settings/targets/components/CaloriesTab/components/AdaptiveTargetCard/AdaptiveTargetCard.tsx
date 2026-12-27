@@ -9,163 +9,222 @@ import {
   Group,
   GroupLabel,
   ProgressBar,
+  Row,
   SegmentedControl,
   ToggleRow,
 } from '@shared/components/ui';
+import { PaceReason } from '@shared/components/PaceReason/PaceReason';
+import { LinkButton } from '@shared/components/LinkButton/LinkButton';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
+import { TargetAccess, TargetNote } from '@/domain/food/models/targetPrompt';
+import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
 const AIMS = Object.values(Aim);
+const NOTE_KEY = {
+  [TargetNote.Fits]: 'settings.adaptiveTargetCard.yourTargetFitsYour',
+  [TargetNote.CutHeldBack]: 'settings.adaptiveTargetCard.cutHeldBack',
+  [TargetNote.NextWeek]: 'settings.adaptiveTargetCard.noNewSuggestion',
+} as const;
 
 export function AdaptiveTargetCard() {
   const { colors } = useTheme();
   const s = useStyles();
   const { settings, updateSettings } = useSettings();
   const adaptive = useAdaptiveTarget();
+  const navigation = useRootNavigation();
   const { formatWeight } = useUnits();
   const [info, setInfo] = useState(false);
   const e = adaptive.estimate;
+  const tracked = adaptive.access !== TargetAccess.NotTracked;
 
   return (
     <>
       <GroupLabel>{t('settings.adaptiveTargetCard.adaptiveTarget')}</GroupLabel>
       <Group>
-        <ToggleRow
-          title={t('settings.adaptiveTargetCard.adaptMyTarget')}
-          sub={
-            adaptive.available
-              ? t('settings.adaptiveTargetCard.learnsHowMuchEnergy')
-              : t('settings.adaptiveTargetCard.needsWeightTracked')
-          }
-          on={adaptive.available && settings.adaptTarget}
-          onToggle={(v) =>
-            adaptive.available && updateSettings({ adaptTarget: v })
-          }
-        />
+        {/* Only where it would work once bought. */}
+        {adaptive.access === TargetAccess.Locked ? (
+          <Row
+            title={t('settings.adaptiveTargetCard.adaptMyTarget')}
+            sub={
+              settings.showCalories
+                ? t('settings.adaptiveTargetCard.comesWithTernPlus')
+                : t('settings.adaptiveTargetCard.countsHidden')
+            }
+            chevron={settings.showCalories}
+            onPress={
+              settings.showCalories
+                ? () => navigation.navigate('Plus', { showTarget: true })
+                : undefined
+            }
+          />
+        ) : (
+          <ToggleRow
+            title={t('settings.adaptiveTargetCard.adaptMyTarget')}
+            sub={
+              tracked
+                ? t('settings.adaptiveTargetCard.learnsHowMuchEnergy')
+                : t('settings.adaptiveTargetCard.needsWeightTracked')
+            }
+            on={tracked && settings.adaptTarget}
+            onToggle={(v) =>
+              tracked &&
+              updateSettings({
+                adaptTarget: v,
+                // Someone who has used the switch needn't be told about it on Today.
+                onboarding: {
+                  ...settings.onboarding,
+                  estimateOfferHidden: true,
+                },
+              })
+            }
+          />
+        )}
       </Group>
 
-      {adaptive.on ? (
+      {adaptive.access === TargetAccess.On ? (
         <>
           <Text style={s.label}>
             {t('settings.adaptiveTargetCard.aimingTo')}
           </Text>
           <SegmentedControl
             options={AIMS}
-            value={settings.aim}
+            value={settings.askAim ? null : settings.aim}
             // A new aim is a new question: this week's earlier answer no longer hides it.
             onChange={(aim) =>
-              updateSettings({ aim, lastSuggestionWeek: null })
+              updateSettings({ aim, askAim: false, lastSuggestionWeek: null })
             }
             label={(a) => AIM_LABEL[a]}
           />
 
-          <View style={s.card}>
-            {e === null && (
-              <Text style={s.sub}>
-                {t('settings.adaptiveTargetCard.workingItOut')}
-              </Text>
-            )}
-            {e !== null && e.status === 'learning' && (
-              <>
-                <Text style={s.title}>
-                  {t('settings.adaptiveTargetCard.learningYourEnergyUse')}
-                </Text>
+          {settings.askAim ? (
+            <Text style={s.label}>
+              {t('settings.adaptiveTargetCard.pickAnAim')}
+            </Text>
+          ) : null}
+
+          {settings.showCalories ? (
+            <View style={s.card}>
+              {e === null && !adaptive.failed && (
                 <Text style={s.sub}>
-                  {t('settings.adaptiveTargetCard.ofDaysLoggedOf', {
-                    loggedDays: e.loggedDays,
-                    neededDays: e.neededDays,
-                    weighIns: e.weighIns,
-                    neededWeighIns: e.neededWeighIns,
-                    windowDays: AdaptiveTarget.WINDOW_DAYS,
-                  })}
+                  {t('settings.adaptiveTargetCard.workingItOut')}
                 </Text>
-                <View style={{ marginTop: space.sm }}>
-                  <ProgressBar
-                    value={Math.min(
-                      e.loggedDays / e.neededDays,
-                      e.weighIns / e.neededWeighIns,
-                      1,
-                    )}
-                    color={colors.aurora}
+              )}
+              {e === null && adaptive.failed && (
+                <>
+                  <Text style={s.sub}>
+                    {t('settings.adaptiveTargetCard.couldNotReadLog')}
+                  </Text>
+                  <LinkButton
+                    label={t('settings.adaptiveTargetCard.tryAgain')}
+                    onPress={adaptive.retry}
                   />
-                </View>
-                <Text style={[s.sub, { marginTop: space.sm }]}>
-                  {t('settings.adaptiveTargetCard.untilThenYourTarget')}
-                </Text>
-              </>
-            )}
-            {e !== null && e.status !== 'learning' && (
-              <>
-                <Text style={s.title}>
-                  {t('settings.adaptiveTargetCard.youUseAboutA', {
-                    kcal: formatNumber(e.kcal),
-                  })}
-                </Text>
-                <Text style={s.sub}>
-                  {t(driftKey(e.trendChangeLb), {
-                    windowDays: AdaptiveTarget.WINDOW_DAYS,
-                    meanIntake: formatNumber(e.meanIntake),
-                    weight: formatWeight(Math.abs(e.trendChangeLb), 1),
-                    low: formatNumber(e.low),
-                    high: formatNumber(e.high),
-                  })}
-                </Text>
-                {adaptive.offer && adaptive.suggestion !== null && (
-                  <View style={s.suggest}>
-                    <Text style={s.title}>
-                      {t('settings.adaptiveTargetCard.suggestedTarget', {
-                        suggestion: formatNumber(adaptive.suggestion),
-                      })}
-                    </Text>
-                    <View style={s.actions}>
-                      <Pressable
-                        style={s.use}
-                        onPress={adaptive.apply}
-                        accessibilityRole='button'
-                      >
-                        <Text style={s.useText}>
-                          {t('settings.adaptiveTargetCard.use', {
-                            suggestion: formatNumber(adaptive.suggestion),
-                          })}
-                        </Text>
-                      </Pressable>
-                      <Pressable
-                        onPress={adaptive.dismiss}
-                        hitSlop={8}
-                        accessibilityRole='button'
-                      >
-                        <Text style={s.notNow}>
-                          {t('shared.action.notNow')}
-                        </Text>
-                      </Pressable>
-                    </View>
+                </>
+              )}
+              {e !== null && e.status === 'learning' && (
+                <>
+                  <Text style={s.title}>
+                    {t('settings.adaptiveTargetCard.learningYourEnergyUse')}
+                  </Text>
+                  <Text style={s.sub}>
+                    {t('settings.adaptiveTargetCard.ofDaysLoggedOf', {
+                      loggedDays: e.loggedDays,
+                      neededDays: e.neededDays,
+                      weighIns: e.weighIns,
+                      neededWeighIns: e.neededWeighIns,
+                      windowDays: AdaptiveTarget.WINDOW_DAYS,
+                    })}
+                  </Text>
+                  <View style={{ marginTop: space.sm }}>
+                    <ProgressBar
+                      value={Math.min(
+                        e.loggedDays / e.neededDays,
+                        e.weighIns / e.neededWeighIns,
+                        1,
+                      )}
+                      color={colors.aurora}
+                    />
                   </View>
-                )}
-                {!(adaptive.offer && adaptive.suggestion !== null) &&
-                  !adaptive.holding && (
+                  <Text style={[s.sub, { marginTop: space.sm }]}>
+                    {t('settings.adaptiveTargetCard.untilThenYourTarget')}
+                  </Text>
+                </>
+              )}
+              {e !== null && e.status !== 'learning' && (
+                <>
+                  <Text style={s.title}>
+                    {t('settings.adaptiveTargetCard.youUseAboutA', {
+                      kcal: formatNumber(e.kcal),
+                    })}
+                  </Text>
+                  <Text style={s.sub}>
+                    {t(driftKey(e.trendChangeLb), {
+                      windowDays: AdaptiveTarget.WINDOW_DAYS,
+                      meanIntake: formatNumber(e.meanIntake),
+                      weight: formatWeight(Math.abs(e.trendChangeLb), 1),
+                      low: formatNumber(e.low),
+                      high: formatNumber(e.high),
+                    })}
+                  </Text>
+                  {adaptive.suggestion !== null && (
+                    <View style={s.suggest}>
+                      <Text style={s.title}>
+                        {t('settings.adaptiveTargetCard.suggestedTarget', {
+                          suggestion: formatNumber(adaptive.suggestion),
+                        })}
+                      </Text>
+                      <PaceReason gap={adaptive.paceGap} style={s.sub} />
+                      <View style={s.actions}>
+                        <Pressable
+                          style={s.use}
+                          onPress={adaptive.apply}
+                          accessibilityRole='button'
+                        >
+                          <Text style={s.useText}>
+                            {t('settings.adaptiveTargetCard.use', {
+                              suggestion: formatNumber(adaptive.suggestion),
+                            })}
+                          </Text>
+                        </Pressable>
+                        <Pressable
+                          onPress={adaptive.dismiss}
+                          hitSlop={8}
+                          accessibilityRole='button'
+                        >
+                          <Text style={s.notNow}>
+                            {t('shared.action.notNow')}
+                          </Text>
+                        </Pressable>
+                      </View>
+                    </View>
+                  )}
+                  {adaptive.note !== TargetNote.None && (
                     <Text style={[s.sub, { marginTop: space.sm }]}>
-                      {adaptive.heldBack
-                        ? t('settings.adaptiveTargetCard.cutHeldBack')
-                        : t('settings.adaptiveTargetCard.yourTargetFitsYour')}
+                      {t(NOTE_KEY[adaptive.note])}
                     </Text>
                   )}
-              </>
-            )}
-            <Pressable
-              onPress={() => setInfo(true)}
-              hitSlop={8}
-              accessibilityRole='button'
-            >
-              <Text style={s.how}>
-                {t('settings.adaptiveTargetCard.howThisWorks')}
-              </Text>
-            </Pressable>
-          </View>
+                </>
+              )}
+              <Pressable
+                onPress={() => setInfo(true)}
+                hitSlop={8}
+                accessibilityRole='button'
+              >
+                <Text style={s.how}>
+                  {t('settings.adaptiveTargetCard.howThisWorks')}
+                </Text>
+              </Pressable>
+            </View>
+          ) : (
+            <Text style={s.label}>
+              {t('settings.adaptiveTargetCard.countsHidden')}
+            </Text>
+          )}
           <FootNote>
             {t('settings.adaptiveTargetCard.suggestionsChangeYourTarget')}
           </FootNote>

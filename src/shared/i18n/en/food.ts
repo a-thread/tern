@@ -323,8 +323,7 @@ export const food = {
     searchFoodsAboveOr:
       'Search foods above, or scan a barcode. Foods you log will show up here for next time.',
     foods: 'Foods',
-    noMatchesForTry:
-      'No matches for “{{trimmed}}”. Try fewer words, or create it below.',
+    noMatches: 'No matches for “{{trimmed}}”.',
   },
   logFoodMealsTab: {
     newMeal: 'New meal',
@@ -345,6 +344,12 @@ export const food = {
     foodsCal_other: '{{count}} foods · {{cals}} cal',
     foods_one: '{{count}} food',
     foods_other: '{{count}} foods',
+  },
+  packagedMatches: {
+    found: 'Found in packaged foods',
+    unlock: 'Unlock with Tern Plus',
+    unlockMore_one: 'Unlock it and {{count}} more with Tern Plus',
+    unlockMore_other: 'Unlock it and {{count}} more with Tern Plus',
   },
   useFoodLookup: {
     packagedFoods: 'packaged foods',

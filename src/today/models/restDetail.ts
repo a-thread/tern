@@ -1,4 +1,4 @@
-import type { RemindersOn } from '@/domain/settings/models/reminderPlan';
+import type { RemindersOn } from '@/domain/settings/models/reminderConfig';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 

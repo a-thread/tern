@@ -1,13 +1,6 @@
-import {
-  Plan,
-  SubscriptionConfig,
-  Tier,
-  TipResult,
-} from './models/subscription';
-import {
-  createRevenueCatSubscriptionRepository,
-  type PurchasesApi,
-} from './subscription.revenuecat';
+import { Plan, SubscriptionConfig, Tier } from './models/subscription';
+import type { PurchasesApi } from './purchasesApi';
+import { createRevenueCatSubscriptionRepository } from './subscription.revenuecat';
 
 type Entitlement = {
   isActive: boolean;
@@ -53,6 +46,9 @@ function fakeApi(overrides: Partial<PurchasesApi> = {}) {
     }),
     purchasePackage: jest.fn().mockResolvedValue({ customerInfo: info(true) }),
     restorePurchases: jest.fn().mockResolvedValue(info(false)),
+    syncPurchasesForResult: jest
+      .fn()
+      .mockResolvedValue({ customerInfo: info(true) }),
     logIn: jest.fn().mockResolvedValue({ customerInfo: info(true) }),
     logOut: jest.fn().mockResolvedValue(info(false)),
     isAnonymous: jest.fn().mockResolvedValue(false),
@@ -167,72 +163,6 @@ describe('RevenueCat subscription repository', () => {
     expect(after.some((p) => p.founding)).toBe(false);
   });
 
-  describe('the tip jar', () => {
-    const withTips = (overrides: Partial<PurchasesApi> = {}) =>
-      fakeApi({
-        getOfferings: jest.fn().mockResolvedValue({
-          current: {
-            availablePackages: [pkg('$rc_annual', 'ANNUAL', '$39.99')],
-          },
-          all: {
-            [SubscriptionConfig.TIPS_OFFERING]: {
-              availablePackages: [
-                pkg('tip_large', 'CUSTOM', '$9.99'),
-                pkg('tip_small', 'CUSTOM', '$2.99'),
-              ],
-            },
-          },
-        }),
-        ...overrides,
-      });
-
-    it('reads the tips offering, smallest first, apart from the plans', async () => {
-      const repo = createRevenueCatSubscriptionRepository(withTips(), 'k');
-      expect((await repo.tips()).map((t) => t.id)).toEqual([
-        'tip_small',
-        'tip_large',
-      ]);
-      expect((await repo.plans()).map((p) => p.id)).toEqual(['$rc_annual']);
-    });
-
-    it('has no tips when there is no tips offering', async () => {
-      expect(
-        await createRevenueCatSubscriptionRepository(fakeApi(), 'k').tips(),
-      ).toEqual([]);
-    });
-
-    it('buys a tip, and treats backing out as a choice', async () => {
-      const api = withTips();
-      const repo = createRevenueCatSubscriptionRepository(api, 'k');
-      expect(await repo.tip('tip_small')).toBe(TipResult.Paid);
-      expect(api.purchasePackage).toHaveBeenCalledWith(
-        pkg('tip_small', 'CUSTOM', '$2.99'),
-      );
-      api.purchasePackage.mockRejectedValueOnce({ userCancelled: true });
-      expect(await repo.tip('tip_small')).toBe(TipResult.Cancelled);
-    });
-
-    it('treats a payment the store is holding as pending, not a failure', async () => {
-      const api = withTips();
-      const repo = createRevenueCatSubscriptionRepository(api, 'k');
-      api.purchasePackage.mockRejectedValueOnce({
-        code: '20',
-        userCancelled: false,
-      });
-      expect(await repo.tip('tip_small')).toBe(TipResult.Pending);
-      api.purchasePackage.mockRejectedValueOnce({ code: '2' });
-      await expect(repo.tip('tip_small')).rejects.toEqual({ code: '2' });
-    });
-
-    it('will not sell a plan as a tip', async () => {
-      await expect(
-        createRevenueCatSubscriptionRepository(withTips(), 'k').tip(
-          '$rc_annual',
-        ),
-      ).rejects.toThrow('No tip $rc_annual');
-    });
-  });
-
   it('will not buy a lifetime package, even by id', async () => {
     await expect(
       createRevenueCatSubscriptionRepository(fakeApi(), 'k').purchase(
@@ -313,5 +243,72 @@ describe('RevenueCat subscription repository', () => {
     );
     stop();
     expect(api.removeCustomerInfoUpdateListener).toHaveBeenCalledWith(handle);
+  });
+});
+
+describe('signing in after buying on the phone', () => {
+  const pendingMove = (kept: string | null = null) => {
+    let value = kept;
+    return {
+      get: jest.fn(async () => value),
+      set: jest.fn(async (id: string) => {
+        value = id;
+      }),
+      clear: jest.fn(async () => {
+        value = null;
+      }),
+    };
+  };
+  const anonymousWithPlus = (account = false) =>
+    fakeApi({
+      isAnonymous: jest.fn().mockResolvedValue(true),
+      getCustomerInfo: jest.fn().mockResolvedValue(info(true)),
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(account) }),
+    });
+  const signIn = (api: PurchasesApi, pending: ReturnType<typeof pendingMove>) =>
+    createRevenueCatSubscriptionRepository(api, 'k', pending).identify('me');
+
+  it('moves the purchase to an account that did not have it', async () => {
+    const api = anonymousWithPlus();
+    const pending = pendingMove();
+    expect((await signIn(api, pending)).active).toBe(true);
+    expect(api.syncPurchasesForResult).toHaveBeenCalled();
+    expect(pending.clear).toHaveBeenCalled();
+  });
+
+  it('moves it even to an account with Plus of its own', async () => {
+    const api = anonymousWithPlus(true);
+    await signIn(api, pendingMove());
+    expect(api.syncPurchasesForResult).toHaveBeenCalled();
+  });
+
+  it('calls a failed move unknown, and tries again next time', async () => {
+    const pending = pendingMove();
+    const api = anonymousWithPlus();
+    api.syncPurchasesForResult.mockRejectedValueOnce(new Error('offline'));
+    await expect(signIn(api, pending)).rejects.toThrow('offline');
+
+    const later = fakeApi({
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(false) }),
+    });
+    expect((await signIn(later, pending)).active).toBe(true);
+    expect(later.syncPurchasesForResult).toHaveBeenCalled();
+  });
+
+  it("keeps the account's own Plus when the move fails", async () => {
+    const api = anonymousWithPlus(true);
+    api.syncPurchasesForResult.mockRejectedValueOnce(new Error('offline'));
+    const pending = pendingMove();
+    expect((await signIn(api, pending)).active).toBe(true);
+    expect(pending.clear).not.toHaveBeenCalled();
+  });
+
+  it('leaves the receipt alone when the phone had no Plus', async () => {
+    const api = fakeApi({
+      isAnonymous: jest.fn().mockResolvedValue(true),
+      logIn: jest.fn().mockResolvedValue({ customerInfo: info(false) }),
+    });
+    await signIn(api, pendingMove('someone-else'));
+    expect(api.syncPurchasesForResult).not.toHaveBeenCalled();
   });
 });

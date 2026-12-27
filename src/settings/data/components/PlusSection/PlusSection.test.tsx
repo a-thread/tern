@@ -13,6 +13,10 @@ const mockAuth = {
   openSignIn: jest.fn(),
 };
 jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => mockAuth }));
+const mockNavigate = jest.fn();
+jest.mock('@/navigation/useAppNavigation', () => ({
+  useRootNavigation: () => ({ navigate: mockNavigate }),
+}));
 
 const RENEWING: SubscriptionStatus = {
   active: true,
@@ -104,6 +108,6 @@ describe('Tern Plus in Your data', () => {
     expect(screen.queryByText('Tern Plus')).toBeNull();
     expect(screen.queryByText(/Change plan or cancel/)).toBeNull();
     expect(Alert.alert).not.toHaveBeenCalled();
-    expect(mockAuth.openSignIn).toHaveBeenCalledWith({ toSignUp: true });
+    expect(mockNavigate).toHaveBeenCalledWith('Plus');
   });
 });

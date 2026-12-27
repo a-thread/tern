@@ -17,6 +17,7 @@ import {
 import { filterFoods } from '../../models/recentFoods';
 import { filterRecentMeals } from '../../models/recentMeals';
 import { filterMeals } from '@/domain/saved-meals/models/savedMeals';
+import { asExamples, isFreeMiss } from '../models/packagedMatches';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import { useLoggedFoods } from '../../hooks/useLoggedFoods';
 import { useListSizes } from '../../hooks/useFoodSizes';
@@ -29,6 +30,7 @@ import {
   type SearchState,
 } from './useFoodSearch';
 import { FoodSource } from '@/domain/food/models/foodSource';
+import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { t } from '@shared/i18n/i18n';
 
 export const FOOD_FILTERS = ['All', 'Meals', 'Recent'] as const;
@@ -47,7 +49,10 @@ function rowsFor(state: SearchState, query: string): SearchResult[] {
   return state.results.filter((r) => matchesQuery(r, query));
 }
 
-/** Local results first, then OFF and USDA (when local is thin), folded in without reordering. */
+/**
+ * Local results first. With Tern Plus, then OFF and USDA (when local is thin), folded in
+ * without reordering.
+ */
 export function useFoodLookup({
   query,
   filter,
@@ -100,19 +105,31 @@ export function useFoodLookup({
   );
   const local = mine.length + common.length;
 
-  // Over the network, after a pause in typing.
+  // Over the network, after a pause in typing. Barcodes are looked up apart, and are free.
+  const { unlocked: online, locked } = useSubscription();
   const all = filter === 'All';
-  const usdaOn = isUsdaEnabled() && all && local < LookupRules.USDA_BELOW;
+  const usdaOn =
+    online && isUsdaEnabled() && all && local < LookupRules.USDA_BELOW;
   const everyday = useFoodSearch(query, usdaOn, usdaSource);
   // When the phone already has matches, a foreign-language retry isn't worth a second request.
   const packaged = useFoodSearch(
     query,
-    all,
+    online && all,
     local ? offOwnLanguageSource : offSource,
   );
+  // Without Plus, a miss is checked quietly, so Plus is offered only when it has something.
+  // Open Food Facts only: USDA's request limit is shared by everyone.
+  const missed = isFreeMiss({
+    locked,
+    searching: all && searching,
+    onPhone: local + yourMeals.length,
+  });
+  const withPlus = useFoodSearch(query, missed, offSource);
   const sources = [
     ...(usdaOn ? [{ label: 'USDA', ...everyday }] : []),
-    { label: t('food.useFoodLookup.packagedFoods'), ...packaged },
+    ...(online
+      ? [{ label: t('food.useFoodLookup.packagedFoods'), ...packaged }]
+      : []),
   ];
   const pending = sources.some((x) => x.state.status === 'loading');
   const failed = sources.filter((x) => x.state.status === 'error');
@@ -187,7 +204,13 @@ export function useFoodLookup({
     foods: sized,
     pending,
     failedLabels: failed.map((x) => x.label),
-    failedAll: failed.length === sources.length,
+    failedAll: failed.length > 0 && failed.length === sources.length,
+    lockedMatches:
+      missed &&
+      withPlus.state.status === 'done' &&
+      withPlus.state.query === trimmed
+        ? asExamples(trimmed, withPlus.state.results)
+        : [],
     retryFailed,
     nothingFound,
   };

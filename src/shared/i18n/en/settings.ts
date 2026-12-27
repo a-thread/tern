@@ -24,7 +24,7 @@ export const settings = {
     withFeedbackFromMy:
       'With feedback from my partner, I added safeguards for other traps around tracking, food and movement, more ways to keep notes, and ternaries, so we could send each other recipes and little fish.',
     myHopeIsThat:
-      'My hope is that Tern itself stays free, with Tern Plus covering the account and syncing, so people like us can keep flying toward our goals, and past them.',
+      'My hope is that tracking in Tern stays free, with Tern Plus covering the extras that keep it going, so people like us can keep flying toward our goals, and past them.',
     ifYoureAFellow:
       'If you’re a fellow programmer (or just curious) feel free to check out the source code on Github. And if Tern speaks to you, I’d love to hear from you!',
     iHopeYouGet:
@@ -643,12 +643,17 @@ export const settings = {
       'The range shown on your intake bars. It starts around your calorie target, and you can set your own.',
   },
   adaptiveTargetCard: {
+    pickAnAim: 'Pick an aim to get suggestions.',
+    comesWithTernPlus: 'Comes with Tern Plus',
     adaptiveTarget: 'Adaptive target',
     adaptMyTarget: 'Adapt my target',
     learnsHowMuchEnergy:
       'Learns how much energy you use from your log and weight trend',
     needsWeightTracked: 'Needs weight tracked',
     aimingTo: 'Aiming to',
+    couldNotReadLog: 'Your log couldn’t be read.',
+    tryAgain: 'Try again',
+    countsHidden: 'Suggestions are paused while calorie counts are hidden.',
     workingItOut: 'Working it out…',
     learningYourEnergyUse: 'Learning your energy use',
     ofDaysLoggedOf:
@@ -664,6 +669,7 @@ export const settings = {
     suggestedTarget: 'Suggested target: {{suggestion}}',
     use: 'Use {{suggestion}}',
     yourTargetFitsYour: 'Your target fits your aim for now.',
+    noNewSuggestion: 'No new suggestion until next week.',
     cutHeldBack:
       'Tern won’t suggest eating less right now. If food or weight is weighing on you, a doctor or someone you trust can help.',
     howThisWorks: 'How this works',

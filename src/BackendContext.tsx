@@ -121,7 +121,12 @@ import {
   createUnavailableSubscriptionRepository,
   type SubscriptionRepository,
 } from './domain/subscription/subscription.repository';
-import { createStoreSubscriptionRepository } from './domain/subscription/subscription.revenuecat';
+import { createStoreRepositories } from './domain/subscription/subscription.revenuecat';
+import {
+  createMemoryTipJarRepository,
+  createUnavailableTipJarRepository,
+  type TipJarRepository,
+} from './domain/tip-jar/tipJar.repository';
 import { devSupporter } from './domain/subscription/devSupporter';
 import { createSupabasePlusSync } from './domain/subscription/entitlement.supabase';
 import {
@@ -285,21 +290,28 @@ export function createLocalBackend(db: LocalDb): Backend {
  * Outside `Backend`, since it outlives sign-in. RevenueCat, else free in-memory in dev, else
  * unavailable, so a missing release key means no Plus, not refused saves.
  */
-export function createSubscriptionRepository(
-  dev: boolean = __DEV__,
-): SubscriptionRepository {
-  const store = createStoreSubscriptionRepository();
+export function createPurchaseRepositories(dev: boolean = __DEV__): {
+  subscription: SubscriptionRepository;
+  tipJar: TipJarRepository;
+} {
+  const store = createStoreRepositories();
   if (store) return store;
   if (!dev) {
     console.warn(
       'No RevenueCat key for this platform: Tern Plus is unavailable',
     );
-    return createUnavailableSubscriptionRepository();
+    return {
+      subscription: createUnavailableSubscriptionRepository(),
+      tipJar: createUnavailableTipJarRepository(),
+    };
   }
-  return createMemorySubscriptionRepository(undefined, undefined, {
-    accountsHavePlus: true,
-    accountsAreSupporters: devSupporter(),
-  });
+  return {
+    subscription: createMemorySubscriptionRepository(undefined, undefined, {
+      accountsHavePlus: true,
+      accountsAreSupporters: devSupporter(),
+    }),
+    tipJar: createMemoryTipJarRepository(),
+  };
 }
 
 /** Counts hand grants; undefined without Supabase. */
@@ -394,8 +406,8 @@ export function BackendProvider({
           reload();
         },
         importAll: data.importAll
-          ? async (copy) => {
-              const added = await data.importAll!(copy);
+          ? async (copy, options) => {
+              const added = await data.importAll!(copy, options);
               reload();
               return added;
             }

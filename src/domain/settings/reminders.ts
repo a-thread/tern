@@ -4,76 +4,35 @@ import * as Notifications from 'expo-notifications';
 import { dayNumber, variantFor } from './models/mealMessages';
 import {
   isQuietToday,
-  NotificationLimits,
   NOTHING_DONE,
-  planReminders,
-  reminderTimeOn,
   restDayTriggers,
-  rotationDays,
-  upcomingDates,
   type DoneToday,
-  type PlanExtras,
-  type PlannedReminder,
-  type ReminderConfig,
+} from './models/reminderQuiet';
+import {
+  NotificationLimits,
+  planReminders,
+  rotationDays,
 } from './models/reminderPlan';
+import { reminderTimeOn, upcomingDates } from './models/reminderTimes';
+import type {
+  PlanExtras,
+  PlannedReminder,
+  ReminderConfig,
+} from './models/reminder';
+import { notificationData, reminderTarget } from './models/notificationTarget';
 import {
-  notificationData,
-  reminderTarget,
-  streakAlertTarget,
-} from './models/notificationTarget';
-import {
-  planStreakAlerts,
-  StreakAlerts,
-  type StreakAlertInput,
-} from './models/streakAlerts';
-import { t } from '@shared/i18n/i18n';
-
-const CHANNEL_ID = 'reminders';
+  cancelScheduled,
+  CHANNEL_ID,
+  ScheduleGroup,
+  prepareToNotify,
+} from './phoneNotifications';
 
 /** Days of rotating reminders to schedule; reopening the app tops them up. */
 const ROTATE_DAYS = 14;
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: false,
-    shouldSetBadge: false,
-  }),
-});
-
 export enum SyncResult {
   Ok = 'ok',
   Denied = 'denied',
-}
-
-async function ensurePermission(): Promise<boolean> {
-  let { granted } = await Notifications.getPermissionsAsync();
-  if (!granted) ({ granted } = await Notifications.requestPermissionsAsync());
-  if (!granted) return false;
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-      name: t('domain.reminders.channel'),
-      importance: Notifications.AndroidImportance.DEFAULT,
-    });
-  }
-  return true;
-}
-
-/** Cancel scheduled notifications, preserving the selected group. */
-async function cancelScheduled(streak: boolean) {
-  const scheduled =
-    await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
-  await Promise.all(
-    scheduled
-      .filter((n) => StreakAlerts.ALL_IDS.includes(n.identifier) === streak)
-      .map((n) =>
-        Notifications.cancelScheduledNotificationAsync(n.identifier).catch(
-          () => {},
-        ),
-      ),
-  );
 }
 
 /** Days to come left quiet, which medication never is. */
@@ -135,9 +94,9 @@ async function replaceReminders(
   const plan = planReminders(config, extras);
 
   // Replace Tern reminders; streak alerts sync separately.
-  await cancelScheduled(false);
+  await cancelScheduled(ScheduleGroup.Reminders);
   if (plan.length === 0) return SyncResult.Ok;
-  if (!(await ensurePermission())) return SyncResult.Denied;
+  if (!(await prepareToNotify())) return SyncResult.Denied;
 
   const now = new Date();
   // Keep rotating reminders within iOS's 64-notification limit.
@@ -224,44 +183,4 @@ async function replaceReminders(
     });
   }
   return SyncResult.Ok;
-}
-
-let lastStreakSync: Promise<unknown> = Promise.resolve();
-
-/** With `mayAsk`, asks for notification permission if needed. One at a time, like reminders. */
-export function syncStreakAlerts(
-  input: StreakAlertInput,
-  mayAsk = false,
-): Promise<void> {
-  const sync = lastStreakSync.then(() => replaceStreakAlerts(input, mayAsk));
-  lastStreakSync = sync.catch(() => {});
-  return sync;
-}
-
-async function replaceStreakAlerts(
-  input: StreakAlertInput,
-  mayAsk: boolean,
-): Promise<void> {
-  await cancelScheduled(true);
-  const plan = planStreakAlerts(input);
-  if (plan.length === 0) return;
-  const granted = mayAsk
-    ? await ensurePermission()
-    : (await Notifications.getPermissionsAsync()).granted;
-  if (!granted) return;
-  for (const a of plan) {
-    await Notifications.scheduleNotificationAsync({
-      identifier: a.id,
-      content: {
-        title: a.title,
-        body: a.body,
-        data: notificationData(streakAlertTarget(a.id)),
-      },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.DATE,
-        date: a.at,
-        channelId: CHANNEL_ID,
-      },
-    });
-  }
 }

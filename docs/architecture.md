@@ -50,7 +50,8 @@ migrations. Every data table is listed once in
 all read that list.
 
 Settings › Your data exports a `.json` file, which "Restore from a file" merges back in. Rows
-already on the phone win. The phone's files are also covered by Android Auto Backup and iCloud.
+already on the phone win; settings are the file's, except on a synced account, which keeps its
+own. The phone's files are also covered by Android Auto Backup and iCloud.
 
 Tern doesn't encrypt the database itself: the OS encrypts app files at rest. The sign-in
 session is the exception. [`secureSessionStorage.ts`](../src/shared/backend/secureSessionStorage.ts)
@@ -74,7 +75,10 @@ Ternaries, health data consent, the Plus check and the shared common foods stay 
 
 ## Tern Plus
 
-Everything in Tern is free; Tern Plus is the account, which syncs and backs up. The store is
+Tracking is free. Tern Plus adds online food search (`useFoodLookup`), the adaptive calorie
+target (`useAdaptiveTarget`), ternaries and sync; barcode scanning stays free. Buying needs no
+account, which only sync and ternaries do. A free trial is shown only as the store reports it,
+and [`TrialReminderSync`](../src/auth-gate/components/TrialReminderSync/TrialReminderSync.tsx) warns before it ends. The store is
 the source of truth: [`SubscriptionContext`](../src/domain/subscription/SubscriptionContext.tsx)
 reads the `plus` entitlement from RevenueCat. The server is asked too, so Plus granted by hand
 in `tern.entitlements` counts. Without a RevenueCat key, buying is free in development (see
@@ -85,7 +89,7 @@ There are two tiers:
 1. **Supporter** (`supporter_annual`): yearly Plus, plus a trail colour on Journey as a
    thank-you. It unlocks a `supporter` entitlement alongside `plus`, and the server checks
    only `plus`.
-2. **Plus**: monthly or yearly, the account itself. Setting `"founding": true` in the
+2. **Plus**: monthly or yearly. Setting `"founding": true` in the
    offering's metadata badges yearly Plus as the founding price, with no release.
 
 **Tips** sit outside the tiers: one-off products in the `tips` offering, which unlock nothing.

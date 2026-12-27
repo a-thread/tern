@@ -1,7 +1,7 @@
 import type { AppSettings } from '../../domain/settings/models/appSettings';
 import { HealthAccess } from '../../domain/health/models/healthAccess';
 import { HealthAppState } from '../../domain/health/models/healthAppState';
-import { remindersOn } from '../../domain/settings/models/reminderPlan';
+import { remindersOn } from '../../domain/settings/models/reminderConfig';
 import { t } from '@shared/i18n/i18n';
 import { listText } from '@shared/i18n/listText';
 

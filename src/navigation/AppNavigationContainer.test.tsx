@@ -16,18 +16,23 @@ import { AppNavigationContainer } from './AppNavigationContainer';
 import RootNavigator from './RootNavigator';
 import { rememberNavigation } from './navigationMemory';
 import * as Notifications from 'expo-notifications';
-import {
-  Reminders,
-  waterReminderId,
-} from '../domain/settings/models/reminderPlan';
+import { Reminders, waterReminderId } from '../domain/settings/models/reminder';
 import {
   notificationData,
   NotificationTarget,
 } from '../domain/settings/models/notificationTarget';
 
+jest.mock(
+  '../domain/subscription/SubscriptionContext',
+  () =>
+    jest.requireActual('../domain/subscription/subscription.mock')
+      .subscriptionContextMock,
+);
 jest.mock('../domain/settings/reminders', () => ({
   SyncResult: { Ok: 'ok', Denied: 'denied' },
   syncReminders: jest.fn(async () => 'ok'),
+}));
+jest.mock('../domain/settings/streakAlertSync', () => ({
   syncStreakAlerts: jest.fn(async () => undefined),
 }));
 jest.mock('@shared/hooks/useReduceMotion', () => ({

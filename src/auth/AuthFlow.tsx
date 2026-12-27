@@ -41,7 +41,11 @@ export default function AuthFlow() {
     // Wait for the store to answer for this phone (`checkedFor` null), not the account that
     // just signed out: until then `active` can still be that account's, and a stale "yes"
     // would skip the paywall. It also means someone with Plus never sees the paywall flash by.
-    if (!subscription.ready || subscription.checkedFor !== null) {
+    // Plans are only worth waiting for when there's a paywall to show.
+    if (
+      subscription.checkedFor !== null ||
+      (!subscription.active && !subscription.ready)
+    ) {
       return <LoadingScreen />;
     }
     if (!subscription.active) {

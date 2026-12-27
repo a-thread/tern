@@ -1,7 +1,7 @@
 import React from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
-import { Plan } from './models/subscription';
+import { NO_SUBSCRIPTION, Plan } from './models/subscription';
 import { createMemorySubscriptionRepository } from './subscription.repository';
 import { SubscriptionProvider, useSubscription } from './SubscriptionContext';
 
@@ -24,6 +24,105 @@ describe('SubscriptionContext', () => {
     await waitFor(() => expect(result.current.ready).toBe(true));
     expect(result.current.active).toBe(false);
     expect(result.current.plans[0].plan).toBe(Plan.Annual);
+  });
+
+  it('runs and offers nothing before the store has answered', () => {
+    const { result } = setup();
+    expect(result.current.unlocked).toBe(false);
+    expect(result.current.locked).toBe(false);
+  });
+
+  it('locks Plus features once the store says there is none', async () => {
+    const { result } = setup();
+    await waitFor(() => expect(result.current.locked).toBe(true));
+    expect(result.current.unlocked).toBe(false);
+  });
+
+  it('unlocks Plus features for a subscriber', async () => {
+    const repo = createMemorySubscriptionRepository();
+    jest
+      .spyOn(repo, 'identify')
+      .mockResolvedValue({ ...NO_SUBSCRIPTION, active: true });
+    const { result } = setup(repo);
+    await waitFor(() => expect(result.current.unlocked).toBe(true));
+    expect(result.current.locked).toBe(false);
+  });
+
+  it.each([null, 'someone'])(
+    'lets Plus features run when the check fails (account: %s)',
+    async (userId) => {
+      jest.spyOn(console, 'warn').mockImplementation(() => {});
+      const repo = createMemorySubscriptionRepository();
+      jest.spyOn(repo, 'identify').mockRejectedValue(new Error('down'));
+      const { result } = setup(repo, userId);
+      await waitFor(() => expect(result.current.checkedFor).toBe(userId));
+      expect(result.current.unlocked).toBe(true);
+      expect(result.current.locked).toBe(false);
+      jest.restoreAllMocks();
+    },
+  );
+
+  it('does not ask for plans again before it knows who is asking', async () => {
+    const repo = createMemorySubscriptionRepository();
+    const plans = jest.spyOn(repo, 'plans');
+    const { result } = setup(repo);
+    await act(() => result.current.refreshPlans());
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(plans).toHaveBeenCalledTimes(1);
+    await act(() => result.current.refreshPlans());
+    expect(plans).toHaveBeenCalledTimes(2);
+  });
+
+  it('drops a refresh that answers after the account has changed', async () => {
+    const repo = createMemorySubscriptionRepository();
+    const all = await repo.plans();
+    let userId: string | null = null;
+    const { result, rerender } = renderHook(() => useSubscription(), {
+      wrapper: ({ children }: { children: React.ReactNode }) => (
+        <SubscriptionProvider repo={repo} userId={userId}>
+          {children}
+        </SubscriptionProvider>
+      ),
+    });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+
+    let answer: (plans: typeof all) => void = () => {};
+    jest
+      .spyOn(repo, 'plans')
+      .mockImplementationOnce(() => new Promise((done) => (answer = done)))
+      .mockResolvedValue(all.slice(0, 1));
+    let refreshed = Promise.resolve();
+    act(() => {
+      refreshed = result.current.refreshPlans();
+    });
+    userId = 'someone-else';
+    rerender({});
+    await waitFor(() => expect(result.current.plans).toHaveLength(1));
+    await act(async () => {
+      answer(all);
+      await refreshed;
+    });
+    expect(result.current.plans).toHaveLength(1);
+  });
+
+  it("never shows the last account's plans once the account has changed", async () => {
+    const repo = createMemorySubscriptionRepository();
+    let userId: string | null = null;
+    const { result, rerender } = renderHook(() => useSubscription(), {
+      wrapper: ({ children }: { children: React.ReactNode }) => (
+        <SubscriptionProvider repo={repo} userId={userId}>
+          {children}
+        </SubscriptionProvider>
+      ),
+    });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+
+    jest.spyOn(repo, 'plans').mockImplementation(() => new Promise(() => {}));
+    userId = 'someone-else';
+    rerender({});
+    await waitFor(() => expect(result.current.checkedFor).toBe('someone-else'));
+    expect(result.current.plans).toEqual([]);
+    expect(result.current.ready).toBe(false);
   });
 
   it('turns Plus on once a plan is bought', async () => {
@@ -75,25 +174,6 @@ describe('SubscriptionContext', () => {
       await result.current.purchase('sample_annual');
     });
     expect(status).not.toHaveBeenCalled();
-  });
-
-  it('settles Plus without waiting on the tip jar', async () => {
-    const repo = createMemorySubscriptionRepository();
-    repo.tips = () => new Promise(() => {});
-    const { result } = setup(repo);
-    await waitFor(() => expect(result.current.ready).toBe(true));
-    expect(result.current.checkedFor).toBeNull();
-    expect(result.current.tips).toEqual([]);
-  });
-
-  it('loads the tip jar smallest first', async () => {
-    const { result } = setup();
-    await waitFor(() => expect(result.current.tips.length).toBe(3));
-    expect(result.current.tips.map((t) => t.price)).toEqual([
-      '$2.99',
-      '$4.99',
-      '$9.99',
-    ]);
   });
 
   it("reads the signed-in account's status", async () => {

@@ -7,7 +7,7 @@ import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { t } from '@shared/i18n/i18n';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
-import { remindersOn } from '@/domain/settings/models/reminderPlan';
+import { remindersOn } from '@/domain/settings/models/reminderConfig';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { RestScene } from '../RestScene/RestScene';
 import { easeLayout } from '../../utils/easeLayout';

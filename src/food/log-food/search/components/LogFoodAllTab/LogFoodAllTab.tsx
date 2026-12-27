@@ -96,7 +96,7 @@ export function LogFoodAllTab({
       />
       {l.nothingFound ? (
         <ListNote>
-          {t('food.logFoodAllTab.noMatchesForTry', { trimmed: l.trimmed })}
+          {t('food.logFoodAllTab.noMatches', { trimmed: l.trimmed })}
         </ListNote>
       ) : null}
     </>

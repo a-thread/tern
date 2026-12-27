@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { useMedication } from '../../domain/medication/MedicationContext';
-import { formatMinutes } from '../../domain/settings/models/reminderPlan';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { BurstLooks } from '@shared/components/PickBurst/models/burstLook';
 import { t } from '@shared/i18n/i18n';
@@ -9,6 +8,7 @@ import { RowButton } from '../components/RowButton/RowButton';
 import { UndoWord } from '../components/UndoWord/UndoWord';
 import { TrackerId, TrackerOrder } from '../models/tracker';
 import type { RowIcon, TodayItem } from './todayItem';
+import { clockTime } from '@shared/utils/date';
 
 const PILL: RowIcon = { name: 'pill', color: 'violet', bg: 'violetTint' };
 
@@ -31,7 +31,7 @@ export function useMedicationItems(): TodayItem[] {
       todo: editable
         ? {
             title: t('today.leftToDoList.take', { name: m.name }),
-            sub: t('today.leftToDoList.due', { minutes: formatMinutes(m.at) }),
+            sub: t('today.leftToDoList.due', { minutes: clockTime(m.at) }),
             icon: PILL,
             // Like water, only the button records a dose, so a stray tap on the row can't.
             right: (
@@ -40,7 +40,7 @@ export function useMedicationItems(): TodayItem[] {
                 confirmLabel={t('today.leftToDoList.taken')}
                 accessibilityLabel={t('today.leftToDoList.markDueTaken', {
                   name: m.name,
-                  minutes: formatMinutes(m.at),
+                  minutes: clockTime(m.at),
                 })}
                 onPress={() => setTaken(m.id, true)}
               />
