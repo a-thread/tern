@@ -1,7 +1,8 @@
 # Food search
 
 Search answers from the phone first and the network second, in one ranked list. The network
-sources (3 and 4) come with Tern Plus; barcode scanning doesn't need it.
+sources (3 and 4) come with Tern Plus; barcode scanning doesn't need it. Without Plus, a search
+that finds nothing on the phone asks Open Food Facts once, only to offer Plus if it has matches.
 
 1. **Your foods**: what you've logged in the last 90 days.
 2. **Common foods**: a list of about 3,000 everyday foods with clean names, kept on the
