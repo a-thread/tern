@@ -105,6 +105,11 @@ export function SubscriptionProvider({
     }, [repo, userId, serverGrant]),
     ({ identified, userId: forUser, byGrant }) => {
       granted.current = byGrant;
+      // Trial offers are per person, so the last account's plans mustn't linger.
+      if (identifiedFor.current !== forUser) {
+        setPlans([]);
+        setPlansLoaded(false);
+      }
       identifiedFor.current = forUser;
       setStatus(identified ?? NO_SUBSCRIPTION);
       setChecked({ for: forUser, known: identified !== null });

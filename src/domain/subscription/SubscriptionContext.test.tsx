@@ -69,6 +69,26 @@ describe('SubscriptionContext', () => {
     expect(result.current.plans).toHaveLength(1);
   });
 
+  it("never shows the last account's plans once the account has changed", async () => {
+    const repo = createMemorySubscriptionRepository();
+    let userId: string | null = null;
+    const { result, rerender } = renderHook(() => useSubscription(), {
+      wrapper: ({ children }: { children: React.ReactNode }) => (
+        <SubscriptionProvider repo={repo} userId={userId}>
+          {children}
+        </SubscriptionProvider>
+      ),
+    });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+
+    jest.spyOn(repo, 'plans').mockImplementation(() => new Promise(() => {}));
+    userId = 'someone-else';
+    rerender({});
+    await waitFor(() => expect(result.current.checkedFor).toBe('someone-else'));
+    expect(result.current.plans).toEqual([]);
+    expect(result.current.ready).toBe(false);
+  });
+
   it('turns Plus on once a plan is bought', async () => {
     const { result } = setup();
     await waitFor(() => expect(result.current.ready).toBe(true));
