@@ -81,6 +81,9 @@ export const auth = {
   paywall: {
     iAlreadyHaveAn: 'I already have an account',
     alreadySubscribed: 'Already subscribed? Sign in, or restore your purchase.',
+    onlineFoodSearch: 'Search packaged foods and USDA by name',
+    ternariesWithFriends: 'Ternaries: fly one shared bird with friends',
+    trackingStaysFree: 'Tracking in Tern is free. Tern Plus adds more.',
     startFreeTrial: 'Start free trial',
     reminderBeforeTrialEnds_one:
       'If notifications are on, Tern reminds you {{count}} day before the free trial ends.',
@@ -96,8 +99,6 @@ export const auth = {
     noTernPlusPurchase:
       'No Tern Plus purchase was found on this {{store}} account.',
     ternPlus: 'Tern Plus',
-    everythingInTernStays:
-      'Everything in Tern stays free. Plus adds an account that keeps your data safe.',
     ternPlusCantBe:
       "Tern Plus can't be bought right now. Please try again later.",
     continue: 'Continue',

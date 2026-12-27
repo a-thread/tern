@@ -325,8 +325,7 @@ export const food: Messages<typeof en> = {
     searchFoodsAboveOr:
       'Busque alimentos acima ou leia um código de barras. Os alimentos que você registrar aparecem aqui da próxima vez.',
     foods: 'Alimentos',
-    noMatchesForTry:
-      'Nada encontrado para “{{trimmed}}”. Tente menos palavras ou crie o alimento abaixo.',
+    noMatches: 'Nada encontrado para “{{trimmed}}”.',
   },
   logFoodMealsTab: {
     newMeal: 'Nova refeição',
@@ -347,6 +346,12 @@ export const food: Messages<typeof en> = {
     foodsCal_other: '{{count}} alimentos · {{cals}} kcal',
     foods_one: '{{count}} alimento',
     foods_other: '{{count}} alimentos',
+  },
+  packagedMatches: {
+    found: 'Encontrado em produtos embalados',
+    unlock: 'Desbloqueie com o Tern Plus',
+    unlockMore_one: 'Desbloqueie este e mais {{count}} com o Tern Plus',
+    unlockMore_other: 'Desbloqueie este e mais {{count}} com o Tern Plus',
   },
   useFoodLookup: {
     packagedFoods: 'alimentos embalados',

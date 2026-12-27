@@ -1,7 +1,7 @@
 import React from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
-import { Plan } from './models/subscription';
+import { NO_SUBSCRIPTION, Plan } from './models/subscription';
 import { createMemorySubscriptionRepository } from './subscription.repository';
 import { SubscriptionProvider, useSubscription } from './SubscriptionContext';
 
@@ -25,6 +25,42 @@ describe('SubscriptionContext', () => {
     expect(result.current.active).toBe(false);
     expect(result.current.plans[0].plan).toBe(Plan.Annual);
   });
+
+  it('runs and offers nothing before the store has answered', () => {
+    const { result } = setup();
+    expect(result.current.unlocked).toBe(false);
+    expect(result.current.locked).toBe(false);
+  });
+
+  it('locks Plus features once the store says there is none', async () => {
+    const { result } = setup();
+    await waitFor(() => expect(result.current.locked).toBe(true));
+    expect(result.current.unlocked).toBe(false);
+  });
+
+  it('unlocks Plus features for a subscriber', async () => {
+    const repo = createMemorySubscriptionRepository();
+    jest
+      .spyOn(repo, 'identify')
+      .mockResolvedValue({ ...NO_SUBSCRIPTION, active: true });
+    const { result } = setup(repo);
+    await waitFor(() => expect(result.current.unlocked).toBe(true));
+    expect(result.current.locked).toBe(false);
+  });
+
+  it.each([null, 'someone'])(
+    'lets Plus features run when the check fails (account: %s)',
+    async (userId) => {
+      jest.spyOn(console, 'warn').mockImplementation(() => {});
+      const repo = createMemorySubscriptionRepository();
+      jest.spyOn(repo, 'identify').mockRejectedValue(new Error('down'));
+      const { result } = setup(repo, userId);
+      await waitFor(() => expect(result.current.checkedFor).toBe(userId));
+      expect(result.current.unlocked).toBe(true);
+      expect(result.current.locked).toBe(false);
+      jest.restoreAllMocks();
+    },
+  );
 
   it('does not ask for plans again before it knows who is asking', async () => {
     const repo = createMemorySubscriptionRepository();

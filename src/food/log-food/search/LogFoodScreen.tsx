@@ -26,6 +26,7 @@ import { FoodSearchBar } from './components/FoodSearchBar/FoodSearchBar';
 import { ListNote } from '../components/ListNote/ListNote';
 import { LogFoodAllTab } from './components/LogFoodAllTab/LogFoodAllTab';
 import { LogFoodMealsTab } from './components/LogFoodMealsTab/LogFoodMealsTab';
+import { PackagedMatches } from './components/PackagedMatches/PackagedMatches';
 import type { LogFoodStackParamList } from '../navigation';
 import { mealWord } from '@/domain/food/models/meals';
 import { t } from '@shared/i18n/i18n';
@@ -206,6 +207,9 @@ export default function LogFoodScreen({ navigation, route }: Props) {
             {t('food.logFood.createAFoodManually')}
           </Text>
         </Pressable>
+
+        {/* Arrives late, so below the button: it mustn't move under a tap. */}
+        <PackagedMatches matches={lookup.lockedMatches} />
 
         <FootNote>{t('food.logFood.nutritionDataFromUsda')}</FootNote>
       </ScrollView>
