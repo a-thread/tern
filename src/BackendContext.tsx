@@ -406,8 +406,8 @@ export function BackendProvider({
           reload();
         },
         importAll: data.importAll
-          ? async (copy) => {
-              const added = await data.importAll!(copy);
+          ? async (copy, options) => {
+              const added = await data.importAll!(copy, options);
               reload();
               return added;
             }
