@@ -7,11 +7,8 @@ import { useUnwellDays } from './domain/unwell-days/UnwellDaysContext';
 import { useDoneToday } from './useDoneToday';
 import { DayState } from '@shared/models/dayState';
 import { useSettings } from './domain/settings/SettingsContext';
-import {
-  syncReminders,
-  syncStreakAlerts,
-  SyncResult,
-} from './domain/settings/reminders';
+import { syncReminders, SyncResult } from './domain/settings/reminders';
+import { syncStreakAlerts } from './domain/settings/streakAlertSync';
 import { t } from '@shared/i18n/i18n';
 
 /** Syncs scheduled reminders with settings. */

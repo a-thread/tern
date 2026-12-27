@@ -7,7 +7,7 @@ import {
   type ReminderConfig,
 } from './models/reminder';
 import { NOTHING_DONE } from './models/reminderQuiet';
-import { syncReminders, syncStreakAlerts } from './reminders';
+import { syncReminders } from './reminders';
 
 jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
@@ -195,35 +195,6 @@ describe('syncReminders when the goal is already met', () => {
   });
 });
 
-describe('syncStreakAlerts without notification permission', () => {
-  const streakOnly = {
-    on: true,
-    streak: 3,
-    freezes: 1,
-    todayOpen: true,
-    now: new Date(2026, 9, 27, 9, 0),
-  };
-  const getPermissions = Notifications.getPermissionsAsync as jest.Mock;
-  const requestPermissions = Notifications.requestPermissionsAsync as jest.Mock;
-
-  beforeEach(() => {
-    jest.clearAllMocks();
-    getPermissions.mockResolvedValueOnce({ granted: false });
-  });
-
-  it('asks for it once a reminder has been chosen, then schedules', async () => {
-    await syncStreakAlerts(streakOnly, true);
-    expect(requestPermissions).toHaveBeenCalled();
-    expect(schedule).toHaveBeenCalled();
-  });
-
-  it('waits for it, without asking, before then', async () => {
-    await syncStreakAlerts(streakOnly);
-    expect(requestPermissions).not.toHaveBeenCalled();
-    expect(schedule).not.toHaveBeenCalled();
-  });
-});
-
 describe('overlapping syncs', () => {
   const all = jest.mocked(Notifications.getAllScheduledNotificationsAsync);
   const cancel = jest.mocked(Notifications.cancelScheduledNotificationAsync);
@@ -263,22 +234,5 @@ describe('overlapping syncs', () => {
     expect(set.size).toBe(2);
     // The one in the middle was out of date before it could start.
     expect(ids()).not.toContain('tern-mood');
-  });
-
-  it('do the same for streak alerts, so none is left once the goal is met', async () => {
-    const open = {
-      on: true,
-      streak: 3,
-      freezes: 1,
-      todayOpen: true,
-      now: new Date(2026, 9, 27, 9, 0),
-    };
-    await syncStreakAlerts(open, true);
-    expect(set.size).toBeGreaterThan(0);
-    await Promise.all([
-      syncStreakAlerts(open, true),
-      syncStreakAlerts({ ...open, on: false }, true),
-    ]);
-    expect(set.size).toBe(0);
   });
 });
