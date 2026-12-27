@@ -10,15 +10,20 @@ jest.mock(
     jest.requireActual('@/domain/subscription/subscription.mock')
       .subscriptionContextMock,
 );
+const mockUpdate = jest.fn();
+let mockSettings = {};
+jest.mock('@/domain/settings/SettingsContext', () => ({
+  useSettings: () => ({ settings: mockSettings, updateSettings: mockUpdate }),
+}));
 jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => null }));
 jest.mock('../PaywallScreen', () => () => null);
 
-const navigation = { goBack: jest.fn() };
-const open = () =>
+const navigation = { goBack: jest.fn(), popTo: jest.fn() };
+const open = (params?: { showTarget?: boolean }) =>
   render(
     <PlusScreen
       navigation={navigation as never}
-      route={{ key: 'plus', name: 'Plus' } as never}
+      route={{ key: 'plus', name: 'Plus', params } as never}
     />,
   );
 
@@ -35,5 +40,28 @@ describe('PlusScreen', () => {
     mockPlus.active = true;
     open();
     expect(navigation.goBack).toHaveBeenCalledTimes(1);
+    expect(mockUpdate).not.toHaveBeenCalled();
+  });
+
+  it('turns the adaptive target on and opens it, when bought for that', () => {
+    mockPlus.active = true;
+    open({ showTarget: true });
+    expect(mockUpdate).toHaveBeenCalledWith({
+      adaptTarget: true,
+      askAim: true,
+    });
+    expect(navigation.popTo).toHaveBeenCalledWith('Settings', {
+      screen: 'Targets',
+    });
+    expect(navigation.goBack).not.toHaveBeenCalled();
+  });
+
+  it('keeps the aim of a target that was already on', () => {
+    mockPlus.active = true;
+    mockSettings = { adaptTarget: true };
+    open({ showTarget: true });
+    expect(mockUpdate).not.toHaveBeenCalled();
+    expect(navigation.popTo).toHaveBeenCalled();
+    mockSettings = {};
   });
 });

@@ -23,6 +23,7 @@ import NotesTrendCard from './components/NotesTrendCard';
 import { ConsistencyCard } from './components/ConsistencyCard';
 import { useSettings } from '../domain/settings/SettingsContext';
 import { useFoodDisplay } from '../domain/food/hooks/useFoodDisplay';
+import { useSubscription } from '../domain/subscription/SubscriptionContext';
 import { useTrendsRefresh } from './hooks/useTrendsRefresh';
 
 /** The Trends tab: a range picker over one card per thing being tracked. */
@@ -33,6 +34,7 @@ export default function TrendsScreen() {
   const { settings } = useSettings();
   // Calorie figures follow "show calorie counts" here as on every food screen.
   const { showCalories, showMacros } = useFoodDisplay();
+  const { unlocked: plus } = useSubscription();
   const todayKey = useDayKey();
   const { refreshControl, refreshKey } = useTrendsRefresh();
 
@@ -64,7 +66,10 @@ export default function TrendsScreen() {
         {showCalories || showMacros ? (
           <CaloriesTrendCard range={range} refreshKey={refreshKey} />
         ) : null}
-        {settings.adaptTarget && showCalories && settings.trackWeight ? (
+        {plus &&
+        settings.adaptTarget &&
+        showCalories &&
+        settings.trackWeight ? (
           <EnergyTrendCard refreshKey={refreshKey} />
         ) : null}
         {settings.trackMovement ? (

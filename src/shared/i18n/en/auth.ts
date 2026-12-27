@@ -82,6 +82,7 @@ export const auth = {
     iAlreadyHaveAn: 'I already have an account',
     alreadySubscribed: 'Already subscribed? Sign in, or restore your purchase.',
     onlineFoodSearch: 'Search packaged foods and USDA by name',
+    calorieTargetThatLearns: 'A calorie target that learns from your own log',
     ternariesWithFriends: 'Ternaries: fly one shared bird with friends',
     trackingStaysFree: 'Tracking in Tern is free. Tern Plus adds more.',
     startFreeTrial: 'Start free trial',
