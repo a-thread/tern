@@ -17,11 +17,9 @@ import { t } from '@shared/i18n/i18n';
 export function EstimateReadyCard() {
   const { colors } = useTheme();
   const { settings, updateSettings } = useSettings();
-  const { worthOffering, locked, on, holding, turnOff } = useAdaptiveTarget();
+  const { offerEstimate, needsAim, locked, turnOff } = useAdaptiveTarget();
   const navigation = useRootNavigation();
-  // Turned on from here or by buying Plus, and Targets left without an answer.
-  const needsAim = on && settings.askAim && settings.showCalories && !holding;
-  if (!worthOffering && !needsAim) return null;
+  if (!offerEstimate && !needsAim) return null;
 
   const hide = () =>
     updateSettings({
