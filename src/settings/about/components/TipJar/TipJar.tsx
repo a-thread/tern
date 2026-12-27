@@ -3,7 +3,7 @@ import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 
 import { space } from '@shared/theme';
 import { useToast } from '@shared/state/ToastContext';
-import { useSubscription } from '@/domain/subscription/SubscriptionContext';
+import { useTipJar } from '@/domain/tip-jar/TipJarContext';
 import { TipFish } from './models/tipFish';
 import { tipThanks } from './models/tipThanks';
 import { TipTile } from './components/TipTile/TipTile';
@@ -12,7 +12,7 @@ import { t } from '@shared/i18n/i18n';
 
 /** Unlocks nothing. Hidden when the store has no tips. */
 export function TipJar() {
-  const { tips, tip } = useSubscription();
+  const { tips, tip } = useTipJar();
   const toast = useToast();
   const [busy, setBusy] = useState<string | null>(null);
   // `n` counts tips, so a second one replays the thank-you's entrance even with the same words.

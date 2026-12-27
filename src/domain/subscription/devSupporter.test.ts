@@ -1,5 +1,5 @@
 import eas from '../../../eas.json';
-import { createSubscriptionRepository } from '../../BackendContext';
+import { createPurchaseRepositories } from '../../BackendContext';
 import { devSupporter } from './devSupporter';
 
 type Profile = { extends?: string; env?: Record<string, string> };
@@ -29,7 +29,7 @@ describe('Tern Plus without a store key', () => {
   });
 
   it('never counts a signed-in account as having Plus in a release build', async () => {
-    const repo = createSubscriptionRepository(false);
+    const repo = createPurchaseRepositories(false).subscription;
     expect((await repo.identify('user-1')).active).toBe(false);
     expect(await repo.plans()).toEqual([]);
     await expect(repo.purchase('sample_annual')).rejects.toThrow();
@@ -37,7 +37,7 @@ describe('Tern Plus without a store key', () => {
 
   it('lets development against Supabase treat accounts as having Plus', async () => {
     delete process.env.EXPO_PUBLIC_DEV_SUPPORTER;
-    const repo = createSubscriptionRepository(true);
+    const repo = createPurchaseRepositories(true).subscription;
     const status = await repo.identify('user-1');
     expect(status.active).toBe(true);
     expect(status.supporter).toBe(false);
@@ -55,14 +55,14 @@ describe('Tern Plus without a store key', () => {
       process.env.EXPO_PUBLIC_DEV_SUPPORTER = '1';
       expect(devSupporter()).toBe(true);
       const status =
-        await createSubscriptionRepository(true).identify('user-1');
+        await createPurchaseRepositories(true).subscription.identify('user-1');
       expect(status.supporter).toBe(true);
     });
 
     it('never makes anyone a Supporter in a release build', async () => {
       process.env.EXPO_PUBLIC_DEV_SUPPORTER = '1';
       const status =
-        await createSubscriptionRepository(false).identify('user-1');
+        await createPurchaseRepositories(false).subscription.identify('user-1');
       expect(status.active).toBe(false);
     });
 
@@ -75,7 +75,7 @@ describe('Tern Plus without a store key', () => {
 
   it('keeps a Supporter plan bought in development through signing in', async () => {
     delete process.env.EXPO_PUBLIC_DEV_SUPPORTER;
-    const repo = createSubscriptionRepository(true);
+    const repo = createPurchaseRepositories(true).subscription;
     await repo.purchase('sample_supporter');
     expect((await repo.identify('user-1')).supporter).toBe(true);
   });
