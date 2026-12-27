@@ -20,6 +20,8 @@ jest.mock('./domain/movement/movement.health', () => ({
 jest.mock('./domain/settings/reminders', () => ({
   SyncResult: { Ok: 'ok', Denied: 'denied' },
   syncReminders: jest.fn(async () => 'ok'),
+}));
+jest.mock('./domain/settings/streakAlertSync', () => ({
   syncStreakAlerts: jest.fn(async () => undefined),
 }));
 jest.mock('@shared/hooks/useReduceMotion', () => ({
