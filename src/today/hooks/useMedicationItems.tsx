@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { useMedication } from '../../domain/medication/MedicationContext';
-import { formatMinutes } from '../../domain/settings/models/reminderPlan';
+import { formatMinutes } from '../../domain/settings/models/reminderTimes';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { BurstLooks } from '@shared/components/PickBurst/models/burstLook';
 import { t } from '@shared/i18n/i18n';

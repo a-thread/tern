@@ -11,7 +11,7 @@ import { ToastProvider } from '@shared/state/ToastContext';
 import { Frequency } from '@shared/models/frequency';
 import { dayKey } from '@shared/utils/date';
 import { type FoodEntry, Meal } from '../../domain/food/models/foodEntry';
-import { formatMinutes } from '../../domain/settings/models/reminderPlan';
+import { formatMinutes } from '../../domain/settings/models/reminderTimes';
 import { useTodayItems } from './useTodayItems';
 import type { TodayActions } from './todayItem';
 

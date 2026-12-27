@@ -3,11 +3,8 @@ import React from 'react';
 import { useReminders } from '../hooks/useReminders';
 import TimeStepperRow from './TimeStepperRow';
 import { ReminderBlock } from './ReminderBlock/ReminderBlock';
-import {
-  formatMinutes,
-  Reminders,
-  ReminderKey,
-} from '../../domain/settings/models/reminderPlan';
+import { formatMinutes } from '../../domain/settings/models/reminderTimes';
+import { Reminders, ReminderKey } from '../../domain/settings/models/reminder';
 import { t } from '@shared/i18n/i18n';
 
 const LAST_HOUR = 23 * 60;

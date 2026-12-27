@@ -36,8 +36,8 @@ import { ReminderTimeRow } from '../components/ReminderBlock/ReminderBlock';
 import {
   formatMinutes,
   stepWeekday,
-  weekdayPlural,
-} from '../../domain/settings/models/reminderPlan';
+} from '../../domain/settings/models/reminderTimes';
+import { weekdayPlural } from '../../domain/settings/models/reminderDescriptions';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
 

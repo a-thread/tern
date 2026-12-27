@@ -16,10 +16,7 @@ import { AppNavigationContainer } from './AppNavigationContainer';
 import RootNavigator from './RootNavigator';
 import { rememberNavigation } from './navigationMemory';
 import * as Notifications from 'expo-notifications';
-import {
-  Reminders,
-  waterReminderId,
-} from '../domain/settings/models/reminderPlan';
+import { Reminders, waterReminderId } from '../domain/settings/models/reminder';
 import {
   notificationData,
   NotificationTarget,

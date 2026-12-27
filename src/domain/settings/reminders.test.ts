@@ -3,10 +3,10 @@ import * as Notifications from 'expo-notifications';
 import { Frequency } from '@shared/models/frequency';
 import {
   medicationReminderId,
-  NOTHING_DONE,
   Reminders,
   type ReminderConfig,
-} from './models/reminderPlan';
+} from './models/reminder';
+import { NOTHING_DONE } from './models/reminderQuiet';
 import { syncReminders, syncStreakAlerts } from './reminders';
 
 jest.mock('expo-notifications', () => ({
