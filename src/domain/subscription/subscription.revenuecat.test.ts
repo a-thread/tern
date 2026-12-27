@@ -7,11 +7,9 @@ import {
   TipResult,
   TrialUnit,
 } from './models/subscription';
-import {
-  createRevenueCatSubscriptionRepository,
-  type PurchasesApi,
-  statusFrom,
-} from './subscription.revenuecat';
+import type { PurchasesApi } from './purchasesApi';
+import { statusFrom } from './revenuecatStatus';
+import { createRevenueCatSubscriptionRepository } from './subscription.revenuecat';
 
 type Entitlement = {
   isActive: boolean;
