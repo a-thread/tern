@@ -7,24 +7,22 @@ const mockNavigate = jest.fn();
 jest.mock('@/navigation/useAppNavigation', () => ({
   useRootNavigation: () => ({ navigate: mockNavigate }),
 }));
-let mockAskAim = false;
+let mockNeedsAim = false;
 const mockTurnOff = jest.fn();
 const mockUpdate = jest.fn();
 jest.mock('@/domain/settings/SettingsContext', () => ({
   useSettings: () => ({
-    settings: { onboarding: {}, askAim: mockAskAim, showCalories: true },
+    settings: { onboarding: {} },
     updateSettings: mockUpdate,
   }),
 }));
-let mockWorthOffering = true;
+let mockOfferEstimate = true;
 let mockLocked = true;
-let mockOn = false;
 jest.mock('@/domain/food/hooks/useAdaptiveTarget', () => ({
   useAdaptiveTarget: () => ({
-    worthOffering: mockWorthOffering,
+    offerEstimate: mockOfferEstimate,
+    needsAim: mockNeedsAim,
     locked: mockLocked,
-    on: mockOn,
-    holding: false,
     turnOff: mockTurnOff,
   }),
 }));
@@ -32,9 +30,8 @@ jest.mock('@/domain/food/hooks/useAdaptiveTarget', () => ({
 const TITLE = 'Tern can now estimate your energy use';
 
 beforeEach(() => {
-  mockAskAim = false;
-  mockOn = false;
-  mockWorthOffering = true;
+  mockNeedsAim = false;
+  mockOfferEstimate = true;
   mockLocked = true;
   mockTurnOff.mockClear();
   mockNavigate.mockClear();
@@ -70,10 +67,9 @@ describe('EstimateReadyCard', () => {
   });
 
   it('keeps asking for an aim until one is picked', () => {
-    mockWorthOffering = false;
+    mockOfferEstimate = false;
     mockLocked = false;
-    mockOn = true;
-    mockAskAim = true;
+    mockNeedsAim = true;
     render(<EstimateReadyCard />);
     fireEvent.press(screen.getByText('Pick an aim to get suggestions.'));
     expect(mockNavigate).toHaveBeenCalledWith('Settings', {
@@ -85,7 +81,7 @@ describe('EstimateReadyCard', () => {
   });
 
   it('shows nothing when there is nothing to offer', () => {
-    mockWorthOffering = false;
+    mockOfferEstimate = false;
     render(<EstimateReadyCard />);
     expect(screen.queryByText(TITLE)).toBeNull();
   });

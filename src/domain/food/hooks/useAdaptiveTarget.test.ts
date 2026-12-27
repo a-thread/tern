@@ -87,7 +87,7 @@ describe('useAdaptiveTarget', () => {
     const { result } = await settle();
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
     expect(result.current.suggestion).toBe(2000);
-    expect(result.current.offer).toBe(true);
+    expect(result.current.showSuggestion).toBe(true);
   });
 
   it('leaves unwell days, and the two after, out of the estimate', async () => {
@@ -116,17 +116,17 @@ describe('useAdaptiveTarget', () => {
       expect(during.result.current.estimate?.status).toBe('ready'),
     );
     expect(during.result.current.holding).toBe(true);
-    expect(during.result.current.offer).toBe(false);
+    expect(during.result.current.showSuggestion).toBe(false);
 
     mockUnwell = new Set([addDays(TODAY, -3)]);
     const after = await settle();
-    await waitFor(() => expect(after.result.current.offer).toBe(true));
+    await waitFor(() => expect(after.result.current.showSuggestion).toBe(true));
     expect(after.result.current.holding).toBe(false);
   });
 
   it('uses the suggestion: new target, macros rescaled, and no more offers this week', async () => {
     const { result } = await settle();
-    await waitFor(() => expect(result.current.offer).toBe(true));
+    await waitFor(() => expect(result.current.showSuggestion).toBe(true));
     act(() => result.current.apply());
     expect(mockUpdate).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -142,12 +142,12 @@ describe('useAdaptiveTarget', () => {
     mockSettings.lastSuggestionWeek = weekStartKey(TODAY);
     const { result } = await settle();
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
-    expect(result.current.offer).toBe(false);
+    expect(result.current.showSuggestion).toBe(false);
   });
 
   it('turns suggestions off without touching the target', async () => {
     const { result } = await settle();
-    await waitFor(() => expect(result.current.offer).toBe(true));
+    await waitFor(() => expect(result.current.showSuggestion).toBe(true));
     act(() => result.current.turnOff());
     expect(mockUpdate).toHaveBeenCalledWith({
       adaptTarget: false,
@@ -164,7 +164,7 @@ describe('useAdaptiveTarget', () => {
     mockSettings = { ...mockSettings, adaptTarget: true, trackWeight: false };
     const noWeight = renderHook(() => useAdaptiveTarget());
     expect(noWeight.result.current.available).toBe(false);
-    expect(noWeight.result.current.offer).toBe(false);
+    expect(noWeight.result.current.showSuggestion).toBe(false);
   });
 });
 
@@ -176,21 +176,21 @@ describe('useAdaptiveTarget without Tern Plus', () => {
   it('offers no target, but says the log could power one', async () => {
     const { result } = await settle();
     expect(result.current.locked).toBe(true);
-    expect(result.current.offer).toBe(false);
-    expect(result.current.worthOffering).toBe(true);
+    expect(result.current.showSuggestion).toBe(false);
+    expect(result.current.offerEstimate).toBe(true);
   });
 
   it('stops working it out once the offer is turned down', async () => {
     mockSettings.onboarding = { estimateOfferHidden: true };
     const { result } = await settle();
     expect(result.current.estimate).toBeNull();
-    expect(result.current.worthOffering).toBe(false);
+    expect(result.current.offerEstimate).toBe(false);
   });
 
   it('stays quiet for someone unwell', async () => {
     mockUnwell = new Set([TODAY]);
     const { result } = await settle();
-    expect(result.current.worthOffering).toBe(false);
+    expect(result.current.offerEstimate).toBe(false);
   });
 
   it('stays quiet for someone already eating little', async () => {
@@ -200,14 +200,14 @@ describe('useAdaptiveTarget without Tern Plus', () => {
     }
     const { result } = await settle();
     expect(result.current.estimate?.status).toBe('ready');
-    expect(result.current.worthOffering).toBe(false);
+    expect(result.current.offerEstimate).toBe(false);
     Object.assign(mockFood, usual);
   });
 
   it('stays quiet for someone who hides calories', async () => {
     mockSettings.showCalories = false;
     const { result } = await settle();
-    expect(result.current.worthOffering).toBe(false);
+    expect(result.current.offerEstimate).toBe(false);
   });
 });
 
@@ -215,7 +215,7 @@ describe('useAdaptiveTarget with Plus and the target off', () => {
   it('says the log could power it', async () => {
     mockSettings.adaptTarget = false;
     const { result } = await settle();
-    expect(result.current.offer).toBe(false);
-    expect(result.current.worthOffering).toBe(true);
+    expect(result.current.showSuggestion).toBe(false);
+    expect(result.current.offerEstimate).toBe(true);
   });
 });
