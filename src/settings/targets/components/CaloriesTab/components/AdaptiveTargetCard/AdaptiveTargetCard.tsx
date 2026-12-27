@@ -13,6 +13,7 @@ import {
   SegmentedControl,
   ToggleRow,
 } from '@shared/components/ui';
+import { PaceReason } from '@shared/components/PaceReason/PaceReason';
 import { LinkButton } from '@shared/components/LinkButton/LinkButton';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
@@ -162,6 +163,7 @@ export function AdaptiveTargetCard() {
                           suggestion: formatNumber(adaptive.suggestion),
                         })}
                       </Text>
+                      <PaceReason gap={adaptive.paceGap} style={s.sub} />
                       <View style={s.actions}>
                         <Pressable
                           style={s.use}

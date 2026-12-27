@@ -53,6 +53,7 @@ export function useAdaptiveTarget() {
     suggestion,
     showSuggestion,
     heldBack: advice?.heldBack ?? false,
+    paceGap: advice?.paceGap ?? null,
     holding,
     failed,
     retry,
