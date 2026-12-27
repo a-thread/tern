@@ -1,6 +1,6 @@
 import { Aim } from '../../settings/models/aim';
 import type { BurnEstimate } from './energyBalance';
-import { adviseTarget } from './targetAdvice';
+import { adviseTarget, PaceTrend } from './targetAdvice';
 
 const ready = {
   status: 'ready',
@@ -20,6 +20,7 @@ describe('adviseTarget', () => {
       suggestion: 2100,
       heldBack: false,
       cutsHeld: false,
+      paceGap: null,
     });
   });
 
@@ -29,6 +30,30 @@ describe('adviseTarget', () => {
       suggestion: 2000,
       heldBack: true,
       cutsHeld: true,
+      paceGap: null,
     });
+  });
+
+  it('gives the pace as the reason for a raise when losing too fast', () => {
+    const fast = { ...ready, weeklyChangeLb: -1.4 } as BurnEstimate;
+    expect(adviseTarget(fast, Aim.Lose, 1600)?.paceGap).toEqual({
+      actualLb: -1.4,
+      aimLb: -1,
+      trend: PaceTrend.Losing,
+      aimTrend: PaceTrend.Losing,
+    });
+  });
+
+  it('calls a small change steady, under a gaining aim', () => {
+    const flat = { ...ready, weeklyChangeLb: -0.1 } as BurnEstimate;
+    expect(adviseTarget(flat, Aim.Gain, 2000)?.paceGap).toMatchObject({
+      trend: PaceTrend.Steady,
+      aimTrend: PaceTrend.Gaining,
+    });
+  });
+
+  it('gives no pace reason where the pace points the other way', () => {
+    const slow = { ...ready, weeklyChangeLb: -0.5 } as BurnEstimate;
+    expect(adviseTarget(slow, Aim.Lose, 1600)?.paceGap).toBeNull();
   });
 });
