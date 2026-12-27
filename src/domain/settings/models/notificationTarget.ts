@@ -1,5 +1,5 @@
 import { Meal } from '../../food/models/foodEntry';
-import { ReminderKey, Reminders, type PlannedReminder } from './reminderPlan';
+import { ReminderKey, Reminders, type PlannedReminder } from './reminder';
 import { StreakAlerts } from './streakAlerts';
 
 /** Where tapping a notification takes someone: the thing it asked them to do. */

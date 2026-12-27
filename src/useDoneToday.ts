@@ -7,7 +7,7 @@ import { useFood } from './domain/food/FoodContext';
 import { useMedication } from './domain/medication/MedicationContext';
 import { useMood } from './domain/mood/MoodContext';
 import { useUnwellDays } from './domain/unwell-days/UnwellDaysContext';
-import { type DoneToday } from './domain/settings/models/reminderPlan';
+import type { DoneToday } from './domain/settings/models/reminderQuiet';
 import { useWater } from './domain/water/WaterContext';
 import { useWeight } from './domain/weight/WeightContext';
 import { useTodayItems } from './today/hooks/useTodayItems';

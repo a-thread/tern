@@ -1,5 +1,5 @@
 import { Meal } from '../../domain/food/models/foodEntry';
-import type { DoneToday } from '../../domain/settings/models/reminderPlan';
+import type { DoneToday } from '../../domain/settings/models/reminderQuiet';
 import { TrackerId, type TrackerStatus } from './tracker';
 
 /** What today's items say is done, in the shape reminders read (rest days come from elsewhere). */

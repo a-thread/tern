@@ -11,7 +11,7 @@ import type { ArrivalSeen } from '../../ternary/models/stopover';
 import type { KeptRecipe } from '../../ternary/models/recipeSwap';
 import { settingsSeed } from '../settings.mock';
 import { Frequency } from '@shared/models/frequency';
-import { type ReminderConfig, Reminders } from './reminderPlan';
+import { type ReminderConfig, Reminders } from './reminder';
 import { Onboarding, type OnboardingState } from './onboarding';
 
 export type ReminderSettings = ReminderConfig;

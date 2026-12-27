@@ -11,7 +11,7 @@ import {
   ReminderKey,
   Reminders,
   waterReminderId,
-} from './reminderPlan';
+} from './reminder';
 import { StreakAlerts } from './streakAlerts';
 
 describe('notificationTarget', () => {
