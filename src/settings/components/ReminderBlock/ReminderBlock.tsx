@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Divider, ToggleRow } from '@shared/components/ui';
 import TimeOfDayRow from './components/TimeOfDayRow/TimeOfDayRow';
-import { Reminders } from '@/domain/settings/models/reminderPlan';
+import { Reminders } from '@/domain/settings/models/reminder';
 
 /** A reminder's on/off row, with its settings rows (divider-separated) shown only while it's on. */
 export function ReminderBlock({

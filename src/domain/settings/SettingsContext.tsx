@@ -13,7 +13,8 @@ import { dayKey } from '@shared/utils/date';
 import { recordGoalChange } from './models/stepGoalHistory';
 import { mergeMedications } from './models/medication';
 import { clampWaterGoal, WaterGoal } from './models/waterGoal';
-import { mergeReminders, Reminders } from './models/reminderPlan';
+import { mergeReminders } from './models/reminderConfig';
+import { Reminders } from './models/reminder';
 import {
   initialSettings,
   changesAnything,

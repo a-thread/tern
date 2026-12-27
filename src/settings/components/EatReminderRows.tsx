@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ReminderKey } from '../../domain/settings/models/reminderPlan';
+import { ReminderKey } from '../../domain/settings/models/reminder';
 import { useReminders } from '../hooks/useReminders';
 import { ReminderBlock, ReminderTimeRow } from './ReminderBlock/ReminderBlock';
 import { t } from '@shared/i18n/i18n';
