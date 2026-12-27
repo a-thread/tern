@@ -77,25 +77,6 @@ describe('SubscriptionContext', () => {
     expect(status).not.toHaveBeenCalled();
   });
 
-  it('settles Plus without waiting on the tip jar', async () => {
-    const repo = createMemorySubscriptionRepository();
-    repo.tips = () => new Promise(() => {});
-    const { result } = setup(repo);
-    await waitFor(() => expect(result.current.ready).toBe(true));
-    expect(result.current.checkedFor).toBeNull();
-    expect(result.current.tips).toEqual([]);
-  });
-
-  it('loads the tip jar smallest first', async () => {
-    const { result } = setup();
-    await waitFor(() => expect(result.current.tips.length).toBe(3));
-    expect(result.current.tips.map((t) => t.price)).toEqual([
-      '$2.99',
-      '$4.99',
-      '$9.99',
-    ]);
-  });
-
   it("reads the signed-in account's status", async () => {
     const repo = createMemorySubscriptionRepository();
     const identify = jest

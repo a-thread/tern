@@ -4,14 +4,11 @@ import {
   type PlanOption,
   type SubscriptionStatus,
   Tier,
-  type TipOption,
-  TipResult,
   TrialUnit,
 } from './models/subscription';
-import type { TipJarRepository } from './tipJar.repository';
 
 /** The store is the source of truth; nothing is kept in Tern's database. */
-export interface SubscriptionRepository extends TipJarRepository {
+export interface SubscriptionRepository {
   status(): Promise<SubscriptionStatus>;
   /** What can be bought, as priced for this person; empty when the store has nothing to offer. */
   plans(): Promise<PlanOption[]>;
@@ -24,13 +21,6 @@ export interface SubscriptionRepository extends TipJarRepository {
   /** Calls `listener` when the status changes outside the app (a renewal, a refund); returns the unsubscribe. */
   onChange(listener: (status: SubscriptionStatus) => void): () => void;
 }
-
-const SAMPLE_TIPS: TipOption[] = [2.99, 4.99, 9.99].map((amount) => ({
-  id: `sample_tip_${amount}`,
-  price: `$${amount.toFixed(2)}`,
-  amount,
-  currency: 'USD',
-}));
 
 const sample = (
   id: string,
@@ -98,12 +88,6 @@ export function createMemorySubscriptionRepository(
       // What was bought this session wins over the stand-in, so a Supporter purchase stays.
       userId && accountsHavePlus && !current.active ? accountPlus : current,
     onChange: () => () => {},
-    tips: async () => [...SAMPLE_TIPS],
-    tip: async (id) => {
-      if (!SAMPLE_TIPS.some((t) => t.id === id))
-        throw new Error(`No tip ${id}`);
-      return TipResult.Paid;
-    },
   };
 }
 
@@ -118,9 +102,5 @@ export function createUnavailableSubscriptionRepository(): SubscriptionRepositor
     restore: async () => NO_SUBSCRIPTION,
     identify: async () => NO_SUBSCRIPTION,
     onChange: () => () => {},
-    tips: async () => [],
-    tip: async () => {
-      throw new Error('Tips are not available in this build');
-    },
   };
 }
