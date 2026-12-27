@@ -4,6 +4,7 @@ import { addDays, weekStartKey } from '@shared/utils/date';
 import { Meal } from '../models/foodEntry';
 import { mockPlus } from '../../subscription/subscription.mock';
 import { useAdaptiveTarget } from './useAdaptiveTarget';
+import { TargetAccess, TargetNote, TargetPrompt } from '../models/targetPrompt';
 import { Aim } from '../../settings/models/aim';
 
 jest.mock(
@@ -92,7 +93,7 @@ describe('useAdaptiveTarget', () => {
     const { result } = await settle();
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
     expect(result.current.suggestion).toBe(2000);
-    expect(result.current.showSuggestion).toBe(true);
+    expect(result.current.prompt).toBe(TargetPrompt.Suggestion);
   });
 
   it('leaves unwell days, and the two after, out of the estimate', async () => {
@@ -120,18 +121,21 @@ describe('useAdaptiveTarget', () => {
     await waitFor(() =>
       expect(during.result.current.estimate?.status).toBe('ready'),
     );
-    expect(during.result.current.holding).toBe(true);
-    expect(during.result.current.showSuggestion).toBe(false);
+    expect(during.result.current.note).toBe(TargetNote.None);
+    expect(during.result.current.prompt).toBe(TargetPrompt.None);
 
     mockUnwell = new Set([addDays(TODAY, -3)]);
     const after = await settle();
-    await waitFor(() => expect(after.result.current.showSuggestion).toBe(true));
-    expect(after.result.current.holding).toBe(false);
+    await waitFor(() =>
+      expect(after.result.current.prompt).toBe(TargetPrompt.Suggestion),
+    );
   });
 
   it('uses the suggestion: new target, macros rescaled, and no more offers this week', async () => {
     const { result } = await settle();
-    await waitFor(() => expect(result.current.showSuggestion).toBe(true));
+    await waitFor(() =>
+      expect(result.current.prompt).toBe(TargetPrompt.Suggestion),
+    );
     act(() => result.current.apply());
     expect(mockUpdate).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -147,7 +151,7 @@ describe('useAdaptiveTarget', () => {
     mockSettings.showCalories = false;
     const { result } = await settle();
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
-    expect(result.current.showSuggestion).toBe(false);
+    expect(result.current.prompt).toBe(TargetPrompt.None);
   });
 
   it('says when the log could not be read, and reads it again on retry', async () => {
@@ -167,12 +171,15 @@ describe('useAdaptiveTarget', () => {
     mockSettings.lastSuggestionWeek = weekStartKey(TODAY);
     const { result } = await settle();
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
-    expect(result.current.showSuggestion).toBe(false);
+    expect(result.current.prompt).toBe(TargetPrompt.None);
+    expect(result.current.suggestion).toBeNull();
   });
 
   it('turns suggestions off without touching the target', async () => {
     const { result } = await settle();
-    await waitFor(() => expect(result.current.showSuggestion).toBe(true));
+    await waitFor(() =>
+      expect(result.current.prompt).toBe(TargetPrompt.Suggestion),
+    );
     act(() => result.current.turnOff());
     expect(mockUpdate).toHaveBeenCalledWith({
       adaptTarget: false,
@@ -183,13 +190,13 @@ describe('useAdaptiveTarget', () => {
   it('does nothing while off, and is unavailable without weight tracking', async () => {
     mockSettings.adaptTarget = false;
     const off = renderHook(() => useAdaptiveTarget());
-    expect(off.result.current.on).toBe(false);
+    expect(off.result.current.access).toBe(TargetAccess.Off);
     expect(off.result.current.estimate).toBeNull();
 
     mockSettings = { ...mockSettings, adaptTarget: true, trackWeight: false };
     const noWeight = renderHook(() => useAdaptiveTarget());
-    expect(noWeight.result.current.available).toBe(false);
-    expect(noWeight.result.current.showSuggestion).toBe(false);
+    expect(noWeight.result.current.access).toBe(TargetAccess.NotTracked);
+    expect(noWeight.result.current.prompt).toBe(TargetPrompt.None);
   });
 });
 
@@ -200,22 +207,21 @@ describe('useAdaptiveTarget without Tern Plus', () => {
 
   it('offers no target, but says the log could power one', async () => {
     const { result } = await settle();
-    expect(result.current.locked).toBe(true);
-    expect(result.current.showSuggestion).toBe(false);
-    expect(result.current.offerEstimate).toBe(true);
+    expect(result.current.access).toBe(TargetAccess.Locked);
+    expect(result.current.prompt).toBe(TargetPrompt.Offer);
   });
 
   it('stops working it out once the offer is turned down', async () => {
     mockSettings.onboarding = { estimateOfferHidden: true };
     const { result } = await settle();
     expect(result.current.estimate).toBeNull();
-    expect(result.current.offerEstimate).toBe(false);
+    expect(result.current.prompt).toBe(TargetPrompt.None);
   });
 
   it('stays quiet for someone unwell', async () => {
     mockUnwell = new Set([TODAY]);
     const { result } = await settle();
-    expect(result.current.offerEstimate).toBe(false);
+    expect(result.current.prompt).toBe(TargetPrompt.None);
   });
 
   it('stays quiet for someone already eating little', async () => {
@@ -225,14 +231,14 @@ describe('useAdaptiveTarget without Tern Plus', () => {
     }
     const { result } = await settle();
     expect(result.current.estimate?.status).toBe('ready');
-    expect(result.current.offerEstimate).toBe(false);
+    expect(result.current.prompt).toBe(TargetPrompt.None);
     Object.assign(mockFood, usual);
   });
 
   it('stays quiet for someone who hides calories', async () => {
     mockSettings.showCalories = false;
     const { result } = await settle();
-    expect(result.current.offerEstimate).toBe(false);
+    expect(result.current.prompt).toBe(TargetPrompt.None);
   });
 });
 
@@ -240,7 +246,6 @@ describe('useAdaptiveTarget with Plus and the target off', () => {
   it('says the log could power it', async () => {
     mockSettings.adaptTarget = false;
     const { result } = await settle();
-    expect(result.current.showSuggestion).toBe(false);
-    expect(result.current.offerEstimate).toBe(true);
+    expect(result.current.prompt).toBe(TargetPrompt.Offer);
   });
 });

@@ -669,6 +669,7 @@ export const settings = {
     suggestedTarget: 'Suggested target: {{suggestion}}',
     use: 'Use {{suggestion}}',
     yourTargetFitsYour: 'Your target fits your aim for now.',
+    noNewSuggestion: 'No new suggestion until next week.',
     cutHeldBack:
       'Tern won’t suggest eating less right now. If food or weight is weighing on you, a doctor or someone you trust can help.',
     howThisWorks: 'How this works',
