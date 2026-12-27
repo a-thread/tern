@@ -1,7 +1,7 @@
 import { Frequency } from '@shared/models/frequency';
 import { t } from '@shared/i18n/i18n';
 import { type ReminderConfig, Reminders, ReminderKey } from './reminder';
-import { formatMinutes } from './reminderTimes';
+import { clockTime } from '@shared/utils/date';
 
 const WEEKDAYS_PLURAL = [
   t('domain.reminderPlan.sundays'),
@@ -21,27 +21,27 @@ export function describeReminders(
 ): Record<ReminderKey, string> {
   return {
     meals: t('domain.reminderPlan.and', {
-      minutes: formatMinutes(c.mealLog.midday),
-      minutes2: formatMinutes(c.mealLog.evening),
+      minutes: clockTime(c.mealLog.midday),
+      minutes2: clockTime(c.mealLog.evening),
     }),
     eat: t('domain.reminderPlan.and', {
-      minutes: formatMinutes(c.eat.midday),
-      minutes2: formatMinutes(c.eat.evening),
+      minutes: clockTime(c.eat.midday),
+      minutes2: clockTime(c.eat.evening),
     }),
     weighIn:
       weighInFrequency === Frequency.Daily
         ? t('domain.reminderPlan.everyDay', {
-            minutes: formatMinutes(c.weighIn.at),
+            minutes: clockTime(c.weighIn.at),
           })
-        : `${weekdayPlural(c.weighIn.weekday)}, ${formatMinutes(c.weighIn.at)}`,
+        : `${weekdayPlural(c.weighIn.weekday)}, ${clockTime(c.weighIn.at)}`,
     mood: t('domain.reminderPlan.everyDay', {
-      minutes: formatMinutes(c.mood.at),
+      minutes: clockTime(c.mood.at),
     }),
     streak: t('domain.reminderPlan.anEveningNudgeIf'),
     water: t('domain.reminderPlan.everyHoursTo', {
       count: c.water.everyHours,
-      minutes: formatMinutes(c.water.start),
-      minutes2: formatMinutes(c.water.end),
+      minutes: clockTime(c.water.start),
+      minutes2: clockTime(c.water.end),
     }),
   };
 }

@@ -33,13 +33,11 @@ import {
 import { useSettings } from '../../domain/settings/SettingsContext';
 import TimeStepperRow from '../components/TimeStepperRow';
 import { ReminderTimeRow } from '../components/ReminderBlock/ReminderBlock';
-import {
-  formatMinutes,
-  stepWeekday,
-} from '../../domain/settings/models/reminderTimes';
+import { stepWeekday } from '../../domain/settings/models/reminderTimes';
 import { weekdayPlural } from '../../domain/settings/models/reminderDescriptions';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
+import { clockTime } from '@shared/utils/date';
 
 export default function MedicationScreen() {
   const { colors } = useTheme();
@@ -179,10 +177,10 @@ function MedicationCard({
     if (med.frequency === Frequency.Weekly)
       return t('settings.medication.at', {
         weekdayPlural: weekdayPlural(med.weekday),
-        minutes: formatMinutes(med.at),
+        minutes: clockTime(med.at),
       });
     return t('settings.medication.everyDayAt', {
-      minutes: formatMinutes(med.at),
+      minutes: clockTime(med.at),
     });
   }
 

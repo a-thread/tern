@@ -1,9 +1,4 @@
-import {
-  upcomingDates,
-  formatMinutes,
-  stepMinutes,
-  stepWeekday,
-} from './reminderTimes';
+import { upcomingDates, stepMinutes, stepWeekday } from './reminderTimes';
 
 describe('time helpers', () => {
   it('steps and wraps around midnight', () => {
@@ -16,12 +11,6 @@ describe('time helpers', () => {
     expect(stepWeekday(7, 1)).toBe(1);
     expect(stepWeekday(1, -1)).toBe(7);
     expect(stepWeekday(3, 2)).toBe(5);
-  });
-
-  it('formats times', () => {
-    expect(formatMinutes(0)).toBe('12:00 am');
-    expect(formatMinutes(750)).toBe('12:30 pm');
-    expect(formatMinutes(19 * 60 + 5)).toBe('7:05 pm');
   });
 });
 

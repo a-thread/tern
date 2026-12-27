@@ -1,4 +1,3 @@
-import { clockTime } from '@shared/utils/date';
 import type { ReminderConfig, PlannedReminder } from './reminder';
 
 /** Shift a time by `deltaMinutes`, wrapping at midnight. */
@@ -10,9 +9,6 @@ export function stepMinutes(minutes: number, deltaMinutes: number): number {
 export function stepWeekday(weekday: number, delta: number): number {
   return ((((weekday - 1 + delta) % 7) + 7) % 7) + 1;
 }
-
-/** "12:30 pm" */
-export const formatMinutes = clockTime;
 
 /** Water reminder times in minutes, from start through end. */
 export function waterTimes(w: ReminderConfig['water']): number[] {

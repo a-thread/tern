@@ -9,9 +9,8 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { useMedication } from '../../domain/medication/MedicationContext';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { Frequency } from '@shared/models/frequency';
-import { dayKey } from '@shared/utils/date';
+import { dayKey, clockTime } from '@shared/utils/date';
 import { type FoodEntry, Meal } from '../../domain/food/models/foodEntry';
-import { formatMinutes } from '../../domain/settings/models/reminderTimes';
 import { useTodayItems } from './useTodayItems';
 import type { TodayActions } from './todayItem';
 
@@ -120,7 +119,7 @@ describe('useTodayItems', () => {
     )?.todo;
     expect(vitaminD).toMatchObject({
       title: 'Take Vitamin D',
-      sub: `Due ${formatMinutes(480)}`,
+      sub: `Due ${clockTime(480)}`,
     });
     const button = vitaminD?.right as ReactElement<{
       label: string;
@@ -128,7 +127,7 @@ describe('useTodayItems', () => {
     }>;
     expect(button.props.label).toBe('Mark taken');
     expect(button.props.accessibilityLabel).toBe(
-      `Mark Vitamin D due ${formatMinutes(480)} taken`,
+      `Mark Vitamin D due ${clockTime(480)} taken`,
     );
   });
 });
