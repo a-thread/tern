@@ -24,6 +24,14 @@ export const shared: Messages<typeof en> = {
     more: 'Mais',
   },
   tabHeader: { settings: 'Ajustes' },
+  paceReason: {
+    losing: 'Você está perdendo cerca de {{amount}} por semana.',
+    gaining: 'Você está ganhando cerca de {{amount}} por semana.',
+    steady: 'Seu peso está mais ou menos estável.',
+    aimLose: 'Este objetivo é perder cerca de {{amount}} por semana.',
+    aimSteady: 'Este objetivo é manter o peso.',
+    aimGain: 'Este objetivo é ganhar cerca de {{amount}} por semana.',
+  },
   calorieTargetPicker: {
     caloriesPerDay: 'calorias por dia',
   },
