@@ -1,6 +1,6 @@
 import { SubscriptionConfig, sortTips, TipResult } from './models/subscription';
 import type { PurchasesApi } from './purchasesApi';
-import type { SubscriptionRepository } from './subscription.repository';
+import type { TipJarRepository } from './tipJar.repository';
 
 /** What `react-native-purchases` rejects with; `code` is one of its `PURCHASES_ERROR_CODE`s. */
 type PurchasesError = { userCancelled?: boolean; code?: string };
@@ -8,9 +8,7 @@ type PurchasesError = { userCancelled?: boolean; code?: string };
 const PAYMENT_PENDING_ERROR = '20';
 
 /** The tip jar: one-off purchases that unlock nothing. */
-export function revenueCatTips(
-  api: PurchasesApi,
-): Pick<SubscriptionRepository, 'tips' | 'tip'> {
+export function revenueCatTips(api: PurchasesApi): TipJarRepository {
   const tipPackages = async () =>
     (await api.getOfferings()).all?.[SubscriptionConfig.TIPS_OFFERING]
       ?.availablePackages ?? [];
