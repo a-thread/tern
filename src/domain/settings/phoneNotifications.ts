@@ -1,0 +1,61 @@
+import { Platform } from 'react-native';
+import * as Notifications from 'expo-notifications';
+
+import { TrialReminder } from './models/trialReminder';
+import { StreakAlerts } from './models/streakAlerts';
+import { t } from '@shared/i18n/i18n';
+
+export const CHANNEL_ID = 'reminders';
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
+
+export async function setChannel(): Promise<void> {
+  if (Platform.OS === 'android') {
+    await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
+      name: t('domain.reminders.channel'),
+      importance: Notifications.AndroidImportance.DEFAULT,
+    });
+  }
+}
+
+export async function hasPermission(): Promise<boolean> {
+  return (await Notifications.getPermissionsAsync()).granted;
+}
+
+async function askForPermission(): Promise<boolean> {
+  return (await Notifications.requestPermissionsAsync()).granted;
+}
+
+/** Asks for permission if Tern lacks it, and once allowed sets up the Android channel. */
+export async function prepareToNotify(): Promise<boolean> {
+  const allowed = (await hasPermission()) || (await askForPermission());
+  if (allowed) await setChannel();
+  return allowed;
+}
+
+/** Cancel scheduled notifications, preserving the selected group. */
+export async function cancelScheduled(streak: boolean) {
+  const scheduled =
+    await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
+  await Promise.all(
+    scheduled
+      .filter(
+        (n) =>
+          n.identifier !== TrialReminder.ID &&
+          StreakAlerts.ALL_IDS.includes(n.identifier) === streak,
+      )
+      .map((n) =>
+        Notifications.cancelScheduledNotificationAsync(n.identifier).catch(
+          () => {},
+        ),
+      ),
+  );
+}

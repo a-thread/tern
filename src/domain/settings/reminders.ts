@@ -19,73 +19,19 @@ import type {
   PlannedReminder,
   ReminderConfig,
 } from './models/reminder';
-import { TrialReminder, trialReminderAt } from './models/trialReminder';
+import { notificationData, reminderTarget } from './models/notificationTarget';
 import {
-  notificationData,
-  reminderTarget,
-  streakAlertTarget,
-} from './models/notificationTarget';
-import {
-  planStreakAlerts,
-  StreakAlerts,
-  type StreakAlertInput,
-} from './models/streakAlerts';
-import { t } from '@shared/i18n/i18n';
-
-const CHANNEL_ID = 'reminders';
+  cancelScheduled,
+  CHANNEL_ID,
+  prepareToNotify,
+} from './phoneNotifications';
 
 /** Days of rotating reminders to schedule; reopening the app tops them up. */
 const ROTATE_DAYS = 14;
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: false,
-    shouldSetBadge: false,
-  }),
-});
-
 export enum SyncResult {
   Ok = 'ok',
   Denied = 'denied',
-}
-
-async function setChannel(): Promise<void> {
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-      name: t('domain.reminders.channel'),
-      importance: Notifications.AndroidImportance.DEFAULT,
-    });
-  }
-}
-
-async function ensurePermission(): Promise<boolean> {
-  let { granted } = await Notifications.getPermissionsAsync();
-  if (!granted) ({ granted } = await Notifications.requestPermissionsAsync());
-  if (!granted) return false;
-  await setChannel();
-  return true;
-}
-
-/** Cancel scheduled notifications, preserving the selected group. */
-async function cancelScheduled(streak: boolean) {
-  const scheduled =
-    await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
-  await Promise.all(
-    scheduled
-      .filter(
-        (n) =>
-          n.identifier !== TrialReminder.ID &&
-          StreakAlerts.ALL_IDS.includes(n.identifier) === streak,
-      )
-      .map((n) =>
-        Notifications.cancelScheduledNotificationAsync(n.identifier).catch(
-          () => {},
-        ),
-      ),
-  );
 }
 
 /** Days to come left quiet, which medication never is. */
@@ -149,7 +95,7 @@ async function replaceReminders(
   // Replace Tern reminders; streak alerts sync separately.
   await cancelScheduled(false);
   if (plan.length === 0) return SyncResult.Ok;
-  if (!(await ensurePermission())) return SyncResult.Denied;
+  if (!(await prepareToNotify())) return SyncResult.Denied;
 
   const now = new Date();
   // Keep rotating reminders within iOS's 64-notification limit.
@@ -236,79 +182,4 @@ async function replaceReminders(
     });
   }
   return SyncResult.Ok;
-}
-
-let lastStreakSync: Promise<unknown> = Promise.resolve();
-
-/** With `mayAsk`, asks for notification permission if needed. One at a time, like reminders. */
-export function syncStreakAlerts(
-  input: StreakAlertInput,
-  mayAsk = false,
-): Promise<void> {
-  const sync = lastStreakSync.then(() => replaceStreakAlerts(input, mayAsk));
-  lastStreakSync = sync.catch(() => {});
-  return sync;
-}
-
-async function replaceStreakAlerts(
-  input: StreakAlertInput,
-  mayAsk: boolean,
-): Promise<void> {
-  await cancelScheduled(true);
-  const plan = planStreakAlerts(input);
-  if (plan.length === 0) return;
-  const granted = mayAsk
-    ? await ensurePermission()
-    : (await Notifications.getPermissionsAsync()).granted;
-  if (!granted) return;
-  for (const a of plan) {
-    await Notifications.scheduleNotificationAsync({
-      identifier: a.id,
-      content: {
-        title: a.title,
-        body: a.body,
-        data: notificationData(streakAlertTarget(a.id)),
-      },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.DATE,
-        date: a.at,
-        channelId: CHANNEL_ID,
-      },
-    });
-  }
-}
-
-let lastTrialSync: Promise<unknown> = Promise.resolve();
-
-/**
- * Replaces the trial-ending reminder; `null` (no trial, or cancelled) just clears it. Never
- * asks for permission: that waits for a reminder to be chosen. One at a time, like reminders.
- */
-export function syncTrialReminder(trialEndsAt: string | null): Promise<void> {
-  const sync = lastTrialSync.then(() => replaceTrialReminder(trialEndsAt));
-  lastTrialSync = sync.catch(() => {});
-  return sync;
-}
-
-async function replaceTrialReminder(trialEndsAt: string | null): Promise<void> {
-  const at = trialEndsAt ? trialReminderAt(trialEndsAt, new Date()) : null;
-  // Its time has come: leave one the phone may still be holding back.
-  if (trialEndsAt && !at) return;
-  await Notifications.cancelScheduledNotificationAsync(TrialReminder.ID).catch(
-    () => {},
-  );
-  if (!at || !(await Notifications.getPermissionsAsync()).granted) return;
-  await setChannel();
-  await Notifications.scheduleNotificationAsync({
-    identifier: TrialReminder.ID,
-    content: {
-      title: t('domain.reminders.trialTitle'),
-      body: t('domain.reminders.trialBody'),
-    },
-    trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.DATE,
-      date: at,
-      channelId: CHANNEL_ID,
-    },
-  });
 }
