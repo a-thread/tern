@@ -4,7 +4,7 @@ import { addDays, weekStartKey } from '@shared/utils/date';
 import { Meal } from '../models/foodEntry';
 import { mockPlus } from '../../subscription/subscription.mock';
 import { useAdaptiveTarget } from './useAdaptiveTarget';
-import { TargetAccess, TargetPrompt } from '../models/targetPrompt';
+import { TargetAccess, TargetNote, TargetPrompt } from '../models/targetPrompt';
 import { Aim } from '../../settings/models/aim';
 
 jest.mock(
@@ -121,7 +121,7 @@ describe('useAdaptiveTarget', () => {
     await waitFor(() =>
       expect(during.result.current.estimate?.status).toBe('ready'),
     );
-    expect(during.result.current.holding).toBe(true);
+    expect(during.result.current.note).toBe(TargetNote.None);
     expect(during.result.current.prompt).toBe(TargetPrompt.None);
 
     mockUnwell = new Set([addDays(TODAY, -3)]);
@@ -129,7 +129,6 @@ describe('useAdaptiveTarget', () => {
     await waitFor(() =>
       expect(after.result.current.prompt).toBe(TargetPrompt.Suggestion),
     );
-    expect(after.result.current.holding).toBe(false);
   });
 
   it('uses the suggestion: new target, macros rescaled, and no more offers this week', async () => {

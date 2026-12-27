@@ -2,6 +2,8 @@ import {
   needsEstimate,
   TargetAccess,
   targetAccess,
+  TargetNote,
+  targetNote,
   TargetPrompt,
   targetPrompt,
   type PromptSettings,
@@ -125,5 +127,44 @@ describe('targetPrompt', () => {
   it('says nothing while Plus is being checked or nothing is tracked', () => {
     expect(prompt(TargetAccess.Checking)).toBe(TargetPrompt.None);
     expect(prompt(TargetAccess.NotTracked)).toBe(TargetPrompt.None);
+  });
+});
+
+describe('targetNote', () => {
+  const note = (over: Partial<Parameters<typeof targetNote>[0]> = {}) =>
+    targetNote({
+      prompt: TargetPrompt.None,
+      settings,
+      advice: { ...advice, suggestion: 2100 },
+      holding: false,
+      week: WEEK,
+      ...over,
+    });
+  const answered = { ...settings, lastSuggestionWeek: WEEK };
+
+  it('says the target fits when there is nothing worth changing', () => {
+    expect(note()).toBe(TargetNote.Fits);
+    expect(note({ settings: answered })).toBe(TargetNote.Fits);
+  });
+
+  it('waits for next week once a different target was answered', () => {
+    expect(note({ settings: answered, advice })).toBe(TargetNote.NextWeek);
+  });
+
+  it('says when a cut is held back, answered or not', () => {
+    const held = { ...advice, heldBack: true };
+    expect(note({ advice: held })).toBe(TargetNote.CutHeldBack);
+    expect(note({ settings: answered, advice: held })).toBe(
+      TargetNote.CutHeldBack,
+    );
+  });
+
+  it('says nothing beside a suggestion, an aim to pick or an unwell day', () => {
+    expect(note({ prompt: TargetPrompt.Suggestion })).toBe(TargetNote.None);
+    expect(note({ settings: { ...settings, askAim: true } })).toBe(
+      TargetNote.None,
+    );
+    expect(note({ holding: true })).toBe(TargetNote.None);
+    expect(note({ advice: null })).toBe(TargetNote.None);
   });
 });

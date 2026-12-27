@@ -6,6 +6,7 @@ import { adviseTarget } from '../models/targetAdvice';
 import {
   needsEstimate,
   targetAccess,
+  targetNote,
   targetPrompt,
   TargetPrompt,
 } from '../models/targetPrompt';
@@ -37,8 +38,7 @@ export function useAdaptiveTarget() {
     prompt,
     estimate,
     suggestion,
-    heldBack: advice?.heldBack ?? false,
-    holding,
+    note: targetNote({ prompt, settings, advice, holding, week }),
     failed,
     retry,
     ...useTargetActions(suggestion),

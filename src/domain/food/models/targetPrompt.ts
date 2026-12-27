@@ -35,6 +35,15 @@ export enum TargetPrompt {
   Suggestion = 'suggestion',
 }
 
+/** What Targets says under the estimate when there is no suggestion to show. */
+export enum TargetNote {
+  None = 'none',
+  Fits = 'fits',
+  CutHeldBack = 'cutHeldBack',
+  /** A different target was suggested and answered this week. */
+  NextWeek = 'nextWeek',
+}
+
 export function targetAccess(
   settings: PromptSettings,
   plus: { unlocked: boolean; locked: boolean },
@@ -92,4 +101,27 @@ export function targetPrompt({
     worthSuggesting(advice.suggestion, settings.calorieTarget) &&
     settings.lastSuggestionWeek !== week;
   return worthIt ? TargetPrompt.Suggestion : TargetPrompt.None;
+}
+
+export function targetNote({
+  prompt,
+  settings,
+  advice,
+  holding,
+  week,
+}: {
+  prompt: TargetPrompt;
+  settings: PromptSettings;
+  advice: TargetAdvice | null;
+  holding: boolean;
+  week: string;
+}): TargetNote {
+  const asking = prompt === TargetPrompt.Suggestion || settings.askAim;
+  if (!advice || asking || holding) return TargetNote.None;
+  if (advice.heldBack) return TargetNote.CutHeldBack;
+
+  const answered =
+    settings.lastSuggestionWeek === week &&
+    worthSuggesting(advice.suggestion, settings.calorieTarget);
+  return answered ? TargetNote.NextWeek : TargetNote.Fits;
 }
