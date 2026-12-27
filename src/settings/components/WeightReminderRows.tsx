@@ -3,11 +3,9 @@ import React from 'react';
 import { useReminders } from '../hooks/useReminders';
 import TimeStepperRow from './TimeStepperRow';
 import { ReminderBlock, ReminderTimeRow } from './ReminderBlock/ReminderBlock';
-import {
-  stepWeekday,
-  weekdayPlural,
-  ReminderKey,
-} from '../../domain/settings/models/reminderPlan';
+import { stepWeekday } from '../../domain/settings/models/reminderTimes';
+import { weekdayPlural } from '../../domain/settings/models/reminderDescriptions';
+import { ReminderKey } from '../../domain/settings/models/reminder';
 import { Frequency } from '@shared/models/frequency';
 import { t } from '@shared/i18n/i18n';
 
