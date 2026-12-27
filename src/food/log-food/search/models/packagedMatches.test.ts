@@ -1,10 +1,25 @@
 import type { SearchResult } from '@/domain/food/sources/searchResult';
-import { asExamples, unsaidBrand } from './packagedMatches';
+import { asExamples, isFreeMiss, unsaidBrand } from './packagedMatches';
 
 const match = (name: string) => ({ id: name, name }) as SearchResult;
 
 const ids = (query: string, ...names: string[]) =>
   asExamples(query, names.map(match)).map((f) => f.id);
+
+describe('isFreeMiss', () => {
+  const miss = { locked: true, searching: true, onPhone: 0 };
+
+  it('is a search without Plus that found nothing', () => {
+    expect(isFreeMiss(miss)).toBe(true);
+  });
+
+  it.each([{ locked: false }, { searching: false }, { onPhone: 1 }])(
+    'is not one with %o',
+    (change) => {
+      expect(isFreeMiss({ ...miss, ...change })).toBe(false);
+    },
+  );
+});
 
 describe('asExamples', () => {
   it('leads with a name that says more than what was typed', () => {

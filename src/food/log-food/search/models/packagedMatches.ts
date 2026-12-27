@@ -3,6 +3,19 @@ import { rankFoods, type RankedFood } from '@/domain/food/models/foodRanking';
 import { FoodSource } from '@/domain/food/models/foodSource';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 
+/** A search without Plus that the phone couldn't answer: the one time Plus is offered. */
+export function isFreeMiss({
+  locked,
+  searching,
+  onPhone,
+}: {
+  locked: boolean;
+  searching: boolean;
+  onPhone: number;
+}): boolean {
+  return locked && searching && !onPhone;
+}
+
 /**
  * Ranked as Plus would list them, so the count holds up. A product named only for what was
  * typed (a store, a brand) gives way to one that says more, when there is one.
