@@ -8,23 +8,23 @@ export function TrialReminderSync() {
   const { status } = useSubscription();
   const endsAt = status.renews ? (status.trialEndsAt ?? null) : null;
   // A "no" may only mean logged out or unreachable, so it never cancels a reminder.
-  const answered = status.active;
+  const plusOn = status.active;
   // Retries in case notifications have been allowed since.
-  const [returns, setReturns] = useState(0);
+  const [foregrounds, setForegrounds] = useState(0);
 
   useEffect(() => {
     const listener = AppState.addEventListener('change', (state) => {
-      if (state === 'active') setReturns((n) => n + 1);
+      if (state === 'active') setForegrounds((n) => n + 1);
     });
     return () => listener.remove();
   }, []);
 
   useEffect(() => {
-    if (!answered) return;
+    if (!plusOn) return;
     syncTrialReminder(endsAt).catch((e) =>
       console.warn('Could not schedule the trial reminder', e),
     );
-  }, [answered, endsAt, returns]);
+  }, [plusOn, endsAt, foregrounds]);
 
   return null;
 }

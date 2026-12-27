@@ -8,6 +8,7 @@ import { planStreakAlerts, type StreakAlertInput } from './models/streakAlerts';
 import {
   cancelScheduled,
   CHANNEL_ID,
+  ScheduleGroup,
   hasPermission,
   prepareToNotify,
 } from './phoneNotifications';
@@ -28,7 +29,7 @@ async function replaceStreakAlerts(
   input: StreakAlertInput,
   mayAsk: boolean,
 ): Promise<void> {
-  await cancelScheduled(true);
+  await cancelScheduled(ScheduleGroup.StreakAlerts);
   const plan = planStreakAlerts(input);
   if (plan.length === 0) return;
   const allowed = mayAsk ? await prepareToNotify() : await hasPermission();

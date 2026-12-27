@@ -90,8 +90,10 @@ export const auth: Messages<typeof en> = {
     alreadySubscribed:
       '¿Ya tienes una suscripción? Inicia sesión o restaura tu compra.',
     startFreeTrial: 'Empezar la prueba gratis',
-    reminderBeforeTrialEnds:
-      'Si las notificaciones están activadas, Tern te avisa 3 días antes de que termine la prueba.',
+    reminderBeforeTrialEnds_one:
+      'Si las notificaciones están activadas, Tern te avisa {{count}} día antes de que termine la prueba.',
+    reminderBeforeTrialEnds_other:
+      'Si las notificaciones están activadas, Tern te avisa {{count}} días antes de que termine la prueba.',
     everythingInPlusWith:
       'Todo lo de Plus, con un agradecimiento: el color que elijas para la estela de tu charrán en Viaje.',
     yourLogOnEvery:

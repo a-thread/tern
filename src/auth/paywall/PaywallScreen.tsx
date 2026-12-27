@@ -14,7 +14,10 @@ import {
   trialLabel,
   yearlySavings,
 } from '@/domain/subscription/models/subscription';
-import { trialGetsReminder } from '../../domain/settings/models/trialReminder';
+import {
+  TrialReminder,
+  trialGetsReminder,
+} from '../../domain/settings/models/trialReminder';
 import { AuthBanner } from '../components/AuthBanner';
 import { BulletList } from '../components/BulletList/BulletList';
 import { AuthLayout } from '../components/AuthLayout';
@@ -147,7 +150,11 @@ export default function PaywallScreen({
         {t('auth.paywall.paidThroughRenewsUntil', { store: STORE })}
       </Text>
       {reminded && (
-        <Text style={s.fine}>{t('auth.paywall.reminderBeforeTrialEnds')}</Text>
+        <Text style={s.fine}>
+          {t('auth.paywall.reminderBeforeTrialEnds', {
+            count: TrialReminder.DAYS_BEFORE,
+          })}
+        </Text>
       )}
       <LegalLinks />
 

@@ -7,6 +7,12 @@ import { t } from '@shared/i18n/i18n';
 
 export const CHANNEL_ID = 'reminders';
 
+/** The two sets that sync separately, so each can be cancelled alone. */
+export enum ScheduleGroup {
+  Reminders = 'reminders',
+  StreakAlerts = 'streakAlerts',
+}
+
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -45,8 +51,8 @@ export async function prepareToNotify(): Promise<boolean> {
   return true;
 }
 
-/** Cancel scheduled notifications, preserving the selected group. */
-export async function cancelScheduled(streak: boolean) {
+/** Cancels one group's notifications; the trial reminder belongs to neither. */
+export async function cancelScheduled(group: ScheduleGroup) {
   const scheduled =
     await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
   await Promise.all(
@@ -54,7 +60,8 @@ export async function cancelScheduled(streak: boolean) {
       .filter(
         (n) =>
           n.identifier !== TrialReminder.ID &&
-          StreakAlerts.ALL_IDS.includes(n.identifier) === streak,
+          StreakAlerts.ALL_IDS.includes(n.identifier) ===
+            (group === ScheduleGroup.StreakAlerts),
       )
       .map((n) =>
         Notifications.cancelScheduledNotificationAsync(n.identifier).catch(

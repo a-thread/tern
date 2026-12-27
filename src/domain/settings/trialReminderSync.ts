@@ -28,7 +28,9 @@ async function replaceTrialReminder(trialEndsAt: string | null): Promise<void> {
   await Notifications.scheduleNotificationAsync({
     identifier: TrialReminder.ID,
     content: {
-      title: t('domain.reminders.trialTitle'),
+      title: t('domain.reminders.trialTitle', {
+        count: TrialReminder.DAYS_BEFORE,
+      }),
       body: t('domain.reminders.trialBody'),
     },
     trigger: {

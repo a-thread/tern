@@ -23,6 +23,7 @@ import { notificationData, reminderTarget } from './models/notificationTarget';
 import {
   cancelScheduled,
   CHANNEL_ID,
+  ScheduleGroup,
   prepareToNotify,
 } from './phoneNotifications';
 
@@ -93,7 +94,7 @@ async function replaceReminders(
   const plan = planReminders(config, extras);
 
   // Replace Tern reminders; streak alerts sync separately.
-  await cancelScheduled(false);
+  await cancelScheduled(ScheduleGroup.Reminders);
   if (plan.length === 0) return SyncResult.Ok;
   if (!(await prepareToNotify())) return SyncResult.Denied;
 

@@ -26,6 +26,17 @@ describe('SubscriptionContext', () => {
     expect(result.current.plans[0].plan).toBe(Plan.Annual);
   });
 
+  it('does not ask for plans again before it knows who is asking', async () => {
+    const repo = createMemorySubscriptionRepository();
+    const plans = jest.spyOn(repo, 'plans');
+    const { result } = setup(repo);
+    await act(() => result.current.refreshPlans());
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(plans).toHaveBeenCalledTimes(1);
+    await act(() => result.current.refreshPlans());
+    expect(plans).toHaveBeenCalledTimes(2);
+  });
+
   it('turns Plus on once a plan is bought', async () => {
     const { result } = setup();
     await waitFor(() => expect(result.current.ready).toBe(true));
