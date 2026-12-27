@@ -94,30 +94,26 @@ export default function PaywallScreen({
   };
 
   const unavailable = ready && !plans.length;
-  const chosenPlan = plans.find((p) => p.id === chosen);
-  const trialChosen = Boolean(chosenPlan?.trial);
-  const reminded = Boolean(
-    chosenPlan?.trial && trialGetsReminder(chosenPlan.trial),
-  );
+  const trial = plans.find((p) => p.id === chosen)?.trial;
+  const reminded = trial && trialGetsReminder(trial);
   const adds = WHAT_PLUS_ADDS.filter(
     (text) => calorieTarget || text !== CALORIE_TARGET,
   );
   const describe = (option: PlanOption) =>
     [
-      hasTrial(option) ? trialLabel(option) : null,
-      option.tier === Tier.Supporter ? SUPPORTER_THANKS : null,
+      hasTrial(option) && trialLabel(option),
+      option.tier === Tier.Supporter && SUPPORTER_THANKS,
     ]
       .filter(Boolean)
       .join('. ') || undefined;
-  // What yearly saves over paying monthly, worked out from the store's own prices.
-  const savings = yearlySavings(plans);
-  const yearlyNote = savings ? savingsLabel(savings) : undefined;
   // Plus yearly carries the founding price while it's on sale, else what it saves.
   // Supporter gets no badge: nothing on the paywall leans towards it.
   const noteFor = (option: PlanOption) => {
     if (option.tier !== Tier.Plus || option.plan !== Plan.Annual)
       return undefined;
-    return option.founding ? FOUNDING_NOTE : yearlyNote;
+    if (option.founding) return FOUNDING_NOTE;
+    const savings = yearlySavings(plans);
+    if (savings) return savingsLabel(savings);
   };
 
   return (
@@ -148,9 +144,7 @@ export default function PaywallScreen({
 
       <SubmitButton
         label={
-          trialChosen
-            ? t('auth.paywall.startFreeTrial')
-            : t('auth.paywall.continue')
+          trial ? t('auth.paywall.startFreeTrial') : t('auth.paywall.continue')
         }
         busyLabel={t('auth.paywall.waitingForTheStore')}
         busy={busy}
@@ -160,21 +154,21 @@ export default function PaywallScreen({
       <Text style={s.fine}>
         {t('auth.paywall.paidThroughRenewsUntil', { store: STORE })}
       </Text>
-      {reminded ? (
+      {reminded && (
         <Text style={s.fine}>{t('auth.paywall.reminderBeforeTrialEnds')}</Text>
-      ) : null}
+      )}
       <LegalLinks />
 
-      {onSignIn ? (
+      {onSignIn && (
         <Text style={s.fine}>{t('auth.paywall.alreadySubscribed')}</Text>
-      ) : null}
+      )}
       <LinkColumn>
-        {onSignIn ? (
+        {onSignIn && (
           <LinkButton
             label={t('auth.paywall.iAlreadyHaveAn')}
             onPress={onSignIn}
           />
-        ) : null}
+        )}
         <LinkButton
           label={t('auth.paywall.restoreAPurchase')}
           onPress={restorePurchase}

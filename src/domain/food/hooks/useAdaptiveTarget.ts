@@ -25,7 +25,7 @@ const TARGET_MAX = 3500;
 
 /**
  * Weekly target suggestions; needs calories and weight tracked, "Adapt my target" on and Tern
- * Plus. While off, the estimate is still worked out to say when the log could power it.
+ * Plus.
  */
 export function useAdaptiveTarget() {
   const { settings, updateSettings } = useSettings();
@@ -42,9 +42,11 @@ export function useAdaptiveTarget() {
   const plus = useSubscription();
   const on = available && plus.unlocked && settings.adaptTarget;
   const locked = available && plus.locked;
-  // Not in use yet, for want of Plus or of turning it on.
-  const idle = locked || (available && plus.unlocked && !settings.adaptTarget);
-  const compute = on || idle;
+  const switchedOff = available && plus.unlocked && !settings.adaptTarget;
+  // Today can offer it to someone without Plus, or with Plus and the switch off.
+  const offerable = locked || switchedOff;
+  // The estimate also runs before then, to know when the log is enough to offer it.
+  const compute = on || offerable;
   const [estimate, setEstimate] = useState<BurnEstimate | null>(null);
 
   // Recomputed when the log or weigh-ins change (they're triggers, not inputs).
@@ -94,7 +96,7 @@ export function useAdaptiveTarget() {
   // Never put in front of someone who hides calories, is unwell, or is already eating little
   // or losing fast.
   const worthOffering =
-    idle &&
+    offerable &&
     settings.showCalories &&
     !holding &&
     ready !== null &&

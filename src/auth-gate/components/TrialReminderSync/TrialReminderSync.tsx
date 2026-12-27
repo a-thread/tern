@@ -4,15 +4,12 @@ import { AppState } from 'react-native';
 import { syncTrialReminder } from '@/domain/settings/reminders';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 
-/** Keeps the trial-ending reminder matched to what the store says. */
 export function TrialReminderSync() {
   const { status } = useSubscription();
-  // A cancelled trial charges nothing, so there's nothing to warn about.
   const endsAt = status.renews ? (status.trialEndsAt ?? null) : null;
-  // "No Plus" can just mean logged out, with the trial still running in the store.
-  // Only ever true on the store's say-so, so a failed check can't cancel a reminder.
+  // A "no" may only mean logged out or unreachable, so it never cancels a reminder.
   const answered = status.active;
-  // Notifications may have been allowed since the last try.
+  // Retries in case notifications have been allowed since.
   const [returns, setReturns] = useState(0);
 
   useEffect(() => {

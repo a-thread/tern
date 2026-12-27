@@ -150,10 +150,6 @@ version: get that run's map with `gh run download` (kept 90 days).
 
 ## Store setup for Tern Plus
 
-In App Store Connect and the Play Console, give the yearly Plus product a one-month free
-introductory offer for new subscribers, and no offer on monthly. The app shows whatever the
-store reports.
-
 People buy without an account, so in RevenueCat leave **Transfer to new App User ID** (the
 default) on: it lets a phone purchase move to the account they then sign in to.
 
