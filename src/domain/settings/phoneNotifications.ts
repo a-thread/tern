@@ -36,9 +36,13 @@ async function askForPermission(): Promise<boolean> {
 
 /** Asks for permission if Tern lacks it, and once allowed sets up the Android channel. */
 export async function prepareToNotify(): Promise<boolean> {
-  const allowed = (await hasPermission()) || (await askForPermission());
-  if (allowed) await setChannel();
-  return allowed;
+  if (await hasPermission()) {
+    await setChannel();
+    return true;
+  }
+  if (!(await askForPermission())) return false;
+  await setChannel();
+  return true;
 }
 
 /** Cancel scheduled notifications, preserving the selected group. */
