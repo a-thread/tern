@@ -651,6 +651,9 @@ export const settings = {
       'Learns how much energy you use from your log and weight trend',
     needsWeightTracked: 'Needs weight tracked',
     aimingTo: 'Aiming to',
+    couldNotReadLog: 'Your log couldn’t be read.',
+    tryAgain: 'Try again',
+    countsHidden: 'Suggestions are paused while calorie counts are hidden.',
     workingItOut: 'Working it out…',
     learningYourEnergyUse: 'Learning your energy use',
     ofDaysLoggedOf:

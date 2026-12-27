@@ -26,19 +26,19 @@ export function useAdaptiveTarget() {
     (locked || switchedOff) && !settings.onboarding.estimateOfferHidden;
 
   // Also runs before it is offered, to know when the log is enough.
-  const { estimate, holding } = useBurnEstimate(on || mayOffer);
+  const { estimate, holding, failed, retry } = useBurnEstimate(on || mayOffer);
   const advice = adviseTarget(estimate, settings.aim, settings.calorieTarget);
   const suggestion = advice?.suggestion ?? null;
 
+  // No prompt for someone who hides calories or is unwell.
+  const mayPrompt = settings.showCalories && !holding;
   const showSuggestion =
     on &&
+    mayPrompt &&
     !settings.askAim &&
-    !holding &&
     suggestion !== null &&
     worthSuggesting(suggestion, settings.calorieTarget) &&
     settings.lastSuggestionWeek !== week;
-  // Neither is put in front of someone who hides calories or is unwell.
-  const mayPrompt = settings.showCalories && !holding;
   const offerEstimate =
     mayOffer && mayPrompt && advice !== null && !advice.cutsHeld;
   const needsAim = on && mayPrompt && settings.askAim;
@@ -47,7 +47,6 @@ export function useAdaptiveTarget() {
     available,
     on,
     locked,
-    unlocked: plus.unlocked,
     offerEstimate,
     needsAim,
     estimate,
@@ -55,6 +54,8 @@ export function useAdaptiveTarget() {
     showSuggestion,
     heldBack: advice?.heldBack ?? false,
     holding,
+    failed,
+    retry,
     ...useTargetActions(suggestion),
   };
 }

@@ -37,10 +37,12 @@ export default function PlusScreen({ navigation, route }: Props) {
       onBack={() => navigation.goBack()}
       onSignIn={auth && !auth.session ? () => auth.openSignIn() : undefined}
       calorieTarget={
-        settings.trackFood &&
-        settings.trackCalories &&
-        settings.showCalories &&
-        settings.trackWeight
+        // Whoever tapped the target is told about it, hidden counts or not.
+        showTarget ||
+        (settings.trackFood &&
+          settings.trackCalories &&
+          settings.showCalories &&
+          settings.trackWeight)
       }
     />
   );

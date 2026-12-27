@@ -10,28 +10,38 @@ const mockNavigate = jest.fn();
 jest.mock('@/navigation/useAppNavigation', () => ({
   useRootNavigation: () => ({ navigate: mockNavigate }),
 }));
+let mockShowCalories = true;
 jest.mock('@/domain/settings/SettingsContext', () => ({
   useSettings: () => ({
-    settings: { adaptTarget: true, onboarding: {} },
+    settings: {
+      adaptTarget: true,
+      onboarding: {},
+      showCalories: mockShowCalories,
+    },
     updateSettings: jest.fn(),
   }),
 }));
 jest.mock('@/domain/settings/hooks/useUnits', () => ({
   useUnits: () => ({ formatWeight: String }),
 }));
-let mockAvailable = true;
+let mockAdaptive: Record<string, unknown>;
+const mockRetry = jest.fn();
 jest.mock('@/domain/food/hooks/useAdaptiveTarget', () => ({
-  useAdaptiveTarget: () => ({
-    available: mockAvailable,
-    unlocked: false,
-    on: false,
-    estimate: null,
-  }),
+  useAdaptiveTarget: () => mockAdaptive,
 }));
 
 beforeEach(() => {
-  mockAvailable = true;
+  mockShowCalories = true;
+  mockAdaptive = {
+    available: true,
+    locked: true,
+    on: false,
+    estimate: null,
+    failed: false,
+    retry: mockRetry,
+  };
   mockNavigate.mockClear();
+  mockRetry.mockClear();
 });
 
 describe('AdaptiveTargetCard without Tern Plus', () => {
@@ -41,10 +51,46 @@ describe('AdaptiveTargetCard without Tern Plus', () => {
     expect(mockNavigate).toHaveBeenCalledWith('Plus', { showTarget: true });
   });
 
+  it("isn't sold while the store hasn't answered", () => {
+    mockAdaptive.locked = false;
+    render(<AdaptiveTargetCard />);
+    expect(screen.queryByText('Comes with Tern Plus')).toBeNull();
+  });
+
   it("isn't sold where it wouldn't work", () => {
-    mockAvailable = false;
+    mockAdaptive.available = false;
+    mockAdaptive.locked = false;
     render(<AdaptiveTargetCard />);
     expect(screen.queryByText('Comes with Tern Plus')).toBeNull();
     expect(screen.getByText(/weight tracked/i)).toBeTruthy();
+  });
+});
+
+describe('AdaptiveTargetCard when on', () => {
+  beforeEach(() => {
+    Object.assign(mockAdaptive, { locked: false, on: true });
+  });
+
+  it('offers to try again when the log could not be read', () => {
+    mockAdaptive.failed = true;
+    render(<AdaptiveTargetCard />);
+    expect(screen.queryByText('Working it out…')).toBeNull();
+    fireEvent.press(screen.getByText('Try again'));
+    expect(mockRetry).toHaveBeenCalled();
+  });
+
+  it('shows no estimate to someone who hides calorie counts', () => {
+    mockShowCalories = false;
+    mockAdaptive.estimate = {
+      status: 'ready',
+      kcal: 2142,
+      trendChangeLb: 0,
+      meanIntake: 2142,
+      low: 1900,
+      high: 2300,
+    };
+    render(<AdaptiveTargetCard />);
+    expect(screen.queryByText(/2,142/)).toBeNull();
+    expect(screen.getByText(/calorie counts are hidden/i)).toBeTruthy();
   });
 });

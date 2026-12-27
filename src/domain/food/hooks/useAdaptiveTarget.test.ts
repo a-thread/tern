@@ -41,10 +41,14 @@ const mockWeights = Array.from({ length: 45 }, (_, k) => {
     loggedAt: `${addDays(TODAY, -i)}T12:00:00`,
   };
 }).reverse();
+let mockReadFails = false;
 // Stable functions, like the real context's callbacks: new ones each render would reload forever.
 const mockFoodContext = {
   foodLog: [],
-  loadHistory: async () => mockFood,
+  loadHistory: async () => {
+    if (mockReadFails) throw new Error('offline');
+    return mockFood;
+  },
   loadSkippedHistory: async () => ({}),
 };
 jest.mock('../FoodContext', () => ({ useFood: () => mockFoodContext }));
@@ -59,6 +63,7 @@ jest.mock('../../weight/WeightContext', () => ({
 
 beforeEach(() => {
   mockPlus.active = true;
+  mockReadFails = false;
   mockUnwell = new Set<string>();
   mockUpdate.mockReset();
   mockSettings = {
@@ -136,6 +141,26 @@ describe('useAdaptiveTarget', () => {
     );
     const { macroTargets } = mockUpdate.mock.calls[0][0];
     expect(macroTargets.protein).toBeLessThan(131);
+  });
+
+  it('suggests nothing to someone who hides calorie counts', async () => {
+    mockSettings.showCalories = false;
+    const { result } = await settle();
+    await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
+    expect(result.current.showSuggestion).toBe(false);
+  });
+
+  it('says when the log could not be read, and reads it again on retry', async () => {
+    jest.spyOn(console, 'warn').mockImplementationOnce(() => {});
+    mockReadFails = true;
+    const { result } = await settle();
+    expect(result.current.failed).toBe(true);
+    expect(result.current.estimate).toBeNull();
+
+    mockReadFails = false;
+    await act(async () => result.current.retry());
+    expect(result.current.failed).toBe(false);
+    expect(result.current.estimate?.status).toBe('ready');
   });
 
   it('holds off after "Not now" until next week', async () => {

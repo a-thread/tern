@@ -665,6 +665,10 @@ export const settings: Messages<typeof en> = {
       'Aprende quanta energia você gasta com base no seu registro e na tendência de peso',
     needsWeightTracked: 'Precisa do registro de peso',
     aimingTo: 'Objetivo',
+    couldNotReadLog: 'Não foi possível ler seu registro.',
+    tryAgain: 'Tentar de novo',
+    countsHidden:
+      'As sugestões ficam pausadas enquanto as calorias estão ocultas.',
     workingItOut: 'Calculando…',
     learningYourEnergyUse: 'Aprendendo seu gasto de energia',
     ofDaysLoggedOf:
