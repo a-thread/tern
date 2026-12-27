@@ -115,7 +115,7 @@ export function AdaptiveTargetCard() {
                     high: formatNumber(e.high),
                   })}
                 </Text>
-                {adaptive.offer && adaptive.suggestion !== null && (
+                {adaptive.showSuggestion && adaptive.suggestion !== null && (
                   <View style={s.suggest}>
                     <Text style={s.title}>
                       {t('settings.adaptiveTargetCard.suggestedTarget', {
@@ -146,7 +146,7 @@ export function AdaptiveTargetCard() {
                     </View>
                   </View>
                 )}
-                {!(adaptive.offer && adaptive.suggestion !== null) &&
+                {!(adaptive.showSuggestion && adaptive.suggestion !== null) &&
                   !adaptive.holding && (
                     <Text style={[s.sub, { marginTop: space.sm }]}>
                       {adaptive.heldBack
