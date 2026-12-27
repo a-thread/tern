@@ -77,7 +77,7 @@ describe('useAdaptiveTarget', () => {
     const { result } = await settle();
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
     expect(result.current.suggestion).toBe(2000);
-    expect(result.current.offer).toBe(true);
+    expect(result.current.showSuggestion).toBe(true);
   });
 
   it('leaves unwell days, and the two after, out of the estimate', async () => {
@@ -106,17 +106,17 @@ describe('useAdaptiveTarget', () => {
       expect(during.result.current.estimate?.status).toBe('ready'),
     );
     expect(during.result.current.holding).toBe(true);
-    expect(during.result.current.offer).toBe(false);
+    expect(during.result.current.showSuggestion).toBe(false);
 
     mockUnwell = new Set([addDays(TODAY, -3)]);
     const after = await settle();
-    await waitFor(() => expect(after.result.current.offer).toBe(true));
+    await waitFor(() => expect(after.result.current.showSuggestion).toBe(true));
     expect(after.result.current.holding).toBe(false);
   });
 
   it('uses the suggestion: new target, macros rescaled, and no more offers this week', async () => {
     const { result } = await settle();
-    await waitFor(() => expect(result.current.offer).toBe(true));
+    await waitFor(() => expect(result.current.showSuggestion).toBe(true));
     act(() => result.current.apply());
     expect(mockUpdate).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -132,12 +132,12 @@ describe('useAdaptiveTarget', () => {
     mockSettings.lastSuggestionWeek = weekStartKey(TODAY);
     const { result } = await settle();
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
-    expect(result.current.offer).toBe(false);
+    expect(result.current.showSuggestion).toBe(false);
   });
 
   it('turns suggestions off without touching the target', async () => {
     const { result } = await settle();
-    await waitFor(() => expect(result.current.offer).toBe(true));
+    await waitFor(() => expect(result.current.showSuggestion).toBe(true));
     act(() => result.current.turnOff());
     expect(mockUpdate).toHaveBeenCalledWith({ adaptTarget: false });
   });
@@ -151,6 +151,6 @@ describe('useAdaptiveTarget', () => {
     mockSettings = { ...mockSettings, adaptTarget: true, trackWeight: false };
     const noWeight = renderHook(() => useAdaptiveTarget());
     expect(noWeight.result.current.available).toBe(false);
-    expect(noWeight.result.current.offer).toBe(false);
+    expect(noWeight.result.current.showSuggestion).toBe(false);
   });
 });

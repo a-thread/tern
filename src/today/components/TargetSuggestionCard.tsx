@@ -16,7 +16,11 @@ export function TargetSuggestionCard() {
   const { settings } = useSettings();
   const adaptive = useAdaptiveTarget();
   const e = adaptive.estimate;
-  if (!adaptive.offer || adaptive.suggestion === null || e?.status !== 'ready')
+  if (
+    !adaptive.showSuggestion ||
+    adaptive.suggestion === null ||
+    e?.status !== 'ready'
+  )
     return null;
 
   return (
