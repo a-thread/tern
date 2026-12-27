@@ -148,7 +148,10 @@ export function SubscriptionProvider({
     // Too early and eligibility would be someone else's; the first load is still to come.
     if (identifiedFor.current !== userId) return;
     await repo.plans().then(
-      (offered) => setPlans(sortPlans(offered)),
+      (offered) => {
+        // The account can change while the store is answering.
+        if (identifiedFor.current === userId) setPlans(sortPlans(offered));
+      },
       (e) => console.warn('Could not reload Tern Plus plans', e),
     );
   }, [repo, userId]);
