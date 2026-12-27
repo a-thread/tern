@@ -1,15 +1,15 @@
-import { AppSettings } from '../../settings/models/appSettings';
 import {
   needsEstimate,
   TargetAccess,
   targetAccess,
   TargetPrompt,
   targetPrompt,
+  type PromptSettings,
 } from './targetPrompt';
 
 const WEEK = '2026-10-26';
 
-const settings = {
+const settings: PromptSettings = {
   trackFood: true,
   trackCalories: true,
   trackWeight: true,
@@ -19,7 +19,7 @@ const settings = {
   calorieTarget: 2100,
   lastSuggestionWeek: null,
   onboarding: { estimateOfferHidden: false },
-} as AppSettings;
+};
 
 const PLUS = { unlocked: true, locked: false };
 const NO_PLUS = { unlocked: false, locked: true };

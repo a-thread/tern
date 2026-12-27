@@ -2,6 +2,19 @@ import type { AppSettings } from '../../settings/models/appSettings';
 import { worthSuggesting } from './energyBalance';
 import type { TargetAdvice } from './targetAdvice';
 
+/** The settings these rules read. */
+export type PromptSettings = Pick<
+  AppSettings,
+  | 'trackFood'
+  | 'trackCalories'
+  | 'trackWeight'
+  | 'adaptTarget'
+  | 'showCalories'
+  | 'askAim'
+  | 'calorieTarget'
+  | 'lastSuggestionWeek'
+> & { onboarding: Pick<AppSettings['onboarding'], 'estimateOfferHidden'> };
+
 /** Where someone stands with the adaptive target. */
 export enum TargetAccess {
   /** Calories or weight aren't tracked, so it has nothing to work from. */
@@ -23,7 +36,7 @@ export enum TargetPrompt {
 }
 
 export function targetAccess(
-  settings: AppSettings,
+  settings: PromptSettings,
   plus: { unlocked: boolean; locked: boolean },
 ): TargetAccess {
   const { trackFood, trackCalories, trackWeight, adaptTarget } = settings;
@@ -35,7 +48,7 @@ export function targetAccess(
 }
 
 /** Whether it may still be offered: not yet on, and the offer never turned down. */
-function mayOffer(access: TargetAccess, settings: AppSettings): boolean {
+function mayOffer(access: TargetAccess, settings: PromptSettings): boolean {
   return (
     (access === TargetAccess.Locked || access === TargetAccess.Off) &&
     !settings.onboarding.estimateOfferHidden
@@ -45,7 +58,7 @@ function mayOffer(access: TargetAccess, settings: AppSettings): boolean {
 /** The log is also read before an offer, to know when it is enough. */
 export function needsEstimate(
   access: TargetAccess,
-  settings: AppSettings,
+  settings: PromptSettings,
 ): boolean {
   return access === TargetAccess.On || mayOffer(access, settings);
 }
@@ -58,7 +71,7 @@ export function targetPrompt({
   week,
 }: {
   access: TargetAccess;
-  settings: AppSettings;
+  settings: PromptSettings;
   advice: TargetAdvice | null;
   /** Unwell, or just after. */
   holding: boolean;

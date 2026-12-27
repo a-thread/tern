@@ -18,7 +18,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
-import { TargetAccess, TargetPrompt } from '@/domain/food/models/targetPrompt';
+import { TargetAccess } from '@/domain/food/models/targetPrompt';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
 import { t } from '@shared/i18n/i18n';
@@ -36,8 +36,6 @@ export function AdaptiveTargetCard() {
   const [info, setInfo] = useState(false);
   const e = adaptive.estimate;
   const tracked = adaptive.access !== TargetAccess.NotTracked;
-  const suggested =
-    adaptive.prompt === TargetPrompt.Suggestion ? adaptive.suggestion : null;
 
   return (
     <>
@@ -167,11 +165,11 @@ export function AdaptiveTargetCard() {
                       high: formatNumber(e.high),
                     })}
                   </Text>
-                  {suggested !== null && (
+                  {adaptive.suggestion !== null && (
                     <View style={s.suggest}>
                       <Text style={s.title}>
                         {t('settings.adaptiveTargetCard.suggestedTarget', {
-                          suggestion: formatNumber(suggested),
+                          suggestion: formatNumber(adaptive.suggestion),
                         })}
                       </Text>
                       <View style={s.actions}>
@@ -182,7 +180,7 @@ export function AdaptiveTargetCard() {
                         >
                           <Text style={s.useText}>
                             {t('settings.adaptiveTargetCard.use', {
-                              suggestion: formatNumber(suggested),
+                              suggestion: formatNumber(adaptive.suggestion),
                             })}
                           </Text>
                         </Pressable>
@@ -198,7 +196,7 @@ export function AdaptiveTargetCard() {
                       </View>
                     </View>
                   )}
-                  {suggested === null &&
+                  {adaptive.suggestion === null &&
                     !adaptive.holding &&
                     !settings.askAim && (
                       <Text style={[s.sub, { marginTop: space.sm }]}>

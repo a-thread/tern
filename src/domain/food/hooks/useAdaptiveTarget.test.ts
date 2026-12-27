@@ -173,6 +173,7 @@ describe('useAdaptiveTarget', () => {
     const { result } = await settle();
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
     expect(result.current.prompt).toBe(TargetPrompt.None);
+    expect(result.current.suggestion).toBeNull();
   });
 
   it('turns suggestions off without touching the target', async () => {

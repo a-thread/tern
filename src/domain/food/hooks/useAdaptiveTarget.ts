@@ -7,6 +7,7 @@ import {
   needsEstimate,
   targetAccess,
   targetPrompt,
+  TargetPrompt,
 } from '../models/targetPrompt';
 import { useBurnEstimate } from './useBurnEstimate';
 import { useTargetActions } from './useTargetActions';
@@ -26,11 +27,14 @@ export function useAdaptiveTarget() {
     needsEstimate(access, settings),
   );
   const advice = adviseTarget(estimate, settings.aim, settings.calorieTarget);
-  const suggestion = advice?.suggestion ?? null;
+  const prompt = targetPrompt({ access, settings, advice, holding, week });
+  // Set only while there is one to show.
+  const suggestion =
+    prompt === TargetPrompt.Suggestion ? (advice?.suggestion ?? null) : null;
 
   return {
     access,
-    prompt: targetPrompt({ access, settings, advice, holding, week }),
+    prompt,
     estimate,
     suggestion,
     heldBack: advice?.heldBack ?? false,
