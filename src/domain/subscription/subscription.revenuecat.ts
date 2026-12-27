@@ -1,12 +1,13 @@
 import { Platform } from 'react-native';
 
+import { createRevenueCatTipJarRepository } from '../tip-jar/tipJar.revenuecat';
+import type { TipJarRepository } from '../tip-jar/tipJar.repository';
 import type { PendingMove } from './models/purchaseMove';
 import { storedPendingMove } from './pendingMove';
 import type { CustomerInfo, PurchasesApi } from './purchasesApi';
 import { findPlan, loadPlans } from './revenuecatPlans';
 import { revenueCatSignIn } from './revenuecatSignIn';
 import { statusFrom } from './revenuecatStatus';
-import { revenueCatTips } from './revenuecatTips';
 import type { SubscriptionRepository } from './subscription.repository';
 
 /** Tern Plus through RevenueCat, which handles Google Play Billing and the App Store. */
@@ -32,7 +33,6 @@ export function createRevenueCatSubscriptionRepository(
       }
     },
     restore: async () => statusFrom(await api.restorePurchases()),
-    ...revenueCatTips(api),
     identify: revenueCatSignIn(api, pending),
     onChange(listener) {
       const handle = (info: CustomerInfo) => listener(statusFrom(info));
@@ -45,7 +45,10 @@ export function createRevenueCatSubscriptionRepository(
 }
 
 /** Null without a RevenueCat key for this platform. Needs a dev build. */
-export function createStoreSubscriptionRepository(): SubscriptionRepository | null {
+export function createStoreRepositories(): {
+  subscription: SubscriptionRepository;
+  tipJar: TipJarRepository;
+} | null {
   // Written out in full so Expo can inline them.
   const apiKey =
     Platform.OS === 'ios'
@@ -54,5 +57,9 @@ export function createStoreSubscriptionRepository(): SubscriptionRepository | nu
   if (!apiKey) return null;
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const Purchases = require('react-native-purchases').default as PurchasesApi;
-  return createRevenueCatSubscriptionRepository(Purchases, apiKey);
+  return {
+    // First, since it configures the SDK both use.
+    subscription: createRevenueCatSubscriptionRepository(Purchases, apiKey),
+    tipJar: createRevenueCatTipJarRepository(Purchases),
+  };
 }

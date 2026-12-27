@@ -9,6 +9,8 @@ import { SettingsProvider } from '@/domain/settings/SettingsContext';
 import type { SubscriptionStatus } from '@/domain/subscription/models/subscription';
 import { createMemorySubscriptionRepository } from '@/domain/subscription/subscription.repository';
 import { SubscriptionProvider } from '@/domain/subscription/SubscriptionContext';
+import { createMemoryTipJarRepository } from '@/domain/tip-jar/tipJar.repository';
+import { TipJarProvider } from '@/domain/tip-jar/TipJarContext';
 import { AboutLinks } from './models/aboutLinks';
 import AboutScreen from './AboutScreen';
 
@@ -49,9 +51,11 @@ function open(status: SubscriptionStatus) {
           repo={createMemorySubscriptionRepository(status)}
           userId={null}
         >
-          <SettingsProvider repo={backend.settings}>
-            <AboutScreen />
-          </SettingsProvider>
+          <TipJarProvider repo={createMemoryTipJarRepository()}>
+            <SettingsProvider repo={backend.settings}>
+              <AboutScreen />
+            </SettingsProvider>
+          </TipJarProvider>
         </SubscriptionProvider>
       </ToastProvider>
     </SafeAreaProvider>,

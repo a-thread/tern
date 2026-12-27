@@ -8,7 +8,7 @@ import {
   createAccount,
   createMemoryBackend,
   createServerPlusGrant,
-  createSubscriptionRepository,
+  createPurchaseRepositories,
 } from './BackendContext';
 import { AuthProvider, useAuth } from './domain/auth/AuthContext';
 import {
@@ -16,6 +16,7 @@ import {
   useSubscription,
 } from './domain/subscription/SubscriptionContext';
 import { isPlusLapsed } from './domain/subscription/models/subscription';
+import { TipJarProvider } from './domain/tip-jar/TipJarContext';
 import AuthFlow from './auth/AuthFlow';
 import PaywallScreen from './auth/paywall/PaywallScreen';
 import ResetPasswordScreen from './auth/reset-password/ResetPasswordScreen';
@@ -54,16 +55,16 @@ function Plus({
   userId: string | null;
   children: React.ReactNode;
 }) {
-  const [repo] = useState(createSubscriptionRepository);
+  const [repos] = useState(createPurchaseRepositories);
   const [serverGrant] = useState(createServerPlusGrant);
   return (
     <SubscriptionProvider
-      repo={repo}
+      repo={repos.subscription}
       userId={userId}
       serverGrant={userId ? serverGrant : undefined}
     >
       <TrialReminderSync />
-      {children}
+      <TipJarProvider repo={repos.tipJar}>{children}</TipJarProvider>
     </SubscriptionProvider>
   );
 }
