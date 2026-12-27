@@ -26,6 +26,69 @@ describe('SubscriptionContext', () => {
     expect(result.current.plans[0].plan).toBe(Plan.Annual);
   });
 
+  it('does not ask for plans again before it knows who is asking', async () => {
+    const repo = createMemorySubscriptionRepository();
+    const plans = jest.spyOn(repo, 'plans');
+    const { result } = setup(repo);
+    await act(() => result.current.refreshPlans());
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(plans).toHaveBeenCalledTimes(1);
+    await act(() => result.current.refreshPlans());
+    expect(plans).toHaveBeenCalledTimes(2);
+  });
+
+  it('drops a refresh that answers after the account has changed', async () => {
+    const repo = createMemorySubscriptionRepository();
+    const all = await repo.plans();
+    let userId: string | null = null;
+    const { result, rerender } = renderHook(() => useSubscription(), {
+      wrapper: ({ children }: { children: React.ReactNode }) => (
+        <SubscriptionProvider repo={repo} userId={userId}>
+          {children}
+        </SubscriptionProvider>
+      ),
+    });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+
+    let answer: (plans: typeof all) => void = () => {};
+    jest
+      .spyOn(repo, 'plans')
+      .mockImplementationOnce(() => new Promise((done) => (answer = done)))
+      .mockResolvedValue(all.slice(0, 1));
+    let refreshed = Promise.resolve();
+    act(() => {
+      refreshed = result.current.refreshPlans();
+    });
+    userId = 'someone-else';
+    rerender({});
+    await waitFor(() => expect(result.current.plans).toHaveLength(1));
+    await act(async () => {
+      answer(all);
+      await refreshed;
+    });
+    expect(result.current.plans).toHaveLength(1);
+  });
+
+  it("never shows the last account's plans once the account has changed", async () => {
+    const repo = createMemorySubscriptionRepository();
+    let userId: string | null = null;
+    const { result, rerender } = renderHook(() => useSubscription(), {
+      wrapper: ({ children }: { children: React.ReactNode }) => (
+        <SubscriptionProvider repo={repo} userId={userId}>
+          {children}
+        </SubscriptionProvider>
+      ),
+    });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+
+    jest.spyOn(repo, 'plans').mockImplementation(() => new Promise(() => {}));
+    userId = 'someone-else';
+    rerender({});
+    await waitFor(() => expect(result.current.checkedFor).toBe('someone-else'));
+    expect(result.current.plans).toEqual([]);
+    expect(result.current.ready).toBe(false);
+  });
+
   it('turns Plus on once a plan is bought', async () => {
     const { result } = setup();
     await waitFor(() => expect(result.current.ready).toBe(true));

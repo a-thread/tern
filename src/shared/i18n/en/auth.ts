@@ -86,8 +86,10 @@ export const auth = {
     ternariesWithFriends: 'Ternaries: fly one shared bird with friends',
     trackingStaysFree: 'Tracking in Tern is free. Tern Plus adds more.',
     startFreeTrial: 'Start free trial',
-    reminderBeforeTrialEnds:
-      'If notifications are on, Tern reminds you 3 days before the free trial ends.',
+    reminderBeforeTrialEnds_one:
+      'If notifications are on, Tern reminds you {{count}} day before the free trial ends.',
+    reminderBeforeTrialEnds_other:
+      'If notifications are on, Tern reminds you {{count}} days before the free trial ends.',
     everythingInPlusWith:
       "Everything in Plus, with a thank-you: a color of your choosing for your tern's trail on Journey.",
     yourLogOnEvery:

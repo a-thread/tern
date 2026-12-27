@@ -94,8 +94,10 @@ export const auth: Messages<typeof en> = {
     ternariesWithFriends: 'Bandos: voem uma ave compartilhada com amigos',
     trackingStaysFree: 'Registrar no Tern é grátis. O Tern Plus adiciona mais.',
     startFreeTrial: 'Começar o teste grátis',
-    reminderBeforeTrialEnds:
-      'Se as notificações estiverem ativadas, o Tern avisa 3 dias antes do fim do teste.',
+    reminderBeforeTrialEnds_one:
+      'Se as notificações estiverem ativadas, o Tern avisa {{count}} dia antes do fim do teste.',
+    reminderBeforeTrialEnds_other:
+      'Se as notificações estiverem ativadas, o Tern avisa {{count}} dias antes do fim do teste.',
     everythingInPlusWith:
       'Tudo do Plus, com um agradecimento: uma cor à sua escolha para o rastro da sua andorinha-do-mar na Jornada.',
     yourLogOnEvery:

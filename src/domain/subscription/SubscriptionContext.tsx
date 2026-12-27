@@ -81,6 +81,7 @@ export function SubscriptionProvider({
   const [plans, setPlans] = useState<PlanOption[]>([]);
   const [plansLoaded, setPlansLoaded] = useState(false);
   const granted = useRef(false);
+  const identifiedFor = useRef<string | null | undefined>(undefined);
 
   // Identifying first means the status read is the account's, not the phone's.
   const { ready: statusReady } = useLoader(
@@ -108,6 +109,12 @@ export function SubscriptionProvider({
     }, [repo, userId, serverGrant]),
     ({ identified, userId: forUser, byGrant }) => {
       granted.current = byGrant;
+      // Trial offers are per person, so the last account's plans mustn't linger.
+      if (identifiedFor.current !== forUser) {
+        setPlans([]);
+        setPlansLoaded(false);
+      }
+      identifiedFor.current = forUser;
       setStatus(identified ?? NO_SUBSCRIPTION);
       setChecked({ for: forUser, known: identified !== null });
     },
@@ -146,14 +153,17 @@ export function SubscriptionProvider({
     [repo],
   );
 
-  const refreshPlans = useCallback(
-    () =>
-      repo.plans().then(
-        (offered) => setPlans(sortPlans(offered)),
-        (e) => console.warn('Could not reload Tern Plus plans', e),
-      ),
-    [repo],
-  );
+  const refreshPlans = useCallback(async () => {
+    // Too early and eligibility would be someone else's; the first load is still to come.
+    if (identifiedFor.current !== userId) return;
+    await repo.plans().then(
+      (offered) => {
+        // The account can change while the store is answering.
+        if (identifiedFor.current === userId) setPlans(sortPlans(offered));
+      },
+      (e) => console.warn('Could not reload Tern Plus plans', e),
+    );
+  }, [repo, userId]);
 
   const purchase = useCallback(
     async (id: string) => {
