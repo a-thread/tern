@@ -56,12 +56,5 @@ export function createSupabaseDataRepository(db: TernClient): DataRepository {
       // Cascades to every row (migrations/20260922000000_delete_account.sql).
       await ok(db.rpc('delete_my_account'));
     },
-
-    async importAll(copy) {
-      // The only way past days get in (migrations/20261022000000_import_my_data.sql).
-      const { data, error } = await db.rpc('import_my_data', { copy });
-      if (error) throw error;
-      return Number(data ?? 0);
-    },
   };
 }

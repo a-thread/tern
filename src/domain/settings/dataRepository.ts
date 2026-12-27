@@ -1,7 +1,7 @@
 import type { TernExport } from './models/ternExport';
 
 export type ImportOptions = {
-  /** Leave settings as they are. Otherwise the file's replace them on the phone. */
+  /** Leave settings as they are. Otherwise the file's replace them. */
   keepSettings?: boolean;
 };
 
@@ -12,6 +12,6 @@ export interface DataRepository {
   deleteAll(): Promise<void>;
   /** Deletes the account itself, and with it everything stored for it. */
   deleteAccount(): Promise<void>;
-  /** Merges, keeping existing rows; resolves to rows added. An account import always keeps its own settings. */
+  /** Merges, keeping existing rows; resolves to rows added. The account's own repository has none. */
   importAll?(copy: TernExport, options?: ImportOptions): Promise<number>;
 }
