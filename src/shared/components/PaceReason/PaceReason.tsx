@@ -17,6 +17,8 @@ export function PaceReason({
   if (!gap) return null;
   const amount = formatGoal(Math.abs(gap.actualLb));
   const aimAmount = formatGoal(Math.abs(gap.aimLb));
+  // Rounding can print a real gap as the same pace twice.
+  if (gap.trend === gap.aimTrend && amount === aimAmount) return null;
   const now = {
     [PaceTrend.Losing]: t('shared.paceReason.losing', { amount }),
     [PaceTrend.Steady]: t('shared.paceReason.steady'),

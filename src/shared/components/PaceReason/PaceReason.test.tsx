@@ -45,6 +45,21 @@ describe('PaceReason', () => {
     ).toBeTruthy();
   });
 
+  it('says nothing when both paces read the same, as they can in kg', () => {
+    // The mock rounds to one decimal, as formatGoal does.
+    render(
+      <PaceReason
+        gap={{
+          actualLb: -1.04,
+          aimLb: -0.96,
+          trend: PaceTrend.Losing,
+          aimTrend: PaceTrend.Losing,
+        }}
+      />,
+    );
+    expect(screen.toJSON()).toBeNull();
+  });
+
   it('says nothing without a reason', () => {
     render(<PaceReason gap={null} />);
     expect(screen.toJSON()).toBeNull();
