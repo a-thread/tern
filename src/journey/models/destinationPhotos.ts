@@ -1,4 +1,5 @@
 import type { ImageSourcePropType } from 'react-native';
+import { t } from '@shared/i18n/i18n';
 
 export type DestinationPhoto = {
   source: ImageSourcePropType;
@@ -169,6 +170,13 @@ export class DestinationPhotos {
       url: 'https://commons.wikimedia.org/wiki/File:Greenland-scoresby-sund_hg.jpg',
     },
   };
+}
+
+/** A license as shown: its code, except the one that is ordinary words. */
+export function licenseName(license: string): string {
+  return license === 'Public domain'
+    ? t('journey.destinationPhoto.publicDomain')
+    : license;
 }
 
 /** The photo for a stop, by its id within a migration (`iceland`, not `2-iceland`). */

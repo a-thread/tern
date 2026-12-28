@@ -27,6 +27,9 @@ export const journey: Messages<typeof en> = {
     couldntLoadYourTernary: 'No se pudo cargar tu terna',
     tryAgain: 'Intentar de nuevo',
   },
+  destinationPhoto: {
+    publicDomain: 'Dominio público',
+  },
   ternaryCard: {
     you: 'tú',
     flyWithFriends: 'Vuela con amigos',
