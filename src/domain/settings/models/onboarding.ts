@@ -70,6 +70,12 @@ export class Onboarding {
   };
 }
 
+/** No saved settings doesn't mean new: anything logged counts too. */
+export const isInUse = async (
+  saved: unknown,
+  hasLoggedAnything: () => Promise<boolean>,
+) => saved !== null || (await hasLoggedAnything());
+
 /** Nothing saved or logged means a new install; an older install in use skips it. Malformed reads as done. */
 export function loadOnboarding(
   saved: unknown,

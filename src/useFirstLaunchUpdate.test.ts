@@ -27,8 +27,9 @@ jest.mock('expo-updates', () => ({
   reloadAsync: () => mockUpdates.reloadAsync(),
 }));
 let mockDb: LocalDb;
+const mockOpenLocalDb = jest.fn(async () => mockDb);
 jest.mock('@shared/backend/localDb.expo', () => ({
-  openLocalDb: async () => mockDb,
+  openLocalDb: () => mockOpenLocalDb(),
 }));
 
 beforeEach(async () => {
@@ -69,6 +70,27 @@ describe('useFirstLaunchUpdate', () => {
     jest.spyOn(console, 'warn').mockImplementationOnce(() => {});
     mockUpdates.checkForUpdateAsync.mockRejectedValue(new Error('offline'));
     const { result } = await launch();
+    expect(result.current).toBe(true);
+  });
+
+  it('carries on when the database will not open', async () => {
+    jest.spyOn(console, 'warn').mockImplementationOnce(() => {});
+    mockOpenLocalDb.mockRejectedValueOnce(new Error('no database'));
+    const { result } = await launch();
+    expect(result.current).toBe(true);
+  });
+
+  it('carries on when the restart is refused', async () => {
+    jest.spyOn(console, 'warn').mockImplementationOnce(() => {});
+    mockUpdates.reloadAsync.mockRejectedValue(new Error('cannot restart'));
+    const { result } = await launch();
+    expect(result.current).toBe(true);
+  });
+
+  it('carries on when the restart never happens', async () => {
+    const { result } = await launch();
+    expect(mockUpdates.reloadAsync).toHaveBeenCalled();
+    await act(async () => jest.advanceTimersByTime(FirstLaunch.WAIT_MS));
     expect(result.current).toBe(true);
   });
 

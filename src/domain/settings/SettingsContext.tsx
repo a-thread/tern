@@ -25,7 +25,7 @@ import { sanitizeCalorieZone } from './models/calorieZone';
 import { clampMovementGoal } from './models/movementGoal';
 import { Aim } from './models/aim';
 import { JourneyView } from './models/journeyView';
-import { loadOnboarding, Onboarding } from './models/onboarding';
+import { isInUse, loadOnboarding, Onboarding } from './models/onboarding';
 import { clampFiberMinimum } from './models/fiberMinimum';
 import { t } from '@shared/i18n/i18n';
 
@@ -75,13 +75,13 @@ export function SettingsProvider({
     repo
       .load()
       .then(async (saved) => {
-        // No saved settings doesn't mean new; when unsure, assume not new.
-        const inUse =
-          saved !== null ||
-          (await repo.hasLoggedAnything().catch((e) => {
+        // When unsure, assume not new.
+        const inUse = await isInUse(saved, () =>
+          repo.hasLoggedAnything().catch((e) => {
             console.warn('Could not check for logged data', e);
             return true;
-          }));
+          }),
+        );
         if (cancelled) return;
         // A switch counts only as a real true or false; anything else takes the default.
         const flag = (value: unknown, fallback: boolean) =>

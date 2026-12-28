@@ -106,7 +106,7 @@ import {
 import { createLocalFoodRepository } from './domain/food/food.repository.local';
 import { createLocalWeightRepository } from './domain/weight/weight.repository.local';
 import { createLocalSettingsRepository } from './domain/settings/settings.repository.local';
-import { loadOnboarding } from './domain/settings/models/onboarding';
+import { isInUse, loadOnboarding } from './domain/settings/models/onboarding';
 import { createLocalWaypointsRepository } from './domain/waypoints/waypoints.repository.local';
 import { createLocalRestDaysRepository } from './domain/activity/restDays.repository.local';
 import { createLocalSavedMealsRepository } from './domain/saved-meals/savedMeals.repository.local';
@@ -262,7 +262,7 @@ export function createBlankMemoryBackend(): Backend {
 export async function isSetupPending(db: LocalDb): Promise<boolean> {
   const repo = createLocalSettingsRepository(db);
   const saved = await repo.load();
-  const inUse = saved !== null || (await repo.hasLoggedAnything());
+  const inUse = await isInUse(saved, () => repo.hasLoggedAnything());
   return !loadOnboarding(saved?.onboarding, inUse).wizardDone;
 }
 

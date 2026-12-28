@@ -25,7 +25,7 @@ export function useFirstLaunchUpdate(): boolean {
       waiting = false;
       setReady(true);
     };
-    const timer = setTimeout(carryOn, FirstLaunch.WAIT_MS);
+    let timer = setTimeout(carryOn, FirstLaunch.WAIT_MS);
 
     const update = async () => {
       if (!(await isSetupPending(await openLocalDb()))) return carryOn();
@@ -34,8 +34,9 @@ export function useFirstLaunchUpdate(): boolean {
       await Updates.fetchUpdateAsync();
       // Never restart once the app is showing; a late download runs from the next launch.
       if (!waiting) return;
-      // So setup can't flash up while restarting.
+      // A fresh wait, so setup can't flash up mid-restart, nor the app hang if none comes.
       clearTimeout(timer);
+      timer = setTimeout(carryOn, FirstLaunch.WAIT_MS);
       await Updates.reloadAsync();
     };
     update().catch((e) => {
