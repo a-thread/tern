@@ -20,8 +20,8 @@ import { useDayNotes } from './domain/day-notes/DayNotesContext';
 /** Reloads what another phone changed, once sync has brought it onto this one. Renders nothing. */
 export function SyncRefresh() {
   const changed = useSync()?.changed;
+  const reloadSettings = useSettings().reload;
   const reloads: Record<string, () => unknown> = {
-    settings: useSettings().reload,
     food_entries: useFood().reload,
     skipped_meals: useFood().reload,
     weight_entries: useWeight().reload,
@@ -40,16 +40,19 @@ export function SyncRefresh() {
     day_notes: useDayNotes().reload,
   };
   // Read when a sync lands, so the effect doesn't rerun each time a reload changes.
-  const latest = useRef(reloads);
-  latest.current = reloads;
+  const latest = useRef({ reloads, reloadSettings });
+  latest.current = { reloads, reloadSettings };
 
   useEffect(() => {
     if (!changed) return;
     // Barcode foods are read when scanned, so there's nothing to reload for them.
     const run = new Set(
-      [...changed.tables].map((t) => latest.current[t]).filter(Boolean),
+      [...changed.tables].map((t) => latest.current.reloads[t]).filter(Boolean),
     );
-    run.forEach((reload) => reload());
+    const entries = Promise.allSettled([...run].map((reload) => reload()));
+    // Settings last: a tracker switched on before its entries are read would lose their award.
+    if (changed.tables.has('settings'))
+      entries.then(() => latest.current.reloadSettings());
   }, [changed]);
 
   return null;
