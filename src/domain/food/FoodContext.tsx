@@ -117,7 +117,11 @@ export function FoodProvider({
     [],
   );
 
-  const { ready, reload } = useLoader(
+  const {
+    ready,
+    loaded: dayLoaded,
+    reload,
+  } = useLoader(
     useCallback(async () => {
       const [entries, skipped] = await Promise.all([
         food.load(day),
@@ -308,8 +312,8 @@ export function FoodProvider({
 
   // Meal awards follow the loaded day's log (today or yesterday). Waiting for the load keeps
   // an empty, unloaded log from taking them back.
-  const loaded = ready && loadedDay === day && editable;
-  const award = { day };
+  const loaded = loadedDay === day && editable;
+  const award = { day, complete: dayLoaded };
   useAward(
     WaypointSource.Meals,
     allMealsLogged(foodLog, skippedMeals),

@@ -111,7 +111,7 @@ export function ActivityProvider({
   healthApp?: HealthAppRepository;
   children: React.ReactNode;
 }) {
-  const { settings, ready: settingsReady } = useSettings();
+  const { settings, loaded: settingsLoaded } = useSettings();
   const today = useDayKey();
   const movement = useMovement();
   const unwell = useUnwellDays();
@@ -123,7 +123,11 @@ export function ActivityProvider({
   const [restList, setRestList] = useState<string[]>([]);
   const [lastSynced, setLastSynced] = useState<Date | null>(null);
 
-  const { ready, reload: load } = useLoader(
+  const {
+    ready,
+    loaded,
+    reload: load,
+  } = useLoader(
     useCallback(async () => {
       const from = addDays(today, -(HISTORY_DAYS - 1));
       const nextStatus = await stepsRepo.status();
@@ -248,19 +252,26 @@ export function ActivityProvider({
     movementGoal > 0 && movement.todayGoalMinutes >= movementGoal;
   // Unreadable steps leave what was earned alone.
   const stepsReadable = status === HealthAccess.Connected && readSteps;
-  // Before settings load the goal is only the default, and an early award would make an
-  // empty phone look in use and skip the wizard.
-  const judging = ready && settingsReady;
+  // All of these shape a day, so none of its awards is taken back while one is unread. Settings
+  // gate paying too: a default goal's award would make an empty phone look in use.
+  const complete =
+    loaded && settingsLoaded && movement.loaded && unwell.loaded;
 
   // Judged against the goal as it ends up, so lowering it and raising it again doesn't keep it.
   useAward(
     WaypointSource.Steps,
     goalReachedToday || movedToGoalToday,
-    judging && movement.ready && (stepsReadable || movementGoal > 0),
+    settingsLoaded && (stepsReadable || movementGoal > 0),
+    { complete },
   );
 
   // Marking a rest day unwell neither takes its award back nor, with no rest, earns another.
-  useAward(WaypointSource.Rest, todayIsRest, judging && !unwell.todayIsUnwell);
+  useAward(
+    WaypointSource.Rest,
+    todayIsRest,
+    settingsLoaded && !unwell.todayIsUnwell,
+    { complete },
+  );
 
   // Paid on the day the streak reaches a milestone. If today falls short, the streak drops a
   // day and the bonus is revoked at the amount given (the next milestone's).
@@ -270,7 +281,8 @@ export function ActivityProvider({
   useAward(
     WaypointSource.Streak,
     reachedToday && bonus > 0,
-    judging && movement.ready && (stepsReadable || movementGoal > 0),
+    // Worked out from the history, so unread days could fake a milestone: paid only when complete.
+    complete && (stepsReadable || movementGoal > 0),
     { points: bonus > 0 ? bonus : streakBonus(streak + 1) },
   );
 

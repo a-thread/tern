@@ -54,6 +54,29 @@ describe('useLoader', () => {
     expect(result.current.ready).toBe(true);
     expect(applied).toEqual(['second']);
   });
+
+  it('counts as loaded only while the last read succeeded', async () => {
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    let fails = true;
+    const load = async () => {
+      if (fails) throw new Error('unreadable');
+      return 'read';
+    };
+    const { result } = renderHook(() =>
+      useLoader(load, () => {}, 'Could not load'),
+    );
+    await act(async () => {});
+    expect(result.current).toMatchObject({ ready: true, loaded: false });
+
+    fails = false;
+    await act(async () => void (await result.current.reload()));
+    expect(result.current.loaded).toBe(true);
+
+    fails = true;
+    await act(async () => void (await result.current.reload()));
+    expect(result.current).toMatchObject({ ready: true, loaded: false });
+    jest.restoreAllMocks();
+  });
 });
 
 const cache = new Map<Promise<string>, () => Promise<string>>();

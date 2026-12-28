@@ -53,7 +53,7 @@ export function MoodProvider({
   const today = useDayKey();
   const { day, editable } = useViewedDay();
 
-  const { entries, ready, reload, change } = useSyncedList(
+  const { entries, ready, loaded, reload, change } = useSyncedList(
     useCallback(
       () => repo.load(addDays(today, -(HISTORY_DAYS - 1)), today),
       [repo, today],
@@ -68,12 +68,12 @@ export function MoodProvider({
 
   // Today's and yesterday's check-ins each earn their own day's waypoint.
   const yesterday = addDays(today, -1);
-  useAward(WaypointSource.Mood, checkedIn, enabled && ready);
+  useAward(WaypointSource.Mood, checkedIn, enabled, { complete: loaded });
   useAward(
     WaypointSource.Mood,
     entryFor(entries, yesterday) !== undefined,
-    enabled && ready,
-    { day: yesterday },
+    enabled,
+    { day: yesterday, complete: loaded },
   );
 
   const checkIn = useCallback(

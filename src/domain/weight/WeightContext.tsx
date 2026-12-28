@@ -48,6 +48,7 @@ export function WeightProvider({
   const {
     entries: weightEntries,
     ready: entriesReady,
+    loaded: entriesLoaded,
     reload: reloadEntries,
     change,
   } = useSyncedList(
@@ -98,10 +99,13 @@ export function WeightProvider({
       ),
     [weightEntries],
   );
-  const tracking = settings.trackWeight && ready;
-  useAward(WaypointSource.Weight, weighedOn(today), tracking);
+  const tracking = settings.trackWeight;
+  useAward(WaypointSource.Weight, weighedOn(today), tracking, {
+    complete: entriesLoaded,
+  });
   useAward(WaypointSource.Weight, weighedOn(yesterday), tracking, {
     day: yesterday,
+    complete: entriesLoaded,
   });
 
   const addWeightEntry = useCallback(

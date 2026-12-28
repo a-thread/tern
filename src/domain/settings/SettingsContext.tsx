@@ -32,6 +32,8 @@ import { t } from '@shared/i18n/i18n';
 type SettingsContextValue = {
   settings: AppSettings;
   ready: boolean;
+  /** The saved settings are held, not just the defaults. */
+  loaded: boolean;
   updateSettings: (patch: Partial<AppSettings>) => void;
   /** Reads the saved settings again (another phone changed them). */
   reload: () => void;
@@ -228,9 +230,10 @@ export function SettingsProvider({
     [repo, toast],
   );
 
+  const loaded = loadedFrom.current === repo;
   const value = useMemo<SettingsContextValue>(
-    () => ({ settings, ready, updateSettings, reload }),
-    [settings, ready, updateSettings, reload],
+    () => ({ settings, ready, loaded, updateSettings, reload }),
+    [settings, ready, loaded, updateSettings, reload],
   );
 
   return (
