@@ -35,33 +35,31 @@ type TypedChoice = null | TypedUnit;
 const asTypedUnit = (unit: string | null): TypedUnit | null =>
   isWeightUnit(unit) || isVolumeUnit(unit) ? unit : null;
 
-const TYPED_LABEL: Record<TypedUnit, string> = {
-  [VolumeUnit.Ml]: t('food.measurePicker.amountInMillilitres'),
-  [VolumeUnit.FlOz]: t('food.measurePicker.amountInFluidOunces'),
-  [WeightUnit.Oz]: t('food.measurePicker.amountInOunces'),
-  [WeightUnit.Lb]: t('food.measurePicker.amountInPounds'),
-};
-
-const GRAMS_LABEL = t('food.measurePicker.amountInGrams');
-
-const GRAMS_NAME = t('food.measurePicker.grams');
-
-const UNIT_NAME: Record<TypedUnit, string> = {
-  [WeightUnit.Oz]: t('food.measurePicker.ounces'),
-  [WeightUnit.Lb]: t('food.measurePicker.pounds'),
-  [VolumeUnit.Ml]: t('food.measurePicker.millilitres'),
-  [VolumeUnit.FlOz]: t('food.measurePicker.fluidOunces'),
-};
-
-// The order weights and volumes are offered in: the user's own system first.
-const WEIGHT_ORDER: Record<Units, TypedChoice[]> = {
-  [Units.Imperial]: [WeightUnit.Oz, WeightUnit.Lb, null],
-  [Units.Metric]: [null, WeightUnit.Oz, WeightUnit.Lb],
-};
-const VOLUME_ORDER: Record<Units, TypedChoice[]> = {
-  [Units.Imperial]: [VolumeUnit.FlOz, VolumeUnit.Ml],
-  [Units.Metric]: [VolumeUnit.Ml, VolumeUnit.FlOz],
-};
+class MeasureUnits {
+  static readonly TYPED_LABEL: Record<TypedUnit, string> = {
+    [VolumeUnit.Ml]: t('food.measurePicker.amountInMillilitres'),
+    [VolumeUnit.FlOz]: t('food.measurePicker.amountInFluidOunces'),
+    [WeightUnit.Oz]: t('food.measurePicker.amountInOunces'),
+    [WeightUnit.Lb]: t('food.measurePicker.amountInPounds'),
+  };
+  static readonly GRAMS_LABEL = t('food.measurePicker.amountInGrams');
+  static readonly GRAMS_NAME = t('food.measurePicker.grams');
+  static readonly UNIT_NAME: Record<TypedUnit, string> = {
+    [WeightUnit.Oz]: t('food.measurePicker.ounces'),
+    [WeightUnit.Lb]: t('food.measurePicker.pounds'),
+    [VolumeUnit.Ml]: t('food.measurePicker.millilitres'),
+    [VolumeUnit.FlOz]: t('food.measurePicker.fluidOunces'),
+  };
+  // The order weights and volumes are offered in: the user's own system first.
+  static readonly WEIGHT_ORDER: Record<Units, TypedChoice[]> = {
+    [Units.Imperial]: [WeightUnit.Oz, WeightUnit.Lb, null],
+    [Units.Metric]: [null, WeightUnit.Oz, WeightUnit.Lb],
+  };
+  static readonly VOLUME_ORDER: Record<Units, TypedChoice[]> = {
+    [Units.Imperial]: [VolumeUnit.FlOz, VolumeUnit.Ml],
+    [Units.Metric]: [VolumeUnit.Ml, VolumeUnit.FlOz],
+  };
+}
 
 /** Switching unit keeps the weight. Quantity 0 means a typed amount isn't usable yet. */
 export function MeasurePicker({
@@ -89,7 +87,10 @@ export function MeasurePicker({
     ...measure.portions
       .filter((p) => !isTypedUnit(p.label))
       .map((p) => p.label),
-    ...[...WEIGHT_ORDER[units], ...VOLUME_ORDER[units]].filter(has),
+    ...[
+      ...MeasureUnits.WEIGHT_ORDER[units],
+      ...MeasureUnits.VOLUME_ORDER[units],
+    ].filter(has),
   ];
 
   const chooseUnit = (unit: string | null) => {
@@ -119,8 +120,8 @@ export function MeasurePicker({
             const on = measure.unit === unit;
             const typed = asTypedUnit(unit);
             let typedName = null;
-            if (unit === null) typedName = GRAMS_NAME;
-            else if (typed) typedName = UNIT_NAME[typed];
+            if (unit === null) typedName = MeasureUnits.GRAMS_NAME;
+            else if (typed) typedName = MeasureUnits.UNIT_NAME[typed];
             const portionName = sentence(portionText(unit ?? '', 1));
             return (
               <Pressable
@@ -187,7 +188,11 @@ export function MeasurePicker({
               maxLength={6}
               placeholder={String(GramSteps.STEP * 10)}
               placeholderTextColor={colors.ink3}
-              accessibilityLabel={typedIn ? TYPED_LABEL[typedIn] : GRAMS_LABEL}
+              accessibilityLabel={
+                typedIn
+                  ? MeasureUnits.TYPED_LABEL[typedIn]
+                  : MeasureUnits.GRAMS_LABEL
+              }
               style={s.input}
             />
             <Text style={s.rowTitle}>{typedUnit ?? 'g'}</Text>

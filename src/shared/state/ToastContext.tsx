@@ -23,9 +23,11 @@ type ToastContextValue = {
 // Without a provider (tests, isolated screens) showing a toast is a no-op.
 const ToastContext = createContext<ToastContextValue>({ show: () => {} });
 
-const VISIBLE_MS = 4000;
-/** A toast with a button stays a little longer, so there is time to reach it. */
-const VISIBLE_WITH_ACTION_MS = 6000;
+class ToastTiming {
+  static readonly VISIBLE_MS = 4000;
+  /** A toast with a button stays a little longer, so there is time to reach it. */
+  static readonly VISIBLE_WITH_ACTION_MS = 6000;
+}
 
 /** A small message at the bottom of the screen, e.g. when a background save fails. */
 export function ToastProvider({ children }: { children: React.ReactNode }) {
@@ -46,7 +48,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(
       () => setToast(null),
-      action ? VISIBLE_WITH_ACTION_MS : VISIBLE_MS,
+      action ? ToastTiming.VISIBLE_WITH_ACTION_MS : ToastTiming.VISIBLE_MS,
     );
   }, []);
 

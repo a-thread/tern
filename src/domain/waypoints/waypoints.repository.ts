@@ -30,28 +30,32 @@ function syntheticHistory(total: number, today: string): LedgerEvent[] {
   }));
 }
 
-/**
- * Local-mode ledger. `today` and `yesterday` are awards the seed data has already earned,
- * so opening the app doesn't pay (and celebrate) them again.
- */
-const SEEDED_TODAY = [
-  WaypointSource.Meals,
-  WaypointSource.Breakfast,
-  WaypointSource.Lunch,
-  WaypointSource.Dinner,
-  WaypointSource.Weight,
-];
-const SEEDED_YESTERDAY = [WaypointSource.Weight];
+class SeededWaypoints {
+  /**
+   * Local-mode ledger. `today` and `yesterday` are awards the seed data has already earned,
+   * so opening the app doesn't pay (and celebrate) them again.
+   */
+  static readonly SEEDED_TODAY = [
+    WaypointSource.Meals,
+    WaypointSource.Breakfast,
+    WaypointSource.Lunch,
+    WaypointSource.Dinner,
+    WaypointSource.Weight,
+  ];
+  static readonly SEEDED_YESTERDAY = [WaypointSource.Weight];
+}
 
 const pointsOf = (sources: WaypointSource[]) =>
   sources.reduce((sum, s) => sum + pointsFor(s), 0);
 
 export function createMemoryWaypointsRepository(
   history: number = INITIAL_WAYPOINTS -
-    pointsOf(SEEDED_TODAY) -
-    pointsOf(SEEDED_YESTERDAY),
-  today: WaypointSource[] = SEEDED_TODAY,
-  yesterday: WaypointSource[] = today === SEEDED_TODAY ? SEEDED_YESTERDAY : [],
+    pointsOf(SeededWaypoints.SEEDED_TODAY) -
+    pointsOf(SeededWaypoints.SEEDED_YESTERDAY),
+  today: WaypointSource[] = SeededWaypoints.SEEDED_TODAY,
+  yesterday: WaypointSource[] = today === SeededWaypoints.SEEDED_TODAY
+    ? SeededWaypoints.SEEDED_YESTERDAY
+    : [],
 ): WaypointsRepository {
   let events: LedgerEvent[] = [];
   let seeded = false;

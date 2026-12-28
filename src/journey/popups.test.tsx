@@ -11,7 +11,7 @@ import {
 } from '../domain/settings/SettingsContext';
 import { TrailColor } from '../domain/settings/models/trailColor';
 import {
-  NO_SUBSCRIPTION,
+  Subscriptions,
   type SubscriptionStatus,
 } from '../domain/subscription/models/subscription';
 import { createMemorySubscriptionRepository } from '../domain/subscription/subscription.repository';
@@ -66,7 +66,7 @@ function TrailProbe() {
 /** `ternary`: the ternary repository, when the person is in one; none by default. */
 function open(
   screen: React.ReactElement,
-  status: SubscriptionStatus = NO_SUBSCRIPTION,
+  status: SubscriptionStatus = Subscriptions.NO_SUBSCRIPTION,
   ternary?: TernaryRepository,
 ) {
   const backend = createMemoryBackend();
@@ -134,7 +134,7 @@ describe('milestone card', () => {
     const repo = createMemoryTernaryRepository(sampleTernary('2026-11-15'));
     const ui = open(
       <MilestoneScreen {...milestoneProps} />,
-      NO_SUBSCRIPTION,
+      Subscriptions.NO_SUBSCRIPTION,
       repo,
     );
     fireEvent.press(
@@ -176,7 +176,7 @@ describe('destination card', () => {
     const repo = createMemoryTernaryRepository(sampleTernary('2026-11-15'));
     const ui = open(
       <DestinationScreen {...destinationProps} />,
-      NO_SUBSCRIPTION,
+      Subscriptions.NO_SUBSCRIPTION,
       repo,
     );
     fireEvent.press(

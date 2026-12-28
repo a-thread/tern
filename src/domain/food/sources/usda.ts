@@ -11,11 +11,37 @@ import {
   type UsdaAccess,
 } from './usdaRequest';
 
-/**
- * USDA FoodData Central: everyday foods with household portions. Branded foods come from Open
- * Food Facts instead. Off without Supabase or EXPO_PUBLIC_USDA_API_KEY.
- */
-const MAX_PORTIONS = 8;
+class UsdaFields {
+  /**
+   * USDA FoodData Central: everyday foods with household portions. Branded foods come from Open
+   * Food Facts instead. Off without Supabase or EXPO_PUBLIC_USDA_API_KEY.
+   */
+  static readonly MAX_PORTIONS = 8;
+  // USDA identifies nutrients by id and by the older "nutrient number".
+  // Foundation foods often report energy as an Atwater estimate instead of 1008.
+  static readonly KCAL = {
+    ids: [1008, 2047, 2048],
+    numbers: ['208', '957', '958'],
+  };
+  static readonly PROTEIN = { ids: [1003], numbers: ['203'] };
+  static readonly FAT = { ids: [1004], numbers: ['204'] };
+  static readonly CARBS = { ids: [1005], numbers: ['205'] };
+  // Newer Foundation foods report fiber only by the AOAC 2011.25 method (2033).
+  static readonly FIBER = { ids: [1079, 2033], numbers: ['291', '293'] };
+  // A size on its own says nothing: "1 large" is a large egg, not a large anything.
+  static readonly SIZE_WORD =
+    /^(small|medium|large|extra large|extra-large|jumbo|x-large)$/i;
+  static readonly JUNK_LABEL = /^(undetermined|not specified|n\/?a|regular)$/i;
+  // "Quantity not specified", NLEA and RACC all mean a usual serving.
+  static readonly SERVING_LABEL =
+    /^(serving\b.*|nlea serving|racc|quantity not specified|\d+\s+quantity not specified)$/i;
+  // Unit names that aren't a unit to show: USDA's placeholder, and RACC (read as a serving).
+  static readonly NOT_A_UNIT = /^(undetermined|racc)$/i;
+  // Not amounts anyone measures: guideline figures, cooked yields, cubic inches, "over ice", and
+  // ounces (every food already has weight).
+  static readonly NOT_A_PORTION =
+    /^guideline amount|\byields?\b|\bcubic inch|\bwith ice\b|^(oz|ounces?)\b/i;
+}
 
 export const isUsdaEnabled = () => {
   const { proxy, key } = usdaAccess();
@@ -53,14 +79,6 @@ export type UsdaFood = {
   foodPortions?: UsdaMeasure[];
 };
 
-// USDA identifies nutrients by id and by the older "nutrient number".
-// Foundation foods often report energy as an Atwater estimate instead of 1008.
-const KCAL = { ids: [1008, 2047, 2048], numbers: ['208', '957', '958'] };
-const PROTEIN = { ids: [1003], numbers: ['203'] };
-const FAT = { ids: [1004], numbers: ['204'] };
-const CARBS = { ids: [1005], numbers: ['205'] };
-// Newer Foundation foods report fiber only by the AOAC 2011.25 method (2033).
-const FIBER = { ids: [1079, 2033], numbers: ['291', '293'] };
 const KJ = { ids: [1062], numbers: ['268'] };
 
 function nutrient(
@@ -81,24 +99,6 @@ function nutrient(
   }
   return undefined;
 }
-
-// A size on its own says nothing: "1 large" is a large egg, not a large anything.
-const SIZE_WORD =
-  /^(small|medium|large|extra large|extra-large|jumbo|x-large)$/i;
-
-const JUNK_LABEL = /^(undetermined|not specified|n\/?a|regular)$/i;
-
-// "Quantity not specified", NLEA and RACC all mean a usual serving.
-const SERVING_LABEL =
-  /^(serving\b.*|nlea serving|racc|quantity not specified|\d+\s+quantity not specified)$/i;
-
-// Unit names that aren't a unit to show: USDA's placeholder, and RACC (read as a serving).
-const NOT_A_UNIT = /^(undetermined|racc)$/i;
-
-// Not amounts anyone measures: guideline figures, cooked yields, cubic inches, "over ice", and
-// ounces (every food already has weight).
-const NOT_A_PORTION =
-  /^guideline amount|\byields?\b|\bcubic inch|\bwith ice\b|^(oz|ounces?)\b/i;
 
 /** Drops "NS"/"NFS" notes and shortens spoons ("tablespoon" → "tbsp"). */
 const withoutNotes = (label: string) =>
@@ -139,18 +139,18 @@ export function measureToPortion(
   if (grams === undefined || grams <= 0 || grams > 5000) return null;
   const unit = (m.measureUnit?.name ?? m.measureUnitName ?? '').trim();
   const modifier = (m.modifier ?? '').trim();
-  const realUnit = unit && !NOT_A_UNIT.test(unit) ? unit : '';
+  const realUnit = unit && !UsdaFields.NOT_A_UNIT.test(unit) ? unit : '';
 
   const words = [
     m.portionDescription,
     /^\d+$/.test(modifier) ? undefined : modifier, // a bare number is a code, not a name
   ]
     .map((c) => (c ?? '').trim())
-    .find((c) => c && !JUNK_LABEL.test(c));
+    .find((c) => c && !UsdaFields.JUNK_LABEL.test(c));
 
   // Foundation details split it: unit in `measureUnit`, cut in the words ("cup" + "chopped").
   let text = (m.disseminationText ?? '').trim();
-  if (!text || JUNK_LABEL.test(text)) {
+  if (!text || UsdaFields.JUNK_LABEL.test(text)) {
     if (/^racc$/i.test(unit)) text = 'serving';
     else if (
       realUnit &&
@@ -166,12 +166,14 @@ export function measureToPortion(
   const lead = splitLeadingAmount(text);
   const amount = lead ? lead.amount : (toFiniteNumber(m.amount) ?? 1);
   const named = withoutNotes(lead ? lead.rest : text);
-  if (!named || NOT_A_PORTION.test(named)) return null;
+  if (!named || UsdaFields.NOT_A_PORTION.test(named)) return null;
   const per = amount > 0 ? grams / amount : grams;
-  if (SERVING_LABEL.test(named))
+  if (UsdaFields.SERVING_LABEL.test(named))
     return { label: 'serving', grams: round1(per) };
   const label =
-    noun && SIZE_WORD.test(named) ? `${named.toLowerCase()} ${noun}` : named;
+    noun && UsdaFields.SIZE_WORD.test(named)
+      ? `${named.toLowerCase()} ${noun}`
+      : named;
   return { label, grams: round1(per) };
 }
 
@@ -192,7 +194,7 @@ export function usdaPortions(f: UsdaFood): Portion[] {
       continue;
     }
     const key = `${p.label.toLowerCase()}|${p.grams}`;
-    if (!seen.has(key) && portions.length < MAX_PORTIONS) {
+    if (!seen.has(key) && portions.length < UsdaFields.MAX_PORTIONS) {
       seen.add(key);
       portions.push(p);
     }
@@ -211,7 +213,8 @@ export function usdaFoodToResult(f: UsdaFood): SearchResult | null {
   const list = f.foodNutrients ?? [];
   const kj = nutrient(list, KJ);
   const kcal =
-    nutrient(list, KCAL) ?? (kj !== undefined ? kj / 4.184 : undefined);
+    nutrient(list, UsdaFields.KCAL) ??
+    (kj !== undefined ? kj / 4.184 : undefined);
   if (kcal === undefined || kcal < 0 || kcal > 950) return null;
 
   const portions = usdaPortions(f);
@@ -222,10 +225,10 @@ export function usdaFoodToResult(f: UsdaFood): SearchResult | null {
     servingLabel: '100 g',
     calories: Math.round(kcal),
     // USDA works carbs out "by difference", which can dip just below zero (-0.3 g for lamb).
-    protein: round1(Math.max(nutrient(list, PROTEIN) ?? 0, 0)),
-    carbs: round1(Math.max(nutrient(list, CARBS) ?? 0, 0)),
-    fat: round1(Math.max(nutrient(list, FAT) ?? 0, 0)),
-    ...fiberField(nutrient(list, FIBER)),
+    protein: round1(Math.max(nutrient(list, UsdaFields.PROTEIN) ?? 0, 0)),
+    carbs: round1(Math.max(nutrient(list, UsdaFields.CARBS) ?? 0, 0)),
+    fat: round1(Math.max(nutrient(list, UsdaFields.FAT) ?? 0, 0)),
+    ...fiberField(nutrient(list, UsdaFields.FIBER)),
     tier: null,
     portions: portions.length ? portions : undefined,
     source: FoodSource.Usda,

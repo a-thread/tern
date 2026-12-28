@@ -55,24 +55,32 @@ import { TernaryCard } from './components/TernaryCard/TernaryCard';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-const MILESTONE_COLORS = ['glacierFill', 'violetFill', 'auroraFill'] as const;
-
-/** The badge colors for each way of earning, matching the feature it comes from. */
-const RULE_STYLE: Record<WaypointSource, { bg: ColorToken; fg: ColorToken }> = {
-  [WaypointSource.Steps]: { bg: 'glacierTint', fg: 'glacierDeep' },
-  [WaypointSource.Meals]: { bg: 'kelpTint', fg: 'kelp' },
-  [WaypointSource.Breakfast]: { bg: 'kelpTint', fg: 'kelp' },
-  [WaypointSource.Lunch]: { bg: 'kelpTint', fg: 'kelp' },
-  [WaypointSource.Dinner]: { bg: 'kelpTint', fg: 'kelp' },
-  [WaypointSource.Water]: { bg: 'waterTint', fg: 'water' },
-  [WaypointSource.Weight]: { bg: 'waterTint', fg: 'water' },
-  [WaypointSource.Mood]: { bg: 'violetTint', fg: 'violet' },
-  [WaypointSource.Medication]: { bg: 'coralTint', fg: 'coral' },
-  [WaypointSource.Rest]: { bg: 'driftwoodTint', fg: 'driftwood' },
-  [WaypointSource.Streak]: { bg: 'sunTint', fg: 'sunDeep' },
-  [WaypointSource.Movement]: { bg: 'glacierTint', fg: 'glacierDeep' },
-  [WaypointSource.Arrival]: { bg: 'auroraTint', fg: 'aurora' },
-};
+class JourneyStyles {
+  static readonly MILESTONE_COLORS = [
+    'glacierFill',
+    'violetFill',
+    'auroraFill',
+  ] as const;
+  /** The badge colors for each way of earning, matching the feature it comes from. */
+  static readonly RULE_STYLE: Record<
+    WaypointSource,
+    { bg: ColorToken; fg: ColorToken }
+  > = {
+    [WaypointSource.Steps]: { bg: 'glacierTint', fg: 'glacierDeep' },
+    [WaypointSource.Meals]: { bg: 'kelpTint', fg: 'kelp' },
+    [WaypointSource.Breakfast]: { bg: 'kelpTint', fg: 'kelp' },
+    [WaypointSource.Lunch]: { bg: 'kelpTint', fg: 'kelp' },
+    [WaypointSource.Dinner]: { bg: 'kelpTint', fg: 'kelp' },
+    [WaypointSource.Water]: { bg: 'waterTint', fg: 'water' },
+    [WaypointSource.Weight]: { bg: 'waterTint', fg: 'water' },
+    [WaypointSource.Mood]: { bg: 'violetTint', fg: 'violet' },
+    [WaypointSource.Medication]: { bg: 'coralTint', fg: 'coral' },
+    [WaypointSource.Rest]: { bg: 'driftwoodTint', fg: 'driftwood' },
+    [WaypointSource.Streak]: { bg: 'sunTint', fg: 'sunDeep' },
+    [WaypointSource.Movement]: { bg: 'glacierTint', fg: 'glacierDeep' },
+    [WaypointSource.Arrival]: { bg: 'auroraTint', fg: 'aurora' },
+  };
+}
 
 export default function JourneyScreen() {
   const { colors } = useTheme();
@@ -263,9 +271,9 @@ export default function JourneyScreen() {
                         {
                           backgroundColor:
                             colors[
-                              MILESTONE_COLORS[
+                              JourneyStyles.MILESTONE_COLORS[
                                 (reached.length - 1 - i) %
-                                  MILESTONE_COLORS.length
+                                  JourneyStyles.MILESTONE_COLORS.length
                               ]
                             ],
                         },
@@ -300,11 +308,11 @@ export default function JourneyScreen() {
                 key={rule.id}
                 title={rule.label}
                 icon={
-                  <IconBadge bg={colors[RULE_STYLE[rule.id].bg]}>
+                  <IconBadge bg={colors[JourneyStyles.RULE_STYLE[rule.id].bg]}>
                     <Text
                       style={[
                         s.rulePoints,
-                        { color: colors[RULE_STYLE[rule.id].fg] },
+                        { color: colors[JourneyStyles.RULE_STYLE[rule.id].fg] },
                       ]}
                     >
                       {rule.points}

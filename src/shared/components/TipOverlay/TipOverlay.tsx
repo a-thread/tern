@@ -15,13 +15,15 @@ import { useReduceMotion } from '../../hooks/useReduceMotion';
 import type { Rect } from '../../utils/measureInWindow';
 import { t } from '../../i18n/i18n';
 
-/** Room the card needs below its anchor before it flips above it instead. */
-const CARD_ROOM = 170;
-const GAP = 18;
-/** Room around the thing pointed at, inside the outline. */
-const HOLE_PAD = 6;
-/** Dark enough that text peeking past the card reads as background. */
-const SCRIM = 'rgba(38,38,43,0.68)';
+class TipLayout {
+  /** Room the card needs below its anchor before it flips above it instead. */
+  static readonly CARD_ROOM = 170;
+  static readonly GAP = 18;
+  /** Room around the thing pointed at, inside the outline. */
+  static readonly HOLE_PAD = 6;
+  /** Dark enough that text peeking past the card reads as background. */
+  static readonly SCRIM = 'rgba(38,38,43,0.68)';
+}
 
 /** Holds screen-reader focus until dismissed. `rect` is null when there's nothing to point at. */
 export function TipOverlay({
@@ -73,18 +75,18 @@ export function TipOverlay({
   }, [lead, still, fade]);
 
   const hole = rect && {
-    top: rect.y - HOLE_PAD,
-    bottom: rect.y + rect.height + HOLE_PAD,
-    left: rect.x - HOLE_PAD,
-    right: rect.x + rect.width + HOLE_PAD,
+    top: rect.y - TipLayout.HOLE_PAD,
+    bottom: rect.y + rect.height + TipLayout.HOLE_PAD,
+    left: rect.x - TipLayout.HOLE_PAD,
+    right: rect.x + rect.width + TipLayout.HOLE_PAD,
   };
   // Below what it points at when there's room, else above; with nothing to point at, a
   // little above the middle.
   function placeCard() {
     if (!rect) return { top: '38%' as const };
-    if (height === 0 || rect.y + rect.height + CARD_ROOM < height)
-      return { top: rect.y + rect.height + GAP };
-    return { bottom: height - rect.y + GAP };
+    if (height === 0 || rect.y + rect.height + TipLayout.CARD_ROOM < height)
+      return { top: rect.y + rect.height + TipLayout.GAP };
+    return { bottom: height - rect.y + TipLayout.GAP };
   }
   const cardPlace = placeCard();
 
@@ -113,7 +115,7 @@ export function TipOverlay({
         >
           <Path
             d={scrimWithHole(size.width, size.height, hole, radius.md)}
-            fill={SCRIM}
+            fill={TipLayout.SCRIM}
             fillRule='evenodd'
           />
         </Svg>

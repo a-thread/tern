@@ -1,10 +1,5 @@
 import { Frequency } from '@shared/models/frequency';
-import {
-  DINNER_MESSAGES,
-  EAT_EVENING_MESSAGES,
-  EAT_MIDDAY_MESSAGES,
-  LUNCH_MESSAGES,
-} from './mealMessages';
+import { MealMessages } from './mealMessages';
 import { t } from '@shared/i18n/i18n';
 import {
   type ReminderConfig,
@@ -74,17 +69,17 @@ export function planReminders(
       {
         id: Reminders.MIDDAY_MEALS_ID,
         key: ReminderKey.Meals,
-        title: LUNCH_MESSAGES[0].title,
-        body: LUNCH_MESSAGES[0].body,
-        variants: LUNCH_MESSAGES,
+        title: MealMessages.LUNCH_MESSAGES[0].title,
+        body: MealMessages.LUNCH_MESSAGES[0].body,
+        variants: MealMessages.LUNCH_MESSAGES,
         ...at(c.mealLog.midday),
       },
       {
         id: Reminders.EVENING_MEALS_ID,
         key: ReminderKey.Meals,
-        title: DINNER_MESSAGES[0].title,
-        body: DINNER_MESSAGES[0].body,
-        variants: DINNER_MESSAGES,
+        title: MealMessages.DINNER_MESSAGES[0].title,
+        body: MealMessages.DINNER_MESSAGES[0].body,
+        variants: MealMessages.DINNER_MESSAGES,
         ...at(c.mealLog.evening),
       },
     );
@@ -94,17 +89,17 @@ export function planReminders(
       {
         id: Reminders.MIDDAY_EAT_ID,
         key: ReminderKey.Eat,
-        title: EAT_MIDDAY_MESSAGES[0].title,
-        body: EAT_MIDDAY_MESSAGES[0].body,
-        variants: EAT_MIDDAY_MESSAGES,
+        title: MealMessages.EAT_MIDDAY_MESSAGES[0].title,
+        body: MealMessages.EAT_MIDDAY_MESSAGES[0].body,
+        variants: MealMessages.EAT_MIDDAY_MESSAGES,
         ...at(c.eat.midday),
       },
       {
         id: Reminders.EVENING_EAT_ID,
         key: ReminderKey.Eat,
-        title: EAT_EVENING_MESSAGES[0].title,
-        body: EAT_EVENING_MESSAGES[0].body,
-        variants: EAT_EVENING_MESSAGES,
+        title: MealMessages.EAT_EVENING_MESSAGES[0].title,
+        body: MealMessages.EAT_EVENING_MESSAGES[0].body,
+        variants: MealMessages.EAT_EVENING_MESSAGES,
         ...at(c.eat.evening),
       },
     );

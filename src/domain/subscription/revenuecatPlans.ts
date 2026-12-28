@@ -8,13 +8,14 @@ import {
 import type { PurchasesApi, StorePackage } from './purchasesApi';
 import { loadTrials } from './revenuecatTrials';
 
-const PLANS: Record<string, Plan> = {
-  MONTHLY: Plan.Monthly,
-  ANNUAL: Plan.Annual,
-};
-
-// Tern Plus is a subscription only. A lifetime package left in the offering is never shown.
-const NOT_OFFERED = new Set(['LIFETIME']);
+class RevenueCatPlans {
+  static readonly PLANS: Record<string, Plan> = {
+    MONTHLY: Plan.Monthly,
+    ANNUAL: Plan.Annual,
+  };
+  // Tern Plus is a subscription only. A lifetime package left in the offering is never shown.
+  static readonly NOT_OFFERED = new Set(['LIFETIME']);
+}
 
 /** Supporter is a custom yearly package; founding pricing is Plus-only. */
 const optionFrom = (
@@ -23,7 +24,9 @@ const optionFrom = (
   trial: Trial | undefined,
 ): PlanOption => {
   const supporter = pkg.identifier === SubscriptionConfig.SUPPORTER_PACKAGE;
-  const plan = supporter ? Plan.Annual : (PLANS[pkg.packageType] ?? Plan.Other);
+  const plan = supporter
+    ? Plan.Annual
+    : (RevenueCatPlans.PLANS[pkg.packageType] ?? Plan.Other);
   return {
     id: pkg.identifier,
     plan,
@@ -41,7 +44,7 @@ async function offering(api: PurchasesApi) {
   const current = (await api.getOfferings()).current;
   return {
     packages: (current?.availablePackages ?? []).filter(
-      (p) => !NOT_OFFERED.has(p.packageType),
+      (p) => !RevenueCatPlans.NOT_OFFERED.has(p.packageType),
     ),
     founding:
       current?.metadata?.[SubscriptionConfig.FOUNDING_METADATA] === true,

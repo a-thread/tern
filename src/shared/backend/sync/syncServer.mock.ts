@@ -1,7 +1,7 @@
 import type { LocalDb } from '../localDb';
 import { fromColumns, toColumn } from '../dataTables';
 import type { SyncServer } from './syncServer';
-import { SYNC_TABLES, syncTable, type SyncTable } from './syncTables';
+import { SyncSchema, syncTable, type SyncTable } from './syncTables';
 
 const where = (s: SyncTable) =>
   (s.fixed ? Object.keys(s.fixed) : s.key).map((k) => `${k} = ?`).join(' AND ');
@@ -41,7 +41,7 @@ export function createLocalDbSyncServer(db: LocalDb): SyncServer {
     async pull() {
       const at = new Date().toISOString();
       const tables: Record<string, Record<string, unknown>[]> = {};
-      for (const s of SYNC_TABLES) {
+      for (const s of SyncSchema.SYNC_TABLES) {
         tables[s.table] = (
           await db.all<Record<string, unknown>>(`SELECT * FROM ${s.table}`)
         ).map((row) => ({ ...fromColumns(s, row), synced_at: at }));

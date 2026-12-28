@@ -1,10 +1,5 @@
 import { planStreakAlerts, StreakAlerts } from './streakAlerts';
-import {
-  DINNER_MESSAGES,
-  LUNCH_MESSAGES,
-  dayNumber,
-  variantFor,
-} from './mealMessages';
+import { MealMessages, dayNumber, variantFor } from './mealMessages';
 
 const at = (h: number) => new Date(2026, 9, 5, h, 0);
 const base = { on: true, streak: 9, freezes: 0, todayOpen: true, now: at(15) };
@@ -99,7 +94,10 @@ describe('planStreakAlerts', () => {
 
 describe('meal messages', () => {
   it('has varied lunch and dinner wording, none of it about calories or what was missed', () => {
-    for (const pool of [LUNCH_MESSAGES, DINNER_MESSAGES]) {
+    for (const pool of [
+      MealMessages.LUNCH_MESSAGES,
+      MealMessages.DINNER_MESSAGES,
+    ]) {
       expect(new Set(pool.map((m) => m.body)).size).toBe(pool.length);
       const text = pool
         .map((m) => `${m.title} ${m.body}`)
@@ -113,8 +111,8 @@ describe('meal messages', () => {
     for (let i = 0; i < 30; i++) {
       const a = new Date(2026, 9, 5 + i);
       const b = new Date(2026, 9, 6 + i);
-      expect(variantFor(LUNCH_MESSAGES, dayNumber(a))).not.toBe(
-        variantFor(LUNCH_MESSAGES, dayNumber(b)),
+      expect(variantFor(MealMessages.LUNCH_MESSAGES, dayNumber(a))).not.toBe(
+        variantFor(MealMessages.LUNCH_MESSAGES, dayNumber(b)),
       );
     }
   });

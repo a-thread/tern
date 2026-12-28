@@ -17,7 +17,7 @@ import { RouteStrip } from './components/RouteStrip/RouteStrip';
 import { SendPostcard } from '../components/SendPostcard/SendPostcard';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
 import {
-  CARD_WIDTH,
+  PopupCardSize,
   PopupCard,
   popup,
 } from '@shared/components/PopupCard/PopupCard';
@@ -28,9 +28,14 @@ import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Milestone'>;
 
-const MARK = 64;
-/** The mark's centre on the card (its top padding plus half the mark), where the feathers burst. */
-const MARK_CENTRE = { x: CARD_WIDTH / 2, y: 22 + MARK / 2 };
+class MilestoneMark {
+  static readonly MARK = 64;
+  /** The mark's centre on the card (its top padding plus half the mark), where the feathers burst. */
+  static readonly MARK_CENTRE = {
+    x: PopupCardSize.CARD_WIDTH / 2,
+    y: 22 + MilestoneMark.MARK / 2,
+  };
+}
 
 /** The moment, in ms: feathers and mark, then the flight, then the words once the bird lands. */
 class Timing {
@@ -79,8 +84,8 @@ export default function MilestoneScreen({ route }: Props) {
         burst ? (
           <WaypointBurst
             id={stop.waypoints}
-            origin={MARK_CENTRE}
-            target={MARK_CENTRE}
+            origin={MilestoneMark.MARK_CENTRE}
+            target={MilestoneMark.MARK_CENTRE}
             onArrive={() => {}}
             onDone={() => setBurst(false)}
           />
@@ -88,7 +93,7 @@ export default function MilestoneScreen({ route }: Props) {
       }
     >
       <Animated.View style={{ transform: [{ scale: markScale }] }}>
-        <TernMark size={MARK} color={colors.sunLight} />
+        <TernMark size={MilestoneMark.MARK} color={colors.sunLight} />
       </Animated.View>
 
       <FadeIn

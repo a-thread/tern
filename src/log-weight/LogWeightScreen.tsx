@@ -27,12 +27,14 @@ import { formatDecimal } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'LogWeight'>;
 
-const PX_PER_UNIT = 110; // drag distance for a 1 lb (or 1 kg) change
-// The range the database accepts, in pounds.
-const MIN_LB = 40;
-const MAX_LB = 1100;
-// Where the ruler sits before a first weigh-in; never saved unless the user moves it.
-const STARTING_LB = 170;
+class WeightRuler {
+  static readonly PX_PER_UNIT = 110; // drag distance for a 1 lb (or 1 kg) change
+  // The range the database accepts, in pounds.
+  static readonly MIN_LB = 40;
+  static readonly MAX_LB = 1100;
+  // Where the ruler sits before a first weigh-in; never saved unless the user moves it.
+  static readonly STARTING_LB = 170;
+}
 
 export default function LogWeightScreen({ navigation }: Props) {
   const { colors } = useTheme();
@@ -56,10 +58,10 @@ export default function LogWeightScreen({ navigation }: Props) {
   const latest =
     knownLb === undefined ? null : Math.round(toDisplay(knownLb) * 10) / 10;
   // Where the ruler and steppers start from while the field is still empty.
-  const rulerStart = Math.round(toDisplay(STARTING_LB) * 10) / 10;
+  const rulerStart = Math.round(toDisplay(WeightRuler.STARTING_LB) * 10) / 10;
 
-  const min = Math.ceil(toDisplay(MIN_LB) * 10) / 10;
-  const max = Math.floor(toDisplay(MAX_LB) * 10) / 10;
+  const min = Math.ceil(toDisplay(WeightRuler.MIN_LB) * 10) / 10;
+  const max = Math.floor(toDisplay(WeightRuler.MAX_LB) * 10) / 10;
   const clamp = (v: number) => Math.min(Math.max(v, min), max);
 
   const [weight, setWeightState] = useState<number | null>(latest);
@@ -80,7 +82,7 @@ export default function LogWeightScreen({ navigation }: Props) {
         dragStart.current = weightRef.current ?? rulerStart;
       },
       onPanResponderMove: (_evt, gesture) => {
-        setWeight(dragStart.current - gesture.dx / PX_PER_UNIT);
+        setWeight(dragStart.current - gesture.dx / WeightRuler.PX_PER_UNIT);
       },
     }),
   ).current;

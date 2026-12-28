@@ -6,10 +6,12 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { MovementLimits } from '@/domain/movement/models/movementEntry';
 import { t } from '@shared/i18n/i18n';
 
-/** Drag distance for one minute. */
-const PX_PER_MINUTE = 10;
-/** Ticks shown either side of the needle. */
-const SPAN = 30;
+class MinuteScale {
+  /** Drag distance for one minute. */
+  static readonly PX_PER_MINUTE = 10;
+  /** Ticks shown either side of the needle. */
+  static readonly SPAN = 30;
+}
 
 export function MinutesRuler({
   value,
@@ -33,7 +35,9 @@ export function MinutesRuler({
         start.current = current.current;
       },
       onPanResponderMove: (_e, g) => {
-        const next = Math.round(start.current - g.dx / PX_PER_MINUTE);
+        const next = Math.round(
+          start.current - g.dx / MinuteScale.PX_PER_MINUTE,
+        );
         const clamped = Math.min(
           Math.max(next, MovementLimits.MIN_MINUTES),
           MovementLimits.MAX_MINUTES,
@@ -44,7 +48,11 @@ export function MinutesRuler({
   ).current;
 
   const ticks = useMemo(
-    () => Array.from({ length: SPAN * 2 + 1 }, (_, i) => value - SPAN + i),
+    () =>
+      Array.from(
+        { length: MinuteScale.SPAN * 2 + 1 },
+        (_, i) => value - MinuteScale.SPAN + i,
+      ),
     [value],
   );
 
@@ -106,9 +114,9 @@ const useStyles = themedStyles(({ colors }) =>
       flexDirection: 'row',
       alignSelf: 'center',
       height: 84,
-      width: PX_PER_MINUTE * (SPAN * 2 + 1),
+      width: MinuteScale.PX_PER_MINUTE * (MinuteScale.SPAN * 2 + 1),
     },
-    tickCol: { width: PX_PER_MINUTE, alignItems: 'center' },
+    tickCol: { width: MinuteScale.PX_PER_MINUTE, alignItems: 'center' },
     tick: { width: 1.5, height: 14, backgroundColor: colors.ink3 },
     tickMid: { height: 22 },
     tickMajor: { height: 32, width: 2, backgroundColor: colors.ink },

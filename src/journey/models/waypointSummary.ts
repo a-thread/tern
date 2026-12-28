@@ -16,26 +16,27 @@ import { mealWord } from '../../domain/food/models/meals';
 /** One line of "today" on the waypoints card: what was earned, and for how much. */
 export type EarnedLine = { label: string; points: number };
 
-const LABELS: Partial<Record<WaypointSource, string>> = {
-  // Steps or movement minutes: either makes a goal day.
-  [WaypointSource.Steps]: t('journey.waypointSummary.goalDay'),
-  [WaypointSource.Meals]: t('journey.waypointSummary.allMealsLogged'),
-  [WaypointSource.Water]: t('journey.waypointSummary.waterGoal'),
-  [WaypointSource.Movement]: t('journey.waypointSummary.movement'),
-  [WaypointSource.Mood]: t('journey.waypointSummary.checkInLine'),
-  [WaypointSource.Medication]: t('journey.waypointSummary.medication'),
-  [WaypointSource.Weight]: t('journey.waypointSummary.weighIn'),
-  [WaypointSource.Rest]: t('journey.waypointSummary.restDay'),
-  [WaypointSource.Streak]: t('journey.waypointSummary.streakBonus'),
-  [WaypointSource.Arrival]: t('journey.waypointSummary.arrivedTogether'),
-};
-
-// `name` is the stored meal (`Tracking.skippedMeals` holds those); `mealWord` says it.
-const MEALS: { source: WaypointSource; name: Meal }[] = [
-  { source: WaypointSource.Breakfast, name: Meal.Breakfast },
-  { source: WaypointSource.Lunch, name: Meal.Lunch },
-  { source: WaypointSource.Dinner, name: Meal.Dinner },
-];
+class SummaryLabels {
+  static readonly LABELS: Partial<Record<WaypointSource, string>> = {
+    // Steps or movement minutes: either makes a goal day.
+    [WaypointSource.Steps]: t('journey.waypointSummary.goalDay'),
+    [WaypointSource.Meals]: t('journey.waypointSummary.allMealsLogged'),
+    [WaypointSource.Water]: t('journey.waypointSummary.waterGoal'),
+    [WaypointSource.Movement]: t('journey.waypointSummary.movement'),
+    [WaypointSource.Mood]: t('journey.waypointSummary.checkInLine'),
+    [WaypointSource.Medication]: t('journey.waypointSummary.medication'),
+    [WaypointSource.Weight]: t('journey.waypointSummary.weighIn'),
+    [WaypointSource.Rest]: t('journey.waypointSummary.restDay'),
+    [WaypointSource.Streak]: t('journey.waypointSummary.streakBonus'),
+    [WaypointSource.Arrival]: t('journey.waypointSummary.arrivedTogether'),
+  };
+  // `name` is the stored meal (`Tracking.skippedMeals` holds those); `mealWord` says it.
+  static readonly MEALS: { source: WaypointSource; name: Meal }[] = [
+    { source: WaypointSource.Breakfast, name: Meal.Breakfast },
+    { source: WaypointSource.Lunch, name: Meal.Lunch },
+    { source: WaypointSource.Dinner, name: Meal.Dinner },
+  ];
+}
 
 /** "breakfast", "breakfast and lunch", "breakfast, lunch and dinner" — capitalised. */
 function listOf(names: string[]): string {
@@ -65,10 +66,10 @@ export function earnedOn(
   const lines: EarnedLine[] = [];
   if (has(WaypointSource.Steps))
     lines.push({
-      label: LABELS[WaypointSource.Steps]!,
+      label: SummaryLabels.LABELS[WaypointSource.Steps]!,
       points: pointsOf(WaypointSource.Steps),
     });
-  const meals = MEALS.filter((m) => has(m.source));
+  const meals = SummaryLabels.MEALS.filter((m) => has(m.source));
   if (meals.length) {
     lines.push({
       label: listOf(meals.map((m) => mealWord(m.name))),
@@ -87,7 +88,10 @@ export function earnedOn(
     WaypointSource.Arrival,
   ]) {
     if (has(source))
-      lines.push({ label: LABELS[source]!, points: pointsOf(source) });
+      lines.push({
+        label: SummaryLabels.LABELS[source]!,
+        points: pointsOf(source),
+      });
   }
   return { lines, total: todays.reduce((sum, e) => sum + e.points, 0) };
 }
@@ -117,7 +121,7 @@ export function stillOpen(
   const open: EarnedLine[] = [];
   const meal =
     tracking.food &&
-    MEALS.find(
+    SummaryLabels.MEALS.find(
       (m) => !done.has(m.source) && !tracking.skippedMeals?.includes(m.name),
     );
   if (meal)

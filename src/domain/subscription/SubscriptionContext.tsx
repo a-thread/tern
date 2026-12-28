@@ -11,7 +11,7 @@ import { useLoader } from '@shared/hooks/useLoader';
 import { StoreSheet } from '@shared/state/storeSheet';
 import type { SubscriptionRepository } from './subscription.repository';
 import {
-  NO_SUBSCRIPTION,
+  Subscriptions,
   type PlanOption,
   sortPlans,
   type SubscriptionStatus,
@@ -73,7 +73,9 @@ export function SubscriptionProvider({
   serverGrant?: () => Promise<boolean>;
   children: React.ReactNode;
 }) {
-  const [status, setStatus] = useState<SubscriptionStatus>(NO_SUBSCRIPTION);
+  const [status, setStatus] = useState<SubscriptionStatus>(
+    Subscriptions.NO_SUBSCRIPTION,
+  );
   const [checked, setChecked] = useState<{
     for: string | null | undefined;
     known: boolean;
@@ -115,7 +117,7 @@ export function SubscriptionProvider({
         setPlansLoaded(false);
       }
       identifiedFor.current = forUser;
-      setStatus(identified ?? NO_SUBSCRIPTION);
+      setStatus(identified ?? Subscriptions.NO_SUBSCRIPTION);
       setChecked({ for: forUser, known: identified !== null });
     },
     'Could not load Tern Plus',

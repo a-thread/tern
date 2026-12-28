@@ -25,12 +25,14 @@ import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-const AIMS = Object.values(Aim);
-const NOTE_KEY = {
-  [TargetNote.Fits]: 'settings.adaptiveTargetCard.yourTargetFitsYour',
-  [TargetNote.CutHeldBack]: 'settings.adaptiveTargetCard.cutHeldBack',
-  [TargetNote.NextWeek]: 'settings.adaptiveTargetCard.noNewSuggestion',
-} as const;
+class AimChoices {
+  static readonly AIMS = Object.values(Aim);
+  static readonly NOTE_KEY = {
+    [TargetNote.Fits]: 'settings.adaptiveTargetCard.yourTargetFitsYour',
+    [TargetNote.CutHeldBack]: 'settings.adaptiveTargetCard.cutHeldBack',
+    [TargetNote.NextWeek]: 'settings.adaptiveTargetCard.noNewSuggestion',
+  } as const;
+}
 
 export function AdaptiveTargetCard() {
   const { colors } = useTheme();
@@ -93,7 +95,7 @@ export function AdaptiveTargetCard() {
             {t('settings.adaptiveTargetCard.aimingTo')}
           </Text>
           <SegmentedControl
-            options={AIMS}
+            options={AimChoices.AIMS}
             value={settings.askAim ? null : settings.aim}
             // A new aim is a new question: this week's earlier answer no longer hides it.
             onChange={(aim) =>
@@ -205,7 +207,7 @@ export function AdaptiveTargetCard() {
                   )}
                   {adaptive.note !== TargetNote.None && (
                     <Text style={[s.sub, { marginTop: space.sm }]}>
-                      {t(NOTE_KEY[adaptive.note])}
+                      {t(AimChoices.NOTE_KEY[adaptive.note])}
                     </Text>
                   )}
                 </>

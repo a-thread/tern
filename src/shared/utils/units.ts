@@ -5,11 +5,14 @@ export enum Units {
   Metric = 'metric',
 }
 
-const LB_PER_KG = 2.20462262185;
+class UnitFactors {
+  static readonly LB_PER_KG = 2.20462262185;
+  static readonly ML_PER_FL_OZ = 29.5735295625;
+}
 
 /** Weight is always stored in pounds; kilograms are a display choice. */
-export const kgToLb = (kg: number) => kg * LB_PER_KG;
-export const lbToKg = (lb: number) => lb / LB_PER_KG;
+export const kgToLb = (kg: number) => kg * UnitFactors.LB_PER_KG;
+export const lbToKg = (lb: number) => lb / UnitFactors.LB_PER_KG;
 
 export const weightUnitLabel = (units: Units) =>
   units === Units.Imperial ? 'lb' : 'kg';
@@ -30,11 +33,9 @@ export function formatWeight(lb: number, units: Units, digits = 1): string {
   return `${formatDecimal(toDisplayWeight(lb, units).toFixed(digits))} ${weightUnitLabel(units)}`;
 }
 
-const ML_PER_FL_OZ = 29.5735295625;
-
 /** Water is always stored in US fluid ounces; millilitres are a display choice. */
-export const ozToMl = (oz: number) => oz * ML_PER_FL_OZ;
-export const mlToOz = (ml: number) => ml / ML_PER_FL_OZ;
+export const ozToMl = (oz: number) => oz * UnitFactors.ML_PER_FL_OZ;
+export const mlToOz = (ml: number) => ml / UnitFactors.ML_PER_FL_OZ;
 
 /** Stored ounces rounded to the database's 0.01 precision. */
 export const roundOz = (oz: number) => Math.round(oz * 100) / 100;

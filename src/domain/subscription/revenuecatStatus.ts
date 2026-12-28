@@ -1,5 +1,5 @@
 import {
-  NO_SUBSCRIPTION,
+  Subscriptions,
   SubscriptionConfig,
   type SubscriptionStatus,
 } from './models/subscription';
@@ -7,7 +7,7 @@ import type { CustomerInfo } from './purchasesApi';
 
 export function statusFrom(info: CustomerInfo): SubscriptionStatus {
   const plus = info.entitlements.active[SubscriptionConfig.ENTITLEMENT];
-  if (!plus?.isActive) return NO_SUBSCRIPTION;
+  if (!plus?.isActive) return Subscriptions.NO_SUBSCRIPTION;
   const supporter =
     info.entitlements.active[SubscriptionConfig.SUPPORTER_ENTITLEMENT];
   return {

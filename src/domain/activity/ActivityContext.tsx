@@ -42,12 +42,14 @@ import { useMovement } from '../movement/MovementContext';
 import { useUnwellDays } from '../unwell-days/UnwellDaysContext';
 import { t } from '@shared/i18n/i18n';
 
-/** How much history is read: enough for the 6-month views. */
-const HISTORY_DAYS = 180;
-const REST_FAILURE = {
-  log: 'Could not save rest day',
-  toast: t('domain.activityContext.couldntSaveThatRest'),
-};
+class ActivityHistory {
+  /** How much history is read: enough for the 6-month views. */
+  static readonly HISTORY_DAYS = 180;
+  static readonly REST_FAILURE = {
+    log: 'Could not save rest day',
+    toast: t('domain.activityContext.couldntSaveThatRest'),
+  };
+}
 
 type ActivityContextValue = {
   ready: boolean;
@@ -129,7 +131,7 @@ export function ActivityProvider({
     reload: load,
   } = useLoader(
     useCallback(async () => {
-      const from = addDays(today, -(HISTORY_DAYS - 1));
+      const from = addDays(today, -(ActivityHistory.HISTORY_DAYS - 1));
       const nextStatus = await stepsRepo.status();
       const fallbackApp =
         nextStatus === HealthAccess.Unavailable
@@ -178,7 +180,7 @@ export function ActivityProvider({
         goalChanges
           .map((c) => c.from)
           .filter((f) => f !== StepGoal.SINCE_ALWAYS),
-        addDays(today, -(HISTORY_DAYS - 1)),
+        addDays(today, -(ActivityHistory.HISTORY_DAYS - 1)),
         today,
       ),
     [unwell.days, goalChanges, today],
@@ -204,7 +206,7 @@ export function ActivityProvider({
         restPerWeek: settings.restDaysPerWeek,
         autoDetect: settings.autoDetectRestDays,
         today,
-        count: HISTORY_DAYS,
+        count: ActivityHistory.HISTORY_DAYS,
         minutesByDay: movement.goalMinutesByDay,
         movementGoal,
       }),
@@ -241,7 +243,7 @@ export function ActivityProvider({
             goalChanges
               .map((c) => c.from)
               .filter((f) => f !== StepGoal.SINCE_ALWAYS),
-            addDays(today, -(HISTORY_DAYS - 1)),
+            addDays(today, -(ActivityHistory.HISTORY_DAYS - 1)),
             today,
           )
         : null,
@@ -254,8 +256,7 @@ export function ActivityProvider({
   const stepsReadable = status === HealthAccess.Connected && readSteps;
   // All of these shape a day, so none of its awards is taken back while one is unread. Settings
   // gate paying too: a default goal's award would make an empty phone look in use.
-  const complete =
-    loaded && settingsLoaded && movement.loaded && unwell.loaded;
+  const complete = loaded && settingsLoaded && movement.loaded && unwell.loaded;
 
   // Judged against the goal as it ends up, so lowering it and raising it again doesn't keep it.
   useAward(
@@ -289,7 +290,7 @@ export function ActivityProvider({
   const takeRestDay = useCallback(() => {
     if (todayIsRest || unwell.todayIsUnwell || restLeft <= 0) return false;
     setRestList((prev) => [...prev, today]);
-    persist(restRepo.add(today), REST_FAILURE);
+    persist(restRepo.add(today), ActivityHistory.REST_FAILURE);
     return true;
   }, [todayIsRest, unwell.todayIsUnwell, restLeft, today, restRepo, persist]);
 
@@ -297,7 +298,7 @@ export function ActivityProvider({
     (day: string = today) => {
       if (day !== today && day !== addDays(today, -1)) return;
       setRestList((prev) => prev.filter((d) => d !== day));
-      persist(restRepo.remove(day), REST_FAILURE);
+      persist(restRepo.remove(day), ActivityHistory.REST_FAILURE);
     },
     [today, restRepo, persist],
   );
@@ -310,7 +311,10 @@ export function ActivityProvider({
         if (!on) return prev.filter((d) => d !== day);
         return prev.includes(day) ? prev : [...prev, day];
       });
-      persist(on ? restRepo.add(day) : restRepo.remove(day), REST_FAILURE);
+      persist(
+        on ? restRepo.add(day) : restRepo.remove(day),
+        ActivityHistory.REST_FAILURE,
+      );
     },
     [today, restRepo, persist],
   );

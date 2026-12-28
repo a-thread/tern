@@ -8,12 +8,14 @@ import { t } from '@shared/i18n/i18n';
 import type { UnwellDaysRepository } from './unwellDays.repository';
 import { canEditUnwellDay, UnwellDayWindow } from './models/unwellDayWindow';
 
-/** How much history is read: enough for the 6-month views. */
-const HISTORY_DAYS = 180;
-const UNWELL_FAILURE = {
-  log: 'Could not save a day',
-  toast: t('domain.unwellDaysContext.couldntSaveThatDay'),
-};
+class UnwellHistory {
+  /** How much history is read: enough for the 6-month views. */
+  static readonly HISTORY_DAYS = 180;
+  static readonly UNWELL_FAILURE = {
+    log: 'Could not save a day',
+    toast: t('domain.unwellDaysContext.couldntSaveThatDay'),
+  };
+}
 
 type UnwellDaysContextValue = {
   ready: boolean;
@@ -52,7 +54,7 @@ export function UnwellDaysProvider({
     useCallback(
       () =>
         repo.load(
-          addDays(today, -(HISTORY_DAYS - 1)),
+          addDays(today, -(UnwellHistory.HISTORY_DAYS - 1)),
           addDays(today, UnwellDayWindow.AHEAD_DAYS),
         ),
       [repo, today],
@@ -72,7 +74,7 @@ export function UnwellDaysProvider({
       change(
         (prev) => (prev.includes(day) ? prev : [...prev, day]),
         repo.add(day),
-        UNWELL_FAILURE,
+        UnwellHistory.UNWELL_FAILURE,
       );
       return true;
     },
@@ -94,7 +96,7 @@ export function UnwellDaysProvider({
       change(
         (prev) => prev.filter((d) => d !== day),
         repo.remove(day),
-        UNWELL_FAILURE,
+        UnwellHistory.UNWELL_FAILURE,
       );
     },
     [today, editable, repo, change],

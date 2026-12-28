@@ -8,7 +8,7 @@ import type {
   SyncServer,
   SyncSince,
 } from './syncServer';
-import { SYNC_TABLES, syncTable, type SyncTable } from './syncTables';
+import { SyncSchema, syncTable, type SyncTable } from './syncTables';
 import { chunks } from './utils/chunks';
 import { later, lookBack } from './utils/cursors';
 import { sameValue } from './utils/sameValue';
@@ -24,16 +24,24 @@ export class SyncLimits {
   static readonly DELETIONS_TRUSTED_DAYS = 80;
 }
 
-const DELETIONS = 'deletions';
-const VERSION = 'version';
-/** When deletions were last read, by this phone's clock; their cursor is the account's time. */
-const CHECKED = 'deletions_checked';
+class SyncKeys {
+  static readonly DELETIONS = 'deletions';
+  static readonly VERSION = 'version';
+  /** When deletions were last read, by this phone's clock; their cursor is the account's time. */
+  static readonly CHECKED = 'deletions_checked';
+}
+
 const cursorKey = (name: string) => `sync_cursor:${name}`;
 
 /** Forgets how far this phone has read, so the next pull reads everything. */
 async function clearCursors(db: LocalDb) {
-  const tables = SYNC_TABLES.map((t) => t.table);
-  for (const name of [...tables, DELETIONS, VERSION, CHECKED]) {
+  const tables = SyncSchema.SYNC_TABLES.map((t) => t.table);
+  for (const name of [
+    ...tables,
+    SyncKeys.DELETIONS,
+    SyncKeys.VERSION,
+    SyncKeys.CHECKED,
+  ]) {
     await setLocalMeta(db, cursorKey(name), null);
   }
 }
@@ -152,8 +160,8 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     }
     // Rows of tables this version doesn't know are dropped rather than retried forever.
     await db.run(
-      `DELETE FROM sync_outbox WHERE tbl NOT IN (${SYNC_TABLES.map(() => '?').join(', ')})`,
-      SYNC_TABLES.map((t) => t.table),
+      `DELETE FROM sync_outbox WHERE tbl NOT IN (${SyncSchema.SYNC_TABLES.map(() => '?').join(', ')})`,
+      SyncSchema.SYNC_TABLES.map((t) => t.table),
     );
     return items.length;
   }
@@ -215,14 +223,14 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
    */
   async function pull(): Promise<Set<string>> {
     const changed = new Set<string>();
-    let checked = await getLocalMeta(db, cursorKey(CHECKED));
+    let checked = await getLocalMeta(db, cursorKey(SyncKeys.CHECKED));
     if (checked === null) {
       // Older versions could stamp the deletions cursor from a fast phone clock: read them again.
-      checked = await getLocalMeta(db, cursorKey(DELETIONS));
+      checked = await getLocalMeta(db, cursorKey(SyncKeys.DELETIONS));
       if (checked !== null) {
         await db.transaction(async (tx) => {
-          await setLocalMeta(tx, cursorKey(CHECKED), checked);
-          await setLocalMeta(tx, cursorKey(DELETIONS), null);
+          await setLocalMeta(tx, cursorKey(SyncKeys.CHECKED), checked);
+          await setLocalMeta(tx, cursorKey(SyncKeys.DELETIONS), null);
         });
       }
     }
@@ -233,18 +241,21 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     // Deletions this old are forgotten, so start over from everything the account has.
     if (stale) await forgetPulled();
 
-    const names = [...SYNC_TABLES.map((t) => t.table), DELETIONS];
+    const names = [
+      ...SyncSchema.SYNC_TABLES.map((t) => t.table),
+      SyncKeys.DELETIONS,
+    ];
     const cursors: Record<string, string | null> = {};
     for (const name of names) {
       cursors[name] = await getLocalMeta(db, cursorKey(name));
     }
-    const seen = await getLocalMeta(db, cursorKey(VERSION));
+    const seen = await getLocalMeta(db, cursorKey(SyncKeys.VERSION));
     const held = await settingsHeld();
     let accountSettings: Row | null = null;
 
     // The first page looks back for writes that were in flight; later ones carry on exactly.
     let since: SyncSince = {
-      [VERSION]: seen === null ? null : Number(seen),
+      [SyncKeys.VERSION]: seen === null ? null : Number(seen),
       ...Object.fromEntries(
         names.map((n) => [n, lookBack(cursors[n], SyncLimits.OVERLAP_MS)]),
       ),
@@ -253,14 +264,18 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       const page = await server.pull(since);
       if (page.unchanged) {
         // Nothing changed, so nothing was deleted either: the deletions read is up to date.
-        await setLocalMeta(db, cursorKey(CHECKED), new Date().toISOString());
+        await setLocalMeta(
+          db,
+          cursorKey(SyncKeys.CHECKED),
+          new Date().toISOString(),
+        );
         break;
       }
       let full = page.deletions.length >= page.page_size;
       await quietly(async (tx) => {
         // Read here, so an edit made while the page was on its way isn't written over.
         const waiting = await waitingKeys(tx);
-        for (const s of SYNC_TABLES) {
+        for (const s of SyncSchema.SYNC_TABLES) {
           const rows = page.tables[s.table] ?? [];
           if (rows.length >= page.page_size) full = true;
           for (const row of rows) {
@@ -274,20 +289,31 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           }
         }
         for (const d of page.deletions) {
-          cursors[DELETIONS] = later(cursors[DELETIONS], d.deleted_at);
+          cursors[SyncKeys.DELETIONS] = later(
+            cursors[SyncKeys.DELETIONS],
+            d.deleted_at,
+          );
           const s = syncTable(d.tbl);
           // Settings erased from the account long ago say nothing about the phone's own.
           if (held && d.tbl === 'settings') continue;
           if (!s || waiting.has(`${d.tbl}|${keyText(s, d.key)}`)) continue;
           if (await deleteIfHere(tx, s, d.key)) changed.add(s.table);
         }
-        await setLocalMeta(tx, cursorKey(CHECKED), new Date().toISOString());
+        await setLocalMeta(
+          tx,
+          cursorKey(SyncKeys.CHECKED),
+          new Date().toISOString(),
+        );
         for (const name of names) {
           await setLocalMeta(tx, cursorKey(name), cursors[name]);
         }
         // Only once every page is in: a phone that stops halfway asks again next time.
         if (!full) {
-          await setLocalMeta(tx, cursorKey(VERSION), String(page.version));
+          await setLocalMeta(
+            tx,
+            cursorKey(SyncKeys.VERSION),
+            String(page.version),
+          );
           // Last, so the app reloads them right away rather than saving its old ones over them.
           if (held) {
             if (!accountSettings) await queueSettings(tx);
@@ -298,7 +324,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
         }
       });
       if (!full) break;
-      const next: SyncSince = { [VERSION]: null, ...cursors };
+      const next: SyncSince = { [SyncKeys.VERSION]: null, ...cursors };
       // A page full of rows written in the same instant can't move on; the next sync will.
       if (JSON.stringify(next) === JSON.stringify(since)) break;
       since = next;
@@ -308,7 +334,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
 
   async function forgetPulled() {
     await quietly(async (tx) => {
-      for (const s of SYNC_TABLES) {
+      for (const s of SyncSchema.SYNC_TABLES) {
         await tx.run(`DELETE FROM ${s.table}`);
       }
       await clearCursors(tx);
@@ -351,8 +377,8 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     async hasPulled(): Promise<boolean> {
       // The cursor alone is what older versions wrote.
       return (
-        (await getLocalMeta(db, cursorKey(CHECKED))) !== null ||
-        (await getLocalMeta(db, cursorKey(DELETIONS))) !== null
+        (await getLocalMeta(db, cursorKey(SyncKeys.CHECKED))) !== null ||
+        (await getLocalMeta(db, cursorKey(SyncKeys.DELETIONS))) !== null
       );
     },
 
@@ -378,7 +404,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           sendSettings ? null : '1',
         );
         if (!sendExisting) return;
-        for (const s of SYNC_TABLES) {
+        for (const s of SyncSchema.SYNC_TABLES) {
           const keyJson = s.key.length
             ? `json_object(${s.key.map((k) => `'${k}', ${k}`).join(', ')})`
             : `'{}'`;

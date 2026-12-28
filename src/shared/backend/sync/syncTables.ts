@@ -5,15 +5,20 @@ export type SyncTable = Omit<DataTable, 'list'> & {
   fixed?: Readonly<Record<string, SqlValue>>;
 };
 
-const SETTINGS: SyncTable = {
-  table: 'settings',
-  key: [],
-  columns: ['data', 'updated_at'],
-  json: ['data'],
-  times: ['updated_at'],
-  fixed: { id: 1 },
-};
+export class SyncSchema {
+  static readonly SETTINGS: SyncTable = {
+    table: 'settings',
+    key: [],
+    columns: ['data', 'updated_at'],
+    json: ['data'],
+    times: ['updated_at'],
+    fixed: { id: 1 },
+  };
+  static readonly SYNC_TABLES: readonly SyncTable[] = [
+    SyncSchema.SETTINGS,
+    ...DataTables.ALL,
+  ];
+}
 
-export const SYNC_TABLES: readonly SyncTable[] = [SETTINGS, ...DataTables.ALL];
 export const syncTable = (name: string) =>
-  SYNC_TABLES.find((t) => t.table === name);
+  SyncSchema.SYNC_TABLES.find((t) => t.table === name);

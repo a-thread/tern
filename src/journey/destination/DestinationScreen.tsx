@@ -10,7 +10,7 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import {
-  CARD_INNER_WIDTH,
+  PopupCardSize,
   PopupCard,
   popup,
 } from '@shared/components/PopupCard/PopupCard';
@@ -138,8 +138,8 @@ const useStyles = themedStyles(({ typography }) =>
     // A fixed size, edge to edge inside the card. A percentage width lets Android fall back to
     // the picture's own pixel size, which drew it far bigger than the card.
     photo: {
-      width: CARD_INNER_WIDTH,
-      height: CARD_INNER_WIDTH * PHOTO_RATIO,
+      width: PopupCardSize.CARD_INNER_WIDTH,
+      height: PopupCardSize.CARD_INNER_WIDTH * PHOTO_RATIO,
       borderRadius: radius.md,
     },
     credit: {

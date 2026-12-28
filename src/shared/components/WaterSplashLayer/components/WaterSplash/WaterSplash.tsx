@@ -17,12 +17,18 @@ export class SplashSize {
   static readonly BIG_MS = 1150;
 }
 
-/** Points sampled along each arc; enough that the flight and the turn read as smooth curves. */
-const STEPS = 10;
-const DROP_W = 8;
-const DROP_H = 12;
-const DROP_COLORS: ColorToken[] = ['water', 'waterMid', 'waterMid'];
-const SPRAY_COLORS: ColorToken[] = ['waterMid', 'waterLight'];
+class Splash {
+  /** Points sampled along each arc; enough that the flight and the turn read as smooth curves. */
+  static readonly STEPS = 10;
+  static readonly DROP_W = 8;
+  static readonly DROP_H = 12;
+  static readonly DROP_COLORS: ColorToken[] = ['water', 'waterMid', 'waterMid'];
+  static readonly SPRAY_COLORS: ColorToken[] = ['waterMid', 'waterLight'];
+  static readonly STEP_INPUT = Array.from(
+    { length: Splash.STEPS + 1 },
+    (_, i) => i / Splash.STEPS,
+  );
+}
 
 /** A drop's flight, sampled at each step: where it is, which way it points and how stretched it is. */
 type Flight = {
@@ -35,7 +41,6 @@ type Drop = Flight & { size: number; color: ColorToken };
 type Bubble = { xs: number[]; ys: number[]; r: number; start: number };
 
 const between = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
-const STEP_INPUT = Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS);
 
 /** A parabola with the tip trailing the motion, stretched while fast. */
 function fly(speed: number, spread: number, gravity: number): Flight {
@@ -47,7 +52,7 @@ function fly(speed: number, spread: number, gravity: number): Flight {
   const turns: string[] = [];
   const stretch: number[] = [];
   let last = 0;
-  for (const t of STEP_INPUT) {
+  for (const t of Splash.STEP_INPUT) {
     const dy = vy + 2 * gravity * t; // the velocity now: gravity pulls it round
     xs.push(vx * t);
     ys.push(vy * t + gravity * t * t);
@@ -67,7 +72,7 @@ function makeDrops(count: number, big: boolean): Drop[] {
   return Array.from({ length: count }, (_, i) => ({
     ...fly(between(105, big ? 175 : 150), 0.75, between(200, 250)),
     size: between(0.6, 0.95),
-    color: DROP_COLORS[i % DROP_COLORS.length],
+    color: Splash.DROP_COLORS[i % Splash.DROP_COLORS.length],
   }));
 }
 
@@ -76,7 +81,7 @@ function makeSpray(count: number, big: boolean): Drop[] {
   return Array.from({ length: count }, (_, i) => ({
     ...fly(between(120, big ? 200 : 170), 1.05, between(230, 280)),
     size: between(1.6, 3),
-    color: SPRAY_COLORS[i % SPRAY_COLORS.length],
+    color: Splash.SPRAY_COLORS[i % Splash.SPRAY_COLORS.length],
   }));
 }
 
@@ -88,11 +93,11 @@ function makeBubbles(count: number, big: boolean): Bubble[] {
     const wobble = between(2, 4);
     const turns = between(1.5, 2.5);
     return {
-      xs: STEP_INPUT.map(
+      xs: Splash.STEP_INPUT.map(
         (t) => drift * t + Math.sin(t * Math.PI * 2 * turns) * wobble,
       ),
       // Quick off the mark, easing as it nears the top.
-      ys: STEP_INPUT.map((t) => -rise * (1 - (1 - t) * (1 - t))),
+      ys: Splash.STEP_INPUT.map((t) => -rise * (1 - (1 - t) * (1 - t))),
       r: between(1.6, 3.4),
       start: between(0.05, 0.3),
     };
@@ -150,7 +155,7 @@ export function WaterSplash({
     outputRange: [1, 1, 0],
   });
   const along = <T extends number | string>(values: T[]) =>
-    t.interpolate<T>({ inputRange: STEP_INPUT, outputRange: values });
+    t.interpolate<T>({ inputRange: Splash.STEP_INPUT, outputRange: values });
 
   return (
     <View style={[s.origin, { left: x, top: y }]} pointerEvents='none'>
@@ -271,7 +276,7 @@ export function WaterSplash({
             },
           ]}
         >
-          <Svg width={DROP_W} height={DROP_H} viewBox='0 0 8 12'>
+          <Svg width={Splash.DROP_W} height={Splash.DROP_H} viewBox='0 0 8 12'>
             <Path
               d='M4 0C4 0 0 5.6 0 8a4 4 0 0 0 8 0C8 5.6 4 0 4 0Z'
               fill={colors[d.color]}
@@ -308,10 +313,10 @@ const useStyles = themedStyles(({ colors }) =>
     },
     drop: {
       position: 'absolute',
-      left: -DROP_W / 2,
-      top: -DROP_H / 2,
-      width: DROP_W,
-      height: DROP_H,
+      left: -Splash.DROP_W / 2,
+      top: -Splash.DROP_H / 2,
+      width: Splash.DROP_W,
+      height: Splash.DROP_H,
     },
     spray: { position: 'absolute' },
     bubble: { position: 'absolute' },

@@ -7,9 +7,11 @@ import { useReduceMotion } from '../../hooks/useReduceMotion';
 
 type Point = { x: number; y: number };
 
-const DURATION = 1700;
-const PARTICLES = 14;
-const FEATHER = '#8E7CC3';
+class Feathers {
+  static readonly DURATION = 1700;
+  static readonly PARTICLES = 14;
+  static readonly FEATHER = '#8E7CC3';
+}
 
 /** Cheap deterministic pseudo-random in [0, 1) so a given award always looks the same. */
 function rand(seed: number) {
@@ -20,7 +22,7 @@ function rand(seed: number) {
 function Feather() {
   return (
     <Svg width={20} height={20} viewBox='0 0 20 20'>
-      <Path d='M3 18C3 8 9 2 18 2C18 10 12 16 4 17Z' fill={FEATHER} />
+      <Path d='M3 18C3 8 9 2 18 2C18 10 12 16 4 17Z' fill={Feathers.FEATHER} />
       <Path
         d='M3 19L14 7'
         stroke='#F5F3EE'
@@ -67,10 +69,10 @@ export default function WaypointBurst({
 
   const particles = useMemo(
     () =>
-      Array.from({ length: still ? 0 : PARTICLES }, (_, i) => {
+      Array.from({ length: still ? 0 : Feathers.PARTICLES }, (_, i) => {
         const angle =
           -Math.PI +
-          (i / (PARTICLES - 1)) * Math.PI +
+          (i / (Feathers.PARTICLES - 1)) * Math.PI +
           (rand(id + i) - 0.5) * 0.5;
         const radius = 38 + rand(id * 3 + i) * 52;
         return {
@@ -89,11 +91,11 @@ export default function WaypointBurst({
   );
 
   useEffect(() => {
-    const arrive = setTimeout(onArrive, DURATION * 0.82);
+    const arrive = setTimeout(onArrive, Feathers.DURATION * 0.82);
     let done: ReturnType<typeof setTimeout> | undefined;
     Animated.timing(t, {
       toValue: 1,
-      duration: DURATION,
+      duration: Feathers.DURATION,
       easing: Easing.linear,
       useNativeDriver: false,
     }).start(({ finished }) => {

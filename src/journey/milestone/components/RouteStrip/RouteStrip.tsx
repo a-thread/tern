@@ -11,13 +11,15 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 const W = 240;
 const H = 46;
-const PAD = 8;
-const SAMPLES = 60;
+class RouteShape {
+  static readonly PAD = 8;
+  static readonly SAMPLES = 60;
+}
 
 /** A point on the strip's gentle S for a place 0 to 1 along one migration. */
 function pointAt(f: number) {
   return {
-    x: PAD + f * (W - PAD * 2),
+    x: RouteShape.PAD + f * (W - RouteShape.PAD * 2),
     y: H / 2 + 11 * Math.sin(f * Math.PI * 2.5 + 0.6),
   };
 }
@@ -25,7 +27,7 @@ function pointAt(f: number) {
 /** The S as a path, from `a` to `b` along the migration. */
 function pathBetween(a: number, b: number): string {
   if (b <= a) return '';
-  const n = Math.max(2, Math.round(SAMPLES * (b - a)));
+  const n = Math.max(2, Math.round(RouteShape.SAMPLES * (b - a)));
   return Array.from({ length: n + 1 }, (_, i) => {
     const p = pointAt(a + ((b - a) * i) / n);
     return `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`;

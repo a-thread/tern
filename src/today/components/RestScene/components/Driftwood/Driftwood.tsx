@@ -3,16 +3,17 @@ import { Ellipse, G, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { RestScenes } from '@/today/models/restScene';
 
-const BODY = 'driftwoodBody';
-const PAPER = '#FBFAF7';
-
-// Drawn around the point the tern stands on, (155, 79): the top of the log runs level there.
-const BASE = { x: 155, top: 79 };
+class DriftwoodShape {
+  static readonly BODY = 'driftwoodBody';
+  static readonly PAPER = '#FBFAF7';
+  // Drawn around the point the tern stands on, (155, 79): the top of the log runs level there.
+  static readonly BASE = { x: 155, top: 79 };
+}
 
 /** The gradient the log's body is filled with. Goes in the scene's `<Defs>`. */
 export function DriftwoodDefs() {
   return (
-    <LinearGradient id={BODY} x1='0' y1='0' x2='0' y2='1'>
+    <LinearGradient id={DriftwoodShape.BODY} x1='0' y1='0' x2='0' y2='1'>
       <Stop offset='0' stopColor='#A08C76' />
       <Stop offset='0.35' stopColor='#7F6B55' />
       <Stop offset='1' stopColor='#4A392D' />
@@ -33,7 +34,9 @@ export function Driftwood({
     <G
       transform={`translate(${float.dx} ${float.dy}) rotate(${float.tilt} ${x} ${top + 5})`}
     >
-      <G transform={`translate(${x - BASE.x} ${top - BASE.top})`}>
+      <G
+        transform={`translate(${x - DriftwoodShape.BASE.x} ${top - DriftwoodShape.BASE.top})`}
+      >
         {/* Its shadow on the water */}
         <Ellipse
           cx={156}
@@ -58,7 +61,7 @@ export function Driftwood({
         {/* The body */}
         <Path
           d='M120 84.6 C118.8 80.8, 123 77.4, 130 77.8 C140 78.7, 148 79, 156 79 C166 79, 176 78.4, 184 79.6 C188.4 80.4, 191.4 82.2, 190.2 84.8 C184 88.6, 172 89.8, 160 89.4 C146 90, 132 89.2, 124 87.6 C121.6 87, 120.4 86, 120 84.6 Z'
-          fill={`url(#${BODY})`}
+          fill={`url(#${DriftwoodShape.BODY})`}
         />
 
         {/* Lit top edge, and the wet dark band at the waterline */}
@@ -187,7 +190,7 @@ export function Driftwood({
         <G
           transform={`translate(${lap * 0.35} 0)`}
           fill='none'
-          stroke={PAPER}
+          stroke={DriftwoodShape.PAPER}
           strokeLinecap='round'
         >
           <Path

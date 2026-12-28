@@ -21,11 +21,13 @@ enum Tab {
   Calories = 'calories',
   Macros = 'macros',
 }
-const TABS = Object.values(Tab);
-const TAB_LABEL: Record<Tab, string> = {
-  [Tab.Calories]: t('settings.targets.calories'),
-  [Tab.Macros]: t('settings.targets.macros'),
-};
+class TargetTabs {
+  static readonly TABS = Object.values(Tab);
+  static readonly TAB_LABEL: Record<Tab, string> = {
+    [Tab.Calories]: t('settings.targets.calories'),
+    [Tab.Macros]: t('settings.targets.macros'),
+  };
+}
 
 /** Settings › Targets: calories and macros, each tracked on its own switch, and their targets. */
 export default function TargetsScreen() {
@@ -77,10 +79,10 @@ export default function TargetsScreen() {
             {trackCalories && trackMacros ? (
               <SegmentedControl
                 style={{ marginTop: space.md }}
-                options={TABS}
+                options={TargetTabs.TABS}
                 value={tab}
                 onChange={setPicked}
-                label={(t) => TAB_LABEL[t]}
+                label={(t) => TargetTabs.TAB_LABEL[t]}
               />
             ) : null}
 

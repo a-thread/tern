@@ -15,10 +15,12 @@ import { space } from '../../theme';
 import { themedStyles } from '../../theme/useTheme';
 import { t } from '../../i18n/i18n';
 
-const FADE_IN_MS = 180;
-const SLIDE_IN_MS = 280;
-const SLIDE_OUT_MS = 200;
-const FADE_OUT_MS = 160;
+class SheetTiming {
+  static readonly FADE_IN_MS = 180;
+  static readonly SLIDE_IN_MS = 280;
+  static readonly SLIDE_OUT_MS = 200;
+  static readonly FADE_OUT_MS = 160;
+}
 
 /** Custom animation: the built-in "slide" modal drags the dimming up with the sheet. */
 export function BottomSheet({
@@ -49,13 +51,13 @@ export function BottomSheet({
       Animated.sequence([
         Animated.timing(fade, {
           toValue: 1,
-          duration: FADE_IN_MS,
+          duration: SheetTiming.FADE_IN_MS,
           easing: Easing.out(Easing.quad),
           useNativeDriver: true,
         }),
         Animated.timing(slide, {
           toValue: 1,
-          duration: SLIDE_IN_MS,
+          duration: SheetTiming.SLIDE_IN_MS,
           easing: Easing.out(Easing.cubic),
           useNativeDriver: true,
         }),
@@ -64,13 +66,13 @@ export function BottomSheet({
       Animated.sequence([
         Animated.timing(slide, {
           toValue: 0,
-          duration: SLIDE_OUT_MS,
+          duration: SheetTiming.SLIDE_OUT_MS,
           easing: Easing.in(Easing.cubic),
           useNativeDriver: true,
         }),
         Animated.timing(fade, {
           toValue: 0,
-          duration: FADE_OUT_MS,
+          duration: SheetTiming.FADE_OUT_MS,
           easing: Easing.in(Easing.quad),
           useNativeDriver: true,
         }),

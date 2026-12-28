@@ -4,23 +4,25 @@ export class ScrubLimits {
   static readonly MAX_MESSAGE_LENGTH = 200;
 }
 
-/** What an event may still say about the phone and the app; anything else is left behind. */
-const KEPT_CONTEXTS = [
-  'app',
-  'device',
-  'os',
-  'runtime',
-  'react_native_context',
-  'ota_updates',
-];
-/** Identifiers, the phone's name (often its owner's), and what was allowed. */
-const DROPPED_CONTEXT_KEYS = [
-  'id',
-  'name',
-  'device_app_hash',
-  // Says whether health and camera access were granted.
-  'permissions',
-];
+class CrashContexts {
+  /** What an event may still say about the phone and the app; anything else is left behind. */
+  static readonly KEPT_CONTEXTS = [
+    'app',
+    'device',
+    'os',
+    'runtime',
+    'react_native_context',
+    'ota_updates',
+  ];
+  /** Identifiers, the phone's name (often its owner's), and what was allowed. */
+  static readonly DROPPED_CONTEXT_KEYS = [
+    'id',
+    'name',
+    'device_app_hash',
+    // Says whether health and camera access were granted.
+    'permissions',
+  ];
+}
 
 /**
  * An error message without what it might quote: it can carry a search, a row or an address.
@@ -77,7 +79,7 @@ function scrubContexts(
 ): ErrorEvent['contexts'] {
   return Object.fromEntries(
     Object.entries(contexts)
-      .filter(([key]) => KEPT_CONTEXTS.includes(key))
+      .filter(([key]) => CrashContexts.KEPT_CONTEXTS.includes(key))
       .map(([key, context]) => [
         key,
         Object.fromEntries(
@@ -85,7 +87,7 @@ function scrubContexts(
             // The OS and runtime are identified by their name.
             ([field]) =>
               (key !== 'app' && key !== 'device') ||
-              !DROPPED_CONTEXT_KEYS.includes(field),
+              !CrashContexts.DROPPED_CONTEXT_KEYS.includes(field),
           ),
         ),
       ]),

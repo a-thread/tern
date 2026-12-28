@@ -17,8 +17,10 @@ import { Feature } from './components/Feature/Feature';
 import { FlockPicture } from './components/FlockPicture/FlockPicture';
 import { Language, t } from '@shared/i18n/i18n';
 
-const SEEN: IconName = 'eye-outline';
-const HIDDEN: IconName = 'eye-off-outline';
+class VisibilityIcons {
+  static readonly SEEN: IconName = 'eye-outline';
+  static readonly HIDDEN: IconName = 'eye-off-outline';
+}
 
 /** A feature's picture: its icon on a soft tint of its colour, as on Journey's rows. */
 const badge = (name: IconName, bg: string, color: string) => (
@@ -86,31 +88,31 @@ export default function AboutTernaryScreen() {
 
       <GroupLabel>{t('journey.aboutTernary.whatFriendsCanSee')}</GroupLabel>
       <Card>
-        <Bullet first icon={SEEN} iconColor={colors.kelp}>
+        <Bullet first icon={VisibilityIcons.SEEN} iconColor={colors.kelp}>
           {t('journey.aboutTernary.thatYouShowedUp')}
         </Bullet>
-        <Bullet icon={SEEN} iconColor={colors.kelp}>
+        <Bullet icon={VisibilityIcons.SEEN} iconColor={colors.kelp}>
           {resting[0]}
           <SettingsLink>{t('journey.aboutTernary.turnThatOn')}</SettingsLink>
           {resting[1]}
         </Bullet>
-        <Bullet icon={SEEN} iconColor={colors.kelp}>
+        <Bullet icon={VisibilityIcons.SEEN} iconColor={colors.kelp}>
           {t('journey.aboutTernary.theFishPostcardsAnd')}
         </Bullet>
       </Card>
 
       <GroupLabel>{t('journey.aboutTernary.whatFriendsNeverSee')}</GroupLabel>
       <Card>
-        <Bullet first icon={HIDDEN}>
+        <Bullet first icon={VisibilityIcons.HIDDEN}>
           {t('journey.aboutTernary.whatYouEatOr')}
         </Bullet>
-        <Bullet icon={HIDDEN}>
+        <Bullet icon={VisibilityIcons.HIDDEN}>
           {t('journey.aboutTernary.howMuchYouWalk')}
         </Bullet>
-        <Bullet icon={HIDDEN}>
+        <Bullet icon={VisibilityIcons.HIDDEN}>
           {t('journey.aboutTernary.yourStreakOrHow')}
         </Bullet>
-        <Bullet icon={HIDDEN}>
+        <Bullet icon={VisibilityIcons.HIDDEN}>
           {t('journey.aboutTernary.caloriesOrNutritionIn')}
         </Bullet>
       </Card>

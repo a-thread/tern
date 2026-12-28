@@ -1,5 +1,5 @@
 import {
-  NO_SUBSCRIPTION,
+  Subscriptions,
   Plan,
   type PlanOption,
   type SubscriptionStatus,
@@ -37,28 +37,29 @@ const sample = (
   currency: 'USD',
 });
 
-const SAMPLE_PLANS: PlanOption[] = [
-  {
-    ...sample('sample_annual', Plan.Annual, Tier.Plus, 39.99),
-    trial: { count: 1, unit: TrialUnit.Month },
-  },
-  sample('sample_monthly', Plan.Monthly, Tier.Plus, 4.99),
-  sample('sample_supporter', Plan.Annual, Tier.Supporter, 59.99),
-];
-
-const SIGNED_IN_PLUS: SubscriptionStatus = {
-  active: true,
-  renews: true,
-  expiresAt: null,
-};
+class SampleSubscriptions {
+  static readonly SAMPLE_PLANS: PlanOption[] = [
+    {
+      ...sample('sample_annual', Plan.Annual, Tier.Plus, 39.99),
+      trial: { count: 1, unit: TrialUnit.Month },
+    },
+    sample('sample_monthly', Plan.Monthly, Tier.Plus, 4.99),
+    sample('sample_supporter', Plan.Annual, Tier.Supporter, 59.99),
+  ];
+  static readonly SIGNED_IN_PLUS: SubscriptionStatus = {
+    active: true,
+    renews: true,
+    expiresAt: null,
+  };
+}
 
 /**
  * Free buying, for dev and tests. `accountsHavePlus` keeps Supabase-without-RevenueCat dev
  * from reading every account as lapsed.
  */
 export function createMemorySubscriptionRepository(
-  initial: SubscriptionStatus = NO_SUBSCRIPTION,
-  plans: PlanOption[] = SAMPLE_PLANS,
+  initial: SubscriptionStatus = Subscriptions.NO_SUBSCRIPTION,
+  plans: PlanOption[] = SampleSubscriptions.SAMPLE_PLANS,
   {
     accountsHavePlus = false,
     accountsAreSupporters = false,
@@ -66,7 +67,7 @@ export function createMemorySubscriptionRepository(
 ): SubscriptionRepository {
   let current = initial;
   const accountPlus: SubscriptionStatus = {
-    ...SIGNED_IN_PLUS,
+    ...SampleSubscriptions.SIGNED_IN_PLUS,
     supporter: accountsAreSupporters,
   };
   return {
@@ -94,13 +95,13 @@ export function createMemorySubscriptionRepository(
 /** Release builds without a store key; never the free store, which the server would contradict. */
 export function createUnavailableSubscriptionRepository(): SubscriptionRepository {
   return {
-    status: async () => NO_SUBSCRIPTION,
+    status: async () => Subscriptions.NO_SUBSCRIPTION,
     plans: async () => [],
     purchase: async () => {
       throw new Error('Tern Plus is not available in this build');
     },
-    restore: async () => NO_SUBSCRIPTION,
-    identify: async () => NO_SUBSCRIPTION,
+    restore: async () => Subscriptions.NO_SUBSCRIPTION,
+    identify: async () => Subscriptions.NO_SUBSCRIPTION,
     onChange: () => () => {},
   };
 }

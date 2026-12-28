@@ -69,7 +69,10 @@ type FoodContextValue = {
   setMealSkipped: (meal: Meal, skipped: boolean) => void;
 };
 
-const NO_ENTRIES: FoodEntry[] = [];
+class NoFood {
+  static readonly NO_ENTRIES: FoodEntry[] = [];
+  static readonly NO_MEALS: Meal[] = [];
+}
 
 const plannedIf = (planning: boolean) => (planning ? { planned: true } : {});
 
@@ -82,7 +85,6 @@ function eatenOnly(byDay: Record<string, FoodEntry[]>) {
   }
   return out;
 }
-const NO_MEALS: Meal[] = [];
 
 const [FoodContext, useFood] = createRequiredContext<FoodContextValue>(
   'useFood',
@@ -353,9 +355,9 @@ export function FoodProvider({
   const workingSource = planning ? plannedLog : foodLog;
   const value = useMemo<FoodContextValue>(
     () => ({
-      foodLog: current ? foodLog : NO_ENTRIES,
-      plannedLog: current ? plannedLog : NO_ENTRIES,
-      workingLog: current ? workingSource : NO_ENTRIES,
+      foodLog: current ? foodLog : NoFood.NO_ENTRIES,
+      plannedLog: current ? plannedLog : NoFood.NO_ENTRIES,
+      workingLog: current ? workingSource : NoFood.NO_ENTRIES,
       loadedDay,
       ready,
       reload,
@@ -369,7 +371,7 @@ export function FoodProvider({
       markMealEaten,
       copyToDays,
       replaceFoodEntries,
-      skippedMeals: current ? skippedMeals : NO_MEALS,
+      skippedMeals: current ? skippedMeals : NoFood.NO_MEALS,
       setMealSkipped,
     }),
     [

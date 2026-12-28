@@ -15,7 +15,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useMovement } from '@/domain/movement/MovementContext';
 import {
-  ACTIVITY_LABEL,
+  ActivityCatalog,
   activityShare,
   formatDistance,
   goalMinutesByDay,
@@ -58,7 +58,10 @@ export function MovementTrendCard({
   );
   const share = activityShare(entries)
     .slice(0, 3)
-    .map((a) => `${ACTIVITY_LABEL[a.activity]} ${Math.round(a.share * 100)}%`)
+    .map(
+      (a) =>
+        `${ActivityCatalog.ACTIVITY_LABEL[a.activity]} ${Math.round(a.share * 100)}%`,
+    )
     .join(' · ');
   const distanceM = entries.reduce((s, e) => s + (e.distanceM ?? 0), 0);
   const extras = [

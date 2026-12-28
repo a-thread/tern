@@ -1,7 +1,7 @@
 import React from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
-import { NO_SUBSCRIPTION, Plan } from './models/subscription';
+import { Subscriptions, Plan } from './models/subscription';
 import { createMemorySubscriptionRepository } from './subscription.repository';
 import { SubscriptionProvider, useSubscription } from './SubscriptionContext';
 
@@ -42,7 +42,7 @@ describe('SubscriptionContext', () => {
     const repo = createMemorySubscriptionRepository();
     jest
       .spyOn(repo, 'identify')
-      .mockResolvedValue({ ...NO_SUBSCRIPTION, active: true });
+      .mockResolvedValue({ ...Subscriptions.NO_SUBSCRIPTION, active: true });
     const { result } = setup(repo);
     await waitFor(() => expect(result.current.unlocked).toBe(true));
     expect(result.current.locked).toBe(false);

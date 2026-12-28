@@ -16,12 +16,14 @@ import { barDate } from '@/trends/models/barDate';
 import { TrendRange } from '@/trends/models/trendRange';
 import type { DigestionSlot } from '../../models/digestionSlots';
 
-const HEIGHT = 76;
-const ICON = 20;
-/** Bar fill by rating 1 to 5, as the sleep bars shade theirs. */
-const SHADES = [0.2, 0.4, 0.6, 0.8, 1];
-/** How long the whole row takes to rise, however many places it has. */
-const RISE_MS = 400;
+class ForecastBars {
+  static readonly HEIGHT = 76;
+  static readonly ICON = 20;
+  /** Bar fill by rating 1 to 5, as the sleep bars shade theirs. */
+  static readonly SHADES = [0.2, 0.4, 0.6, 0.8, 1];
+  /** How long the whole row takes to rise, however many places it has. */
+  static readonly RISE_MS = 400;
+}
 
 /**
  * A week as a forecast, each day's weather higher the better it went; longer ranges as bars.
@@ -44,7 +46,7 @@ export function DigestionForecast({
       return;
     }
     const run = Animated.stagger(
-      RISE_MS / rises.length,
+      ForecastBars.RISE_MS / rises.length,
       rises.map((v) =>
         Animated.timing(v, {
           toValue: 1,
@@ -116,13 +118,13 @@ export function DigestionForecast({
                     {
                       bottom:
                         ((rating - 1) / (DigestionScale.RATINGS.length - 1)) *
-                        (HEIGHT - ICON),
+                        (ForecastBars.HEIGHT - ForecastBars.ICON),
                     },
                   ]}
                 >
                   <Icon
                     name={digestionIcon(rating)}
-                    size={ICON}
+                    size={ForecastBars.ICON}
                     color={colors.glacierDeep}
                   />
                 </View>
@@ -132,14 +134,16 @@ export function DigestionForecast({
                   style={[
                     s.bar,
                     {
-                      height: (rating / DigestionScale.RATINGS.length) * HEIGHT,
+                      height:
+                        (rating / DigestionScale.RATINGS.length) *
+                        ForecastBars.HEIGHT,
                     },
                   ]}
                 >
                   <View
                     style={[
                       s.fill,
-                      { opacity: SHADES[Math.round(rating) - 1] },
+                      { opacity: ForecastBars.SHADES[Math.round(rating) - 1] },
                     ]}
                   />
                 </View>
@@ -174,7 +178,11 @@ export function DigestionForecast({
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    row: { flexDirection: 'row', height: HEIGHT, marginTop: space.md },
+    row: {
+      flexDirection: 'row',
+      height: ForecastBars.HEIGHT,
+      marginTop: space.md,
+    },
     column: { flex: 1, height: '100%' },
     fillColumn: { flex: 1 },
     weather: {
