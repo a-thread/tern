@@ -29,6 +29,7 @@ import CrashBoundary from '@/crash/components/CrashBoundary/CrashBoundary';
 import { installFatalHandler } from '@/crash/fatalErrors';
 import { startCrashReporting } from '@/crash/crashReporting';
 import { useLanguageReload } from '@/useLanguageReload';
+import { useFirstLaunchUpdate } from '@/useFirstLaunchUpdate';
 
 enableFreeze(true);
 // Order matters: see startCrashReporting.
@@ -37,6 +38,7 @@ installFatalHandler();
 
 export default function App() {
   useLanguageReload();
+  const updated = useFirstLaunchUpdate();
   const [loaded] = useFonts({
     Fraunces_500Medium,
     Fraunces_600SemiBold,
@@ -49,7 +51,7 @@ export default function App() {
     Manrope_700Bold,
   });
 
-  if (!loaded) {
+  if (!loaded || !updated) {
     return <LoadingScreen />;
   }
 
