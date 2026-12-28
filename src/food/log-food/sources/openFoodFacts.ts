@@ -16,8 +16,8 @@ import {
   portionsText,
 } from '@/domain/food/sources/foodApiLog';
 
+/** ODbL data. OFF asks for a User-Agent and gentle searching (useFoodSearch debounces). */
 class OpenFoodFactsApi {
-  /** ODbL data. OFF asks for a User-Agent and gentle searching (useFoodSearch debounces). */
   static readonly SEARCH_URL = 'https://search.openfoodfacts.org/search';
   static readonly PRODUCT_URL =
     'https://world.openfoodfacts.org/api/v2/product';

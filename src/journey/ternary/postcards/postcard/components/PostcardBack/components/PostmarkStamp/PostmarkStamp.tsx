@@ -5,8 +5,10 @@ import { font, postcardColors } from '@shared/theme';
 import { postmarkLines } from './utils/postmark';
 import { t } from '@shared/i18n/i18n';
 
-const SIZE = 78;
-const C = SIZE / 2;
+class StampShape {
+  static readonly SIZE = 78;
+  static readonly C = StampShape.SIZE / 2;
+}
 
 /**
  * A postcard's postmark: the place in a double ring, with cancel lines running onto the stamp.
@@ -15,26 +17,26 @@ const C = SIZE / 2;
 export function PostmarkStamp({ place }: { place: string }) {
   const lines = postmarkLines(place);
   // Centred as a block: 9 points a line.
-  const top = C - ((lines.length - 1) * 9) / 2 + 3;
+  const top = StampShape.C - ((lines.length - 1) * 9) / 2 + 3;
   return (
     <Svg
-      width={SIZE + 22}
-      height={SIZE}
-      viewBox={`0 0 ${SIZE + 22} ${SIZE}`}
+      width={StampShape.SIZE + 22}
+      height={StampShape.SIZE}
+      viewBox={`0 0 ${StampShape.SIZE + 22} ${StampShape.SIZE}`}
       style={{ marginRight: -26, marginTop: 14, zIndex: 2 }}
       accessibilityLabel={t('journey.postmarkStamp.postmark', { place })}
     >
       <Circle
-        cx={C}
-        cy={C}
+        cx={StampShape.C}
+        cy={StampShape.C}
         r={33}
         fill='none'
         stroke={postcardColors.postmark}
         strokeWidth={2}
       />
       <Circle
-        cx={C}
-        cy={C}
+        cx={StampShape.C}
+        cy={StampShape.C}
         r={25}
         fill='none'
         stroke={postcardColors.postmark}
@@ -43,7 +45,7 @@ export function PostmarkStamp({ place }: { place: string }) {
       {lines.map((line, i) => (
         <SvgText
           key={line}
-          x={C}
+          x={StampShape.C}
           y={top + i * 9}
           textAnchor='middle'
           fontFamily={font.bold}

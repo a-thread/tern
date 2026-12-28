@@ -5,9 +5,9 @@ import Svg, { ClipPath, Circle, Defs, Path } from 'react-native-svg';
 import { useTheme } from '@shared/theme/useTheme';
 import { t } from '@shared/i18n/i18n';
 
-const W = 200;
-const H = 190;
 class GlassShape {
+  static readonly W = 200;
+  static readonly H = 190;
   static readonly TOP = 22;
   static readonly BOTTOM = 177;
   static readonly GLASS =
@@ -44,7 +44,7 @@ function surfacePath(
   let d = `M ${-GlassShape.WAVE_LENGTH} ${GlassShape.BOTTOM + 20}`;
   for (
     let x = -GlassShape.WAVE_LENGTH;
-    x <= W + GlassShape.WAVE_LENGTH;
+    x <= GlassShape.W + GlassShape.WAVE_LENGTH;
     x += 6
   ) {
     const wave = Math.sin(
@@ -52,10 +52,10 @@ function surfacePath(
         Math.PI *
         2,
     );
-    const lean = (tilt * (x - W / 2)) / 50;
+    const lean = (tilt * (x - GlassShape.W / 2)) / 50;
     d += ` L ${x} ${(y + lean + wave * amplitude).toFixed(2)}`;
   }
-  return `${d} L ${W + GlassShape.WAVE_LENGTH} ${GlassShape.BOTTOM + 20} Z`;
+  return `${d} L ${GlassShape.W + GlassShape.WAVE_LENGTH} ${GlassShape.BOTTOM + 20} Z`;
 }
 
 /** `progress` 0–1; past the goal it just stays full. Still except when the level changes. */
@@ -121,7 +121,7 @@ export default function WaterGlass({
 
   return (
     <Svg
-      viewBox={`0 0 ${W} ${H}`}
+      viewBox={`0 0 ${GlassShape.W} ${GlassShape.H}`}
       width='100%'
       height={170}
       accessibilityRole='image'

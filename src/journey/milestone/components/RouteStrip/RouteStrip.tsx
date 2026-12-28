@@ -9,9 +9,9 @@ import { t } from '@shared/i18n/i18n';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
-const W = 240;
-const H = 46;
 class RouteShape {
+  static readonly W = 240;
+  static readonly H = 46;
   static readonly PAD = 8;
   static readonly SAMPLES = 60;
 }
@@ -19,8 +19,8 @@ class RouteShape {
 /** A point on the strip's gentle S for a place 0 to 1 along one migration. */
 function pointAt(f: number) {
   return {
-    x: RouteShape.PAD + f * (W - RouteShape.PAD * 2),
-    y: H / 2 + 11 * Math.sin(f * Math.PI * 2.5 + 0.6),
+    x: RouteShape.PAD + f * (RouteShape.W - RouteShape.PAD * 2),
+    y: RouteShape.H / 2 + 11 * Math.sin(f * Math.PI * 2.5 + 0.6),
   };
 }
 
@@ -93,9 +93,9 @@ export function RouteStrip({
 
   return (
     <Svg
-      width={W}
-      height={H}
-      viewBox={`0 0 ${W} ${H}`}
+      width={RouteShape.W}
+      height={RouteShape.H}
+      viewBox={`0 0 ${RouteShape.W} ${RouteShape.H}`}
       style={{ marginTop: 14 }}
       accessibilityLabel={t('journey.routeStrip.theRouteSoFar')}
     >

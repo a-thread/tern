@@ -11,11 +11,11 @@ import {
   type UsdaAccess,
 } from './usdaRequest';
 
+/**
+ * USDA FoodData Central: everyday foods with household portions. Branded foods come from Open
+ * Food Facts instead. Off without Supabase or EXPO_PUBLIC_USDA_API_KEY.
+ */
 class UsdaFields {
-  /**
-   * USDA FoodData Central: everyday foods with household portions. Branded foods come from Open
-   * Food Facts instead. Off without Supabase or EXPO_PUBLIC_USDA_API_KEY.
-   */
   static readonly MAX_PORTIONS = 8;
   // USDA identifies nutrients by id and by the older "nutrient number".
   // Foundation foods often report energy as an Atwater estimate instead of 1008.
@@ -28,6 +28,7 @@ class UsdaFields {
   static readonly CARBS = { ids: [1005], numbers: ['205'] };
   // Newer Foundation foods report fiber only by the AOAC 2011.25 method (2033).
   static readonly FIBER = { ids: [1079, 2033], numbers: ['291', '293'] };
+  static readonly KJ = { ids: [1062], numbers: ['268'] };
   // A size on its own says nothing: "1 large" is a large egg, not a large anything.
   static readonly SIZE_WORD =
     /^(small|medium|large|extra large|extra-large|jumbo|x-large)$/i;
@@ -78,8 +79,6 @@ export type UsdaFood = {
   foodMeasures?: UsdaMeasure[];
   foodPortions?: UsdaMeasure[];
 };
-
-const KJ = { ids: [1062], numbers: ['268'] };
 
 function nutrient(
   list: UsdaNutrient[],
@@ -211,7 +210,7 @@ export function usdaFoodToResult(f: UsdaFood): SearchResult | null {
   if (!name || f.fdcId === undefined) return null;
 
   const list = f.foodNutrients ?? [];
-  const kj = nutrient(list, KJ);
+  const kj = nutrient(list, UsdaFields.KJ);
   const kcal =
     nutrient(list, UsdaFields.KCAL) ??
     (kj !== undefined ? kj / 4.184 : undefined);
