@@ -137,13 +137,16 @@ Screenshots, App Privacy and Data safety stay manual.
 ## Looking up a stack position
 
 Each release keeps its source maps on the GitHub release, encrypted with `SOURCE_MAP_KEY` (keep
-every key you've used in your password manager). In Git Bash, with the report's version and platform:
+every key you've used in your password manager). In PowerShell 7, with the report's version and platform
+(`openssl` and `gzip` are the ones that come with Git):
 
-```bash
+```powershell
+$git = "$env:ProgramFiles\Git\usr\bin"
 gh release download v0.23.0 --pattern 'source-map-android-*'
-read -rsp 'SOURCE_MAP_KEY: ' SOURCE_MAP_KEY && export SOURCE_MAP_KEY
-openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -pass env:SOURCE_MAP_KEY \
-  -in source-map-android-0.23.0-*.gz.enc | gunzip > android.map
+$env:SOURCE_MAP_KEY = Read-Host 'SOURCE_MAP_KEY' -MaskInput
+& "$git\openssl.exe" enc -d -aes-256-cbc -pbkdf2 -md sha256 -pass env:SOURCE_MAP_KEY `
+  -in (Get-Item source-map-android-0.23.0-*.gz.enc).Name -out android.map.gz
+& "$git\gzip.exe" -d android.map.gz
 npx metro-symbolicate android.map 1 12345   # the numbers after the bundle's name
 ```
 
