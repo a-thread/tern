@@ -77,7 +77,11 @@ export function MedicationProvider({
   // narrower read can't replace the doses the viewed day needs.
   const viewing = useRef(day);
   viewing.current = day;
-  const { ready, reload } = useLoader(
+  const {
+    ready,
+    loaded: dosesLoaded,
+    reload,
+  } = useLoader(
     useCallback(
       async () => ({ from: day, doses: await repo.load(day, today) }),
       [repo, day, today],
@@ -165,7 +169,8 @@ export function MedicationProvider({
   useAward(
     WaypointSource.Medication,
     takenToday.size > 0 && dueToday.length === 0,
-    ready && medications.length > 0,
+    medications.length > 0,
+    { complete: dosesLoaded },
   );
   const yesterday = addDays(today, -1);
   const takenYesterday = useMemo(
@@ -184,8 +189,8 @@ export function MedicationProvider({
   useAward(
     WaypointSource.Medication,
     takenYesterday.size > 0 && dueYesterday.length === 0,
-    ready && medications.length > 0 && loaded.from <= yesterday,
-    { day: yesterday },
+    medications.length > 0 && loaded.from <= yesterday,
+    { day: yesterday, complete: dosesLoaded },
   );
 
   const value = useMemo<MedicationContextValue>(

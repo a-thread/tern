@@ -10,6 +10,8 @@ type AwardOptions = {
   day?: string;
   /** Default the rule's amount (a streak milestone varies). */
   points?: number;
+  /** Whether everything `earned` reads is in. Without it an award is paid but never taken back. */
+  complete?: boolean;
 };
 
 /** Keeps the source's award in sync with `earned` for today or yesterday.
@@ -19,7 +21,7 @@ export function useAward(
   source: WaypointSource,
   earned: boolean,
   active: boolean,
-  { day, points = pointsFor(source) }: AwardOptions = {},
+  { day, points = pointsFor(source), complete = true }: AwardOptions = {},
 ) {
   const { day: awardDay, addWaypoints, revokeWaypoints } = useWaypoints();
   const today = useDayKey();
@@ -28,11 +30,12 @@ export function useAward(
   useEffect(() => {
     if (!active || awardDay !== today || !isTodayOrYesterday(on, today)) return;
     if (earned) addWaypoints(points, source, on);
-    else revokeWaypoints(points, source, on);
+    else if (complete) revokeWaypoints(points, source, on);
   }, [
     source,
     earned,
     active,
+    complete,
     points,
     on,
     awardDay,

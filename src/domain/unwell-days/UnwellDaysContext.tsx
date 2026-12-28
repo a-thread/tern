@@ -17,6 +17,8 @@ const UNWELL_FAILURE = {
 
 type UnwellDaysContextValue = {
   ready: boolean;
+  /** The last read succeeded: only then is an unmarked day a well one. */
+  loaded: boolean;
   /** Reads the days again from storage. */
   reload: () => Promise<unknown>;
   /** HISTORY_DAYS days back from today, and any marked ahead. */
@@ -46,7 +48,7 @@ export function UnwellDaysProvider({
   children: React.ReactNode;
 }) {
   const today = useDayKey();
-  const { entries, ready, reload, change } = useSyncedList<string>(
+  const { entries, ready, loaded, reload, change } = useSyncedList<string>(
     useCallback(
       () =>
         repo.load(
@@ -101,6 +103,7 @@ export function UnwellDaysProvider({
   const value = useMemo<UnwellDaysContextValue>(
     () => ({
       ready,
+      loaded,
       reload,
       days,
       todayIsUnwell: days.has(today),
@@ -108,7 +111,7 @@ export function UnwellDaysProvider({
       keepUnwell,
       unmarkUnwell,
     }),
-    [ready, reload, days, today, markUnwell, keepUnwell, unmarkUnwell],
+    [ready, loaded, reload, days, today, markUnwell, keepUnwell, unmarkUnwell],
   );
 
   return (

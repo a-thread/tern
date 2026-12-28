@@ -35,6 +35,8 @@ const HISTORY_DAYS = 180;
 type MovementContextValue = {
   /** False until movement has loaded once. */
   ready: boolean;
+  /** The last reads succeeded: only then does a missing entry mean none. */
+  loaded: boolean;
   /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
   /** Movement tracking is switched on in Settings. */
@@ -125,6 +127,7 @@ export function MovementProvider({
   const {
     entries: manual,
     ready: manualReady,
+    loaded: manualLoaded,
     reload: reloadManual,
     change,
   } = useSyncedList(
@@ -134,7 +137,11 @@ export function MovementProvider({
 
   // Kept apart from the manual list, so the health app's timed re-reads never overwrite an unsaved entry.
   const [read, setRead] = useState<MovementEntry[]>([]);
-  const { ready: readReady, reload: reloadRead } = useLoader(
+  const {
+    ready: readReady,
+    loaded: readLoaded,
+    reload: reloadRead,
+  } = useLoader(
     useCallback(
       async () =>
         // A failed read keeps the last workouts and is logged, rather than reading as none.
@@ -153,6 +160,7 @@ export function MovementProvider({
     [manual, read, readWorkouts],
   );
   const ready = manualReady && readReady;
+  const loaded = manualLoaded && readLoaded;
 
   const forgetWorkouts = useCallback(() => workouts?.forget?.(), [workouts]);
   const reload = useCallback(async () => {
@@ -199,13 +207,14 @@ export function MovementProvider({
   useAward(
     WaypointSource.Movement,
     enabled && movedOn(entries, today),
-    enabled && ready,
+    enabled,
+    { complete: loaded },
   );
   useAward(
     WaypointSource.Movement,
     enabled && movedOn(entries, yesterday),
-    enabled && ready,
-    { day: yesterday },
+    enabled,
+    { day: yesterday, complete: loaded },
   );
 
   const add = useCallback<MovementContextValue['add']>(
@@ -292,6 +301,7 @@ export function MovementProvider({
   const value = useMemo<MovementContextValue>(
     () => ({
       ready,
+      loaded,
       reload,
       enabled,
       entries: enabled ? entries : [],
@@ -311,6 +321,7 @@ export function MovementProvider({
     }),
     [
       ready,
+      loaded,
       reload,
       enabled,
       entries,

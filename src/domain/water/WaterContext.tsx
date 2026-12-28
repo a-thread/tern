@@ -57,13 +57,13 @@ export function WaterProvider({
   repo: WaterRepository;
   children: React.ReactNode;
 }) {
-  const { settings } = useSettings();
+  const { settings, loaded: settingsLoaded } = useSettings();
   const today = useDayKey();
   const { day, editable } = useViewedDay();
 
   const [entries, setEntries] = useState<WaterEntry[]>([]);
   const [loadedDay, setLoadedDay] = useState<string | null>(null);
-  const { ready, reload } = useLoader(
+  const { ready, loaded, reload } = useLoader(
     useCallback(
       async () => ({ day, entries: await repo.load(day, day) }),
       [repo, day],
@@ -85,8 +85,8 @@ export function WaterProvider({
   useAward(
     WaypointSource.Water,
     reached,
-    enabled && ready && loadedDay === day && editable,
-    { day },
+    enabled && settingsLoaded && loadedDay === day && editable,
+    { day, complete: loaded },
   );
 
   const addWater = useCallback(

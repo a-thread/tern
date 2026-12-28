@@ -9,7 +9,7 @@ export function useSyncedList<T>(
   failureNote: string,
 ) {
   const [entries, setEntries] = useState<T[]>([]);
-  const { ready, reload } = useLoader(load, setEntries, failureNote);
+  const { ready, loaded, reload } = useLoader(load, setEntries, failureNote);
   const persist = usePersist(reload);
   const change = useCallback(
     (
@@ -22,5 +22,5 @@ export function useSyncedList<T>(
     },
     [persist],
   );
-  return { entries, ready, reload, change };
+  return { entries, ready, loaded, reload, change };
 }
