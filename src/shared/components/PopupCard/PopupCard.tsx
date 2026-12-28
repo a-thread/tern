@@ -2,8 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { font } from '@shared/theme';
-import { lightColors } from '@shared/theme/palette';
+import { font } from '../../theme';
+import { lightColors } from '../../theme/palette';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '../../i18n/i18n';
 

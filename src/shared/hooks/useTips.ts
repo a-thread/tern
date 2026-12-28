@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { HostInstance } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 
-import { useSettings } from '@/domain/settings/SettingsContext';
-import type { Tip } from '@/domain/settings/models/onboarding';
+import { useSettings } from '../../domain/settings/SettingsContext';
+import type { Tip } from '../../domain/settings/models/onboarding';
 import { measureInWindow, type Rect } from '../utils/measureInWindow';
 import { useWindowOrigin } from '../state/WindowOriginContext';
 

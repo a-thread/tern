@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { useAuth } from '@/domain/auth/AuthContext';
-import { useSettings } from '@/domain/settings/SettingsContext';
+import { useAuth } from '../../domain/auth/AuthContext';
+import { useSettings } from '../../domain/settings/SettingsContext';
 import { useFinishSetup } from './useFinishSetup';
 
 /**

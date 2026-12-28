@@ -4,7 +4,7 @@ import { StyleSheet, Text } from 'react-native';
 import { space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { storeName } from '@shared/utils/storeApp';
-import { useSubscription } from '@/domain/subscription/SubscriptionContext';
+import { useSubscription } from '../../domain/subscription/SubscriptionContext';
 import {
   hasTrial,
   Plan,
@@ -13,7 +13,7 @@ import {
   Tier,
   trialLabel,
   yearlySavings,
-} from '@/domain/subscription/models/subscription';
+} from '../../domain/subscription/models/subscription';
 import {
   TrialReminder,
   trialGetsReminder,

@@ -1,12 +1,12 @@
-import { Meal } from '@/domain/food/models/foodEntry';
-import { mealWord } from '@/domain/food/models/meals';
+import { Meal } from '../../domain/food/models/foodEntry';
+import { mealWord } from '../../domain/food/models/meals';
 import {
   clockTime,
   formatLongDate,
   formatShortDate,
   uses24HourClock,
   weekdayLetter,
-} from '@shared/utils/date';
+} from '../utils/date';
 import { formatDecimal, formatNumber } from './formatNumber';
 import { Lang, Language, t } from './i18n';
 import { listText } from './listText';

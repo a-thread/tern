@@ -8,20 +8,20 @@ import {
   type HostInstance,
 } from 'react-native';
 
-import { font, radius, space } from '@/shared/theme';
-import { themedStyles, useTheme } from '@/shared/theme/useTheme';
-import { Card, ProgressBar, Icon } from '@/shared/components/ui';
-import { useToast } from '@/shared/state/ToastContext';
+import { font, radius, space } from '@shared/theme';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
+import { Card, ProgressBar, Icon } from '@shared/components/ui';
+import { useToast } from '@shared/state/ToastContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { WaterLimits } from '@/domain/water/models/waterEntry';
 import { useWater } from '@/domain/water/WaterContext';
-import { useViewedDay } from '@/shared/state/ViewedDayContext';
-import { waterMessage } from '@/shared/components/WaterCard/models/waterMessage';
-import WaterGlass from '@/shared/components/WaterCard/components/WaterGlass/WaterGlass';
-import { useDrinkCelebration } from '@/shared/hooks/useDrinkCelebration';
-import { WaterSplashLayer } from '@/shared/components/WaterSplashLayer/WaterSplashLayer';
-import { t } from '@/shared/i18n/i18n';
-import { parseTyped } from '@/shared/i18n/typedNumber';
+import { useViewedDay } from '@shared/state/ViewedDayContext';
+import { waterMessage } from '@shared/components/WaterCard/models/waterMessage';
+import WaterGlass from '@shared/components/WaterCard/components/WaterGlass/WaterGlass';
+import { useDrinkCelebration } from '@shared/hooks/useDrinkCelebration';
+import { WaterSplashLayer } from '@shared/components/WaterSplashLayer/WaterSplashLayer';
+import { t } from '@shared/i18n/i18n';
+import { parseTyped } from '@shared/i18n/typedNumber';
 
 /** Today's water on the Food screen: progress toward the goal, quick-add drink sizes and an undo. */
 export default function WaterCard({ bare = false }: { bare?: boolean }) {

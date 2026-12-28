@@ -1,4 +1,4 @@
-import { Tip, Tips } from '@/domain/settings/models/onboarding';
+import { Tip, Tips } from '../../domain/settings/models/onboarding';
 import { todayTipText } from './todayTips';
 
 describe('todayTipText', () => {

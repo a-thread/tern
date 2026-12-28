@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { HostInstance } from 'react-native';
 
 import { useTips } from '@shared/hooks/useTips';
-import { Tip, Tips } from '@/domain/settings/models/onboarding';
+import { Tip, Tips } from '../../domain/settings/models/onboarding';
 import { journeyTipText } from '../models/journeyTips';
 
 /** Lets the tern finish flying in before a tip points at the map. */

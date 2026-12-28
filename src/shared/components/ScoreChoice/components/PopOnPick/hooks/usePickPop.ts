@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated } from 'react-native';
 
-import { useReduceMotion } from '@/shared/hooks/useReduceMotion';
+import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 
 /**
  * A quick scale dip and settle each time `picked` turns true, and a `burst`

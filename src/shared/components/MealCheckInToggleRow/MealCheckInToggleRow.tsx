@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ToggleRow } from '@shared/components/ui';
+import { ToggleRow } from '../ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { t } from '../../i18n/i18n';
 

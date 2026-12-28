@@ -1,6 +1,6 @@
-import { Tip } from '@/domain/settings/models/onboarding';
-import { Meals } from '@/domain/food/models/meals';
-import type { FoodEntry, Meal } from '@/domain/food/models/foodEntry';
+import { Tip } from '../../domain/settings/models/onboarding';
+import { Meals } from '../../domain/food/models/meals';
+import type { FoodEntry, Meal } from '../../domain/food/models/foodEntry';
 import { t } from '@shared/i18n/i18n';
 
 /** Null where there's nothing to point at. */

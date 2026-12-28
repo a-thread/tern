@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
-import { useAuth } from '@/domain/auth/AuthContext';
+import { useAuth } from '../../domain/auth/AuthContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { useWizard } from '../hooks/useWizard';
 import { WizardStep as Step } from '../models/wizardSteps';

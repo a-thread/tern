@@ -9,13 +9,13 @@ import {
 } from '@shared/state/ViewedDayContext';
 import { confirm } from '@shared/utils/confirm';
 import { addDays, dayKey } from '@shared/utils/date';
-import { createMemorySettingsRepository } from '@/domain/settings/settings.repository';
-import { SettingsProvider } from '@/domain/settings/SettingsContext';
-import { createMemoryDayNotesRepository } from '@/domain/day-notes/dayNotes.repository';
+import { createMemorySettingsRepository } from '../domain/settings/settings.repository';
+import { SettingsProvider } from '../domain/settings/SettingsContext';
+import { createMemoryDayNotesRepository } from '../domain/day-notes/dayNotes.repository';
 import {
   DayNotesProvider,
   useDayNotes,
-} from '@/domain/day-notes/DayNotesContext';
+} from '../domain/day-notes/DayNotesContext';
 import DayNoteScreen from './DayNoteScreen';
 
 jest.mock('@shared/utils/confirm', () => ({ confirm: jest.fn() }));

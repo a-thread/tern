@@ -4,19 +4,19 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@shared/state/ToastContext';
-import { createMemoryBackend } from '@/BackendContext';
-import { SettingsProvider } from '@/domain/settings/SettingsContext';
-import type { SubscriptionStatus } from '@/domain/subscription/models/subscription';
-import { createMemorySubscriptionRepository } from '@/domain/subscription/subscription.repository';
-import { SubscriptionProvider } from '@/domain/subscription/SubscriptionContext';
-import { createMemoryTipJarRepository } from '@/domain/tip-jar/tipJar.repository';
-import { TipJarProvider } from '@/domain/tip-jar/TipJarContext';
+import { createMemoryBackend } from '../../BackendContext';
+import { SettingsProvider } from '../../domain/settings/SettingsContext';
+import type { SubscriptionStatus } from '../../domain/subscription/models/subscription';
+import { createMemorySubscriptionRepository } from '../../domain/subscription/subscription.repository';
+import { SubscriptionProvider } from '../../domain/subscription/SubscriptionContext';
+import { createMemoryTipJarRepository } from '../../domain/tip-jar/tipJar.repository';
+import { TipJarProvider } from '../../domain/tip-jar/TipJarContext';
 import { AboutLinks } from './components/Letter/components/LetterRest/models/aboutLinks';
 import AboutScreen from './AboutScreen';
 
 // Null is local data with no accounts; a test sets it to try the account backend.
 let mockAuth: { session: null; openSignIn: jest.Mock } | null = null;
-jest.mock('@/domain/auth/AuthContext', () => ({ useAuth: () => mockAuth }));
+jest.mock('../../domain/auth/AuthContext', () => ({ useAuth: () => mockAuth }));
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({

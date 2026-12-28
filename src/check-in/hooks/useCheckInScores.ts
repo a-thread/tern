@@ -2,12 +2,12 @@ import { useRef, useState } from 'react';
 import { PanResponder } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
-import { useMood } from '@/domain/mood/MoodContext';
+import { useMood } from '../../domain/mood/MoodContext';
 import {
   clampScore,
   MoodMetric,
   MoodScale,
-} from '@/domain/mood/models/moodEntry';
+} from '../../domain/mood/models/moodEntry';
 import { ScoreRuler } from '../models/scoreRuler';
 
 /** The two scores being set, which one is showing, and the drag that changes it. */

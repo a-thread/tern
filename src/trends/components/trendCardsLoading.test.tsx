@@ -1,8 +1,8 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
-import { createMemoryBackend } from '@/BackendContext';
-import { SettingsProvider } from '@/domain/settings/SettingsContext';
+import { createMemoryBackend } from '../../BackendContext';
+import { SettingsProvider } from '../../domain/settings/SettingsContext';
 import { TrendRange } from '../models/trendRange';
 import { CaloriesTrendCard } from './CaloriesTrendCard/CaloriesTrendCard';
 import { EnergyTrendCard } from './EnergyTrendCard/EnergyTrendCard';
@@ -17,15 +17,15 @@ jest.mock('@react-navigation/native', () => ({
 
 // Every history read goes through this one.
 const mockRead = jest.fn();
-jest.mock('@/domain/water/WaterContext', () => {
+jest.mock('../../domain/water/WaterContext', () => {
   const water = { totalOz: 0, loadRange: () => mockRead([]) };
   return { useWater: () => water };
 });
-jest.mock('@/domain/movement/MovementContext', () => {
+jest.mock('../../domain/movement/MovementContext', () => {
   const movement = { todayMinutes: 0, loadRange: () => mockRead([]) };
   return { useMovement: () => movement };
 });
-jest.mock('@/domain/food/FoodContext', () => {
+jest.mock('../../domain/food/FoodContext', () => {
   const food = {
     foodLog: [],
     loadHistory: () => mockRead({}),
@@ -33,11 +33,11 @@ jest.mock('@/domain/food/FoodContext', () => {
   };
   return { useFood: () => food };
 });
-jest.mock('@/domain/weight/WeightContext', () => {
+jest.mock('../../domain/weight/WeightContext', () => {
   const weight = { weightEntries: [] };
   return { useWeight: () => weight };
 });
-jest.mock('@/domain/unwell-days/UnwellDaysContext', () => {
+jest.mock('../../domain/unwell-days/UnwellDaysContext', () => {
   const unwell = { days: [] };
   return { useUnwellDays: () => unwell };
 });

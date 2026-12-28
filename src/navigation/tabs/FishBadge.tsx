@@ -5,7 +5,7 @@ import { radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
-import { useTernary } from '@/domain/ternary/TernaryContext';
+import { useTernary } from '../../domain/ternary/TernaryContext';
 
 /** A fish on the Journey tab while a friend's fish waits for you; it pops in and wiggles. */
 export function FishBadge() {

@@ -4,9 +4,9 @@ import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useToast } from '@shared/state/ToastContext';
 import { addDays } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';
-import { useActivity } from '@/domain/activity/ActivityContext';
-import { useUnwellDays } from '@/domain/unwell-days/UnwellDaysContext';
-import { canEditUnwellDay } from '@/domain/unwell-days/models/unwellDayWindow';
+import { useActivity } from '../../domain/activity/ActivityContext';
+import { useUnwellDays } from '../../domain/unwell-days/UnwellDaysContext';
+import { canEditUnwellDay } from '../../domain/unwell-days/models/unwellDayWindow';
 import { easeLayout } from '../utils/easeLayout';
 
 export type UnwellDay = {

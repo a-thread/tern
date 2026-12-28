@@ -8,9 +8,9 @@ import { Group, SheetPage } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { confirm } from '@shared/utils/confirm';
 import { dayWord } from '@shared/utils/date';
-import type { RootStackParamList } from '@/navigation/types';
-import { useDayNotes } from '@/domain/day-notes/DayNotesContext';
-import { cleanDayNote } from '@/domain/day-notes/models/dayNote';
+import type { RootStackParamList } from '../navigation/types';
+import { useDayNotes } from '../domain/day-notes/DayNotesContext';
+import { cleanDayNote } from '../domain/day-notes/models/dayNote';
 import { DayNoteField } from './components/DayNoteField/DayNoteField';
 import { t } from '@shared/i18n/i18n';
 

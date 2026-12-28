@@ -5,9 +5,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import {
   type Trial,
   TrialUnit,
-} from '@/domain/subscription/models/subscription';
-import { createMemorySubscriptionRepository } from '@/domain/subscription/subscription.repository';
-import { SubscriptionProvider } from '@/domain/subscription/SubscriptionContext';
+} from '../../domain/subscription/models/subscription';
+import { createMemorySubscriptionRepository } from '../../domain/subscription/subscription.repository';
+import { SubscriptionProvider } from '../../domain/subscription/SubscriptionContext';
 import * as planChoice from './components/PlanChoice/PlanChoice';
 import PaywallScreen from './PaywallScreen';
 

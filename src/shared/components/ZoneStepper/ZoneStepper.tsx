@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Stepper } from '@shared/components/ui';
+import { Stepper } from '../ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { nudgeZone } from '@/domain/food/models/intakeZone';
 import { type CalorieZone } from '@/domain/settings/models/calorieZone';

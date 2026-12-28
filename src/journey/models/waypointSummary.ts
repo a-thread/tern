@@ -10,8 +10,8 @@ import {
 } from '../../domain/waypoints/models/waypoint';
 import { t } from '@shared/i18n/i18n';
 import { listText } from '@shared/i18n/listText';
-import { Meal } from '@/domain/food/models/foodEntry';
-import { mealWord } from '@/domain/food/models/meals';
+import { Meal } from '../../domain/food/models/foodEntry';
+import { mealWord } from '../../domain/food/models/meals';
 
 /** One line of "today" on the waypoints card: what was earned, and for how much. */
 export type EarnedLine = { label: string; points: number };

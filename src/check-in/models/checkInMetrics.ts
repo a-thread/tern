@@ -1,5 +1,5 @@
 import { t } from '@shared/i18n/i18n';
-import { MoodMetric } from '@/domain/mood/models/moodEntry';
+import { MoodMetric } from '../../domain/mood/models/moodEntry';
 
 export type CheckInMetric = { id: MoodMetric; label: string; hint: string };
 

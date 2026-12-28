@@ -6,7 +6,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { TernLogo } from '@shared/components/TernLogo/TernLogo';
 import TernMark from '@shared/components/TernMark/TernMark';
-import { useAuth } from '@/domain/auth/AuthContext';
+import { useAuth } from '../../domain/auth/AuthContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { useWizard } from '../hooks/useWizard';
 import { WizardStep as Step } from '../models/wizardSteps';

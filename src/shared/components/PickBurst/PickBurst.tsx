@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { useTheme } from '@shared/theme/useTheme';
+import { useTheme } from '../../theme/useTheme';
 import { BurstLooks, type BurstLook } from './models/burstLook';
 
 const PIECE = 10;

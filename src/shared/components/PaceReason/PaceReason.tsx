@@ -3,7 +3,7 @@ import { Text, type StyleProp, type TextStyle } from 'react-native';
 
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { PaceTrend, type PaceGap } from '@/domain/food/models/targetAdvice';
-import { t } from '@shared/i18n/i18n';
+import { t } from '../../i18n/i18n';
 
 /** Why a suggested target differs: the pace now, beside the pace the aim is for. */
 export function PaceReason({

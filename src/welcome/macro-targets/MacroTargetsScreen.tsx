@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Group, GroupLabel, ToggleRow } from '@shared/components/ui';
 import { MacroSplitPicker } from '@shared/components/MacroSplitPicker/MacroSplitPicker';
-import { useSettings } from '@/domain/settings/SettingsContext';
+import { useSettings } from '../../domain/settings/SettingsContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
 import { t } from '@shared/i18n/i18n';

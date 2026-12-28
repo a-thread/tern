@@ -9,9 +9,9 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 
-import { font, radius, space } from '@shared/theme';
-import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { GroupLabel, InfoDot, ProgressBar } from '@shared/components/ui';
+import { font, radius, space } from '../../theme';
+import { themedStyles, useTheme } from '../../theme/useTheme';
+import { GroupLabel, InfoDot, ProgressBar } from '../ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import {
@@ -36,8 +36,8 @@ import {
   fiberMinimumFor,
   fiberMinimumSource,
 } from '@/domain/settings/models/fiberMinimum';
-import { useViewedDay } from '@/shared/state/ViewedDayContext';
-import { dayWord } from '@/shared/utils/date';
+import { useViewedDay } from '../../state/ViewedDayContext';
+import { dayWord } from '../../utils/date';
 import { t } from '../../i18n/i18n';
 import { formatNumber } from '../../i18n/formatNumber';
 

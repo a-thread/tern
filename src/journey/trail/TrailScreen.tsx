@@ -3,7 +3,7 @@ import { StyleSheet, Text } from 'react-native';
 
 import { PopupCard, popup } from '@shared/components/PopupCard/PopupCard';
 import { gradients, space } from '@shared/theme';
-import { useSubscription } from '@/domain/subscription/SubscriptionContext';
+import { useSubscription } from '../../domain/subscription/SubscriptionContext';
 import { TrailPicker } from './components/TrailPicker/TrailPicker';
 import { t } from '@shared/i18n/i18n';
 

@@ -4,10 +4,10 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Lang, Language } from '@shared/i18n/i18n';
 import { ViewedDayProvider } from '@shared/state/ViewedDayContext';
-import { createMemoryBackend } from '@/BackendContext';
-import { SettingsProvider } from '@/domain/settings/SettingsContext';
-import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
-import { WeightProvider } from '@/domain/weight/WeightContext';
+import { createMemoryBackend } from '../BackendContext';
+import { SettingsProvider } from '../domain/settings/SettingsContext';
+import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
+import { WeightProvider } from '../domain/weight/WeightContext';
 import LogWeightScreen from './LogWeightScreen';
 
 const metrics = {

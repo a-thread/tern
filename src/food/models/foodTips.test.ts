@@ -1,6 +1,6 @@
 import { foodTipTargets, foodTipText } from './foodTips';
-import { Tip } from '@/domain/settings/models/onboarding';
-import { Meal, type FoodEntry } from '@/domain/food/models/foodEntry';
+import { Tip } from '../../domain/settings/models/onboarding';
+import { Meal, type FoodEntry } from '../../domain/food/models/foodEntry';
 
 const food = (id: string, meal: Meal) => ({ id, meal }) as FoodEntry;
 

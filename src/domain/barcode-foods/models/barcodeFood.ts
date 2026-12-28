@@ -1,5 +1,5 @@
-import type { FoodEntry } from '@/domain/food/models/foodEntry';
-import { parseMeasure } from '@/domain/food/models/measure';
+import type { FoodEntry } from '../../food/models/foodEntry';
+import { parseMeasure } from '../../food/models/measure';
 import { StoredShape } from '@shared/models/storedJson';
 
 /** A food someone added by hand after its barcode wasn't found, so the next scan finds it. */

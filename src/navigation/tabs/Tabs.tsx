@@ -15,7 +15,7 @@ import { TabAnchorsProvider } from './tabAnchors';
 import { AnchoredTabButton } from './AnchoredTabButton';
 import { TabPill } from './TabPill';
 import { FishBadge } from './FishBadge';
-import { useTernary } from '@/domain/ternary/TernaryContext';
+import { useTernary } from '../../domain/ternary/TernaryContext';
 import { t } from '@shared/i18n/i18n';
 
 class TabBarLayout {

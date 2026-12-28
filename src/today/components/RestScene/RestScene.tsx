@@ -16,7 +16,7 @@ import {
   type NoteLink,
 } from './components/RestCaption/RestCaption';
 import type { IconName } from '@shared/components/ui/Icon';
-import type { ScenePose } from '@/today/models/restScene';
+import type { ScenePose } from '../../models/restScene';
 import { SceneCanvas } from './models/sceneCanvas';
 
 interface RestSceneProps {

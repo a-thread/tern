@@ -1,8 +1,8 @@
 import React from 'react';
 
 import { Group, ToggleRow } from '@shared/components/ui';
-import { useSettings } from '@/domain/settings/SettingsContext';
-import { describeReminders } from '@/domain/settings/models/reminderDescriptions';
+import { useSettings } from '../../domain/settings/SettingsContext';
+import { describeReminders } from '../../domain/settings/models/reminderDescriptions';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { useWizard } from '../hooks/useWizard';
 import { WizardStep as Step } from '../models/wizardSteps';

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { font, space } from '@shared/theme';
-import { themedStyles } from '@shared/theme/useTheme';
-import { BottomSheet } from '@shared/components/ui';
+import { font, space } from '../../theme';
+import { themedStyles } from '../../theme/useTheme';
+import { BottomSheet } from '../ui';
 import WaterCard from './components/WaterCard/WaterCard';
-import { t } from '@shared/i18n/i18n';
+import { t } from '../../i18n/i18n';
 
 /** The viewed day's water as a sheet that slides up from the bottom, opened from Today's rows and the Food header. */
 export default function WaterSheet({

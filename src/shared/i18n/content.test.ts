@@ -1,11 +1,11 @@
 import { en, resources } from './resources';
 import { commonFoodNamesFor } from './content';
 import { Lang } from './i18n';
-import type { CommonFood } from '@/domain/common-foods/models/commonFoods';
-import { commonFoodsSeed } from '@/domain/common-foods/commonFoods.seed';
-import { MigrationRoute } from '@/domain/waypoints/models/migrationRoute';
-import { NetherlandsRoute } from '@/domain/waypoints/models/netherlandsRoute';
-import { TERN_FACTS } from '@/today/components/WeekStrip/utils/ternFacts';
+import type { CommonFood } from '../../domain/common-foods/models/commonFoods';
+import { commonFoodsSeed } from '../../domain/common-foods/commonFoods.seed';
+import { MigrationRoute } from '../../domain/waypoints/models/migrationRoute';
+import { NetherlandsRoute } from '../../domain/waypoints/models/netherlandsRoute';
+import { TERN_FACTS } from '../../today/components/WeekStrip/utils/ternFacts';
 import { routeStops as esStops } from './es/routeStops';
 import { ternFacts as esFacts } from './es/ternFacts';
 import { routeStops as ptStops } from './pt/routeStops';
@@ -61,7 +61,7 @@ describe.each([Lang.Es, Lang.Pt])('%s common food names', (lang) => {
   // Run scripts/translateCommonFoods.ts when this fails after a rebuild of the list.
   it('has a name for every common food, by id, and nothing else', () => {
     const foods = [
-      ...(require('@/domain/common-foods/commonFoods.json') as CommonFood[]),
+      ...(require('../../domain/common-foods/commonFoods.json') as CommonFood[]),
       ...commonFoodsSeed,
     ];
     const names = commonFoodNamesFor(lang)!;
