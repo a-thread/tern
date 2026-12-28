@@ -21,17 +21,20 @@ export async function answerReport(
   if (!isReport(report)) return { status: 400, body: 'not a report' };
 
   const { subject, text } = reportEmail(report, stopName);
-  const res = await deps.fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${deps.resendKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ from: deps.from, to: deps.to, subject, text }),
-  });
-  if (!res.ok) {
+  // Nothing retries a report, so every failure has to name it.
+  try {
+    const res = await deps.fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${deps.resendKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ from: deps.from, to: deps.to, subject, text }),
+    });
+    if (res.ok) return { status: 200, body: 'ok' };
     console.error(`Resend answered ${res.status} for report ${report.id}: ${await res.text()}`);
-    return { status: 502, body: 'could not send' };
+  } catch (e) {
+    console.error(`Could not reach Resend for report ${report.id}`, e);
   }
-  return { status: 200, body: 'ok' };
+  return { status: 502, body: 'could not send' };
 }

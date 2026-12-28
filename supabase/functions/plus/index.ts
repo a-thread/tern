@@ -48,12 +48,12 @@ const deps: Omit<PlusDeps, 'webhookSecret'> = {
     return data?.source ?? null;
   },
   expiry: async (userId) => {
-    const { data } = await db
+    const { data, error } = await db
       .from('entitlements')
       .select('plus_expires_at')
       .eq('user_id', userId)
       .maybeSingle();
-    return data && { expiresAt: data.plus_expires_at };
+    return { row: data && { expiresAt: data.plus_expires_at }, error };
   },
   grant: async (userId, expiresAt) => {
     const { error } = await db.from('entitlements').upsert({
