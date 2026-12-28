@@ -6,7 +6,8 @@
 #   update              platforms to send an update to: android, ios, all or empty
 set -euo pipefail
 
-last="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)"
+# Highest, not nearest: `git describe` can pick the lower of two tags on one commit.
+last="$(git tag --merged HEAD --list 'v[0-9]*' --sort=-v:refname | sed -n 1p)"
 stored="$(gh release download "$last" --pattern runtimes.json --output - 2>/dev/null || echo '{}')"
 
 update=()
