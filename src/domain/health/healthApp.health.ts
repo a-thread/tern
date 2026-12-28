@@ -1,13 +1,15 @@
 import { Linking, Platform } from 'react-native';
 
 import { healthEnabled } from './healthEnabled';
-import { loadHealthKit } from './healthkit';
-import { loadHealthConnect } from './healthConnect';
+import { HealthKitTypes, loadHealthKit } from './healthkit';
+import { askToReadAll, loadHealthConnect } from './healthConnect';
 import {
   createMemoryHealthAppRepository,
   type HealthAppRepository,
 } from './healthApp.repository';
+import { HealthAccess } from './models/healthAccess';
 import { HealthAppState } from './models/healthAppState';
+import { grantsOf, HealthType } from './models/healthType';
 
 // Google's documented link: the Play Store page, opening Health Connect's onboarding once installed.
 const HEALTH_CONNECT_STORE =
@@ -18,6 +20,17 @@ const HEALTH_CONNECT_WEB =
 // missing one can't be installed.
 const INSTALLABLE_FROM_SDK = 28;
 const BUILT_IN_FROM_SDK = 34;
+
+const KIT_TYPE = {
+  [HealthType.Steps]: HealthKitTypes.STEPS,
+  [HealthType.Workouts]: HealthKitTypes.WORKOUTS,
+  [HealthType.Sleep]: HealthKitTypes.SLEEP,
+};
+const CONNECT_RECORD = {
+  [HealthType.Steps]: 'Steps',
+  [HealthType.Workouts]: 'ExerciseSession',
+  [HealthType.Sleep]: 'SleepSession',
+};
 
 /** Apple Health on iPhone, Health Connect on Android; unavailable with the flag off or no package. */
 export function createHealthAppRepository(): HealthAppRepository {
@@ -39,6 +52,22 @@ function healthKitApp(): HealthAppRepository {
       }
     },
     openStore: async () => {},
+    askToRead: async (types) => {
+      try {
+        if (!health || !(await health.isAvailable()))
+          return grantsOf(types, () => HealthAccess.Unavailable);
+        await health.requestAuthorization(types.map((t) => KIT_TYPE[t]));
+        const unasked = await Promise.all(
+          types.map((t) => health.needsAuthorization([KIT_TYPE[t]])),
+        );
+        return grantsOf(types, (_, i) =>
+          unasked[i] ? HealthAccess.NeedsPermission : HealthAccess.Connected,
+        );
+      } catch (e) {
+        console.warn('Apple Health permission request failed', e);
+        return grantsOf(types, () => HealthAccess.NeedsPermission);
+      }
+    },
     // Tern's page in Settings; Health's own permissions sit under Health > Data Access & Devices.
     openSettings: async () => {
       await Linking.openSettings();
@@ -73,6 +102,13 @@ function healthConnectApp(): HealthAppRepository {
       } catch {
         await Linking.openURL(HEALTH_CONNECT_WEB);
       }
+    },
+    askToRead: async (types) => {
+      const access = await askToReadAll(
+        hc,
+        types.map((t) => CONNECT_RECORD[t]),
+      );
+      return grantsOf(types, (_, i) => access[i]);
     },
     // After two refusals Health Connect stops showing its sheet; only its own settings can grant then.
     openSettings: async () => {

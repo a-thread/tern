@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { HealthAccess } from '@/domain/health/models/healthAccess';
+import { HealthType } from '@/domain/health/models/healthType';
 import { useMovement } from '@/domain/movement/MovementContext';
 import { useSleep } from '@/domain/sleep/SleepContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
@@ -14,7 +15,7 @@ export function useConnectHealth() {
   const { settings } = useSettings();
   const movement = useMovement();
   const sleep = useSleep();
-  const { connect } = useActivity();
+  const { connect, askHealthAccess } = useActivity();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const healthApp = healthAppName();
@@ -23,22 +24,26 @@ export function useConnectHealth() {
     if (busy) return;
     setBusy(true);
     try {
-      const result = await connect();
       const wantsWorkouts =
         settings.trackMovement &&
         settings.healthData.readWorkouts &&
         movement.workoutsAvailable;
-      // Asked for on their own, so declining steps doesn't skip workouts; only a missing health app does.
+      const wanted = [HealthType.Steps];
+      if (wantsWorkouts) wanted.push(HealthType.Workouts);
+      if (settings.healthData.readSleep && sleep.available)
+        wanted.push(HealthType.Sleep);
+      // Only what was allowed is connected: connecting a declined type would ask for it again.
+      const answer = await askHealthAccess(wanted);
+      const allowed = (type: HealthType) =>
+        answer[type] === HealthAccess.Connected;
+      const result = allowed(HealthType.Steps)
+        ? await connect()
+        : (answer[HealthType.Steps] ?? HealthAccess.Unavailable);
       const workoutsAllowed =
         result === HealthAccess.Unavailable ||
         !wantsWorkouts ||
-        (await movement.connectWorkouts());
-      if (
-        result !== HealthAccess.Unavailable &&
-        settings.healthData.readSleep &&
-        sleep.available
-      )
-        await sleep.connect();
+        (allowed(HealthType.Workouts) && (await movement.connectWorkouts()));
+      if (allowed(HealthType.Sleep)) await sleep.connect();
       let message: string = t(
         'shared.useConnectHealth.ternStillNeedsPermission',
       );

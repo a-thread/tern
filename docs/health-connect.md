@@ -41,8 +41,8 @@ app targets API 36, as Google Play requires.
 ## History
 
 Health Connect only returns data from the 30 days before an app was first allowed, unless the app also
-holds `READ_HEALTH_DATA_HISTORY`. Tern asks for it on the same sheet as each type
-(`askToRead` in `src/domain/health/healthConnect.ts`), so Trends can reach back 180 days. Someone who
+holds `READ_HEALTH_DATA_HISTORY`. Tern asks for it in the same request as the types
+(`askToReadAll` in `src/domain/health/healthConnect.ts`), so Trends can reach back 180 days. Someone who
 allowed a type before this was added gets the ask by switching that type off and on, or from Health
 Connect's own settings. The library can't report whether it was granted, so Tern doesn't check.
 
@@ -68,7 +68,7 @@ the log. The first time nights are found, sleep tracking switches itself on, onc
 Each type (Steps, Workouts, Sleep) is a switch on Settings → Health data. Switching one on asks for that
 type's permission, and the row says what was read over the past week, or "Tern can't read these yet"
 with _Allow access_. Before anything is read, one _Connect_ button on the summary card asks for every
-switched-on type; after that, a type still waiting is asked for from its own row only.
+switched-on type in one request, as setup does; after that, a type still waiting is asked for from its own row only.
 Health Connect stops showing its permission sheet once a permission has been declined twice, so
 after a request comes back refused the row offers _Open Health Connect_ instead
 (`openHealthConnectSettings`), where Steps or Exercise can be turned on for Tern. _Sync now_ re-reads every type. Between returns to the app, the 5-minute re-read
