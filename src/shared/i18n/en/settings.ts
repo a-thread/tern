@@ -674,7 +674,7 @@ export const settings = {
       'Tern won’t suggest eating less right now. If food or weight is weighing on you, a doctor or someone you trust can help.',
     howThisWorks: 'How this works',
     suggestionsChangeYourTarget:
-      'Suggestions change your target by at most 100 a week and never apply on their own. Exercise is already in here, so workouts never add calories by themselves.',
+      'Changes are at most 100 a week, and only if you accept them.',
     howTheAdaptiveTarget: 'How the adaptive target works',
     ternComparesWhatYouve:
       "Tern compares what you've logged over the last {{windowDays}} days with how your trend weight moved, to work out how much you actually use.",
@@ -709,8 +709,7 @@ export const settings = {
     aDailyCalorieTarget: 'A daily calorie target and calorie counts',
     trackMacros: 'Track macros',
     proteinCarbAndFat: 'Protein, carb and fat targets',
-    targetsAreAReference:
-      "Targets are a reference point, not a limit. Tern won't alert you for going over, and going over never affects your streak or waypoints.",
+    targetsAreAReference: 'Targets are a reference point, not a limit.',
     mealsStillLogCalories:
       "Meals still log calories and macros in the background — they're just not shown as a target.",
   },
