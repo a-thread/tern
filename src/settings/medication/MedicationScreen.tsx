@@ -31,7 +31,7 @@ import {
   MedicationLimits,
 } from '../../domain/settings/models/medication';
 import { useSettings } from '../../domain/settings/SettingsContext';
-import TimeStepperRow from '../components/TimeStepperRow';
+import TimeStepperRow from '../components/TimeStepperRow/TimeStepperRow';
 import { ReminderTimeRow } from '../components/ReminderBlock/ReminderBlock';
 import { stepWeekday } from '../../domain/settings/models/reminderTimes';
 import { weekdayPlural } from '../../domain/settings/models/reminderDescriptions';

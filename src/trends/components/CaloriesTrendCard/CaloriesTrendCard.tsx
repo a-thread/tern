@@ -7,7 +7,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays } from '@shared/utils/date';
 import { TrendRange } from '../../models/trendRange';
-import { TrendCard, TrendFigure } from '../TrendCard';
+import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { MacroBox } from './components/MacroBox/MacroBox';
 import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
 import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';

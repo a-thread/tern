@@ -2,9 +2,9 @@ import React from 'react';
 
 import { Group, GroupLabel } from '@shared/components/ui';
 import { useSettings } from '../../domain/settings/SettingsContext';
-import { SettingsPage } from '../components/SettingsPage';
-import { MoodSettingsRows } from './components/MoodSettingsRows';
-import { MoodReminderRows } from '../components/MoodReminderRows';
+import { SettingsPage } from '../components/SettingsPage/SettingsPage';
+import { MoodSettingsRows } from './components/MoodSettingsRows/MoodSettingsRows';
+import { MoodReminderRows } from '../components/MoodReminderRows/MoodReminderRows';
 import { t } from '@shared/i18n/i18n';
 
 /** Settings › Mood and stress: the daily check-in, and its reminder. */

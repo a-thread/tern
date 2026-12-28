@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
 import { t } from '@shared/i18n/i18n';
-import { StepBars } from '../StepBars';
-import { TrendCard, TrendFigure } from '../TrendCard';
+import { StepBars } from '../StepBars/StepBars';
+import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
 import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';

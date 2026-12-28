@@ -5,7 +5,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Row, Icon } from '@shared/components/ui';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
-import { TierDot } from '@shared/components/TierDot';
+import { TierDot } from '@shared/components/TierDot/TierDot';
 import { FoodSource } from '@/domain/food/models/foodSource';
 import { t } from '@shared/i18n/i18n';
 

@@ -12,7 +12,7 @@ import {
   PushHeader,
   ToggleRow,
 } from '@shared/components/ui';
-import { TierDot } from '@shared/components/TierDot';
+import { TierDot } from '@shared/components/TierDot/TierDot';
 import { useFoodDisplay } from '../../domain/food/hooks/useFoodDisplay';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { intakeBarsNote } from './models/intakeBarsNote';

@@ -14,7 +14,7 @@ import Svg, {
 import { radius } from '@shared/theme';
 import { RestScenes, type ScenePose } from '@/today/models/restScene';
 import { SceneCanvas } from '@/today/components/RestScene/models/sceneCanvas';
-import { IceFloe } from './components/IceFloe';
+import { IceFloe } from './components/IceFloe/IceFloe';
 
 const { WIDTH, HEIGHT } = SceneCanvas;
 

@@ -4,7 +4,7 @@ import { font, radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import type { Tier } from '@/domain/food/models/foodEntry';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
-import { TierDot } from '@shared/components/TierDot';
+import { TierDot } from '@shared/components/TierDot/TierDot';
 import {
   tierGroupA11yLabel,
   tierGroupOf,

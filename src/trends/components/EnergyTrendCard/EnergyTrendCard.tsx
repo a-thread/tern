@@ -6,7 +6,7 @@ import { space } from '@shared/theme';
 import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { PointTapZones } from '@shared/components/PointTapZones/PointTapZones';
-import { TrendCard, TrendFigure } from '../TrendCard';
+import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
 import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
 import { useDayKey } from '@shared/hooks/useDayKey';

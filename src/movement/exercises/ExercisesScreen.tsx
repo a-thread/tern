@@ -25,7 +25,7 @@ import { addDays } from '@shared/utils/date';
 import { healthAppName } from '@shared/utils/healthApp';
 import { useUnits } from '../../domain/settings/hooks/useUnits';
 import { useMovement } from '../../domain/movement/MovementContext';
-import { ActivityGlyph } from '../components/ActivityGlyph';
+import { ActivityGlyph } from '../components/ActivityGlyph/ActivityGlyph';
 import type { MovementStackParamList } from '../navigation';
 import {
   ACTIVITY_INFO,

@@ -9,7 +9,7 @@ import { useTodayItems } from '../../hooks/useTodayItems';
 import { ItemRow } from '../ItemRow/ItemRow';
 import { Arrive } from './components/Arrive/Arrive';
 import { useArrivals } from './hooks/useArrivals';
-import { DoneBadge } from '../ItemRow/components/DoneBadge';
+import { DoneBadge } from '../ItemRow/components/DoneBadge/DoneBadge';
 import { foldedRows, foldLabel, foldSummary } from './models/doneFold';
 import { t } from '@shared/i18n/i18n';
 

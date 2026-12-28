@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import TernMark from '@shared/components/TernMark';
+import TernMark from '@shared/components/TernMark/TernMark';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import type { RootStackParamList } from '../../navigation/types';
 import { useWaypoints } from '../../domain/waypoints/WaypointsContext';
@@ -12,7 +12,7 @@ import {
 } from '../../domain/waypoints/models/milestone';
 import { daysWithWaypoints } from '../../domain/waypoints/models/waypoint';
 import { legFor, routeFraction } from '../models/waypointSummary';
-import WaypointBurst from '@shared/components/WaypointBurst';
+import WaypointBurst from '@shared/components/WaypointBurst/WaypointBurst';
 import { RouteStrip } from './components/RouteStrip/RouteStrip';
 import { SendPostcard } from '../components/SendPostcard/SendPostcard';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';

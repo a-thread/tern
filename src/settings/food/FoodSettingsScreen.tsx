@@ -3,12 +3,12 @@ import React from 'react';
 import { FootNote, Group, GroupLabel, ToggleRow } from '@shared/components/ui';
 import { space } from '@shared/theme';
 import { useSettings } from '../../domain/settings/SettingsContext';
-import { SettingsPage } from '../components/SettingsPage';
-import { CalorieTargetsRow } from './components/CalorieTargetsRow';
-import { FoodDisplayRow } from './components/FoodDisplayRow';
+import { SettingsPage } from '../components/SettingsPage/SettingsPage';
+import { CalorieTargetsRow } from './components/CalorieTargetsRow/CalorieTargetsRow';
+import { FoodDisplayRow } from './components/FoodDisplayRow/FoodDisplayRow';
 import { MealCheckInToggleRow } from '@shared/components/MealCheckInToggleRow/MealCheckInToggleRow';
-import { MealReminderRows } from '../components/MealReminderRows';
-import { EatReminderRows } from '../components/EatReminderRows';
+import { MealReminderRows } from '../components/MealReminderRows/MealReminderRows';
+import { EatReminderRows } from '../components/EatReminderRows/EatReminderRows';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 

@@ -16,7 +16,7 @@ import {
 import { TextField } from '../../components/TextField/TextField';
 import { MealServingsRow } from '../../components/MealServingsRow/MealServingsRow';
 import { useToast } from '@shared/state/ToastContext';
-import { TierDot } from '@shared/components/TierDot';
+import { TierDot } from '@shared/components/TierDot/TierDot';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import {

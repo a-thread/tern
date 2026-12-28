@@ -17,10 +17,10 @@ import {
 import type { SettingsStackParamList } from '../navigation/types';
 import { useData } from '../domain/settings/DataContext';
 import { useSettings } from '../domain/settings/SettingsContext';
-import { ProfileSection } from './components/ProfileSection';
-import { SectionRow } from './components/SectionRow';
-import { UnitsRow } from './components/UnitsRow';
-import { AccountSection } from './components/AccountSection';
+import { ProfileSection } from './components/ProfileSection/ProfileSection';
+import { SectionRow } from './components/SectionRow/SectionRow';
+import { UnitsRow } from './components/UnitsRow/UnitsRow';
+import { AccountSection } from './components/AccountSection/AccountSection';
 import { remindersSummary } from './models/settingsSummary';
 import { useHealthDataSummary } from './hooks/useHealthDataSummary';
 import { useSleepSummary } from './hooks/useSleepSummary';

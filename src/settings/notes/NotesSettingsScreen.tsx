@@ -2,7 +2,7 @@ import React from 'react';
 
 import { FootNote, Group, ToggleRow } from '@shared/components/ui';
 import { useSettings } from '../../domain/settings/SettingsContext';
-import { SettingsPage } from '../components/SettingsPage';
+import { SettingsPage } from '../components/SettingsPage/SettingsPage';
 import { t } from '@shared/i18n/i18n';
 
 /** Settings › Notes: whether Today offers a note for the day. Turning it off keeps what was written. */

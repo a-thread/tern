@@ -5,7 +5,7 @@ import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { TernLogo } from '@shared/components/TernLogo/TernLogo';
-import TernMark from '@shared/components/TernMark';
+import TernMark from '@shared/components/TernMark/TernMark';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { useWizard } from '../hooks/useWizard';
