@@ -91,7 +91,8 @@ The next release works out its own and, per platform: same runtime → an EAS up
 
 - An update skips the "try it on a phone, then promote" step below. It goes straight to every
   install with that runtime, **including builds already promoted to production in Play**.
-- The app downloads an update on one launch and runs it from the next.
+- At launch the app waits up to 3 seconds (`updates.fallbackToCacheTimeout`) for a new update,
+  so a fresh install sets up with the latest code. A slower download runs from the next launch.
 - Runtimes are recorded even while `OTA_RELEASES` is off, so the very next JavaScript-only
   release after turning it on is an update, with no store build first.
 - The Expo robot behind `EXPO_TOKEN` needs permission to publish updates.

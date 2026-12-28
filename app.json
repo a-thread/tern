@@ -11,7 +11,8 @@
       "policy": "fingerprint"
     },
     "updates": {
-      "url": "https://u.expo.dev/5a0739df-fa83-452d-8c31-92cd473ffa80"
+      "url": "https://u.expo.dev/5a0739df-fa83-452d-8c31-92cd473ffa80",
+      "fallbackToCacheTimeout": 3000
     },
     "ios": {
       "icon": {
