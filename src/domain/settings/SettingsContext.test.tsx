@@ -390,3 +390,77 @@ describe('onboarding on load', () => {
     expect(await onboardingFrom(repo)).toEqual(Onboarding.DONE);
   });
 });
+
+describe('after a failed load', () => {
+  async function setupUnreadable() {
+    const repo = createMemorySettingsRepository();
+    await repo.save({ ...initialSettings, firstName: 'Sam', weightGoalLb: 150 });
+    const read = repo.load;
+    repo.load = jest.fn(() => Promise.reject(new Error('unreadable')));
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const save = jest.spyOn(repo, 'save');
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <SettingsProvider repo={repo}>{children}</SettingsProvider>
+    );
+    const { result } = renderHook(() => useSettings(), { wrapper });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    return { result, repo, read, save };
+  }
+
+  afterEach(() => jest.restoreAllMocks());
+
+  it("doesn't save defaults over the settings it couldn't read", async () => {
+    const { result, read, save } = await setupUnreadable();
+
+    act(() => result.current.updateSettings({ trackWater: true }));
+
+    expect(save).not.toHaveBeenCalled();
+    expect(result.current.settings.trackWater).toBe(false);
+    expect(await read()).toMatchObject({
+      firstName: 'Sam',
+      weightGoalLb: 150,
+    });
+  });
+
+  it('saves again once a later load succeeds', async () => {
+    const { result, repo, read, save } = await setupUnreadable();
+    repo.load = read;
+    await act(async () => result.current.reload());
+
+    act(() => result.current.updateSettings({ trackWater: true }));
+
+    expect(save).toHaveBeenLastCalledWith(
+      expect.objectContaining({ firstName: 'Sam', trackWater: true }),
+    );
+  });
+
+  it("doesn't save when what it read couldn't be applied", async () => {
+    const { result, repo, save } = await setupUnreadable();
+    repo.load = async () => ({
+      get firstName(): string {
+        throw new Error('damaged');
+      },
+    });
+    await act(async () => result.current.reload());
+
+    act(() => result.current.updateSettings({ trackWater: true }));
+
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it('keeps unfinished setup unfinished when a later reload fails', async () => {
+    const repo = createMemorySettingsRepository();
+    await repo.save({ ...initialSettings, onboarding: Onboarding.NEW });
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <SettingsProvider repo={repo}>{children}</SettingsProvider>
+    );
+    const { result } = renderHook(() => useSettings(), { wrapper });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    repo.load = () => Promise.reject(new Error('unreadable'));
+
+    await act(async () => result.current.reload());
+
+    expect(result.current.settings.onboarding).toEqual(Onboarding.NEW);
+  });
+});
