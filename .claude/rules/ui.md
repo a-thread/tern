@@ -21,6 +21,18 @@ paths:
 - Navigation: `useRootNavigation()` / `useSettingsNavigation()` / `useTrendsNavigation()`, not a hand-typed `useNavigation<…>()`.
 - **Health app names**: say "Apple Health" or "Health Connect" in the UI with `healthAppName()`, never a literal.
 
+## Design and copy
+
+- **Mock first**: before building a new screen or a visible redesign, show a mockup of the whole page
+  and wait for a yes.
+- **Match what's there**: reuse the fonts, buttons, heroes and animations of the closest existing
+  screen before inventing new ones.
+- **Few words**: UI text is short and plain enough for someone who isn't tech savvy. Cut helper text
+  that repeats the screen.
+- **No flicker**: don't show a default or another option while a preference or data is still loading.
+- **Off means gone**: when a tracker or setting is off, nothing mentions it or depends on it. Check
+  Today, Food, Trends, Settings, reminders and footers.
+
 ## Accessibility
 
 - Every icon-only button gets an `accessibilityLabel`; buttons get `accessibilityRole='button'`.
