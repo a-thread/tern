@@ -69,7 +69,8 @@ src/
 - **Keep import lists short**: one import line per module (lint enforces it), and when a screen pulls
   in many Contexts just to wire one behaviour (pull to refresh across six of them), put that in a hook
   beside the screen (`useTodayRefresh`) so the screen imports one thing.
-- **Split by reason to change**: when a component would be edited for two unrelated reasons, make it two.
+- **Split by reason to change**: when a file (a component, Context, repository or model) would be edited
+  for two unrelated reasons, make it two.
 - **Comments say why, briefly**: one or two lines for a non-obvious rule, a magic number or a
   workaround. Don't restate the name or the code, walk through a function, or repeat product
   reasoning that belongs in `docs/design.md`.
@@ -92,6 +93,11 @@ src/
 - A database migration gets a PR of its own, merged before the code that needs it
   (`.claude/rules/supabase.md`).
 - PR titles are Conventional Commits; CI checks them and the release notes are written from them.
+- Keep PR descriptions and release notes short, using the PR template. Under testing, list only manual
+  checks, not CI results. Update the description when the branch changes.
+- Branches are `feat/…`, `fix/…` or another commit type, then plain words. Never `claude/…` or a hash.
+- No Claude co-author or "Generated with" lines in commits or PRs.
+- Commands for a person to run, in chat or in docs, are written for PowerShell.
 
 ## Verification
 

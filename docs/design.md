@@ -65,7 +65,7 @@ These are deliberate and worth preserving as the app grows:
    reminders, shrinks Today to medication, water and the check-in (logging stays one tap
    away), and is left out of the adaptive target. The step goal then climbs back from half over
    a few days, shown as a plain fact on the steps card. Rewards are for logging, never for
-   outcomes, and unwell days never reach friends, the flock or error reports.
+   outcomes, and unwell days never reach friends, the ternary or error reports.
 5. **Weight is shown as a trend with a visible fluctuation band.** Day-to-day deltas are
    deliberately de-emphasized because they're mostly water.
 6. **Food color is information, not judgment.** It maps to NOVA processing level, shows
