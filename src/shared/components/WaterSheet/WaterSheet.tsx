@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { BottomSheet } from '@shared/components/ui';
-import WaterCard from '../WaterCard/WaterCard';
+import WaterCard from './components/WaterCard/WaterCard';
 import { t } from '@shared/i18n/i18n';
 
 /** The viewed day's water as a sheet that slides up from the bottom, opened from Today's rows and the Food header. */

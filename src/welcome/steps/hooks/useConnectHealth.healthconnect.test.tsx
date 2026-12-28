@@ -18,7 +18,7 @@ import { createMemoryUnwellDaysRepository } from '@/domain/unwell-days/unwellDay
 import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
 import { useHealthDataActions } from '@/settings/health-data/hooks/useHealthDataActions';
 import { HealthRowState } from '@/settings/health-data/models/healthRows';
-import { ToastProvider } from '../state/ToastContext';
+import { ToastProvider } from '@shared/state/ToastContext';
 import { useConnectHealth } from './useConnectHealth';
 
 // The real Health Connect adapters over a fake of the library, to count the permission screens.

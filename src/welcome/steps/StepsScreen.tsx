@@ -6,7 +6,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, Icon, IconBadge, Row } from '@shared/components/ui';
 import { StepGoalSlider } from '@shared/components/StepGoalSlider/StepGoalSlider';
 import { healthAppName } from '@shared/utils/healthApp';
-import { useConnectHealth } from '@shared/hooks/useConnectHealth';
+import { useConnectHealth } from './hooks/useConnectHealth';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { HealthAccess } from '@/domain/health/models/healthAccess';

@@ -11,7 +11,7 @@ import {
 import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { t } from '@shared/i18n/i18n';
-import { RestOption } from '@/today/components/WeekStrip/utils/dayOptions';
+import { RestOption } from '../utils/dayOptions';
 
 /** Rest day or unwell day: what each does, and the one thing they share. */
 export function DayOptionsSheet({

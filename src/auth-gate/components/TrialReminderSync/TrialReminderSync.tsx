@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { syncTrialReminder } from '@/domain/settings/trialReminderSync';
+import { syncTrialReminder } from './utils/trialReminderSync';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 
 export function TrialReminderSync() {

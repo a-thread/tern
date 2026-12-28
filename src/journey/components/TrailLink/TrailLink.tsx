@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
-import { TRAIL_PALETTE } from '@shared/models/trailPalette';
+import { TRAIL_PALETTE } from '../../models/trailPalette';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { trailFor } from '@/domain/settings/models/trailColor';

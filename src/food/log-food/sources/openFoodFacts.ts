@@ -3,7 +3,7 @@ import { Lang, Language } from '@shared/i18n/i18n';
 import { accentsFor, restoreAccents } from './foodAccents';
 import { round1, toFiniteNumber } from '@shared/utils/number';
 import type { Tier } from '@/domain/food/models/foodEntry';
-import { servingPortion } from '@/domain/food/models/servingText';
+import { servingPortion } from '../models/servingText';
 import { isVolumeAmount } from '@/domain/food/models/volume';
 import { FoodApiError, getJson } from '@/domain/food/sources/http';
 import type { SearchResult } from '@/domain/food/sources/searchResult';

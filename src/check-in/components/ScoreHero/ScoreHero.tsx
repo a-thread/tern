@@ -18,7 +18,7 @@ import {
   scoreWord,
 } from '@/domain/mood/models/moodEntry';
 import { scoreColor, scoreTint, smile } from '../../utils/scoreColor';
-import MoodFace from '../MoodFace/MoodFace';
+import MoodFace from './components/MoodFace/MoodFace';
 import { ScoreRuler } from '../../models/scoreRuler';
 
 /** The face, the big number and the ruler that is dragged to change it. */

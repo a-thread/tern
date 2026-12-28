@@ -15,7 +15,7 @@ import { useMealCheckIns } from '@/domain/meal-check-ins/MealCheckInsContext';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { type useFoodTips } from '../../hooks/useFoodTips';
 import { AddRow } from '../AddRow/AddRow';
-import { MealCheckInRow } from '../MealCheckInRow/MealCheckInRow';
+import { MealCheckInRow } from './components/MealCheckInRow/MealCheckInRow';
 import { QuietRow } from '../QuietRow/QuietRow';
 import { SwipeToRemove } from '../SwipeToRemove/SwipeToRemove';
 import { FoodRow } from './components/FoodRow/FoodRow';

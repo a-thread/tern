@@ -1,6 +1,6 @@
-import type { MoodEntry } from '../../mood/models/moodEntry';
-import { isNap } from './isNap';
-import type { SleepNight } from './sleepNight';
+import type { MoodEntry } from '@/domain/mood/models/moodEntry';
+import { isNap } from '@/domain/sleep/models/isNap';
+import type { SleepNight } from '@/domain/sleep/models/sleepNight';
 
 export class SleepMood {
   static readonly SHORT_MINUTES = 6 * 60;

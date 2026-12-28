@@ -11,7 +11,7 @@ import { createMemorySubscriptionRepository } from '@/domain/subscription/subscr
 import { SubscriptionProvider } from '@/domain/subscription/SubscriptionContext';
 import { createMemoryTipJarRepository } from '@/domain/tip-jar/tipJar.repository';
 import { TipJarProvider } from '@/domain/tip-jar/TipJarContext';
-import { AboutLinks } from './models/aboutLinks';
+import { AboutLinks } from './components/Letter/components/LetterRest/models/aboutLinks';
 import AboutScreen from './AboutScreen';
 
 // Null is local data with no accounts; a test sets it to try the account backend.

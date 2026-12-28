@@ -14,7 +14,7 @@ import {
   HomemadeBatch,
   type SavedMealItem,
 } from '@/domain/saved-meals/models/savedMeals';
-import { typedServing } from '@/domain/food/models/servingText';
+import { typedServing } from '../../models/servingText';
 import { parseTyped } from '@shared/i18n/typedNumber';
 
 /** A food typed in by hand: what it's called, its serving, and the numbers as entered. */

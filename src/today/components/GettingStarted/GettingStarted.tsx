@@ -10,7 +10,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { HealthAppState } from '@/domain/health/models/healthAppState';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
-import { startItems, StartItem } from '../../models/gettingStarted';
+import { startItems, StartItem } from './models/gettingStarted';
 import { t } from '@shared/i18n/i18n';
 
 /** Rows tick off from what really happened. Pays no waypoints. */

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Animated, type StyleProp, type ViewStyle } from 'react-native';
 
-import { usePickPop } from '../../hooks/usePickPop';
+import { usePickPop } from './hooks/usePickPop';
 import { PickBurst } from '@shared/components/PickBurst/PickBurst';
 import type { BurstLook } from '@shared/components/PickBurst/models/burstLook';
 

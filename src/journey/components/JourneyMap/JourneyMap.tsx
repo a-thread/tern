@@ -14,7 +14,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { AnimatedPath } from '@shared/components/FlightPath';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { t } from '@shared/i18n/i18n';
-import { TRAIL_PALETTE } from '@shared/models/trailPalette';
+import { TRAIL_PALETTE } from '../../models/trailPalette';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { JourneyView } from '@/domain/settings/models/journeyView';
 import { trailFor } from '@/domain/settings/models/trailColor';

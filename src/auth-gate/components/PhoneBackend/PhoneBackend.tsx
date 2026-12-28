@@ -2,7 +2,7 @@ import React from 'react';
 
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
 import { BackendProvider } from '@/BackendContext';
-import { usePhoneBackend } from '../../hooks/usePhoneBackend';
+import { usePhoneBackend } from './hooks/usePhoneBackend';
 import { type LapsedAccount } from '../../models/lapsedAccount';
 
 /** The phone's own log; for a lapsed account, with its log copied down first. */

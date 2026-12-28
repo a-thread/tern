@@ -12,7 +12,7 @@ import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { RestScene } from '../RestScene/RestScene';
 import { easeLayout } from '../../utils/easeLayout';
 import { CalmKind, type CalmDay } from '../../hooks/useCalmDay';
-import { useScenery } from '../../hooks/useScenery';
+import { useScenery } from './hooks/useScenery';
 import { useUnwellDay } from '../../hooks/useUnwellDay';
 import {
   pastRestCopy,

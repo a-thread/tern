@@ -1,5 +1,9 @@
 import { addDays, parseDayKey } from '@shared/utils/date';
-import { manualTimes, SleepSource, type SleepNight } from './sleepNight';
+import {
+  manualTimes,
+  SleepSource,
+  type SleepNight,
+} from '@/domain/sleep/models/sleepNight';
 import { sleepMoodContrast } from './sleepMoodContrast';
 
 /** Waking at 6 am, or a nap from 2 pm when it's under an hour. */
