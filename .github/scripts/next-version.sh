@@ -8,7 +8,8 @@ shipped=(src assets plugins App.tsx app.json app.config.ts eas.json package.json
   .github/scripts/native-changes.sh .github/scripts/runtime-version.sh .github/scripts/wait-for-job.sh)
 if [ "${FORCE:-}" = 1 ]; then shipped=(.); fi
 
-last="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)"
+# Highest, not nearest: `git describe` can pick the lower of two tags on one commit.
+last="$(git tag --merged HEAD --list 'v[0-9]*' --sort=-v:refname | sed -n 1p)"
 range="${last:+$last..}HEAD"
 current="${last#v}"
 current="${current:-0.0.0}"
