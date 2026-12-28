@@ -20,11 +20,11 @@ import {
   accountsIn,
   isAccountId,
   isWebhookAuthorized,
+  parseWebhook,
   plusFrom,
   serverKey,
   stillCounts,
   type Subscriber,
-  type WebhookEvent,
 } from './entitlement.ts';
 
 const db = createClient(
@@ -94,10 +94,11 @@ Deno.serve(async (req) => {
   try {
     const secret = Deno.env.get('REVENUECAT_WEBHOOK_SECRET') ?? '';
     if (isWebhookAuthorized(req.headers.get('Authorization'), secret)) {
-      const body = (await req.json()) as { event?: WebhookEvent };
-      const accounts = accountsIn(body.event ?? {});
+      const event = parseWebhook(await req.text());
+      if (!event) return new Response('Not a webhook event', { status: 400 });
+      const accounts = accountsIn(event);
       console.log(
-        `webhook ${body.event?.type ?? '?'} for ${body.event?.app_user_id ?? '?'}: accounts [${accounts.join(', ')}]`,
+        `webhook ${event.type ?? '?'} for ${event.app_user_id ?? '?'}: accounts [${accounts.join(', ')}]`,
       );
       for (const userId of accounts) await lookUp(userId);
       return new Response('ok');

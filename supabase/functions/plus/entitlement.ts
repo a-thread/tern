@@ -18,6 +18,20 @@ export type WebhookEvent = {
   transferred_to?: string[];
 };
 
+/** The event in a webhook's body, or null if it isn't one. */
+export function parseWebhook(body: string): WebhookEvent | null {
+  let event: unknown;
+  try {
+    event = (JSON.parse(body) as { event?: unknown } | null)?.event;
+  } catch {
+    return null;
+  }
+  if (typeof event !== 'object' || event === null || Array.isArray(event)) return null;
+  const { aliases, transferred_from, transferred_to } = event as Record<string, unknown>;
+  const lists = [aliases, transferred_from, transferred_to];
+  return lists.every((list) => list == null || Array.isArray(list)) ? (event as WebhookEvent) : null;
+}
+
 /**
  * Every Tern account an event touches. The app names RevenueCat customers by their Tern
  * user id once signed in; anonymous ids ($RCAnonymousID:…) aren't accounts, and a transfer
