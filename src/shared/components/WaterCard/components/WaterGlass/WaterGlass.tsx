@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing } from 'react-native';
 import Svg, { ClipPath, Circle, Defs, Path } from 'react-native-svg';
 
-import { useTheme } from '@/shared/theme/useTheme';
-import { t } from '@/shared/i18n/i18n';
+import { useTheme } from '@shared/theme/useTheme';
+import { t } from '@shared/i18n/i18n';
 
 const W = 200;
 const H = 190;

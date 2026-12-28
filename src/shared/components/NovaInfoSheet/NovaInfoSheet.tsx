@@ -8,9 +8,9 @@ import {
   View,
 } from 'react-native';
 
-import { BottomSheet } from '@shared/components/ui';
-import { font, space } from '@shared/theme';
-import { themedStyles, useTheme } from '@shared/theme/useTheme';
+import { BottomSheet } from '../ui';
+import { font, space } from '../../theme';
+import { themedStyles, useTheme } from '../../theme/useTheme';
 import { TierGroups } from '@/domain/food/models/tierGroups';
 import { TierDot } from '../TierDot/TierDot';
 import { FoodTypeInfos } from './models/foodTypeInfo';

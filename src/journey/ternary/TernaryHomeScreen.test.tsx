@@ -4,20 +4,20 @@ import { AccessibilityInfo, Alert } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@shared/state/ToastContext';
-import { createMemoryBackend } from '@/BackendContext';
-import { SettingsProvider } from '@/domain/settings/SettingsContext';
+import { createMemoryBackend } from '../../BackendContext';
+import { SettingsProvider } from '../../domain/settings/SettingsContext';
 import {
   type AppSettings,
   initialSettings,
-} from '@/domain/settings/models/appSettings';
-import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
-import { SavedMealsProvider } from '@/domain/saved-meals/SavedMealsContext';
-import { SubscriptionProvider } from '@/domain/subscription/SubscriptionContext';
-import { createMemorySubscriptionRepository } from '@/domain/subscription/subscription.repository';
-import { TernaryProvider } from '@/domain/ternary/TernaryContext';
-import { createMemoryTernaryRepository } from '@/domain/ternary/ternary.repository';
-import { sampleTernary } from '@/domain/ternary/ternary.mock';
-import { Milestones } from '@/domain/waypoints/models/milestone';
+} from '../../domain/settings/models/appSettings';
+import { WaypointsProvider } from '../../domain/waypoints/WaypointsContext';
+import { SavedMealsProvider } from '../../domain/saved-meals/SavedMealsContext';
+import { SubscriptionProvider } from '../../domain/subscription/SubscriptionContext';
+import { createMemorySubscriptionRepository } from '../../domain/subscription/subscription.repository';
+import { TernaryProvider } from '../../domain/ternary/TernaryContext';
+import { createMemoryTernaryRepository } from '../../domain/ternary/ternary.repository';
+import { sampleTernary } from '../../domain/ternary/ternary.mock';
+import { Milestones } from '../../domain/waypoints/models/milestone';
 import TernaryHomeScreen from './TernaryHomeScreen';
 import RecipeSwapScreen from './recipe-swap/RecipeSwapScreen';
 import RecipeScreen from './recipe-swap/recipe/RecipeScreen';

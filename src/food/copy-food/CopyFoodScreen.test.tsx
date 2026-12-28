@@ -2,7 +2,7 @@ import React from 'react';
 import { render, fireEvent, act, waitFor } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { createMemoryBackend } from '@/BackendContext';
+import { createMemoryBackend } from '../../BackendContext';
 import { createMigratedSqlJsDb } from '@shared/backend/localDb.sqljs';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { ViewedDayProvider } from '@shared/state/ViewedDayContext';
@@ -12,11 +12,11 @@ import {
   formatLongDate,
   formatShortDate,
 } from '@shared/utils/date';
-import { SettingsProvider } from '@/domain/settings/SettingsContext';
-import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
-import { createLocalFoodRepository } from '@/domain/food/food.repository.local';
-import { FoodProvider } from '@/domain/food/FoodContext';
-import { Meal } from '@/domain/food/models/foodEntry';
+import { SettingsProvider } from '../../domain/settings/SettingsContext';
+import { WaypointsProvider } from '../../domain/waypoints/WaypointsContext';
+import { createLocalFoodRepository } from '../../domain/food/food.repository.local';
+import { FoodProvider } from '../../domain/food/FoodContext';
+import { Meal } from '../../domain/food/models/foodEntry';
 import CopyFoodScreen from './CopyFoodScreen';
 
 const today = dayKey();

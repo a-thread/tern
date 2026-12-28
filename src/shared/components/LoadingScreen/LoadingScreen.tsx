@@ -7,7 +7,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
-import type { ColorToken } from '@shared/theme/palette';
+import type { ColorToken } from '../../theme/palette';
 import { themedStyles, useTheme } from '../../theme/useTheme';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import LoadingBird from '../LoadingBird/LoadingBird';

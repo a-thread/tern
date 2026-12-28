@@ -3,10 +3,10 @@ import { Animated } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as Haptics from 'expo-haptics';
 
-import { useReduceMotion } from '@shared/hooks/useReduceMotion';
+import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { ScoreChoice } from './ScoreChoice';
 
-jest.mock('@shared/hooks/useReduceMotion', () => ({
+jest.mock('../../hooks/useReduceMotion', () => ({
   useReduceMotion: jest.fn(() => false),
 }));
 jest.mock('expo-haptics', () => ({ selectionAsync: jest.fn() }));

@@ -3,10 +3,10 @@ import { StyleSheet } from 'react-native';
 
 import { FootNote, Group, ToggleRow } from '@shared/components/ui';
 import { MealCheckInToggleRow } from '@shared/components/MealCheckInToggleRow/MealCheckInToggleRow';
-import { useSettings } from '@/domain/settings/SettingsContext';
+import { useSettings } from '../../domain/settings/SettingsContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
-import { space } from '@/shared/theme';
+import { space } from '@shared/theme';
 import { t } from '@shared/i18n/i18n';
 
 /** Turning calories on here also shows the counts, since that's what was asked for. */

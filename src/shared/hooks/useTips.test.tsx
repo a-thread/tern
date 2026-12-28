@@ -2,13 +2,13 @@ import React from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import type { HostInstance } from 'react-native';
 
-import { createMemorySettingsRepository } from '@/domain/settings/settings.repository';
+import { createMemorySettingsRepository } from '../../domain/settings/settings.repository';
 import {
   SettingsProvider,
   useSettings,
-} from '@/domain/settings/SettingsContext';
-import { initialSettings } from '@/domain/settings/models/appSettings';
-import { Onboarding, Tip } from '@/domain/settings/models/onboarding';
+} from '../../domain/settings/SettingsContext';
+import { initialSettings } from '../../domain/settings/models/appSettings';
+import { Onboarding, Tip } from '../../domain/settings/models/onboarding';
 import { WindowOriginContext } from '../state/WindowOriginContext';
 import { useTips } from './useTips';
 

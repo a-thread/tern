@@ -12,7 +12,7 @@ import {
   ToggleRow,
 } from '@shared/components/ui';
 import { Units } from '@shared/utils/units';
-import { useSettings } from '@/domain/settings/SettingsContext';
+import { useSettings } from '../../domain/settings/SettingsContext';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
 import { t } from '@shared/i18n/i18n';

@@ -3,10 +3,10 @@ import type { HostInstance } from 'react-native';
 
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useTips } from '@shared/hooks/useTips';
-import { useSettings } from '@/domain/settings/SettingsContext';
-import { useActivity } from '@/domain/activity/ActivityContext';
+import { useSettings } from '../../domain/settings/SettingsContext';
+import { useActivity } from '../../domain/activity/ActivityContext';
 import { useUnwellDays } from '../../domain/unwell-days/UnwellDaysContext';
-import { Tip, Tips } from '@/domain/settings/models/onboarding';
+import { Tip, Tips } from '../../domain/settings/models/onboarding';
 import { showsRestLink } from '../models/restLink';
 import { todayTipText } from '../models/todayTips';
 import { useTabAnchors } from '../../navigation/tabs/tabAnchors';

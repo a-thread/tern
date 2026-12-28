@@ -21,7 +21,7 @@ import type { SubscriptionStatus } from '../domain/subscription/models/subscript
 import JourneyScreen from './JourneyScreen';
 
 const mockNavigate = jest.fn();
-jest.mock('@/domain/activity/ActivityContext', () => ({
+jest.mock('../domain/activity/ActivityContext', () => ({
   useActivity: () => ({ goalReachable: true }),
 }));
 jest.mock('@react-navigation/native', () => ({

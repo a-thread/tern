@@ -1,8 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { font } from '@shared/theme';
-import { themedStyles } from '@shared/theme/useTheme';
+import { font } from '../../theme';
+import { themedStyles } from '../../theme/useTheme';
 
 export function LinkButton({
   label,

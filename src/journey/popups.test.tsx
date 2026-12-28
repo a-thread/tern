@@ -35,13 +35,13 @@ import { sampleTernary } from '../domain/ternary/ternary.mock';
 
 // The waypoints card asks whether a goal day can be reached today and what was skipped; the
 // streak card, the streak and freezes held.
-jest.mock('@/domain/activity/ActivityContext', () => ({
+jest.mock('../domain/activity/ActivityContext', () => ({
   useActivity: () => ({ goalReachable: true, streak: 12, freezes: 1 }),
 }));
-jest.mock('@/domain/movement/MovementContext', () => ({
+jest.mock('../domain/movement/MovementContext', () => ({
   useMovement: () => ({ enabled: false }),
 }));
-jest.mock('@/domain/food/FoodContext', () => ({
+jest.mock('../domain/food/FoodContext', () => ({
   useFood: () => ({ skippedMeals: [] }),
 }));
 jest.mock('@shared/state/ViewedDayContext', () => ({

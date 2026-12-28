@@ -1,15 +1,15 @@
 import React from 'react';
 
 import { FootNote, GroupLabel } from '@shared/components/ui';
-import { useData } from '@/domain/settings/DataContext';
-import { useAuth } from '@/domain/auth/AuthContext';
+import { useData } from '../../domain/settings/DataContext';
+import { useAuth } from '../../domain/auth/AuthContext';
 import { SettingsPage } from '../components/SettingsPage/SettingsPage';
 import { DataSection } from './components/DataSection/DataSection';
 import { PlusSection } from './components/PlusSection/PlusSection';
 import { LogOutSection } from './components/LogOutSection/LogOutSection';
 import { AppointmentSummary } from './components/AppointmentSummary/AppointmentSummary';
 import { ConsentSection } from './components/ConsentSection/ConsentSection';
-import { useHealthConsent } from '@/domain/consent/HealthConsentContext';
+import { useHealthConsent } from '../../domain/consent/HealthConsentContext';
 import { t } from '@shared/i18n/i18n';
 
 export default function DataSettingsScreen() {

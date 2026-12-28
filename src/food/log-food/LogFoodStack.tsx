@@ -6,7 +6,7 @@ import {
 
 import type { RootStackParamList } from '../../navigation/types';
 import { useBackend } from '../../BackendContext';
-import { BarcodeFoodsProvider } from '@/domain/barcode-foods/BarcodeFoodsContext';
+import { BarcodeFoodsProvider } from '../../domain/barcode-foods/BarcodeFoodsContext';
 import LogFoodScreen from './search/LogFoodScreen';
 import BarcodeScanScreen from './barcode-scan/BarcodeScanScreen';
 import FoodDetailScreen from './food-detail/FoodDetailScreen';

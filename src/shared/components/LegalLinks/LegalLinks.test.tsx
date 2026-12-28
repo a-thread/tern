@@ -2,7 +2,7 @@ import React from 'react';
 import { Linking } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
 
-import { ToastProvider } from '@shared/state/ToastContext';
+import { ToastProvider } from '../../state/ToastContext';
 import { LegalLinks } from './LegalLinks';
 import { LegalUrls, legalLinks } from './utils/legalLinks';
 

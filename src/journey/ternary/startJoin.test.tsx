@@ -3,17 +3,17 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@shared/state/ToastContext';
-import { createMemoryBackend } from '@/BackendContext';
-import { SettingsProvider } from '@/domain/settings/SettingsContext';
+import { createMemoryBackend } from '../../BackendContext';
+import { SettingsProvider } from '../../domain/settings/SettingsContext';
 import { mockPlus } from '../../domain/subscription/subscription.mock';
-import { initialSettings } from '@/domain/settings/models/appSettings';
-import { WaypointsProvider } from '@/domain/waypoints/WaypointsContext';
-import { TernaryProvider } from '@/domain/ternary/TernaryContext';
+import { initialSettings } from '../../domain/settings/models/appSettings';
+import { WaypointsProvider } from '../../domain/waypoints/WaypointsContext';
+import { TernaryProvider } from '../../domain/ternary/TernaryContext';
 import {
   createMemoryTernaryRepository,
   type TernaryRepository,
-} from '@/domain/ternary/ternary.repository';
-import { RouteId } from '@/domain/waypoints/models/routes';
+} from '../../domain/ternary/ternary.repository';
+import { RouteId } from '../../domain/waypoints/models/routes';
 import { TernaryIntro } from './components/TernaryIntro/TernaryIntro';
 import StartTernaryScreen from './start/StartTernaryScreen';
 import JoinTernaryScreen from './join/JoinTernaryScreen';

@@ -1,6 +1,6 @@
-import { useAuth } from '@/domain/auth/AuthContext';
-import { useSubscription } from '@/domain/subscription/SubscriptionContext';
-import { isPlusLapsed } from '@/domain/subscription/models/subscription';
+import { useAuth } from '../../domain/auth/AuthContext';
+import { useSubscription } from '../../domain/subscription/SubscriptionContext';
+import { isPlusLapsed } from '../../domain/subscription/models/subscription';
 
 /** False until the store answers. */
 export function usePlusLapsed(): boolean {

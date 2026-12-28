@@ -4,9 +4,9 @@ import type { HostInstance } from 'react-native';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useTips } from '@shared/hooks/useTips';
 import { t } from '@shared/i18n/i18n';
-import { useFood } from '@/domain/food/FoodContext';
-import { Meals } from '@/domain/food/models/meals';
-import { Tip, Tips } from '@/domain/settings/models/onboarding';
+import { useFood } from '../../domain/food/FoodContext';
+import { Meals } from '../../domain/food/models/meals';
+import { Tip, Tips } from '../../domain/settings/models/onboarding';
 import { foodTipTargets, foodTipText } from '../models/foodTips';
 
 /** Each applies only when its row is there to point at. */

@@ -7,18 +7,18 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, SheetPage } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { dayWord } from '@shared/utils/date';
-import type { RootStackParamList } from '@/navigation/types';
-import { Meal } from '@/domain/food/models/foodEntry';
-import { useMealCheckIns } from '@/domain/meal-check-ins/MealCheckInsContext';
+import type { RootStackParamList } from '../../navigation/types';
+import { Meal } from '../../domain/food/models/foodEntry';
+import { useMealCheckIns } from '../../domain/meal-check-ins/MealCheckInsContext';
 import {
   MEAL_SCORES,
   MealCheckInMetric,
   mealScoreWord,
-} from '@/domain/meal-check-ins/models/mealCheckIn';
+} from '../../domain/meal-check-ins/models/mealCheckIn';
 import { BurstLooks } from '@shared/components/PickBurst/models/burstLook';
 import { ScoreChoice } from '@shared/components/ScoreChoice/ScoreChoice';
 import { NoteField } from './components/NoteField/NoteField';
-import { mealWord } from '@/domain/food/models/meals';
+import { mealWord } from '../../domain/food/models/meals';
 import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'MealCheckIn'>;

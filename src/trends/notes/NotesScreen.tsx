@@ -9,10 +9,10 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { FootNote, Group, PushHeader, Row } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { formatLongDate } from '@shared/utils/date';
-import { useRootNavigation } from '@/navigation/useAppNavigation';
+import { useRootNavigation } from '../../navigation/useAppNavigation';
 import type { TrendsStackParamList } from '../navigation';
-import { useDayNotes } from '@/domain/day-notes/DayNotesContext';
-import { newestFirst } from '@/domain/day-notes/models/dayNote';
+import { useDayNotes } from '../../domain/day-notes/DayNotesContext';
+import { newestFirst } from '../../domain/day-notes/models/dayNote';
 
 type Props = NativeStackScreenProps<TrendsStackParamList, 'Notes'>;
 

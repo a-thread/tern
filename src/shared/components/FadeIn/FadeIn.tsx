@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, type StyleProp, type ViewStyle } from 'react-native';
 
-import { useReduceMotion } from '@shared/hooks/useReduceMotion';
+import { useReduceMotion } from '../../hooks/useReduceMotion';
 
 /** Fades its children in and up a little after `delay` ms (at once, with reduce motion on). */
 export function FadeIn({

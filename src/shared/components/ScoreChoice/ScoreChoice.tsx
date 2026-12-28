@@ -2,13 +2,10 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
-import { font, radius, space } from '@shared/theme';
-import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Icon, type IconName } from '@shared/components/ui';
-import {
-  BurstLooks,
-  type BurstLook,
-} from '@shared/components/PickBurst/models/burstLook';
+import { font, radius, space } from '../../theme';
+import { themedStyles, useTheme } from '../../theme/useTheme';
+import { Icon, type IconName } from '../ui';
+import { BurstLooks, type BurstLook } from '../PickBurst/models/burstLook';
 import { PopOnPick } from './components/PopOnPick/PopOnPick';
 
 /** One question: a choice per word (scored from 1), each with its word, one picked at a time. Check-ins, sleep. */

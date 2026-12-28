@@ -4,14 +4,14 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
 import { WaterSplashLayer } from '@shared/components/WaterSplashLayer/WaterSplashLayer';
-import { useTernary } from '@/domain/ternary/TernaryContext';
+import { useTernary } from '../../domain/ternary/TernaryContext';
 import {
   flockWithLooks,
   hiddenFromFriends,
   Presence,
   routeOf,
-} from '@/domain/ternary/models/ternary';
-import { promptFor, restingAt } from '@/domain/ternary/models/stopover';
+} from '../../domain/ternary/models/ternary';
+import { promptFor, restingAt } from '../../domain/ternary/models/stopover';
 import { useTernaryNavigation } from '../../navigation/useAppNavigation';
 import type { TernaryStackParamList } from './navigation';
 import { TernaryPage } from './components/TernaryPage/TernaryPage';

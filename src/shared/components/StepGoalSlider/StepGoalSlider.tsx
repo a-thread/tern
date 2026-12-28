@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { font } from '@shared/theme';
-import { themedStyles } from '@shared/theme/useTheme';
-import { useSliderValue } from '@shared/hooks/useSliderValue';
+import { font } from '../../theme';
+import { themedStyles } from '../../theme/useTheme';
+import { useSliderValue } from '../../hooks/useSliderValue';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { StepGoal } from '@/domain/settings/models/stepGoalHistory';
 import { t } from '../../i18n/i18n';

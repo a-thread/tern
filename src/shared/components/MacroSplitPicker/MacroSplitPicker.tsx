@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { themedStyles, useTheme } from '../../theme/useTheme';
-import { FootNote, Group, GroupLabel } from '@shared/components/ui';
+import { FootNote, Group, GroupLabel } from '../ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import {
   macrosFromPercents,

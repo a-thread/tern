@@ -1,4 +1,4 @@
-import type { CommonFoodNames } from '@/domain/common-foods/models/commonFoods';
+import type { CommonFoodNames } from '../../domain/common-foods/models/commonFoods';
 import { Lang, Language } from './i18n';
 import { portionWords as esPortions } from './es/portionWords';
 import { routeStops as esStops } from './es/routeStops';

@@ -1,4 +1,4 @@
-import { Tip } from '@/domain/settings/models/onboarding';
+import { Tip } from '../../domain/settings/models/onboarding';
 import { t } from '@shared/i18n/i18n';
 
 /** What each tip on Today says: a bold opening, then the rest. */
