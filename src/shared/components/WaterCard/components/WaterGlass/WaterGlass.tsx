@@ -5,32 +5,34 @@ import Svg, { ClipPath, Circle, Defs, Path } from 'react-native-svg';
 import { useTheme } from '@shared/theme/useTheme';
 import { t } from '@shared/i18n/i18n';
 
-const W = 200;
-const H = 190;
-const TOP = 22;
-const BOTTOM = 177;
-const GLASS = 'M62 22h76l-8 146a10 10 0 0 1-10 9H80a10 10 0 0 1-10-9z';
-const WAVE_LENGTH = 60;
-const RISE_MS = 850;
-const SLOSH_MS = 2000;
-/** How far the surface can lean at the start of a pour, in svg units either side of centre. */
-const MAX_TILT = 15;
-const MAX_AMPLITUDE = 6;
-/** Wave crests that scroll past during one pour (the scroll slows as the water settles). */
-const SCROLL_TURNS = 3;
-
-/** Bubbles resting in the water, and extra ones that stream up during a pour. */
-const BUBBLES = [
-  { x: 90, y: BOTTOM - 28, r: 3 },
-  { x: 112, y: BOTTOM - 52, r: 2 },
-  { x: 100, y: BOTTOM - 12, r: 2.5 },
-];
-const RISERS = [
-  { x: 84, r: 2 },
-  { x: 100, r: 3 },
-  { x: 116, r: 2.2 },
-  { x: 94, r: 1.6 },
-];
+class GlassShape {
+  static readonly W = 200;
+  static readonly H = 190;
+  static readonly TOP = 22;
+  static readonly BOTTOM = 177;
+  static readonly GLASS =
+    'M62 22h76l-8 146a10 10 0 0 1-10 9H80a10 10 0 0 1-10-9z';
+  static readonly WAVE_LENGTH = 60;
+  static readonly RISE_MS = 850;
+  static readonly SLOSH_MS = 2000;
+  /** How far the surface can lean at the start of a pour, in svg units either side of centre. */
+  static readonly MAX_TILT = 15;
+  static readonly MAX_AMPLITUDE = 6;
+  /** Wave crests that scroll past during one pour (the scroll slows as the water settles). */
+  static readonly SCROLL_TURNS = 3;
+  /** Bubbles resting in the water, and extra ones that stream up during a pour. */
+  static readonly BUBBLES = [
+    { x: 90, y: GlassShape.BOTTOM - 28, r: 3 },
+    { x: 112, y: GlassShape.BOTTOM - 52, r: 2 },
+    { x: 100, y: GlassShape.BOTTOM - 12, r: 2.5 },
+  ];
+  static readonly RISERS = [
+    { x: 84, r: 2 },
+    { x: 100, r: 3 },
+    { x: 116, r: 2.2 },
+    { x: 94, r: 1.6 },
+  ];
+}
 
 /** The surface: a wave across the glass, leaned by `tilt`, filled down to the base. */
 function surfacePath(
@@ -39,15 +41,21 @@ function surfacePath(
   amplitude: number,
   tilt: number,
 ) {
-  let d = `M ${-WAVE_LENGTH} ${BOTTOM + 20}`;
-  for (let x = -WAVE_LENGTH; x <= W + WAVE_LENGTH; x += 6) {
+  let d = `M ${-GlassShape.WAVE_LENGTH} ${GlassShape.BOTTOM + 20}`;
+  for (
+    let x = -GlassShape.WAVE_LENGTH;
+    x <= GlassShape.W + GlassShape.WAVE_LENGTH;
+    x += 6
+  ) {
     const wave = Math.sin(
-      ((x + phase * WAVE_LENGTH) / WAVE_LENGTH) * Math.PI * 2,
+      ((x + phase * GlassShape.WAVE_LENGTH) / GlassShape.WAVE_LENGTH) *
+        Math.PI *
+        2,
     );
-    const lean = (tilt * (x - W / 2)) / 50;
+    const lean = (tilt * (x - GlassShape.W / 2)) / 50;
     d += ` L ${x} ${(y + lean + wave * amplitude).toFixed(2)}`;
   }
-  return `${d} L ${W + WAVE_LENGTH} ${BOTTOM + 20} Z`;
+  return `${d} L ${GlassShape.W + GlassShape.WAVE_LENGTH} ${GlassShape.BOTTOM + 20} Z`;
 }
 
 /** `progress` 0–1; past the goal it just stays full. Still except when the level changes. */
@@ -87,13 +95,13 @@ export default function WaterGlass({
     Animated.parallel([
       Animated.timing(level, {
         toValue: target,
-        duration: RISE_MS,
+        duration: GlassShape.RISE_MS,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }),
       Animated.timing(pour, {
         toValue: 1,
-        duration: SLOSH_MS,
+        duration: GlassShape.SLOSH_MS,
         easing: Easing.linear,
         useNativeDriver: false,
       }),
@@ -102,17 +110,18 @@ export default function WaterGlass({
 
   // Energy fades to zero, so the surface is perfectly flat at rest.
   const energy = Math.pow(1 - time, 1.6);
-  const amplitude = energy * MAX_AMPLITUDE;
-  const tilt = energy * MAX_TILT * Math.sin(time * Math.PI * 5);
+  const amplitude = energy * GlassShape.MAX_AMPLITUDE;
+  const tilt = energy * GlassShape.MAX_TILT * Math.sin(time * Math.PI * 5);
   // Scroll fast at first, then ease to a stop.
-  const phase = (1 - Math.pow(1 - time, 3)) * SCROLL_TURNS;
+  const phase = (1 - Math.pow(1 - time, 3)) * GlassShape.SCROLL_TURNS;
 
-  const surface = BOTTOM - shownLevel * (BOTTOM - TOP - 6);
+  const surface =
+    GlassShape.BOTTOM - shownLevel * (GlassShape.BOTTOM - GlassShape.TOP - 6);
   const hasWater = shownLevel >= 0.02;
 
   return (
     <Svg
-      viewBox={`0 0 ${W} ${H}`}
+      viewBox={`0 0 ${GlassShape.W} ${GlassShape.H}`}
       width='100%'
       height={170}
       accessibilityRole='image'
@@ -122,10 +131,10 @@ export default function WaterGlass({
     >
       <Defs>
         <ClipPath id='glassClip'>
-          <Path d={GLASS} />
+          <Path d={GlassShape.GLASS} />
         </ClipPath>
       </Defs>
-      <Path d={GLASS} fill={colors.waterTint} />
+      <Path d={GlassShape.GLASS} fill={colors.waterTint} />
       {hasWater ? (
         <>
           <Path
@@ -138,7 +147,7 @@ export default function WaterGlass({
             d={surfacePath(surface, phase, amplitude, tilt)}
             fill={colors.waterMid}
           />
-          {BUBBLES.map((b, i) => {
+          {GlassShape.BUBBLES.map((b, i) => {
             // Bubbles swing with the slosh, lift a little as the water churns, then settle back.
             const x =
               b.x + Math.sin(time * Math.PI * 5 + i * 1.3) * energy * 11;
@@ -149,10 +158,13 @@ export default function WaterGlass({
               <Circle key={i} cx={x} cy={y} r={b.r} fill='#fff' opacity={0.5} />
             );
           })}
-          {RISERS.map((b, i) => {
+          {GlassShape.RISERS.map((b, i) => {
             // Extra bubbles that only appear while pouring, streaming up from the base.
             const rise = Math.min(1, time * 1.4 + i * 0.18);
-            const y = BOTTOM - 14 - rise * (BOTTOM - 14 - surface - 8);
+            const y =
+              GlassShape.BOTTOM -
+              14 -
+              rise * (GlassShape.BOTTOM - 14 - surface - 8);
             const x = b.x + Math.sin(time * Math.PI * 6 + i * 2) * 6 * energy;
             if (y < surface + 6 || energy < 0.03) return null;
             return (
@@ -168,7 +180,12 @@ export default function WaterGlass({
           })}
         </>
       ) : null}
-      <Path d={GLASS} fill='none' stroke={colors.waterLight} strokeWidth={3} />
+      <Path
+        d={GlassShape.GLASS}
+        fill='none'
+        stroke={colors.waterLight}
+        strokeWidth={3}
+      />
     </Svg>
   );
 }

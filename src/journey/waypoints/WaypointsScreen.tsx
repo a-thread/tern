@@ -28,10 +28,12 @@ import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Waypoints'>;
 
-/** When the count and the bar start, after the card has sprung in. */
-const START_MS = 150;
-const COUNT_MS = 900;
-const LINE_STAGGER_MS = 60;
+class CountUpTiming {
+  /** When the count and the bar start, after the card has sprung in. */
+  static readonly START_MS = 150;
+  static readonly COUNT_MS = 900;
+  static readonly LINE_STAGGER_MS = 60;
+}
 
 /** Counts up from the total the last time this was open. */
 export default function WaypointsScreen({ route }: Props) {
@@ -98,7 +100,9 @@ export default function WaypointsScreen({ route }: Props) {
           {lines.map((l, i) => (
             <FadeIn
               key={l.label}
-              delay={START_MS + 50 + i * LINE_STAGGER_MS}
+              delay={
+                CountUpTiming.START_MS + 50 + i * CountUpTiming.LINE_STAGGER_MS
+              }
               style={popup.line}
             >
               <Text style={popup.lineText}>{l.label}</Text>
@@ -140,10 +144,10 @@ function CountTo({ from, to }: { from: number; to: number }) {
       setTarget(to);
       return;
     }
-    const t = setTimeout(() => setTarget(to), START_MS);
+    const t = setTimeout(() => setTarget(to), CountUpTiming.START_MS);
     return () => clearTimeout(t);
   }, [to, still]);
-  const shown = useAnimatedNumber(target, COUNT_MS);
+  const shown = useAnimatedNumber(target, CountUpTiming.COUNT_MS);
   return <Text style={popup.big}>{formatNumber(shown)}</Text>;
 }
 
@@ -171,8 +175,8 @@ function Leg({
     }
     const anim = Animated.timing(fill, {
       toValue: now,
-      duration: COUNT_MS,
-      delay: START_MS,
+      duration: CountUpTiming.COUNT_MS,
+      delay: CountUpTiming.START_MS,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     });

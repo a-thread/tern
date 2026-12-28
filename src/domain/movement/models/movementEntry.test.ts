@@ -1,7 +1,7 @@
 import {
   Activity,
   activityShare,
-  ACTIVITY_INFO,
+  ActivityCatalog,
   distanceFromDisplay,
   formatDistance,
   searchActivities,
@@ -88,11 +88,13 @@ describe('movementEntry', () => {
   });
 
   it('finds exercises by search', () => {
-    expect(searchActivities('ball').map((a) => ACTIVITY_INFO[a].label)).toEqual(
-      ['Basketball', 'Pickleball', 'Volleyball'],
-    );
+    expect(
+      searchActivities('ball').map(
+        (a) => ActivityCatalog.ACTIVITY_INFO[a].label,
+      ),
+    ).toEqual(['Basketball', 'Pickleball', 'Volleyball']);
     expect(searchActivities('')).toHaveLength(
-      Object.keys(ACTIVITY_INFO).length,
+      Object.keys(ActivityCatalog.ACTIVITY_INFO).length,
     );
   });
 
@@ -101,8 +103,10 @@ describe('movementEntry', () => {
     expect(countsTowardGoal(Activity.Run)).toBe(false);
     expect(countsTowardGoal(Activity.Dancing)).toBe(true);
     expect(countsTowardGoal(Activity.Shoveling)).toBe(true);
-    expect(ACTIVITY_INFO[Activity.Bike].distance).toBe(true);
-    expect(ACTIVITY_INFO[Activity.Swim].distance).toBeUndefined();
+    expect(ActivityCatalog.ACTIVITY_INFO[Activity.Bike].distance).toBe(true);
+    expect(
+      ActivityCatalog.ACTIVITY_INFO[Activity.Swim].distance,
+    ).toBeUndefined();
   });
 
   it("shows distance in the person's units", () => {

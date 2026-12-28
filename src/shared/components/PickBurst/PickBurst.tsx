@@ -5,18 +5,23 @@ import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '../../theme/useTheme';
 import { BurstLooks, type BurstLook } from './models/burstLook';
 
-const PIECE = 10;
-const BURST_MS = 800;
-/** Points sampled along each arc, as in the water splash, so the flight reads as a curve. */
-const STEPS = 8;
-/** When each ripple starts, as a share of the burst. */
-const RING_DELAYS = [0, 0.15];
-const STEP_INPUT = Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS);
-/** A dial's ring: its radius, and the share of the burst spent drawing it before it flies apart. */
-const DIAL_RADIUS = 16;
-const DIAL_DRAWN = 0.35;
-/** How much of the height a burst keeps in a short row. */
-const FLAT = 0.55;
+class Burst {
+  static readonly PIECE = 10;
+  static readonly BURST_MS = 800;
+  /** Points sampled along each arc, as in the water splash, so the flight reads as a curve. */
+  static readonly STEPS = 8;
+  /** When each ripple starts, as a share of the burst. */
+  static readonly RING_DELAYS = [0, 0.15];
+  static readonly STEP_INPUT = Array.from(
+    { length: Burst.STEPS + 1 },
+    (_, i) => i / Burst.STEPS,
+  );
+  /** A dial's ring: its radius, and the share of the burst spent drawing it before it flies apart. */
+  static readonly DIAL_RADIUS = 16;
+  static readonly DIAL_DRAWN = 0.35;
+  /** How much of the height a burst keeps in a short row. */
+  static readonly FLAT = 0.55;
+}
 
 type Piece = {
   xs: number[];
@@ -35,23 +40,27 @@ const range = ([lo, hi]: readonly [number, number]) => between(lo, hi);
 const easeOut = (t: number) => 1 - (1 - t) * (1 - t);
 
 function makePieces(look: BurstLook, flat: boolean): Piece[] {
-  const squash = flat ? FLAT : 1;
+  const squash = flat ? Burst.FLAT : 1;
   return Array.from({ length: look.count }, (_, i) => {
     const angle = (i / look.count) * Math.PI * 2 + between(-0.25, 0.25);
     const reach = range(look.reach);
     const fall = range(look.fall);
     const turns = between(1, 2);
-    const start = look.dial ? DIAL_RADIUS : 0;
+    const start = look.dial ? Burst.DIAL_RADIUS : 0;
     // A dial holds still while its ring draws, then flies out; the rest start moving at once.
     const out = (t: number) =>
-      easeOut(look.dial ? Math.max(0, (t - DIAL_DRAWN) / (1 - DIAL_DRAWN)) : t);
+      easeOut(
+        look.dial
+          ? Math.max(0, (t - Burst.DIAL_DRAWN) / (1 - Burst.DIAL_DRAWN))
+          : t,
+      );
     return {
-      xs: STEP_INPUT.map(
+      xs: Burst.STEP_INPUT.map(
         (t) =>
           Math.cos(angle) * (start + reach * out(t)) +
           Math.sin(t * Math.PI * 2 * turns) * look.sway,
       ),
-      ys: STEP_INPUT.map(
+      ys: Burst.STEP_INPUT.map(
         (t) =>
           (Math.sin(angle) * (start + reach * out(t)) -
             (look.dial ? 0 : 8) * easeOut(t) +
@@ -63,7 +72,7 @@ function makePieces(look: BurstLook, flat: boolean): Piece[] {
       facing: look.radial ? (angle * 180) / Math.PI + 90 : 0,
       spin: between(-look.spin, look.spin),
       second: i % 2 === 0,
-      appear: look.dial ? (i / look.count) * DIAL_DRAWN : 0,
+      appear: look.dial ? (i / look.count) * Burst.DIAL_DRAWN : 0,
     };
   });
 }
@@ -92,7 +101,7 @@ export function PickBurst({
   useEffect(() => {
     const run = Animated.timing(t, {
       toValue: 1,
-      duration: BURST_MS,
+      duration: Burst.BURST_MS,
       easing: Easing.linear,
       useNativeDriver: true,
     });
@@ -102,8 +111,8 @@ export function PickBurst({
 
   if (done) return null;
   const along = <T extends number | string>(values: T[]) =>
-    t.interpolate<T>({ inputRange: STEP_INPUT, outputRange: values });
-  const squash = flat ? FLAT : 1;
+    t.interpolate<T>({ inputRange: Burst.STEP_INPUT, outputRange: values });
+  const squash = flat ? Burst.FLAT : 1;
 
   return (
     <Animated.View style={[s.origin, { left }]} pointerEvents='none'>
@@ -132,7 +141,7 @@ export function PickBurst({
           ]}
         />
       ) : null}
-      {RING_DELAYS.slice(0, look.ripples).map((d) => (
+      {Burst.RING_DELAYS.slice(0, look.ripples).map((d) => (
         <Animated.View
           key={d}
           style={[
@@ -187,7 +196,7 @@ export function PickBurst({
             },
           ]}
         >
-          <Svg width={PIECE} height={PIECE} viewBox='0 0 10 10'>
+          <Svg width={Burst.PIECE} height={Burst.PIECE} viewBox='0 0 10 10'>
             <Path
               d={look.shapes[p.second ? 1 : 0]}
               fill={colors[look.fills[p.second ? 1 : 0]]}
@@ -220,5 +229,9 @@ const s = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 2,
   },
-  piece: { position: 'absolute', left: -PIECE / 2, top: -PIECE / 2 },
+  piece: {
+    position: 'absolute',
+    left: -Burst.PIECE / 2,
+    top: -Burst.PIECE / 2,
+  },
 });

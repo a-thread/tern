@@ -1,4 +1,4 @@
-import { NO_SUBSCRIPTION } from './models/subscription';
+import { Subscriptions } from './models/subscription';
 
 /** For tests of things that only ask whether Plus is on. Set `active` to try without it. */
 export const mockPlus = { active: true };
@@ -13,7 +13,7 @@ export const subscriptionContextMock = {
     supporter: false,
     checkedFor: null,
     known: true,
-    status: NO_SUBSCRIPTION,
+    status: Subscriptions.NO_SUBSCRIPTION,
     plans: [],
     refreshPlans: async () => {},
   }),

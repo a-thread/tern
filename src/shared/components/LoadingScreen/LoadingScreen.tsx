@@ -55,44 +55,51 @@ type Flyer = {
   drift: number;
 };
 
-const FLOCK: Flyer[] = [
-  {
-    start: 0.12,
-    ms: 9500,
-    size: 34,
-    top: 0.2,
-    color: 'waterLight',
-    speed: 1.1,
-    drift: 8,
-  },
-  {
-    start: 0.58,
-    ms: 12000,
-    size: 24,
-    top: 0.3,
-    color: 'dove',
-    speed: 0.95,
-    drift: 12,
-  },
-  {
-    start: 0.82,
-    ms: 8500,
-    size: 40,
-    top: 0.7,
-    color: 'waterMid',
-    speed: 1.2,
-    drift: 9,
-  },
-  {
-    start: 0.36,
-    ms: 13000,
-    size: 22,
-    top: 0.8,
-    color: 'dove',
-    speed: 1.0,
-    drift: 6,
-  },
-];
+class Scene {
+  static readonly FLOCK: Flyer[] = [
+    {
+      start: 0.12,
+      ms: 9500,
+      size: 34,
+      top: 0.2,
+      color: 'waterLight',
+      speed: 1.1,
+      drift: 8,
+    },
+    {
+      start: 0.58,
+      ms: 12000,
+      size: 24,
+      top: 0.3,
+      color: 'dove',
+      speed: 0.95,
+      drift: 12,
+    },
+    {
+      start: 0.82,
+      ms: 8500,
+      size: 40,
+      top: 0.7,
+      color: 'waterMid',
+      speed: 1.2,
+      drift: 9,
+    },
+    {
+      start: 0.36,
+      ms: 13000,
+      size: 22,
+      top: 0.8,
+      color: 'dove',
+      speed: 1.0,
+      drift: 6,
+    },
+  ];
+  static readonly STREAKS: Streak[] = [
+    { start: 0.1, ms: 1900, top: 0.43, length: 70 },
+    { start: 0.55, ms: 2500, top: 0.52, length: 110 },
+    { start: 0.8, ms: 1600, top: 0.6, length: 50 },
+  ];
+}
 
 function Crossing({
   bird,
@@ -146,12 +153,6 @@ function Crossing({
 /** A faint line of wind sliding the other way, so the main bird seems to be moving forward. */
 type Streak = { start: number; ms: number; top: number; length: number };
 
-const STREAKS: Streak[] = [
-  { start: 0.1, ms: 1900, top: 0.43, length: 70 },
-  { start: 0.55, ms: 2500, top: 0.52, length: 110 },
-  { start: 0.8, ms: 1600, top: 0.6, length: 50 },
-];
-
 function WindStreak({
   streak,
   width,
@@ -197,7 +198,7 @@ export default function LoadingScreen({ background }: { background?: string }) {
     <View style={[s.screen, { backgroundColor: background ?? colors.paper }]}>
       {still
         ? null
-        : STREAKS.map((streak, i) => (
+        : Scene.STREAKS.map((streak, i) => (
             <WindStreak
               key={`wind-${i}`}
               streak={streak}
@@ -207,7 +208,7 @@ export default function LoadingScreen({ background }: { background?: string }) {
           ))}
       {still
         ? null
-        : FLOCK.map((bird, i) => (
+        : Scene.FLOCK.map((bird, i) => (
             <Crossing
               key={`bird-${i}`}
               bird={bird}

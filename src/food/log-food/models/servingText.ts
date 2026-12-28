@@ -2,23 +2,29 @@ import { round1 } from '@shared/utils/number';
 import type { Portion } from '@/domain/food/sources/searchResult';
 import { singular } from '@/domain/food/models/measure';
 
-// A serving written only as a weight or volume ("30 g", "250 ml") has no name of its own.
-const BARE_AMOUNT = /^(g|kg|mg|ml|cl|l|dl)$/i;
-// A weight in ounces or pounds ("1 oz (28 g)", "1 onz"): every food already has those, so it's a serving.
-const WEIGHT_MEASURE = /^(oz|onz|ounces?|lbs?|pounds?)$/i;
-// A household measure, counted in ones: "2 tbsp (32 g)" is a tbsp of 16 g, "0.33 cup (28 g)" a cup of 85 g.
-const HOUSEHOLD_MEASURE: [RegExp, string][] = [
-  [/^(fl\.? ?oz|fluid ounces?)$/i, 'fl oz'],
-  [/^(tsp|teaspoons?)$/i, 'tsp'],
-  [/^(tbsp|tablespoons?)$/i, 'tbsp'],
-  [/^cups?$/i, 'cup'],
-];
-// A count and plain words: "2 cookies", "0.5 cup", "1 large bowl".
-const COUNTED_WORDS = /^(\d+(?:[.,]\d+)?)\s*([a-z][a-z .-]*)$/i;
-// Fractions people type at the start of a serving: "1/2 cup", "½ cup".
-const FRACTION = /^(\d+)\s*\/\s*(\d+)/;
-const MIXED = /^(\d+)\s+(\d+)\s*\/\s*(\d+)/;
-const VULGAR: Record<string, string> = { '½': '0.5', '¼': '0.25', '¾': '0.75' };
+class ServingPatterns {
+  // A serving written only as a weight or volume ("30 g", "250 ml") has no name of its own.
+  static readonly BARE_AMOUNT = /^(g|kg|mg|ml|cl|l|dl)$/i;
+  // A weight in ounces or pounds ("1 oz (28 g)", "1 onz"): every food already has those, so it's a serving.
+  static readonly WEIGHT_MEASURE = /^(oz|onz|ounces?|lbs?|pounds?)$/i;
+  // A household measure, counted in ones: "2 tbsp (32 g)" is a tbsp of 16 g, "0.33 cup (28 g)" a cup of 85 g.
+  static readonly HOUSEHOLD_MEASURE: [RegExp, string][] = [
+    [/^(fl\.? ?oz|fluid ounces?)$/i, 'fl oz'],
+    [/^(tsp|teaspoons?)$/i, 'tsp'],
+    [/^(tbsp|tablespoons?)$/i, 'tbsp'],
+    [/^cups?$/i, 'cup'],
+  ];
+  // A count and plain words: "2 cookies", "0.5 cup", "1 large bowl".
+  static readonly COUNTED_WORDS = /^(\d+(?:[.,]\d+)?)\s*([a-z][a-z .-]*)$/i;
+  // Fractions people type at the start of a serving: "1/2 cup", "½ cup".
+  static readonly FRACTION = /^(\d+)\s*\/\s*(\d+)/;
+  static readonly MIXED = /^(\d+)\s+(\d+)\s*\/\s*(\d+)/;
+  static readonly VULGAR: Record<string, string> = {
+    '½': '0.5',
+    '¼': '0.25',
+    '¾': '0.75',
+  };
+}
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -34,13 +40,18 @@ export function servingPortion(
   servingSize: string | undefined,
   grams: number,
 ): Portion {
-  const m = COUNTED_WORDS.exec(withoutNotes(servingSize ?? ''));
+  const m = ServingPatterns.COUNTED_WORDS.exec(withoutNotes(servingSize ?? ''));
   if (!m) return { label: 'serving', grams };
   const count = parseFloat(m[1].replace(',', '.'));
   const noun = m[2].trim();
-  if (BARE_AMOUNT.test(noun) || WEIGHT_MEASURE.test(noun))
+  if (
+    ServingPatterns.BARE_AMOUNT.test(noun) ||
+    ServingPatterns.WEIGHT_MEASURE.test(noun)
+  )
     return { label: 'serving', grams };
-  const measure = HOUSEHOLD_MEASURE.find(([re]) => re.test(noun));
+  const measure = ServingPatterns.HOUSEHOLD_MEASURE.find(([re]) =>
+    re.test(noun),
+  );
   if (measure && count > 0)
     return { label: measure[1], grams: round1(grams / count) };
   if (count > 0 && count !== 1) {
@@ -67,15 +78,19 @@ export function typedServing(
 ): { portion: Portion; quantity: number } {
   let clean = withoutNotes(text).replace(/^(a|an|one)\s+/i, '1 ');
   // Mixed numbers first ("1 1/2 cups", "1½ cups"), then a fraction on its own.
-  clean = clean.replace(MIXED, (whole, w: string, a: string, b: string) =>
-    Number(b) > 0 ? String(round2(Number(w) + Number(a) / Number(b))) : whole,
+  clean = clean.replace(
+    ServingPatterns.MIXED,
+    (whole, w: string, a: string, b: string) =>
+      Number(b) > 0 ? String(round2(Number(w) + Number(a) / Number(b))) : whole,
   );
   clean = clean.replace(/^(\d+)\s*([½¼¾])/, (_, w: string, c: string) =>
-    String(Number(w) + Number(VULGAR[c])),
+    String(Number(w) + Number(ServingPatterns.VULGAR[c])),
   );
-  clean = clean.replace(/^[½¼¾]/, (c) => VULGAR[c]);
-  clean = clean.replace(FRACTION, (whole, a: string, b: string) =>
-    Number(b) > 0 ? String(round2(Number(a) / Number(b))) : whole,
+  clean = clean.replace(/^[½¼¾]/, (c) => ServingPatterns.VULGAR[c]);
+  clean = clean.replace(
+    ServingPatterns.FRACTION,
+    (whole, a: string, b: string) =>
+      Number(b) > 0 ? String(round2(Number(a) / Number(b))) : whole,
   );
   const counted = /^\d/.test(clean) ? clean : `1 ${clean}`;
   const m = /^(\d+(?:[.,]\d+)?)\s*(.*)$/.exec(counted);
@@ -83,7 +98,7 @@ export function typedServing(
   const noun = m ? m[2].trim() : '';
   const one = { portion: { label: 'serving', grams }, quantity: 1 };
   if (!noun || !(count > 0)) return one;
-  if (COUNTED_WORDS.test(counted)) {
+  if (ServingPatterns.COUNTED_WORDS.test(counted)) {
     const portion = servingPortion(counted, grams);
     return { portion, quantity: round2(grams / portion.grams) };
   }

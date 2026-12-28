@@ -7,12 +7,15 @@ import { lightColors } from '../../theme/palette';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '../../i18n/i18n';
 
-/** The card's width; the confetti and route are laid out against it. */
-export const CARD_WIDTH = 280;
-/** The card's padding on each side. */
-const CARD_PADDING = 20;
-/** The width inside the padding, for anything that should run from edge to edge (a photo). */
-export const CARD_INNER_WIDTH = CARD_WIDTH - CARD_PADDING * 2;
+export class PopupCardSize {
+  /** The card's width; the confetti and route are laid out against it. */
+  static readonly CARD_WIDTH = 280;
+  /** The card's padding on each side. */
+  static readonly CARD_PADDING = 20;
+  /** The width inside the padding, for anything that should run from edge to edge (a photo). */
+  static readonly CARD_INNER_WIDTH =
+    PopupCardSize.CARD_WIDTH - PopupCardSize.CARD_PADDING * 2;
+}
 
 /** `overlay` (confetti) draws outside the card's rounded edge. */
 export function PopupCard({
@@ -95,9 +98,9 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   card: {
-    width: CARD_WIDTH,
+    width: PopupCardSize.CARD_WIDTH,
     borderRadius: 20,
-    paddingHorizontal: CARD_PADDING,
+    paddingHorizontal: PopupCardSize.CARD_PADDING,
     paddingTop: 22,
     paddingBottom: 18,
     alignItems: 'center',

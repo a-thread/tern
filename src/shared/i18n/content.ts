@@ -13,24 +13,35 @@ export type StopText = { name: string; note: string; facts: readonly string[] };
 /** Every stop of both routes, by id. */
 export type StopTexts = Readonly<Record<string, StopText>>;
 
-const FACTS: Partial<Record<Lang, readonly string[]>> = {
-  [Lang.Es]: esFacts,
-  [Lang.Pt]: ptFacts,
-};
-const STOPS: Partial<Record<Lang, StopTexts>> = {
-  [Lang.Es]: esStops,
-  [Lang.Pt]: ptStops,
-};
+class TranslatedContent {
+  static readonly FACTS: Partial<Record<Lang, readonly string[]>> = {
+    [Lang.Es]: esFacts,
+    [Lang.Pt]: ptFacts,
+  };
+  static readonly STOPS: Partial<Record<Lang, StopTexts>> = {
+    [Lang.Es]: esStops,
+    [Lang.Pt]: ptStops,
+  };
+  static readonly PORTIONS: Partial<Record<Lang, PortionWords>> = {
+    [Lang.Es]: esPortions,
+    [Lang.Pt]: ptPortions,
+  };
+  // Required when first asked for, not imported: they're large and a phone only ever uses one.
+  static readonly FOOD_NAMES: Partial<Record<Lang, () => CommonFoodNames>> = {
+    [Lang.Es]: () => require('./es/commonFoodNames.json') as CommonFoodNames,
+    [Lang.Pt]: () => require('./pt/commonFoodNames.json') as CommonFoodNames,
+  };
+}
 
 /** The tern facts in the app's language; each list has the same facts in the same order. */
 export const ternFactsFor = (english: readonly string[]): readonly string[] =>
-  FACTS[Language.current] ?? english;
+  TranslatedContent.FACTS[Language.current] ?? english;
 
 /** Stops with their words in the app's language; ids, places and distances stay as they are. */
 export function inAppLanguage<T extends StopText & { id: string }>(
   stops: T[],
 ): T[] {
-  const text = STOPS[Language.current];
+  const text = TranslatedContent.STOPS[Language.current];
   return text ? stops.map((s) => ({ ...s, ...text[s.id] })) : stops;
 }
 
@@ -46,21 +57,10 @@ export type PortionWords = {
   many: (count: number) => boolean;
 };
 
-const PORTIONS: Partial<Record<Lang, PortionWords>> = {
-  [Lang.Es]: esPortions,
-  [Lang.Pt]: ptPortions,
-};
-
 /** Portion words in the language; null in English, where labels show as stored. */
 export const portionWordsFor = (lang: Lang): PortionWords | null =>
-  PORTIONS[lang] ?? null;
-
-// Required when first asked for, not imported: they're large and a phone only ever uses one.
-const FOOD_NAMES: Partial<Record<Lang, () => CommonFoodNames>> = {
-  [Lang.Es]: () => require('./es/commonFoodNames.json') as CommonFoodNames,
-  [Lang.Pt]: () => require('./pt/commonFoodNames.json') as CommonFoodNames,
-};
+  TranslatedContent.PORTIONS[lang] ?? null;
 
 /** The common foods' names in the language, by id; null in English. */
 export const commonFoodNamesFor = (lang: Lang): CommonFoodNames | null =>
-  FOOD_NAMES[lang]?.() ?? null;
+  TranslatedContent.FOOD_NAMES[lang]?.() ?? null;

@@ -8,8 +8,10 @@ import { useLingering } from '../../hooks/useLingering';
 import { useLoop } from '../../hooks/useLoop';
 import type { LayerProps } from '../../models/skyLayer';
 
-const SUN_BOX = 110;
-const RAYS = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4);
+class SunShape {
+  static readonly SUN_BOX = 110;
+  static readonly RAYS = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4);
+}
 
 /** Up for the two best ratings. */
 export function Sun({ rating, unit, still }: LayerProps) {
@@ -23,13 +25,13 @@ export function Sun({ rating, unit, still }: LayerProps) {
   const spin = useLoop(24000, spinning && !still);
   const box = {
     position: 'absolute' as const,
-    left: (150 - SUN_BOX / 2) * unit,
-    top: (62 - SUN_BOX / 2) * unit,
-    width: SUN_BOX * unit,
-    height: SUN_BOX * unit,
+    left: (150 - SunShape.SUN_BOX / 2) * unit,
+    top: (62 - SunShape.SUN_BOX / 2) * unit,
+    width: SunShape.SUN_BOX * unit,
+    height: SunShape.SUN_BOX * unit,
   };
-  const mid = SUN_BOX / 2;
-  const view = `0 0 ${SUN_BOX} ${SUN_BOX}`;
+  const mid = SunShape.SUN_BOX / 2;
+  const view = `0 0 ${SunShape.SUN_BOX} ${SunShape.SUN_BOX}`;
   return (
     <Animated.View
       style={[
@@ -53,7 +55,7 @@ export function Sun({ rating, unit, still }: LayerProps) {
         ]}
       >
         <Svg width='100%' height='100%' viewBox={view}>
-          {RAYS.map((a) => (
+          {SunShape.RAYS.map((a) => (
             <Line
               key={a}
               x1={mid + 39 * Math.cos(a)}

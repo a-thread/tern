@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthApiError } from '@supabase/supabase-js';
 
 import {
-  NO_SUBSCRIPTION,
+  Subscriptions,
   type SubscriptionStatus,
 } from '../domain/subscription/models/subscription';
 import { createMemorySubscriptionRepository } from '../domain/subscription/subscription.repository';
@@ -23,7 +23,7 @@ jest.mock('../domain/auth/AuthContext', () => ({
 }));
 
 function app(
-  status: SubscriptionStatus = NO_SUBSCRIPTION,
+  status: SubscriptionStatus = Subscriptions.NO_SUBSCRIPTION,
   repo = createMemorySubscriptionRepository(status),
 ) {
   return render(
@@ -177,12 +177,12 @@ describe('AuthFlow and Tern Plus', () => {
     await act(async () => {});
     repo.identify = (userId) =>
       userId
-        ? Promise.resolve(NO_SUBSCRIPTION)
+        ? Promise.resolve(Subscriptions.NO_SUBSCRIPTION)
         : new Promise((r) => (answer = r));
     ui.rerender(tree(null, true));
     await act(async () => {});
     expect(screen.queryByText("Let's get started")).toBeNull();
-    await act(async () => answer(NO_SUBSCRIPTION));
+    await act(async () => answer(Subscriptions.NO_SUBSCRIPTION));
     expect(await screen.findByText('Tern Plus')).toBeTruthy();
     expect(screen.queryByText("Let's get started")).toBeNull();
   });

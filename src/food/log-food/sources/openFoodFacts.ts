@@ -17,14 +17,17 @@ import {
 } from '@/domain/food/sources/foodApiLog';
 
 /** ODbL data. OFF asks for a User-Agent and gentle searching (useFoodSearch debounces). */
-const SEARCH_URL = 'https://search.openfoodfacts.org/search';
-const PRODUCT_URL = 'https://world.openfoodfacts.org/api/v2/product';
-const FIELDS =
-  'code,product_name,brands,quantity,serving_size,serving_quantity,nutriments,nova_group';
-const USER_AGENT = `Tern/0.1 (${Contact.EMAIL})`;
-const PAGE_SIZE = 25;
-// Search is a typing aid: past this, the rest of the list is more useful than waiting.
-const SEARCH_TIMEOUT_MS = 6000;
+class OpenFoodFactsApi {
+  static readonly SEARCH_URL = 'https://search.openfoodfacts.org/search';
+  static readonly PRODUCT_URL =
+    'https://world.openfoodfacts.org/api/v2/product';
+  static readonly FIELDS =
+    'code,product_name,brands,quantity,serving_size,serving_quantity,nutriments,nova_group';
+  static readonly USER_AGENT = `Tern/0.1 (${Contact.EMAIL})`;
+  static readonly PAGE_SIZE = 25;
+  // Search is a typing aid: past this, the rest of the list is more useful than waiting.
+  static readonly SEARCH_TIMEOUT_MS = 6000;
+}
 
 export type OffProduct = {
   code?: string;
@@ -102,13 +105,13 @@ async function runSearch(
   lang: Lang,
   signal?: AbortSignal,
 ): Promise<SearchResult[]> {
-  const url = `${SEARCH_URL}?q=${encodeURIComponent(q)}&page_size=${PAGE_SIZE}&langs=${lang}&fields=${FIELDS}`;
+  const url = `${OpenFoodFactsApi.SEARCH_URL}?q=${encodeURIComponent(q)}&page_size=${OpenFoodFactsApi.PAGE_SIZE}&langs=${lang}&fields=${OpenFoodFactsApi.FIELDS}`;
   const json = (await getJson(
     url,
     signal,
-    { 'User-Agent': USER_AGENT },
+    { 'User-Agent': OpenFoodFactsApi.USER_AGENT },
     undefined,
-    SEARCH_TIMEOUT_MS,
+    OpenFoodFactsApi.SEARCH_TIMEOUT_MS,
   )) as {
     hits?: OffProduct[];
   };
@@ -171,9 +174,9 @@ export async function getProductByBarcode(
   let json: { status?: number; product?: OffProduct };
   try {
     json = (await getJson(
-      `${PRODUCT_URL}/${clean}.json?fields=${FIELDS}`,
+      `${OpenFoodFactsApi.PRODUCT_URL}/${clean}.json?fields=${OpenFoodFactsApi.FIELDS}`,
       signal,
-      { 'User-Agent': USER_AGENT },
+      { 'User-Agent': OpenFoodFactsApi.USER_AGENT },
     )) as typeof json;
   } catch (e) {
     // OFF answers some unknown barcodes with a 404 rather than status 0.

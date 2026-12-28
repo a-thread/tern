@@ -58,74 +58,14 @@ type ActivityInfo = {
   distance?: boolean;
 };
 
-/** Every activity, in the order the list shows them: the everyday ones first. */
-export const ACTIVITY_INFO: Record<Activity, ActivityInfo> = {
-  [Activity.Walk]: {
-    label: t('domain.movementEntry.walking'),
-    inSteps: true,
-    distance: true,
-  },
-  [Activity.Run]: {
-    label: t('domain.movementEntry.running'),
-    inSteps: true,
-    distance: true,
-  },
-  [Activity.Hike]: {
-    label: t('domain.movementEntry.hiking'),
-    inSteps: true,
-    distance: true,
-  },
-  [Activity.Bike]: { label: t('domain.movementEntry.biking'), distance: true },
-  [Activity.Swim]: { label: t('domain.movementEntry.swimming') },
-  [Activity.Strength]: { label: t('domain.movementEntry.strengthTraining') },
-  [Activity.Cleaning]: { label: t('domain.movementEntry.cleaning') },
-  [Activity.Shoveling]: { label: t('domain.movementEntry.shovelingSnow') },
-  [Activity.Gardening]: { label: t('domain.movementEntry.gardening') },
-  [Activity.Dancing]: { label: t('domain.movementEntry.dancing') },
-  [Activity.Rowing]: { label: t('domain.movementEntry.rowing') },
-  [Activity.Kayaking]: {
-    label: t('domain.movementEntry.kayaking'),
-    distance: true,
-  },
-  [Activity.Elliptical]: { label: t('domain.movementEntry.elliptical') },
-  [Activity.Hiit]: { label: t('domain.movementEntry.hiit') },
-  [Activity.Circuit]: { label: t('domain.movementEntry.circuitTraining') },
-  [Activity.Yoga]: { label: t('domain.movementEntry.yoga') },
-  [Activity.Pilates]: { label: t('domain.movementEntry.pilates') },
-  [Activity.Stretching]: { label: t('domain.movementEntry.stretching') },
-  [Activity.PhysicalTherapy]: {
-    label: t('domain.movementEntry.physicalTherapy'),
-  },
-  [Activity.Aerobics]: { label: t('domain.movementEntry.aerobics') },
-  [Activity.Boxing]: { label: t('domain.movementEntry.boxing') },
-  [Activity.MartialArts]: { label: t('domain.movementEntry.martialArts') },
-  [Activity.Basketball]: { label: t('domain.movementEntry.basketball') },
-  [Activity.Soccer]: { label: t('domain.movementEntry.soccer') },
-  [Activity.Tennis]: { label: t('domain.movementEntry.tennis') },
-  [Activity.Pickleball]: { label: t('domain.movementEntry.pickleball') },
-  [Activity.Volleyball]: { label: t('domain.movementEntry.volleyball') },
-  [Activity.Golf]: { label: t('domain.movementEntry.golf') },
-  [Activity.Climbing]: { label: t('domain.movementEntry.climbing') },
-  [Activity.Skiing]: { label: t('domain.movementEntry.skiing') },
-  [Activity.Skating]: { label: t('domain.movementEntry.skating') },
-  [Activity.Other]: { label: t('domain.movementEntry.other') },
-};
-
-/** Activities in list order. */
-export const ACTIVITY_ORDER = Object.keys(ACTIVITY_INFO) as Activity[];
-
-export const ACTIVITY_LABEL = Object.fromEntries(
-  ACTIVITY_ORDER.map((a) => [a, ACTIVITY_INFO[a].label]),
-) as Record<Activity, string>;
-
 /** The list filtered by a search ("ball" finds basketball, pickleball, volleyball). */
 export const searchActivities = (query: string) => {
   const q = query.trim().toLowerCase();
   return q
-    ? ACTIVITY_ORDER.filter((a) =>
-        ACTIVITY_INFO[a].label.toLowerCase().includes(q),
+    ? ActivityCatalog.ACTIVITY_ORDER.filter((a) =>
+        ActivityCatalog.ACTIVITY_INFO[a].label.toLowerCase().includes(q),
       )
-    : ACTIVITY_ORDER;
+    : ActivityCatalog.ACTIVITY_ORDER;
 };
 
 export enum MovementSource {
@@ -178,11 +118,6 @@ export enum MovementMeasure {
   Steps = 'steps',
 }
 
-export const MEASURE_LABEL: Record<MovementMeasure, string> = {
-  [MovementMeasure.Minutes]: t('domain.movementEntry.time'),
-  [MovementMeasure.Steps]: t('domain.movementEntry.steps'),
-};
-
 export const isValidSteps = (s: number) =>
   Number.isInteger(s) &&
   s >= MovementLimits.MIN_STEPS &&
@@ -195,7 +130,8 @@ export function loggedAmount(
   steps: number | null | undefined,
 ): { minutes: number; steps: number | null } | null {
   if (steps)
-    return ACTIVITY_INFO[activity].inSteps && isValidSteps(steps)
+    return ActivityCatalog.ACTIVITY_INFO[activity].inSteps &&
+      isValidSteps(steps)
       ? { minutes: 0, steps }
       : null;
   return isValidMinutes(minutes) ? { minutes, steps: null } : null;
@@ -218,12 +154,6 @@ export function stepsByDay(
 export const formatSteps = (n: number) =>
   t('domain.movementEntry.steps2', { n: formatNumber(n) });
 
-export const EFFORT_LABEL: Record<Effort, string> = {
-  [Effort.Easy]: t('domain.movementEntry.low'),
-  [Effort.Moderate]: t('domain.movementEntry.medium'),
-  [Effort.Hard]: t('domain.movementEntry.high'),
-};
-
 export const isValidMinutes = (m: number) =>
   Number.isInteger(m) &&
   m >= MovementLimits.MIN_MINUTES &&
@@ -240,7 +170,7 @@ export const isLoggableDay = isTodayOrYesterday;
 
 /** Walks and runs don't: steps already count them. */
 export const countsTowardGoal = (activity: Activity) =>
-  !ACTIVITY_INFO[activity].inSteps;
+  !ActivityCatalog.ACTIVITY_INFO[activity].inSteps;
 
 /** Minutes moved per day, keyed by day. */
 export function minutesByDay(
@@ -296,7 +226,11 @@ export function movementSummary(entries: readonly MovementEntry[]): string {
   const total = entries.reduce((s, e) => s + e.minutes, 0);
   const steps = entries.reduce((s, e) => s + (e.steps ?? 0), 0);
   const kinds = [
-    ...new Set(entries.map((e) => ACTIVITY_LABEL[e.activity].toLowerCase())),
+    ...new Set(
+      entries.map((e) =>
+        ActivityCatalog.ACTIVITY_LABEL[e.activity].toLowerCase(),
+      ),
+    ),
   ];
   if (!kinds.length) return '';
   const amounts = [
@@ -314,14 +248,94 @@ export function movementSummary(entries: readonly MovementEntry[]): string {
       });
 }
 
-const METERS_PER_MILE = 1609.344;
+export class ActivityCatalog {
+  /** Every activity, in the order the list shows them: the everyday ones first. */
+  static readonly ACTIVITY_INFO: Record<Activity, ActivityInfo> = {
+    [Activity.Walk]: {
+      label: t('domain.movementEntry.walking'),
+      inSteps: true,
+      distance: true,
+    },
+    [Activity.Run]: {
+      label: t('domain.movementEntry.running'),
+      inSteps: true,
+      distance: true,
+    },
+    [Activity.Hike]: {
+      label: t('domain.movementEntry.hiking'),
+      inSteps: true,
+      distance: true,
+    },
+    [Activity.Bike]: {
+      label: t('domain.movementEntry.biking'),
+      distance: true,
+    },
+    [Activity.Swim]: { label: t('domain.movementEntry.swimming') },
+    [Activity.Strength]: { label: t('domain.movementEntry.strengthTraining') },
+    [Activity.Cleaning]: { label: t('domain.movementEntry.cleaning') },
+    [Activity.Shoveling]: { label: t('domain.movementEntry.shovelingSnow') },
+    [Activity.Gardening]: { label: t('domain.movementEntry.gardening') },
+    [Activity.Dancing]: { label: t('domain.movementEntry.dancing') },
+    [Activity.Rowing]: { label: t('domain.movementEntry.rowing') },
+    [Activity.Kayaking]: {
+      label: t('domain.movementEntry.kayaking'),
+      distance: true,
+    },
+    [Activity.Elliptical]: { label: t('domain.movementEntry.elliptical') },
+    [Activity.Hiit]: { label: t('domain.movementEntry.hiit') },
+    [Activity.Circuit]: { label: t('domain.movementEntry.circuitTraining') },
+    [Activity.Yoga]: { label: t('domain.movementEntry.yoga') },
+    [Activity.Pilates]: { label: t('domain.movementEntry.pilates') },
+    [Activity.Stretching]: { label: t('domain.movementEntry.stretching') },
+    [Activity.PhysicalTherapy]: {
+      label: t('domain.movementEntry.physicalTherapy'),
+    },
+    [Activity.Aerobics]: { label: t('domain.movementEntry.aerobics') },
+    [Activity.Boxing]: { label: t('domain.movementEntry.boxing') },
+    [Activity.MartialArts]: { label: t('domain.movementEntry.martialArts') },
+    [Activity.Basketball]: { label: t('domain.movementEntry.basketball') },
+    [Activity.Soccer]: { label: t('domain.movementEntry.soccer') },
+    [Activity.Tennis]: { label: t('domain.movementEntry.tennis') },
+    [Activity.Pickleball]: { label: t('domain.movementEntry.pickleball') },
+    [Activity.Volleyball]: { label: t('domain.movementEntry.volleyball') },
+    [Activity.Golf]: { label: t('domain.movementEntry.golf') },
+    [Activity.Climbing]: { label: t('domain.movementEntry.climbing') },
+    [Activity.Skiing]: { label: t('domain.movementEntry.skiing') },
+    [Activity.Skating]: { label: t('domain.movementEntry.skating') },
+    [Activity.Other]: { label: t('domain.movementEntry.other') },
+  };
+  /** Activities in list order. */
+  static readonly ACTIVITY_ORDER = Object.keys(
+    ActivityCatalog.ACTIVITY_INFO,
+  ) as Activity[];
+  static readonly ACTIVITY_LABEL = Object.fromEntries(
+    ActivityCatalog.ACTIVITY_ORDER.map((a) => [
+      a,
+      ActivityCatalog.ACTIVITY_INFO[a].label,
+    ]),
+  ) as Record<Activity, string>;
+  static readonly MEASURE_LABEL: Record<MovementMeasure, string> = {
+    [MovementMeasure.Minutes]: t('domain.movementEntry.time'),
+    [MovementMeasure.Steps]: t('domain.movementEntry.steps'),
+  };
+  static readonly EFFORT_LABEL: Record<Effort, string> = {
+    [Effort.Easy]: t('domain.movementEntry.low'),
+    [Effort.Moderate]: t('domain.movementEntry.medium'),
+    [Effort.Hard]: t('domain.movementEntry.high'),
+  };
+  static readonly METERS_PER_MILE = 1609.344;
+}
 
 /** Stored meters as miles or kilometers, whichever the person uses. */
 export const distanceToDisplay = (m: number, units: Units) =>
-  units === Units.Imperial ? m / METERS_PER_MILE : m / 1000;
+  units === Units.Imperial ? m / ActivityCatalog.METERS_PER_MILE : m / 1000;
 
 export const distanceFromDisplay = (value: number, units: Units) =>
-  Math.round(units === Units.Imperial ? value * METERS_PER_MILE : value * 1000);
+  Math.round(
+    units === Units.Imperial
+      ? value * ActivityCatalog.METERS_PER_MILE
+      : value * 1000,
+  );
 
 export const distanceUnit = (units: Units) =>
   units === Units.Imperial ? 'mi' : 'km';

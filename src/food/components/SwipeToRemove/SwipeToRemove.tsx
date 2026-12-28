@@ -12,10 +12,12 @@ import { font } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { t } from '@shared/i18n/i18n';
 
-/** How far a row slides to show its Remove button. */
-const ACTION_WIDTH = 88;
-/** A drag has to be mostly sideways before it takes over from scrolling. */
-const SIDEWAYS = { MIN: 8, RATIO: 1.5 };
+class SwipeAction {
+  /** How far a row slides to show its Remove button. */
+  static readonly ACTION_WIDTH = 88;
+  /** A drag has to be mostly sideways before it takes over from scrolling. */
+  static readonly SIDEWAYS = { MIN: 8, RATIO: 1.5 };
+}
 
 /** A tap while open closes it. Screen readers remove from the edit screen instead. */
 export function SwipeToRemove({
@@ -49,21 +51,28 @@ export function SwipeToRemove({
     () =>
       PanResponder.create({
         onMoveShouldSetPanResponder: (_, g) =>
-          Math.abs(g.dx) > SIDEWAYS.MIN &&
-          Math.abs(g.dx) > Math.abs(g.dy) * SIDEWAYS.RATIO,
+          Math.abs(g.dx) > SwipeAction.SIDEWAYS.MIN &&
+          Math.abs(g.dx) > Math.abs(g.dy) * SwipeAction.SIDEWAYS.RATIO,
         onPanResponderGrant: () => {
           start.current = current.current;
         },
         onPanResponderMove: (_, g) => {
           const next = Math.min(
             0,
-            Math.max(-ACTION_WIDTH, start.current + g.dx),
+            Math.max(-SwipeAction.ACTION_WIDTH, start.current + g.dx),
           );
           x.setValue(next);
         },
         onPanResponderRelease: (_, g) => {
-          const at = Math.min(0, Math.max(-ACTION_WIDTH, start.current + g.dx));
-          settle(at < -ACTION_WIDTH / 2 || g.vx < -0.5 ? -ACTION_WIDTH : 0);
+          const at = Math.min(
+            0,
+            Math.max(-SwipeAction.ACTION_WIDTH, start.current + g.dx),
+          );
+          settle(
+            at < -SwipeAction.ACTION_WIDTH / 2 || g.vx < -0.5
+              ? -SwipeAction.ACTION_WIDTH
+              : 0,
+          );
         },
         onPanResponderTerminate: () => settle(0),
       }),
@@ -113,7 +122,7 @@ const useStyles = themedStyles(({ colors }) =>
       backgroundColor: colors.dangerFill,
     },
     actionBtn: {
-      width: ACTION_WIDTH,
+      width: SwipeAction.ACTION_WIDTH,
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',

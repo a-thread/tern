@@ -32,30 +32,32 @@ export function msUntilMidnight(now: Date = new Date()): number {
   return next.getTime() - now.getTime();
 }
 
-/** Sunday first, as `Date.getDay()` counts. */
-const WEEKDAYS = [
-  'sunday',
-  'monday',
-  'tuesday',
-  'wednesday',
-  'thursday',
-  'friday',
-  'saturday',
-] as const;
-const MONTHS = [
-  'january',
-  'february',
-  'march',
-  'april',
-  'may',
-  'june',
-  'july',
-  'august',
-  'september',
-  'october',
-  'november',
-  'december',
-] as const;
+class CalendarNames {
+  /** Sunday first, as `Date.getDay()` counts. */
+  static readonly WEEKDAYS = [
+    'sunday',
+    'monday',
+    'tuesday',
+    'wednesday',
+    'thursday',
+    'friday',
+    'saturday',
+  ] as const;
+  static readonly MONTHS = [
+    'january',
+    'february',
+    'march',
+    'april',
+    'may',
+    'june',
+    'july',
+    'august',
+    'september',
+    'october',
+    'november',
+    'december',
+  ] as const;
+}
 
 const looked = new Map<string, string>();
 Language.onChange(() => looked.clear());
@@ -67,25 +69,29 @@ const once = (key: string, write: () => string) => {
 };
 
 const shortMonth = (d: Date) =>
-  once(`m${d.getMonth()}`, () => t(`date.monthShort.${MONTHS[d.getMonth()]}`));
+  once(`m${d.getMonth()}`, () =>
+    t(`date.monthShort.${CalendarNames.MONTHS[d.getMonth()]}`),
+  );
 
 /**
  * "Tuesday", capitalized as a label even where the language writes it lowercase ("martes").
  * `inSentence` keeps the language's own case, for a day inside a sentence ("el martes").
  */
 export const weekdayName = (key: string, { inSentence = false } = {}) => {
-  const name = t(`date.weekday.${WEEKDAYS[parseDayKey(key).getDay()]}`);
+  const name = t(
+    `date.weekday.${CalendarNames.WEEKDAYS[parseDayKey(key).getDay()]}`,
+  );
   return inSentence ? name : name.charAt(0).toUpperCase() + name.slice(1);
 };
 export const weekdayLetter = (key: string) =>
-  t(`date.weekdayLetter.${WEEKDAYS[parseDayKey(key).getDay()]}`);
+  t(`date.weekdayLetter.${CalendarNames.WEEKDAYS[parseDayKey(key).getDay()]}`);
 
 /** Whether the language reads time on a 24-hour clock ("19:05"), with no am/pm. */
 export const uses24HourClock = () => (t('date.hourCycle') as string) === '24';
 
 /** "Thu" */
 export const weekdayShort = (key: string) =>
-  t(`date.weekdayShort.${WEEKDAYS[parseDayKey(key).getDay()]}`);
+  t(`date.weekdayShort.${CalendarNames.WEEKDAYS[parseDayKey(key).getDay()]}`);
 
 /** "Saturday, Sep 13"; `inSentence` for one inside a sentence ("el sábado, 13 de sep"). */
 export function formatLongDate(
@@ -124,7 +130,7 @@ export function formatDayRange(from: string, to: string): string {
 
 /** "March" */
 export function monthName(key: string): string {
-  return t(`date.month.${MONTHS[parseDayKey(key).getMonth()]}`);
+  return t(`date.month.${CalendarNames.MONTHS[parseDayKey(key).getMonth()]}`);
 }
 
 /** Whether `day` is `today` or the day before: the days that can still be filled in. */

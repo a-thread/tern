@@ -13,15 +13,13 @@ import { MinutesRuler } from './components/MinutesRuler/MinutesRuler';
 import { StepsRow } from './components/StepsRow/StepsRow';
 import type { MovementStackParamList } from '../navigation';
 import {
-  ACTIVITY_INFO,
+  ActivityCatalog,
   countsTowardGoal,
   distanceFromDisplay,
   distanceToDisplay,
   distanceUnit,
   Effort,
-  EFFORT_LABEL,
   formatDistance,
-  MEASURE_LABEL,
   MovementLimits,
   MovementMeasure,
 } from '../../domain/movement/models/movementEntry';
@@ -29,26 +27,26 @@ import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<MovementStackParamList, 'ExerciseDetail'>;
 
-const EFFORTS = Object.values(Effort);
-const MEASURES = Object.values(MovementMeasure);
-
-/** In tenths of a mile or kilometer. */
-const DISTANCE_STEP = 0.1;
-
-const GUIDE: { effort: Effort; text: string }[] = [
-  {
-    effort: Effort.Easy,
-    text: t('movement.exerciseDetail.breathingStaysEasyAnd'),
-  },
-  {
-    effort: Effort.Moderate,
-    text: t('movement.exerciseDetail.breathingPicksUpAnd'),
-  },
-  {
-    effort: Effort.Hard,
-    text: t('movement.exerciseDetail.breathingHardAFew'),
-  },
-];
+class ExerciseOptions {
+  static readonly EFFORTS = Object.values(Effort);
+  static readonly MEASURES = Object.values(MovementMeasure);
+  /** In tenths of a mile or kilometer. */
+  static readonly DISTANCE_STEP = 0.1;
+  static readonly GUIDE: { effort: Effort; text: string }[] = [
+    {
+      effort: Effort.Easy,
+      text: t('movement.exerciseDetail.breathingStaysEasyAnd'),
+    },
+    {
+      effort: Effort.Moderate,
+      text: t('movement.exerciseDetail.breathingPicksUpAnd'),
+    },
+    {
+      effort: Effort.Hard,
+      text: t('movement.exerciseDetail.breathingHardAFew'),
+    },
+  ];
+}
 
 /** With `entryId`, edits that entry. */
 export default function ExerciseDetailScreen({ navigation, route }: Props) {
@@ -56,7 +54,7 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
   const s = useStyles();
   const insets = useSafeAreaInsets();
   const { activity, day, entryId } = route.params;
-  const info = ACTIVITY_INFO[activity];
+  const info = ActivityCatalog.ACTIVITY_INFO[activity];
   const { add, update, entries } = useMovement();
   const { units } = useUnits();
   const editing = entryId ? entries.find((e) => e.id === entryId) : undefined;
@@ -79,7 +77,7 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
     const shown = Math.round(distanceToDisplay(distanceM, units) * 10) / 10;
     const next = Math.max(
       0,
-      Math.round((shown + dir * DISTANCE_STEP) * 10) / 10,
+      Math.round((shown + dir * ExerciseOptions.DISTANCE_STEP) * 10) / 10,
     );
     setDistanceM(
       Math.min(distanceFromDisplay(next, units), MovementLimits.MAX_DISTANCE_M),
@@ -126,10 +124,10 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
           <View style={s.block}>
             <Text style={s.label}>{t('movement.exerciseDetail.logItBy')}</Text>
             <SegmentedControl
-              options={MEASURES}
+              options={ExerciseOptions.MEASURES}
               value={measure}
               onChange={setMeasure}
-              label={(m) => MEASURE_LABEL[m]}
+              label={(m) => ActivityCatalog.MEASURE_LABEL[m]}
             />
           </View>
         ) : null}
@@ -153,10 +151,10 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
         <View style={s.block}>
           <Text style={s.label}>{t('movement.exerciseDetail.intensity')}</Text>
           <SegmentedControl
-            options={EFFORTS}
+            options={ExerciseOptions.EFFORTS}
             value={effort}
             onChange={setEffort}
-            label={(e) => EFFORT_LABEL[e]}
+            label={(e) => ActivityCatalog.EFFORT_LABEL[e]}
           />
         </View>
 
@@ -198,9 +196,11 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
           <Text style={s.guideTitle}>
             {t('movement.exerciseDetail.notSureHowHard')}
           </Text>
-          {GUIDE.map((g) => (
+          {ExerciseOptions.GUIDE.map((g) => (
             <Text key={g.effort} style={s.guideLine}>
-              <Text style={s.guideLabel}>{EFFORT_LABEL[g.effort]}: </Text>
+              <Text style={s.guideLabel}>
+                {ActivityCatalog.EFFORT_LABEL[g.effort]}:{' '}
+              </Text>
               {g.text}
             </Text>
           ))}

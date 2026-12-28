@@ -28,8 +28,7 @@ import { useMovement } from '../../domain/movement/MovementContext';
 import { ActivityGlyph } from '../components/ActivityGlyph/ActivityGlyph';
 import type { MovementStackParamList } from '../navigation';
 import {
-  ACTIVITY_INFO,
-  EFFORT_LABEL,
+  ActivityCatalog,
   entriesOn,
   formatDistance,
   formatSteps,
@@ -85,14 +84,17 @@ export default function ExercisesScreen({ navigation, route }: Props) {
                 <Row
                   key={e.id}
                   icon={<ActivityGlyph activity={e.activity} />}
-                  title={ACTIVITY_INFO[e.activity].label}
+                  title={ActivityCatalog.ACTIVITY_INFO[e.activity].label}
                   sub={[
                     e.steps
                       ? formatSteps(e.steps)
                       : t('movement.exercises.min', { minutes: e.minutes }),
                     e.effort
                       ? t('movement.exercises.intensity', {
-                          effort: EFFORT_LABEL[e.effort].toLowerCase(),
+                          effort:
+                            ActivityCatalog.EFFORT_LABEL[
+                              e.effort
+                            ].toLowerCase(),
                         })
                       : null,
                     e.distanceM ? formatDistance(e.distanceM, units) : null,
@@ -122,7 +124,8 @@ export default function ExercisesScreen({ navigation, route }: Props) {
                         hitSlop={8}
                         accessibilityRole='button'
                         accessibilityLabel={t('movement.exercises.remove', {
-                          label: ACTIVITY_INFO[e.activity].label,
+                          label:
+                            ActivityCatalog.ACTIVITY_INFO[e.activity].label,
                         })}
                       >
                         <Text style={s.remove}>
@@ -158,7 +161,7 @@ export default function ExercisesScreen({ navigation, route }: Props) {
                   <Row
                     key={a}
                     icon={<ActivityGlyph activity={a} />}
-                    title={ACTIVITY_INFO[a].label}
+                    title={ActivityCatalog.ACTIVITY_INFO[a].label}
                     chevron
                     onPress={() =>
                       navigation.navigate('ExerciseDetail', {

@@ -19,9 +19,6 @@ import { StepGoalSlider } from '@shared/components/StepGoalSlider/StepGoalSlider
 import { Language, t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-const MIN = StepGoal.MIN;
-const MAX = StepGoal.MAX;
-
 export default function StepGoalScreen() {
   const { colors } = useTheme();
   const s = useStyles();
@@ -48,7 +45,9 @@ export default function StepGoalScreen() {
 
   const setGoal = (v: number) =>
     updateSettings({
-      stepGoal: Math.round(Math.min(Math.max(v, MIN), MAX) / 100) * 100,
+      stepGoal:
+        Math.round(Math.min(Math.max(v, StepGoal.MIN), StepGoal.MAX) / 100) *
+        100,
     });
 
   return (

@@ -30,20 +30,30 @@ import type { TrendsStackParamList } from '../navigation';
 
 type Props = NativeStackScreenProps<TrendsStackParamList, 'WeightDetail'>;
 
-const RANGES = ['month', 'sixMonths', 'all'] as const;
-const RANGE_DAYS = { month: 30, sixMonths: 180, all: Infinity } as const;
+class WeightRanges {
+  static readonly RANGES = ['month', 'sixMonths', 'all'] as const;
+  static readonly RANGE_DAYS = {
+    month: 30,
+    sixMonths: 180,
+    all: Infinity,
+  } as const;
+}
 
 export default function WeightDetailScreen({ navigation }: Props) {
   const { colors } = useTheme();
   const s = useStyles();
   const insets = useSafeAreaInsets();
-  const [range, setRange] = useState<(typeof RANGES)[number]>('sixMonths');
+  const [range, setRange] =
+    useState<(typeof WeightRanges.RANGES)[number]>('sixMonths');
   const { weightEntries, weightTrend: overallTrend } = useWeight();
   const { settings } = useSettings();
   const { formatWeight, formatGoal, toDisplay } = useUnits();
 
   // The line follows the range; the headline weight is always the latest.
-  const weightTrend = weightTrendFor(weightEntries, RANGE_DAYS[range]);
+  const weightTrend = weightTrendFor(
+    weightEntries,
+    WeightRanges.RANGE_DAYS[range],
+  );
   const latest = overallTrend[overallTrend.length - 1];
   const delta =
     weightTrend.length > 1
@@ -71,7 +81,7 @@ export default function WeightDetailScreen({ navigation }: Props) {
         }}
       >
         <SegmentedControl
-          options={RANGES}
+          options={WeightRanges.RANGES}
           label={(option) => t(`trends.range.tab.${option}`)}
           value={range}
           onChange={setRange}

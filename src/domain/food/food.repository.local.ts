@@ -8,23 +8,26 @@ import {
   type LocalFoodRow,
 } from './models/foodRow';
 
-// `created_at` keeps entries in the order they were logged; rowid breaks a tie in the same millisecond.
-const SELECT = 'SELECT * FROM food_entries';
-const ORDER = 'ORDER BY created_at, rowid';
+class FoodSql {
+  // `created_at` keeps entries in the order they were logged; rowid breaks a tie in the same millisecond.
+  static readonly SELECT = 'SELECT * FROM food_entries';
+  static readonly ORDER = 'ORDER BY created_at, rowid';
+}
 
 /** The food log on the phone, every day of it (the memory version keeps only one). */
 export function createLocalFoodRepository(db: LocalDb): FoodRepository {
   return {
     async load(day) {
       return (
-        await db.all<LocalFoodRow>(`${SELECT} WHERE logged_on = ? ${ORDER}`, [
-          day,
-        ])
+        await db.all<LocalFoodRow>(
+          `${FoodSql.SELECT} WHERE logged_on = ? ${FoodSql.ORDER}`,
+          [day],
+        )
       ).map(localRowToFood);
     },
     async history(from, to) {
       const data = await db.all<LocalFoodRow>(
-        `${SELECT} WHERE logged_on BETWEEN ? AND ? ORDER BY logged_on, created_at, rowid`,
+        `${FoodSql.SELECT} WHERE logged_on BETWEEN ? AND ? ORDER BY logged_on, created_at, rowid`,
         [from, to],
       );
       const byDay: Record<string, FoodEntry[]> = {};

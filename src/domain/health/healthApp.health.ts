@@ -11,26 +11,27 @@ import { HealthAccess } from './models/healthAccess';
 import { HealthAppState } from './models/healthAppState';
 import { grantsOf, HealthType } from './models/healthType';
 
-// Google's documented link: the Play Store page, opening Health Connect's onboarding once installed.
-const HEALTH_CONNECT_STORE =
-  'market://details?id=com.google.android.apps.healthdata&url=healthconnect%3A%2F%2Fonboarding';
-const HEALTH_CONNECT_WEB =
-  'https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata';
-// Health Connect runs from Android 9; from Android 14 it's part of the system. Outside 9 to 13 a
-// missing one can't be installed.
-const INSTALLABLE_FROM_SDK = 28;
-const BUILT_IN_FROM_SDK = 34;
-
-const KIT_TYPE = {
-  [HealthType.Steps]: HealthKitTypes.STEPS,
-  [HealthType.Workouts]: HealthKitTypes.WORKOUTS,
-  [HealthType.Sleep]: HealthKitTypes.SLEEP,
-};
-const CONNECT_RECORD = {
-  [HealthType.Steps]: 'Steps',
-  [HealthType.Workouts]: 'ExerciseSession',
-  [HealthType.Sleep]: 'SleepSession',
-};
+class HealthStores {
+  // Google's documented link: the Play Store page, opening Health Connect's onboarding once installed.
+  static readonly HEALTH_CONNECT_STORE =
+    'market://details?id=com.google.android.apps.healthdata&url=healthconnect%3A%2F%2Fonboarding';
+  static readonly HEALTH_CONNECT_WEB =
+    'https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata';
+  // Health Connect runs from Android 9; from Android 14 it's part of the system. Outside 9 to 13 a
+  // missing one can't be installed.
+  static readonly INSTALLABLE_FROM_SDK = 28;
+  static readonly BUILT_IN_FROM_SDK = 34;
+  static readonly KIT_TYPE = {
+    [HealthType.Steps]: HealthKitTypes.STEPS,
+    [HealthType.Workouts]: HealthKitTypes.WORKOUTS,
+    [HealthType.Sleep]: HealthKitTypes.SLEEP,
+  };
+  static readonly CONNECT_RECORD = {
+    [HealthType.Steps]: 'Steps',
+    [HealthType.Workouts]: 'ExerciseSession',
+    [HealthType.Sleep]: 'SleepSession',
+  };
+}
 
 /** Apple Health on iPhone, Health Connect on Android; unavailable with the flag off or no package. */
 export function createHealthAppRepository(): HealthAppRepository {
@@ -56,9 +57,13 @@ function healthKitApp(): HealthAppRepository {
       try {
         if (!health || !(await health.isAvailable()))
           return grantsOf(types, () => HealthAccess.Unavailable);
-        await health.requestAuthorization(types.map((t) => KIT_TYPE[t]));
+        await health.requestAuthorization(
+          types.map((t) => HealthStores.KIT_TYPE[t]),
+        );
         const unasked = await Promise.all(
-          types.map((t) => health.needsAuthorization([KIT_TYPE[t]])),
+          types.map((t) =>
+            health.needsAuthorization([HealthStores.KIT_TYPE[t]]),
+          ),
         );
         return grantsOf(types, (_, i) =>
           unasked[i] ? HealthAccess.NeedsPermission : HealthAccess.Connected,
@@ -88,8 +93,8 @@ function healthConnectApp(): HealthAppRepository {
         if (sdk === s.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED)
           return HealthAppState.NeedsUpdate;
         const sdkVersion = Number(Platform.Version);
-        return sdkVersion >= INSTALLABLE_FROM_SDK &&
-          sdkVersion < BUILT_IN_FROM_SDK
+        return sdkVersion >= HealthStores.INSTALLABLE_FROM_SDK &&
+          sdkVersion < HealthStores.BUILT_IN_FROM_SDK
           ? HealthAppState.NotInstalled
           : HealthAppState.Unavailable;
       } catch {
@@ -98,15 +103,15 @@ function healthConnectApp(): HealthAppRepository {
     },
     openStore: async () => {
       try {
-        await Linking.openURL(HEALTH_CONNECT_STORE);
+        await Linking.openURL(HealthStores.HEALTH_CONNECT_STORE);
       } catch {
-        await Linking.openURL(HEALTH_CONNECT_WEB);
+        await Linking.openURL(HealthStores.HEALTH_CONNECT_WEB);
       }
     },
     askToRead: async (types) => {
       const access = await askToReadAll(
         hc,
-        types.map((t) => CONNECT_RECORD[t]),
+        types.map((t) => HealthStores.CONNECT_RECORD[t]),
       );
       return grantsOf(types, (_, i) => access[i]);
     },

@@ -38,8 +38,10 @@ export type PlusSectionText = {
   action: PlusAction;
 };
 
-const SYNCED = t('settings.plusSummary.syncedToYourAccount');
-const ON_PHONE = t('settings.plusSummary.keptOnThisPhone');
+class SyncPlace {
+  static readonly SYNCED = t('settings.plusSummary.syncedToYourAccount');
+  static readonly ON_PHONE = t('settings.plusSummary.keptOnThisPhone');
+}
 
 /** Hand-granted Plus has no end date or billing, so it just says it's included. */
 export function plusSummary(state: PlusSectionState): PlusSectionText {
@@ -47,13 +49,13 @@ export function plusSummary(state: PlusSectionState): PlusSectionText {
   if (!signedIn) {
     return status.active
       ? {
-          title: ON_PHONE,
+          title: SyncPlace.ON_PHONE,
           summary: t('settings.plusSummary.ternPlusIsOn'),
           link: true,
           action: PlusAction.MakeAccount,
         }
       : {
-          title: ON_PHONE,
+          title: SyncPlace.ON_PHONE,
           summary: t('settings.plusSummary.learnAboutTernPlus'),
           link: true,
           action: PlusAction.Subscribe,
@@ -61,7 +63,7 @@ export function plusSummary(state: PlusSectionState): PlusSectionText {
   }
   if (lapsed) {
     return {
-      title: ON_PHONE,
+      title: SyncPlace.ON_PHONE,
       summary: t('settings.plusSummary.renewTernPlusTo'),
       link: true,
       action: PlusAction.Renew,
@@ -69,7 +71,7 @@ export function plusSummary(state: PlusSectionState): PlusSectionText {
   }
   if (!known) {
     return {
-      title: SYNCED,
+      title: SyncPlace.SYNCED,
       summary: t('settings.plusSummary.couldntCheckTernPlus'),
       link: false,
       action: PlusAction.None,
@@ -77,7 +79,7 @@ export function plusSummary(state: PlusSectionState): PlusSectionText {
   }
   if (!status.expiresAt) {
     return {
-      title: SYNCED,
+      title: SyncPlace.SYNCED,
       summary: t('settings.plusSummary.ternPlusIncludedWith'),
       link: false,
       action: PlusAction.None,
@@ -92,7 +94,7 @@ export function plusSummary(state: PlusSectionState): PlusSectionText {
     ? t('settings.plusSummary.thankYouForSupporting')
     : '';
   return {
-    title: SYNCED,
+    title: SyncPlace.SYNCED,
     summary: status.renews
       ? t('settings.plusSummary.renews', { name, date })
       : t('settings.plusSummary.untilWontRenew', { name, date }),

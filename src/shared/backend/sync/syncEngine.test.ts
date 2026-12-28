@@ -7,12 +7,12 @@ import type {
   SyncServer,
   SyncSince,
 } from './syncServer';
-import { SYNC_TABLES } from './syncTables';
+import { SyncSchema } from './syncTables';
 
 type Row = Record<string, unknown>;
 
 const keyOf = (table: string, row: Row) => {
-  const s = SYNC_TABLES.find((t) => t.table === table)!;
+  const s = SyncSchema.SYNC_TABLES.find((t) => t.table === table)!;
   return JSON.stringify(Object.fromEntries(s.key.map((k) => [k, row[k]])));
 };
 
@@ -64,7 +64,7 @@ function createFakeServer(pageSize = 1000, startsAt = Date.now()) {
       pulls += 1;
       if (since.version === version) return { version, unchanged: true };
       const tables: Record<string, Row[]> = {};
-      for (const t of SYNC_TABLES) {
+      for (const t of SyncSchema.SYNC_TABLES) {
         tables[t.table] = [...rowsOf(t.table).values()]
           .filter((r) => after(since[t.table], String(r.synced_at)))
           .sort((a, b) =>

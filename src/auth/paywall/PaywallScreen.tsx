@@ -29,20 +29,20 @@ import { LegalLinks } from '@shared/components/LegalLinks/LegalLinks';
 import { PlanChoice } from './components/PlanChoice/PlanChoice';
 import { t } from '@shared/i18n/i18n';
 
-const STORE = storeName();
-/** What Supporter adds, said plainly under its name. */
-const SUPPORTER_THANKS = t('auth.paywall.everythingInPlusWith');
-
-const CALORIE_TARGET = t('auth.paywall.calorieTargetThatLearns');
-const WHAT_PLUS_ADDS = [
-  t('auth.paywall.onlineFoodSearch'),
-  CALORIE_TARGET,
-  t('auth.paywall.ternariesWithFriends'),
-  t('auth.paywall.yourLogOnEvery'),
-  t('auth.paywall.ternKeptGoingWith'),
-];
-
-const FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
+class PaywallCopy {
+  static readonly STORE = storeName();
+  /** What Supporter adds, said plainly under its name. */
+  static readonly SUPPORTER_THANKS = t('auth.paywall.everythingInPlusWith');
+  static readonly CALORIE_TARGET = t('auth.paywall.calorieTargetThatLearns');
+  static readonly WHAT_PLUS_ADDS = [
+    t('auth.paywall.onlineFoodSearch'),
+    PaywallCopy.CALORIE_TARGET,
+    t('auth.paywall.ternariesWithFriends'),
+    t('auth.paywall.yourLogOnEvery'),
+    t('auth.paywall.ternKeptGoingWith'),
+  ];
+  static readonly FOUNDING_NOTE = t('auth.paywall.foundingPriceKeptWhile');
+}
 
 /**
  * Tern Plus. Leaving here changes nothing. Once Plus is on (bought or restored) whoever
@@ -64,7 +64,7 @@ export default function PaywallScreen({
   const [picked, setPicked] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const { busy, error, run } = useSubmit(
-    t('auth.paywall.couldntReachPleaseTry', { store: STORE }),
+    t('auth.paywall.couldntReachPleaseTry', { store: PaywallCopy.STORE }),
   );
 
   useEffect(() => {
@@ -91,20 +91,22 @@ export default function PaywallScreen({
       found = await restore();
     });
     if (ok && !found) {
-      setInfo(t('auth.paywall.noTernPlusPurchase', { store: STORE }));
+      setInfo(
+        t('auth.paywall.noTernPlusPurchase', { store: PaywallCopy.STORE }),
+      );
     }
   };
 
   const unavailable = ready && !plans.length;
   const trial = chosen?.trial;
   const reminded = trial && trialGetsReminder(trial);
-  const adds = WHAT_PLUS_ADDS.filter(
-    (text) => calorieTarget || text !== CALORIE_TARGET,
+  const adds = PaywallCopy.WHAT_PLUS_ADDS.filter(
+    (text) => calorieTarget || text !== PaywallCopy.CALORIE_TARGET,
   );
   const describe = (option: PlanOption) =>
     [
       hasTrial(option) && trialLabel(option),
-      option.tier === Tier.Supporter && SUPPORTER_THANKS,
+      option.tier === Tier.Supporter && PaywallCopy.SUPPORTER_THANKS,
     ]
       .filter(Boolean)
       .join('. ') || undefined;
@@ -113,7 +115,7 @@ export default function PaywallScreen({
   const noteFor = (option: PlanOption) => {
     if (option.tier !== Tier.Plus || option.plan !== Plan.Annual)
       return undefined;
-    if (option.founding) return FOUNDING_NOTE;
+    if (option.founding) return PaywallCopy.FOUNDING_NOTE;
     const savings = yearlySavings(plans);
     if (savings) return savingsLabel(savings);
   };
@@ -154,7 +156,7 @@ export default function PaywallScreen({
         onPress={buy}
       />
       <Text style={s.fine}>
-        {t('auth.paywall.paidThroughRenewsUntil', { store: STORE })}
+        {t('auth.paywall.paidThroughRenewsUntil', { store: PaywallCopy.STORE })}
       </Text>
       {reminded && (
         <Text style={s.fine}>

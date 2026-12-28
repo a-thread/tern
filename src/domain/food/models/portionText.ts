@@ -3,10 +3,12 @@ import { formatDecimal } from '@shared/i18n/formatNumber';
 import { Language } from '@shared/i18n/i18n';
 import { pluralize, singular } from './measure';
 
-const SIZED =
-  /^(extra large|extra small|small|medium|large|jumbo|miniature|regular) (.+)$/;
-// A label as amountOf stores it: "2 large eggs (100 g)".
-const STORED = /^(\d+(?:\.\d+)?) (.+) \((\d+(?:\.\d+)?) g\)$/;
+class PortionPatterns {
+  static readonly SIZED =
+    /^(extra large|extra small|small|medium|large|jumbo|miniature|regular) (.+)$/;
+  // A label as amountOf stores it: "2 large eggs (100 g)".
+  static readonly STORED = /^(\d+(?:\.\d+)?) (.+) \((\d+(?:\.\d+)?) g\)$/;
+}
 
 /** "large egg" in the language for `count`; null when a word isn't in its dictionary. */
 function translated(
@@ -20,7 +22,7 @@ function translated(
   const noun = words.nouns[head];
   if (noun) name = noun[many ? 1 : 0];
   else {
-    const sized = SIZED.exec(head);
+    const sized = PortionPatterns.SIZED.exec(head);
     const n = sized ? words.nouns[sized[2]] : undefined;
     const size = sized ? words.sizes[sized[1]] : undefined;
     // The size follows the noun and agrees with it: "huevos grandes", "fatia média".
@@ -44,7 +46,7 @@ export function portionText(
 /** A stored serving label ("2 large eggs (100 g)") in the app's language; anything else as stored. */
 export function servingLabelText(label: string, lang = Language.current) {
   const words = portionWordsFor(lang);
-  const m = words ? STORED.exec(label) : null;
+  const m = words ? PortionPatterns.STORED.exec(label) : null;
   if (!words || !m) return label;
   const count = Number(m[1]);
   const [head, ...notes] = m[2].split(', ');

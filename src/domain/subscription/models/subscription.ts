@@ -68,11 +68,15 @@ export type SubscriptionStatus = {
   trialEndsAt?: string;
 };
 
-export const NO_SUBSCRIPTION: SubscriptionStatus = {
-  active: false,
-  renews: false,
-  expiresAt: null,
-};
+export class Subscriptions {
+  static readonly NO_SUBSCRIPTION: SubscriptionStatus = {
+    active: false,
+    renews: false,
+    expiresAt: null,
+  };
+  static readonly ORDER = [Plan.Annual, Plan.Monthly, Plan.Other];
+  static readonly TIER_ORDER = [Tier.Plus, Tier.Supporter];
+}
 
 /** What Tern Plus is called in the stores and in RevenueCat. */
 export class SubscriptionConfig {
@@ -102,15 +106,13 @@ export function isPlusLapsed(
   );
 }
 
-const ORDER = [Plan.Annual, Plan.Monthly, Plan.Other];
-const TIER_ORDER = [Tier.Plus, Tier.Supporter];
-
 /** Plus before Supporter, and yearly first within each, as the plan most people pick. */
 export const sortPlans = (plans: PlanOption[]) =>
   [...plans].sort(
     (a, b) =>
-      TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier) ||
-      ORDER.indexOf(a.plan) - ORDER.indexOf(b.plan),
+      Subscriptions.TIER_ORDER.indexOf(a.tier) -
+        Subscriptions.TIER_ORDER.indexOf(b.tier) ||
+      Subscriptions.ORDER.indexOf(a.plan) - Subscriptions.ORDER.indexOf(b.plan),
   );
 
 /** "$39.99 a year" · "$4.99 a month" */

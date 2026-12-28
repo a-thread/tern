@@ -17,17 +17,22 @@ export type MovementRow = {
   logged_at: string;
 };
 
-const ACTIVITIES = new Set<string>(Object.values(Activity));
-const EFFORTS = new Set<string>(Object.values(Effort));
+class KnownValues {
+  static readonly ACTIVITIES = new Set<string>(Object.values(Activity));
+  static readonly EFFORTS = new Set<string>(Object.values(Effort));
+}
 
 export const rowToMovement = (row: MovementRow): MovementEntry => ({
   id: row.id,
   day: row.day,
-  activity: ACTIVITIES.has(row.activity)
+  activity: KnownValues.ACTIVITIES.has(row.activity)
     ? (row.activity as Activity)
     : Activity.Other,
   minutes: Number(row.minutes),
-  effort: row.effort && EFFORTS.has(row.effort) ? (row.effort as Effort) : null,
+  effort:
+    row.effort && KnownValues.EFFORTS.has(row.effort)
+      ? (row.effort as Effort)
+      : null,
   distanceM: row.distance_m ?? null,
   steps: row.steps ?? null,
   source: MovementSource.Manual,

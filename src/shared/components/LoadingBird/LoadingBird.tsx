@@ -10,18 +10,22 @@ import {
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { t } from '../../i18n/i18n';
 
-// bird-sprite.png: 16 frames, each 260 x 560 px, laid out horizontally (4160 x 560).
-// The beak is anchored at the same pixel in every cell, so the bird stays put.
-const SPRITE = require('../../../../assets/bird-sprite.png');
-const FRAME_COUNT = 16;
-const FRAME_ASPECT = 560 / 260;
-const FRAME_MS = 55;
-
-// Ping-pong order: 0..15..1, so the last frame never jumps back to the first.
-const SEQUENCE: number[] = [
-  ...Array.from({ length: FRAME_COUNT }, (_, i) => i),
-  ...Array.from({ length: FRAME_COUNT - 2 }, (_, i) => FRAME_COUNT - 2 - i),
-];
+class BirdSprite {
+  // bird-sprite.png: 16 frames, each 260 x 560 px, laid out horizontally (4160 x 560).
+  // The beak is anchored at the same pixel in every cell, so the bird stays put.
+  static readonly SPRITE = require('../../../../assets/bird-sprite.png');
+  static readonly FRAME_COUNT = 16;
+  static readonly FRAME_ASPECT = 560 / 260;
+  static readonly FRAME_MS = 55;
+  // Ping-pong order: 0..15..1, so the last frame never jumps back to the first.
+  static readonly SEQUENCE: number[] = [
+    ...Array.from({ length: BirdSprite.FRAME_COUNT }, (_, i) => i),
+    ...Array.from(
+      { length: BirdSprite.FRAME_COUNT - 2 },
+      (_, i) => BirdSprite.FRAME_COUNT - 2 - i,
+    ),
+  ];
+}
 
 interface LoadingBirdProps {
   /** Width of the bird in points. The footprint is a square this size; the wings sweep past it vertically. */
@@ -58,8 +62,8 @@ export default function LoadingBird({
     let interval: ReturnType<typeof setInterval> | undefined;
     const start = setTimeout(() => {
       interval = setInterval(
-        () => setStep((s) => (s + 1) % SEQUENCE.length),
-        FRAME_MS / speed,
+        () => setStep((s) => (s + 1) % BirdSprite.SEQUENCE.length),
+        BirdSprite.FRAME_MS / speed,
       );
     }, delay);
     return () => {
@@ -70,8 +74,8 @@ export default function LoadingBird({
 
   // One uniform scale on both axes, so the bird is never squished.
   const frameW = size;
-  const frameH = size * FRAME_ASPECT;
-  const frame = SEQUENCE[step];
+  const frameH = size * BirdSprite.FRAME_ASPECT;
+  const frame = BirdSprite.SEQUENCE[step];
 
   return (
     <View
@@ -90,14 +94,14 @@ export default function LoadingBird({
         ]}
       >
         <Image
-          source={SPRITE}
+          source={BirdSprite.SPRITE}
           resizeMode='stretch'
           tintColor={color}
           style={{
             position: 'absolute',
             top: 0,
             left: -frame * frameW,
-            width: frameW * FRAME_COUNT,
+            width: frameW * BirdSprite.FRAME_COUNT,
             height: frameH,
           }}
         />

@@ -7,8 +7,10 @@ import type { FoodEntry } from '@/domain/food/models/foodEntry';
 import { recentFoods } from '../models/recentFoods';
 import { recentMeals } from '../models/recentMeals';
 
-const RECENT_DAYS = 14;
-const MINE_DAYS = 90;
+class LoggedFoodDays {
+  static readonly RECENT_DAYS = 14;
+  static readonly MINE_DAYS = 90;
+}
 
 /** `recent` and `meals`: two weeks; `mine`: three months. */
 export function useLoggedFoods() {
@@ -20,7 +22,7 @@ export function useLoggedFoods() {
   // foodLog is a trigger: reload after something is logged or removed.
   useEffect(() => {
     let cancelled = false;
-    loadHistory(addDays(today, -(MINE_DAYS - 1)), today)
+    loadHistory(addDays(today, -(LoggedFoodDays.MINE_DAYS - 1)), today)
       .then((h) => !cancelled && setByDay(h))
       .catch((e) => console.warn('Could not load logged foods', e))
       .finally(() => !cancelled && setLoaded(true));
@@ -33,12 +35,12 @@ export function useLoggedFoods() {
     () => ({
       loaded,
       recent: recentFoods(byDay, {
-        fromDay: addDays(today, -(RECENT_DAYS - 1)),
+        fromDay: addDays(today, -(LoggedFoodDays.RECENT_DAYS - 1)),
       }),
       mine: recentFoods(byDay, { limit: 200 }),
       meals: recentMeals(byDay, {
         today,
-        fromDay: addDays(today, -(RECENT_DAYS - 1)),
+        fromDay: addDays(today, -(LoggedFoodDays.RECENT_DAYS - 1)),
       }),
     }),
     [byDay, loaded, today],

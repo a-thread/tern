@@ -1,11 +1,11 @@
-import { NO_SUBSCRIPTION } from '@/domain/subscription/models/subscription';
+import { Subscriptions } from '@/domain/subscription/models/subscription';
 import { PlusAction, plusSummary } from './plusSummary';
 
 const base = {
   signedIn: true,
   known: true,
   lapsed: false,
-  status: NO_SUBSCRIPTION,
+  status: Subscriptions.NO_SUBSCRIPTION,
   store: 'Google Play',
 };
 // Noon UTC, so the day is the same in any time zone the tests run in.

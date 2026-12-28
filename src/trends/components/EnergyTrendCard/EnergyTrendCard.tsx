@@ -24,9 +24,11 @@ import {
 import { energyWeekLabel } from './models/energyWeekLabel';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-const WEEKS = 8;
-const W = 300;
-const H = 90;
+class EnergyChart {
+  static readonly WEEKS = 8;
+  static readonly W = 300;
+  static readonly H = 90;
+}
 
 /** Why the adaptive target moves; shown while it's on. */
 export function EnergyTrendCard({
@@ -44,7 +46,10 @@ export function EnergyTrendCard({
   const today = useDayKey();
   const [weeks, setWeeks] = useState<EnergyWeek[]>([]);
 
-  const from = addDays(today, -(WEEKS * 7 + AdaptiveTarget.WINDOW_DAYS + 1));
+  const from = addDays(
+    today,
+    -(EnergyChart.WEEKS * 7 + AdaptiveTarget.WINDOW_DAYS + 1),
+  );
   const to = addDays(today, -1);
   const { state, retry } = useFocusLoad(
     () => Promise.all([loadHistory(from, to), loadSkippedHistory(from, to)]),
@@ -55,7 +60,7 @@ export function EnergyTrendCard({
           skippedByDay,
           weighs: weightEntries,
           today,
-          weeks: WEEKS,
+          weeks: EnergyChart.WEEKS,
           excludedDays,
         }),
       ),
@@ -77,8 +82,9 @@ export function EnergyTrendCard({
   const latest = [...weeks].reverse().find((w) => w.burn !== null);
   const lo = values.length ? Math.min(...values) - 100 : 0;
   const hi = values.length ? Math.max(...values) + 100 : 1;
-  const x = (i: number) => (i / Math.max(weeks.length - 1, 1)) * W;
-  const y = (v: number) => H - ((v - lo) / (hi - lo)) * H;
+  const x = (i: number) => (i / Math.max(weeks.length - 1, 1)) * EnergyChart.W;
+  const y = (v: number) =>
+    EnergyChart.H - ((v - lo) / (hi - lo)) * EnergyChart.H;
   const line = (key: 'burn' | 'intake') =>
     weeks
       .map((w, i) =>
@@ -108,7 +114,7 @@ export function EnergyTrendCard({
   }
 
   const sub = latest?.burn
-    ? t('trends.energy.period', { weeks: WEEKS })
+    ? t('trends.energy.period', { weeks: EnergyChart.WEEKS })
     : t('trends.energy.learning', {
         days: AdaptiveTarget.MIN_LOGGED_DAYS,
         weighIns: AdaptiveTarget.MIN_WEIGH_INS,
@@ -130,18 +136,18 @@ export function EnergyTrendCard({
         <View style={{ marginTop: space.sm }}>
           <View>
             <Svg
-              viewBox={`0 0 ${W} ${H}`}
+              viewBox={`0 0 ${EnergyChart.W} ${EnergyChart.H}`}
               width='100%'
-              height={H}
+              height={EnergyChart.H}
               accessibilityLabel={t('trends.energy.chart')}
             >
               {[0.25, 0.5, 0.75].map((f) => (
                 <Line
                   key={f}
                   x1={0}
-                  x2={W}
-                  y1={H * f}
-                  y2={H * f}
+                  x2={EnergyChart.W}
+                  y1={EnergyChart.H * f}
+                  y2={EnergyChart.H * f}
                   stroke={colors.border}
                   strokeWidth={1}
                 />
@@ -164,7 +170,7 @@ export function EnergyTrendCard({
                   x1={pickedX}
                   x2={pickedX}
                   y1={0}
-                  y2={H}
+                  y2={EnergyChart.H}
                   stroke={colors.ink3}
                   strokeWidth={1}
                 />
@@ -185,7 +191,7 @@ export function EnergyTrendCard({
               labels={labels}
               selected={selected}
               onSelect={toggle}
-              viewBoxWidth={W}
+              viewBoxWidth={EnergyChart.W}
             />
           </View>
           <Text style={s.legend}>
