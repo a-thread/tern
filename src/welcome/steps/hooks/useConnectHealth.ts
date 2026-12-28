@@ -6,9 +6,9 @@ import { HealthType } from '@/domain/health/models/healthType';
 import { useMovement } from '@/domain/movement/MovementContext';
 import { useSleep } from '@/domain/sleep/SleepContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
-import { useToast } from '../state/ToastContext';
-import { healthAppName } from '../utils/healthApp';
-import { t } from '../i18n/i18n';
+import { useToast } from '@shared/state/ToastContext';
+import { healthAppName } from '@shared/utils/healthApp';
+import { t } from '@shared/i18n/i18n';
 
 /** Steps, plus workouts when they count as movement, plus sleep. */
 export function useConnectHealth() {

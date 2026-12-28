@@ -1,7 +1,14 @@
 import * as Notifications from 'expo-notifications';
 
-import { TrialReminder, trialReminderAt } from './models/trialReminder';
-import { CHANNEL_ID, hasPermission, setChannel } from './phoneNotifications';
+import {
+  TrialReminder,
+  trialReminderAt,
+} from '@/domain/settings/models/trialReminder';
+import {
+  CHANNEL_ID,
+  hasPermission,
+  setChannel,
+} from '@/domain/settings/phoneNotifications';
 import { t } from '@shared/i18n/i18n';
 
 let lastTrialSync: Promise<unknown> = Promise.resolve();

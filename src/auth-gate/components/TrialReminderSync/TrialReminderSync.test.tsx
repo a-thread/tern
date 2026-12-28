@@ -2,14 +2,14 @@ import React from 'react';
 import { AppState } from 'react-native';
 import { act, render } from '@testing-library/react-native';
 
-import { syncTrialReminder } from '@/domain/settings/trialReminderSync';
+import { syncTrialReminder } from './utils/trialReminderSync';
 import { TrialReminderSync } from './TrialReminderSync';
 
 let mockStatus: { active: boolean; renews: boolean; trialEndsAt?: string };
 jest.mock('@/domain/subscription/SubscriptionContext', () => ({
   useSubscription: () => ({ status: mockStatus }),
 }));
-jest.mock('@/domain/settings/trialReminderSync', () => ({
+jest.mock('./utils/trialReminderSync', () => ({
   syncTrialReminder: jest.fn(async () => undefined),
 }));
 

@@ -11,7 +11,7 @@ import {
   createSyncedBackend,
 } from '@/BackendContext';
 import { joinAccount, syncedData } from '@/accountMoves';
-import { AccountFallback } from '../models/accountFallback';
+import { AccountFallback } from '@/auth-gate/models/accountFallback';
 
 /**
  * Joins the phone to the account and syncs it: a backend once ready, or the reason the phone

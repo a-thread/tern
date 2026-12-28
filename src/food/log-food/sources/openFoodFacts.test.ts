@@ -1,4 +1,4 @@
-import { servingPortion } from '@/domain/food/models/servingText';
+import { servingPortion } from '../models/servingText';
 import {
   getProductByBarcode,
   getProductPortions,

@@ -10,7 +10,7 @@ import { t } from '@shared/i18n/i18n';
 import { SleepScale, sleepRatingWord } from '@/domain/sleep/models/sleepScale';
 import { LegendDot } from '@/trends/components/LegendDot';
 import { barDate } from '@/trends/models/barDate';
-import { SleepChart, type SleepBar } from '@/trends/models/sleepBars';
+import { SleepChart, type SleepBar } from '../../models/sleepBars';
 
 const HEIGHT = 76;
 

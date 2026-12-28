@@ -3,9 +3,9 @@ import React from 'react';
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
 import { t } from '@shared/i18n/i18n';
 import { type Account, BackendProvider } from '@/BackendContext';
-import { useAccountBackend } from '../../hooks/useAccountBackend';
-import { AccountFallback } from '../../models/accountFallback';
-import { PhoneBackend } from '../PhoneBackend/PhoneBackend';
+import { useAccountBackend } from './hooks/useAccountBackend';
+import { AccountFallback } from '@/auth-gate/models/accountFallback';
+import { PhoneBackend } from '@/auth-gate/components/PhoneBackend/PhoneBackend';
 
 /** Shown when the server doesn't count Plus yet, so the log is kept on the phone for now. */
 const NOT_SYNCED_NOTICE = t('app.authGate.yourAccountCantSync');

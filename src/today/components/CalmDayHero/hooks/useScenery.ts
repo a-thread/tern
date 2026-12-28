@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
-import { RestScenes } from '../models/restScene';
+import { RestScenes } from '@/today/models/restScene';
 
 /** Eases toward `target` the way the sky changes, and starts there. Still with reduce motion. */
 export function useScenery(target: number): number {

@@ -10,7 +10,7 @@ import { confirm } from '@shared/utils/confirm';
 import { parseTernExport } from '@/domain/settings/models/ternExport';
 import { ExportOutcome, pickExport, saveExport } from '../utils/backupFile';
 import { usePlusLapsed } from '../../hooks/usePlusLapsed';
-import { manageSubscription } from '../../utils/manageSubscription';
+import { manageSubscription } from '../utils/manageSubscription';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { storeName } from '@shared/utils/storeApp';
 import { t } from '@shared/i18n/i18n';

@@ -15,8 +15,8 @@ import { useActivity } from '@/domain/activity/ActivityContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { easeLayout } from '@/today/utils/easeLayout';
 import { useUnwellDay } from '@/today/hooks/useUnwellDay';
-import { useShortNight } from '../../hooks/useShortNight';
-import { dayOptions, DayOptionsEntry } from '../../utils/dayOptions';
+import { useShortNight } from './hooks/useShortNight';
+import { dayOptions, DayOptionsEntry } from './utils/dayOptions';
 import { DayOptionsSheet } from './components/DayOptionsSheet';
 
 /**

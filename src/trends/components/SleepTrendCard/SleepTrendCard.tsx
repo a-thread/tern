@@ -6,12 +6,12 @@ import { t } from '@shared/i18n/i18n';
 import { useTheme } from '@shared/theme/useTheme';
 import { useMood } from '@/domain/mood/MoodContext';
 import { useSleep } from '@/domain/sleep/SleepContext';
-import { sleepMoodContrast } from '@/domain/sleep/models/sleepMoodContrast';
+import { sleepMoodContrast } from './models/sleepMoodContrast';
 import { sleepLength } from '@/domain/sleep/models/sleepWords';
 import { TrendCard, TrendHeader } from '../TrendCard';
 import { Insight } from '../Insight';
 import { TrendRange, TrendRanges } from '../../models/trendRange';
-import { sleepBars } from '../../models/sleepBars';
+import { sleepBars } from './models/sleepBars';
 import { SleepBars } from './components/SleepBars/SleepBars';
 
 /** The nightly average and its rating, over a bar per night (or week), laid out like the steps card. */

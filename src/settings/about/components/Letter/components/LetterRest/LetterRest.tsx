@@ -4,8 +4,8 @@ import { Linking, StyleSheet, Text, View } from 'react-native';
 import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
-import { AboutLinks } from '@/settings/about/models/aboutLinks';
-import { LetterLink } from '../LetterLink/LetterLink';
+import { AboutLinks } from './models/aboutLinks';
+import { LetterLink } from './components/LetterLink/LetterLink';
 import { t } from '@shared/i18n/i18n';
 
 /** The letter after its first paragraph: the rest, the sign-off, and its two links. */

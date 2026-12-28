@@ -4,10 +4,10 @@ import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
 import { type Account } from '@/BackendContext';
 import HealthConsentScreen from '@/auth/health-consent/HealthConsentScreen';
 import { HealthConsentProvider } from '@/domain/consent/HealthConsentContext';
-import { useHealthConsent } from '../../hooks/useHealthConsent';
+import { useHealthConsent } from './hooks/useHealthConsent';
 import { ConsentNotices } from '../../models/consentNotices';
 import { ConsentStatus } from '../../models/consentStatus';
-import { AccountBackend } from '../AccountBackend/AccountBackend';
+import { AccountBackend } from './components/AccountBackend/AccountBackend';
 import { PhoneBackend } from '../PhoneBackend/PhoneBackend';
 
 /**

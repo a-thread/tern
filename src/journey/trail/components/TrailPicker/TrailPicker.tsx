@@ -5,7 +5,7 @@ import { popup } from '@shared/components/PopupCard/PopupCard';
 import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
-import { TRAIL_PALETTE } from '@shared/models/trailPalette';
+import { TRAIL_PALETTE } from '@/journey/models/trailPalette';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { TrailColors } from '@/domain/settings/models/trailColor';
 import { t } from '@shared/i18n/i18n';

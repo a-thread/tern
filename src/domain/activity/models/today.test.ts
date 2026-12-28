@@ -7,7 +7,7 @@ import {
   weekOf,
   type BuildDaysInput,
 } from './dayRecord';
-import { suggestGoal } from './stepGoal';
+import { suggestGoal } from '@/settings/step-goal/models/stepGoal';
 import { greetingFor } from '@/today/components/StepsHero/models/greeting';
 import { weighInDue } from '@/today/models/weighIn';
 import { DayState } from '@shared/models/dayState';

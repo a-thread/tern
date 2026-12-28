@@ -17,8 +17,8 @@ import {
   readRememberedConsent,
   rememberedConsent,
 } from '@/domain/consent/models/healthConsent';
-import { ConsentNotices } from '../models/consentNotices';
-import { ConsentStatus } from '../models/consentStatus';
+import { ConsentNotices } from '@/auth-gate/models/consentNotices';
+import { ConsentStatus } from '@/auth-gate/models/consentStatus';
 
 /**
  * Whether this account has agreed to the current policy, and what agreeing, declining and

@@ -12,7 +12,7 @@ import {
   ToggleRow,
 } from '@shared/components/ui';
 import { useActivity } from '../../domain/activity/ActivityContext';
-import { suggestGoal } from '../../domain/activity/models/stepGoal';
+import { suggestGoal } from './models/stepGoal';
 import { StepGoal } from '../../domain/settings/models/stepGoalHistory';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { StepGoalSlider } from '@shared/components/StepGoalSlider/StepGoalSlider';

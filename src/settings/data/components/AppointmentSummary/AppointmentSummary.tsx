@@ -7,10 +7,7 @@ import { confirm } from '@shared/utils/confirm';
 import { dayKey } from '@shared/utils/date';
 import { useData } from '@/domain/settings/DataContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
-import {
-  appointmentSummary,
-  SummarySpan,
-} from '../../models/appointmentSummary';
+import { appointmentSummary, SummarySpan } from './models/appointmentSummary';
 import { t } from '@shared/i18n/i18n';
 
 /** Free, like every safeguard: nobody pays to show their care team their log. */

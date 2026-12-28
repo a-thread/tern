@@ -1,9 +1,6 @@
 import { addDays, parseDayKey, weekStartKey } from '@shared/utils/date';
-import {
-  timedNights,
-  type SleepNight,
-} from '../../domain/sleep/models/sleepNight';
-import { TrendRange, TrendRanges } from './trendRange';
+import { timedNights, type SleepNight } from '@/domain/sleep/models/sleepNight';
+import { TrendRange, TrendRanges } from '@/trends/models/trendRange';
 
 /** One bar of the sleep card: how long the night was, and when it ran (minutes after noon the day before). */
 export type SleepBar = {

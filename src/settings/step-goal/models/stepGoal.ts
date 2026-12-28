@@ -1,6 +1,6 @@
 import { DayState } from '@shared/models/dayState';
-import type { DayRecord } from './dayRecord';
-import { StepGoal } from '../../settings/models/stepGoalHistory';
+import type { DayRecord } from '@/domain/activity/models/dayRecord';
+import { StepGoal } from '@/domain/settings/models/stepGoalHistory';
 
 /**
  * A step goal suggestion from the last 30 days with steps, only when it's clearly too easy or
