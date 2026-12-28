@@ -7,7 +7,8 @@ import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { PointTapZones } from '@shared/components/PointTapZones/PointTapZones';
 import { TrendCard, TrendFigure } from '../TrendCard';
-import { useFocusLoad } from '../../hooks/useFocusLoad';
+import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
+import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { useChartSelection } from '@shared/hooks/useChartSelection';
 import { addDays } from '@shared/utils/date';
@@ -45,7 +46,7 @@ export function EnergyTrendCard({
 
   const from = addDays(today, -(WEEKS * 7 + AdaptiveTarget.WINDOW_DAYS + 1));
   const to = addDays(today, -1);
-  useFocusLoad(
+  const { state, retry } = useFocusLoad(
     () => Promise.all([loadHistory(from, to), loadSkippedHistory(from, to)]),
     ([foodByDay, skippedByDay]) =>
       setWeeks(
@@ -98,6 +99,21 @@ export function EnergyTrendCard({
     if (intake !== null) pickedDots.push({ v: intake, color: colors.sunDeep });
   }
 
+  if (state === LoadState.Failed) {
+    return (
+      <TrendCard title={t('trends.energy.title')}>
+        <TrendLoadFailed onRetry={retry} />
+      </TrendCard>
+    );
+  }
+
+  const sub = latest?.burn
+    ? t('trends.energy.period', { weeks: WEEKS })
+    : t('trends.energy.learning', {
+        days: AdaptiveTarget.MIN_LOGGED_DAYS,
+        weighIns: AdaptiveTarget.MIN_WEIGH_INS,
+      });
+
   return (
     <TrendCard title={t('trends.energy.title')}>
       <TrendFigure
@@ -108,14 +124,7 @@ export function EnergyTrendCard({
               })
             : '—'
         }
-        sub={
-          latest?.burn
-            ? t('trends.energy.period', { weeks: WEEKS })
-            : t('trends.energy.learning', {
-                days: AdaptiveTarget.MIN_LOGGED_DAYS,
-                weighIns: AdaptiveTarget.MIN_WEIGH_INS,
-              })
-        }
+        sub={state === LoadState.Loading ? ' ' : sub}
       />
       {values.length ? (
         <View style={{ marginTop: space.sm }}>
