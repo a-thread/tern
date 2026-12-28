@@ -17,7 +17,7 @@ export type PlusDeps = {
   userOf: (token: string) => Promise<{ id?: string; error?: string }>;
   /** Where the account's Plus came from, or null without any. Rejects on a failed read. */
   source: (userId: string) => Promise<string | null>;
-  expiry: (userId: string) => Promise<{ expiresAt: string | null } | null>;
+  expiry: (userId: string) => Promise<{ row: { expiresAt: string | null } | null; error?: unknown }>;
   grant: (userId: string, expiresAt: string | null) => Promise<{ code?: string } | null>;
   /** Takes back a RevenueCat grant. Rejects on failure. */
   revoke: (userId: string) => Promise<void>;
@@ -79,7 +79,9 @@ export async function answerPlus(
   }
   console.log(`app call for ${userId}`);
   await lookUp(userId, deps);
-  const row = await deps.expiry(userId);
+  const { row, error } = await deps.expiry(userId);
+  // Unread isn't "no Plus": fail, and the app asks the database itself.
+  if (error) throw error;
   return {
     status: 200,
     body: {

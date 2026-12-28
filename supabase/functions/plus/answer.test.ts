@@ -12,7 +12,7 @@ function deps(overrides: Partial<PlusDeps> = {}) {
     })),
     userOf: jest.fn(async () => ({ id: ME })),
     source: jest.fn(async () => null),
-    expiry: jest.fn(async () => ({ expiresAt: END })),
+    expiry: jest.fn(async () => ({ row: { expiresAt: END } })),
     grant: jest.fn(async () => null),
     revoke: jest.fn(async () => {}),
     ...overrides,
@@ -88,11 +88,16 @@ describe('a call from the app', () => {
   });
 
   it('says no Plus without a record', async () => {
-    const d = deps({ expiry: async () => null });
+    const d = deps({ expiry: async () => ({ row: null }) });
     expect((await answerPlus('Bearer token', unread, d)).body).toEqual({
       entitled: false,
       expiresAt: null,
     });
+  });
+
+  it('rejects, rather than saying no Plus, when its record cannot be read', async () => {
+    const d = deps({ expiry: async () => ({ row: null, error: { code: '500' } }) });
+    await expect(answerPlus('Bearer token', unread, d)).rejects.toEqual({ code: '500' });
   });
 
   it.each([

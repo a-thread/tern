@@ -53,6 +53,14 @@ it.each([
   expect(d.fetch).not.toHaveBeenCalled();
 });
 
+it('names the report when Resend cannot be reached', async () => {
+  const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+  const d = deps();
+  d.fetch.mockRejectedValue(new Error('network down'));
+  expect((await answerReport('Bearer s3cret', async () => report, d)).status).toBe(502);
+  expect(log).toHaveBeenCalledWith(expect.stringContaining('r1'), expect.any(Error));
+});
+
 it('answers 502 when Resend refuses, so the failure shows', async () => {
   jest.spyOn(console, 'error').mockImplementation(() => {});
   const d = deps(new Response('quota', { status: 429 }));
