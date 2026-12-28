@@ -1,4 +1,5 @@
 import {
+  ZoneEnd,
   defaultZone,
   MINIMUM_MARK,
   minimumFill,
@@ -24,9 +25,9 @@ describe('intakeZone', () => {
 
   it('keeps a minimum gap when nudging ends', () => {
     const zone = { min: 1900, max: 2000 };
-    expect(nudgeZone(zone, 'min', 1)).toEqual(zone);
-    expect(nudgeZone(zone, 'max', -1)).toEqual(zone);
-    expect(nudgeZone(zone, 'max', 1)).toEqual({ min: 1900, max: 2010 });
+    expect(nudgeZone(zone, ZoneEnd.Min, 1)).toEqual(zone);
+    expect(nudgeZone(zone, ZoneEnd.Max, -1)).toEqual(zone);
+    expect(nudgeZone(zone, ZoneEnd.Max, 1)).toEqual({ min: 1900, max: 2010 });
   });
 
   it('puts intake and the zone on one scale', () => {

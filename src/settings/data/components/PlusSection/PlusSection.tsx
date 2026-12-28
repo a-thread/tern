@@ -11,7 +11,10 @@ import { PlusAction, plusSummary } from './models/plusSummary';
 import { usePlusLapsed } from '@/settings/hooks/usePlusLapsed';
 import { manageSubscription } from '../../utils/manageSubscription';
 import { LogHome, logHome } from '@/settings/models/logHome';
-import { LogHomeMark } from '@/settings/components/LogHomeMark/LogHomeMark';
+import {
+  MarkVariant,
+  LogHomeMark,
+} from '@/settings/components/LogHomeMark/LogHomeMark';
 import { t } from '@shared/i18n/i18n';
 
 /** One row on the phone so the screen stays short. Needs an account backend. */
@@ -92,7 +95,7 @@ export function PlusSection() {
           title={title}
           sub={summary}
           subLink={link}
-          icon={<LogHomeMark home={home} variant='badge' />}
+          icon={<LogHomeMark home={home} variant={MarkVariant.Badge} />}
           chevron={tappable}
           onPress={tappable ? press : undefined}
         />

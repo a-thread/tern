@@ -3,6 +3,11 @@ import { allMealsLogged } from './meals';
 import type { FoodEntry, Meal } from './foodEntry';
 import { Aim } from '../../settings/models/aim';
 
+export enum EnergyStatus {
+  Ready = 'ready',
+  Learning = 'learning',
+}
+
 /** See docs/adaptive-target.md. */
 export class AdaptiveTarget {
   /** Days the estimate looks back over (yesterday and before; today is still being logged). */
@@ -132,7 +137,7 @@ export function completeDays(
 
 export type BurnEstimate =
   | {
-      status: 'ready';
+      status: EnergyStatus.Ready;
       /** Calories burned per day. */
       kcal: number;
       low: number;
@@ -146,7 +151,7 @@ export type BurnEstimate =
       weightLb: number;
     }
   | {
-      status: 'learning';
+      status: EnergyStatus.Learning;
       loggedDays: number;
       neededDays: number;
       weighIns: number;
@@ -186,7 +191,7 @@ export function estimateBurn(input: {
     secondHalf >= AdaptiveTarget.MIN_WEIGH_INS_PER_HALF;
   if (!enough) {
     return {
-      status: 'learning',
+      status: EnergyStatus.Learning,
       loggedDays: logged.length,
       neededDays: AdaptiveTarget.MIN_LOGGED_DAYS,
       weighIns: weighDays.length,
@@ -216,7 +221,7 @@ export function estimateBurn(input: {
   const margin = Math.round((1.96 * sd) / Math.sqrt(intakes.length) + 50);
 
   return {
-    status: 'ready',
+    status: EnergyStatus.Ready,
     kcal: Math.round(kcal),
     low: Math.round(kcal - margin),
     high: Math.round(kcal + margin),
@@ -331,6 +336,10 @@ export function weeklyEnergy(input: {
         )
       : null;
     const est = estimateBurn({ ...input, today: asOf });
-    return { weekEnd, burn: est.status === 'ready' ? est.kcal : null, intake };
+    return {
+      weekEnd,
+      burn: est.status === EnergyStatus.Ready ? est.kcal : null,
+      intake,
+    };
   });
 }

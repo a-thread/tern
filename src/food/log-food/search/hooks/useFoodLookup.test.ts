@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react-native';
 
 import { searchProducts } from '../../sources/openFoodFacts';
 import { isUsdaEnabled, searchUsda } from '@/domain/food/sources/usda';
-import { FoodApiError } from '@/domain/food/sources/http';
+import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { mockPlus } from '@/domain/subscription/subscription.mock';
 import { commonFoodsSeed } from '@/domain/common-foods/commonFoods.seed';
@@ -10,6 +10,7 @@ import { buildCommonIndex } from '@/domain/common-foods/models/commonFoods';
 import { clearSearchCache, FoodSearch } from './useFoodSearch';
 import { useFoodLookup } from './useFoodLookup';
 import { FoodSource } from '@/domain/food/models/foodSource';
+import { FoodFilter } from '../models/foodFilter';
 
 jest.mock(
   '@/domain/subscription/SubscriptionContext',
@@ -82,7 +83,7 @@ const lookup = (initial: string) =>
     ({ q }: { q: string }) =>
       useFoodLookup({
         query: q,
-        filter: 'All',
+        filter: FoodFilter.All,
         pickMode: false,
         meal: 'lunch',
       }),
@@ -186,7 +187,9 @@ describe('useFoodLookup', () => {
 
   it('keeps what it found when a source fails, and offers a retry', async () => {
     usdaOn.mockReturnValue(false);
-    off.mockRejectedValueOnce(new FoodApiError('network', 'down'));
+    off.mockRejectedValueOnce(
+      new FoodApiError(FoodApiErrorKind.Network, 'down'),
+    );
     const { result } = lookup('egg');
     await pause();
     expect(result.current.failedLabels).toEqual(['packaged foods']);
@@ -250,7 +253,7 @@ describe('useFoodLookup without Tern Plus', () => {
   });
 
   it('keeps quiet, with no error, when it cannot check', async () => {
-    off.mockRejectedValue(new FoodApiError('network', 'down'));
+    off.mockRejectedValue(new FoodApiError(FoodApiErrorKind.Network, 'down'));
     const { result } = lookup('zzzz');
     await pause();
     expect(result.current.lockedMatches).toEqual([]);

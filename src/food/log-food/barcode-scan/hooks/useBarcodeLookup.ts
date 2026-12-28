@@ -6,6 +6,7 @@ import { useBarcodeFoods } from '@/domain/barcode-foods/BarcodeFoodsContext';
 import { loggedAsResult } from '../../models/recentFoods';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { getProductByBarcode } from '../../sources/openFoodFacts';
+import { BarcodeStatus } from '../../models/barcodeStatus';
 import { ScanPhaseKind, type ScanPhase } from '../models/scanPhase';
 
 /** One lookup at a time, since the camera fires repeatedly. Refocusing starts a fresh scan. */
@@ -37,7 +38,7 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     }
     try {
       const res = await getProductByBarcode(code);
-      if (res.status === 'found') {
+      if (res.status === BarcodeStatus.Found) {
         // Stay on "looking" until this screen regains focus (see above).
         onFound(res.result);
         return;
@@ -45,7 +46,7 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
       setPhase({
         kind: ScanPhaseKind.Miss,
         barcode: code,
-        name: res.status === 'no-nutrition' ? res.name : undefined,
+        name: res.status === BarcodeStatus.NoNutrition ? res.name : undefined,
       });
     } catch (e) {
       console.warn(

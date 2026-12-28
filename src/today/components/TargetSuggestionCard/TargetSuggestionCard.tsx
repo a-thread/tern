@@ -9,7 +9,10 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
-import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
+import {
+  EnergyStatus,
+  AdaptiveTarget,
+} from '@/domain/food/models/energyBalance';
 
 /** Only when worth making and unanswered this week. */
 export function TargetSuggestionCard() {
@@ -17,7 +20,8 @@ export function TargetSuggestionCard() {
   const { settings } = useSettings();
   const adaptive = useAdaptiveTarget();
   const e = adaptive.estimate;
-  if (adaptive.suggestion === null || e?.status !== 'ready') return null;
+  if (adaptive.suggestion === null || e?.status !== EnergyStatus.Ready)
+    return null;
 
   return (
     <>

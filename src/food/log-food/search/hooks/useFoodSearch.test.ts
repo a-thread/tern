@@ -1,6 +1,6 @@
 import { renderHook, act, waitFor } from '@testing-library/react-native';
 
-import { FoodApiError } from '@/domain/food/sources/http';
+import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
 import { searchProducts } from '../../sources/openFoodFacts';
 import { clearSearchCache, useFoodSearch, FoodSearch } from './useFoodSearch';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
@@ -75,7 +75,9 @@ describe('useFoodSearch', () => {
   });
 
   it('reports an error, and retries', async () => {
-    search.mockRejectedValueOnce(new FoodApiError('network', 'down'));
+    search.mockRejectedValueOnce(
+      new FoodApiError(FoodApiErrorKind.Network, 'down'),
+    );
     const { result } = renderHook(() => useFoodSearch('oats'));
     await type();
     await waitFor(() =>

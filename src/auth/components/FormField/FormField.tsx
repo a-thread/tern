@@ -4,6 +4,13 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 
+export enum FieldKind {
+  Email = 'email',
+  Password = 'password',
+  Name = 'name',
+  Code = 'code',
+}
+
 /**
  * Text field that only shows its error once it has been touched (blurred),
  * so people aren't scolded while they're still typing.
@@ -22,7 +29,7 @@ export function FormField({
   value: string;
   onChangeText: (v: string) => void;
   /** `code`: an invite code, in capitals with no autocorrect. */
-  kind: 'email' | 'password' | 'name' | 'code';
+  kind: FieldKind;
   autoComplete:
     'email' | 'current-password' | 'new-password' | 'given-name' | 'off';
   invalid?: boolean;
@@ -33,8 +40,8 @@ export function FormField({
   const [touched, setTouched] = useState(false);
   const showInvalid = touched && invalid;
   let capitalize: 'words' | 'characters' | 'none' = 'none';
-  if (kind === 'name') capitalize = 'words';
-  else if (kind === 'code') capitalize = 'characters';
+  if (kind === FieldKind.Name) capitalize = 'words';
+  else if (kind === FieldKind.Code) capitalize = 'characters';
   return (
     <View style={{ marginBottom: space.sm }}>
       <Text style={s.label}>{label}</Text>
@@ -43,10 +50,10 @@ export function FormField({
         onChangeText={onChangeText}
         onBlur={() => setTouched(true)}
         onSubmitEditing={onSubmitEditing}
-        secureTextEntry={kind === 'password'}
-        keyboardType={kind === 'email' ? 'email-address' : 'default'}
+        secureTextEntry={kind === FieldKind.Password}
+        keyboardType={kind === FieldKind.Email ? 'email-address' : 'default'}
         autoCapitalize={capitalize}
-        autoCorrect={kind === 'name'}
+        autoCorrect={kind === FieldKind.Name}
         autoComplete={autoComplete}
         accessibilityLabel={label}
         style={[s.input, showInvalid && s.inputInvalid]}

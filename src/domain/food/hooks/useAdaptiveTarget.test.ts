@@ -6,6 +6,7 @@ import { mockPlus } from '../../subscription/subscription.mock';
 import { useAdaptiveTarget } from './useAdaptiveTarget';
 import { TargetAccess, TargetNote, TargetPrompt } from '../models/targetPrompt';
 import { Aim } from '../../settings/models/aim';
+import { EnergyStatus } from '../models/energyBalance';
 
 jest.mock(
   '../../subscription/SubscriptionContext',
@@ -102,14 +103,14 @@ describe('useAdaptiveTarget', () => {
       expect(base.result.current.estimate?.status).toBe('ready'),
     );
     const full =
-      base.result.current.estimate?.status === 'ready'
+      base.result.current.estimate?.status === EnergyStatus.Ready
         ? base.result.current.estimate.loggedDays
         : 0;
     mockUnwell = new Set([addDays(TODAY, -10)]);
     const { result } = await settle();
     await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
     const used =
-      result.current.estimate?.status === 'ready'
+      result.current.estimate?.status === EnergyStatus.Ready
         ? result.current.estimate.loggedDays
         : 0;
     expect(used).toBe(full - 3);

@@ -1,5 +1,6 @@
 import type { Aim } from '../../settings/models/aim';
 import {
+  EnergyStatus,
   AdaptiveTarget,
   cutHeldBack,
   holdsCuts,
@@ -43,7 +44,7 @@ export function adviseTarget(
   aim: Aim,
   currentTarget: number,
 ): TargetAdvice | null {
-  if (estimate?.status !== 'ready') return null;
+  if (estimate?.status !== EnergyStatus.Ready) return null;
   const { kcal, weightLb } = estimate;
   const suggestion = suggestTarget(
     kcal,

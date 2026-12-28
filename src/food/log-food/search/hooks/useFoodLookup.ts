@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 
+import { FoodFilter } from '../models/foodFilter';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { isUsdaEnabled } from '@/domain/food/sources/usda';
@@ -22,6 +23,7 @@ import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import { useLoggedFoods } from '../../hooks/useLoggedFoods';
 import { useListSizes } from '../../hooks/useFoodSizes';
 import {
+  SearchPhase,
   FoodSearch,
   offOwnLanguageSource,
   offSource,
@@ -33,9 +35,6 @@ import { FoodSource } from '@/domain/food/models/foodSource';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { t } from '@shared/i18n/i18n';
 
-export const FOOD_FILTERS = ['All', 'Meals', 'Recent'] as const;
-export type FoodFilter = (typeof FOOD_FILTERS)[number];
-
 /** When the network is asked, on top of what the phone already knows. */
 export class LookupRules {
   /** Live USDA is a fallback: only when the phone has fewer matches than this. */
@@ -44,7 +43,7 @@ export class LookupRules {
 
 /** What a source has to show for `query`: its answer, or its last answer narrowed to the new words. */
 function rowsFor(state: SearchState, query: string): SearchResult[] {
-  if (state.status === 'idle') return [];
+  if (state.status === SearchPhase.Idle) return [];
   if (state.query === query) return state.results;
   return state.results.filter((r) => matchesQuery(r, query));
 }
@@ -107,7 +106,7 @@ export function useFoodLookup({
 
   // Over the network, after a pause in typing. Barcodes are looked up apart, and are free.
   const { unlocked: online, locked } = useSubscription();
-  const all = filter === 'All';
+  const all = filter === FoodFilter.All;
   const usdaOn =
     online && isUsdaEnabled() && all && local < LookupRules.USDA_BELOW;
   const everyday = useFoodSearch(query, usdaOn, usdaSource);
@@ -131,8 +130,8 @@ export function useFoodLookup({
       ? [{ label: t('food.useFoodLookup.packagedFoods'), ...packaged }]
       : []),
   ];
-  const pending = sources.some((x) => x.state.status === 'loading');
-  const failed = sources.filter((x) => x.state.status === 'error');
+  const pending = sources.some((x) => x.state.status === SearchPhase.Loading);
+  const failed = sources.filter((x) => x.state.status === SearchPhase.Error);
   const retryFailed = () => failed.forEach((x) => x.retry());
 
   const ranked = useMemo(
@@ -185,8 +184,8 @@ export function useFoodLookup({
   // "No matches" only once every source has answered this query, not while one is still waiting to ask.
   const settled = sources.every(
     (x) =>
-      x.state.status === 'error' ||
-      (x.state.status === 'done' && x.state.query === trimmed),
+      x.state.status === SearchPhase.Error ||
+      (x.state.status === SearchPhase.Done && x.state.query === trimmed),
   );
   const nothingFound =
     searching &&
@@ -207,7 +206,7 @@ export function useFoodLookup({
     failedAll: failed.length > 0 && failed.length === sources.length,
     lockedMatches:
       missed &&
-      withPlus.state.status === 'done' &&
+      withPlus.state.status === SearchPhase.Done &&
       withPlus.state.query === trimmed
         ? asExamples(trimmed, withPlus.state.results)
         : [],

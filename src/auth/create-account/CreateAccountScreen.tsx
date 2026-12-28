@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
 import { useAuth } from '../../domain/auth/AuthContext';
-import { AuthBanner } from '../components/AuthBanner/AuthBanner';
+import { BannerVariant, AuthBanner } from '../components/AuthBanner/AuthBanner';
 import { AuthLayout } from '../components/AuthLayout/AuthLayout';
-import { FormField } from '../components/FormField/FormField';
+import { FieldKind, FormField } from '../components/FormField/FormField';
 import { LinkButton } from '@shared/components/LinkButton/LinkButton';
 import { LinkColumn } from '../components/LinkColumn/LinkColumn';
 import { SubmitButton } from '../components/SubmitButton/SubmitButton';
@@ -73,11 +73,11 @@ export default function CreateAccountScreen({
       onBack={onBack}
       backLabel={t('auth.createAccount.signIn')}
     >
-      <AuthBanner variant='error' message={error || null} />
+      <AuthBanner variant={BannerVariant.Error} message={error || null} />
 
       <FormField
         label={t('auth.createAccount.firstName')}
-        kind='name'
+        kind={FieldKind.Name}
         autoComplete='given-name'
         value={firstName}
         onChangeText={setFirstName}
@@ -86,7 +86,7 @@ export default function CreateAccountScreen({
       />
       <FormField
         label={t('auth.createAccount.emailAddress')}
-        kind='email'
+        kind={FieldKind.Email}
         autoComplete='email'
         value={email}
         onChangeText={onEmailChange}
@@ -95,7 +95,7 @@ export default function CreateAccountScreen({
       />
       <FormField
         label={t('auth.createAccount.password')}
-        kind='password'
+        kind={FieldKind.Password}
         autoComplete='new-password'
         value={password}
         onChangeText={setPassword}
@@ -106,7 +106,7 @@ export default function CreateAccountScreen({
       />
       <FormField
         label={t('auth.createAccount.confirmPassword')}
-        kind='password'
+        kind={FieldKind.Password}
         autoComplete='new-password'
         value={confirm}
         onChangeText={setConfirm}
@@ -118,7 +118,7 @@ export default function CreateAccountScreen({
       {showInvite ? (
         <FormField
           label={t('auth.createAccount.inviteCodeOptional')}
-          kind='code'
+          kind={FieldKind.Code}
           autoComplete='off'
           value={invite}
           onChangeText={setInvite}

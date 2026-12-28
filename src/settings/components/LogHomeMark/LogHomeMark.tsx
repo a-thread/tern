@@ -7,6 +7,11 @@ import { IconBadge } from '@shared/components/ui';
 import { LogHome } from '../../models/logHome';
 import { t } from '@shared/i18n/i18n';
 
+export enum MarkVariant {
+  Corner = 'corner',
+  Badge = 'badge',
+}
+
 /**
  * Phone vs cloud differ by colour as well as shape. `corner` speaks to screen readers; `badge`
  * sits beside text that already says it.
@@ -16,7 +21,7 @@ export function LogHomeMark({
   variant,
 }: {
   home: LogHome;
-  variant: 'corner' | 'badge';
+  variant: MarkVariant;
 }) {
   const { colors } = useTheme();
   const s = useStyles();
@@ -26,12 +31,12 @@ export function LogHomeMark({
     <MaterialCommunityIcons
       // Both outlines, so they read as a pair: the phone glyph is already drawn as one.
       name={synced ? 'cloud-check-outline' : 'cellphone-check'}
-      size={variant === 'corner' ? 13 : 17}
+      size={variant === MarkVariant.Corner ? 13 : 17}
       color={synced ? colors.water : colors.driftwood}
     />
   );
 
-  if (variant === 'badge') {
+  if (variant === MarkVariant.Badge) {
     return (
       <View
         importantForAccessibility='no-hide-descendants'
