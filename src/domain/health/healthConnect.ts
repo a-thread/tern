@@ -48,22 +48,35 @@ const READ_HISTORY = {
   recordType: 'ReadHealthDataHistory',
 };
 
-/** Ask for read access and history, falling back to the record type for older SDKs. */
+/**
+ * Ask for read access to whichever of `recordTypes` is missing, and history, in one request:
+ * each request is its own run of permission screens. Older SDKs refuse the history permission.
+ */
+export async function askToReadAll(
+  hc: HealthConnect,
+  recordTypes: string[],
+): Promise<HealthAccess[]> {
+  const check = () => Promise.all(recordTypes.map((t) => readAccess(hc, t)));
+  const now = await check();
+  const missing = recordTypes
+    .filter((_, i) => now[i] === HealthAccess.NeedsPermission)
+    .map((recordType) => ({ accessType: 'read', recordType }));
+  if (!missing.length) return now;
+  try {
+    await hc.requestPermission([...missing, READ_HISTORY]);
+  } catch {
+    try {
+      await hc.requestPermission(missing);
+    } catch (e) {
+      console.warn('Health Connect permission request failed', e);
+    }
+  }
+  return check();
+}
+
 export async function askToRead(
   hc: HealthConnect,
   recordType: string,
 ): Promise<HealthAccess> {
-  const now = await readAccess(hc, recordType);
-  if (now !== HealthAccess.NeedsPermission) return now;
-  const type = { accessType: 'read', recordType };
-  try {
-    await hc.requestPermission([type, READ_HISTORY]);
-  } catch {
-    try {
-      await hc.requestPermission([type]);
-    } catch (e) {
-      console.warn(`Health Connect ${recordType} permission request failed`, e);
-    }
-  }
-  return readAccess(hc, recordType);
+  return (await askToReadAll(hc, [recordType]))[0];
 }

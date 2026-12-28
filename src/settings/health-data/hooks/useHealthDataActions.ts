@@ -7,6 +7,7 @@ import { useActivity } from '@/domain/activity/ActivityContext';
 import { useMovement } from '@/domain/movement/MovementContext';
 import { useSleep } from '@/domain/sleep/SleepContext';
 import { HealthAccess } from '@/domain/health/models/healthAccess';
+import { HealthType } from '@/domain/health/models/healthType';
 import { HealthRowState } from '../models/healthRows';
 
 /** Sync now and the permission requests, across steps, workouts and sleep. One runs at a time. */
@@ -132,16 +133,31 @@ export function useHealthDataActions(
     if (!(await movement.connectWorkouts())) workoutsRefused();
   };
 
-  // Asks only for the switched-on types still waiting, each on its own, so one refusal can't skip the other.
+  // One request for the switched-on types still waiting. Only what it allows is connected:
+  // connecting a declined type would ask for it again.
   const connectWaiting = once(async () => {
+    const waiting = [
+      [HealthType.Steps, stepsRow],
+      [HealthType.Workouts, workoutsRow],
+      [HealthType.Sleep, sleepRow],
+    ] as const;
+    const answer = await activity.askHealthAccess(
+      waiting
+        .filter(([, row]) => row === HealthRowState.NeedsPermission)
+        .map(([type]) => type),
+    );
+    const allowed = (type: HealthType) =>
+      answer[type] === HealthAccess.Connected;
     const steps =
       stepsRow !== HealthRowState.NeedsPermission ||
-      (await activity.connect()) === HealthAccess.Connected;
+      (allowed(HealthType.Steps) &&
+        (await activity.connect()) === HealthAccess.Connected);
     const workouts =
       workoutsRow !== HealthRowState.NeedsPermission ||
-      (await movement.connectWorkouts());
+      (allowed(HealthType.Workouts) && (await movement.connectWorkouts()));
     const slept =
-      sleepRow !== HealthRowState.NeedsPermission || (await sleep.connect());
+      sleepRow !== HealthRowState.NeedsPermission ||
+      (allowed(HealthType.Sleep) && (await sleep.connect()));
     if (!steps) stepsRefused();
     if (!workouts) workoutsRefused();
     if (!slept) sleepRefused();

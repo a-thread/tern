@@ -27,6 +27,11 @@ import { canEditUnwellDay } from '../unwell-days/models/unwellDayWindow';
 import { easedGoal, fullGoalDay, rampShares } from './models/recoveryRamp';
 import { StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
+import {
+  grantsOf,
+  type HealthGrants,
+  type HealthType,
+} from '../health/models/healthType';
 import { type HealthAppRepository } from '../health/healthApp.repository';
 import { HealthAppState } from '../health/models/healthAppState';
 import type { RestDaysRepository } from './restDays.repository';
@@ -73,6 +78,8 @@ type ActivityContextValue = {
   easeEndsOn: string | null;
   refresh: () => Promise<HealthAccess | 'failed'>;
   connect: () => Promise<HealthAccess>;
+  /** One request for everything wanted. Connect only what it allows. */
+  askHealthAccess: (types: HealthType[]) => Promise<HealthGrants>;
   /** False if the week's allowance is used up. */
   takeRestDay: () => boolean;
   /** Today (default) or yesterday only. */
@@ -310,6 +317,14 @@ export function ActivityProvider({
     [healthAppRepo],
   );
 
+  const askHealthAccess = useCallback(
+    async (types: HealthType[]) =>
+      healthAppRepo
+        ? healthAppRepo.askToRead(types)
+        : grantsOf(types, () => HealthAccess.Connected),
+    [healthAppRepo],
+  );
+
   const connect = useCallback(async (): Promise<HealthAccess> => {
     const granted = await stepsRepo.connect();
     return (await load())?.status ?? granted;
@@ -336,6 +351,7 @@ export function ActivityProvider({
       easeEndsOn,
       refresh,
       connect,
+      askHealthAccess,
       takeRestDay,
       undoRestDay,
       storedRestDays: restSet,
@@ -361,6 +377,7 @@ export function ActivityProvider({
       easeEndsOn,
       refresh,
       connect,
+      askHealthAccess,
       takeRestDay,
       undoRestDay,
       restSet,
