@@ -120,6 +120,11 @@ export const trends = {
     average: 'a day on average {{range}} · goal day at {{goal}} min',
   },
 
+  loadFailed: {
+    couldntLoad: "Couldn't load",
+    tryAgain: 'Try again',
+  },
+
   water: {
     title: 'Water',
     valueADay: '{{amount}} a day',

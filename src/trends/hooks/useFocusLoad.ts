@@ -1,5 +1,11 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
+
+export enum LoadState {
+  Loading,
+  Loaded,
+  Failed,
+}
 
 /** On focus and on `deps` change; a stale read is dropped. Include any re-read trigger in `deps`. */
 export function useFocusLoad<T>(
@@ -8,17 +14,32 @@ export function useFocusLoad<T>(
   deps: React.DependencyList,
   warning: string,
 ) {
+  // A re-read keeps the last state, so what's on screen doesn't blink.
+  const [state, setState] = useState(LoadState.Loading);
+  const [attempt, setAttempt] = useState(0);
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
       load()
-        .then((loaded) => !cancelled && apply(loaded))
-        .catch((e) => console.warn(warning, e));
+        .then((loaded) => {
+          if (cancelled) return;
+          apply(loaded);
+          setState(LoadState.Loaded);
+        })
+        .catch((e) => {
+          console.warn(warning, e);
+          if (!cancelled) setState(LoadState.Failed);
+        });
       return () => {
         cancelled = true;
       };
       // The caller lists everything `load` and `apply` read; the triggers are not inputs.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, deps),
+    }, [...deps, attempt]),
   );
+  const retry = () => {
+    setState(LoadState.Loading);
+    setAttempt((n) => n + 1);
+  };
+  return { state, retry };
 }

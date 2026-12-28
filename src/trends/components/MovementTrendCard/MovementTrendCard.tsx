@@ -7,7 +7,8 @@ import { useTheme } from '@shared/theme/useTheme';
 import { TrendCard, TrendFigure } from '../TrendCard';
 import { StepBars } from '../StepBars';
 import { useDayKey } from '@shared/hooks/useDayKey';
-import { useFocusLoad } from '../../hooks/useFocusLoad';
+import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
+import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
 import { addDays } from '@shared/utils/date';
 import { TrendRanges, TrendRange } from '../../models/trendRange';
 import { useSettings } from '@/domain/settings/SettingsContext';
@@ -39,7 +40,7 @@ export function MovementTrendCard({
   const today = useDayKey();
   const [entries, setEntries] = useState<MovementEntry[]>([]);
 
-  useFocusLoad(
+  const { state, retry } = useFocusLoad(
     () => loadRange(addDays(today, -(TrendRanges.DAYS[range] - 1)), today),
     setEntries,
     [loadRange, today, range, todayMinutes, refreshKey],
@@ -71,6 +72,22 @@ export function MovementTrendCard({
     .filter(Boolean)
     .join(' · ');
 
+  if (state === LoadState.Failed) {
+    return (
+      <TrendCard title={t('trends.movement.title')}>
+        <TrendLoadFailed onRetry={retry} />
+      </TrendCard>
+    );
+  }
+
+  const sub =
+    average === null
+      ? t('trends.movement.none')
+      : t('trends.movement.average', {
+          range: TrendRanges.inWords(range),
+          goal: settings.movementGoalMinutes,
+        });
+
   return (
     <TrendCard title={t('trends.movement.title')}>
       <TrendFigure
@@ -79,14 +96,7 @@ export function MovementTrendCard({
             ? '—'
             : t('trends.movement.minutes', { minutes: average })
         }
-        sub={
-          average === null
-            ? t('trends.movement.none')
-            : t('trends.movement.average', {
-                range: TrendRanges.inWords(range),
-                goal: settings.movementGoalMinutes,
-              })
-        }
+        sub={state === LoadState.Loading ? ' ' : sub}
       />
       {/* Nothing logged: the line above says so, without an empty chart under it. */}
       {average === null ? null : (
