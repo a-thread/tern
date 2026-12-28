@@ -25,7 +25,7 @@ import {
   milestonesFor,
 } from '../../domain/waypoints/models/milestone';
 import { onCurrentLap } from '../../domain/ternary/models/postcards';
-import { photoFor } from '../models/destinationPhotos';
+import { photoFor, licenseName } from '../models/destinationPhotos';
 import { SendPostcard } from '../components/SendPostcard/SendPostcard';
 import { t } from '@shared/i18n/i18n';
 
@@ -80,13 +80,13 @@ export default function DestinationScreen({ navigation, route }: Props) {
             accessibilityRole='link'
             accessibilityLabel={t('journey.destination.photoByOpensWikimedia', {
               author: photo.author,
-              license: photo.license,
+              license: licenseName(photo.license),
             })}
           >
             <Text style={s.credit} numberOfLines={1}>
               {t('journey.destination.photo', {
                 author: photo.author,
-                license: photo.license,
+                license: licenseName(photo.license),
               })}
             </Text>
           </Pressable>

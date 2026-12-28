@@ -25,6 +25,9 @@ export const journey = {
     couldntLoadYourTernary: "Couldn't load your ternary",
     tryAgain: 'Try again',
   },
+  destinationPhoto: {
+    publicDomain: 'Public domain',
+  },
   ternaryCard: {
     you: 'you',
     flyWithFriends: 'Fly with friends',

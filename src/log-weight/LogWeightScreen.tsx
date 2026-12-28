@@ -92,6 +92,8 @@ export default function LogWeightScreen({ navigation }: Props) {
     return Number.isNaN(typed) ? weightRef.current : clamp(round1(typed));
   };
 
+  const shown = weight === null ? '' : formatDecimal(weight.toFixed(1));
+
   const commitDraft = () => {
     const next = typedOrCurrent();
     if (next !== null) setWeight(next);
@@ -143,11 +145,11 @@ export default function LogWeightScreen({ navigation }: Props) {
       <View style={s.display}>
         <TextInput
           style={s.val}
-          value={draft ?? weight?.toFixed(1) ?? ''}
+          value={draft ?? shown}
           placeholder='—'
           placeholderTextColor={colors.ink3}
           autoFocus={weight === null}
-          onFocus={() => setDraft(weight?.toFixed(1) ?? '')}
+          onFocus={() => setDraft(shown)}
           onChangeText={setDraft}
           onBlur={commitDraft}
           onSubmitEditing={commitDraft}
@@ -186,18 +188,18 @@ export default function LogWeightScreen({ navigation }: Props) {
             accessibilityLabel={
               d > 0
                 ? t('logWeight.logWeight.add', {
-                    amount: Math.abs(d),
+                    amount: formatDecimal(Math.abs(d)),
                     weightLabel,
                   })
                 : t('logWeight.logWeight.subtract', {
-                    amount: Math.abs(d),
+                    amount: formatDecimal(Math.abs(d)),
                     weightLabel,
                   })
             }
           >
             <Text style={s.stepText}>
               {d > 0 ? '+' : '−'}
-              {Math.abs(d)}
+              {formatDecimal(Math.abs(d))}
             </Text>
           </Pressable>
         ))}

@@ -13,7 +13,10 @@ import { font, gradients, radius, space } from '@shared/theme';
 import { lightColors } from '@shared/theme/palette';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useToast } from '@shared/state/ToastContext';
-import type { DestinationPhoto } from '@/journey/models/destinationPhotos';
+import {
+  type DestinationPhoto,
+  licenseName,
+} from '@/journey/models/destinationPhotos';
 import { t } from '@shared/i18n/i18n';
 
 /**
@@ -88,14 +91,14 @@ export function PostcardFront({
             accessibilityRole='link'
             accessibilityLabel={t(
               'journey.postcardFront.photoByOpensWikimedia',
-              { author: photo.author, license: photo.license },
+              { author: photo.author, license: licenseName(photo.license) },
             )}
             style={s.creditTap}
           >
             <Text style={s.credit} numberOfLines={1}>
               {t('journey.postcardFront.photo', {
                 author: photo.author,
-                license: photo.license,
+                license: licenseName(photo.license),
               })}
             </Text>
           </Pressable>
