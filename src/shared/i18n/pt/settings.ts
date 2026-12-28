@@ -689,7 +689,7 @@ export const settings: Messages<typeof en> = {
       'Por enquanto o Tern não vai sugerir comer menos. Se a comida ou o peso estiverem pesando para você, um médico ou alguém de confiança pode ajudar.',
     howThisWorks: 'Como funciona',
     suggestionsChangeYourTarget:
-      'As sugestões mudam sua meta em no máximo 100 por semana e nunca são aplicadas sozinhas. O exercício já está incluído aqui, então os treinos nunca somam calorias por conta própria.',
+      'As mudanças são de no máximo 100 por semana, e só se você aceitar.',
     howTheAdaptiveTarget: 'Como funciona a meta adaptativa',
     ternComparesWhatYouve:
       'O Tern compara o que você registrou nos últimos {{windowDays}} dias com a variação do seu peso de tendência, para calcular quanto você gasta de fato.',
@@ -724,8 +724,7 @@ export const settings: Messages<typeof en> = {
     aDailyCalorieTarget: 'Uma meta diária de calorias e a contagem de calorias',
     trackMacros: 'Acompanhar macros',
     proteinCarbAndFat: 'Metas de proteína, carboidrato e gordura',
-    targetsAreAReference:
-      'As metas são um ponto de referência, não um limite. O Tern não avisa quando você passa delas, e passar nunca afeta sua sequência nem seus pontos de rota.',
+    targetsAreAReference: 'As metas são um ponto de referência, não um limite.',
     mealsStillLogCalories:
       'As refeições continuam registrando calorias e macros em segundo plano — só não aparecem como meta.',
   },
