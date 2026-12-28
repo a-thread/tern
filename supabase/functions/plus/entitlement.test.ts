@@ -3,6 +3,7 @@ import {
   accountsIn,
   ENTITLEMENT,
   isWebhookAuthorized,
+  parseWebhook,
   plusFrom,
   serverKey,
   stillCounts,
@@ -14,6 +15,26 @@ const OTHER = '0a1b2c3d-4e5f-4a6b-9c7d-8e9f0a1b2c3d';
 describe('the plus function', () => {
   it('names the same entitlement as the app', () => {
     expect(ENTITLEMENT).toBe(SubscriptionConfig.ENTITLEMENT);
+  });
+
+  describe('parseWebhook', () => {
+    it('reads the event, with lists that are missing or null', () => {
+      const event = { type: 'RENEWAL', app_user_id: ME, aliases: null };
+      expect(parseWebhook(JSON.stringify({ event }))).toEqual(event);
+    });
+
+    it.each([
+      '',
+      'not json',
+      'null',
+      '{}',
+      '{"event":null}',
+      '{"event":"RENEWAL"}',
+      '{"event":[]}',
+      '{"event":{"aliases":5}}',
+    ])('refuses %j', (body) => {
+      expect(parseWebhook(body)).toBeNull();
+    });
   });
 
   describe('serverKey', () => {
