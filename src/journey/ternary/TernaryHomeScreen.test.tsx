@@ -43,6 +43,7 @@ function open(
   Screen: React.ComponentType,
   overrides: Partial<AppSettings> = {},
   yours: Partial<typeof ternary> = {},
+  repo = createMemoryTernaryRepository({ ...ternary, ...yours }),
 ) {
   const backend = createMemoryBackend();
   render(
@@ -58,9 +59,7 @@ function open(
           >
             <WaypointsProvider repo={backend.waypoints}>
               <SavedMealsProvider repo={backend.savedMeals}>
-                <TernaryProvider
-                  repo={createMemoryTernaryRepository({ ...ternary, ...yours })}
-                >
+                <TernaryProvider repo={repo}>
                   <Screen />
                 </TernaryProvider>
               </SavedMealsProvider>
@@ -73,6 +72,28 @@ function open(
 }
 
 describe('TernaryHomeScreen', () => {
+  it("doesn't offer to start one while yours is loading", async () => {
+    const repo = createMemoryTernaryRepository(ternary);
+    repo.mine = () => new Promise(() => {});
+
+    open(TernaryHomeScreen, {}, {}, repo);
+    await act(async () => {});
+
+    expect(screen.queryByText('Fly with friends')).toBeNull();
+  });
+
+  it("doesn't offer to start one when yours couldn't load", async () => {
+    const repo = createMemoryTernaryRepository(ternary);
+    repo.mine = () => Promise.reject(new Error('offline'));
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+
+    open(TernaryHomeScreen, {}, {}, repo);
+
+    expect(await screen.findByText("Couldn't load your ternary")).toBeTruthy();
+    expect(screen.getByText('Try again')).toBeTruthy();
+    jest.restoreAllMocks();
+  });
+
   it('lists only who is flying today, and never a quiet friend', async () => {
     open(TernaryHomeScreen);
     expect(await screen.findByText('Flying today')).toBeTruthy();

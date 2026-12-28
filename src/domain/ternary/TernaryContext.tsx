@@ -37,6 +37,8 @@ type TernaryContextValue = {
    * arrival is paid meanwhile; a stop reached during the break pays once it's shown again.
    */
   hidden: boolean;
+  /** The last read failed, so a missing `ternary` doesn't mean there is none. */
+  failed: boolean;
   reload: () => Promise<unknown>;
   create: (
     name: string,
@@ -94,7 +96,7 @@ export function TernaryProvider({
   const { addWaypoints, ready: waypointsReady } = useWaypoints();
   const [ternary, setTernary] = useState<Ternary | null>(null);
 
-  const { ready, reload } = useLoader(
+  const { ready, failed, reload } = useLoader(
     useCallback(async () => (repo ? repo.mine(today) : null), [repo, today]),
     setTernary,
     'Could not load your ternary',
@@ -187,6 +189,7 @@ export function TernaryProvider({
     return {
       available: Boolean(repo),
       ready,
+      failed,
       ternary,
       hidden,
       reload,
@@ -231,6 +234,7 @@ export function TernaryProvider({
   }, [
     repo,
     ready,
+    failed,
     ternary,
     hidden,
     reload,
