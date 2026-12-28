@@ -124,6 +124,11 @@ export const trends: Messages<typeof en> = {
     average: 'al día en promedio {{range}} · día de meta con {{goal}} min',
   },
 
+  loadFailed: {
+    couldntLoad: 'No se pudo cargar',
+    tryAgain: 'Intentar de nuevo',
+  },
+
   water: {
     title: 'Agua',
     valueADay: '{{amount}} al día',

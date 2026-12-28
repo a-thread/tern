@@ -9,7 +9,8 @@ import { addDays } from '@shared/utils/date';
 import { TrendRange } from '../../models/trendRange';
 import { TrendCard, TrendFigure } from '../TrendCard';
 import { MacroBox } from './components/MacroBox/MacroBox';
-import { useFocusLoad } from '../../hooks/useFocusLoad';
+import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
+import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
 import { averageIntake, type IntakeAverage } from '../../models/intake';
 import { useFood } from '@/domain/food/FoodContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
@@ -35,22 +36,32 @@ export function CaloriesTrendCard({
   // A longer window would mean loading a lot of rows for little gain.
   const foodDays = range === TrendRange.Week ? 7 : 30;
 
-  useFocusLoad(
+  const { state, retry } = useFocusLoad(
     () => loadHistory(addDays(today, -(foodDays - 1)), today),
     (byDay) => setIntake(averageIntake(byDay, today)),
     [loadHistory, today, foodDays, foodLog, refreshKey], // foodLog and refreshKey: read again after logging or a pull
     'Could not load food history',
   );
 
-  const average = intake
+  const loadedAverage = intake
     ? t('trends.food.average', { days: foodDays })
     : t('trends.food.none');
+  const average = state === LoadState.Loading ? ' ' : loadedAverage;
+  const title = showCalories
+    ? t('trends.food.calories')
+    : t('trends.food.macros');
 
   // Calories and macros are tracked separately; the card shows whichever are shown.
+  if (state === LoadState.Failed) {
+    return (
+      <TrendCard title={title}>
+        <TrendLoadFailed onRetry={retry} />
+      </TrendCard>
+    );
+  }
+
   return (
-    <TrendCard
-      title={showCalories ? t('trends.food.calories') : t('trends.food.macros')}
-    >
+    <TrendCard title={title}>
       {showCalories ? (
         <TrendFigure
           value={intake ? formatNumber(intake.calories) : '—'}
