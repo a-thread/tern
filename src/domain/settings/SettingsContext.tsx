@@ -64,6 +64,8 @@ export function SettingsProvider({
   const reload = useCallback(() => setLoads((n) => n + 1), []);
   const latest = useRef(settings);
   latest.current = settings;
+  // Until this repo has loaded, what's held is defaults: saving would wipe the real settings.
+  const loadedFrom = useRef<SettingsRepository | null>(null);
   // Sign-up keeps the name in auth metadata until confirmation; the first load copies it.
   const signedUpName = useAuth()?.session?.user.user_metadata?.first_name;
   const signedUpNameRef = useRef<string | undefined>(signedUpName);
@@ -180,12 +182,14 @@ export function SettingsProvider({
             .save(loaded)
             .catch((e) => console.warn('Could not save settings', e));
         }
+        loadedFrom.current = repo;
         setSettings(loaded);
       })
       .catch((e) => {
         console.warn('Could not load settings', e);
         // Not knowing is no reason to start setup, whose answers would save over the real ones.
-        if (!cancelled)
+        // After an earlier load, what's held is real, so it's left as it is.
+        if (!cancelled && loadedFrom.current !== repo)
           setSettings((s) => ({ ...s, onboarding: Onboarding.DONE }));
       })
       .finally(() => !cancelled && setReady(true));
@@ -199,6 +203,12 @@ export function SettingsProvider({
       const prev = latest.current;
       // A patch that changes nothing costs nothing: no save, no re-render.
       if (!changesAnything(prev, patch)) return;
+      const saveFailed = () =>
+        toast.show(t('domain.settingsContext.couldntSaveYourSettings'));
+      if (loadedFrom.current !== repo) {
+        saveFailed();
+        return;
+      }
       const next = { ...prev, ...patch };
       if (patch.stepGoal !== undefined && patch.stepGoal !== prev.stepGoal) {
         next.stepGoalHistory = recordGoalChange(
@@ -212,7 +222,7 @@ export function SettingsProvider({
       setSettings(next);
       repo.save(next).catch((e) => {
         console.warn('Could not save settings', e);
-        toast.show(t('domain.settingsContext.couldntSaveYourSettings'));
+        saveFailed();
       });
     },
     [repo, toast],
