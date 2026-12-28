@@ -7,6 +7,7 @@ import { useTernary } from '@/domain/ternary/TernaryContext';
 import { flock } from '@/domain/ternary/models/ternary';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
+import { TernaryLoadFailed } from '../TernaryLoadFailed/TernaryLoadFailed';
 
 /**
  * Your ternary on Journey: who's flying with the shared bird today, and any fish waiting.
@@ -16,12 +17,12 @@ import { t } from '@shared/i18n/i18n';
  */
 export function TernaryCard() {
   const { colors } = useTheme();
-  const { available, ready, ternary, hidden } = useTernary();
+  const { available, ready, failed, ternary, hidden } = useTernary();
   const { updateSettings } = useSettings();
   const navigation = useRootNavigation();
   if (!available || !ready) return null;
 
-  if (!ternary) {
+  if (!ternary && !failed) {
     return (
       <>
         <GroupLabel>{t('journey.ternaryCard.flyWithFriends')}</GroupLabel>
@@ -42,6 +43,7 @@ export function TernaryCard() {
     );
   }
 
+  // Before the error: hidden stays hidden when it can't be read, and this row is the way back.
   if (hidden) {
     return (
       <>
@@ -54,6 +56,15 @@ export function TernaryCard() {
             onPress={() => updateSettings({ hideTernary: false })}
           />
         </Group>
+      </>
+    );
+  }
+
+  if (!ternary) {
+    return (
+      <>
+        <GroupLabel>{t('journey.ternaryCard.yourTernary2')}</GroupLabel>
+        <TernaryLoadFailed />
       </>
     );
   }

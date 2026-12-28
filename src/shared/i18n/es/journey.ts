@@ -23,6 +23,10 @@ export const journey: Messages<typeof en> = {
     postcardSentTo: 'Postal enviada a {{name}}',
     sendAPostcardFrom: 'Envía a {{name}} una postal desde {{name2}}',
   },
+  ternaryLoadFailed: {
+    couldntLoadYourTernary: 'No se pudo cargar tu terna',
+    tryAgain: 'Intentar de nuevo',
+  },
   ternaryCard: {
     you: 'tú',
     flyWithFriends: 'Vuela con amigos',

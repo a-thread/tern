@@ -21,6 +21,7 @@ import { BringFish } from './components/BringFish/BringFish';
 import { InviteCard } from './components/InviteCard/InviteCard';
 import { FlockBadge } from './components/FlockBadge/FlockBadge';
 import { HiddenRow } from './components/HiddenRow/HiddenRow';
+import { TernaryLoadFailed } from '../components/TernaryLoadFailed/TernaryLoadFailed';
 import { t } from '@shared/i18n/i18n';
 
 /**
@@ -31,7 +32,7 @@ import { t } from '@shared/i18n/i18n';
 export default function TernaryHomeScreen({
   route,
 }: Partial<NativeStackScreenProps<TernaryStackParamList, 'TernaryHome'>>) {
-  const { available, ternary, reload } = useTernary();
+  const { available, ready, failed, ternary, reload } = useTernary();
   const navigation = useTernaryNavigation();
   const arrived = Boolean(route?.params?.arrived);
   const focused = useIsFocused();
@@ -43,6 +44,19 @@ export default function TernaryHomeScreen({
     return (
       <TernaryPage title={t('journey.ternaryHome.ternary')}>
         <FootNote>{t('journey.ternaryHome.ternariesComeWithTern')}</FootNote>
+      </TernaryPage>
+    );
+  }
+  // Not the intro yet: a member would see an offer to start one while theirs loads.
+  if (!ternary && !ready) {
+    return (
+      <TernaryPage title={t('journey.ternaryHome.ternary')}>{null}</TernaryPage>
+    );
+  }
+  if (!ternary && failed) {
+    return (
+      <TernaryPage title={t('journey.ternaryHome.ternary')}>
+        <TernaryLoadFailed />
       </TernaryPage>
     );
   }

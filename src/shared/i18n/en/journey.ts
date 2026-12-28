@@ -21,6 +21,10 @@ export const journey = {
     postcardSentTo: 'Postcard sent to {{name}}',
     sendAPostcardFrom: 'Send {{name}} a postcard from {{name2}}',
   },
+  ternaryLoadFailed: {
+    couldntLoadYourTernary: "Couldn't load your ternary",
+    tryAgain: 'Try again',
+  },
   ternaryCard: {
     you: 'you',
     flyWithFriends: 'Fly with friends',

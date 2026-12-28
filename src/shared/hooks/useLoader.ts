@@ -2,15 +2,21 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
  * Reloads when `load` (a `useCallback`) changes; `reload` resolves to null on failure. `ready`
- * once a load settles either way, `loaded` only while this `load`'s last read succeeded.
+ * once a load settles either way, `loaded` while this `load` last succeeded, `failed` after a failure.
  */
 export function useLoader<T>(
   load: () => Promise<T>,
   onLoaded: (value: T) => void,
   failureNote: string,
-): { ready: boolean; loaded: boolean; reload: () => Promise<T | null> } {
+): {
+  ready: boolean;
+  loaded: boolean;
+  failed: boolean;
+  reload: () => Promise<T | null>;
+} {
   const [ready, setReady] = useState(false);
   const [loadedBy, setLoadedBy] = useState<(() => Promise<T>) | null>(null);
+  const [failed, setFailed] = useState(false);
   const mounted = useRef(true);
   // Bumped by each load, so one that finishes after a newer one started (yesterday's log
   // arriving after today's) doesn't overwrite it.
@@ -26,11 +32,15 @@ export function useLoader<T>(
       if (newest()) {
         apply.current(value);
         setLoadedBy(() => load);
+        setFailed(false);
       }
       return value;
     } catch (e) {
       console.warn(failureNote, e);
-      if (newest()) setLoadedBy(null);
+      if (newest()) {
+        setLoadedBy(null);
+        setFailed(true);
+      }
       return null;
     } finally {
       // A dropped load applied nothing, so only the newest one makes it ready.
@@ -46,5 +56,5 @@ export function useLoader<T>(
     };
   }, [reload]);
 
-  return { ready, loaded: loadedBy === load, reload };
+  return { ready, loaded: loadedBy === load, failed, reload };
 }
