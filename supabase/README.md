@@ -49,7 +49,7 @@ the function first and grant anyone who should keep access (below).
 
 1. **Deploy the function** (Supabase CLI, logged in and linked to the project):
 
-   ```bash
+   ```powershell
    supabase functions deploy plus --no-verify-jwt
    ```
 
@@ -58,8 +58,8 @@ the function first and grant anyone who should keep access (below).
 2. **Set its secrets:** a long random string for the webhook, and RevenueCat's **secret** API
    key (_Project settings → API keys_, starts `sk_`; never put it in the app).
 
-   ```bash
-   supabase secrets set REVENUECAT_WEBHOOK_SECRET=<random string> REVENUECAT_SECRET_KEY=sk_...
+   ```powershell
+   supabase secrets set REVENUECAT_WEBHOOK_SECRET="<random string>" REVENUECAT_SECRET_KEY=sk_...
    ```
 
 3. **Point RevenueCat at it:** _Integrations → Webhooks → Add_, URL
@@ -91,16 +91,16 @@ and asks USDA at most 900 times an hour.
 2. **Set the key and deploy** (a free key from https://fdc.nal.usda.gov/api-key-signup.html;
    use a new one, not the one built into released apps, so the two don't share a limit):
 
-   ```bash
-   supabase secrets set USDA_API_KEY=<key>
+   ```powershell
+   supabase secrets set USDA_API_KEY="<key>"
    supabase functions deploy food-search --no-verify-jwt
    ```
 
 3. **Test it:**
 
-   ```bash
-   curl -X POST https://<project-ref>.supabase.co/functions/v1/food-search \
-     -H 'Content-Type: application/json' -d '{"query":"apple"}'
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri "https://<project-ref>.supabase.co/functions/v1/food-search" `
+     -ContentType 'application/json' -Body '{"query":"apple"}'
    ```
 
    Then `select key, fetched_at from tern.food_search_cache;` should show `search:apple`.
@@ -123,9 +123,9 @@ the two Vault secrets below exist, reports are saved and nothing is sent.
 1. **Resend:** make an API key, and verify the domain you'll send from.
 2. **Deploy the function and set its secrets** (pick a long random string for the secret):
 
-   ```bash
+   ```powershell
    supabase functions deploy report-email --no-verify-jwt
-   supabase secrets set REPORT_EMAIL_SECRET=<random string> RESEND_API_KEY=re_... REPORT_EMAIL_TO=<your inbox> REPORT_EMAIL_FROM="Tern <reports@your-domain>"
+   supabase secrets set REPORT_EMAIL_SECRET="<random string>" RESEND_API_KEY=re_... REPORT_EMAIL_TO="<your inbox>" REPORT_EMAIL_FROM="Tern <reports@your-domain>"
    ```
 
 3. **Run the migration**, then tell the trigger where to send, in the SQL Editor:

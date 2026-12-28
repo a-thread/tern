@@ -76,11 +76,11 @@ so you can work on the UI without setting anything up.
 **Prerequisites:** Node (the version in [.node-version](.node-version)), and either the
 [Expo Go](https://expo.dev/go) app or an Android emulator.
 
-```bash
+```powershell
 git clone https://github.com/a-thread/tern.git
 cd tern
 npm install
-cp .env.example .env   # optional, see Configuration
+Copy-Item .env.example .env   # optional, see Configuration
 npx expo start
 ```
 
