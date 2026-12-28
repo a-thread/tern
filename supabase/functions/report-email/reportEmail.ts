@@ -42,7 +42,7 @@ export function isAuthorized(header: string | null, secret: string): boolean {
 
 /**
  * The email for one report: enough to judge it, and the ids to act on it in SQL. `stopName`
- * is passed in (from stopNames.ts) because Deno and the app's typecheck can't share an import.
+ * is passed in (from stopNames.ts) so the email's wording doesn't depend on the list of stops.
  */
 export function reportEmail(
   r: ReportPayload,
