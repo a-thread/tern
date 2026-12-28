@@ -9,9 +9,12 @@ import {
 import { radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useScenePose } from './hooks/useScenePose';
-import { SceneBackdrop } from './components/SceneBackdrop';
-import { SpriteBird } from './components/SpriteBird';
-import { RestCaption, type NoteLink } from './components/RestCaption';
+import { SceneBackdrop } from './components/SceneBackdrop/SceneBackdrop';
+import { SpriteBird } from './components/SpriteBird/SpriteBird';
+import {
+  RestCaption,
+  type NoteLink,
+} from './components/RestCaption/RestCaption';
 import type { IconName } from '@shared/components/ui/Icon';
 import type { ScenePose } from '@/today/models/restScene';
 import { SceneCanvas } from './models/sceneCanvas';

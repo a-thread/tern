@@ -15,9 +15,9 @@ import {
   SegmentedControl,
   Icon,
 } from '@shared/components/ui';
-import { Insight } from '../components/Insight';
-import { LegendDot } from '../components/LegendDot';
-import { WeightTrend } from '@shared/components/WeightTrend';
+import { Insight } from '../components/Insight/Insight';
+import { LegendDot } from '../components/LegendDot/LegendDot';
+import { WeightTrend } from '@shared/components/WeightTrend/WeightTrend';
 import { useWeight } from '../../domain/weight/WeightContext';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useUnits } from '../../domain/settings/hooks/useUnits';

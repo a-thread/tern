@@ -17,7 +17,7 @@ import { easeLayout } from '@/today/utils/easeLayout';
 import { useUnwellDay } from '@/today/hooks/useUnwellDay';
 import { useShortNight } from './hooks/useShortNight';
 import { dayOptions, DayOptionsEntry } from './utils/dayOptions';
-import { DayOptionsSheet } from './components/DayOptionsSheet';
+import { DayOptionsSheet } from './components/DayOptionsSheet/DayOptionsSheet';
 
 /**
  * The one quiet line under the week strip for the days that aren't usual. Asking, never

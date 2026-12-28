@@ -14,7 +14,7 @@ import {
   type HostInstance,
 } from 'react-native';
 
-import { WaterSplash } from './components/WaterSplash';
+import { WaterSplash } from './components/WaterSplash/WaterSplash';
 
 type Splash = { id: number; x: number; y: number; big: boolean };
 type WaterSplashApi = {

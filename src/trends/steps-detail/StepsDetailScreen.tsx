@@ -16,7 +16,7 @@ import {
   SegmentedControl,
 } from '@shared/components/ui';
 import { DayStateLegend } from '../components/DayStateLegend/DayStateLegend';
-import { StepBars } from '../components/StepBars';
+import { StepBars } from '../components/StepBars/StepBars';
 import { ConsistencyGrid } from '../components/ConsistencyGrid/ConsistencyGrid';
 import { useActivity } from '../../domain/activity/ActivityContext';
 import { weekdayName } from '@shared/utils/date';

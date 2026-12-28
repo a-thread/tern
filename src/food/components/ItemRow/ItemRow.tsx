@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import type { FoodEntry } from '@/domain/food/models/foodEntry';
-import { TierDot } from '@shared/components/TierDot';
+import { TierDot } from '@shared/components/TierDot/TierDot';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { servingsText } from '@/domain/food/models/servings';
 import { t } from '@shared/i18n/i18n';

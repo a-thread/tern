@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { font, radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Chevron } from '@shared/components/ui';
-import { TierDot } from '@shared/components/TierDot';
+import { TierDot } from '@shared/components/TierDot/TierDot';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 import { type FoodEntry } from '@/domain/food/models/foodEntry';

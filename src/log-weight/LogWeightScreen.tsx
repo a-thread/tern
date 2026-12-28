@@ -14,7 +14,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel, SheetPage } from '@shared/components/ui';
-import { WeightTrend } from '@shared/components/WeightTrend';
+import { WeightTrend } from '@shared/components/WeightTrend/WeightTrend';
 import type { RootStackParamList } from '../navigation/types';
 import { useUnits } from '../domain/settings/hooks/useUnits';
 import { useWeight } from '../domain/weight/WeightContext';

@@ -5,7 +5,7 @@ import { Icon, IconBadge, Row } from '@shared/components/ui';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { useOpenWaterSheet } from '../../hooks/useOpenWaterSheet';
 import type { DoneRow, RowIcon, TodoRow } from '../../hooks/todayItem';
-import { DoneBadge } from './components/DoneBadge';
+import { DoneBadge } from './components/DoneBadge/DoneBadge';
 
 /** One Today row from a tracker's item; a done row without an icon gets the tick.
  * The row comes in as a prop because this draws every tracker's rows, so there's no one Context to read. */

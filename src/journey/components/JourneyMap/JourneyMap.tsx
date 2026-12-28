@@ -11,7 +11,7 @@ import Svg, { G } from 'react-native-svg';
 
 import { radius } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
-import { AnimatedPath } from '@shared/components/FlightPath';
+import { AnimatedPath } from '@shared/components/FlightPath/FlightPath';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { t } from '@shared/i18n/i18n';
 import { TRAIL_PALETTE } from '../../models/trailPalette';

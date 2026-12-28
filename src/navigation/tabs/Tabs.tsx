@@ -2,7 +2,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { font, space } from '@shared/theme';
 import { useTheme } from '@shared/theme/useTheme';
-import TernMark from '@shared/components/TernMark';
+import TernMark from '@shared/components/TernMark/TernMark';
 import TodayScreen from '../../today/TodayScreen';
 import FoodScreen from '../../food/FoodScreen';
 import TrendsStack from '../../trends/TrendsStack';

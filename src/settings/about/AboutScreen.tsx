@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Card, GroupLabel, Icon, IconBadge } from '@shared/components/ui';
-import { SettingsPage } from '../components/SettingsPage';
+import { SettingsPage } from '../components/SettingsPage/SettingsPage';
 import { TipJar } from './components/TipJar/TipJar';
 import { SupporterRow } from './components/SupporterRow/SupporterRow';
 import { Letter } from './components/Letter/Letter';

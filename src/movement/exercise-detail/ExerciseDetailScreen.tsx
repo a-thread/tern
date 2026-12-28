@@ -8,8 +8,8 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { PushHeader, SegmentedControl, Stepper } from '@shared/components/ui';
 import { useUnits } from '../../domain/settings/hooks/useUnits';
 import { useMovement } from '../../domain/movement/MovementContext';
-import { ActivityGlyph } from '../components/ActivityGlyph';
-import { MinutesRuler } from './components/MinutesRuler';
+import { ActivityGlyph } from '../components/ActivityGlyph/ActivityGlyph';
+import { MinutesRuler } from './components/MinutesRuler/MinutesRuler';
 import { StepsRow } from './components/StepsRow/StepsRow';
 import type { MovementStackParamList } from '../navigation';
 import {

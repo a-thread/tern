@@ -12,7 +12,7 @@ import { BottomSheet } from '@shared/components/ui';
 import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { TierGroups } from '@/domain/food/models/tierGroups';
-import { TierDot } from '../TierDot';
+import { TierDot } from '../TierDot/TierDot';
 import { FoodTypeInfos } from './models/foodTypeInfo';
 import { t } from '../../i18n/i18n';
 

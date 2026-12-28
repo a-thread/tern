@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 
 import { useAuth } from '../../domain/auth/AuthContext';
-import { AuthBanner } from '../components/AuthBanner';
-import { AuthLayout } from '../components/AuthLayout';
-import { FormField } from '../components/FormField';
-import { SubmitButton } from '../components/SubmitButton';
+import { AuthBanner } from '../components/AuthBanner/AuthBanner';
+import { AuthLayout } from '../components/AuthLayout/AuthLayout';
+import { FormField } from '../components/FormField/FormField';
+import { SubmitButton } from '../components/SubmitButton/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';
 import {
   isValidPassword,

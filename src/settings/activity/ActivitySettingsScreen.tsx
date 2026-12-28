@@ -1,11 +1,11 @@
 import React from 'react';
 
 import { Group, GroupLabel } from '@shared/components/ui';
-import { SettingsPage } from '../components/SettingsPage';
-import { StepGoalRow } from './components/StepGoalRow';
-import { RestDaysRow } from './components/RestDaysRow';
-import { StreakReminderRows } from '../components/StreakReminderRows';
-import { MovementSettingsRows } from './components/MovementSettingsRows';
+import { SettingsPage } from '../components/SettingsPage/SettingsPage';
+import { StepGoalRow } from './components/StepGoalRow/StepGoalRow';
+import { RestDaysRow } from './components/RestDaysRow/RestDaysRow';
+import { StreakReminderRows } from '../components/StreakReminderRows/StreakReminderRows';
+import { MovementSettingsRows } from './components/MovementSettingsRows/MovementSettingsRows';
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 

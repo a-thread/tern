@@ -11,7 +11,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { font, radius, space } from '@shared/theme';
 import { skyFor } from '@shared/theme/themes';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { FlightPath } from '@shared/components/FlightPath';
+import { FlightPath } from '@shared/components/FlightPath/FlightPath';
 import { CountUp } from '@shared/components/AnimatedNumber/AnimatedNumber';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';

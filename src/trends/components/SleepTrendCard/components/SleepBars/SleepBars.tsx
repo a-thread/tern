@@ -8,7 +8,7 @@ import { ChartTip } from '@shared/components/ChartTip/ChartTip';
 import { addDays, clockTime } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';
 import { SleepScale, sleepRatingWord } from '@/domain/sleep/models/sleepScale';
-import { LegendDot } from '@/trends/components/LegendDot';
+import { LegendDot } from '@/trends/components/LegendDot/LegendDot';
 import { barDate } from '@/trends/models/barDate';
 import { SleepChart, type SleepBar } from '../../models/sleepBars';
 

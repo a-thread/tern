@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { GroupLabel } from '@shared/components/ui';
-import { WeightTrend } from '@shared/components/WeightTrend';
+import { WeightTrend } from '@shared/components/WeightTrend/WeightTrend';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { addDays } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';

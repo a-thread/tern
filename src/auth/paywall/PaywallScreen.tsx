@@ -18,12 +18,12 @@ import {
   TrialReminder,
   trialGetsReminder,
 } from '../../domain/settings/models/trialReminder';
-import { AuthBanner } from '../components/AuthBanner';
+import { AuthBanner } from '../components/AuthBanner/AuthBanner';
 import { BulletList } from '../components/BulletList/BulletList';
-import { AuthLayout } from '../components/AuthLayout';
+import { AuthLayout } from '../components/AuthLayout/AuthLayout';
 import { LinkButton } from '@shared/components/LinkButton/LinkButton';
-import { LinkColumn } from '../components/LinkColumn';
-import { SubmitButton } from '../components/SubmitButton';
+import { LinkColumn } from '../components/LinkColumn/LinkColumn';
+import { SubmitButton } from '../components/SubmitButton/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';
 import { LegalLinks } from '@shared/components/LegalLinks/LegalLinks';
 import { PlanChoice } from './components/PlanChoice/PlanChoice';

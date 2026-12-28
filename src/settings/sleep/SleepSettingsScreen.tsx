@@ -7,7 +7,7 @@ import { useSettingsNavigation } from '../../navigation/useAppNavigation';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { useSleep } from '../../domain/sleep/SleepContext';
 import { HealthAccess } from '../../domain/health/models/healthAccess';
-import { SettingsPage } from '../components/SettingsPage';
+import { SettingsPage } from '../components/SettingsPage/SettingsPage';
 import { t } from '@shared/i18n/i18n';
 
 /** Settings › Sleep: whether it's tracked, and a way to Health data, where reading it is switched. */

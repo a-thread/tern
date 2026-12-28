@@ -3,7 +3,7 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { useTheme } from '@shared/theme/useTheme';
 import { DayState } from '@shared/models/dayState';
-import { LegendDot } from '../LegendDot';
+import { LegendDot } from '../LegendDot/LegendDot';
 import { DayStateLook } from '../../utils/dayStateStyle';
 
 /** Draws from `DayStateLook.style`, like the bars and grid. */
