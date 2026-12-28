@@ -166,6 +166,7 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
               <TextInput
                 value={servingLabel}
                 onChangeText={setServingLabel}
+                accessibilityLabel={t('food.editFoodEntry.servingSize')}
                 placeholder={servingLabelText(entry.servingLabel)}
                 placeholderTextColor={colors.ink3}
                 style={s.rowInput}

@@ -33,6 +33,7 @@ export function FoodSearchBar({
       <TextInput
         value={value}
         onChangeText={onChange}
+        accessibilityLabel={t('food.foodSearchBar.searchFoods')}
         placeholder={t('food.foodSearchBar.searchFoods')}
         placeholderTextColor={colors.ink3}
         style={s.input}
@@ -41,6 +42,7 @@ export function FoodSearchBar({
       <Pressable
         accessibilityRole='button'
         style={s.scan}
+        hitSlop={5}
         onPress={onScan}
         accessibilityLabel={t('food.foodSearchBar.scanABarcode')}
       >

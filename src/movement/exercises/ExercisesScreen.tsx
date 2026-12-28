@@ -144,6 +144,7 @@ export default function ExercisesScreen({ navigation, route }: Props) {
               <TextInput
                 value={query}
                 onChangeText={setQuery}
+                accessibilityLabel={t('movement.exercises.searchExercises')}
                 placeholder={t('movement.exercises.searchExercises')}
                 placeholderTextColor={colors.ink3}
                 style={s.input}
