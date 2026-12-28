@@ -91,7 +91,9 @@ The next release works out its own and, per platform: same runtime → an EAS up
 
 - An update skips the "try it on a phone, then promote" step below. It goes straight to every
   install with that runtime, **including builds already promoted to production in Play**.
-- The app downloads an update on one launch and runs it from the next.
+- The app downloads an update on one launch and runs it from the next. The exception is a phone
+  still to be set up (`useFirstLaunchUpdate`): it waits up to 5 seconds and restarts into the
+  update first. That only works once the hook is in the store build being installed.
 - Runtimes are recorded even while `OTA_RELEASES` is off, so the very next JavaScript-only
   release after turning it on is an update, with no store build first.
 - The Expo robot behind `EXPO_TOKEN` needs permission to publish updates.

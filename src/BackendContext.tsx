@@ -106,6 +106,7 @@ import {
 import { createLocalFoodRepository } from './domain/food/food.repository.local';
 import { createLocalWeightRepository } from './domain/weight/weight.repository.local';
 import { createLocalSettingsRepository } from './domain/settings/settings.repository.local';
+import { loadOnboarding } from './domain/settings/models/onboarding';
 import { createLocalWaypointsRepository } from './domain/waypoints/waypoints.repository.local';
 import { createLocalRestDaysRepository } from './domain/activity/restDays.repository.local';
 import { createLocalSavedMealsRepository } from './domain/saved-meals/savedMeals.repository.local';
@@ -255,6 +256,14 @@ export function createBlankMemoryBackend(): Backend {
     settingsDefaults: phoneSettings,
     ternary: undefined,
   };
+}
+
+/** Whether this phone will be shown setup, decided as `SettingsProvider` decides it. */
+export async function isSetupPending(db: LocalDb): Promise<boolean> {
+  const repo = createLocalSettingsRepository(db);
+  const saved = await repo.load();
+  const inUse = saved !== null || (await repo.hasLoggedAnything());
+  return !loadOnboarding(saved?.onboarding, inUse).wizardDone;
 }
 
 /** Everything on the phone, with nothing from the server. */
