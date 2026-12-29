@@ -96,7 +96,7 @@ const useStyles = themedStyles(({ colors }) =>
       fontSize: 12,
       lineHeight: 17,
       color: colors.ink2,
-      marginTop: 4,
+      marginTop: space.xs,
     },
     actions: {
       flexDirection: 'row',
@@ -108,7 +108,7 @@ const useStyles = themedStyles(({ colors }) =>
       backgroundColor: colors.coralFill,
       borderRadius: radius.md,
       paddingHorizontal: 14,
-      paddingVertical: 8,
+      paddingVertical: space.sm,
     },
     useText: { fontFamily: font.bold, fontSize: 13, color: colors.onAction },
     off: { alignSelf: 'flex-start', marginTop: space.md },

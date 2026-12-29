@@ -60,7 +60,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     overlay: {
       flex: 1,
-      backgroundColor: 'rgba(20,15,10,0.4)',
+      backgroundColor: colors.restBackdrop,
       alignItems: 'center',
       justifyContent: 'center',
       padding: space.xl,
@@ -72,13 +72,13 @@ const useStyles = themedStyles(({ colors, typography }) =>
       borderRadius: radius.xl,
       padding: space.lg,
     },
-    close: { position: 'absolute', top: 10, right: 12, padding: 4 },
+    close: { position: 'absolute', top: 10, right: 12, padding: space.xs },
     closeText: { color: colors.driftwood, fontSize: 14, opacity: 0.6 },
     head: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 10,
-      marginBottom: 12,
+      marginBottom: space.md,
     },
     iconBadge: {
       width: 36,
@@ -102,10 +102,9 @@ const useStyles = themedStyles(({ colors, typography }) =>
       lineHeight: 20,
     },
     dayName: {
-      fontFamily: font.body,
-      fontSize: 11,
+      ...typography.small,
       color: colors.driftwood,
-      marginTop: 12,
+      marginTop: space.md,
       opacity: 0.7,
     },
   }),

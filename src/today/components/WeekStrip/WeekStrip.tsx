@@ -258,7 +258,7 @@ function WeekArrow({
   );
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     arrow: { alignSelf: 'center' },
     weekRow: {
@@ -268,8 +268,7 @@ const useStyles = themedStyles(({ colors }) =>
       paddingHorizontal: 2,
     },
     caption: {
-      fontFamily: font.body,
-      fontSize: 11.5,
+      ...typography.caption,
       lineHeight: 16,
       color: colors.ink3,
       textAlign: 'center',
