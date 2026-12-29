@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { font } from '../../theme';
+import { lightColors } from '../../theme/palette';
 import { useTheme } from '../../theme/useTheme';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 
@@ -202,14 +203,14 @@ const s = StyleSheet.create({
   points: {
     fontFamily: font.displayMedium,
     fontSize: 30,
-    color: '#FBFAF7',
+    color: lightColors.onDark,
     textShadowColor: 'rgba(0,0,0,0.35)',
     textShadowRadius: 6,
   },
   reason: {
     fontFamily: font.semibold,
     fontSize: 11.5,
-    color: '#FBFAF7',
+    color: lightColors.onDark,
     textShadowColor: 'rgba(0,0,0,0.35)',
     textShadowRadius: 4,
   },

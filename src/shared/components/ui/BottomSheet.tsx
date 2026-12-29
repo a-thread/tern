@@ -132,7 +132,7 @@ export function BottomSheet({
 
 const useStyles = themedStyles(({ colors }) =>
   StyleSheet.create({
-    scrim: { backgroundColor: 'rgba(43,38,34,0.35)' },
+    scrim: { backgroundColor: colors.sheetScrim },
     anchor: { flex: 1, justifyContent: 'flex-end' },
     sheet: {
       backgroundColor: colors.card,

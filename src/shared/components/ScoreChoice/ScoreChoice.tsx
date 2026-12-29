@@ -116,7 +116,7 @@ const useStyles = themedStyles(({ typography }) =>
       paddingVertical: space.sm + 2,
       paddingHorizontal: 2,
     },
-    compact: { paddingVertical: 4 },
+    compact: { paddingVertical: space.xs },
     num: { fontFamily: font.displayMedium, fontSize: 20 },
     // The height of a number, so rows with icons line up with rows without.
     icon: { height: 26, justifyContent: 'center' },

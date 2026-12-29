@@ -1,9 +1,13 @@
 import React from 'react';
 import Svg, { Path } from 'react-native-svg';
+import { lightColors } from '../../theme/palette';
 
 type Props = { size?: number; color?: string };
 
-export default function TernMark({ size = 24, color = '#26262B' }: Props) {
+export default function TernMark({
+  size = 24,
+  color = lightColors.ink,
+}: Props) {
   return (
     <Svg width={size} height={size} viewBox='0 0 2000 2000'>
       <Path d={TERN_PATH} fill={color} />

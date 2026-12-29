@@ -8,7 +8,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import { font } from '../../theme';
+import { font, space } from '../../theme';
 import { themedStyles } from '../../theme/useTheme';
 
 /** With `onChangeValue`, the value can also be typed. */
@@ -105,10 +105,14 @@ const useStyles = themedStyles(({ colors }) =>
       fontFamily: font.body,
       fontSize: 17,
       color: colors.coral,
-      paddingHorizontal: 12,
+      paddingHorizontal: space.md,
       paddingVertical: 6,
     },
-    btnCompact: { fontSize: 16, paddingHorizontal: 9, paddingVertical: 4 },
+    btnCompact: {
+      fontSize: 16,
+      paddingHorizontal: 9,
+      paddingVertical: space.xs,
+    },
     value: {
       fontFamily: font.semibold,
       fontSize: 13,

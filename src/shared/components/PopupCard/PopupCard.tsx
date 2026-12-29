@@ -2,8 +2,9 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { font } from '../../theme';
+import { font, space } from '../../theme';
 import { lightColors } from '../../theme/palette';
+import { lightTheme } from '../../theme/themes';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '../../i18n/i18n';
 
@@ -93,7 +94,7 @@ export function PopupCard({
 const s = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(20,15,10,0.5)',
+    backgroundColor: lightColors.popupScrim,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -101,17 +102,23 @@ const s = StyleSheet.create({
     width: PopupCardSize.CARD_WIDTH,
     borderRadius: 20,
     paddingHorizontal: PopupCardSize.CARD_PADDING,
-    paddingTop: 22,
+    paddingTop: space.xl,
     paddingBottom: 18,
     alignItems: 'center',
   },
-  close: { position: 'absolute', top: 10, right: 12, padding: 4, zIndex: 1 },
-  closeText: { color: 'rgba(255,255,255,0.75)', fontSize: 14 },
+  close: {
+    position: 'absolute',
+    top: 10,
+    right: 12,
+    padding: space.xs,
+    zIndex: 1,
+  },
+  closeText: { color: lightColors.onPopupSoft, fontSize: 14 },
   link: {
     fontFamily: font.semibold,
     fontSize: 13,
     color: lightColors.sunLight,
-    marginTop: 16,
+    marginTop: space.lg,
   },
 });
 
@@ -119,29 +126,28 @@ export const popup = StyleSheet.create({
   label: {
     fontFamily: font.body,
     fontSize: 12,
-    color: 'rgba(255,255,255,0.75)',
+    color: lightColors.onPopupSoft,
     textAlign: 'center',
   },
   big: {
     fontFamily: font.displayMedium,
     fontSize: 30,
-    color: '#FBFAF7',
+    color: lightColors.onDark,
     textAlign: 'center',
-    marginTop: 4,
+    marginTop: space.xs,
   },
   title: {
     fontFamily: font.displayMedium,
     fontSize: 21,
-    color: '#FBFAF7',
+    color: lightColors.onDark,
     textAlign: 'center',
-    marginTop: 8,
+    marginTop: space.sm,
     marginBottom: 2,
   },
-  section: { alignSelf: 'stretch', marginTop: 16 },
+  section: { alignSelf: 'stretch', marginTop: space.lg },
   sectionTitle: {
-    fontFamily: font.body,
-    fontSize: 11,
-    color: 'rgba(255,255,255,0.75)',
+    ...lightTheme.typography.small,
+    color: lightColors.onPopupSoft,
     marginBottom: 6,
   },
   line: {
@@ -150,14 +156,12 @@ export const popup = StyleSheet.create({
     paddingVertical: 3,
   },
   lineText: {
-    fontFamily: font.body,
-    fontSize: 12.5,
-    color: 'rgba(255,255,255,0.88)',
+    ...lightTheme.typography.meta,
+    color: lightColors.onPopup,
   },
   gold: { fontFamily: font.semibold, color: lightColors.sunLight },
   soft: {
-    fontFamily: font.body,
-    fontSize: 11.5,
-    color: 'rgba(255,255,255,0.75)',
+    ...lightTheme.typography.caption,
+    color: lightColors.onPopupSoft,
   },
 });
