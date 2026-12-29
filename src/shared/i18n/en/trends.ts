@@ -92,7 +92,6 @@ export const trends = {
     protein: 'protein',
     carbs: 'carbs',
     fat: 'fat',
-    average: 'daily average · last {{days}} days',
     none: 'no food logged yet',
     target: 'target {{calories}}',
   },
@@ -146,7 +145,7 @@ export const trends = {
     average_other: '{{rating}} of 5 average {{range}} · {{count}} logged',
     nothing: 'nothing logged',
     point: 'rated {{rating}}',
-    fiberADay: '{{fiber}} of fiber a day over the last {{days}} days.',
+    fiberADay: '{{fiber}} of fiber a day {{range}}.',
   },
   sleep: {
     mood: 'Across {{nights}} nights with a check-in, your mood averaged {{short}} after sleeping under 6 h and {{longer}} after longer nights.',

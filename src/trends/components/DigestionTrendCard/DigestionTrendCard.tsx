@@ -11,7 +11,7 @@ import { Insight } from '../Insight/Insight';
 import { DigestionForecast } from './components/DigestionForecast/DigestionForecast';
 import { digestionSlots } from './models/digestionSlots';
 import { useFocusLoad } from '../../hooks/useFocusLoad';
-import { TrendRange, TrendRanges } from '../../models/trendRange';
+import { TrendRanges, type TrendRange } from '../../models/trendRange';
 import { averageFiber } from '../../models/intake';
 import { useDigestion } from '@/domain/digestion/DigestionContext';
 import {
@@ -48,15 +48,13 @@ export function DigestionTrendCard({
     : null;
 
   const [fiber, setFiber] = useState<ReturnType<typeof averageFiber>>(null);
-  // Fiber reads at most 30 days, like the food card: more is a lot of rows for little gain.
-  const fiberDays = range === TrendRange.Week ? 7 : 30;
   useFocusLoad(
     () =>
       showFiber
-        ? loadHistory(addDays(today, -(fiberDays - 1)), today)
+        ? loadHistory(addDays(today, -(TrendRanges.DAYS[range] - 1)), today)
         : Promise.resolve({}),
     (byDay) => setFiber(averageFiber(byDay, today)),
-    [showFiber, loadHistory, today, fiberDays, foodLog, refreshKey],
+    [showFiber, loadHistory, today, range, foodLog, refreshKey],
     'Could not load food history',
   );
 
@@ -86,7 +84,7 @@ export function DigestionTrendCard({
         <Insight bg={colors.glacierTint}>
           {t('trends.digestion.fiberADay', {
             fiber: fiberText(fiber),
-            days: fiberDays,
+            range: TrendRanges.inWords(range),
           })}
         </Insight>
       ) : null}

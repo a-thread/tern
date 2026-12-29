@@ -1,0 +1,73 @@
+import React from 'react';
+import { act, render, screen } from '@testing-library/react-native';
+
+import { addDays, dayKey } from '@shared/utils/date';
+import { TrendRange } from '../models/trendRange';
+import { CaloriesTrendCard } from './CaloriesTrendCard/CaloriesTrendCard';
+import { DigestionTrendCard } from './DigestionTrendCard/DigestionTrendCard';
+
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useFocusEffect: (effect: () => void) =>
+    jest.requireActual('react').useEffect(effect, [effect]),
+}));
+
+const mockLoadHistory = jest.fn();
+jest.mock('../../domain/food/FoodContext', () => {
+  const food = {
+    foodLog: [],
+    loadHistory: (from: string, to: string) => mockLoadHistory(from, to),
+  };
+  return { useFood: () => food };
+});
+jest.mock('../../domain/food/hooks/useFoodDisplay', () => ({
+  useFoodDisplay: () => ({
+    showCalories: true,
+    showMacros: true,
+    showFiber: true,
+  }),
+}));
+jest.mock('../../domain/settings/SettingsContext', () => ({
+  useSettings: () => ({ settings: { calorieTarget: 1700 } }),
+}));
+jest.mock('../../domain/digestion/DigestionContext', () => {
+  const digestion = { entries: [] };
+  return { useDigestion: () => digestion };
+});
+
+const today = dayKey();
+const food = {
+  calories: 500,
+  protein: 20,
+  carbs: 50,
+  fat: 10,
+  fiber: 12,
+  servings: 1,
+};
+
+beforeEach(() =>
+  mockLoadHistory
+    .mockReset()
+    .mockResolvedValue({ [addDays(today, -1)]: [food] }),
+);
+
+describe.each([
+  ['calories', CaloriesTrendCard, /^daily average (.*) · target/],
+  ['fiber', DigestionTrendCard, /^12g of fiber a day (.*)\.$/],
+])('the %s average', (_, Card, sentence) => {
+  it.each([
+    [TrendRange.Week, 7, 'in the last 7 days'],
+    [TrendRange.Month, 30, 'in the last 30 days'],
+    [TrendRange.SixMonths, 180, 'in the last 6 months'],
+  ])('covers the whole %s range and says so', async (range, days, words) => {
+    render(<Card range={range} />);
+    await act(async () => {});
+    expect(mockLoadHistory).toHaveBeenCalledWith(
+      addDays(today, -(days - 1)),
+      today,
+    );
+    expect(screen.getByText(sentence)).toHaveTextContent(words, {
+      exact: false,
+    });
+  });
+});
