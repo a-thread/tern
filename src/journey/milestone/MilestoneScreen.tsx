@@ -14,6 +14,7 @@ import { daysWithWaypoints } from '../../domain/waypoints/models/waypoint';
 import { legFor, routeFraction } from '../models/waypointSummary';
 import WaypointBurst from '@shared/components/WaypointBurst/WaypointBurst';
 import { RouteStrip } from './components/RouteStrip/RouteStrip';
+import { useReviewPrompt } from './hooks/useReviewPrompt';
 import { SendPostcard } from '../components/SendPostcard/SendPostcard';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
 import {
@@ -51,6 +52,7 @@ export default function MilestoneScreen({ route }: Props) {
   const still = useReduceMotion();
   const { waypoints, events } = useWaypoints();
   const stop = latestMilestone(route.params.waypoints);
+  useReviewPrompt(events);
   const [burst, setBurst] = useState(false);
   const markScale = useRef(new Animated.Value(still ? 1 : 0.3)).current;
 
