@@ -216,7 +216,11 @@ export default function LogFoodScreen({ navigation, route }: Props) {
 const useStyles = themedStyles(({ colors }) =>
   StyleSheet.create({
     seg: { marginHorizontal: space.lg, marginVertical: space.md },
-    ghostBtn: { alignItems: 'center', paddingVertical: 11, marginTop: 4 },
+    ghostBtn: {
+      alignItems: 'center',
+      paddingVertical: 11,
+      marginTop: space.xs,
+    },
     checkIn: { alignItems: 'center', paddingBottom: space.sm },
     ghostText: {
       fontFamily: font.semibold,

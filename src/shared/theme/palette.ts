@@ -87,6 +87,16 @@ export const lightColors = {
   onSkyGreeting: '#E4DCE4',
   /** Behind the rest-day card: the screen dimmed. */
   restBackdrop: 'rgba(20,15,10,0.4)',
+  // barcode scanner: dark in both themes
+  scanner: '#14181B',
+  scannerView: '#0E1113',
+  scannerShade: 'rgba(14,17,19,0.55)',
+  onScanner: '#F2F6F7',
+  onScannerSoft: '#C9D4D9',
+  onScannerFaint: '#7C8B93',
+  scannerRule: 'rgba(255,255,255,0.12)',
+  scannerCard: 'rgba(255,255,255,0.07)',
+  scannerField: 'rgba(255,255,255,0.09)',
   /** The soft shadow under a hero, once the list below scrolls beneath it. */
   heroShadow: 'rgba(30,24,52,0.28)',
   /** The same, faded out: a gradient ends here, not at transparent black, so it doesn't grey. */
