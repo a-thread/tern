@@ -71,3 +71,15 @@ describe.each([
     });
   });
 });
+
+it('drops the fiber line when the new range cannot be read', async () => {
+  jest.spyOn(console, 'warn').mockImplementation(() => {});
+  const ui = render(<DigestionTrendCard range={TrendRange.Month} />);
+  await act(async () => {});
+  expect(screen.getByText(/of fiber a day/)).toBeTruthy();
+
+  mockLoadHistory.mockRejectedValue(new Error('unreadable'));
+  ui.rerender(<DigestionTrendCard range={TrendRange.SixMonths} />);
+  await act(async () => {});
+  expect(screen.queryByText(/of fiber a day/)).toBeNull();
+});

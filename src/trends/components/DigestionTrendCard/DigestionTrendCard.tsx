@@ -10,7 +10,7 @@ import { TrendCard, TrendHeader } from '../TrendCard/TrendCard';
 import { Insight } from '../Insight/Insight';
 import { DigestionForecast } from './components/DigestionForecast/DigestionForecast';
 import { digestionSlots } from './models/digestionSlots';
-import { useFocusLoad } from '../../hooks/useFocusLoad';
+import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
 import { TrendRanges, type TrendRange } from '@shared/models/trendRange';
 import { averageFiber } from '../../models/intake';
 import { useDigestion } from '@/domain/digestion/DigestionContext';
@@ -48,7 +48,7 @@ export function DigestionTrendCard({
     : null;
 
   const [fiber, setFiber] = useState<ReturnType<typeof averageFiber>>(null);
-  useFocusLoad(
+  const { state } = useFocusLoad(
     () =>
       showFiber
         ? loadHistory(addDays(today, -(TrendRanges.DAYS[range] - 1)), today)
@@ -57,6 +57,13 @@ export function DigestionTrendCard({
     [showFiber, loadHistory, today, range, foodLog, refreshKey],
     'Could not load food history',
   );
+
+  // After a failed read, `fiber` still holds the last range's figure.
+  const fiberShown =
+    showFiber &&
+    state !== LoadState.Failed &&
+    fiber !== null &&
+    (fiber.complete || Math.round(fiber.grams) > 0);
 
   return (
     <TrendCard>
@@ -80,7 +87,7 @@ export function DigestionTrendCard({
         </>
       )}
       {/* No food had a fiber figure: nothing to say. */}
-      {showFiber && fiber && (fiber.complete || Math.round(fiber.grams) > 0) ? (
+      {fiberShown ? (
         <Insight bg={colors.glacierTint}>
           {t('trends.digestion.fiberADay', {
             fiber: fiberText(fiber),
