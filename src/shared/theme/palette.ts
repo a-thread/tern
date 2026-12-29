@@ -81,7 +81,6 @@ export const lightColors = {
   onDarkSoft: 'rgba(251,250,247,0.86)',
   /** A chip or label's backing over a dark sky or card. */
   chipOnDark: 'rgba(0,0,0,0.35)',
-  /** The same, stronger and fainter. */
   chipOnDarkStrong: 'rgba(0,0,0,0.45)',
   chipOnDarkFaint: 'rgba(0,0,0,0.22)',
   /** The greeting on Today's step hero. */
