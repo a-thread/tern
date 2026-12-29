@@ -2,7 +2,7 @@ import React from 'react';
 import { act, render, screen } from '@testing-library/react-native';
 
 import { addDays, dayKey } from '@shared/utils/date';
-import { TrendRange } from '../models/trendRange';
+import { TrendRange } from '@shared/models/trendRange';
 import { CaloriesTrendCard } from './CaloriesTrendCard/CaloriesTrendCard';
 import { DigestionTrendCard } from './DigestionTrendCard/DigestionTrendCard';
 

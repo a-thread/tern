@@ -2,6 +2,7 @@ import React from 'react';
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
 import { DayKeyProvider } from '@shared/hooks/useDayKey';
 import { ViewedDayProvider } from '@shared/state/ViewedDayContext';
+import { TrendRangeProvider } from '@shared/state/TrendRangeContext';
 import {
   SettingsProvider,
   useSettings,
@@ -231,7 +232,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   );
   return (
     <DayKeyProvider>
-      <ViewedDayProvider>{tree}</ViewedDayProvider>
+      <ViewedDayProvider>
+        <TrendRangeProvider>{tree}</TrendRangeProvider>
+      </ViewedDayProvider>
     </DayKeyProvider>
   );
 }
