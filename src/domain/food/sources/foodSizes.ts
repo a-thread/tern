@@ -1,7 +1,7 @@
-import { FoodSource } from '@/domain/food/models/foodSource';
-import { hasSizes } from '@/domain/food/models/foodRanking';
-import { getUsdaPortions } from '@/domain/food/sources/usda';
-import type { SearchResult } from '@/domain/food/sources/searchResult';
+import { FoodSource } from '../models/foodSource';
+import { hasSizes } from '../models/foodRanking';
+import { getUsdaPortions } from './usda';
+import type { SearchResult } from './searchResult';
 import { getProductPortions } from './openFoodFacts';
 
 /** The household sizes a food's details add: its portions, and whether it is poured. */

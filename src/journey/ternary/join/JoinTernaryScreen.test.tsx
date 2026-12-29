@@ -17,7 +17,7 @@ import {
   createMemoryTernaryRepository,
   type TernaryRepository,
 } from '@/domain/ternary/ternary.repository';
-import { takeRememberedJoin } from '@/navigation/pendingJoin';
+import { takeRememberedJoin } from '@/domain/ternary/pendingJoin.repository';
 import JoinTernaryScreen from './JoinTernaryScreen';
 
 jest.mock(

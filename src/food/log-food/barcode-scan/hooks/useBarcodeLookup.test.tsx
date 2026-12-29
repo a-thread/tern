@@ -3,13 +3,13 @@ import { act, renderHook } from '@testing-library/react-native';
 
 import { BarcodeFoodsProvider } from '@/domain/barcode-foods/BarcodeFoodsContext';
 import { createMemoryBarcodeFoodsRepository } from '@/domain/barcode-foods/barcodeFoods.repository';
-import { getProductByBarcode } from '../../sources/openFoodFacts';
+import { getProductByBarcode } from '@/domain/food/sources/openFoodFacts';
 import { ScanPhaseKind } from '../models/scanPhase';
 import { useBarcodeLookup } from './useBarcodeLookup';
-import { BarcodeStatus } from '../../models/barcodeStatus';
+import { BarcodeStatus } from '@/domain/food/models/barcodeStatus';
 
 jest.mock('@react-navigation/native', () => ({ useFocusEffect: jest.fn() }));
-jest.mock('../../sources/openFoodFacts', () => ({
+jest.mock('@/domain/food/sources/openFoodFacts', () => ({
   getProductByBarcode: jest.fn(),
 }));
 const offLookup = getProductByBarcode as jest.Mock;

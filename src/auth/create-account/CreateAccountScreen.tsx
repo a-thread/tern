@@ -19,7 +19,10 @@ import {
   cleanInviteCode,
   TernaryRules,
 } from '../../domain/ternary/models/ternary';
-import { keptJoin, rememberJoin } from '../../navigation/pendingJoin';
+import {
+  keptJoin,
+  rememberJoin,
+} from '../../domain/ternary/pendingJoin.repository';
 import { t } from '@shared/i18n/i18n';
 
 export default function CreateAccountScreen({

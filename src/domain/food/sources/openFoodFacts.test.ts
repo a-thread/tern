@@ -7,10 +7,10 @@ import {
   searchProducts,
   type OffProduct,
 } from './openFoodFacts';
-import { FoodSource } from '@/domain/food/models/foodSource';
+import { FoodSource } from '../models/foodSource';
 import { Lang, Language } from '@shared/i18n/i18n';
 import { BarcodeStatus } from '../models/barcodeStatus';
-import { FoodApiErrorKind } from '@/domain/food/sources/http';
+import { FoodApiErrorKind } from './http';
 
 // Trimmed copies of real Open Food Facts responses.
 const rolledOats: OffProduct = {

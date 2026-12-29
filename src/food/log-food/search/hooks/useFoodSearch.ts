@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
-import { searchProducts } from '../../sources/openFoodFacts';
+import { searchProducts } from '@/domain/food/sources/openFoodFacts';
 import { searchUsda } from '@/domain/food/sources/usda';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 

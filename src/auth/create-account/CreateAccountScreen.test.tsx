@@ -5,7 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import {
   rememberJoin,
   takeRememberedJoin,
-} from '../../navigation/pendingJoin';
+} from '../../domain/ternary/pendingJoin.repository';
 import CreateAccountScreen from './CreateAccountScreen';
 
 const mockAuth = { signUp: jest.fn(async () => {}) };

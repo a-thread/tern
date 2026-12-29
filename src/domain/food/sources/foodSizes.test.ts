@@ -1,5 +1,5 @@
-import { FoodSource } from '@/domain/food/models/foodSource';
-import type { SearchResult } from '@/domain/food/sources/searchResult';
+import { FoodSource } from '../models/foodSource';
+import type { SearchResult } from './searchResult';
 import { getProductPortions } from './openFoodFacts';
 import {
   clearSizes,

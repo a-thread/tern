@@ -2,14 +2,14 @@ import { act, renderHook } from '@testing-library/react-native';
 
 import { FoodSource } from '@/domain/food/models/foodSource';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
-import { clearSizes, loadSizes } from '../sources/foodSizes';
+import { clearSizes, loadSizes } from '@/domain/food/sources/foodSizes';
 import { SizePrefetch, useListSizes } from './useFoodSizes';
 
-jest.mock('../sources/foodSizes', () => {
-  const actual = jest.requireActual('../sources/foodSizes');
+jest.mock('@/domain/food/sources/foodSizes', () => {
+  const actual = jest.requireActual('@/domain/food/sources/foodSizes');
   return { ...actual, loadSizes: jest.fn(actual.loadSizes) };
 });
-jest.mock('../sources/openFoodFacts', () => ({
+jest.mock('@/domain/food/sources/openFoodFacts', () => ({
   getProductPortions: jest.fn(async () => ({
     portions: [{ label: 'packet', grams: 35 }],
   })),

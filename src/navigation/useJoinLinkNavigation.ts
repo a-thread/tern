@@ -4,7 +4,7 @@ import type { NavigationContainerRefWithCurrent } from '@react-navigation/native
 
 import { codeFromLink } from '../domain/ternary/models/joinLink';
 import type { RootStackParamList } from './types';
-import { takeRememberedJoin } from './pendingJoin';
+import { takeRememberedJoin } from '../domain/ternary/pendingJoin.repository';
 
 type Nav = NavigationContainerRefWithCurrent<RootStackParamList>;
 

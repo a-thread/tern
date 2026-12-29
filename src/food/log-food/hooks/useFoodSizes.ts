@@ -6,7 +6,7 @@ import {
   sizesKnown,
   sizesSettled,
   withSizes,
-} from '../sources/foodSizes';
+} from '@/domain/food/sources/foodSizes';
 
 /** Short: on a poor connection every sizeless food costs this long. */
 export class SizeWait {
