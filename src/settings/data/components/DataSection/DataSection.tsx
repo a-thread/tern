@@ -14,6 +14,7 @@ import { manageSubscription } from '../../utils/manageSubscription';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { storeName } from '@shared/utils/storeApp';
 import { t } from '@shared/i18n/i18n';
+import { space } from '@shared/theme';
 
 /** Account with Plus, phone otherwise. Once Plus has ended, erasing reaches both. */
 export function DataSection() {
@@ -250,7 +251,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       alignItems: 'center',
       gap: 11,
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
     },
     title: typography.rowTitle,
     danger: { color: colors.danger },

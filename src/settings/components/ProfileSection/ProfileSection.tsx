@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-import { font } from '@shared/theme';
+import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Chevron, Group } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
@@ -26,7 +26,7 @@ function PhoneOnlyCard({ onPress }: { onPress: () => void }) {
   const { colors, typography } = useTheme();
   const s = useStyles();
   return (
-    <Group style={{ marginTop: 4 }}>
+    <Group style={{ marginTop: space.xs }}>
       <Pressable
         style={s.row}
         onPress={onPress}
@@ -82,7 +82,7 @@ function SignedInCard() {
     : undefined;
 
   return (
-    <Group style={{ marginTop: 4 }}>
+    <Group style={{ marginTop: space.xs }}>
       <Pressable
         style={s.row}
         onPress={openAccount}
@@ -146,7 +146,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       alignItems: 'center',
       gap: 11,
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
     },
     avatar: {
       width: 40,
@@ -156,7 +156,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    avatarText: { fontFamily: font.semibold, fontSize: 15, color: '#EAF2F4' },
+    avatarText: { ...typography.heading, color: colors.onAvatar },
     nameInput: { ...typography.rowTitle, padding: 0 },
     sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },
     link: { fontFamily: font.semibold, color: colors.water },

@@ -144,10 +144,8 @@ const useStyles = themedStyles(({ colors, typography }) =>
     historyText: { ...typography.meta, lineHeight: 19 },
     bold: { fontFamily: font.semibold, color: colors.ink },
     footNote: {
-      fontFamily: font.body,
-      fontSize: 11,
+      ...typography.tick,
       lineHeight: 17,
-      color: colors.ink3,
       paddingHorizontal: space.sm,
       paddingTop: space.md,
     },

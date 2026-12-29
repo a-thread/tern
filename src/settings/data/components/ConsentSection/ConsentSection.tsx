@@ -8,6 +8,7 @@ import { confirm } from '@shared/utils/confirm';
 import { dayKey, formatLongDate } from '@shared/utils/date';
 import { useHealthConsent } from '@/domain/consent/HealthConsentContext';
 import { t } from '@shared/i18n/i18n';
+import { space } from '@shared/theme';
 
 /** For an account with Plus: withdrawing is as easy as agreeing was, and agreeing can come later. */
 export function ConsentSection() {
@@ -88,7 +89,7 @@ export function ConsentSection() {
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    row: { paddingHorizontal: 13, paddingVertical: 12 },
+    row: { paddingHorizontal: 13, paddingVertical: space.md },
     text: { flex: 1 },
     title: { ...typography.rowTitle },
     danger: { color: colors.danger },

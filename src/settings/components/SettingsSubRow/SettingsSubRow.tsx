@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { font } from '@shared/theme';
+import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 
 /** `nested` (default) indents under a reminder's toggle. */
@@ -26,7 +26,7 @@ export function SettingsSubRow({
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13 },
-    rowNested: { paddingLeft: 26, paddingVertical: 8 },
+    rowNested: { paddingLeft: 26, paddingVertical: space.sm },
     rowTop: { paddingVertical: 10 },
     label: { flex: 1, fontFamily: font.body, fontSize: 13, color: colors.ink2 },
     labelTop: { ...typography.rowTitle, flex: 1 },

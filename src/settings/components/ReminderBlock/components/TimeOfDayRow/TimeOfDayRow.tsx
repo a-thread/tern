@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { font } from '@shared/theme';
+import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { SegmentedControl, Stepper } from '@shared/components/ui';
 import { SettingsSubRow } from '@/settings/components/SettingsSubRow/SettingsSubRow';
@@ -123,8 +123,8 @@ export default function TimeOfDayRow({
 
 const useStyles = themedStyles(({ colors }) =>
   StyleSheet.create({
-    controls: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+    controls: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
     colon: { fontFamily: font.semibold, fontSize: 13, color: colors.ink2 },
-    meridiem: { width: 84, marginLeft: 4 },
+    meridiem: { width: 84, marginLeft: space.xs },
   }),
 );
