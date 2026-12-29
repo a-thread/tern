@@ -214,7 +214,7 @@ export function StepsHero({
   );
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     hero: { borderRadius: radius.xl, padding: space.lg, marginTop: space.xs },
     top: {
@@ -223,34 +223,30 @@ const useStyles = themedStyles(({ colors }) =>
       alignItems: 'center',
       marginBottom: 6,
     },
-    greeting: { fontFamily: font.body, fontSize: 11.5, color: '#E4DCE4' },
+    greeting: { ...typography.caption, color: colors.onSkyGreeting },
     chips: { flexDirection: 'row', gap: 6 },
     moveChip: {
       alignSelf: 'center',
-      backgroundColor: 'rgba(0,0,0,0.45)',
+      backgroundColor: colors.chipOnDarkStrong,
       borderRadius: 13,
-      paddingHorizontal: 12,
+      paddingHorizontal: space.md,
       paddingVertical: 6,
       marginTop: space.sm,
     },
     streakChip: {
-      backgroundColor: 'rgba(0,0,0,0.22)',
+      backgroundColor: colors.chipOnDarkFaint,
       borderRadius: 13,
       paddingHorizontal: 10,
       paddingVertical: 5,
     },
-    streakText: {
-      fontFamily: font.semibold,
-      fontSize: 11.5,
-      color: colors.onDark,
-    },
+    streakText: { ...typography.label, color: colors.onDark },
     // The count and the line under it sit over the light end of every sky, so they're dark ink, not white.
     stepBig: {
       fontFamily: font.displayMedium,
       fontSize: 32,
       color: colors.onSkyLight,
       textAlign: 'center',
-      marginTop: 4,
+      marginTop: space.xs,
     },
     stepSub: {
       fontFamily: font.medium,

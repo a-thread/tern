@@ -4,6 +4,7 @@ import { Animated, Easing, StyleSheet } from 'react-native';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { Icon } from '@shared/components/ui';
+import { radius } from '@shared/theme';
 
 /** The snowflake on a day a streak freeze covered: it spins in and sends out one frost ripple. */
 export function FrostMark({
@@ -105,7 +106,7 @@ const useStyles = themedStyles(({ colors }) =>
     },
     ripple: {
       ...StyleSheet.absoluteFill,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1.5,
       borderColor: colors.glacierDeep,
       pointerEvents: 'none',
