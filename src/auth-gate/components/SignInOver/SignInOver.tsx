@@ -1,7 +1,7 @@
 import React from 'react';
 import { Modal, Platform, StyleSheet, View } from 'react-native';
 
-import { SlideUpOverlay } from '@/auth/components/SlideUpOverlay/SlideUpOverlay';
+import { SlideUpOverlay } from './components/SlideUpOverlay/SlideUpOverlay';
 
 /**
  * Over the app, so closing returns where you were. iOS uses a full-window overlay, as a root

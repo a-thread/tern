@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const KEY = 'tern:waypoints:last-seen';
+import { storedLastSeenTotal } from '@/domain/waypoints/lastSeenTotal.repository';
 
 /** `lastSeen`: undefined while reading, null if never opened or unreadable. */
 export function useLastSeenTotal(): {
@@ -14,11 +13,9 @@ export function useLastSeenTotal(): {
 
   useEffect(() => {
     let alive = true;
-    AsyncStorage.getItem(KEY)
-      .then((raw) => {
-        const n = raw === null ? NaN : Number(raw);
-        if (alive) setLastSeen(Number.isFinite(n) ? n : null);
-      })
+    storedLastSeenTotal
+      .load()
+      .then((total) => alive && setLastSeen(total))
       .catch(() => alive && setLastSeen(null));
     return () => {
       alive = false;
@@ -26,7 +23,7 @@ export function useLastSeenTotal(): {
   }, []);
 
   const remember = useCallback((total: number) => {
-    AsyncStorage.setItem(KEY, String(total)).catch(() => {});
+    storedLastSeenTotal.save(total).catch(() => {});
   }, []);
 
   return { lastSeen, remember };

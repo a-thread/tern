@@ -4,7 +4,7 @@ import type { NavigationContainerRefWithCurrent } from '@react-navigation/native
 
 import type { RootStackParamList } from './types';
 import { useJoinLinkNavigation } from './useJoinLinkNavigation';
-import { rememberJoin } from './pendingJoin';
+import { rememberJoin } from '../domain/ternary/pendingJoin.repository';
 
 type Nav = NavigationContainerRefWithCurrent<RootStackParamList>;
 
@@ -41,7 +41,8 @@ describe('useJoinLinkNavigation', () => {
   it('waits until the app is ready, and opens a link that arrives later', async () => {
     const { nav, navigate, send } = setup(null);
     const { rerender } = renderHook(
-      ({ ready }: { ready: boolean }) => useJoinLinkNavigation(nav, ready, true),
+      ({ ready }: { ready: boolean }) =>
+        useJoinLinkNavigation(nav, ready, true),
       { initialProps: { ready: false } },
     );
     await act(async () => {});

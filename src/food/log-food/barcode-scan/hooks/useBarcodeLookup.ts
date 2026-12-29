@@ -5,8 +5,8 @@ import { FoodApiError } from '@/domain/food/sources/http';
 import { useBarcodeFoods } from '@/domain/barcode-foods/BarcodeFoodsContext';
 import { loggedAsResult } from '../../models/recentFoods';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
-import { getProductByBarcode } from '../../sources/openFoodFacts';
-import { BarcodeStatus } from '../../models/barcodeStatus';
+import { getProductByBarcode } from '@/domain/food/sources/openFoodFacts';
+import { BarcodeStatus } from '@/domain/food/models/barcodeStatus';
 import { ScanPhaseKind, type ScanPhase } from '../models/scanPhase';
 
 /** One lookup at a time, since the camera fires repeatedly. Refocusing starts a fresh scan. */

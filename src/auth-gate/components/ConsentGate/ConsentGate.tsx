@@ -2,7 +2,7 @@ import React from 'react';
 
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
 import { type Account } from '@/BackendContext';
-import HealthConsentScreen from '@/auth/health-consent/HealthConsentScreen';
+import HealthConsentScreen from './health-consent/HealthConsentScreen';
 import { HealthConsentProvider } from '@/domain/consent/HealthConsentContext';
 import { useHealthConsent } from './hooks/useHealthConsent';
 import { ConsentNotices } from './models/consentNotices';

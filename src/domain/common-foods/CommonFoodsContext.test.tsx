@@ -4,11 +4,9 @@ import { renderHook, waitFor } from '@testing-library/react-native';
 
 import { commonFoodsSeed } from './commonFoods.seed';
 import type { CommonFoodsRepository } from './commonFoods.repository';
-import {
-  COMMON_FOODS_KEY,
-  CommonFoodsProvider,
-  useCommonFoods,
-} from './CommonFoodsContext';
+import { CommonFoodsProvider, useCommonFoods } from './CommonFoodsContext';
+
+const KEY = 'tern.commonFoods';
 
 const repo = (version: string | null): jest.Mocked<CommonFoodsRepository> => ({
   version: jest.fn(async () => version),
@@ -30,7 +28,7 @@ describe('CommonFoodsProvider', () => {
     const { result } = setup(r);
     await waitFor(() => expect(result.current.version).toBe('bundled'));
     expect(result.current.index.entries.length).toBe(commonFoodsSeed.length);
-    expect(await AsyncStorage.getItem(COMMON_FOODS_KEY)).toBeNull();
+    expect(await AsyncStorage.getItem(KEY)).toBeNull();
   });
 
   it('downloads the list the first time and keeps a copy', async () => {
@@ -40,13 +38,13 @@ describe('CommonFoodsProvider', () => {
     expect(result.current.index.entries).toHaveLength(commonFoodsSeed.length);
     expect(r.loadAll).toHaveBeenCalledTimes(1);
     await waitFor(async () =>
-      expect(await AsyncStorage.getItem(COMMON_FOODS_KEY)).toContain('"v1"'),
+      expect(await AsyncStorage.getItem(KEY)).toContain('"v1"'),
     );
   });
 
   it('uses the saved copy and does not download the same version again', async () => {
     await AsyncStorage.setItem(
-      COMMON_FOODS_KEY,
+      KEY,
       JSON.stringify({ version: 'v1', foods: commonFoodsSeed.slice(0, 3) }),
     );
     const r = repo('v1');
@@ -58,7 +56,7 @@ describe('CommonFoodsProvider', () => {
 
   it('downloads again when the version changed', async () => {
     await AsyncStorage.setItem(
-      COMMON_FOODS_KEY,
+      KEY,
       JSON.stringify({ version: 'v1', foods: commonFoodsSeed.slice(0, 3) }),
     );
     const r = repo('v2');
@@ -69,7 +67,7 @@ describe('CommonFoodsProvider', () => {
 
   it('keeps the saved copy when the backend cannot be reached', async () => {
     await AsyncStorage.setItem(
-      COMMON_FOODS_KEY,
+      KEY,
       JSON.stringify({ version: 'v1', foods: commonFoodsSeed.slice(0, 3) }),
     );
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});

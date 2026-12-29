@@ -1,6 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { PendingJoin, rememberJoin, takeRememberedJoin } from './pendingJoin';
+import {
+  PendingJoin,
+  rememberJoin,
+  takeRememberedJoin,
+} from './pendingJoin.repository';
 
 const KEY = 'tern:ternary:pending-join';
 

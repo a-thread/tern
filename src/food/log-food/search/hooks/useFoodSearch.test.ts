@@ -1,7 +1,7 @@
 import { renderHook, act, waitFor } from '@testing-library/react-native';
 
 import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
-import { searchProducts } from '../../sources/openFoodFacts';
+import { searchProducts } from '@/domain/food/sources/openFoodFacts';
 import {
   clearSearchCache,
   useFoodSearch,
@@ -10,8 +10,8 @@ import {
 } from './useFoodSearch';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 
-jest.mock('../../sources/openFoodFacts', () => {
-  const actual = jest.requireActual('../../sources/openFoodFacts');
+jest.mock('@/domain/food/sources/openFoodFacts', () => {
+  const actual = jest.requireActual('@/domain/food/sources/openFoodFacts');
   return { ...actual, searchProducts: jest.fn() };
 });
 const search = searchProducts as jest.MockedFunction<typeof searchProducts>;

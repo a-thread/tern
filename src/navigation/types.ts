@@ -1,6 +1,6 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
 import type { Meal } from '../domain/food/models/foodEntry';
-import { TabParamList } from './tabs/types';
+import { TabParamList } from './tabs/tabParams';
 import type { TernaryStackParamList } from '../journey/ternary/navigation';
 
 export type SettingsStackParamList = {

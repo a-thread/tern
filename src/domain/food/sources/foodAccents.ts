@@ -1,6 +1,6 @@
 import { commonFoodNamesFor } from '@shared/i18n/content';
 import { Lang } from '@shared/i18n/i18n';
-import { normalizeText } from '@/domain/food/models/foodQuery';
+import { normalizeText } from '../models/foodQuery';
 
 // Words on packaged foods that the common foods' names don't have.
 const PACKAGED_WORDS: Record<Lang, readonly string[]> = {
@@ -35,7 +35,10 @@ export function accentMap(words: Iterable<string>): Map<string, string> {
     for (const word of text.toLowerCase().match(/\p{L}+/gu) ?? []) {
       const bare = normalizeText(word);
       if (bare !== word) accented.set(bare, word);
-      plainLead.set(bare, (plainLead.get(bare) ?? 0) + (bare === word ? 1 : -1));
+      plainLead.set(
+        bare,
+        (plainLead.get(bare) ?? 0) + (bare === word ? 1 : -1),
+      );
     }
   // "papa" is a word of its own, so it stays; "pao" from "kung pao" doesn't outweigh "pão".
   for (const [bare, lead] of plainLead) if (lead >= 0) accented.delete(bare);

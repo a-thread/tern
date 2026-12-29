@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react-native';
 
-import { searchProducts } from '../../sources/openFoodFacts';
+import { searchProducts } from '@/domain/food/sources/openFoodFacts';
 import { isUsdaEnabled, searchUsda } from '@/domain/food/sources/usda';
 import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
@@ -18,8 +18,8 @@ jest.mock(
     jest.requireActual('@/domain/subscription/subscription.mock')
       .subscriptionContextMock,
 );
-jest.mock('../../sources/openFoodFacts', () => ({
-  ...jest.requireActual('../../sources/openFoodFacts'),
+jest.mock('@/domain/food/sources/openFoodFacts', () => ({
+  ...jest.requireActual('@/domain/food/sources/openFoodFacts'),
   searchProducts: jest.fn(),
 }));
 jest.mock('@/domain/food/sources/usda', () => ({

@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { commonFoodNamesFor } from '@shared/i18n/content';
 import { Language } from '@shared/i18n/i18n';
 import type { CommonFoodsRepository } from './commonFoods.repository';
+import { storedCommonFoods } from './commonFoodsCache.repository';
 import {
   buildCommonIndex,
   emptyCommonIndex,
@@ -30,15 +30,6 @@ const [CommonFoodsContext, useCommonFoods] =
     'CommonFoodsProvider',
   );
 export { useCommonFoods };
-
-export const COMMON_FOODS_KEY = 'tern.commonFoods';
-
-type Stored = { version: string; foods: CommonFood[] };
-
-const isStored = (v: unknown): v is Stored =>
-  !!v &&
-  typeof (v as Stored).version === 'string' &&
-  Array.isArray((v as Stored).foods);
 
 /** Uses the cached copy at once, refreshing only when the version changed. Never blocks the app. */
 export function CommonFoodsProvider({
@@ -70,9 +61,8 @@ export function CommonFoodsProvider({
       }
       let have: string | null = null;
       try {
-        const raw = await AsyncStorage.getItem(COMMON_FOODS_KEY);
-        const stored: unknown = raw ? JSON.parse(raw) : null;
-        if (isStored(stored)) {
+        const stored = await storedCommonFoods.load();
+        if (stored) {
           have = stored.version;
           if (!cancelled)
             setState({
@@ -89,10 +79,7 @@ export function CommonFoodsProvider({
         const foods = await repo.loadAll();
         if (cancelled) return;
         setState({ version, index: indexOf(foods) });
-        await AsyncStorage.setItem(
-          COMMON_FOODS_KEY,
-          JSON.stringify({ version, foods } satisfies Stored),
-        );
+        await storedCommonFoods.save({ version, foods });
       } catch (e) {
         console.warn('Could not update the common foods', e);
       }

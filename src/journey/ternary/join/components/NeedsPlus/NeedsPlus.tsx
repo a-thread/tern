@@ -7,7 +7,7 @@ import { Card } from '@shared/components/ui';
 import { useAuth } from '@/domain/auth/AuthContext';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { TernaryRules } from '@/domain/ternary/models/ternary';
-import { rememberJoin } from '@/navigation/pendingJoin';
+import { rememberJoin } from '@/domain/ternary/pendingJoin.repository';
 import { useTernaryNavigation } from '@/navigation/useAppNavigation';
 import { TernaryButton } from '@/journey/ternary/components/TernaryButton/TernaryButton';
 import { t } from '@shared/i18n/i18n';

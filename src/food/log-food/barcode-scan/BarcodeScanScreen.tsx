@@ -17,7 +17,7 @@ import LoadingBird from '@shared/components/LoadingBird/LoadingBird';
 import { useSessionAdditions } from '../hooks/useSessionAdditions';
 import { describeAdditions } from '../models/sessionAdditions';
 import AddedBanner from '../components/AddedBanner/AddedBanner';
-import { isValidBarcode } from '../sources/openFoodFacts';
+import { isValidBarcode } from '@/domain/food/sources/openFoodFacts';
 import { useBarcodeLookup } from './hooks/useBarcodeLookup';
 import { ScanPhaseKind } from './models/scanPhase';
 import type { LogFoodStackParamList } from '../navigation';

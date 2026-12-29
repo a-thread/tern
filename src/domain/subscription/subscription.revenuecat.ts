@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import { createRevenueCatTipJarRepository } from '../tip-jar/tipJar.revenuecat';
 import type { TipJarRepository } from '../tip-jar/tipJar.repository';
 import type { PendingMove } from './models/purchaseMove';
-import { storedPendingMove } from './pendingMove';
+import { storedPendingMove } from './pendingMove.repository';
 import type { CustomerInfo, PurchasesApi } from './purchasesApi';
 import { findPlan, loadPlans } from './revenuecatPlans';
 import { revenueCatSignIn } from './revenuecatSignIn';

@@ -8,8 +8,8 @@ import React, {
 } from 'react';
 import * as Linking from 'expo-linking';
 import type { Session } from '@supabase/supabase-js';
-import { supabase } from '@shared/backend/supabase';
 import { Language } from '@shared/i18n/i18n';
+import type { AuthRepository } from './auth.repository';
 import { emailLinkParams, parseAuthLink } from './authUrl';
 
 type AuthContextValue = {
@@ -29,10 +29,17 @@ type AuthContextValue = {
   signOut: () => Promise<void>;
 };
 
+// Optional: without an account there's no provider, and `useAuth` is null.
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 /** Only mounted when Supabase is configured — see AuthGate. */
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+export function AuthProvider({
+  repo,
+  children,
+}: {
+  repo: AuthRepository | undefined;
+  children: React.ReactNode;
+}) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [signingIn, setSigningIn] = useState(false);
@@ -40,35 +47,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [startOnSignUp, setStartOnSignUp] = useState(false);
 
   useEffect(() => {
-    if (!supabase) return;
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
+    if (!repo) return;
+    repo.session().then((current) => {
+      setSession(current);
       setLoading(false);
     });
-    const { data } = supabase.auth.onAuthStateChange((event, next) => {
-      if (event === 'PASSWORD_RECOVERY') setRecovery(true);
+    return repo.onChange((next, recovery) => {
+      if (recovery) setRecovery(true);
       setSession(next);
     });
-    return () => data.subscription.unsubscribe();
-  }, []);
+  }, [repo]);
 
   // Email confirmation and password-reset links open the app with the
   // session tokens in the URL; use them to sign the person in.
   useEffect(() => {
-    if (!supabase) return;
+    if (!repo) return;
     const handle = async (url: string | null) => {
       const link = url ? parseAuthLink(url) : null;
       if (!link) return;
-      const { error } = await supabase!.auth.setSession({
-        access_token: link.accessToken,
-        refresh_token: link.refreshToken,
-      });
-      if (!error && link.type === 'recovery') setRecovery(true);
+      const taken = await repo.useTokens(link.accessToken, link.refreshToken);
+      if (taken && link.type === 'recovery') setRecovery(true);
     };
     Linking.getInitialURL().then(handle);
     const sub = Linking.addEventListener('url', ({ url }) => handle(url));
     return () => sub.remove();
-  }, []);
+  }, [repo]);
 
   const redirectTo = Linking.createURL('/', {
     queryParams: emailLinkParams(Language.current),
@@ -84,50 +87,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (session) setSigningIn(false);
   }, [session]);
 
-  const signIn = useCallback(async (email: string, password: string) => {
-    const { error } = await supabase!.auth.signInWithPassword({
-      email,
-      password,
-    });
-    if (error) throw error;
-  }, []);
+  const signIn = useCallback(
+    (email: string, password: string) => repo!.signIn(email, password),
+    [repo],
+  );
 
   const signUp = useCallback(
-    async (email: string, password: string, firstName: string) => {
-      const { error } = await supabase!.auth.signUp({
-        email,
-        password,
-        // Carried in user metadata: there is no session (so no settings row to
-        // write) until the email is confirmed.
-        options: {
-          emailRedirectTo: redirectTo,
-          data: { first_name: firstName, app: 'tern', lang: Language.current },
-        },
-      });
-      if (error) throw error;
-    },
-    [redirectTo],
+    (email: string, password: string, firstName: string) =>
+      // The name is carried in user metadata: there is no session (so no settings row to
+      // write) until the email is confirmed.
+      repo!.signUp(email, password, redirectTo, {
+        first_name: firstName,
+        app: 'tern',
+        lang: Language.current,
+      }),
+    [repo, redirectTo],
   );
 
   const sendPasswordReset = useCallback(
-    async (email: string) => {
-      const { error } = await supabase!.auth.resetPasswordForEmail(email, {
-        redirectTo,
-      });
-      if (error) throw error;
-    },
-    [redirectTo],
+    (email: string) => repo!.sendPasswordReset(email, redirectTo),
+    [repo, redirectTo],
   );
 
-  const updatePassword = useCallback(async (password: string) => {
-    const { error } = await supabase!.auth.updateUser({ password });
-    if (error) throw error;
-    setRecovery(false);
-  }, []);
+  const updatePassword = useCallback(
+    async (password: string) => {
+      await repo!.updatePassword(password);
+      setRecovery(false);
+    },
+    [repo],
+  );
 
-  const signOut = useCallback(async () => {
-    await supabase!.auth.signOut();
-  }, []);
+  const signOut = useCallback(() => repo!.signOut(), [repo]);
 
   const value = useMemo(
     () => ({

@@ -1,6 +1,6 @@
 import { round1 } from '@shared/utils/number';
-import type { Portion } from '@/domain/food/sources/searchResult';
-import { singular } from '@/domain/food/models/measure';
+import type { Portion } from '../sources/searchResult';
+import { singular } from './measure';
 
 class ServingPatterns {
   // A serving written only as a weight or volume ("30 g", "250 ml") has no name of its own.

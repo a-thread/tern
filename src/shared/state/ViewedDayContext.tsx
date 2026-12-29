@@ -29,6 +29,7 @@ export type ViewedDay = {
   showToday: () => void;
 };
 
+// Optional: outside the provider, the viewed day is today.
 const ViewedDayContext = createContext<ViewedDay | null>(null);
 
 const REMEMBERED = 'viewedDay';

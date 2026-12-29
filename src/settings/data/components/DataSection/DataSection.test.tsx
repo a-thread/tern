@@ -10,7 +10,7 @@ import {
 
 import { ToastProvider } from '@shared/state/ToastContext';
 import { DataProvider } from '@/domain/settings/DataContext';
-import type { DataRepository } from '@/domain/settings/dataRepository';
+import type { DataRepository } from '@/domain/settings/data.repository';
 import type { SubscriptionStatus } from '@/domain/subscription/models/subscription';
 import { createMemorySubscriptionRepository } from '@/domain/subscription/subscription.repository';
 import {
@@ -24,7 +24,7 @@ import {
   createMemoryBackend,
   useBackend,
 } from '@/BackendContext';
-import { createLocalDataRepository } from '@/domain/settings/dataRepository.local';
+import { createLocalDataRepository } from '@/domain/settings/data.repository.local';
 import { DataSection } from './DataSection';
 
 let mockFile = '';

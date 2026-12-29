@@ -96,8 +96,8 @@ import {
 import { createLocalBarcodeFoodsRepository } from './domain/barcode-foods/barcodeFoods.repository.local';
 import type { WorkoutsSource } from './domain/movement/movement.healthconnect';
 import { createHealthWorkouts } from './domain/movement/movement.health';
-import type { DataRepository } from './domain/settings/dataRepository';
-import { createSupabaseDataRepository } from './domain/settings/dataRepository.supabase';
+import type { DataRepository } from './domain/settings/data.repository';
+import { createSupabaseDataRepository } from './domain/settings/data.repository.supabase';
 import type { LocalDb } from '@shared/backend/localDb';
 import {
   type AppSettings,
@@ -116,7 +116,7 @@ import { createLocalMoodRepository } from './domain/mood/mood.repository.local';
 import { createLocalDigestionRepository } from './domain/digestion/digestion.repository.local';
 import { createLocalMealCheckInsRepository } from './domain/meal-check-ins/mealCheckIns.repository.local';
 import { createLocalMovementRepository } from './domain/movement/movement.repository.local';
-import { createLocalDataRepository } from './domain/settings/dataRepository.local';
+import { createLocalDataRepository } from './domain/settings/data.repository.local';
 import {
   createMemorySubscriptionRepository,
   createUnavailableSubscriptionRepository,
@@ -137,6 +137,8 @@ import {
 import { withSampleFriends } from './domain/ternary/ternary.repository.sampleFriends';
 import { sampleFriends } from './domain/ternary/sampleFriends';
 import { createSupabaseTernaryRepository } from './domain/ternary/ternary.repository.supabase';
+import type { AuthRepository } from './domain/auth/auth.repository';
+import { createSupabaseAuthRepository } from './domain/auth/auth.repository.supabase';
 import type { ConsentRepository } from './domain/consent/consent.repository';
 import { createSupabaseConsentRepository } from './domain/consent/consent.repository.supabase';
 import type { SyncHandle } from './domain/sync/SyncContext';
@@ -318,6 +320,11 @@ export function createPurchaseRepositories(dev: boolean = __DEV__): {
     }),
     tipJar: createMemoryTipJarRepository(),
   };
+}
+
+/** Sign-in; undefined without Supabase. */
+export function createAuthRepository(): AuthRepository | undefined {
+  return supabase ? createSupabaseAuthRepository(supabase) : undefined;
 }
 
 /** Counts hand grants; undefined without Supabase. */

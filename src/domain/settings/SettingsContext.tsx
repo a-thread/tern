@@ -7,7 +7,6 @@ import React, {
 } from 'react';
 import type { SettingsRepository } from './settings.repository';
 import { createRequiredContext } from '@shared/state/createRequiredContext';
-import { useAuth } from '../auth/AuthContext';
 import { useToast } from '@shared/state/ToastContext';
 import { dayKey } from '@shared/utils/date';
 import { recordGoalChange } from './models/stepGoalHistory';
@@ -51,12 +50,15 @@ export function SettingsProvider({
   repo,
   defaults = initialSettings,
   ownedByAccount = false,
+  signedUpName,
   children,
 }: {
   repo: SettingsRepository;
   defaults?: AppSettings;
   /** These are the signed-in account's settings, not the phone's own. */
   ownedByAccount?: boolean;
+  /** The name given at sign-up. */
+  signedUpName?: string;
   children: React.ReactNode;
 }) {
   const toast = useToast();
@@ -69,7 +71,6 @@ export function SettingsProvider({
   // Until this repo has loaded, what's held is defaults: saving would wipe the real settings.
   const loadedFrom = useRef<SettingsRepository | null>(null);
   // Sign-up keeps the name in auth metadata until confirmation; the first load copies it.
-  const signedUpName = useAuth()?.session?.user.user_metadata?.first_name;
   const signedUpNameRef = useRef<string | undefined>(signedUpName);
   signedUpNameRef.current = signedUpName;
 

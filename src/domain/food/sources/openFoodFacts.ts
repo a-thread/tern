@@ -3,19 +3,15 @@ import { BarcodeStatus } from '../models/barcodeStatus';
 import { Lang, Language } from '@shared/i18n/i18n';
 import { accentsFor, restoreAccents } from './foodAccents';
 import { round1, toFiniteNumber } from '@shared/utils/number';
-import type { Tier } from '@/domain/food/models/foodEntry';
+import type { Tier } from '../models/foodEntry';
 import { servingPortion } from '../models/servingText';
-import { isVolumeAmount } from '@/domain/food/models/volume';
-import { FoodApiError, getJson } from '@/domain/food/sources/http';
-import type { SearchResult } from '@/domain/food/sources/searchResult';
-import { FoodSource } from '@/domain/food/models/foodSource';
-import { fiberField } from '@/domain/food/models/servings';
-import { brandName, cleanFoodName } from '@/domain/food/models/foodName';
-import {
-  isFoodApiLogOn,
-  logFoodApi,
-  portionsText,
-} from '@/domain/food/sources/foodApiLog';
+import { isVolumeAmount } from '../models/volume';
+import { FoodApiError, getJson } from './http';
+import type { SearchResult } from './searchResult';
+import { FoodSource } from '../models/foodSource';
+import { fiberField } from '../models/servings';
+import { brandName, cleanFoodName } from '../models/foodName';
+import { isFoodApiLogOn, logFoodApi, portionsText } from './foodApiLog';
 
 /** ODbL data. OFF asks for a User-Agent and gentle searching (useFoodSearch debounces). */
 class OpenFoodFactsApi {

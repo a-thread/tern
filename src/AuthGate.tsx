@@ -6,6 +6,7 @@ import { isBackendConfigured } from '@shared/backend/supabase';
 import {
   BackendProvider,
   createAccount,
+  createAuthRepository,
   createMemoryBackend,
   createServerPlusGrant,
   createPurchaseRepositories,
@@ -31,6 +32,7 @@ import { SignInOver } from './auth-gate/components/SignInOver/SignInOver';
  * No Supabase keys: sample data.
  */
 export default function AuthGate({ children }: { children: React.ReactNode }) {
+  const [authRepo] = useState(createAuthRepository);
   if (!isBackendConfigured) {
     return (
       <Plus userId={null}>
@@ -40,7 +42,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthProvider>
+    <AuthProvider repo={authRepo}>
       <RequireSession>{children}</RequireSession>
     </AuthProvider>
   );

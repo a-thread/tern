@@ -17,6 +17,8 @@ paths:
 - **Tokens, not literals**: use the theme's `colors.danger` and `typography.caption`, and fonts, radii
   and spacing from `@shared/theme` (`space.md`). Don't hand-write a font/size/color combo that
   a `typography` token already covers.
+- **Artwork keeps its colors**: the fills and strokes of a drawing (ice, driftwood, a glass of water)
+  stay beside it. Anything that's text, a surface or a control uses a token.
 - **Confirmations** use `confirm()` from `@shared/utils/confirm`, not `Alert.alert` directly.
 - Navigation: `useRootNavigation()` / `useSettingsNavigation()` / `useTrendsNavigation()`, not a hand-typed `useNavigation<…>()`.
 - **Health app names**: say "Apple Health" or "Health Connect" in the UI with `healthAppName()`, never a literal.
