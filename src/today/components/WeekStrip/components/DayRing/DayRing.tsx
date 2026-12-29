@@ -32,6 +32,7 @@ function DayRingBase({
   moved?: boolean;
   size?: number;
   replayKey?: number;
+  /** In ms. */
   delay?: number;
 }) {
   const { colors } = useTheme();

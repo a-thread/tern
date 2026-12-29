@@ -25,7 +25,7 @@ type Touch = { pageX: number; pageY: number };
 
 /**
  * Redrawing can't follow a finger, so gestures move a picture (`moveStyle`), then redraw.
- * A new `home` or `resetKey` resets, since a pinched zoom doesn't map across projections.
+ * A new `home` or `resetKey` goes to `home` (a pinch doesn't map across views), or stays whole.
  */
 export function useMapZoom({
   width,

@@ -28,6 +28,7 @@ export class AdaptiveTarget {
   static readonly ROUND = 50;
   /** A suggestion closer than this to the current target isn't worth offering. */
   static readonly MIN_DIFFERENCE = 50;
+  /** Days after an unwell day that also stay out of the intake window. */
   static readonly UNWELL_AFTER_DAYS = 2;
   static readonly TREND_DAYS = 10;
   static readonly AIM_OFFSET: Record<Aim, number> = {

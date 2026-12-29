@@ -57,6 +57,7 @@ export async function joinAccount(
   } else if (isEmpty(await phone.exportAll())) {
     await engine.start(userId, false);
   } else {
+    // Plus isn't confirmed, so the phone's log stays its own for now.
     return null;
   }
   await setLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT, userId);
