@@ -39,8 +39,8 @@ export type BuildDaysInput = {
 };
 
 /**
- * Oldest first, Monday weeks. Unwell and chosen rest days hold the streak (adding to it if the goal is
- * met). Auto-rest fills under-goal past days, after chosen ones, from the first day with steps.
+ * Oldest first, Monday weeks. Unwell and chosen rest days hold the streak (adding if the goal is met).
+ * Auto-rest fills under-goal past days within the weekly allowance, from the first day with steps.
  */
 export function buildDays(input: BuildDaysInput): DayRecord[] {
   const {

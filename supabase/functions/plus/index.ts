@@ -1,5 +1,5 @@
-// Called by RevenueCat's webhook (shared secret) or the app (user token, as a webhook may be missed).
-// It looks up the current state, so late events can't mislead. Setup: supabase/README.md.
+// Called by RevenueCat's webhook, or the app, as a purchase made before sign-up may send no event.
+// Looks up the current state, so late events can't mislead. Setup: supabase/README.md.
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { answerPlus, type PlusDeps } from './answer.ts';

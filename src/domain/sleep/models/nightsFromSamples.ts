@@ -90,8 +90,8 @@ function sessionsOf(source: string, samples: SleepSample[]): Session[] {
 }
 
 /**
- * The night is the day's longest sleep (keeps night shifts, drops naps). Sources are never added
- * up: prefer one with stages, then one with actual sleep, then the most sleep.
+ * The night is the longest sleep ending that day (keeps night shifts, drops naps). Sources are never
+ * added up: prefer one with stages, then one with actual sleep, then the most sleep.
  */
 export function nightsFromSamples(
   samples: readonly SleepSample[],

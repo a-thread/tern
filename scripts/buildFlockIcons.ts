@@ -3,6 +3,7 @@
  * `FlockLooks.SOURCES`, so change the two together. How to run it: docs/ternaries.md.
  */
 import { join } from 'node:path';
+// Comes with Expo's image tools, so it isn't in package.json.
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const Jimp = require('jimp-compact');
 import { flockColors } from '../src/shared/theme';

@@ -75,8 +75,8 @@ src/
   declaration doesn't need one just for being exported.
 - **Comments say why, briefly**: one or two lines for what the code can't say: a non-obvious rule, a
   magic number, a unit or format, what null means, or a workaround. Don't restate the name or the
-  code, label JSX blocks, walk through a function, or repeat product reasoning that belongs in
-  `docs/design.md`.
+  code, label JSX blocks (SVG art is the exception), walk through a function, or repeat product
+  reasoning that belongs in `docs/design.md`.
 
 ## Anti-patterns
 
