@@ -222,17 +222,38 @@ describe('searchProducts', () => {
 
   it('asks for English-language products first', async () => {
     fetchMock.mockResolvedValueOnce(respond([hit('Apples')]));
-    const r = await searchProducts('apple');
+    const { results: r } = await searchProducts('apple');
     expect(r.map((x) => x.name)).toEqual(['Apples']);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(queryOf(0)).toBe('apple lang:en');
+  });
+
+  it('offers the next page only while there is one, searched the same way', async () => {
+    const pageOf = (name: string) =>
+      ({
+        ok: true,
+        json: async () => ({ hits: [hit(name)], page_count: 2 }),
+      }) as Response;
+    fetchMock
+      .mockResolvedValueOnce(respond([]))
+      .mockResolvedValueOnce(pageOf('Baguette'))
+      .mockResolvedValueOnce(pageOf('Ficelle'));
+    const first = await searchProducts('baguette');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    const second = await first.more!();
+    expect(second.results.map((x) => x.name)).toEqual(['Ficelle']);
+    expect(second.more).toBeNull();
+    const url = new URL(fetchMock.mock.calls[2][0] as string);
+    expect(url.searchParams.get('page')).toBe('2');
+    expect(queryOf(2)).toBe('baguette'); // the all-languages search that answered
   });
 
   it('falls back to every language only when English finds nothing', async () => {
     fetchMock
       .mockResolvedValueOnce(respond([]))
       .mockResolvedValueOnce(respond([hit('Baguette')]));
-    const r = await searchProducts('baguette');
+    const { results: r } = await searchProducts('baguette');
     expect(r.map((x) => x.name)).toEqual(['Baguette']);
     expect(queryOf(0)).toBe('baguette lang:en');
     expect(queryOf(1)).toBe('baguette');
@@ -240,7 +261,9 @@ describe('searchProducts', () => {
 
   it('skips the every-language search when asked to', async () => {
     fetchMock.mockResolvedValueOnce(respond([]));
-    const r = await searchProducts('baguette', undefined, { fallback: false });
+    const { results: r } = await searchProducts('baguette', undefined, {
+      fallback: false,
+    });
     expect(r).toEqual([]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -252,7 +275,7 @@ describe('searchProducts', () => {
   });
 
   it('does not search for text that is only syntax', async () => {
-    expect(await searchProducts(' : " ')).toEqual([]);
+    expect((await searchProducts(' : " ')).results).toEqual([]);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -299,7 +322,7 @@ describe('searchProducts duplicates', () => {
         ],
       }),
     } as Response);
-    const r = await searchProducts('apples');
+    const { results: r } = await searchProducts('apples');
     spy.mockRestore();
     expect(r.map((x) => x.id)).toEqual(['1', '3']);
   });
