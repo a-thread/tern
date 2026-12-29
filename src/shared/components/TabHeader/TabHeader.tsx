@@ -20,8 +20,6 @@ export enum TabHeaderTone {
   OnDark = 'onDark',
 }
 
-const ON_DARK = { eyebrow: '#BDB4D6', title: '#F4F1F8', gear: '#F4F1F8' };
-
 /** Always ends with the settings gear, so Settings is one tap from every tab. */
 export function TabHeader({
   eyebrow,
@@ -45,7 +43,11 @@ export function TabHeader({
   const navigation = useRootNavigation();
   const ink =
     tone === TabHeaderTone.OnDark
-      ? ON_DARK
+      ? {
+          eyebrow: colors.onJourneyEyebrow,
+          title: colors.onJourneyHero,
+          gear: colors.onJourneyHero,
+        }
       : { eyebrow: colors.ink2, title: colors.ink, gear: colors.ink2 };
 
   return (
@@ -93,7 +95,7 @@ const useStyles = themedStyles(({ typography }) =>
     titles: { flexShrink: 1 },
     eyebrow: typography.meta,
     title: typography.screenTitle,
-    actions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    actions: { flexDirection: 'row', alignItems: 'center', gap: space.md },
     gear: { padding: 2 },
   }),
 );

@@ -16,6 +16,7 @@ import { Radio } from './components/Radio/Radio';
 import { SplitDetail } from './components/SplitDetail/SplitDetail';
 import { t } from '../../i18n/i18n';
 import { formatNumber } from '../../i18n/formatNumber';
+import { space } from '../../theme';
 
 export function MacroSplitPicker() {
   const { colors } = useTheme();
@@ -96,9 +97,9 @@ const useStyles = themedStyles(({ typography }) =>
     presetRow: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      gap: 12,
+      gap: space.md,
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
     },
     rowTitle: typography.rowTitle,
     rowSub: { ...typography.caption, marginTop: 2 },

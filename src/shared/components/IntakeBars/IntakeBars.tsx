@@ -299,7 +299,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       borderRadius: 4,
       backgroundColor: colors.progressTrack,
       marginTop: 26,
-      marginBottom: 8,
+      marginBottom: space.sm,
     },
     fill: {
       position: 'absolute',
@@ -324,13 +324,13 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
     ends: { flexDirection: 'row', justifyContent: 'space-between' },
     now: { fontFamily: font.semibold, fontSize: 12, color: colors.ink },
-    end: { fontFamily: font.body, fontSize: 11.5, color: colors.ink3 },
+    end: { ...typography.caption, color: colors.ink3 },
     macroTop: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       marginBottom: 6,
     },
-    macroLabel: { fontFamily: font.body, fontSize: 12.5, color: colors.ink },
+    macroLabel: { ...typography.meta, color: colors.ink },
     macroSub: typography.caption,
     dots: {
       flexDirection: 'row',

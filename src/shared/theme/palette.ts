@@ -40,6 +40,17 @@ export const lightColors = {
   onAction: '#FFFFFF',
   /** The initial on the profile's avatar. */
   onAvatar: '#EAF2F4',
+  // the thumb of a switch or slider, and a switch thumb's shadow
+  knob: '#fff',
+  knobShadow: '#000',
+  // what dims the page behind a popup, a bottom sheet and a tip
+  popupScrim: 'rgba(20,15,10,0.5)',
+  sheetScrim: 'rgba(43,38,34,0.35)',
+  tipScrim: 'rgba(38,38,43,0.68)',
+  // text on a popup card's gradient, and the tab header's eyebrow over Journey's sky
+  onPopup: 'rgba(255,255,255,0.88)',
+  onPopupSoft: 'rgba(255,255,255,0.75)',
+  onJourneyEyebrow: '#BDB4D6',
   danger: '#B3261E',
   dangerFill: '#B3261E',
 

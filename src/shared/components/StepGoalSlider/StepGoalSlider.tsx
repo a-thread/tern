@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { font } from '../../theme';
+import { font, space } from '../../theme';
 import { themedStyles } from '../../theme/useTheme';
 import { useSliderValue } from '../../hooks/useSliderValue';
 import { useSettings } from '@/domain/settings/SettingsContext';
@@ -98,7 +98,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       fontFamily: font.body,
       fontSize: 13,
       color: colors.ink2,
-      marginTop: 4,
+      marginTop: space.xs,
     },
     slider: {
       height: 24,
@@ -119,7 +119,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       height: 22,
       marginLeft: -11,
       borderRadius: 11,
-      backgroundColor: '#fff',
+      backgroundColor: colors.knob,
       borderWidth: 2.5,
       borderColor: colors.coral,
     },
@@ -127,7 +127,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       paddingHorizontal: 6,
-      marginTop: 4,
+      marginTop: space.xs,
     },
     sliderEndText: typography.tick,
     presetRow: { flexDirection: 'row', gap: 7, marginTop: 14 },
