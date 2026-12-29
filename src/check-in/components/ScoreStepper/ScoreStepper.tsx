@@ -56,7 +56,7 @@ const useStyles = themedStyles(() =>
     button: {
       minWidth: 56,
       alignItems: 'center',
-      paddingVertical: 8,
+      paddingVertical: space.sm,
       borderRadius: radius.md,
     },
     text: { fontFamily: font.semibold, fontSize: 13.5 },

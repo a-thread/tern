@@ -35,7 +35,7 @@ const useStyles = themedStyles(({ colors }) =>
       borderColor: colors.border,
       backgroundColor: colors.card,
       borderRadius: radius.lg - 1,
-      paddingVertical: 12,
+      paddingVertical: space.md,
       alignItems: 'center',
       marginTop: space.sm,
     },

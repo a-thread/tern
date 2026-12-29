@@ -197,10 +197,10 @@ const useStyles = themedStyles(({ colors }) =>
     search: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 8,
+      gap: space.sm,
       backgroundColor: colors.track,
       borderRadius: radius.md - 1,
-      paddingHorizontal: 12,
+      paddingHorizontal: space.md,
       paddingVertical: 10,
       marginTop: space.md,
     },
