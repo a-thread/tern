@@ -28,7 +28,7 @@ import { createLocalDataRepository } from '@/domain/settings/dataRepository.loca
 import { DataSection } from './DataSection';
 
 let mockFile = '';
-jest.mock('../../utils/backupFile', () => ({
+jest.mock('./utils/backupFile', () => ({
   pickExport: async () => mockFile,
 }));
 let mockSignedIn = true;

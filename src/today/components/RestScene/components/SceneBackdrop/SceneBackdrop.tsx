@@ -13,7 +13,7 @@ import Svg, {
 import { radius } from '@shared/theme';
 import { mix } from '@shared/utils/color';
 import { RestScenes, type ScenePose } from '@/today/models/restScene';
-import { Driftwood, DriftwoodDefs } from '../Driftwood/Driftwood';
+import { Driftwood, DriftwoodDefs } from './components/Driftwood/Driftwood';
 import { SceneCanvas } from '../../models/sceneCanvas';
 
 const { WIDTH, HEIGHT } = SceneCanvas;
