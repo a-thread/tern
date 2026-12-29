@@ -8,6 +8,7 @@ import { useToast } from '@shared/state/ToastContext';
 import { confirm } from '@shared/utils/confirm';
 import { useSync } from '@/domain/sync/SyncContext';
 import { t } from '@shared/i18n/i18n';
+import { space } from '@shared/theme';
 
 export function LogOutSection() {
   const s = useStyles();
@@ -84,7 +85,7 @@ const useStyles = themedStyles(({ typography }) =>
       alignItems: 'center',
       gap: 11,
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
     },
     title: typography.rowTitle,
     sub: { ...typography.caption, marginTop: 2, lineHeight: 16 },

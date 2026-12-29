@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { themedStyles } from '@shared/theme/useTheme';
 import { Toggle } from '@shared/components/ui';
+import { space } from '@shared/theme';
 
 export function HealthTypeRow({
   title,
@@ -48,7 +49,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
       gap: 11,
     },
     title: typography.rowTitle,
