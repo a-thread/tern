@@ -16,6 +16,7 @@ import { ScoreStepper } from './components/ScoreStepper/ScoreStepper';
 import { WeekAverage } from './components/WeekAverage/WeekAverage';
 import { useCheckInScores } from './hooks/useCheckInScores';
 import { CHECK_IN_METRICS } from './models/checkInMetrics';
+import { space } from '@shared/theme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'CheckIn'>;
 
@@ -97,7 +98,7 @@ const useStyles = themedStyles(({ typography }) =>
       ...typography.caption,
       textAlign: 'center',
       lineHeight: 17,
-      paddingHorizontal: 12,
+      paddingHorizontal: space.md,
     },
   }),
 );

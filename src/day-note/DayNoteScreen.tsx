@@ -86,7 +86,7 @@ export default function DayNoteScreen({ navigation }: Props) {
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    row: { paddingHorizontal: 13, paddingVertical: 12 },
+    row: { paddingHorizontal: 13, paddingVertical: space.md },
     danger: { ...typography.rowTitle, color: colors.danger },
   }),
 );

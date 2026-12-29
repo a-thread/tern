@@ -114,7 +114,7 @@ const useStyles = themedStyles(({ colors }) =>
       fontSize: 13.5,
       color: colors.ink2,
       textAlign: 'center',
-      marginTop: 4,
+      marginTop: space.xs,
       marginBottom: space.lg,
       lineHeight: 19,
     },

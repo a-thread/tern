@@ -58,7 +58,7 @@ export default function Tabs() {
               backgroundColor: colors.tabBar,
               borderTopColor: colors.border,
               height: TabBarLayout.CONTENT_HEIGHT + bottomPadding,
-              paddingTop: 8,
+              paddingTop: space.sm,
               paddingBottom: bottomPadding,
             },
             // Wide screens default to labels beside the icon, whose margins push a stacked label off centre.

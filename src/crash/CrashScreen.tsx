@@ -104,11 +104,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       paddingVertical: 14,
       alignItems: 'center',
     },
-    primaryText: {
-      fontFamily: font.semibold,
-      fontSize: 15,
-      color: colors.onAction,
-    },
+    primaryText: { ...typography.heading, color: colors.onAction },
     secondary: { alignItems: 'center', paddingTop: space.md },
     secondaryText: {
       fontFamily: font.medium,

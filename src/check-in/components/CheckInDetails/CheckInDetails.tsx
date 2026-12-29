@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { font } from '@shared/theme';
+import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, GroupLabel } from '@shared/components/ui';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
@@ -84,7 +84,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
     },
     rowTitle: typography.rowTitle,
     rowSub: { fontFamily: font.body, fontSize: 12, color: colors.ink2 },

@@ -64,7 +64,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: space.lg,
-      paddingVertical: 16,
+      paddingVertical: space.lg,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },

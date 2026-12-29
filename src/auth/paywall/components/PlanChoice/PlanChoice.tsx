@@ -92,7 +92,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     badge: {
       backgroundColor: colors.sunTint,
       borderRadius: radius.pill,
-      paddingHorizontal: 8,
+      paddingHorizontal: space.sm,
       paddingVertical: 2,
     },
     badgeText: {

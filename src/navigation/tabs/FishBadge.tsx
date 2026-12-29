@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text } from 'react-native';
 
-import { radius } from '@shared/theme';
+import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
@@ -74,7 +74,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       right: 2,
       minWidth: 20,
       height: 20,
-      paddingHorizontal: 4,
+      paddingHorizontal: space.xs,
       borderRadius: radius.pill,
       backgroundColor: colors.sunTint,
       borderWidth: 1.5,
