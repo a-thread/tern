@@ -292,7 +292,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       fontSize: 12,
       lineHeight: 17,
       color: colors.ink2,
-      marginTop: 4,
+      marginTop: space.xs,
     },
     suggest: {
       marginTop: space.md,
@@ -310,7 +310,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       backgroundColor: colors.coralFill,
       borderRadius: radius.md,
       paddingHorizontal: 14,
-      paddingVertical: 8,
+      paddingVertical: space.sm,
     },
     useText: { fontFamily: font.bold, fontSize: 13, color: colors.onAction },
     notNow: { fontFamily: font.medium, fontSize: 13, color: colors.ink2 },
@@ -328,13 +328,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
     sheetTitle: typography.heading,
     close: { fontFamily: font.body, fontSize: 24, color: colors.ink3 },
-    point: {
-      fontFamily: font.body,
-      fontSize: 12.5,
-      lineHeight: 18,
-      color: colors.ink2,
-      marginTop: space.sm,
-    },
+    point: { ...typography.meta, lineHeight: 18, marginTop: space.sm },
   }),
 );
 

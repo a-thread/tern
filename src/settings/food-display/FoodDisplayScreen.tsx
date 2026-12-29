@@ -151,7 +151,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       backgroundColor: colors.card,
       borderRadius: radius.lg,
       padding: space.md + 1,
-      marginTop: 8,
+      marginTop: space.sm,
     },
     previewRow: {
       flexDirection: 'row',

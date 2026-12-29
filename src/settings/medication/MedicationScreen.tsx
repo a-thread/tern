@@ -258,12 +258,12 @@ function MedicationCard({
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    nameRow: { paddingHorizontal: 13, paddingVertical: 4 },
+    nameRow: { paddingHorizontal: 13, paddingVertical: space.xs },
     nameInput: {
       fontFamily: font.medium,
       fontSize: 15,
       color: colors.ink,
-      paddingVertical: 8,
+      paddingVertical: space.sm,
     },
     freqRow: {
       flexDirection: 'row',
@@ -279,11 +279,15 @@ const useStyles = themedStyles(({ colors, typography }) =>
       borderRadius: 9,
       padding: 2,
     },
-    freqItem: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 7 },
+    freqItem: {
+      paddingHorizontal: space.md,
+      paddingVertical: 5,
+      borderRadius: 7,
+    },
     freqItemOn: { backgroundColor: colors.segment },
     freqText: typography.meta,
     freqTextOn: { fontFamily: font.semibold, color: colors.ink },
-    removeRow: { paddingHorizontal: 13, paddingVertical: 12 },
+    removeRow: { paddingHorizontal: 13, paddingVertical: space.md },
     removeText: {
       fontFamily: font.semibold,
       fontSize: 13.5,
@@ -304,7 +308,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       backgroundColor: colors.coralFill,
       borderRadius: radius.md,
       paddingHorizontal: 18,
-      paddingVertical: 12,
+      paddingVertical: space.md,
     },
     addText: { fontFamily: font.bold, fontSize: 14, color: colors.onAction },
   }),

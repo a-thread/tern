@@ -36,7 +36,7 @@ export function AccountSection() {
   );
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     signOut: { alignItems: 'center', gap: space.md, paddingVertical: space.lg },
     signOutText: {
@@ -45,8 +45,7 @@ const useStyles = themedStyles(({ colors }) =>
       color: colors.ink2,
     },
     version: {
-      fontFamily: font.body,
-      fontSize: 11.5,
+      ...typography.caption,
       color: colors.ink3,
       textAlign: 'center',
       marginTop: space.md,
