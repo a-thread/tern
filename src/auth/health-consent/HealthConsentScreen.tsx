@@ -3,7 +3,7 @@ import { StyleSheet, Text } from 'react-native';
 
 import { space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
-import { AuthBanner } from '../components/AuthBanner/AuthBanner';
+import { BannerVariant, AuthBanner } from '../components/AuthBanner/AuthBanner';
 import { AuthLayout } from '../components/AuthLayout/AuthLayout';
 import { type Bullet, BulletList } from '../components/BulletList/BulletList';
 import { LegalLinks } from '@shared/components/LegalLinks/LegalLinks';
@@ -58,7 +58,7 @@ export default function HealthConsentScreen({
       title={t('auth.healthConsent.healthDataConsent')}
       subtitle={t('auth.healthConsent.ternPlusKeepsYour')}
     >
-      <AuthBanner variant='error' message={error || null} />
+      <AuthBanner variant={BannerVariant.Error} message={error || null} />
       <BulletList items={WHAT_IT_MEANS} />
       <SubmitButton
         label={t('auth.healthConsent.agreeAndSync')}

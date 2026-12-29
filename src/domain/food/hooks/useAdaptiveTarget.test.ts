@@ -6,6 +6,7 @@ import { mockPlus } from '../../subscription/subscription.mock';
 import { useAdaptiveTarget } from './useAdaptiveTarget';
 import { TargetAccess, TargetNote, TargetPrompt } from '../models/targetPrompt';
 import { Aim } from '../../settings/models/aim';
+import { EnergyStatus } from '../models/energyBalance';
 
 jest.mock(
   '../../subscription/SubscriptionContext',
@@ -91,7 +92,9 @@ async function settle() {
 describe('useAdaptiveTarget', () => {
   it('estimates the burn and offers a target for the aim', async () => {
     const { result } = await settle();
-    await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
+    await waitFor(() =>
+      expect(result.current.estimate?.status).toBe(EnergyStatus.Ready),
+    );
     expect(result.current.suggestion).toBe(2000);
     expect(result.current.prompt).toBe(TargetPrompt.Suggestion);
   });
@@ -99,17 +102,19 @@ describe('useAdaptiveTarget', () => {
   it('leaves unwell days, and the two after, out of the estimate', async () => {
     const base = await settle();
     await waitFor(() =>
-      expect(base.result.current.estimate?.status).toBe('ready'),
+      expect(base.result.current.estimate?.status).toBe(EnergyStatus.Ready),
     );
     const full =
-      base.result.current.estimate?.status === 'ready'
+      base.result.current.estimate?.status === EnergyStatus.Ready
         ? base.result.current.estimate.loggedDays
         : 0;
     mockUnwell = new Set([addDays(TODAY, -10)]);
     const { result } = await settle();
-    await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
+    await waitFor(() =>
+      expect(result.current.estimate?.status).toBe(EnergyStatus.Ready),
+    );
     const used =
-      result.current.estimate?.status === 'ready'
+      result.current.estimate?.status === EnergyStatus.Ready
         ? result.current.estimate.loggedDays
         : 0;
     expect(used).toBe(full - 3);
@@ -119,7 +124,7 @@ describe('useAdaptiveTarget', () => {
     mockUnwell = new Set([addDays(TODAY, -2)]);
     const during = await settle();
     await waitFor(() =>
-      expect(during.result.current.estimate?.status).toBe('ready'),
+      expect(during.result.current.estimate?.status).toBe(EnergyStatus.Ready),
     );
     expect(during.result.current.note).toBe(TargetNote.None);
     expect(during.result.current.prompt).toBe(TargetPrompt.None);
@@ -150,7 +155,9 @@ describe('useAdaptiveTarget', () => {
   it('suggests nothing to someone who hides calorie counts', async () => {
     mockSettings.showCalories = false;
     const { result } = await settle();
-    await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
+    await waitFor(() =>
+      expect(result.current.estimate?.status).toBe(EnergyStatus.Ready),
+    );
     expect(result.current.prompt).toBe(TargetPrompt.None);
   });
 
@@ -164,13 +171,15 @@ describe('useAdaptiveTarget', () => {
     mockReadFails = false;
     await act(async () => result.current.retry());
     expect(result.current.failed).toBe(false);
-    expect(result.current.estimate?.status).toBe('ready');
+    expect(result.current.estimate?.status).toBe(EnergyStatus.Ready);
   });
 
   it('holds off after "Not now" until next week', async () => {
     mockSettings.lastSuggestionWeek = weekStartKey(TODAY);
     const { result } = await settle();
-    await waitFor(() => expect(result.current.estimate?.status).toBe('ready'));
+    await waitFor(() =>
+      expect(result.current.estimate?.status).toBe(EnergyStatus.Ready),
+    );
     expect(result.current.prompt).toBe(TargetPrompt.None);
     expect(result.current.suggestion).toBeNull();
   });
@@ -230,7 +239,7 @@ describe('useAdaptiveTarget without Tern Plus', () => {
       mockFood[day] = usual[day].map((f) => ({ ...f, calories: 400 }));
     }
     const { result } = await settle();
-    expect(result.current.estimate?.status).toBe('ready');
+    expect(result.current.estimate?.status).toBe(EnergyStatus.Ready);
     expect(result.current.prompt).toBe(TargetPrompt.None);
     Object.assign(mockFood, usual);
   });

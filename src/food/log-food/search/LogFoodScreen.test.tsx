@@ -23,7 +23,6 @@ jest.mock('../hooks/useSessionAdditions', () => ({
 }));
 // A free search that missed: nothing on the phone, one packaged match.
 jest.mock('./hooks/useFoodLookup', () => ({
-  FOOD_FILTERS: ['All', 'Meals', 'Recent'],
   useFoodLookup: () => ({
     trimmed: 'zzzz',
     searching: true,

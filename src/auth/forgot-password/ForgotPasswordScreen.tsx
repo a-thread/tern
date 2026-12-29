@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
 import { useAuth } from '../../domain/auth/AuthContext';
-import { AuthBanner } from '../components/AuthBanner/AuthBanner';
+import { BannerVariant, AuthBanner } from '../components/AuthBanner/AuthBanner';
 import { AuthLayout } from '../components/AuthLayout/AuthLayout';
-import { FormField } from '../components/FormField/FormField';
+import { FieldKind, FormField } from '../components/FormField/FormField';
 import { LinkButton } from '@shared/components/LinkButton/LinkButton';
 import { LinkColumn } from '../components/LinkColumn/LinkColumn';
 import { SubmitButton } from '../components/SubmitButton/SubmitButton';
@@ -41,15 +41,15 @@ export default function ForgotPasswordScreen({
       onBack={onBack}
       backLabel={t('auth.forgotPassword.signIn')}
     >
-      <AuthBanner variant='error' message={error || null} />
+      <AuthBanner variant={BannerVariant.Error} message={error || null} />
       <AuthBanner
-        variant='info'
+        variant={BannerVariant.Info}
         message={sent ? t('auth.forgotPassword.checkYourEmailFor') : null}
       />
 
       <FormField
         label={t('auth.forgotPassword.emailAddress')}
-        kind='email'
+        kind={FieldKind.Email}
         autoComplete='email'
         value={email}
         onChangeText={onEmailChange}

@@ -6,7 +6,11 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { FootNote, Group, Row } from '@shared/components/ui';
 import { ZoneStepper } from '@shared/components/ZoneStepper/ZoneStepper';
 import { useSettings } from '../../domain/settings/SettingsContext';
-import { resolveZone, zoneScale } from '../../domain/food/models/intakeZone';
+import {
+  ZoneEnd,
+  resolveZone,
+  zoneScale,
+} from '../../domain/food/models/intakeZone';
 import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
 import { t } from '@shared/i18n/i18n';
@@ -52,11 +56,11 @@ export default function TargetZoneScreen() {
       <Group>
         <Row
           title={t('welcome.targetZone.low')}
-          right={<ZoneStepper end='min' zone={zone} />}
+          right={<ZoneStepper end={ZoneEnd.Min} zone={zone} />}
         />
         <Row
           title={t('welcome.targetZone.high')}
-          right={<ZoneStepper end='max' zone={zone} />}
+          right={<ZoneStepper end={ZoneEnd.Max} zone={zone} />}
         />
       </Group>
       <FootNote>{t('welcome.targetZone.itStarts15Either')}</FootNote>

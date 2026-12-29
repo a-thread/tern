@@ -1,4 +1,5 @@
 import { Contact } from '@shared/models/contact';
+import { BarcodeStatus } from '../models/barcodeStatus';
 import { Lang, Language } from '@shared/i18n/i18n';
 import { accentsFor, restoreAccents } from './foodAccents';
 import { round1, toFiniteNumber } from '@shared/utils/number';
@@ -157,10 +158,10 @@ export async function searchProducts(
 }
 
 export type BarcodeLookup =
-  | { status: 'found'; result: SearchResult }
+  | { status: BarcodeStatus.Found; result: SearchResult }
   /** The product exists but has no calorie data, so it can't be logged as-is. */
-  | { status: 'no-nutrition'; name: string }
-  | { status: 'not-found' };
+  | { status: BarcodeStatus.NoNutrition; name: string }
+  | { status: BarcodeStatus.NotFound };
 
 /** Barcodes are 8–14 digits (EAN-8, UPC-A, EAN-13, ITF-14). */
 export const isValidBarcode = (code: string) => /^\d{8,14}$/.test(code.trim());
@@ -170,7 +171,7 @@ export async function getProductByBarcode(
   signal?: AbortSignal,
 ): Promise<BarcodeLookup> {
   const clean = code.trim();
-  if (!isValidBarcode(clean)) return { status: 'not-found' };
+  if (!isValidBarcode(clean)) return { status: BarcodeStatus.NotFound };
   let json: { status?: number; product?: OffProduct };
   try {
     json = (await getJson(
@@ -181,21 +182,24 @@ export async function getProductByBarcode(
   } catch (e) {
     // OFF answers some unknown barcodes with a 404 rather than status 0.
     if (e instanceof FoodApiError && e.status === 404)
-      return { status: 'not-found' };
+      return { status: BarcodeStatus.NotFound };
     throw e;
   }
   let logLines: string[] = [];
   if (isFoodApiLogOn())
     logLines = json.product ? [productLogLine(json.product)] : ['not found'];
   logFoodApi(`Open Food Facts barcode ${clean}`, logLines);
-  if (json.status === 0 || !json.product) return { status: 'not-found' };
+  if (json.status === 0 || !json.product)
+    return { status: BarcodeStatus.NotFound };
   const result = productToResult({
     ...json.product,
     code: json.product.code ?? clean,
   });
-  if (result) return { status: 'found', result };
+  if (result) return { status: BarcodeStatus.Found, result };
   const name = (json.product.product_name ?? '').trim();
-  return name ? { status: 'no-nutrition', name } : { status: 'not-found' };
+  return name
+    ? { status: BarcodeStatus.NoNutrition, name }
+    : { status: BarcodeStatus.NotFound };
 }
 
 /** Search omits serving sizes, so they're fetched on open. */
@@ -204,6 +208,6 @@ export async function getProductPortions(
   signal?: AbortSignal,
 ): Promise<Pick<SearchResult, 'portions' | 'liquid'>> {
   const found = await getProductByBarcode(code, signal);
-  if (found.status !== 'found') return {};
+  if (found.status !== BarcodeStatus.Found) return {};
   return { portions: found.result.portions, liquid: found.result.liquid };
 }

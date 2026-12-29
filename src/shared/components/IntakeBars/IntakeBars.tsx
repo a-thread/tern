@@ -15,6 +15,7 @@ import { GroupLabel, InfoDot, ProgressBar } from '../ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import {
+  ZoneKind,
   macroFill,
   minimumFill,
   resolveZone,
@@ -347,8 +348,8 @@ const useStyles = themedStyles(({ colors, typography }) =>
   }),
 );
 
-function zoneText(kind: 'in' | 'below' | 'above') {
-  if (kind === 'in') return t('shared.intakeBars.withinYourZone');
-  if (kind === 'below') return t('shared.intakeBars.belowYourZoneSo');
+function zoneText(kind: ZoneKind) {
+  if (kind === ZoneKind.In) return t('shared.intakeBars.withinYourZone');
+  if (kind === ZoneKind.Below) return t('shared.intakeBars.belowYourZoneSo');
   return t('shared.intakeBars.aboveYourZone');
 }

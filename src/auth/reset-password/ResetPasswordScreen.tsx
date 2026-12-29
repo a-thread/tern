@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
 import { useAuth } from '../../domain/auth/AuthContext';
-import { AuthBanner } from '../components/AuthBanner/AuthBanner';
+import { BannerVariant, AuthBanner } from '../components/AuthBanner/AuthBanner';
 import { AuthLayout } from '../components/AuthLayout/AuthLayout';
-import { FormField } from '../components/FormField/FormField';
+import { FieldKind, FormField } from '../components/FormField/FormField';
 import { SubmitButton } from '../components/SubmitButton/SubmitButton';
 import { useSubmit } from '../hooks/useSubmit';
 import {
@@ -34,11 +34,11 @@ export default function ResetPasswordScreen() {
       title={t('auth.resetPassword.setNewPassword')}
       subtitle={t('auth.resetPassword.chooseANewPassword')}
     >
-      <AuthBanner variant='error' message={error || null} />
+      <AuthBanner variant={BannerVariant.Error} message={error || null} />
 
       <FormField
         label={t('auth.resetPassword.newPassword')}
-        kind='password'
+        kind={FieldKind.Password}
         autoComplete='new-password'
         value={password}
         onChangeText={setPassword}
@@ -49,7 +49,7 @@ export default function ResetPasswordScreen() {
       />
       <FormField
         label={t('auth.resetPassword.confirmPassword')}
-        kind='password'
+        kind={FieldKind.Password}
         autoComplete='new-password'
         value={confirm}
         onChangeText={setConfirm}

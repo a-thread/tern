@@ -1,9 +1,10 @@
 import { Aim } from '../../settings/models/aim';
 import type { BurnEstimate } from './energyBalance';
 import { adviseTarget, PaceTrend } from './targetAdvice';
+import { EnergyStatus } from './energyBalance';
 
 const ready = {
-  status: 'ready',
+  status: EnergyStatus.Ready,
   kcal: 2200,
   weightLb: 180,
   meanIntake: 2200,

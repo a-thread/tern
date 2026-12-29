@@ -2,7 +2,7 @@ import React from 'react';
 
 import { FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
-import { resolveZone } from '@/domain/food/models/intakeZone';
+import { ZoneEnd, resolveZone } from '@/domain/food/models/intakeZone';
 import { ZoneStepper } from '@shared/components/ZoneStepper/ZoneStepper';
 import { CalorieTargetPicker } from '@shared/components/CalorieTargetPicker/CalorieTargetPicker';
 import { AdaptiveTargetCard } from './components/AdaptiveTargetCard/AdaptiveTargetCard';
@@ -28,11 +28,11 @@ export function CaloriesTab() {
           <Group>
             <Row
               title={t('settings.caloriesTab.low')}
-              right={<ZoneStepper end='min' zone={zone} />}
+              right={<ZoneStepper end={ZoneEnd.Min} zone={zone} />}
             />
             <Row
               title={t('settings.caloriesTab.high')}
-              right={<ZoneStepper end='max' zone={zone} />}
+              right={<ZoneStepper end={ZoneEnd.Max} zone={zone} />}
             />
           </Group>
           <FootNote>{t('settings.caloriesTab.theRangeShownOn')}</FootNote>

@@ -10,7 +10,7 @@ import { AccountLimits } from '@/domain/auth/validation';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { logHome } from '../../models/logHome';
 import { usePlusLapsed } from '../../hooks/usePlusLapsed';
-import { LogHomeMark } from '../LogHomeMark/LogHomeMark';
+import { MarkVariant, LogHomeMark } from '../LogHomeMark/LogHomeMark';
 import { useSettingsNavigation } from '@/navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 import { initialOf } from '@shared/utils/initialOf';
@@ -102,7 +102,7 @@ function SignedInCard() {
             // doesn't size to its text, so a mark after it would drift with the field.
             <LogHomeMark
               home={logHome({ signedIn: true, lapsed })}
-              variant='corner'
+              variant={MarkVariant.Corner}
             />
           ) : null}
         </View>

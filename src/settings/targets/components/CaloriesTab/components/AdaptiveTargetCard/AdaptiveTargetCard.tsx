@@ -18,7 +18,10 @@ import { LinkButton } from '@shared/components/LinkButton/LinkButton';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useAdaptiveTarget } from '@/domain/food/hooks/useAdaptiveTarget';
-import { AdaptiveTarget } from '@/domain/food/models/energyBalance';
+import {
+  EnergyStatus,
+  AdaptiveTarget,
+} from '@/domain/food/models/energyBalance';
 import { TargetAccess, TargetNote } from '@/domain/food/models/targetPrompt';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { Aim, AIM_LABEL } from '@/domain/settings/models/aim';
@@ -128,7 +131,7 @@ export function AdaptiveTargetCard() {
                   />
                 </>
               )}
-              {e !== null && e.status === 'learning' && (
+              {e !== null && e.status === EnergyStatus.Learning && (
                 <>
                   <Text style={s.title}>
                     {t('settings.adaptiveTargetCard.learningYourEnergyUse')}
@@ -157,7 +160,7 @@ export function AdaptiveTargetCard() {
                   </Text>
                 </>
               )}
-              {e !== null && e.status !== 'learning' && (
+              {e !== null && e.status !== EnergyStatus.Learning && (
                 <>
                   <Text style={s.title}>
                     {t('settings.adaptiveTargetCard.youUseAboutA', {
