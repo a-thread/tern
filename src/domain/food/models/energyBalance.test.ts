@@ -91,7 +91,7 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 0),
       today: TODAY,
     });
-    expect(r.status).toBe('ready');
+    expect(r.status).toBe(EnergyStatus.Ready);
     if (r.status === EnergyStatus.Ready) expect(r.kcal).toBe(2100);
   });
 
@@ -101,7 +101,7 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 1.2 / 21),
       today: TODAY,
     });
-    expect(r.status).toBe('ready');
+    expect(r.status).toBe(EnergyStatus.Ready);
     if (r.status === EnergyStatus.Ready) {
       expect(Math.abs(r.kcal - 2250)).toBeLessThan(20);
       expect(r.trendChangeLb).toBeCloseTo(-1.2, 1);
@@ -117,7 +117,7 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 0.1, 1, 14),
       today: TODAY,
     });
-    expect(r.status).toBe('ready');
+    expect(r.status).toBe(EnergyStatus.Ready);
     if (r.status === EnergyStatus.Ready)
       expect(Math.abs(r.kcal - 2400)).toBeLessThan(150);
   });
@@ -129,7 +129,7 @@ describe('estimateBurn', () => {
       today: TODAY,
     });
     expect(r).toMatchObject({
-      status: 'learning',
+      status: EnergyStatus.Learning,
       loggedDays: 11,
       neededDays: AdaptiveTarget.MIN_LOGGED_DAYS,
     });
@@ -141,7 +141,7 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 0, 1, 5),
       today: TODAY,
     });
-    expect(r.status).toBe('learning');
+    expect(r.status).toBe(EnergyStatus.Learning);
   });
 
   it('leaves unlogged days out instead of counting them as nothing eaten', () => {
@@ -150,7 +150,7 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 0),
       today: TODAY,
     });
-    expect(r.status).toBe('ready');
+    expect(r.status).toBe(EnergyStatus.Ready);
     if (r.status === EnergyStatus.Ready) expect(r.kcal).toBe(2100);
   });
 });
@@ -247,7 +247,7 @@ describe('unwell days in the estimate', () => {
       Array.from({ length: 11 }, (_, i) => addDays(TODAY, -(1 + i * 3))),
     );
     expect(estimateBurn({ ...input, excludedDays: mostly }).status).toBe(
-      'learning',
+      EnergyStatus.Learning,
     );
   });
 

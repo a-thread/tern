@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { TargetAccess, TargetPrompt } from '@/domain/food/models/targetPrompt';
 import { AdaptiveTargetCard } from './AdaptiveTargetCard';
+import { EnergyStatus } from '@/domain/food/models/energyBalance';
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
@@ -91,7 +92,7 @@ describe('AdaptiveTargetCard when on', () => {
   it('shows no estimate to someone who hides calorie counts', () => {
     mockShowCalories = false;
     mockAdaptive.estimate = {
-      status: 'ready',
+      status: EnergyStatus.Ready,
       kcal: 2142,
       trendChangeLb: 0,
       meanIntake: 2142,

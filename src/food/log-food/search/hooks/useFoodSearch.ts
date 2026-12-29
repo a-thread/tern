@@ -13,7 +13,6 @@ export class FoodSearch {
 }
 const CACHE_MAX = 60;
 
-/** `results` keeps the last answer while a newer search runs, so the list never empties. */
 export enum SearchPhase {
   Idle = 'idle',
   Loading = 'loading',
@@ -21,6 +20,7 @@ export enum SearchPhase {
   Error = 'error',
 }
 
+/** `results` keeps the last answer while a newer search runs, so the list never empties. */
 export type SearchState =
   | { status: SearchPhase.Idle }
   | {

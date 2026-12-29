@@ -8,6 +8,7 @@ import {
   nudgeZone,
   resolveZone,
   zoneScale,
+  ZoneKind,
 } from './intakeZone';
 
 describe('intakeZone', () => {
@@ -51,9 +52,15 @@ describe('zoneStatus and minimumFill', () => {
   const zone = { min: 1700, max: 2300 };
 
   it('reports below, in and above the zone with the distance', () => {
-    expect(zoneStatus(1013, zone)).toEqual({ kind: 'below', amount: 687 });
-    expect(zoneStatus(2000, zone)).toEqual({ kind: 'in' });
-    expect(zoneStatus(2450, zone)).toEqual({ kind: 'above', amount: 150 });
+    expect(zoneStatus(1013, zone)).toEqual({
+      kind: ZoneKind.Below,
+      amount: 687,
+    });
+    expect(zoneStatus(2000, zone)).toEqual({ kind: ZoneKind.In });
+    expect(zoneStatus(2450, zone)).toEqual({
+      kind: ZoneKind.Above,
+      amount: 150,
+    });
   });
 
   it('puts a minimum target at the mark and keeps filling past it', () => {

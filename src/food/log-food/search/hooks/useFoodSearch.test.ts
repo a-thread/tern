@@ -2,7 +2,12 @@ import { renderHook, act, waitFor } from '@testing-library/react-native';
 
 import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
 import { searchProducts } from '../../sources/openFoodFacts';
-import { clearSearchCache, useFoodSearch, FoodSearch } from './useFoodSearch';
+import {
+  clearSearchCache,
+  useFoodSearch,
+  FoodSearch,
+  SearchPhase,
+} from './useFoodSearch';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 
 jest.mock('../../sources/openFoodFacts', () => {
@@ -41,9 +46,9 @@ describe('useFoodSearch', () => {
       ({ q }: { q: string }) => useFoodSearch(q),
       { initialProps: { q: '' } },
     );
-    expect(result.current.state.status).toBe('idle');
+    expect(result.current.state.status).toBe(SearchPhase.Idle);
     rerender({ q: 'o' });
-    expect(result.current.state.status).toBe('idle');
+    expect(result.current.state.status).toBe(SearchPhase.Idle);
     expect(search).not.toHaveBeenCalled();
   });
 
@@ -54,7 +59,7 @@ describe('useFoodSearch', () => {
       { initialProps: { q: 'ro' } },
     );
     // Nothing is "loading" until the pause is over and a request really runs.
-    expect(result.current.state.status).toBe('idle');
+    expect(result.current.state.status).toBe(SearchPhase.Idle);
 
     await type(FoodSearch.DEBOUNCE_MS - 100);
     rerender({ q: 'rol' });
@@ -62,7 +67,9 @@ describe('useFoodSearch', () => {
     expect(search).not.toHaveBeenCalled(); // still typing
 
     await type(200);
-    await waitFor(() => expect(result.current.state.status).toBe('done'));
+    await waitFor(() =>
+      expect(result.current.state.status).toBe(SearchPhase.Done),
+    );
     expect(search).toHaveBeenCalledTimes(1);
     expect(search.mock.calls[0][0]).toBe('rol');
   });
@@ -71,7 +78,7 @@ describe('useFoodSearch', () => {
     const { result } = renderHook(() => useFoodSearch('oats', false));
     await type();
     expect(search).not.toHaveBeenCalled();
-    expect(result.current.state.status).toBe('idle');
+    expect(result.current.state.status).toBe(SearchPhase.Idle);
   });
 
   it('reports an error, and retries', async () => {
@@ -82,8 +89,8 @@ describe('useFoodSearch', () => {
     await type();
     await waitFor(() =>
       expect(result.current.state).toEqual({
-        status: 'error',
-        kind: 'network',
+        status: SearchPhase.Error,
+        kind: FoodApiErrorKind.Network,
         results: [],
         query: null,
       }),
@@ -92,7 +99,9 @@ describe('useFoodSearch', () => {
     search.mockResolvedValueOnce([food('Oats')]);
     act(() => result.current.retry());
     await type();
-    await waitFor(() => expect(result.current.state.status).toBe('done'));
+    await waitFor(() =>
+      expect(result.current.state.status).toBe(SearchPhase.Done),
+    );
   });
 
   it('keeps the last results on screen while the next search runs', async () => {
@@ -103,25 +112,27 @@ describe('useFoodSearch', () => {
       { initialProps: { q: 'oats' } },
     );
     await type();
-    await waitFor(() => expect(result.current.state.status).toBe('done'));
+    await waitFor(() =>
+      expect(result.current.state.status).toBe(SearchPhase.Done),
+    );
 
     search.mockImplementationOnce(() => new Promise((r) => (resolve = r)));
     rerender({ q: 'oat milk' });
     // While typing, and while the request runs, the old results stay.
     expect(result.current.state).toMatchObject({
-      status: 'done',
+      status: SearchPhase.Done,
       query: 'oats',
     });
     await type();
     expect(result.current.state).toMatchObject({
-      status: 'loading',
+      status: SearchPhase.Loading,
       query: 'oats',
       results: [food('Oats')],
     });
 
     await act(async () => resolve([food('Oat milk')]));
     expect(result.current.state).toMatchObject({
-      status: 'done',
+      status: SearchPhase.Done,
       query: 'oat milk',
       results: [food('Oat milk')],
     });
@@ -131,11 +142,13 @@ describe('useFoodSearch', () => {
     search.mockResolvedValue([food('Oats')]);
     const first = renderHook(() => useFoodSearch('oats'));
     await type();
-    await waitFor(() => expect(first.result.current.state.status).toBe('done'));
+    await waitFor(() =>
+      expect(first.result.current.state.status).toBe(SearchPhase.Done),
+    );
     first.unmount();
 
     const second = renderHook(() => useFoodSearch('Oats'));
-    expect(second.result.current.state.status).toBe('done');
+    expect(second.result.current.state.status).toBe(SearchPhase.Done);
     expect(search).toHaveBeenCalledTimes(1);
   });
 });
