@@ -1,7 +1,12 @@
 import React from 'react';
-import { Alert } from 'react-native';
+import { Alert, Text } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import {
+  createNavigationContainerRef,
+  NavigationContainer,
+} from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { ToastProvider } from '@shared/state/ToastContext';
 import { createMemoryBackend } from '@/BackendContext';
@@ -13,16 +18,20 @@ import { sampleTernary } from '@/domain/ternary/ternary.mock';
 import type { Ternary } from '@/domain/ternary/models/ternary';
 import TernarySettingsScreen from './TernarySettingsScreen';
 
-const mockNavigate = jest.fn();
-jest.mock('@react-navigation/native', () => ({
-  ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ navigate: mockNavigate, goBack: jest.fn() }),
-}));
-
 const metrics = {
   frame: { x: 0, y: 0, width: 360, height: 800 },
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
+
+const Root = createNativeStackNavigator();
+const Flow = createNativeStackNavigator();
+const navigation = createNavigationContainerRef();
+const Tabs = () => <Text>The tabs</Text>;
+const TernaryFlow = () => (
+  <Flow.Navigator>
+    <Flow.Screen name='TernarySettings' component={TernarySettingsScreen} />
+  </Flow.Navigator>
+);
 
 function open(ternary: Ternary) {
   const backend = createMemoryBackend();
@@ -32,7 +41,17 @@ function open(ternary: Ternary) {
         <SettingsProvider repo={backend.settings}>
           <WaypointsProvider repo={backend.waypoints}>
             <TernaryProvider repo={createMemoryTernaryRepository(ternary)}>
-              <TernarySettingsScreen />
+              <NavigationContainer
+                ref={navigation}
+                initialState={{
+                  routes: [{ name: 'Tabs' }, { name: 'Ternary' }],
+                }}
+              >
+                <Root.Navigator>
+                  <Root.Screen name='Tabs' component={Tabs} />
+                  <Root.Screen name='Ternary' component={TernaryFlow} />
+                </Root.Navigator>
+              </NavigationContainer>
             </TernaryProvider>
           </WaypointsProvider>
         </SettingsProvider>
@@ -43,10 +62,7 @@ function open(ternary: Ternary) {
 
 describe('leaving a ternary', () => {
   const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
-  beforeEach(() => {
-    alert.mockClear();
-    mockNavigate.mockClear();
-  });
+  beforeEach(() => alert.mockClear());
 
   it('says what leaves with you, the fish brought to you included', async () => {
     open(sampleTernary('2026-11-21'));
@@ -75,7 +91,12 @@ describe('leaving a ternary', () => {
     await act(async () => {
       await buttons.find((b) => b.text === 'Leave')!.onPress!();
     });
-    expect(mockNavigate).toHaveBeenCalledWith('Tabs', { screen: 'Journey' });
+    expect(navigation.getRootState()?.routes).toMatchObject([
+      { name: 'Tabs', params: { screen: 'Journey' } },
+    ]);
+    expect(
+      screen.queryByText('Ternary settings', { includeHiddenElements: true }),
+    ).toBeNull();
   });
 
   it('never says it deletes one where someone you blocked is still in it', async () => {
