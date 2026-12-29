@@ -161,7 +161,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.dove },
     dotDone: { backgroundColor: colors.coralTint },
     dotOn: { width: 22, backgroundColor: colors.coralFill },
-    skip: { fontFamily: font.medium, fontSize: 14, color: colors.ink2 },
+    skip: { ...typography.rowTitle, color: colors.ink2 },
     content: { paddingTop: space.xl, paddingBottom: space.lg },
     contentCentered: {
       flexGrow: 1,
@@ -185,11 +185,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       paddingVertical: 14,
       alignItems: 'center',
     },
-    primaryText: {
-      fontFamily: font.semibold,
-      fontSize: 15,
-      color: colors.onAction,
-    },
+    primaryText: { ...typography.heading, color: colors.onAction },
     secondary: { alignItems: 'center', paddingTop: space.md },
     secondaryText: {
       fontFamily: font.medium,

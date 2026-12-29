@@ -189,10 +189,10 @@ const useStyles = themedStyles(({ colors, typography }) =>
       ...typography.caption,
       textAlign: 'center',
       lineHeight: 17,
-      paddingHorizontal: 12,
+      paddingHorizontal: space.md,
       marginTop: space.lg,
     },
-    row: { paddingHorizontal: 13, paddingVertical: 12 },
+    row: { paddingHorizontal: 13, paddingVertical: space.md },
     danger: { ...typography.rowTitle, color: colors.danger },
   }),
 );

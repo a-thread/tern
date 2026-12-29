@@ -131,7 +131,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       backgroundColor: colors.nightSkyTop,
     },
     length: { fontFamily: font.display, fontSize: 30, color: colors.onDark },
-    times: { ...typography.meta, color: colors.onDark, marginTop: 4 },
+    times: { ...typography.meta, color: colors.onDark, marginTop: space.xs },
     word: {
       fontFamily: font.displayMedium,
       fontSize: 18,

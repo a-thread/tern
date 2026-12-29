@@ -89,7 +89,7 @@ const useStyles = themedStyles(({ colors }) =>
       fontFamily: font.body,
       fontSize: 12,
       color: colors.danger,
-      marginTop: 4,
+      marginTop: space.xs,
     },
   }),
 );

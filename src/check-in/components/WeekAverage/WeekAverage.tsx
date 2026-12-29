@@ -57,7 +57,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'baseline',
-      marginBottom: 8,
+      marginBottom: space.sm,
     },
     val: { fontFamily: font.displayMedium, fontSize: 19, color: colors.ink },
     sub: typography.caption,

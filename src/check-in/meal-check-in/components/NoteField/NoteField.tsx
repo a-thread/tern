@@ -48,7 +48,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       backgroundColor: colors.card,
       borderRadius: radius.lg,
       paddingHorizontal: 13,
-      paddingVertical: 4,
+      paddingVertical: space.xs,
     },
     input: {
       fontFamily: font.body,
