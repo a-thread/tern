@@ -2,7 +2,7 @@ import { DayRecord } from '../../domain/activity/models/dayRecord';
 import { t } from '@shared/i18n/i18n';
 import { DayState } from '@shared/models/dayState';
 import { monthName, weekdayLetter } from '@shared/utils/date';
-import { TrendRanges, TrendRange } from './trendRange';
+import { TrendRanges, TrendRange } from '@shared/models/trendRange';
 import type { BarDays } from './barDate';
 import { formatNumber } from '@shared/i18n/formatNumber';
 

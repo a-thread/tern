@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -9,7 +9,8 @@ import { TabHeader } from '@shared/components/TabHeader/TabHeader';
 import { FootNote, SegmentedControl } from '@shared/components/ui';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { monthName } from '@shared/utils/date';
-import { TrendRanges, TrendRange } from './models/trendRange';
+import { TrendRanges } from '@shared/models/trendRange';
+import { useTrendRange } from '@shared/state/TrendRangeContext';
 import { StepsTrendCard } from './components/StepsTrendCard/StepsTrendCard';
 import { WeightTrendCard } from './components/WeightTrendCard/WeightTrendCard';
 import { CaloriesTrendCard } from './components/CaloriesTrendCard/CaloriesTrendCard';
@@ -29,7 +30,7 @@ import { useTrendsRefresh } from './hooks/useTrendsRefresh';
 export default function TrendsScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const [range, setRange] = useState<TrendRange>(TrendRange.Month);
+  const [range, setRange] = useTrendRange();
   const { settings } = useSettings();
   // Calorie figures follow "show calorie counts" here as on every food screen.
   const { showCalories, showMacros } = useFoodDisplay();

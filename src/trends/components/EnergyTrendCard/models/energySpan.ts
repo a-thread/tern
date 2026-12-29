@@ -1,4 +1,4 @@
-import { TrendRange, TrendRanges } from '@/trends/models/trendRange';
+import { TrendRange, TrendRanges } from '@shared/models/trendRange';
 
 /** How the range is drawn: a point a day, or a week apart for half a year. */
 export const energySpan = (range: TrendRange) =>

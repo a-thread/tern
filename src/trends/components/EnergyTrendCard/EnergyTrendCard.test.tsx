@@ -3,7 +3,7 @@ import { act, render, screen } from '@testing-library/react-native';
 
 import { addDays, dayKey } from '@shared/utils/date';
 import { Meal } from '@/domain/food/models/foodEntry';
-import { TrendRange } from '../../models/trendRange';
+import { TrendRange } from '@shared/models/trendRange';
 import { EnergyTrendCard } from './EnergyTrendCard';
 
 jest.mock('@react-navigation/native', () => ({

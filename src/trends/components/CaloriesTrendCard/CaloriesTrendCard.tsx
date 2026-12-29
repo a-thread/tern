@@ -6,7 +6,7 @@ import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays } from '@shared/utils/date';
-import { TrendRange } from '../../models/trendRange';
+import { TrendRange } from '@shared/models/trendRange';
 import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { MacroBox } from './components/MacroBox/MacroBox';
 import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';

@@ -6,7 +6,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { font, radius, space } from '@shared/theme';
 import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { TrendRanges, TrendRange } from '../models/trendRange';
+import { TrendRanges, TrendRange } from '@shared/models/trendRange';
 import {
   Card,
   GroupLabel,

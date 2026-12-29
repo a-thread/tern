@@ -13,7 +13,7 @@ import {
   unwellExclusion,
   type EnergyPoint,
 } from '@/domain/food/models/energyBalance';
-import type { TrendRange } from '../../models/trendRange';
+import type { TrendRange } from '@shared/models/trendRange';
 import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
 import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
