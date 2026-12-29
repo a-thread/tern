@@ -5,7 +5,7 @@ import {
   setLocalMeta,
 } from '@shared/backend/localMeta';
 import { stopSyncing, type SyncEngine } from '@shared/backend/sync/syncEngine';
-import type { DataRepository } from './domain/settings/dataRepository';
+import type { DataRepository } from './domain/settings/data.repository';
 import {
   copyBase,
   mergePlan,

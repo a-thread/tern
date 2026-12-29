@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useRef } from 'react';
 import type { HostInstance } from 'react-native';
 
-import type { TabParamList } from './types';
+import type { TabParamList } from './tabParams';
 
 export type TabName = keyof TabParamList;
 export type TabAnchors = Record<TabName, React.RefObject<HostInstance | null>>;

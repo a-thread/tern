@@ -1,7 +1,7 @@
 import type { LocalDb } from '@shared/backend/localDb';
 import { LocalSchema } from '@shared/backend/localSchema';
 import { LocalMetaKey, setLocalMeta } from '@shared/backend/localMeta';
-import type { DataRepository } from './dataRepository';
+import type { DataRepository } from './data.repository';
 import type { TernExport } from './models/ternExport';
 import {
   DataTables,

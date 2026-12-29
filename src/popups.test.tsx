@@ -3,45 +3,45 @@ import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { createMemoryBackend } from '../BackendContext';
+import { createMemoryBackend } from './BackendContext';
 import { ToastProvider } from '@shared/state/ToastContext';
 import {
   SettingsProvider,
   useSettings,
-} from '../domain/settings/SettingsContext';
-import { TrailColor } from '../domain/settings/models/trailColor';
+} from './domain/settings/SettingsContext';
+import { TrailColor } from './domain/settings/models/trailColor';
 import {
   Subscriptions,
   type SubscriptionStatus,
-} from '../domain/subscription/models/subscription';
-import { createMemorySubscriptionRepository } from '../domain/subscription/subscription.repository';
-import { SubscriptionProvider } from '../domain/subscription/SubscriptionContext';
-import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
-import { UnwellDaysProvider } from '../domain/unwell-days/UnwellDaysContext';
-import { createMemoryUnwellDaysRepository } from '../domain/unwell-days/unwellDays.repository';
-import WaypointsScreen from './waypoints/WaypointsScreen';
-import MilestoneScreen from './milestone/MilestoneScreen';
-import DestinationScreen from './destination/DestinationScreen';
-import StreakScreen from '../today/streak/StreakScreen';
-import WaypointsInfoScreen from './waypoints-info/WaypointsInfoScreen';
-import RouteInfoScreen from './route-info/RouteInfoScreen';
-import TrailScreen from './trail/TrailScreen';
-import { TernaryProvider } from '../domain/ternary/TernaryContext';
+} from './domain/subscription/models/subscription';
+import { createMemorySubscriptionRepository } from './domain/subscription/subscription.repository';
+import { SubscriptionProvider } from './domain/subscription/SubscriptionContext';
+import { WaypointsProvider } from './domain/waypoints/WaypointsContext';
+import { UnwellDaysProvider } from './domain/unwell-days/UnwellDaysContext';
+import { createMemoryUnwellDaysRepository } from './domain/unwell-days/unwellDays.repository';
+import WaypointsScreen from './journey/waypoints/WaypointsScreen';
+import MilestoneScreen from './journey/milestone/MilestoneScreen';
+import DestinationScreen from './journey/destination/DestinationScreen';
+import StreakScreen from './today/streak/StreakScreen';
+import WaypointsInfoScreen from './journey/waypoints-info/WaypointsInfoScreen';
+import RouteInfoScreen from './journey/route-info/RouteInfoScreen';
+import TrailScreen from './journey/trail/TrailScreen';
+import { TernaryProvider } from './domain/ternary/TernaryContext';
 import {
   createMemoryTernaryRepository,
   type TernaryRepository,
-} from '../domain/ternary/ternary.repository';
-import { sampleTernary } from '../domain/ternary/ternary.mock';
+} from './domain/ternary/ternary.repository';
+import { sampleTernary } from './domain/ternary/ternary.mock';
 
 // The waypoints card asks whether a goal day can be reached today and what was skipped; the
 // streak card, the streak and freezes held.
-jest.mock('../domain/activity/ActivityContext', () => ({
+jest.mock('./domain/activity/ActivityContext', () => ({
   useActivity: () => ({ goalReachable: true, streak: 12, freezes: 1 }),
 }));
-jest.mock('../domain/movement/MovementContext', () => ({
+jest.mock('./domain/movement/MovementContext', () => ({
   useMovement: () => ({ enabled: false }),
 }));
-jest.mock('../domain/food/FoodContext', () => ({
+jest.mock('./domain/food/FoodContext', () => ({
   useFood: () => ({ skippedMeals: [] }),
 }));
 jest.mock('@shared/state/ViewedDayContext', () => ({

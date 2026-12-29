@@ -3,12 +3,12 @@ import { StyleSheet, Text } from 'react-native';
 
 import { space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
-import { BannerVariant, AuthBanner } from '../components/AuthBanner/AuthBanner';
-import { AuthLayout } from '../components/AuthLayout/AuthLayout';
-import { type Bullet, BulletList } from '../components/BulletList/BulletList';
+import { BannerVariant, AuthBanner } from '@/auth/components/AuthBanner/AuthBanner';
+import { AuthLayout } from '@/auth/components/AuthLayout/AuthLayout';
+import { type Bullet, BulletList } from '@/auth/components/BulletList/BulletList';
 import { LegalLinks } from '@shared/components/LegalLinks/LegalLinks';
-import { SubmitButton } from '../components/SubmitButton/SubmitButton';
-import { useSubmit } from '../hooks/useSubmit';
+import { SubmitButton } from '@/auth/components/SubmitButton/SubmitButton';
+import { useSubmit } from '@/auth/hooks/useSubmit';
 import { SecondaryButton } from './components/SecondaryButton/SecondaryButton';
 import { t } from '@shared/i18n/i18n';
 

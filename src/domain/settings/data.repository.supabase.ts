@@ -1,6 +1,6 @@
 import type { TernClient } from '@shared/backend/supabase';
 import { ok, rows } from '@shared/backend/query';
-import type { DataRepository } from './dataRepository';
+import type { DataRepository } from './data.repository';
 import type { TernExport } from './models/ternExport';
 import {
   DataTables,

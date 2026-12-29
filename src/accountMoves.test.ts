@@ -5,7 +5,7 @@ import {
   LocalMetaKey,
   setLocalMeta,
 } from '@shared/backend/localMeta';
-import { createLocalDataRepository } from './domain/settings/dataRepository.local';
+import { createLocalDataRepository } from './domain/settings/data.repository.local';
 import { createLocalWeightRepository } from './domain/weight/weight.repository.local';
 import { createLocalRestDaysRepository } from './domain/activity/restDays.repository.local';
 import { createLocalSettingsRepository } from './domain/settings/settings.repository.local';

@@ -1,5 +1,5 @@
 import type { TernClient } from '@shared/backend/supabase';
-import { createSupabaseDataRepository } from './dataRepository.supabase';
+import { createSupabaseDataRepository } from './data.repository.supabase';
 
 const dbWithRpc = (rpc: jest.Mock) => ({ rpc }) as unknown as TernClient;
 

@@ -7,7 +7,7 @@ import { createLocalSavedMealsRepository } from '../saved-meals/savedMeals.repos
 import { createLocalWeightRepository } from '../weight/weight.repository.local';
 import { createLocalBarcodeFoodsRepository } from '../barcode-foods/barcodeFoods.repository.local';
 import type { AppSettings } from './models/appSettings';
-import { createLocalDataRepository } from './dataRepository.local';
+import { createLocalDataRepository } from './data.repository.local';
 import { createLocalSettingsRepository } from './settings.repository.local';
 
 async function filled(): Promise<LocalDb> {

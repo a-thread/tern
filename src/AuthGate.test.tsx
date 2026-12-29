@@ -106,7 +106,7 @@ const { createMemorySubscriptionRepository } = jest.requireActual(
   './domain/subscription/subscription.repository',
 );
 const { createLocalDataRepository } = jest.requireActual(
-  './domain/settings/dataRepository.local',
+  './domain/settings/data.repository.local',
 );
 const { createLocalRestDaysRepository } = jest.requireActual(
   './domain/activity/restDays.repository.local',

@@ -8,7 +8,7 @@ import FoodScreen from '../../food/FoodScreen';
 import TrendsStack from '../../trends/TrendsStack';
 import JourneyScreen from '../../journey/JourneyScreen';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { TabParamList } from './types';
+import { TabParamList } from './tabParams';
 import { useSettings } from '../../domain/settings/SettingsContext';
 import { ChartIcon, FoodIcon, HomeIcon } from './TabIcons';
 import { TabAnchorsProvider } from './tabAnchors';

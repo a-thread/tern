@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 
 import { createRequiredContext } from '@shared/state/createRequiredContext';
-import type { DataRepository, ImportOptions } from './dataRepository';
+import type { DataRepository, ImportOptions } from './data.repository';
 import type { TernExport } from './models/ternExport';
 
 type DataContextValue = {
