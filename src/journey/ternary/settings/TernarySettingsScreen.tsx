@@ -125,7 +125,7 @@ export default function TernarySettingsScreen() {
         try {
           await leave();
           // Out of the ternary's screens entirely, back to Journey.
-          root.navigate('Tabs', { screen: 'Journey' });
+          root.popTo('Tabs', { screen: 'Journey' });
         } catch (e) {
           console.warn('Could not leave the ternary', e);
           toast.show(t('journey.ternarySettings.couldntLeaveJustNow'));
