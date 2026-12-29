@@ -25,9 +25,11 @@ export interface TernaryRepository {
     route: RouteId,
     look: number,
   ): Promise<void>;
+  /** Null when no ternary has this invite code. */
   looksTaken(code: string): Promise<number[] | null>;
   /** Joins as `look`, or the first free one if a friend already flies it. */
   join(code: string, yourName: string, look: number): Promise<JoinOutcome>;
+  /** False when someone else in the ternary flies it. */
   setLook(look: number): Promise<boolean>;
   leave(): Promise<void>;
   setPrivacy(privacy: {

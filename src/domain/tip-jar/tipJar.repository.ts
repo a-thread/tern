@@ -3,6 +3,7 @@ import { type TipOption, TipResult } from '../subscription/models/subscription';
 /** One-off tips, which have nothing to do with holding Plus. */
 export interface TipJarRepository {
   tips(): Promise<TipOption[]>;
+  /** Throws if the store failed. */
   tip(id: string): Promise<TipResult>;
 }
 

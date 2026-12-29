@@ -9,6 +9,7 @@ export type RoutePoint = {
   x: number;
   y: number;
   length: number;
+  /** Degrees clockwise from east. */
   angle: number;
 };
 
