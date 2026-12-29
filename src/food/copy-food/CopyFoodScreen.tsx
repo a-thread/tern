@@ -146,7 +146,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
     },
     day: { ...typography.rowTitle, flex: 1 },
   }),

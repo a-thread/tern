@@ -159,7 +159,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       color: colors.ink,
       letterSpacing: -0.2,
     },
-    sub: { ...typography.meta, marginTop: 4 },
+    sub: { ...typography.meta, marginTop: space.xs },
     macros: {
       flexDirection: 'row',
       backgroundColor: colors.card,
@@ -174,7 +174,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
     macroLabel: { ...typography.small, textAlign: 'center', marginTop: 1 },
     action: { marginTop: space.lg },
-    link: { alignItems: 'center', paddingVertical: 13, marginTop: 4 },
+    link: { alignItems: 'center', paddingVertical: 13, marginTop: space.xs },
     linkText: {
       fontFamily: font.semibold,
       fontSize: 13.5,

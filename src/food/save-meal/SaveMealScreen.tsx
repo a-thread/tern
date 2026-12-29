@@ -238,7 +238,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       ...typography.caption,
       lineHeight: 17,
       marginTop: space.sm,
-      marginHorizontal: 4,
+      marginHorizontal: space.xs,
     },
     share: { marginTop: space.sm },
     action: { marginTop: space.lg },
