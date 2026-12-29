@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { font, space } from '@shared/theme';
+import { font, space, radius } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { Card } from '@shared/components/ui';
 
@@ -76,7 +76,11 @@ const useStyles = themedStyles(({ typography }) =>
       justifyContent: 'space-between',
       alignItems: 'flex-start',
     },
-    delta: { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
+    delta: {
+      borderRadius: radius.sm,
+      paddingHorizontal: space.sm,
+      paddingVertical: 2,
+    },
     deltaText: { fontFamily: font.semibold, fontSize: 11 },
     title: typography.label,
     value: typography.stat,

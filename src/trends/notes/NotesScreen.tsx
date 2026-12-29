@@ -74,7 +74,7 @@ const useStyles = themedStyles(({ typography }) =>
       ...typography.caption,
       textAlign: 'center',
       lineHeight: 17,
-      paddingHorizontal: 12,
+      paddingHorizontal: space.md,
       marginTop: space.lg,
     },
   }),

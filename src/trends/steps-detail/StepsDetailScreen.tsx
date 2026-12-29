@@ -175,7 +175,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       color: colors.ink,
     },
     metricSub: typography.caption,
-    statGrid: { flexDirection: 'row', gap: 8, marginTop: space.md },
+    statGrid: { flexDirection: 'row', gap: space.sm, marginTop: space.md },
     statBox: {
       flex: 1,
       backgroundColor: colors.paper,

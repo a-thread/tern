@@ -100,7 +100,7 @@ const useCs = themedStyles(({ colors, typography }) =>
     // glance (five or six short rows) rather than a tall block of big squares.
     calendar: { marginTop: space.sm },
     strip: { marginTop: space.sm },
-    calendarGap: { gap: 4 },
+    calendarGap: { gap: space.xs },
     stripGap: { gap: 2 },
     row: { flexDirection: 'row', alignItems: 'center' },
     cellsBox: { flex: 1 },
