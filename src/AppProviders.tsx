@@ -6,6 +6,7 @@ import {
   SettingsProvider,
   useSettings,
 } from './domain/settings/SettingsContext';
+import { useAuth } from './domain/auth/AuthContext';
 import { DataProvider } from './domain/settings/DataContext';
 import { RemindersSync } from './RemindersSync';
 import { SyncRefresh } from './SyncRefresh';
@@ -57,6 +58,27 @@ type Entry = ProviderSpec & {
   wrap: (children: React.ReactNode, backend: Backend) => React.ReactNode;
 };
 
+/** Settings imports no other domain, so the sign-up name is read here. */
+function AccountSettings({
+  backend,
+  children,
+}: {
+  backend: Backend;
+  children: React.ReactNode;
+}) {
+  const name = useAuth()?.session?.user.user_metadata?.first_name;
+  return (
+    <SettingsProvider
+      repo={backend.settings}
+      defaults={backend.settingsDefaults}
+      ownedByAccount={backend.ownedByAccount}
+      signedUpName={name}
+    >
+      {children}
+    </SettingsProvider>
+  );
+}
+
 /** Outermost first, each with what it needs; the order is checked at startup. */
 const PROVIDERS: readonly Entry[] = [
   {
@@ -68,15 +90,7 @@ const PROVIDERS: readonly Entry[] = [
   {
     name: 'settings',
     needs: [],
-    wrap: (c, b) => (
-      <SettingsProvider
-        repo={b.settings}
-        defaults={b.settingsDefaults}
-        ownedByAccount={b.ownedByAccount}
-      >
-        {c}
-      </SettingsProvider>
-    ),
+    wrap: (c, b) => <AccountSettings backend={b}>{c}</AccountSettings>,
   },
   {
     name: 'data',

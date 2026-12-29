@@ -15,11 +15,6 @@ import {
 } from './settings.repository';
 import { Onboarding } from './models/onboarding';
 
-let mockSession: object | null = null;
-jest.mock('../auth/AuthContext', () => ({
-  useAuth: () => (mockSession ? { session: mockSession } : null),
-}));
-
 /** Settings as loaded over `defaults`, from `saved` (null: never saved). */
 async function loadWith(
   defaults: AppSettings,
@@ -43,7 +38,11 @@ describe('a missing name', () => {
     await repo.save({ ...initialSettings, firstName: '' });
     const { result } = renderHook(() => useSettings(), {
       wrapper: ({ children }: { children: React.ReactNode }) => (
-        <SettingsProvider repo={repo} ownedByAccount={ownedByAccount}>
+        <SettingsProvider
+          repo={repo}
+          ownedByAccount={ownedByAccount}
+          signedUpName='Maya'
+        >
           {children}
         </SettingsProvider>
       ),
@@ -51,13 +50,6 @@ describe('a missing name', () => {
     await waitFor(() => expect(result.current.ready).toBe(true));
     return (await repo.load())?.firstName;
   };
-
-  beforeEach(() => {
-    mockSession = { user: { user_metadata: { first_name: 'Maya' } } };
-  });
-  afterEach(() => {
-    mockSession = null;
-  });
 
   it("is filled in from sign-up on an account's settings", async () => {
     expect(await nameWith(true)).toBe('Maya');
@@ -394,7 +386,11 @@ describe('onboarding on load', () => {
 describe('after a failed load', () => {
   async function setupUnreadable() {
     const repo = createMemorySettingsRepository();
-    await repo.save({ ...initialSettings, firstName: 'Sam', weightGoalLb: 150 });
+    await repo.save({
+      ...initialSettings,
+      firstName: 'Sam',
+      weightGoalLb: 150,
+    });
     const read = repo.load;
     repo.load = jest.fn(() => Promise.reject(new Error('unreadable')));
     jest.spyOn(console, 'warn').mockImplementation(() => {});

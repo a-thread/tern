@@ -137,6 +137,8 @@ import {
 import { withSampleFriends } from './domain/ternary/ternary.repository.sampleFriends';
 import { sampleFriends } from './domain/ternary/sampleFriends';
 import { createSupabaseTernaryRepository } from './domain/ternary/ternary.repository.supabase';
+import type { AuthRepository } from './domain/auth/auth.repository';
+import { createSupabaseAuthRepository } from './domain/auth/auth.repository.supabase';
 import type { ConsentRepository } from './domain/consent/consent.repository';
 import { createSupabaseConsentRepository } from './domain/consent/consent.repository.supabase';
 import type { SyncHandle } from './domain/sync/SyncContext';
@@ -318,6 +320,11 @@ export function createPurchaseRepositories(dev: boolean = __DEV__): {
     }),
     tipJar: createMemoryTipJarRepository(),
   };
+}
+
+/** Sign-in; undefined without Supabase. */
+export function createAuthRepository(): AuthRepository | undefined {
+  return supabase ? createSupabaseAuthRepository(supabase) : undefined;
 }
 
 /** Counts hand grants; undefined without Supabase. */
