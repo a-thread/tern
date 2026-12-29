@@ -50,7 +50,8 @@ export function PopupCard({
   }, [opacity, scale]);
 
   const close = () => navigation.goBack();
-  const toJourney = () => navigation.navigate('Tabs', { screen: 'Journey' });
+  // `navigate` would push a second set of tabs and leave the card mounted under it.
+  const toJourney = () => navigation.popTo('Tabs', { screen: 'Journey' });
 
   return (
     <Pressable style={s.overlay} onPress={close} accessible={false}>

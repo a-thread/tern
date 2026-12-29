@@ -61,6 +61,23 @@ describe('useReviewPrompt', () => {
     expect(StoreReview.requestReview).toHaveBeenCalledTimes(2);
   });
 
+  it('starts the wait while the sheet is still up', async () => {
+    jest
+      .mocked(StoreReview.requestReview)
+      .mockReturnValueOnce(new Promise(() => {}));
+    await closeCard();
+    await closeCard();
+    expect(StoreReview.requestReview).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignores a date ahead of the clock', async () => {
+    daysLater(1000);
+    await closeCard();
+    daysLater(0);
+    await closeCard();
+    expect(StoreReview.requestReview).toHaveBeenCalledTimes(2);
+  });
+
   it('stays quiet when the last ask cannot be read', async () => {
     jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('no'));
     await closeCard();
@@ -69,23 +86,26 @@ describe('useReviewPrompt', () => {
 
   it('asks once the card closes, not while it is up', async () => {
     const card = open(WaypointSource.Water);
+    await settle();
     expect(StoreReview.isAvailableAsync).not.toHaveBeenCalled();
     card.unmount();
     await waitFor(() => expect(StoreReview.requestReview).toHaveBeenCalled());
   });
 
-  it('stays quiet after a weigh-in', () => {
+  it('stays quiet after a weigh-in', async () => {
     open(WaypointSource.Weight).unmount();
+    await settle();
     expect(StoreReview.isAvailableAsync).not.toHaveBeenCalled();
   });
 
-  it('stays quiet when the latest day has a weigh-in, in any order', () => {
+  it('stays quiet when the latest day has a weigh-in, in any order', async () => {
     const events = [
       { ...event(WaypointSource.Weight), day: '2026-12-13' },
       { ...event(WaypointSource.Water), day: '2026-12-13' },
       event(WaypointSource.Water),
     ];
     renderHook(() => useReviewPrompt(events)).unmount();
+    await settle();
     expect(StoreReview.isAvailableAsync).not.toHaveBeenCalled();
   });
 
@@ -101,9 +121,8 @@ describe('useReviewPrompt', () => {
   it('asks nothing where the store has no review sheet', async () => {
     jest.mocked(StoreReview.isAvailableAsync).mockResolvedValueOnce(false);
     open(WaypointSource.Water).unmount();
-    await waitFor(() =>
-      expect(StoreReview.isAvailableAsync).toHaveBeenCalled(),
-    );
+    await settle();
+    expect(StoreReview.isAvailableAsync).toHaveBeenCalled();
     expect(StoreReview.requestReview).not.toHaveBeenCalled();
   });
 });
