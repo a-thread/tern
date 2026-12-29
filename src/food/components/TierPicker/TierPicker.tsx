@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { font, radius } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import type { Tier } from '@/domain/food/models/foodEntry';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
@@ -79,7 +79,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       borderRadius: radius.md,
       paddingVertical: 9,
       alignItems: 'center',
-      gap: 4,
+      gap: space.xs,
       borderWidth: 1.5,
       borderColor: colors.border,
       backgroundColor: colors.card,
@@ -91,10 +91,8 @@ const useStyles = themedStyles(({ colors, typography }) =>
     tierOptLabel: typography.small,
     tierOptLabelSel: { fontFamily: font.bold, color: colors.ink },
     suggestNote: {
-      fontFamily: font.body,
-      fontSize: 11,
+      ...typography.small,
       lineHeight: 16,
-      color: colors.ink2,
       backgroundColor: colors.waterTint,
       borderRadius: radius.md,
       padding: 10,

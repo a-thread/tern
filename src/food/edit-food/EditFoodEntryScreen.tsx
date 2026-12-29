@@ -249,8 +249,8 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 13,
-      paddingVertical: 12,
-      gap: 8,
+      paddingVertical: space.md,
+      gap: space.sm,
     },
     rowTitle: typography.rowTitle,
     rowInput: {
@@ -267,7 +267,11 @@ const useStyles = themedStyles(({ colors, typography }) =>
       padding: space.md + 1,
     },
     action: { marginTop: space.lg },
-    deleteBtn: { alignItems: 'center', paddingVertical: 13, marginTop: 4 },
+    deleteBtn: {
+      alignItems: 'center',
+      paddingVertical: 13,
+      marginTop: space.xs,
+    },
     deleteText: {
       fontFamily: font.semibold,
       fontSize: 13.5,

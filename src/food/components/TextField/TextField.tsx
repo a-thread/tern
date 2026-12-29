@@ -7,7 +7,7 @@ import {
   type TextInputProps,
 } from 'react-native';
 
-import { font, radius } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
 export function TextField({
@@ -33,13 +33,13 @@ export function TextField({
   );
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     card: {
       backgroundColor: colors.card,
       borderRadius: radius.lg,
       paddingHorizontal: 13,
-      paddingVertical: 4,
+      paddingVertical: space.xs,
     },
     input: {
       fontFamily: font.medium,
@@ -48,11 +48,10 @@ const useStyles = themedStyles(({ colors }) =>
       paddingVertical: 11,
     },
     error: {
-      fontFamily: font.body,
-      fontSize: 12.5,
+      ...typography.meta,
       color: colors.danger,
       marginTop: 6,
-      marginLeft: 4,
+      marginLeft: space.xs,
     },
   }),
 );

@@ -22,7 +22,10 @@ export default function AddedBanner({
       <Text style={[s.check, { color: dark ? colors.coral : colors.kelp }]}>
         ✓
       </Text>
-      <Text style={[s.text, dark && { color: '#F2F6F7' }]} numberOfLines={2}>
+      <Text
+        style={[s.text, dark && { color: colors.onScanner }]}
+        numberOfLines={2}
+      >
         {message}
       </Text>
     </View>
@@ -34,7 +37,7 @@ const useStyles = themedStyles(({ colors }) =>
     banner: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 8,
+      gap: space.sm,
       borderRadius: radius.md,
       paddingHorizontal: space.md,
       paddingVertical: 9,
@@ -45,7 +48,7 @@ const useStyles = themedStyles(({ colors }) =>
       marginBottom: space.sm,
     },
     dark: {
-      backgroundColor: 'rgba(255,255,255,0.09)',
+      backgroundColor: colors.scannerField,
       alignSelf: 'stretch',
       marginTop: space.md,
     },
