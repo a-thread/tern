@@ -3,6 +3,7 @@ import React, { useCallback, useMemo } from 'react';
 import type { DayNotesRepository } from './dayNotes.repository';
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useDayKey } from '@shared/hooks/useDayKey';
+import { useToast } from '@shared/state/ToastContext';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { useSyncedList } from '@shared/hooks/useSyncedList';
 import { addDays } from '@shared/utils/date';
@@ -20,6 +21,8 @@ const HISTORY_DAYS = 180;
 
 type DayNotesContextValue = {
   ready: boolean;
+  /** False after a failed read: the notes held may be missing what's stored. */
+  loaded: boolean;
   reload: () => Promise<unknown>;
   /** Notes are switched on in Settings (they are by default). Off hides them; nothing is deleted. */
   enabled: boolean;
@@ -28,7 +31,7 @@ type DayNotesContextValue = {
   /** The days with a note, for marking charts; empty while notes are switched off. */
   noted: ReadonlySet<string>;
   onDay: DayNote | undefined;
-  /** Blank text removes it. False on a day that can't be edited. */
+  /** Blank text removes it. False on a day that can't be edited, or before notes are read. */
   save: (text: string) => boolean;
   clearDay: () => void;
 };
@@ -52,8 +55,9 @@ export function DayNotesProvider({
   const today = useDayKey();
   const { day, editable } = useViewedDay();
   const enabled = settings.trackNotes;
+  const toast = useToast();
 
-  const { entries, ready, reload, change } = useSyncedList(
+  const { entries, ready, loaded, reload, change } = useSyncedList(
     useCallback(
       () => repo.load(addDays(today, -(HISTORY_DAYS - 1)), today),
       [repo, today],
@@ -79,6 +83,11 @@ export function DayNotesProvider({
   const save = useCallback(
     (raw: string) => {
       if (!editable) return false;
+      // A note that couldn't be read looks blank, and saving would replace it.
+      if (!loaded) {
+        toast.show(t('domain.dayNotesContext.couldntSaveYourNote'));
+        return false;
+      }
       const text = cleanDayNote(raw);
       if (!text) {
         clearDay();
@@ -95,12 +104,13 @@ export function DayNotesProvider({
       );
       return true;
     },
-    [repo, day, editable, change, clearDay],
+    [repo, day, editable, loaded, toast, change, clearDay],
   );
 
   const value = useMemo<DayNotesContextValue>(
     () => ({
       ready,
+      loaded,
       reload,
       enabled,
       notes: entries,
@@ -109,7 +119,7 @@ export function DayNotesProvider({
       save,
       clearDay,
     }),
-    [ready, reload, enabled, entries, noted, onDay, save, clearDay],
+    [ready, loaded, reload, enabled, entries, noted, onDay, save, clearDay],
   );
 
   return (

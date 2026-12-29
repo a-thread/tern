@@ -56,8 +56,9 @@ export function MedicationProvider({
 
   // From the viewed day through today, so today's doses (reminders, the waypoint) are
   // always at hand while a past day is shown. `from` is where the doses held start.
-  const [loaded, setLoaded] = useState<{ from: string; doses: Dose[] }>({
-    from: today,
+  // `from` is null until a read succeeds.
+  const [loaded, setLoaded] = useState<{ from: string | null; doses: Dose[] }>({
+    from: null,
     doses: [],
   });
   const doses = loaded.doses;
@@ -87,8 +88,9 @@ export function MedicationProvider({
     },
     'Could not load medication doses',
   );
-  // Until the viewed day's doses are in, it shows nothing rather than every medication as due.
-  const covered = loaded.from <= day;
+  // Until the viewed day's doses are in, even after a failed read, it shows nothing rather
+  // than every medication as due, which could get one taken twice.
+  const covered = loaded.from !== null && loaded.from <= day;
   const persist = usePersist(reload);
 
   const setTaken = useCallback(
@@ -185,7 +187,7 @@ export function MedicationProvider({
   useAward(
     WaypointSource.Medication,
     takenYesterday.size > 0 && dueYesterday.length === 0,
-    medications.length > 0 && loaded.from <= yesterday,
+    medications.length > 0 && loaded.from !== null && loaded.from <= yesterday,
     { day: yesterday, complete: dosesLoaded },
   );
 
