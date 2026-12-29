@@ -19,9 +19,9 @@ import type { RootStackParamList } from '../navigation/types';
 import { useUnits } from '../domain/settings/hooks/useUnits';
 import { useWeight } from '../domain/weight/WeightContext';
 import { isLoggedOn } from '../domain/weight/models/weightEntry';
-import { trendSince } from '../domain/weight/models/weightTrend';
+import { weightTrendFor } from '../domain/weight/models/weightTrend';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
-import { addDays, atTimeOn, dayWord } from '@shared/utils/date';
+import { atTimeOn, dayWord } from '@shared/utils/date';
 import { Units } from '@shared/utils/units';
 import { t } from '@shared/i18n/i18n';
 import { formatDecimal } from '@shared/i18n/formatNumber';
@@ -42,7 +42,6 @@ export default function LogWeightScreen({ navigation }: Props) {
   const s = useStyles();
   const {
     weightEntries,
-    weightTrend,
     addWeightEntry,
     updateWeightEntry,
     setWeighInSkipped,
@@ -113,7 +112,7 @@ export default function LogWeightScreen({ navigation }: Props) {
     return list;
   }, [weight, rulerStart]);
 
-  const week = trendSince(weightTrend, weightEntries, addDays(today, -6));
+  const week = weightTrendFor(weightEntries, 7);
   const weekAvgLb = week.length
     ? week.reduce((a, b) => a + b, 0) / week.length
     : null;
@@ -236,7 +235,10 @@ export default function LogWeightScreen({ navigation }: Props) {
                 {t('logWeight.logWeight.n7DayAverage')}
               </Text>
             </View>
-            <WeightTrend trend={week} spread={0.5} height={44} />
+            {/* One value has no line to draw, and its fill would look like a spike. */}
+            {week.length > 1 ? (
+              <WeightTrend trend={week} spread={0.5} height={44} />
+            ) : null}
           </View>
         </>
       ) : null}

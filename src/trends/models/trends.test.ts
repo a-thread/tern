@@ -5,7 +5,10 @@ import {
   longestConsecutiveStreak,
   summarizeSteps,
 } from './stepsSummary';
-import { weightTrendDaysFor, weightTrendFor } from './weightTrend';
+import {
+  weightTrendDaysFor,
+  weightTrendFor,
+} from '../../domain/weight/models/weightTrend';
 import { DayRecord } from '../../domain/activity/models/dayRecord';
 import { DayState } from '@shared/models/dayState';
 

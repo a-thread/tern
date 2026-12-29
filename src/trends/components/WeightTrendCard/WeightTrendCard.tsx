@@ -8,7 +8,10 @@ import { Icon } from '@shared/components/ui';
 import { WeightTrend } from '@shared/components/WeightTrend/WeightTrend';
 import { TrendRanges, TrendRange } from '../../models/trendRange';
 import { TrendCard, TrendHeader } from '../TrendCard/TrendCard';
-import { weightTrendDaysFor, weightTrendFor } from '../../models/weightTrend';
+import {
+  weightTrendDaysFor,
+  weightTrendFor,
+} from '@/domain/weight/models/weightTrend';
 import { useTrendsNavigation } from '@/navigation/useAppNavigation';
 import { useWeight } from '@/domain/weight/WeightContext';
 import { signedChange } from '@/domain/weight/models/weightEntry';

@@ -8,18 +8,6 @@ export class TrendSmoothing {
   static readonly ALPHA = 0.3;
 }
 
-/** The end of `trend` that comes from weigh-ins on or after `from`, a day key. */
-export function trendSince(
-  trend: number[],
-  entries: WeightEntry[],
-  from: string,
-): number[] {
-  const count = entries.filter(
-    (e) => dayKey(new Date(e.loggedAt)) >= from,
-  ).length;
-  return count ? trend.slice(-count) : [];
-}
-
 /** EMA, oldest to newest, from newest-first entries. */
 export function computeTrend(
   entriesNewestFirst: WeightEntry[],
@@ -35,4 +23,43 @@ export function computeTrend(
     trend.push(Math.round(next * 100) / 100);
   }
   return maxPoints > 0 ? trend.slice(-maxPoints) : [];
+}
+
+function entriesInRange(
+  entriesNewestFirst: WeightEntry[],
+  rangeDays: number,
+  now: Date,
+): WeightEntry[] {
+  const cutoff = Number.isFinite(rangeDays)
+    ? new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() - (rangeDays - 1),
+      ).getTime()
+    : -Infinity;
+  return entriesNewestFirst.filter(
+    (e) => new Date(e.loggedAt).getTime() >= cutoff,
+  );
+}
+
+/** Smoothed over the full history, then cut to `rangeDays` (Infinity for all). Newest-first input. */
+export function weightTrendFor(
+  entriesNewestFirst: WeightEntry[],
+  rangeDays: number,
+  now: Date = new Date(),
+): number[] {
+  const inRange = entriesInRange(entriesNewestFirst, rangeDays, now).length;
+  const all = computeTrend(entriesNewestFirst, entriesNewestFirst.length);
+  return inRange ? all.slice(all.length - inRange) : [];
+}
+
+/** The day of each point `weightTrendFor` returns for the same range, oldest first. */
+export function weightTrendDaysFor(
+  entriesNewestFirst: WeightEntry[],
+  rangeDays: number,
+  now: Date = new Date(),
+): string[] {
+  return entriesInRange(entriesNewestFirst, rangeDays, now)
+    .map((e) => dayKey(new Date(e.loggedAt)))
+    .reverse();
 }

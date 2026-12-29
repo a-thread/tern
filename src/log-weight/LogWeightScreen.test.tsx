@@ -9,6 +9,7 @@ import { type Backend, createBlankMemoryBackend } from '../BackendContext';
 import { SettingsProvider } from '../domain/settings/SettingsContext';
 import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
 import { useWeight, WeightProvider } from '../domain/weight/WeightContext';
+import { WeightTrend } from '@shared/components/WeightTrend/WeightTrend';
 import LogWeightScreen from './LogWeightScreen';
 
 const metrics = {
@@ -60,6 +61,20 @@ it('averages only the last 7 days, not the last 7 weigh-ins', async () => {
 
   // The trend is 200 a month ago and 194 today.
   expect(await screen.findByText('194.0 lb')).toBeTruthy();
+});
+
+it('counts a weigh-in six days ago, and charts the week', async () => {
+  show(await weighedIn([6, 200], [0, 180]));
+
+  expect(await screen.findByText('197.0 lb')).toBeTruthy();
+  expect(screen.UNSAFE_queryByType(WeightTrend)).not.toBeNull();
+});
+
+it('draws no chart for a single weigh-in, which would look like a spike', async () => {
+  show(await weighedIn([0, 180]));
+
+  expect(await screen.findByText('180.0 lb')).toBeTruthy();
+  expect(screen.UNSAFE_queryByType(WeightTrend)).toBeNull();
 });
 
 it('shows no weekly average without a weigh-in in the last 7 days', async () => {
