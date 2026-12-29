@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -6,15 +6,15 @@ import { Lang, Language } from '@shared/i18n/i18n';
 import { ViewedDayProvider } from '@shared/state/ViewedDayContext';
 import { addDays, atTimeOn, dayKey } from '@shared/utils/date';
 import { type Backend, createBlankMemoryBackend } from '../BackendContext';
-import { SettingsProvider } from '../domain/settings/SettingsContext';
+import {
+  SettingsProvider,
+  useSettings,
+} from '../domain/settings/SettingsContext';
+import { initialSettings } from '../domain/settings/models/appSettings';
 import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
 import { useWeight, WeightProvider } from '../domain/weight/WeightContext';
 import { WeightTrend } from '@shared/components/WeightTrend/WeightTrend';
 import { TrendRange } from '@shared/models/trendRange';
-import {
-  TrendRangeProvider,
-  useTrendRange,
-} from '@shared/state/TrendRangeContext';
 import LogWeightScreen from './LogWeightScreen';
 
 const metrics = {
@@ -26,37 +26,36 @@ afterEach(() => Language.change(Lang.En));
 
 /** As LoadGate does in the app: the screen reads its starting weight on first render. */
 function Loaded({ children }: { children: React.ReactNode }) {
-  return useWeight().ready ? <>{children}</> : null;
+  const weight = useWeight();
+  const settings = useSettings();
+  return weight.ready && settings.ready ? <>{children}</> : null;
 }
 
-/** As picking a period on Trends would. */
-function Chosen({ range }: { range: TrendRange }) {
-  const [, choose] = useTrendRange();
-  useEffect(() => choose(range), [choose, range]);
-  return null;
-}
-
-function show(backend: Backend, range = TrendRange.Month) {
+function show(backend: Backend) {
   render(
     <SafeAreaProvider initialMetrics={metrics}>
       <SettingsProvider repo={backend.settings}>
         <ViewedDayProvider>
           <WaypointsProvider repo={backend.waypoints}>
             <WeightProvider repo={backend.weight}>
-              <TrendRangeProvider>
-                <Chosen range={range} />
-                <Loaded>
-                  <LogWeightScreen
-                    {...({ navigation: { goBack() {} } } as any)}
-                  />
-                </Loaded>
-              </TrendRangeProvider>
+              <Loaded>
+                <LogWeightScreen
+                  {...({ navigation: { goBack() {} } } as any)}
+                />
+              </Loaded>
             </WeightProvider>
           </WaypointsProvider>
         </ViewedDayProvider>
       </SettingsProvider>
     </SafeAreaProvider>,
   );
+}
+
+/** `backend` as it is after picking `range` on Trends. */
+async function picked(range: TrendRange, backend: Promise<Backend>) {
+  const made = await backend;
+  await made.settings.save({ ...initialSettings, trendRange: range });
+  return made;
 }
 
 /** A backend holding only these weigh-ins, each some days ago. */
@@ -96,14 +95,14 @@ it('shows no trend without a weigh-in in the chosen period', async () => {
 });
 
 it('follows the period chosen on Trends', async () => {
-  show(await weighedIn([100, 200], [0, 180]), TrendRange.SixMonths);
+  show(await picked(TrendRange.SixMonths, weighedIn([100, 200], [0, 180])));
 
   expect(await screen.findByText('Last 6 months')).toBeTruthy();
   expect(screen.UNSAFE_queryByType(WeightTrend)).not.toBeNull();
 });
 
 it('looks back a month for the Week period when weigh-ins are weekly', async () => {
-  show(await weighedIn([20, 200]), TrendRange.Week);
+  show(await picked(TrendRange.Week, weighedIn([20, 200])));
 
   expect(await screen.findByText('200.0 lb')).toBeTruthy();
   expect(screen.getByText('Last 30 days')).toBeTruthy();

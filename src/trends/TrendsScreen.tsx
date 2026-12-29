@@ -10,7 +10,6 @@ import { FootNote, SegmentedControl } from '@shared/components/ui';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { monthName } from '@shared/utils/date';
 import { TrendRanges } from '@shared/models/trendRange';
-import { useTrendRange } from '@shared/state/TrendRangeContext';
 import { StepsTrendCard } from './components/StepsTrendCard/StepsTrendCard';
 import { WeightTrendCard } from './components/WeightTrendCard/WeightTrendCard';
 import { CaloriesTrendCard } from './components/CaloriesTrendCard/CaloriesTrendCard';
@@ -30,8 +29,8 @@ import { useTrendsRefresh } from './hooks/useTrendsRefresh';
 export default function TrendsScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const [range, setRange] = useTrendRange();
-  const { settings } = useSettings();
+  const { settings, updateSettings } = useSettings();
+  const range = settings.trendRange;
   // Calorie figures follow "show calorie counts" here as on every food screen.
   const { showCalories, showMacros } = useFoodDisplay();
   const { unlocked: plus } = useSubscription();
@@ -55,7 +54,7 @@ export default function TrendsScreen() {
           options={TrendRanges.ALL}
           label={TrendRanges.tab}
           value={range}
-          onChange={setRange}
+          onChange={(trendRange) => updateSettings({ trendRange })}
           style={s.seg}
         />
 
