@@ -1,3 +1,4 @@
+import { dayKey } from '@shared/utils/date';
 import type { WeightEntry } from './weightEntry';
 
 export class TrendSmoothing {
@@ -5,6 +6,18 @@ export class TrendSmoothing {
 
   /** Smoothing weight of each new reading — low, so one heavy or light day barely moves the line. */
   static readonly ALPHA = 0.3;
+}
+
+/** The end of `trend` that comes from weigh-ins on or after `from`, a day key. */
+export function trendSince(
+  trend: number[],
+  entries: WeightEntry[],
+  from: string,
+): number[] {
+  const count = entries.filter(
+    (e) => dayKey(new Date(e.loggedAt)) >= from,
+  ).length;
+  return count ? trend.slice(-count) : [];
 }
 
 /** EMA, oldest to newest, from newest-first entries. */
