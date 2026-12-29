@@ -38,6 +38,8 @@ export const lightColors = {
   coralTint: '#FBEAE4',
   /** Text and icons on a coral, danger or other filled button. */
   onAction: '#FFFFFF',
+  /** The initial on the profile's avatar. */
+  onAvatar: '#EAF2F4',
   // the thumb of a switch or slider, and a switch thumb's shadow
   knob: '#fff',
   knobShadow: '#000',
