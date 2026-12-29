@@ -1,4 +1,5 @@
 import React from 'react';
+import { Animated } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import LoadingBird from './LoadingBird';
@@ -33,26 +34,17 @@ describe('LoadingBird', () => {
   });
 
   it('beats its wings faster at a higher speed, so birds can be out of step', () => {
-    jest.useFakeTimers();
-    const interval = jest.spyOn(global, 'setInterval');
+    const timing = jest.spyOn(Animated, 'timing');
     render(<LoadingBird speed={1} />);
-    jest.advanceTimersByTime(1);
-    const normal = interval.mock.calls[0][1] as number;
-    interval.mockClear();
+    const normal = timing.mock.calls[0][1].duration as number;
+    timing.mockClear();
     render(<LoadingBird speed={2} />);
-    jest.advanceTimersByTime(1);
-    expect(interval.mock.calls[0][1]).toBe(normal / 2);
-    jest.useRealTimers();
+    expect(timing.mock.calls[0][1].duration).toBe(normal / 2);
   });
 
   it('waits before the first beat when given a delay', () => {
-    jest.useFakeTimers();
-    const interval = jest.spyOn(global, 'setInterval');
+    const delay = jest.spyOn(Animated, 'delay');
     render(<LoadingBird delay={400} />);
-    jest.advanceTimersByTime(399);
-    expect(interval).not.toHaveBeenCalled();
-    jest.advanceTimersByTime(1);
-    expect(interval).toHaveBeenCalled();
-    jest.useRealTimers();
+    expect(delay).toHaveBeenCalledWith(400);
   });
 });

@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
+  Animated,
+  Easing,
   Image,
   StyleSheet,
   View,
@@ -25,6 +27,11 @@ class BirdSprite {
       (_, i) => BirdSprite.FRAME_COUNT - 2 - i,
     ),
   ];
+  // Each frame holds for its whole slot, then cuts to the next: two keys per frame.
+  static readonly KEYS: number[] = BirdSprite.SEQUENCE.flatMap((_, i) => [
+    i / BirdSprite.SEQUENCE.length,
+    (i + 0.999) / BirdSprite.SEQUENCE.length,
+  ]);
 }
 
 interface LoadingBirdProps {
@@ -52,30 +59,35 @@ export default function LoadingBird({
   decorative = false,
 }: LoadingBirdProps) {
   const still = useReduceMotion();
-  const [step, setStep] = useState(0);
+  const beat = useRef(new Animated.Value(0)).current;
 
+  // The wingbeat runs on the native thread: no re-render per frame, however many birds there are.
   useEffect(() => {
-    if (still) {
-      setStep(0);
-      return;
-    }
-    let interval: ReturnType<typeof setInterval> | undefined;
-    const start = setTimeout(() => {
-      interval = setInterval(
-        () => setStep((s) => (s + 1) % BirdSprite.SEQUENCE.length),
-        BirdSprite.FRAME_MS / speed,
-      );
-    }, delay);
-    return () => {
-      clearTimeout(start);
-      if (interval) clearInterval(interval);
-    };
-  }, [still, speed, delay]);
+    beat.setValue(0);
+    if (still) return;
+    const run = Animated.sequence([
+      Animated.delay(delay),
+      Animated.loop(
+        Animated.timing(beat, {
+          toValue: 1,
+          duration: (BirdSprite.SEQUENCE.length * BirdSprite.FRAME_MS) / speed,
+          easing: Easing.linear,
+          useNativeDriver: true,
+        }),
+      ),
+    ]);
+    run.start();
+    return () => run.stop();
+  }, [beat, still, speed, delay]);
 
   // One uniform scale on both axes, so the bird is never squished.
   const frameW = size;
   const frameH = size * BirdSprite.FRAME_ASPECT;
-  const frame = BirdSprite.SEQUENCE[step];
+  const translateX = beat.interpolate({
+    inputRange: BirdSprite.KEYS,
+    outputRange: BirdSprite.SEQUENCE.flatMap((f) => [-f * frameW, -f * frameW]),
+    extrapolate: 'clamp',
+  });
 
   return (
     <View
@@ -93,18 +105,20 @@ export default function LoadingBird({
           { width: frameW, height: frameH, top: (size - frameH) / 2 },
         ]}
       >
-        <Image
-          source={BirdSprite.SPRITE}
-          resizeMode='stretch'
-          tintColor={color}
+        <Animated.View
           style={{
-            position: 'absolute',
-            top: 0,
-            left: -frame * frameW,
             width: frameW * BirdSprite.FRAME_COUNT,
             height: frameH,
+            transform: [{ translateX }],
           }}
-        />
+        >
+          <Image
+            source={BirdSprite.SPRITE}
+            resizeMode='stretch'
+            tintColor={color}
+            style={styles.sheet}
+          />
+        </Animated.View>
       </View>
     </View>
   );
@@ -120,4 +134,5 @@ const styles = StyleSheet.create({
     left: 0,
     overflow: 'hidden',
   },
+  sheet: { width: '100%', height: '100%' },
 });
