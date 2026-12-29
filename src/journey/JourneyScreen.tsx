@@ -377,7 +377,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     heroNumber: {
       fontFamily: font.displayMedium,
       fontSize: 34,
-      color: '#F4F1F8',
+      color: colors.onJourneyHero,
       lineHeight: 38,
     },
     heroLabel: {

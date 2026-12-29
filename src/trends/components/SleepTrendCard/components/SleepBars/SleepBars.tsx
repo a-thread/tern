@@ -174,7 +174,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     edgeRow: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      marginTop: 4,
+      marginTop: space.xs,
     },
     edgeLabel: typography.tick,
     legend: {
@@ -185,7 +185,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       gap: 14,
       marginTop: space.sm,
     },
-    scale: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+    scale: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
     swatch: {
       width: 9,
       height: 9,

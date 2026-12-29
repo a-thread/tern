@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { font } from '@shared/theme';
+import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 
 export function MacroBox({
@@ -26,7 +26,7 @@ export function MacroBox({
 
 const useStyles = themedStyles(({ typography }) =>
   StyleSheet.create({
-    box: { flex: 1, borderRadius: 9, padding: 8, alignItems: 'center' },
+    box: { flex: 1, borderRadius: 9, padding: space.sm, alignItems: 'center' },
     value: { fontFamily: font.bold, fontSize: 13.5 },
     label: typography.small,
   }),

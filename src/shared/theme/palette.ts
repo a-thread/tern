@@ -99,6 +99,14 @@ export const lightColors = {
   scannerRule: 'rgba(255,255,255,0.12)',
   scannerCard: 'rgba(255,255,255,0.07)',
   scannerField: 'rgba(255,255,255,0.09)',
+  // Journey's night sky: the total, the milestone's route strip and the waypoints card
+  onJourneyHero: '#F4F1F8',
+  routeStripLine: 'rgba(255,255,255,0.22)',
+  routeStripStop: 'rgba(255,255,255,0.35)',
+  onPill: 'rgba(255,255,255,0.9)',
+  pillOnDark: 'rgba(255,255,255,0.12)',
+  trackOnDark: 'rgba(255,255,255,0.18)',
+  sunLightFaded: 'rgba(242,200,136,0.35)',
   /** The soft shadow under a hero, once the list below scrolls beneath it. */
   heroShadow: 'rgba(30,24,52,0.28)',
   /** The same, faded out: a gradient ends here, not at transparent black, so it doesn't grey. */
