@@ -17,7 +17,7 @@ import { QuietRow } from './components/QuietRow/QuietRow';
 import { DaySwitcher } from './components/DaySwitcher/DaySwitcher';
 import { TabHeader } from '@shared/components/TabHeader/TabHeader';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
-import { usePullToRefresh } from '@shared/hooks/usePullToRefresh';
+import { useFoodRefresh } from './hooks/useFoodRefresh';
 import { useSettings } from '../domain/settings/SettingsContext';
 import { Meals } from '../domain/food/models/meals';
 import { useFood } from '../domain/food/FoodContext';
@@ -25,8 +25,6 @@ import WaterSheet from '@shared/components/WaterSheet/WaterSheet';
 import { useWaterSheet } from '@shared/components/WaterSheet/hooks/useWaterSheet';
 import { WaterButton } from './components/WaterButton/WaterButton';
 import { useWater } from '../domain/water/WaterContext';
-import { useMealCheckIns } from '../domain/meal-check-ins/MealCheckInsContext';
-import { useDigestion } from '../domain/digestion/DigestionContext';
 import { DigestionSection } from './components/DigestionSection/DigestionSection';
 import { IntakeBars } from '@shared/components/IntakeBars/IntakeBars';
 import { useRootNavigation } from '../navigation/useAppNavigation';
@@ -43,24 +41,11 @@ export default function FoodScreen() {
   const writable = editable || planning;
   const insets = useSafeAreaInsets();
   const navigation = useRootNavigation();
-  const {
-    foodLog,
-    plannedLog,
-    skippedMeals,
-    loadedDay,
-    reload: reloadFood,
-  } = useFood();
+  const { foodLog, plannedLog, skippedMeals, loadedDay } = useFood();
   const dayLoaded = loadedDay === day;
   const { settings } = useSettings();
   const water = useWater();
-  const mealCheckIns = useMealCheckIns();
-  const digestion = useDigestion();
-  const refreshControl = usePullToRefresh([
-    reloadFood,
-    water.reload,
-    mealCheckIns.reload,
-    digestion.reload,
-  ]);
+  const refreshControl = useFoodRefresh();
   const tips = useFoodTips();
   const waterSheet = useWaterSheet();
 

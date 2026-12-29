@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 
 import { dayKey, msUntilMidnight } from '../utils/date';
 
+// Optional: without the provider (tests), `useDayKey` tracks the day itself.
 const DayKeyContext = createContext<string | null>(null);
 
 function useTrackedDayKey(enabled: boolean): string {

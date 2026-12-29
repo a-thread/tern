@@ -12,6 +12,7 @@ Expo / React Native / TypeScript. All app code lives under `src/`.
 ```
 src/
   AppProviders.tsx  AuthGate.tsx  BackendContext.tsx  providerOrder.ts   composition root
+  RemindersSync.tsx  SyncRefresh.tsx  use<Name>.ts  …                    what the root alone runs, app-wide
   navigation/                   RootNavigator, the route registry (types.ts), useAppNavigation
   <tab or flow>/                today, food, trends, journey, settings, auth, movement, check-in, day-note, log-weight
     <Name>Screen.tsx            one screen, or <Name>Stack.tsx for a navigator
@@ -50,7 +51,10 @@ src/
 | State | `domain/<name>/*Context.tsx`     | Composes a repository. Owns the actions. Exposes what the UI reads.                     |
 | UI    | screens, `components/`, `hooks/` | Reads the Context and wires the view. No business rules.                                |
 
-- Only `BackendContext` (and tests) may import a repository. Screens ask their Context.
+- Only `BackendContext` (and tests) may import a repository. Screens ask their Context. The exception
+  is a flag or cache kept only on the phone, never synced: it is a small `*.repository.ts` in its
+  domain, which the code that uses it imports.
+- `utils/` may hold a small platform helper (a dialog, a file picker, a layout measurement).
 - Components inside a screen read their Context directly; **props are for `shared/` components**.
 - State that belongs to one flow is provided at that flow's navigator; only app-wide state is
   mounted in `AppProviders`.
@@ -64,8 +68,8 @@ src/
 - **Enums, not string unions**, for a closed set that is compared or switched on (`DayState`,
   `Meal`, `Frequency`, `TrendRange`). Compare with the member, never a literal.
 - **No generic names** (`types.ts`, `helpers.ts`, `components.tsx`) and **no barrel `index.ts`** files.
-  Import the real file. The one exception is `@shared/components/ui`, the shared primitives
-  (`Group`, `Row`, `Icon`, `Stepper`…), which every screen uses.
+  Import the real file. The exceptions are `@shared/theme` (the design tokens) and
+  `@shared/components/ui`, the shared primitives (`Group`, `Row`, `Icon`, `Stepper`…).
 - **Keep import lists short**: one import line per module (lint enforces it), and when a screen pulls
   in many Contexts just to wire one behaviour (pull to refresh across six of them), put that in a hook
   beside the screen (`useTodayRefresh`) so the screen imports one thing.

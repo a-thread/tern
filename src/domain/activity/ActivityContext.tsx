@@ -97,6 +97,7 @@ const [ActivityContext, useActivity] =
     'ActivityProvider',
   );
 export { useActivity };
+// Optional: null outside the provider reads the same as not synced yet.
 const LastSyncedContext = createContext<Date | null>(null);
 
 /** Steps, rest days, the streak and today's step/rest awards. Inside Settings and Waypoints. */
