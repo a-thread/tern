@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
@@ -19,8 +19,10 @@ type Props = NativeStackScreenProps<RootStackParamList, 'DayNote'>;
 export default function DayNoteScreen({ navigation }: Props) {
   const s = useStyles();
   const { day, today, editable } = useViewedDay();
-  const { onDay, save, clearDay } = useDayNotes();
-  const [text, setText] = useState(onDay?.text ?? '');
+  const { onDay, save, clearDay, loaded, reload } = useDayNotes();
+  // Null until something is typed, so a note read after opening still shows.
+  const [typed, setText] = useState<string | null>(null);
+  const text = typed ?? onDay?.text ?? '';
   const dayLabel = dayWord(day, today);
   const blank = cleanDayNote(text) === undefined;
 
@@ -28,13 +30,20 @@ export default function DayNoteScreen({ navigation }: Props) {
   // text stays on screen, so nothing typed is lost without the person seeing why.
   const closedNote = t('dayNote.dayNote.canNoLongerBe', { dayLabel });
 
+  // Opening the sheet retries a failed read, before anything is typed over it.
+  useEffect(() => {
+    if (!loaded) reload();
+    // Only on opening.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const onSave = () => {
     // Emptying a saved note deletes it, so it asks first, as Remove does.
     if (blank && onDay) {
       remove();
       return;
     }
-    // Refused only when the day has closed, which the field already explains.
+    // Refused when the day has closed, which the field explains, or with a message.
     if (save(text)) navigation.goBack();
   };
 
