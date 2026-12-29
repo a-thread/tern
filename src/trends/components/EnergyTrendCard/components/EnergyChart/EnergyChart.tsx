@@ -62,8 +62,16 @@ export function EnergyChart({ points }: { points: readonly EnergyPoint[] }) {
                 />
               </React.Fragment>
             ) : (
-              // One estimate on its own has no line to draw.
+              // One estimate on its own has no line to draw, so its band is an upright bar.
               <React.Fragment key={run.dots[0].x}>
+                <Line
+                  x1={run.dots[0].x}
+                  x2={run.dots[0].x}
+                  y1={run.dots[0].high}
+                  y2={run.dots[0].low}
+                  stroke={colors.auroraTint}
+                  strokeWidth={10}
+                />
                 <Circle
                   cx={run.dots[0].x}
                   cy={run.dots[0].logged}

@@ -1,6 +1,12 @@
 import type { EnergyPoint } from '@/domain/food/models/energyBalance';
 
-type Dot = { x: number; use: number; logged: number };
+type Dot = {
+  x: number;
+  use: number;
+  logged: number;
+  low: number;
+  high: number;
+};
 /** Neighbouring points with an estimate; a gap in the history starts a new one. */
 type Run = { dots: Dot[]; use: string; logged: string; band: string };
 
@@ -28,7 +34,15 @@ export function energyShape(points: readonly EnergyPoint[]): {
   const at = (px: number, py: number) => `${px.toFixed(1)},${py.toFixed(1)}`;
 
   const dots = points.map(({ burn }, i) =>
-    burn ? { x: x(i), use: y(burn.kcal), logged: y(burn.meanIntake) } : null,
+    burn
+      ? {
+          x: x(i),
+          use: y(burn.kcal),
+          logged: y(burn.meanIntake),
+          low: y(burn.low),
+          high: y(burn.high),
+        }
+      : null,
   );
 
   const groups: number[][] = [];
@@ -39,8 +53,7 @@ export function energyShape(points: readonly EnergyPoint[]): {
   });
   const runs = groups.map((group) => {
     const inRun = group.map((i) => dots[i]!);
-    const edge = (key: 'low' | 'high') =>
-      group.map((i) => at(x(i), y(points[i].burn![key])));
+    const edge = (key: 'low' | 'high') => inRun.map((d) => at(d.x, d[key]));
     return {
       dots: inRun,
       use: inRun.map((d) => at(d.x, d.use)).join(' '),

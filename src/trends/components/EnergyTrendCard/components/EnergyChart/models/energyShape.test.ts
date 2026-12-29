@@ -32,5 +32,7 @@ describe('energyShape', () => {
     const { dots } = energyShape([point(2100)]);
     expect(dots[0]).toMatchObject({ x: EnergyChartSize.W / 2 });
     expect(Number.isFinite(dots[0]!.use)).toBe(true);
+    expect(dots[0]!.high).toBeLessThan(dots[0]!.use);
+    expect(dots[0]!.low).toBeGreaterThan(dots[0]!.use);
   });
 });
