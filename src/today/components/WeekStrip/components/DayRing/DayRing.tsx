@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, Easing } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
-import { font } from '@shared/theme';
+import { font, space, radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { FrostMark } from './components/FrostMark/FrostMark';
@@ -75,7 +75,7 @@ function DayRingBase({
     return frozen ? colors.ringTrackFrozen : colors.ringTrack;
   }
   return (
-    <View style={{ alignItems: 'center', gap: 4 }}>
+    <View style={{ alignItems: 'center', gap: space.xs }}>
       <View
         style={[cs.outline, selected && { borderColor: colors.glacierDeep }]}
       >
@@ -142,7 +142,7 @@ const useCs = themedStyles(({ colors, typography }) =>
     },
     outline: {
       padding: 3,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1.5,
       borderColor: 'transparent',
     },

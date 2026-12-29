@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { font, radius, space } from '@shared/theme';
+import { radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Group, Icon, IconBadge, Row } from '@shared/components/ui';
 import { healthAppName } from '@shared/utils/healthApp';
@@ -122,7 +122,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       marginHorizontal: space.xs + 2,
     },
     heading: typography.heading,
-    count: { fontFamily: font.body, fontSize: 12.5, color: colors.ink2 },
+    count: typography.meta,
     todo: {
       width: 28,
       height: 28,

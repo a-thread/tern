@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, type HostInstance } from 'react-native';
 
-import { font, radius, space } from '@shared/theme';
+import { radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { t } from '@shared/i18n/i18n';
@@ -110,19 +110,18 @@ export function CalmDayHero({
   );
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     chip: {
       alignSelf: 'center',
       backgroundColor: colors.coralTint,
       borderRadius: radius.pill,
-      paddingHorizontal: 12,
+      paddingHorizontal: space.md,
       paddingVertical: 6,
       marginTop: space.md,
     },
     chipText: {
-      fontFamily: font.semibold,
-      fontSize: 11.5,
+      ...typography.label,
       color: colors.coral,
     },
   }),
