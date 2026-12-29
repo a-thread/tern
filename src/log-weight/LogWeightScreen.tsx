@@ -112,10 +112,9 @@ export default function LogWeightScreen({ navigation }: Props) {
     return list;
   }, [weight, rulerStart]);
 
-  const week = weightTrendFor(weightEntries, 7);
-  const weekAvgLb = week.length
-    ? week.reduce((a, b) => a + b, 0) / week.length
-    : null;
+  // A month, so weekly weigh-ins still make a line.
+  const recent = weightTrendFor(weightEntries, 30);
+  const trendLb = recent.at(-1);
 
   const save = () => {
     const value = typedOrCurrent();
@@ -225,19 +224,16 @@ export default function LogWeightScreen({ navigation }: Props) {
         </Pressable>
       ) : null}
 
-      {weekAvgLb !== null ? (
+      {trendLb !== undefined ? (
         <>
-          <GroupLabel>{t('logWeight.logWeight.thisWeek')}</GroupLabel>
-          <View style={s.weekCard}>
-            <View style={s.weekTop}>
-              <Text style={s.weekVal}>{formatWeight(weekAvgLb)}</Text>
-              <Text style={s.weekSub}>
-                {t('logWeight.logWeight.n7DayAverage')}
-              </Text>
-            </View>
+          <GroupLabel>{t('logWeight.logWeight.trend')}</GroupLabel>
+          <View style={s.trendCard}>
+            <Text style={s.trendValue}>{formatWeight(trendLb)}</Text>
             {/* One value has no line to draw, and its fill would look like a spike. */}
-            {week.length > 1 ? (
-              <WeightTrend trend={week} spread={0.5} height={44} />
+            {recent.length > 1 ? (
+              <View style={s.trendChart}>
+                <WeightTrend trend={recent} spread={0.5} height={44} />
+              </View>
             ) : null}
           </View>
         </>
@@ -343,23 +339,17 @@ const useStyles = themedStyles(({ colors, typography }) =>
       fontSize: 13.5,
       color: colors.coral,
     },
-    weekCard: {
+    trendCard: {
       backgroundColor: colors.card,
       borderRadius: radius.lg,
       padding: space.md + 1,
     },
-    weekTop: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'baseline',
-      marginBottom: space.sm,
-    },
-    weekVal: {
+    trendValue: {
       fontFamily: font.displayMedium,
       fontSize: 19,
       color: colors.ink,
     },
-    weekSub: typography.caption,
+    trendChart: { marginTop: space.sm },
     row: {
       flexDirection: 'row',
       alignItems: 'center',

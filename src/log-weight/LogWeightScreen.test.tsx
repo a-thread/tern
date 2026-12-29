@@ -56,32 +56,28 @@ async function weighedIn(...weighIns: [daysAgo: number, lb: number][]) {
   return backend;
 }
 
-it('averages only the last 7 days, not the last 7 weigh-ins', async () => {
-  show(await weighedIn([30, 200], [0, 180]));
+it('shows the smoothed trend, charted over the last 30 days', async () => {
+  show(await weighedIn([29, 200], [0, 180]));
 
-  // The trend is 200 a month ago and 194 today.
+  // The trend is 200 at the first weigh-in and 194 today.
   expect(await screen.findByText('194.0 lb')).toBeTruthy();
-});
-
-it('counts a weigh-in six days ago, and charts the week', async () => {
-  show(await weighedIn([6, 200], [0, 180]));
-
-  expect(await screen.findByText('197.0 lb')).toBeTruthy();
+  expect(screen.getByText('Trend')).toBeTruthy();
   expect(screen.UNSAFE_queryByType(WeightTrend)).not.toBeNull();
 });
 
-it('draws no chart for a single weigh-in, which would look like a spike', async () => {
-  show(await weighedIn([0, 180]));
+it('keeps the trend up between weekly weigh-ins, with no chart for only one', async () => {
+  show(await weighedIn([20, 200]));
 
-  expect(await screen.findByText('180.0 lb')).toBeTruthy();
+  // A chart of one value would look like a spike.
+  expect(await screen.findByText('200.0 lb')).toBeTruthy();
   expect(screen.UNSAFE_queryByType(WeightTrend)).toBeNull();
 });
 
-it('shows no weekly average without a weigh-in in the last 7 days', async () => {
-  show(await weighedIn([7, 200]));
+it('shows no trend without a weigh-in in the last 30 days', async () => {
+  show(await weighedIn([30, 200]));
 
   expect(await screen.findByDisplayValue('200.0')).toBeTruthy();
-  expect(screen.queryByText('7-day average')).toBeNull();
+  expect(screen.queryByText('Trend')).toBeNull();
 });
 
 it("writes the weight and the steps with the language's decimal mark", async () => {
