@@ -24,9 +24,8 @@ const ZOOM_MS = 360;
 type Touch = { pageX: number; pageY: number };
 
 /**
- * Redrawing is too slow to follow a finger, so gestures move the drawing as a picture
- * (`moveStyle`) and redraw at `zoom` when they stop. A new `home` or `resetKey` keeps the whole
- * route or becomes the new close-up, since a pinched zoom doesn't map across projections.
+ * Redrawing can't follow a finger, so gestures move a picture (`moveStyle`), then redraw.
+ * A new `home` or `resetKey` goes to `home` (a pinch doesn't map across views), or stays whole.
  */
 export function useMapZoom({
   width,
@@ -42,7 +41,6 @@ export function useMapZoom({
   /** Called as a pinch, drag or glide begins, to clear anything placed for the old zoom. */
   onGestureStart: () => void;
 }) {
-  /** The zoom the map is drawn at. */
   const [zoom, setZoom] = useState<MapZoom>(NO_ZOOM);
   /** Where the map is headed: ahead of `zoom` during a glide, so the button changes on the tap. */
   const [aim, setAim] = useState<MapZoom>(NO_ZOOM);
@@ -257,9 +255,7 @@ export function useMapZoom({
 
   const whole = isWhole(aim);
   return {
-    /** The zoom the map is drawn at: its dots, line widths and labels are placed for this. */
     zoom,
-    /** Where a tap landed in the frame. */
     tapPoint: (e: GestureResponderEvent) => framePoint(e.nativeEvent),
     /** While true, the screen isn't drawn at `zoom`, so taps can't be placed. */
     moving: () => glide.current !== null || start.current !== null,
@@ -272,7 +268,6 @@ export function useMapZoom({
           : zoomAbout(live.current, about, about, to, width, height),
       );
     },
-    /** Showing the whole route, at normal size and north up. */
     whole,
     /** From the whole route to the close-up, or from anywhere else out to the whole route. */
     toggleWhole: () => choose(whole ? home : NO_ZOOM),
@@ -283,7 +278,6 @@ export function useMapZoom({
       onTouchStart: measureFrame,
       ...responder.panHandlers,
     },
-    /** The picture's move while a gesture or glide is under way; still otherwise. */
     moveStyle: {
       transformOrigin: 'top left' as const,
       transform: [

@@ -33,13 +33,10 @@ import { t } from '@shared/i18n/i18n';
 const HISTORY_DAYS = 180;
 
 type MovementContextValue = {
-  /** False until movement has loaded once. */
   ready: boolean;
   /** The last reads succeeded: only then does a missing entry mean none. */
   loaded: boolean;
-  /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
-  /** Movement tracking is switched on in Settings. */
   enabled: boolean;
   /** Everything loaded, manual and from Health Connect, oldest first. */
   entries: MovementEntry[];
@@ -72,9 +69,7 @@ type MovementContextValue = {
   ) => boolean;
   /** Removes a manual entry; workouts from Health Connect can't be removed here. */
   remove: (id: string) => void;
-  /** Entries from `from` to `to` inclusive, for Trends. */
   loadRange: (from: string, to: string) => Promise<MovementEntry[]>;
-  /** Whether workouts can be read from the health app in this build. */
   workoutsAvailable: boolean;
   /** Whether Tern may read workouts, whatever the Workouts switch says. */
   workoutsAccess: HealthAccess;

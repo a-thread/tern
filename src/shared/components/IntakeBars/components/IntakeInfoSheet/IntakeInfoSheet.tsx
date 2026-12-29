@@ -12,7 +12,6 @@ import {
 } from './models/intakeInfoCopy';
 import { t } from '@shared/i18n/i18n';
 
-/** A short explainer for the calories and macros slides, as a sheet that slides up from the bottom. */
 export function IntakeInfoSheet({
   kind,
   visible,
@@ -25,13 +24,11 @@ export function IntakeInfoSheet({
   kind: IntakeInfoKind;
   /** Protein set as a minimum to reach (Settings), which the macros copy explains. */
   proteinAsMinimum: boolean;
-  /** The macro split, which the card no longer shows. */
   split?: MacroSplit | null;
   /** Fiber's minimum and its source, while fiber is shown. */
   fiber?: FiberInfo | null;
   visible: boolean;
   onClose: () => void;
-  /** Runs the sheet's action link, when its copy has one. */
   onAction?: () => void;
 }) {
   const s = useStyles();

@@ -7,7 +7,6 @@ import { themedStyles } from '@shared/theme/useTheme';
 // Optional on purpose: outside a tab button nothing is being pressed.
 export const TabPressedContext = createContext(false);
 
-/** A capsule behind a tab's icon: coral on the current tab, grey while another is pressed. */
 export function TabPill({
   focused,
   children,

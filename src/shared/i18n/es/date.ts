@@ -21,7 +21,6 @@ export const date: Messages<typeof en> = {
     friday: 'V',
     saturday: 'S',
   },
-  /** "12" with an am/pm switch, or "24". */
   hourCycle: '12',
   weekdayShort: {
     sunday: 'dom',
@@ -70,6 +69,5 @@ export const date: Messages<typeof en> = {
   // \u00a0 keeps "7:00 a. m." on one line.
   am: '{{hour}}:{{minute}}\u00a0a.\u00a0m.',
   pm: '{{hour}}:{{minute}}\u00a0p.\u00a0m.',
-  /** The switch between the two halves of a 12-hour clock. */
   meridiem: { am: 'a.\u00a0m.', pm: 'p.\u00a0m.' },
 };

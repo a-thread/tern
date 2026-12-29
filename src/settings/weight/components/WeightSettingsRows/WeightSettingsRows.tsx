@@ -10,7 +10,6 @@ import { useWeight } from '@/domain/weight/WeightContext';
 import { Units } from '@shared/utils/units';
 import { t } from '@shared/i18n/i18n';
 
-/** Whether weight is tracked at all, and the optional goal weight that draws a line on the trend. */
 export function WeightSettingsRows() {
   const s = useStyles();
   const { settings, updateSettings } = useSettings();

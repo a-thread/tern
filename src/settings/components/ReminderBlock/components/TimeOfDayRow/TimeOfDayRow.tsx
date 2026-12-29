@@ -32,7 +32,6 @@ export default function TimeOfDayRow({
   /** Minutes after midnight. */
   minutes: number;
   onChange: (minutes: number) => void;
-  /** How far − / + moves the minutes. */
   minuteStep: number;
   /** Indent under a reminder's toggle (default). */
   nested?: boolean;

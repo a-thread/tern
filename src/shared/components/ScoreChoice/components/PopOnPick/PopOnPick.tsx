@@ -5,7 +5,6 @@ import { usePickPop } from './hooks/usePickPop';
 import { PickBurst } from '@shared/components/PickBurst/PickBurst';
 import type { BurstLook } from '@shared/components/PickBurst/models/burstLook';
 
-/** One choice's tile: it bounces and throws sparkles when it's picked. */
 export function PopOnPick({
   picked,
   enabled,
@@ -17,7 +16,6 @@ export function PopOnPick({
 }: {
   picked: boolean;
   enabled: boolean;
-  /** The sparkles' color. */
   color: string;
   look: BurstLook;
   flat: boolean;

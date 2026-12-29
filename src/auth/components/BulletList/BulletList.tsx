@@ -6,7 +6,6 @@ import { themedStyles } from '@shared/theme/useTheme';
 
 export type Bullet = { text: string; lead?: string };
 
-/** A short list with hanging indents, so a wrapped line lines up with its text, not the dot. */
 export function BulletList({ items }: { items: Bullet[] }) {
   const s = useStyles();
   return (

@@ -1,9 +1,7 @@
 import { t } from '@shared/i18n/i18n';
 import { listText } from '@shared/i18n/listText';
 
-/** When "Today so far" folds into one summary row. */
 export class DoneFold {
-  /** More done rows than this fold. */
   static readonly MAX_ROWS = 4;
   /** How many the summary names before "+N more". */
   static readonly NAMED = 2;
@@ -22,7 +20,6 @@ export function foldedRows<T extends { right?: unknown }>(
   return quiet.length > 1 ? quiet : null;
 }
 
-/** "Slept 7 h 20 m, took metformin, +2 more". */
 export function foldSummary(briefs: readonly string[]): string {
   const named = capitalize(listText(briefs.slice(0, DoneFold.NAMED), 'comma'));
   const more = briefs.length - DoneFold.NAMED;
@@ -31,7 +28,6 @@ export function foldSummary(briefs: readonly string[]): string {
     : named;
 }
 
-/** Everything in the fold, for a screen reader. */
 export function foldLabel(heading: string, briefs: readonly string[]): string {
   return t('today.doneList.foldLabel', {
     heading,

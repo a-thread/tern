@@ -7,7 +7,6 @@ export class UnwellDayWindow {
   static readonly AHEAD_DAYS = 3;
 }
 
-/** Days that can be marked or unmarked: a week back through a few days ahead. */
 export function canEditUnwellDay(day: string, today: string): boolean {
   return (
     day >= addDays(today, -UnwellDayWindow.BACK_DAYS) &&

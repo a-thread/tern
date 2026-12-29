@@ -36,7 +36,6 @@ export function ReminderBlock({
   );
 }
 
-/** A reminder's time of day: hour, minutes (by the reminder step) and am / pm. */
 export function ReminderTimeRow({
   label,
   minutes,

@@ -4,7 +4,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
-/** A one-line confirmation ("Added to Lunch: Oats") shown while Add food stays open. */
 export default function AddedBanner({
   message,
   dark = false,

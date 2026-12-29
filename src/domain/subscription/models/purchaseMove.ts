@@ -7,7 +7,6 @@ export interface PendingMove {
   clear(): Promise<void>;
 }
 
-/** What moving a purchase needs from the store. */
 export interface PurchaseAccount {
   /** Plus was bought on this phone without signing in. */
   phoneHasPlus(): Promise<boolean>;

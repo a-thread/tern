@@ -18,7 +18,6 @@ import {
 import { t } from '@shared/i18n/i18n';
 import { formatDecimal, formatNumber } from '@shared/i18n/formatNumber';
 
-/** How far back a summary for an appointment reaches. */
 export enum SummarySpan {
   TwoWeeks = 14,
   FourWeeks = 28,
@@ -48,7 +47,6 @@ const MEAL_NAMES: Record<string, string> = Object.fromEntries(
   Meals.OPTIONS.map((o) => [o.key, o.label]),
 );
 
-/** A weigh-in's local day, from when it was logged. */
 const dayOf = (iso: string) => {
   const d = new Date(iso);
   const pad = (n: number) => String(n).padStart(2, '0');

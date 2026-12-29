@@ -1,4 +1,3 @@
-/** What a password and a name must satisfy. */
 export class AccountLimits {
   /** Matches Lichen (and Supabase's default minimum). */
   static readonly MIN_PASSWORD_LENGTH = 6;

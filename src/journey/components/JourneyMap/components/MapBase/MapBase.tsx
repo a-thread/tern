@@ -12,7 +12,6 @@ export const MapBase = React.memo(function MapBase({
   k,
 }: {
   shape: MapShape;
-  /** The whole route, as an SVG path. */
   path: string;
   /** Which migration this is: a finished one stays underneath; the first shows the way dashed. */
   lap: number;

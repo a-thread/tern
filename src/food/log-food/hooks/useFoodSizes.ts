@@ -42,7 +42,6 @@ export function useFoodSizes(result: SearchResult): {
   return { food, loading: !known && !waited && !result.last };
 }
 
-/** How many foods near the top of a search list get their sizes fetched, and how answers are gathered. */
 export class SizePrefetch {
   static readonly TOP = 8;
 
@@ -50,7 +49,6 @@ export class SizePrefetch {
   static readonly GATHER_MS = 150;
 }
 
-/** Prefetches sizes for the first few, so opening one doesn't wait. */
 export function useListSizes<T extends SearchResult>(foods: T[]): T[] {
   const [version, setVersion] = useState(0);
   const isWanted = (f: T, i: number) =>

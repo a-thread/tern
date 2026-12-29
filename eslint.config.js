@@ -3,10 +3,8 @@ const globals = require('globals');
 
 module.exports = [
   ...expoConfig,
-  // Edge Function entry points run on Deno (npm: imports, the Deno global); their logic
-  // lives beside them in plain modules that are linted and tested like the app. The Journey
-  // map generator imports map packages that are only installed while it runs. `.claude/` holds
-  // other checkouts of the repo (worktrees), which aren't this one's code.
+  // Edge Function entries run on Deno (their logic is linted beside them), the map generator's
+  // packages aren't installed, and `.claude/` holds other checkouts.
   {
     ignores: [
       '.claude/**',

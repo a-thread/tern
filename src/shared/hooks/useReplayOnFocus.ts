@@ -3,7 +3,6 @@ import { useFocusEffect } from '@react-navigation/native';
 
 import { shouldReplay, type LastPlay } from './replayPolicy';
 
-/** Returns a key for replaying entrance animations when the screen regains focus. */
 export function useReplayOnFocus(value: number): number {
   const [replayKey, setReplayKey] = useState(0);
   const last = useRef<LastPlay | null>(null);

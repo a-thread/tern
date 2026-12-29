@@ -81,7 +81,6 @@ export function TipTile({
           style={{
             transform: [
               {
-                // Up out of the water and back, landing with a small splash of a bounce.
                 translateY: leap.interpolate({
                   inputRange: [0, 0.4, 0.75, 0.9, 1],
                   outputRange: [0, -14, 0, -3, 0],

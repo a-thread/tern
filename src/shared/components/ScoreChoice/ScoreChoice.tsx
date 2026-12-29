@@ -23,7 +23,6 @@ export function ScoreChoice({
 }: {
   /** The word for each score, lowest first. */
   words: readonly string[];
-  /** The question, for screen readers ("Fullness"). */
   label: string;
   value: number | null;
   onChange: (score: number) => void;
@@ -35,7 +34,6 @@ export function ScoreChoice({
   compact?: boolean;
   /** The picked choice springs, with a light tap. */
   lively?: boolean;
-  /** What the pick throws when `lively`. */
   burst?: BurstLook;
 }) {
   const { colors } = useTheme();

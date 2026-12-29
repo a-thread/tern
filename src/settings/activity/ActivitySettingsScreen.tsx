@@ -9,7 +9,6 @@ import { MovementSettingsRows } from './components/MovementSettingsRows/Movement
 import { useSettingsNavigation } from '../../navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 
-/** Settings › Steps and activity: the step goal, rest days, movement, and the streak alert. */
 export default function ActivitySettingsScreen() {
   const navigation = useSettingsNavigation();
   return (

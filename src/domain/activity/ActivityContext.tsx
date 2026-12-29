@@ -56,7 +56,6 @@ type ActivityContextValue = {
   status: HealthAccess;
   /** Whether the phone's health app is there; Health Connect can be missing or out of date. */
   healthApp: HealthAppState;
-  /** Opens the store to install or update the health app. */
   openHealthStore: () => Promise<void>;
   /** Opens the health app's settings, where a permission it won't ask for again can be turned on. */
   openHealthSettings: () => Promise<void>;

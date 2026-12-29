@@ -5,7 +5,6 @@ import { t } from '@shared/i18n/i18n';
 export const mealWord = (meal: Meal) => t(`domain.mealWord.${meal}`);
 
 export class Meals {
-  /** The meals that count toward the "logging all meals" rule. */
   static readonly CORE: Meal[] = [Meal.Breakfast, Meal.Lunch, Meal.Dinner];
 
   static readonly ALL: Meal[] = [

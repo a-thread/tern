@@ -8,7 +8,6 @@ import { CalorieTargetPicker } from '@shared/components/CalorieTargetPicker/Calo
 import { AdaptiveTargetCard } from './components/AdaptiveTargetCard/AdaptiveTargetCard';
 import { t } from '@shared/i18n/i18n';
 
-/** The Calories tab of Targets: the daily target, the intake-bar zone, and the adaptive suggestion. */
 export function CaloriesTab() {
   const { settings } = useSettings();
   const zone = resolveZone(settings.calorieZone, settings.calorieTarget);

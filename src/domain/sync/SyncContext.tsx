@@ -11,7 +11,6 @@ import React, {
 import type { SyncEngine } from '@shared/backend/sync/syncEngine';
 import { useSyncSchedule } from './hooks/useSyncSchedule';
 
-/** A phone that syncs with an account: its engine, and word of each local write. */
 export type SyncHandle = {
   engine: SyncEngine;
   onLocalWrite: (listener: () => void) => () => void;

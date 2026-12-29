@@ -1,6 +1,5 @@
 import type { HealthConsentRecord } from './models/healthConsent';
 
-/** The account's consent to keep health data on the server. */
 export interface ConsentRepository {
   /** What was agreed to, or null if never (or withdrawn). */
   get(): Promise<HealthConsentRecord | null>;

@@ -211,7 +211,7 @@ describe('adding a saved meal to the log', () => {
       ['Oats', '40 g', 150],
       ['Banana', '1 medium (118 g)', 105],
     ]);
-    expect(new Set(lunch.map((f) => f.id)).size).toBe(2); // fresh ids
+    expect(new Set(lunch.map((f) => f.id)).size).toBe(2);
     expect(
       (await backend.food.load(dayKey())).filter((f) => f.meal === Meal.Lunch),
     ).toHaveLength(2);
@@ -339,8 +339,8 @@ describe('editing a saved meal', () => {
 
     act(() => {
       result.current.saved.startDraft(original.id);
-      result.current.saved.stepDraftItem(0, 0.5); // Oats 1 -> 1.5
-      result.current.saved.removeDraftItem(1); // drop Banana
+      result.current.saved.stepDraftItem(0, 0.5);
+      result.current.saved.removeDraftItem(1);
       result.current.saved.addDraftItem(item('Coffee'));
     });
     expect(

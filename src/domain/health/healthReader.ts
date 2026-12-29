@@ -7,6 +7,5 @@ export interface HealthReader<T> {
   connect(): Promise<HealthAccess>;
   /** From day `from` to `to` inclusive; empty unless connected. */
   getRange(from: string, to: string): Promise<T>;
-  /** Drops anything cached, so the next read asks the health app again. */
   forget?(): void;
 }

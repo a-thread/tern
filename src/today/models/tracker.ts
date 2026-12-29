@@ -1,4 +1,3 @@
-/** The things Today keeps track of, one hook each. */
 export enum TrackerId {
   Sleep = 'sleep',
   Meals = 'meals',

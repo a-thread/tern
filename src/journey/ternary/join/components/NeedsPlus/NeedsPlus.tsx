@@ -24,7 +24,6 @@ export function NeedsPlus({ code }: { code: string }) {
   const navigation = useTernaryNavigation();
   const hasCode = code.length === TernaryRules.INVITE_LENGTH;
 
-  // Back to wherever they were before the ternary opened.
   const leave = () => navigation.getParent()?.goBack();
 
   // Plus is on, yet this log is staying on the phone: there is nothing to sell or sign in to.

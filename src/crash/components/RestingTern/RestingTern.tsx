@@ -9,11 +9,9 @@ class LandingSprite {
   static readonly CELL = { w: 2416 / 18, h: 130 };
   /** The last frame: standing, wings folded. */
   static readonly REST_FRAME = 17;
-  /** How far down the cell the feet are. */
   static readonly FEET_Y = 87 / 130;
 }
 
-/** A still tern standing on a line of ground; decoration only. */
 export default function RestingTern({ width = 120 }: { width?: number }) {
   const s = useStyles();
   const height = (width * LandingSprite.CELL.h) / LandingSprite.CELL.w;

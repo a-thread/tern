@@ -17,7 +17,6 @@ export function Letter() {
     <Card>
       <Text style={s.first}>{t('settings.letter.iMadeTernFor')}</Text>
       {whole ? (
-        // Fades in, or appears at once with Reduce Motion on.
         <FadeIn>
           <LetterRest />
         </FadeIn>

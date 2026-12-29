@@ -1,4 +1,3 @@
-/** The tab bar. */
 export const navigation = {
   tabs: {
     today: 'Today',

@@ -299,7 +299,6 @@ export async function getUsdaPortionsWith(
   return portions;
 }
 
-/** The measures as USDA wrote them, for the development log. */
 const rawMeasuresText = (ms: UsdaMeasure[]) =>
   ms.length
     ? ms

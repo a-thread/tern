@@ -15,7 +15,6 @@ export type RouteInfo = {
   id: RouteId;
   /** As it's offered when starting a ternary: "The Greenland route". */
   name: string;
-  /** One line on what makes it this route. */
   summary: string;
   stops: RouteStop[];
 };

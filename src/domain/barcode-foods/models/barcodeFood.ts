@@ -9,12 +9,10 @@ export type BarcodeFood = {
   item: Omit<FoodEntry, 'id' | 'meal'>;
 };
 
-/** How a barcode food's item is stored. */
 const ItemShape = new StoredShape(1);
 
 export const storedItem = (item: BarcodeFood['item']) => ItemShape.stamp(item);
 
-/** Null when the stored item isn't usable. */
 export function readItem(raw: unknown): BarcodeFood['item'] | null {
   const item = ItemShape.read(raw) as BarcodeFood['item'] | null;
   if (!item || typeof item.name !== 'string') return null;

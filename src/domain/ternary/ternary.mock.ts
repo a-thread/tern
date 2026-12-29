@@ -8,15 +8,11 @@ import {
   type TernaryMember,
 } from './models/ternary';
 
-/** Sample data only: a ternary to try the screens with, and made-up friends to show in one. */
-
-/** A friend's recipe in both samples: names and foods. */
 const LENTIL_SOUP = {
   name: 'Red lentil soup',
   foods: ['Red lentils', 'Carrot', 'Onion', 'Cumin', 'Coconut milk', 'Lime'],
 };
 
-/** A ternary to try the screens with: two friends, one resting and one quiet. */
 export function sampleTernary(today: string): Ternary {
   return {
     id: 'sample-ternary',
@@ -100,7 +96,6 @@ export class SampleFriends {
     return `${SampleFriends.ID_PREFIX}${name}`;
   }
 
-  /** A fish from Maya, waiting today. */
   static fish(today: string): Fish[] {
     return [
       {
@@ -132,7 +127,6 @@ export class SampleFriends {
     ];
   }
 
-  /** Two recipes at the stop the shared bird rests at (`stop`), one from an earlier stop. */
   static dishes(stop: string, earlier: string): Dish[] {
     return [
       {

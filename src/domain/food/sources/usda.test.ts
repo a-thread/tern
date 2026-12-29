@@ -8,9 +8,8 @@ import {
 } from './usda';
 import { FoodSource } from '../models/foodSource';
 
-// Portion values are real USDA "food details" data (apples, white rice, pita).
-// The search-result shape is written from USDA's documentation; confirm it
-// against a live response when a key is available.
+// Portions are real USDA data. The search-result shape is from USDA's docs:
+// confirm it against a live response when a key is available.
 const apple: UsdaFood = {
   fdcId: 171689,
   description: 'Apples, raw, without skin',

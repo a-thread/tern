@@ -1,6 +1,5 @@
 import { Units } from '@shared/utils/units';
 
-/** Seed data only — the values SettingsContext initializes from. */
 export const settingsSeed = {
   units: Units.Imperial as Units,
   stepGoal: 4800,

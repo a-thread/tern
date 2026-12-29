@@ -12,9 +12,7 @@ import {
 } from './savedMeals';
 import { t } from '@shared/i18n/i18n';
 
-/** How a saved or recent meal can be scaled when it is logged. */
 export class MealScale {
-  // ---------------------------------------------------------------- scaling
   static readonly STEP = 0.25;
 
   static readonly MIN = 0.25;
@@ -22,7 +20,6 @@ export class MealScale {
   static readonly MAX = 10;
 }
 
-/** Moves a whole-meal scale by one step, within limits. */
 export function stepScale(scale: number, direction: 1 | -1): number {
   const next =
     Math.round((scale + direction * MealScale.STEP) / MealScale.STEP) *
@@ -35,8 +32,6 @@ export const scaledTotals = (items: SavedMealItem[], scale: number) =>
   dayTotals(
     items.map((i) => ({ ...i, servings: scaleServings(i.servings, scale) })),
   );
-
-// ------------------------------------------------------------------ drafts
 
 /** A meal being built or edited, before it is saved. `id` is null for a new meal. */
 export type MealDraft = {

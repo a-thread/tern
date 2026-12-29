@@ -2,7 +2,6 @@ import type { AppSettings } from '../../settings/models/appSettings';
 import { worthSuggesting } from './energyBalance';
 import type { TargetAdvice } from './targetAdvice';
 
-/** The settings these rules read. */
 export type PromptSettings = Pick<
   AppSettings,
   | 'trackFood'
@@ -15,7 +14,6 @@ export type PromptSettings = Pick<
   | 'lastSuggestionWeek'
 > & { onboarding: Pick<AppSettings['onboarding'], 'estimateOfferHidden'> };
 
-/** Where someone stands with the adaptive target. */
 export enum TargetAccess {
   /** Calories or weight aren't tracked, so it has nothing to work from. */
   NotTracked = 'notTracked',
@@ -26,7 +24,6 @@ export enum TargetAccess {
   On = 'on',
 }
 
-/** The one thing to put in front of them, if anything. */
 export enum TargetPrompt {
   None = 'none',
   /** The log can power the target: turn it on, or get Plus. */
@@ -35,12 +32,10 @@ export enum TargetPrompt {
   Suggestion = 'suggestion',
 }
 
-/** What Targets says under the estimate when there is no suggestion to show. */
 export enum TargetNote {
   None = 'none',
   Fits = 'fits',
   CutHeldBack = 'cutHeldBack',
-  /** A different target was suggested and answered this week. */
   NextWeek = 'nextWeek',
 }
 
@@ -56,7 +51,6 @@ export function targetAccess(
   return adaptTarget ? TargetAccess.On : TargetAccess.Off;
 }
 
-/** Whether it may still be offered: not yet on, and the offer never turned down. */
 function mayOffer(access: TargetAccess, settings: PromptSettings): boolean {
   return (
     (access === TargetAccess.Locked || access === TargetAccess.Off) &&
@@ -86,7 +80,6 @@ export function targetPrompt({
   holding: boolean;
   week: string;
 }): TargetPrompt {
-  // No prompt for someone who hides calories or is unwell.
   if (!settings.showCalories || holding) return TargetPrompt.None;
 
   if (mayOffer(access, settings)) {

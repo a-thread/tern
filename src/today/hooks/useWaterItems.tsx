@@ -8,7 +8,6 @@ import { WaterAddButton } from '../components/WaterAddButton/WaterAddButton';
 import { TrackerId, TrackerOrder } from '../models/tracker';
 import type { TodayItem } from './todayItem';
 
-/** Water under the goal, with a quick add; the day's water once the goal is met. */
 export function useWaterItems(): TodayItem[] {
   const { isToday, editable } = useViewedDay();
   const water = useWater();

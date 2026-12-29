@@ -20,14 +20,12 @@ export function lineStartFor(bedAt: string): Date {
   return d;
 }
 
-/** Where a time sits on the line. */
 export const offsetOf = (start: Date, iso: string) =>
   Math.min(
     Math.max(Math.round((Date.parse(iso) - start.getTime()) / MINUTE), 0),
     SleepTimeline.LENGTH,
   );
 
-/** An offset on the line, as ISO. */
 export const isoAt = (start: Date, offset: number) =>
   new Date(start.getTime() + offset * MINUTE).toISOString();
 

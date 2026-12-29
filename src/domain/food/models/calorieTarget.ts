@@ -1,4 +1,3 @@
-/** The daily calorie target's slider range, how it steps, and its quick-change chips. */
 export class CalorieTarget {
   static readonly MIN = 1200;
   static readonly MAX = 3500;
@@ -10,7 +9,6 @@ export class CalorieTarget {
     { label: '+20%', factor: 1.2 },
   ] as const;
 
-  /** Rounds to the slider's step and keeps it in range. */
   static clamp(n: number): number {
     return Math.min(
       Math.max(

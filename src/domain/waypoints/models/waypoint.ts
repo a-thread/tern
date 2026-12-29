@@ -15,7 +15,6 @@ export enum WaypointSource {
   Dinner = 'dinner',
   /** A one-time bonus at a streak milestone; the only source whose points vary (see `StreakBonuses`). */
   Streak = 'streak',
-  /** Logging any movement in a day: a walk, a swim, a class. */
   Movement = 'movement',
   /**
    * The shared bird of your ternary reaching a stop, at most once a week. The one source not
@@ -24,14 +23,12 @@ export enum WaypointSource {
   Arrival = 'arrival',
 }
 
-/** One award in the ledger. */
 export type LedgerEvent = {
   source: WaypointSource;
   day: string;
   points: number;
 };
 
-/** Distinct days that earned at least one waypoint. */
 export function daysWithWaypoints(events: readonly LedgerEvent[]): number {
   // A ternary's arrival isn't earned by anything done that day, so a day with only that
   // isn't a day you showed up.
@@ -40,7 +37,6 @@ export function daysWithWaypoints(events: readonly LedgerEvent[]): number {
   ).size;
 }
 
-/** What earns waypoints. */
 export class WaypointRules {
   /** Behavior only (docs/design.md). The streak's `points` is the first milestone's bonus. */
   static readonly ALL: { id: WaypointSource; label: string; points: number }[] =
@@ -121,7 +117,6 @@ export class WaypointRules {
   ];
 }
 
-/** The rules as a list for people to read, with the three meals folded into one line. */
 export const listedRules = () =>
   WaypointRules.ALL.filter(
     (r) => r.id !== WaypointSource.Lunch && r.id !== WaypointSource.Dinner,
@@ -131,7 +126,6 @@ export const listedRules = () =>
       : r,
   );
 
-/** Bonus waypoints for a streak reaching these lengths, in days. */
 export class StreakBonuses {
   static readonly MILESTONES: { days: number; points: number }[] = [
     { days: 7, points: 25 },

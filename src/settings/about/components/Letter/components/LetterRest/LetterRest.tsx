@@ -8,7 +8,6 @@ import { AboutLinks } from './models/aboutLinks';
 import { LetterLink } from './components/LetterLink/LetterLink';
 import { t } from '@shared/i18n/i18n';
 
-/** The letter after its first paragraph: the rest, the sign-off, and its two links. */
 export function LetterRest() {
   const s = useStyles();
   const toast = useToast();

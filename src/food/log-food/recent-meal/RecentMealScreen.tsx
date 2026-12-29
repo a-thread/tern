@@ -14,7 +14,6 @@ import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'RecentMeal'>;
 
-/** A meal you've already logged: what was in it, and one tap to log it again. */
 export default function RecentMealScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const s = useStyles();

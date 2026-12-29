@@ -10,9 +10,10 @@ import { Icon } from '@shared/components/ui';
 /** How long a confirmed button shows its answer before the row moves on. */
 export const CONFIRM_MS = 450;
 
-/** A small trailing button on a Today row, so only it (not a stray tap on the row) records something.
- * Props, not a Context: the tracker hook that builds the row decides what it says and does.
- * With `confirmLabel`, a tap turns it green with that word and a tick first, then calls `onPress`. */
+/**
+ * Only the button records, not a stray tap on the row. `confirmLabel` shows before `onPress`.
+ * Takes props since the tracker hook that builds the row decides what it does.
+ */
 export function RowButton({
   label,
   accessibilityLabel,

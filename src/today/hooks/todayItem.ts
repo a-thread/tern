@@ -24,10 +24,8 @@ type RowBase = {
   right?: ReactNode;
 };
 
-/** A row in "Left to do". */
 export type TodoRow = RowBase & { icon: RowIcon };
 
-/** A row in "Today so far". */
 export type DoneRow = RowBase & {
   /** Without one, the done tick. */
   icon?: RowIcon;
@@ -39,9 +37,7 @@ export type DoneRow = RowBase & {
   below?: ReactNode;
 };
 
-/** One tracker's rows for the viewed day. */
 export type TodayItem = TrackerStatus & {
-  /** Unique among the day's items. */
   key: string;
   todo?: TodoRow;
   done?: DoneRow;

@@ -9,7 +9,6 @@ import { t } from '@shared/i18n/i18n';
 
 const UNITS: readonly Units[] = [Units.Imperial, Units.Metric];
 
-/** Pounds or kilograms (and the volume units that go with them), for display only. */
 export function UnitsRow({ icon }: { icon?: React.ReactNode } = {}) {
   const { updateSettings } = useSettings();
   const { units } = useUnits();

@@ -13,14 +13,12 @@ import type { Postcard, TernaryMember } from './ternary';
 export const withLap = (stopId: string) =>
   /^\d+-/.test(stopId) ? stopId : `1-${stopId}`;
 
-/** You've already sent a postcard from this stop on this lap. */
 export const hasSent = (postcards: readonly Postcard[], stopId: string) =>
   postcards.some((p) => p.yours && withLap(p.stopId) === withLap(stopId));
 
 /**
- * The stops on your own journey you can send a postcard from: every stop reached on the
- * migration you're on now, not yet sent, newest first. One postcard per stop per lap, so a
- * stop reached again on the next migration can be sent again.
+ * Stops reached on this migration and not yet sent, newest first.
+ * One postcard per stop per lap, so the next migration can send it again.
  */
 export function sendableStops(
   total: number,

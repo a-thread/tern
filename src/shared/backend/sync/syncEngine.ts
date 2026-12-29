@@ -33,7 +33,6 @@ class SyncKeys {
 
 const cursorKey = (name: string) => `sync_cursor:${name}`;
 
-/** Forgets how far this phone has read, so the next pull reads everything. */
 async function clearCursors(db: LocalDb) {
   const tables = SyncSchema.SYNC_TABLES.map((t) => t.table);
   for (const name of [
@@ -368,12 +367,10 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
 
     push,
 
-    /** How many rows have changes waiting to send. */
     async pending(): Promise<number> {
       return (await waitingKeys()).size;
     },
 
-    /** True once the account's log has been read onto this phone. */
     async hasPulled(): Promise<boolean> {
       // The cursor alone is what older versions wrote.
       return (
@@ -382,13 +379,11 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       );
     },
 
-    /** The account this phone syncs with, if any. */
     syncsWith: () => getLocalMeta(db, LocalMetaKey.SYNC_USER),
 
     /**
-     * Starts syncing with `userId`. With `sendExisting`, every row already here is queued to
-     * send (moving the phone's own log in); returns how many. Without `sendSettings` the
-     * phone's settings wait for the account's to be read, then join them (`joinSettings`).
+     * `sendExisting` queues every row already here and returns how many. Without `sendSettings`,
+     * the phone's settings join the account's once those are read (`joinSettings`).
      */
     async start(
       userId: string,
@@ -421,9 +416,8 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     },
 
     /**
-     * Starts syncing with only `send` queued (a row not here goes as a deletion), after removing
-     * `drop` from this phone. Without `sendSettings` they wait as in `start`. Returns how many
-     * rows here were queued.
+     * Removes `drop`, then queues only `send` (a missing row goes as a deletion) and returns how
+     * many were here. `sendSettings` works as in `start`.
      */
     async startWith(
       userId: string,

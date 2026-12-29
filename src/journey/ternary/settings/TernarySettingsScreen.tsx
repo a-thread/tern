@@ -24,9 +24,8 @@ import { useInvite } from '../hooks/useInvite';
 import { t } from '@shared/i18n/i18n';
 
 /**
- * The ternary's settings: the bird you fly as, what you share, taking a break without leaving, inviting friends,
- * blocking someone (silently) and leaving. Leaving keeps every waypoint you earned, and the
- * shared bird never moves back.
+ * Blocking is silent. Leaving keeps every waypoint you earned,
+ * and the shared bird never moves back.
  */
 export default function TernarySettingsScreen() {
   const { ternary, setPrivacy, setLook, block, unblock, report, leave } =

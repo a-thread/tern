@@ -236,7 +236,6 @@ function dayNumber(day: string): number {
   return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
 }
 
-/** The fact for a day: the same one all day, the next one tomorrow, cycling through the list. */
 export function factForDay(day: string): string {
   const facts = ternFactsFor(TERN_FACTS);
   const n = facts.length;

@@ -19,15 +19,12 @@ import { useSleepSwitchesOn } from './hooks/useSleepSwitchesOn';
 const HISTORY_DAYS = 180;
 
 type SleepContextValue = {
-  /** False until nights have loaded once. */
   ready: boolean;
   /** Reads everything again, the health app included (pull to refresh, Sync now). */
   reload: () => Promise<unknown>;
-  /** Sleep tracking is switched on in Settings. */
   enabled: boolean;
   /** Whether Tern may read sleep from the health app, whatever the switch says. */
   access: HealthAccess;
-  /** Whether sleep can be read from the health app in this build. */
   available: boolean;
   /** Re-reads only the nights logged or rated by hand, as when another phone changed them. */
   reloadLogged: () => Promise<unknown>;
@@ -52,11 +49,9 @@ type SleepContextValue = {
     day: string,
     night: { bedAt?: string; wakeAt?: string; rating?: number | null },
   ) => boolean;
-  /** Rates `day`'s night, read or logged. */
   rate: (day: string, rating: number) => boolean;
   /** Drops times logged by hand, so the health app's night shows again; keeps any rating. */
   clearOwnTimes: (day: string) => void;
-  /** Removes everything logged by hand for `day`. */
   remove: (day: string) => void;
 };
 
@@ -76,7 +71,6 @@ export function SleepProvider({
   children,
 }: {
   repo: SleepRepository;
-  /** The health app's sleep; absent where it can't be read. */
   reader?: SleepReader | null;
   children: React.ReactNode;
 }) {

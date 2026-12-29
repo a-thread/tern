@@ -112,7 +112,6 @@ export function amountText(m: Measure): string {
   return `${countText(m.quantity)} ${portionText(m.unit ?? '', m.quantity)}`;
 }
 
-/** One serving of exactly what was eaten, plus the measure. */
 export function amountOf(m: Measure) {
   return {
     servings: 1,
@@ -213,7 +212,6 @@ export function switchUnit(m: Measure, unit: string | null): Measure {
   };
 }
 
-/** A measure scaled by `factor` (half a saved meal), rounded to hundredths. */
 export const scaleMeasure = (m: Measure, factor: number): Measure => ({
   ...m,
   quantity: Math.max(0.01, Math.round(m.quantity * factor * 100) / 100),
@@ -297,10 +295,8 @@ const macros = (v: unknown): Macros | null => {
     : null;
 };
 
-/** How a measure is stored on a food entry. */
 export const MeasureShape = new StoredShape(1);
 
-/** Undefined when unusable (older entries have none). */
 export function parseMeasure(raw: unknown): Measure | undefined {
   const r = MeasureShape.read(raw) as Partial<Measure> | null;
   if (!r || typeof r !== 'object') return undefined;

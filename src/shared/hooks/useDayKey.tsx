@@ -5,7 +5,6 @@ import { dayKey, msUntilMidnight } from '../utils/date';
 
 const DayKeyContext = createContext<string | null>(null);
 
-/** Keeps the day key current while enabled. */
 function useTrackedDayKey(enabled: boolean): string {
   const [key, setKey] = useState(() => dayKey());
 

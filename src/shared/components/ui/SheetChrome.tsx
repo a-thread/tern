@@ -5,7 +5,6 @@ import { font, space } from '../../theme';
 import { themedStyles, useTheme } from '../../theme/useTheme';
 import { t } from '../../i18n/i18n';
 
-/** Nav bar for logging sheets: Cancel/Back on the left, an optional bold action on the right. */
 export function SheetNav({
   title,
   onLeftPress,

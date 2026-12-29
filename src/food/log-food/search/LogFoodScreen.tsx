@@ -30,7 +30,6 @@ import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'Search'>;
 
-/** Search, scan or pick from your own meals and foods to log into a meal. */
 export default function LogFoodScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const s = useStyles();

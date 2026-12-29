@@ -2,7 +2,6 @@ import { useColorScheme } from 'react-native';
 
 import { darkTheme, lightTheme, type Theme } from './themes';
 
-/** Follows the phone's light or dark setting, and changes with it. */
 export function useTheme(): Theme {
   return useColorScheme() === 'dark' ? darkTheme : lightTheme;
 }

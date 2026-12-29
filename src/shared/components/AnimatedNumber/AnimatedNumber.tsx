@@ -6,7 +6,6 @@ import { formatNumber } from '../../i18n/formatNumber';
 
 /* Small components keep animation updates local to the number. */
 
-/** Counts from 0 to `target`, replaying when `replayKey` changes. */
 export function CountUp({
   target,
   replayKey,

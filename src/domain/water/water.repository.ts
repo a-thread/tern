@@ -1,6 +1,5 @@
 import type { WaterEntry } from './models/waterEntry';
 
-/** Each drink, by local day. */
 export interface WaterRepository {
   /** Drinks from day `from` to `to` inclusive, oldest first. */
   load(from: string, to: string): Promise<WaterEntry[]>;

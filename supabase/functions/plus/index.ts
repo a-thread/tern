@@ -1,19 +1,5 @@
-// The `plus` Edge Function: keeps tern.entitlements in step with RevenueCat.
-//
-// Two callers:
-// - RevenueCat's webhook, sending the shared secret as its Authorization header. Any event
-//   makes the function look up every account it names.
-// - The app, with the signed-in user's token, when an account loads. RevenueCat doesn't
-//   always send an event when a purchase made before sign-up is tied to the new account,
-//   so the app asks for its own account to be looked up.
-//
-// Either way it asks RevenueCat for the current state rather than trusting the event,
-// so events arriving late or out of order can't leave a wrong answer behind.
-//
-// Deploy with `supabase functions deploy plus --no-verify-jwt` (RevenueCat sends no JWT;
-// the app's token is checked here). Secrets: REVENUECAT_WEBHOOK_SECRET and
-// REVENUECAT_SECRET_KEY. SUPABASE_URL and SUPABASE_SECRET_KEYS (or, on older projects,
-// SUPABASE_SERVICE_ROLE_KEY) are provided.
+// Called by RevenueCat's webhook, or the app, as a purchase made before sign-up may send no event.
+// Looks up the current state, so late events can't mislead. Setup: supabase/README.md.
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { answerPlus, type PlusDeps } from './answer.ts';

@@ -170,7 +170,6 @@ export type Backend = {
   unwellDays: UnwellDaysRepository;
   barcodeFoods: BarcodeFoodsRepository;
   workouts: WorkoutsSource | null;
-  /** Whether the phone's health app is there, and the way to install or update it. */
   healthApp: HealthAppRepository;
   commonFoods: CommonFoodsRepository;
   /** Account only: syncs the server's Plus record before writing. */
@@ -183,7 +182,6 @@ export type Backend = {
   data?: DataRepository;
   /** Ternaries: only an account has one, so absent on the phone. */
   ternary?: TernaryRepository;
-  /** A phone syncing with an account. */
   sync?: SyncHandle;
   /** The log belongs to the signed-in account, so a missing name is filled in from its sign-up. */
   ownedByAccount?: boolean;
@@ -266,7 +264,6 @@ export async function isSetupPending(db: LocalDb): Promise<boolean> {
   return !loadOnboarding(saved?.onboarding, inUse).wizardDone;
 }
 
-/** Everything on the phone, with nothing from the server. */
 export function createLocalBackend(db: LocalDb): Backend {
   return {
     food: createLocalFoodRepository(db),
@@ -333,12 +330,10 @@ export type Account = Pick<
   Backend,
   'commonFoods' | 'syncPlus' | 'consent' | 'ternary'
 > & {
-  /** Export and erase on the server, and the copy down when Plus ends. */
   data: DataRepository;
   syncServer: SyncServer;
 };
 
-/** Bound to the signed-in user's Supabase session. */
 export function createAccount(): Account {
   if (!supabase) throw new Error('Supabase is not configured');
   return {
@@ -379,7 +374,6 @@ export function createSyncedBackend(
   };
 }
 
-/** The engine for an account's log on this phone. */
 export const createAccountSyncEngine = (db: LocalDb, account: Account) =>
   createSyncEngine(db, account.syncServer);
 

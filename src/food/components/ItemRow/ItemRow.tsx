@@ -14,7 +14,6 @@ type Item = Pick<
   'name' | 'servings' | 'servingLabel' | 'calories' | 'tier'
 >;
 
-/** `onPress` makes the whole row tappable. */
 export default function ItemRow({
   item,
   onPress,

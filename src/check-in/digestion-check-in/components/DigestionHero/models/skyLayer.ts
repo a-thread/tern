@@ -10,6 +10,5 @@ export type LayerProps = {
   rating: number | null;
   /** Points per grid unit. */
   unit: number;
-  /** Reduce motion: nothing loops or glides. */
   still: boolean;
 };

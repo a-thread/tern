@@ -24,7 +24,6 @@ export class TrailColors {
   };
 }
 
-/** The trail drawn: the chosen one for a Supporter, Arctic for everyone else. */
 export function trailFor(
   chosen: TrailColor | undefined,
   supporter: boolean,

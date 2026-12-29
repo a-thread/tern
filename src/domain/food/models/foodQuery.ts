@@ -29,7 +29,6 @@ export function withoutFillers(
   return kept.length ? kept : words;
 }
 
-/** The words that decide a match. */
 export const keyWords = (text: string, lang = Language.current) =>
   withoutFillers(wordsOf(text, lang), lang);
 

@@ -31,7 +31,6 @@ export function DigestionTrendCard({
   refreshKey = 0,
 }: {
   range: TrendRange;
-  /** Bump to read the food history again (pull to refresh). */
   refreshKey?: number;
 }) {
   const s = useStyles();

@@ -28,7 +28,6 @@ export function stopLabel({
   next: number;
 }): { text: string; left: number; top: number } | null {
   if (!tapped) return null;
-  // Where the stop shows in the frame, zoomed or not.
   const stopAt = pointAt(shape, stopIndex(tapped.stop));
   const shown = toFrame(zoom, { x: stopAt.x * scale, y: stopAt.y * scale });
   if (shown.x < 0 || shown.x > width || shown.y < 0 || shown.y > frameHeight)

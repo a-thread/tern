@@ -1,6 +1,5 @@
 import type { MoodEntry } from './models/moodEntry';
 
-/** One mood and stress check-in per local day. */
 export interface MoodRepository {
   /** Check-ins from day `from` to `to` inclusive, oldest first. */
   load(from: string, to: string): Promise<MoodEntry[]>;

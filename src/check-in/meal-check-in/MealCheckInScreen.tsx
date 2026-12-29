@@ -30,7 +30,6 @@ const mealWords = (meal: Meal) =>
 const scoreWords = (metric: MealCheckInMetric) =>
   MEAL_SCORES.map((n) => mealScoreWord(metric, n));
 
-/** Nothing is judged; it's only there to look back on. */
 export default function MealCheckInScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const s = useStyles();

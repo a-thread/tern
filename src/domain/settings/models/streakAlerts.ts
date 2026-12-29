@@ -2,7 +2,6 @@ import { addDays, dayKey, parseDayKey } from '@shared/utils/date';
 import { dayNumber, variantFor, type ReminderText } from './mealMessages';
 import { t } from '@shared/i18n/i18n';
 
-/** When streak notifications fire, and the ids they're scheduled under. */
 export class StreakAlerts {
   /** The evening heads-up when today's goal isn't reached yet (minutes since midnight). */
   static readonly AT_RISK_AT = 20 * 60;
@@ -15,7 +14,6 @@ export class StreakAlerts {
 
 export type StreakAlertInput = {
   on: boolean;
-  /** Streak as it stands now (today still in progress), see `computeStreak`. */
   streak: number;
   freezes: number;
   /** Today's steps have been read and the goal isn't reached (by steps or movement) or a rest day taken. */
@@ -24,7 +22,6 @@ export type StreakAlertInput = {
   restLeft?: number;
   /** A day under the goal turns into a rest day by itself (auto-detect, with allowance left). */
   restCovers?: boolean;
-  /** Movement is tracked, so it's a way to today's goal as well as steps. */
   movement?: boolean;
   now: Date;
 };

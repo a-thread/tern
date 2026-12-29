@@ -1,4 +1,3 @@
-/** Logging movement. */
 export const movement = {
   minutesRuler: {
     duration: 'Duration',

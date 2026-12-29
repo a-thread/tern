@@ -4,7 +4,6 @@ import { useReminders } from '../../hooks/useReminders';
 import { ReminderBlock, ReminderTimeRow } from '../ReminderBlock/ReminderBlock';
 import { t } from '@shared/i18n/i18n';
 
-/** The meal reminders: on or off, and the midday and evening times. */
 export function MealReminderRows() {
   const { reminders, text, patch } = useReminders();
   const meals = reminders.mealLog;

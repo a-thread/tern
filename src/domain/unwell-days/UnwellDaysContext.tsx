@@ -21,7 +21,6 @@ type UnwellDaysContextValue = {
   ready: boolean;
   /** The last read succeeded: only then is an unmarked day a well one. */
   loaded: boolean;
-  /** Reads the days again from storage. */
   reload: () => Promise<unknown>;
   /** HISTORY_DAYS days back from today, and any marked ahead. */
   days: ReadonlySet<string>;

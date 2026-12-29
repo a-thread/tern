@@ -10,7 +10,6 @@ import {
 import { font, radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
-/** A single-line text field on a white card, with an error line under it when `error` is set. */
 export function TextField({
   error,
   ...input

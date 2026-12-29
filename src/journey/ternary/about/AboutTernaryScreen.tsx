@@ -22,7 +22,6 @@ class VisibilityIcons {
   static readonly HIDDEN: IconName = 'eye-off-outline';
 }
 
-/** A feature's picture: its icon on a soft tint of its colour, as on Journey's rows. */
 const badge = (name: IconName, bg: string, color: string) => (
   <IconBadge bg={bg} size={40}>
     <Icon name={name} size={22} color={color} />
@@ -30,10 +29,8 @@ const badge = (name: IconName, bg: string, color: string) => (
 );
 
 /**
- * How a ternary works, for someone who has never used anything like it: what you can do
- * together, what friends can see, and what they never see. Short sentences and everyday
- * words; what a ternary is and why you'd want one is on Fly with friends. The settings it
- * mentions are links, once you're in a ternary that has them.
+ * How a ternary works, in everyday words for someone who has never used anything like it.
+ * The settings it mentions become links once you're in a ternary that has them.
  */
 export default function AboutTernaryScreen() {
   const { colors } = useTheme();

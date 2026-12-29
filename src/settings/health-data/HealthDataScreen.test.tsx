@@ -116,7 +116,7 @@ async function open(
       </ToastProvider>
     </SafeAreaProvider>,
   );
-  await act(async () => {}); // let the first load settle
+  await act(async () => {});
   return ui;
 }
 

@@ -7,7 +7,6 @@ type HealthConsentValue = {
   given: HealthConsentRecord | null;
   /** Keeps a copy on the phone, erases the account's log and stops syncing. */
   withdraw: () => Promise<void>;
-  /** Shows the consent screen again. */
   ask: () => void;
 };
 

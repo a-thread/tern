@@ -13,7 +13,6 @@ class SunShape {
   static readonly RAYS = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4);
 }
 
-/** Up for the two best ratings. */
 export function Sun({ rating, unit, still }: LayerProps) {
   const up = rating !== null && rating >= 4;
   // Behind the clouds at 4 it sits off to the right; at 5 it has the middle.

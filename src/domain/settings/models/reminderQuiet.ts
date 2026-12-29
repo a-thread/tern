@@ -20,11 +20,8 @@ export type DoneToday = {
   dinner: boolean;
   /** Weighed in, or the weigh-in skipped. */
   weighIn: boolean;
-  /** The water goal is reached. */
   water: boolean;
-  /** Today's check-in is done. */
   mood: boolean;
-  /** Ids of the medications taken today. */
   medications: readonly string[];
 };
 
@@ -40,7 +37,6 @@ export const NOTHING_DONE: DoneToday = {
   medications: [],
 };
 
-/** Whether `r` should stay quiet today. */
 export function isQuietToday(
   r: Pick<PlannedReminder, 'id' | 'key'>,
   done: DoneToday,
@@ -69,14 +65,12 @@ export function isQuietToday(
   }
 }
 
-/** Replacement trigger used to silence a reminder on a rest day. */
 export type RestTrigger =
   { id: string; weekday: number } | { id: string; date: Date };
 
 /**
- * Replacement triggers that silence a repeating reminder for the rest of today (`today`) and on
- * days to come (`ahead`, day keys), each dated a week out. Empty when none of those days has
- * the reminder due.
+ * Triggers that silence a repeating reminder for `today` and the `ahead` days, each dated a
+ * week out. Empty when the reminder is due on none of them.
  */
 export function restDayTriggers(
   r: Pick<PlannedReminder, 'id' | 'hour' | 'minute' | 'weekday'>,

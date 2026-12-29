@@ -5,7 +5,6 @@ import {
   type DayNotesRepository,
 } from './dayNotes.repository';
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<DayNotesRepository>]>([
   ['memory', async () => createMemoryDayNotesRepository()],
   [

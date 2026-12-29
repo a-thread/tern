@@ -1,9 +1,8 @@
 import { DataTables } from './dataTables';
 
 /**
- * Notes each insert, update and delete in `sync_outbox`, while the phone syncs with an
- * account (`meta.sync_user`) and isn't applying the account's own changes (`sync_applying`).
- * A table added later gets these in its own migration step.
+ * Notes each change in `sync_outbox` while syncing, except changes applied from the account.
+ * A table added later gets these triggers in its own migration step.
  */
 function outboxTriggers(table: string, key: readonly string[]): string[] {
   const keyOf = (row: 'NEW' | 'OLD') =>

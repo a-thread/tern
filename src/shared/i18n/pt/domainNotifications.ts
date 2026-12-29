@@ -1,9 +1,7 @@
 import type { domainNotifications as en } from '../en/domainNotifications';
 import type { Messages } from '../messages';
 
-/** The `domain` words that go out as notifications. */
 export const domainNotifications: Messages<typeof en> = {
-  /** What Android's settings call Tern's notifications. */
   reminders: {
     channel: 'Lembretes',
     trialTitle_one: 'Seu teste grátis termina em {{count}} dia',

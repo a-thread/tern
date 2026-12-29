@@ -15,7 +15,6 @@ import { WizardStep } from '../components/WizardStep/WizardStep';
 import { WizardStep as Step } from '../models/wizardSteps';
 import { t } from '@shared/i18n/i18n';
 
-/** Connecting the phone's health app, and a daily step goal (the same slider as Settings). */
 export default function StepsScreen() {
   const { colors } = useTheme();
   const s = useStyles();

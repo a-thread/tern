@@ -7,7 +7,6 @@ import { BottomSheet } from '../ui';
 import WaterCard from './components/WaterCard/WaterCard';
 import { t } from '../../i18n/i18n';
 
-/** The viewed day's water as a sheet that slides up from the bottom, opened from Today's rows and the Food header. */
 export default function WaterSheet({
   visible,
   onClose,

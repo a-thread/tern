@@ -15,7 +15,6 @@ export function RecipeServings({
   sub = t('food.recipeServings.thisMakes', { makes }),
 }: {
   value: number;
-  /** How many servings the whole recipe makes. */
   makes: number;
   onChange: (servings: number) => void;
   /** The question, where the default reads too much like another servings row nearby. */

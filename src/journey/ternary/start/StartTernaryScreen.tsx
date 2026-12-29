@@ -20,7 +20,6 @@ import { useYou } from '../hooks/useYou';
 import { RouteChoice } from './components/RouteChoice/RouteChoice';
 import { t } from '@shared/i18n/i18n';
 
-/** Starting a ternary: its name first, then you, then which migration it flies. */
 export default function StartTernaryScreen() {
   const s = useStyles();
   const { create } = useTernary();

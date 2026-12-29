@@ -24,7 +24,6 @@ import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealReview'>;
 
-/** Everything in the meal being added to, with its totals; tap a food to change or remove it. */
 export default function MealReviewScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const s = useStyles();

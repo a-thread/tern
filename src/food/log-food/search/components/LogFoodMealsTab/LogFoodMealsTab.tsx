@@ -13,7 +13,6 @@ import { RecentMealRow } from '../RecentMealRow/RecentMealRow';
 import { SavedMealRow } from '../SavedMealRow/SavedMealRow';
 import { t } from '@shared/i18n/i18n';
 
-/** The Meals tab: start a new meal, or pick one of your saved or past meals. */
 export function LogFoodMealsTab({
   lookup,
   onNewMeal,

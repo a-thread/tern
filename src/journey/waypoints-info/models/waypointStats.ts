@@ -13,7 +13,6 @@ export type WaypointStats = {
   best: { day: string; points: number } | null;
 };
 
-/** What the waypoints card says about the ledger, as of `today`. */
 export function waypointStats(
   events: readonly LedgerEvent[],
   today: string,

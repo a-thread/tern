@@ -17,21 +17,14 @@ import { t } from '@shared/i18n/i18n';
 const HISTORY_DAYS = 180;
 
 type MoodContextValue = {
-  /** False until check-ins have loaded once. */
   ready: boolean;
-  /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
-  /** Mood and stress tracking is switched on in Settings. */
   enabled: boolean;
-  /** The last 180 days of check-ins, oldest first. */
   entries: MoodEntry[];
-  /** Today's check-in, if there is one. */
   today: MoodEntry | undefined;
-  /** The viewed day's check-in (today unless a past day is picked; see `useViewedDay`). */
   onDay: MoodEntry | undefined;
   /** False if a score is off the scale or the day can't be edited. */
   checkIn: (mood: number, stress: number) => boolean;
-  /** Removes the viewed day's check-in. */
   clearDay: () => void;
 };
 

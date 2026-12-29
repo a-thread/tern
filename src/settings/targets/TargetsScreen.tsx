@@ -29,7 +29,6 @@ class TargetTabs {
   };
 }
 
-/** Settings › Targets: calories and macros, each tracked on its own switch, and their targets. */
 export default function TargetsScreen() {
   const { colors } = useTheme();
   const navigation = useNavigation();

@@ -27,8 +27,7 @@ import { PhoneBackend } from './auth-gate/components/PhoneBackend/PhoneBackend';
 import { SignInOver } from './auth-gate/components/SignInOver/SignInOver';
 
 /**
- * Signed out: the phone. Signed in with Plus: the account's log, on the phone and synced (the
- * phone's own log moves in first). Plus ended: the phone, with the account's log copied down.
+ * Signed out or Plus ended: the log on the phone. Signed in with Plus: the account's, synced.
  * No Supabase keys: sample data.
  */
 export default function AuthGate({ children }: { children: React.ReactNode }) {

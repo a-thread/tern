@@ -3,9 +3,7 @@ import { INITIAL_WAYPOINTS } from './waypoints.mock';
 import { pointsFor, type LedgerEvent, WaypointSource } from './models/waypoint';
 
 export type WaypointsSnapshot = {
-  /** Lifetime total: the sum of every award in the ledger. */
   total: number;
-  /** Sources already awarded on the day that was loaded. */
   todaySources: WaypointSource[];
 };
 

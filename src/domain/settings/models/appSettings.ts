@@ -18,9 +18,7 @@ export type ReminderSettings = ReminderConfig;
 
 export type HealthDataSettings = {
   readSteps: boolean;
-  /** Read workouts (exercise sessions) as movement. */
   readWorkouts: boolean;
-  /** Read nights of sleep, as a tracker such as a ring or watch records them. */
   readSleep: boolean;
 };
 
@@ -64,13 +62,9 @@ export type AppSettings = {
   weighInFrequency: Frequency;
   /** Medications the person tracks. Empty = the feature stays out of the way. */
   medications: Medication[];
-  /** Optional water tracking; off by default so it stays out of the way. */
   trackWater: boolean;
-  /** Daily water goal, in ounces (ounces are a display choice). */
   waterGoalOz: number;
-  /** Optional daily mood and stress check-in; off by default so it stays out of the way. */
   trackMood: boolean;
-  /** Optional digestion log, each one rated 1 to 5; off by default so it stays out of the way. */
   trackDigestion: boolean;
   /** Sleep, read from the health app or logged by hand. Off until chosen, or until sleep is found. */
   trackSleep: boolean;
@@ -78,15 +72,11 @@ export type AppSettings = {
   sleepDecided: boolean;
   /** On by default: it never reminds or asks, so it costs nothing until used. */
   trackNotes: boolean;
-  /** Optional check-in after each meal (fullness and how you feel); off by default. */
   checkInAfterMeals: boolean;
-  /** Optional movement logging; off by default so it stays out of the way. */
   trackMovement: boolean;
   /** Minutes of movement in a day that make it a goal day, like reaching the step goal. */
   movementGoalMinutes: number;
-  /** Suggest a calorie target from logged intake and the weight trend. Off by default. */
   adaptTarget: boolean;
-  /** Which way the adaptive target aims. */
   aim: Aim;
   /** Turned on without seeing the aim: nothing is suggested until one is picked. */
   askAim: boolean;
@@ -94,7 +84,6 @@ export type AppSettings = {
   lastSuggestionWeek: string | null;
   /** Null until first checked, then set to what's already passed so it isn't re-celebrated. */
   celebratedMilestone: number | null;
-  /** Whether Journey draws the migration on a flat map or a globe. */
   journeyView: JourneyView;
   /** A Supporter's colour for the line their tern has flown; see `trailFor`. */
   trailColor: TrailColor;
@@ -195,5 +184,4 @@ export function changesAnything(
   );
 }
 
-/** How the settings document is stored. */
 export const SettingsShape = new StoredShape(1);

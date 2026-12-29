@@ -1,12 +1,5 @@
-// The `food-search` Edge Function: asks USDA FoodData Central on the app's behalf, so the API
-// key stays on the server and each answer is fetched once for everyone.
-//
-// Public on purpose (people without accounts search too). It takes only `{ query }` or
-// `{ fdcId }`, and caps its own calls to USDA. Nothing about the caller is read or stored,
-// and query text is never logged.
-//
-// Deploy with `supabase functions deploy food-search --no-verify-jwt`. Secret: USDA_API_KEY.
-// See supabase/README.md, "Food search".
+// Public on purpose (no account needed): it takes only `{ query }` or `{ fdcId }`, caps its calls
+// to USDA, and never reads the caller or logs the query. Setup: supabase/README.md.
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { answerFood, FoodSearchRules, parseRequest, serverKey } from './usdaCache.ts';

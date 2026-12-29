@@ -6,7 +6,6 @@ import {
   type WaypointsRepository,
 } from './waypoints.repository';
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<WaypointsRepository>]>([
   // No seeded history, so both start from an empty ledger.
   ['memory', async () => createMemoryWaypointsRepository(0, [])],

@@ -19,7 +19,6 @@ import { createMemoryUnwellDaysRepository } from '../unwell-days/unwellDays.repo
 
 const todayKey = dayKey();
 
-/** A step source reporting `todaySteps` today and nothing before. */
 const stepsRepo = (
   todaySteps: number,
   status: HealthAccess = HealthAccess.Connected,
@@ -433,7 +432,7 @@ describe('reporting the result of a refresh and of connecting', () => {
       outcome = await result.current.activity.refresh();
     });
     expect(outcome).toBe('failed');
-    expect(result.current.activity.todaySteps).toBe(3000); // what was there stays
+    expect(result.current.activity.todaySteps).toBe(3000);
     warn.mockRestore();
   });
 

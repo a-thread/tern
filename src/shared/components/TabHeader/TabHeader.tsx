@@ -31,7 +31,6 @@ export function TabHeader({
   style,
   gearRef,
 }: {
-  /** Text, or a control such as the Food tab's day switcher. */
   eyebrow: React.ReactNode;
   title: string;
   /** Sits just left of the gear. */
@@ -39,7 +38,6 @@ export function TabHeader({
   tone?: TabHeaderTone;
   /** Layout overrides, e.g. Journey drops the padding its hero already has. */
   style?: ViewStyle;
-  /** The settings gear, for a tip to point at. */
   gearRef?: React.RefObject<HostInstance | null>;
 }) {
   const { colors } = useTheme();

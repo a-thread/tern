@@ -12,10 +12,8 @@ export class RecoveryRamp {
 }
 
 /**
- * Share of the goal (under 1) for each day still easing back, from the unwell days alone: the
- * climb after n unwell days in a row takes min(MAX_DAYS, BASE_DAYS + n) days and is full on its
- * last. A new run mid-climb restarts no lower than where the climb was. A goal change since the
- * run began (`changedOn`) cancels it. Days not listed are at the full goal.
+ * Goal share per easing day (unlisted: full). n unwell days climb for min(MAX_DAYS, BASE_DAYS + n)
+ * days, from no lower than an unfinished climb; a goal change since (`changedOn`) cancels it.
  */
 export function rampShares(
   unwellDays: ReadonlySet<string>,

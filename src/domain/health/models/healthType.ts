@@ -1,6 +1,5 @@
 import { HealthAccess } from './healthAccess';
 
-/** What Tern reads from the health app. */
 export enum HealthType {
   Steps = 'steps',
   Workouts = 'workouts',

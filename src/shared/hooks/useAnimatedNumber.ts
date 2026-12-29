@@ -32,7 +32,6 @@ export function useAnimatedNumber(value: number, duration = 650) {
     prevValue.current = value;
     return () => {
       anim.removeListener(listenerId);
-      // Stop the animation to prevent updates after unmount.
       anim.stopAnimation();
     };
   }, [value, duration, anim]);

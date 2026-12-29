@@ -68,11 +68,24 @@ lengths come from here:
 
 As on the Greenland route, the stops between documented points are picked so that no leg takes more
 than about four weeks at a typical pace; a test holds both routes to it. Stop ids start with `nl-`.
+Within a phase, the stops share its distance by the great-circle length of each leg, rounded to 50.
 Each Dutch stop's facts come from Fijn et al. 2013, or from the general tern facts already cited in
 [tern-facts-sources.md](tern-facts-sources.md).
 
 The Dutch route is drawn on a flat map only (`JourneyMapShapes.NETHERLANDS_MAP`): its two ends are
 nearly opposite each other on the globe, so no single globe view shows both.
+
+## Redrawing the maps
+
+Run this after moving a stop or changing a projection, and commit the output. Coastlines are from
+Natural Earth (public domain, via `world-atlas`). The map packages are installed for the run only
+(`npm ci` clears them again):
+
+```
+npm install --no-save d3-geo@3 topojson-client@3 world-atlas@2
+npx tsx scripts/buildJourneyMap.ts
+npx prettier --write src/journey/components/JourneyMap/models/journeyMapShapes.ts
+```
 
 ## Stop facts
 

@@ -10,7 +10,6 @@ import {
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
-/** Coral primary action; disabled until the form is valid, and shows `busyLabel` while working. */
 export function SubmitButton({
   label,
   busyLabel,

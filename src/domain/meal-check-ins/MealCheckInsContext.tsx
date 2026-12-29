@@ -16,19 +16,13 @@ import {
 } from './models/mealCheckIn';
 import { t } from '@shared/i18n/i18n';
 
-/** How far back the context keeps meal check-ins. */
 const HISTORY_DAYS = 180;
 
 type MealCheckInsContextValue = {
-  /** False until check-ins have loaded once. */
   ready: boolean;
-  /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
-  /** "Ask how meals went" is switched on in Settings. */
   enabled: boolean;
-  /** The last 180 days of meal check-ins, oldest first. */
   entries: MealCheckIn[];
-  /** The viewed day's check-in for a meal, if there is one. */
   forMeal: (meal: Meal) => MealCheckIn | undefined;
   /** False if a score is off the scale or the day can't be edited. */
   checkIn: (
@@ -37,7 +31,6 @@ type MealCheckInsContextValue = {
     feeling: number,
     note?: string,
   ) => boolean;
-  /** Removes the viewed day's check-in for a meal. */
   clear: (meal: Meal) => void;
 };
 

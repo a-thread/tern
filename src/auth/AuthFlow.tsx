@@ -16,10 +16,8 @@ enum Screen {
 }
 
 /**
- * The sign-in screens, opened from Settings. A plain state switch rather than a navigator:
- * the app's NavigationContainer only mounts once someone is in. Making an account is Tern
- * Plus, so without it the paywall stands in front of the sign-up form; once Plus is on
- * (bought or restored) the form shows. Signing in to an existing account stays open.
+ * The sign-in screens, as a state switch since the NavigationContainer only mounts once
+ * someone is in. Without Plus, the paywall stands in front of sign-up (not sign-in).
  */
 export default function AuthFlow() {
   const { startOnSignUp, closeSignIn } = useAuth()!;
@@ -28,7 +26,6 @@ export default function AuthFlow() {
     startOnSignUp ? Screen.SignUp : Screen.Login,
   );
   const [info, setInfo] = useState<string | undefined>();
-  // The email typed on one screen follows to the others (Forgot password, Create account).
   const [email, setEmail] = useState('');
   const emailProps = { email, onEmailChange: setEmail };
 
@@ -38,10 +35,8 @@ export default function AuthFlow() {
   };
 
   if (screen === Screen.SignUp) {
-    // Wait for the store to answer for this phone (`checkedFor` null), not the account that
-    // just signed out: until then `active` can still be that account's, and a stale "yes"
-    // would skip the paywall. It also means someone with Plus never sees the paywall flash by.
-    // Plans are only worth waiting for when there's a paywall to show.
+    // Wait for the store to answer for this phone (`checkedFor` null): until then `active` can be
+    // the signed-out account's, which would skip the paywall. Plans only matter if it shows.
     if (
       subscription.checkedFor !== null ||
       (!subscription.active && !subscription.ready)

@@ -7,7 +7,6 @@ import { t } from '@shared/i18n/i18n';
 import { TrackerId, TrackerOrder } from '../models/tracker';
 import type { TodayItem } from './todayItem';
 
-/** The day's goal, once reached by steps or by movement. */
 export function useGoalItems(): TodayItem[] {
   const { day, isToday } = useViewedDay();
   const { settings } = useSettings();
@@ -19,7 +18,6 @@ export function useGoalItems(): TodayItem[] {
   // The day's own goal: a past day keeps the one it had, and today's may be eased.
   const stepGoal = record?.goal ?? settings.stepGoal;
   const stepsReached = steps / stepGoal >= 1;
-  // A goal day reached by movement rather than steps.
   const movedToGoal = isToday
     ? movement.enabled &&
       !stepsReached &&

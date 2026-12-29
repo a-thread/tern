@@ -1,4 +1,3 @@
-/** The setup wizard. */
 export const welcome = {
   account: {
     syncedAndBackedUp: 'Synced and backed up, so a lost phone loses nothing',

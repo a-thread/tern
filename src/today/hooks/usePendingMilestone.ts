@@ -10,7 +10,6 @@ import {
 type PendingMilestone = {
   /** A milestone reached but not yet marked, or null when there's nothing to celebrate. */
   pending: Milestone | null;
-  /** Records a milestone as celebrated, so it isn't shown again. */
   markCelebrated: (milestone: Milestone) => void;
 };
 

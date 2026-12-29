@@ -2,7 +2,6 @@ import { dayKey, formatShortDate } from '@shared/utils/date';
 import type { SubscriptionStatus } from '@/domain/subscription/models/subscription';
 import { t } from '@shared/i18n/i18n';
 
-/** What tapping the Tern Plus row in Your data does. */
 export enum PlusAction {
   /** The paywall; an account is offered from this row afterwards. */
   Subscribe = 'subscribe',

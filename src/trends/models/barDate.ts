@@ -1,6 +1,5 @@
 import { formatDayRange, formatShortDate } from '@shared/utils/date';
 
-/** The days a weekly bar covers, first to last. */
 export type DaySpan = { from: string; to: string };
 
 /** What a chart bar stands for: a day, or a week (six months is drawn in weeks). */

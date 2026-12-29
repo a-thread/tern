@@ -65,6 +65,15 @@ recipe can be reported. No likes or comments, and nobody is shown as not having 
 bring it back, and friends see nothing change. Blocking is silent and can be undone. Leaving
 keeps every waypoint you earned, and takes your fish, postcards and dishes with you.
 
+## Flock icons
+
+The icons in `assets/flock/` are built from design's "Arctic Tern Flying Logo" silhouettes
+(2000×2000 PNGs, navy on transparent):
+
+```
+npx tsx scripts/buildFlockIcons.ts "path/to/Arctic Tern Flying Logo"
+```
+
 ## Earning together
 
 | Source              | Waypoints          | For                                                                                                                |

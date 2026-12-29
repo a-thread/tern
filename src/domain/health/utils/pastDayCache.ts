@@ -3,9 +3,8 @@ import { HealthAccess } from '../models/healthAccess';
 import type { HealthReader } from '../healthReader';
 
 /**
- * Days before yesterday are read once until `forget` (on return to the app, Sync now, pull to
- * refresh): a 6-month read is slow. Yesterday stays live because a ring or watch often syncs the
- * next morning.
+ * A 6-month read is slow, so days before yesterday are read once until `forget`.
+ * Yesterday stays live because a ring or watch often syncs the next morning.
  */
 export function withPastDayCache<T>(
   reader: HealthReader<Record<string, T>>,
@@ -52,7 +51,6 @@ export function withPastDayCache<T>(
   };
 }
 
-/** The same cache for a reader that returns a list, grouped by `dayOf`. */
 export function withPastDayCacheList<T>(
   reader: HealthReader<T[]>,
   dayOf: (item: T) => string,

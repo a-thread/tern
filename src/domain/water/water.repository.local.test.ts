@@ -12,7 +12,6 @@ const drink = (id: string, loggedOn: string, time = '08:00') => ({
   loggedAt: `${loggedOn}T${time}:00.000Z`,
 });
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<WaterRepository>]>([
   ['memory', async () => createMemoryWaterRepository()],
   [

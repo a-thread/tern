@@ -10,7 +10,6 @@ import { HealthAccess } from '../../domain/health/models/healthAccess';
 import { SettingsPage } from '../components/SettingsPage/SettingsPage';
 import { t } from '@shared/i18n/i18n';
 
-/** Settings › Sleep: whether it's tracked, and a way to Health data, where reading it is switched. */
 export default function SleepSettingsScreen() {
   const { settings, updateSettings } = useSettings();
   const sleep = useSleep();

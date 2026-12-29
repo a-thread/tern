@@ -9,13 +9,11 @@ import {
 } from '@/domain/settings/models/ternExport';
 import { t } from '@shared/i18n/i18n';
 
-/** How an export left the app. */
 export enum ExportOutcome {
   /** Written to a folder the person chose: `savedAs` names the file. */
   Saved = 'saved',
   /** Handed to the share sheet, which says nothing about where it went. */
   Shared = 'shared',
-  /** The person backed out of choosing a folder. */
   Cancelled = 'cancelled',
 }
 

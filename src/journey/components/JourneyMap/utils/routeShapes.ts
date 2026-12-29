@@ -19,7 +19,6 @@ export class RouteShapes {
   };
 }
 
-/** The views a route can be drawn in. */
 export const routeViews = (route: RouteId) => RouteShapes.VIEWS[route];
 
 /** The view to draw: the one chosen, when the route has it, else its flat map. */

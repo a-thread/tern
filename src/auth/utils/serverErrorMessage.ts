@@ -52,7 +52,6 @@ const BY_CODE = new Map<string, ServerError>(
   }),
 );
 
-/** Which known server error this is, or null for one Tern has no words for. */
 export function serverErrorOf(e: unknown): ServerError | null {
   if (isAuthRetryableFetchError(e) || e instanceof FunctionsFetchError)
     return ServerError.NoConnection;

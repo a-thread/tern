@@ -29,7 +29,6 @@ export function useAdaptiveTarget() {
   );
   const advice = adviseTarget(estimate, settings.aim, settings.calorieTarget);
   const prompt = targetPrompt({ access, settings, advice, holding, week });
-  // Set only while there is one to show.
   const suggestion =
     prompt === TargetPrompt.Suggestion ? (advice?.suggestion ?? null) : null;
 

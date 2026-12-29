@@ -10,11 +10,8 @@ import type { TernaryRepository } from './ternary.repository';
 import { SampleFriends } from './ternary.mock';
 
 /**
- * Your real ternary with made-up friends mixed in, for trying the screens locally
- * (`sampleFriends`). Everything you do still goes to `repo` for real, except anything aimed
- * at a made-up friend, which is only remembered here. If the shared bird hasn't reached a
- * stop yet, it's shown at the second one so the recipe swap and postcards have something to
- * show; the ternary is marked `sample`, so no arrival bonus is paid for that.
+ * The real ternary plus made-up friends; anything aimed at one stays here. A bird with no stop yet
+ * is shown at the second, and `sample` stops that paying an arrival bonus.
  */
 export function withSampleFriends(repo: TernaryRepository): TernaryRepository {
   let fishSent: string[] = [];
@@ -74,7 +71,6 @@ export function withSampleFriends(repo: TernaryRepository): TernaryRepository {
     async bringFish(toUserId, today) {
       if (!SampleFriends.isOne(toUserId))
         return repo.bringFish(toUserId, today);
-      // The count is for one day: a new day starts it again.
       if (fishDay !== today) {
         fishDay = today;
         fishSent = [];

@@ -14,13 +14,11 @@ import { totalsByDay } from '@/domain/water/models/waterEntry';
 import { TrendRanges, TrendRange } from '../../models/trendRange';
 import { useWater } from '@/domain/water/WaterContext';
 
-/** Average water per day, and a bar per day (or week), for the Trends range. */
 export default function WaterTrendCard({
   range,
   refreshKey = 0,
 }: {
   range: TrendRange;
-  /** Bump to read the history again (pull to refresh). */
   refreshKey?: number;
 }) {
   const { settings } = useSettings();

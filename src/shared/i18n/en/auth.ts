@@ -1,4 +1,3 @@
-/** Sign-in, accounts and Tern Plus. */
 export const auth = {
   healthConsent: {
     saving: 'Saving…',

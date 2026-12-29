@@ -1,4 +1,3 @@
-/** What the account agreed to, as the server recorded it. */
 export type HealthConsentRecord = {
   policyVersion: string;
   /** ISO timestamp. */

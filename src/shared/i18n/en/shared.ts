@@ -1,4 +1,3 @@
-/** Text used by more than one tab. */
 export const shared = {
   /** Inside a sentence: "No lunch today". */
   when: { today: 'today', yesterday: 'yesterday' },

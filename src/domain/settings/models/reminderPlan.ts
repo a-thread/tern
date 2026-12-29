@@ -23,7 +23,6 @@ export class NotificationLimits {
   static readonly REST_DAY_TRIGGERS = 7;
 }
 
-/** Maximum rotation schedule length within the notification limit and streak reserve. */
 export function rotationDays(
   plan: readonly PlannedReminder[],
   limit: number,
@@ -51,7 +50,6 @@ const at = (minutes: number) => ({
   minute: minutes % 60,
 });
 
-/** Build reminders for this configuration. */
 export function planReminders(
   c: ReminderConfig,
   {

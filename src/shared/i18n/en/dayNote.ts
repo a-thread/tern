@@ -1,4 +1,3 @@
-/** The note about a day. */
 export const dayNote = {
   dayNoteField: {
     energyAchesSleepAnything:

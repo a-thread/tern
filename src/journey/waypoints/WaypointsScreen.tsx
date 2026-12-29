@@ -49,7 +49,6 @@ export default function WaypointsScreen({ route }: Props) {
   const today = useDayKey();
   const { lastSeen, remember } = useLastSeenTotal();
 
-  // Remember the total on the way out, for next time.
   const latest = useRef(waypoints);
   latest.current = waypoints;
   useEffect(() => () => remember(latest.current), [remember]);
@@ -135,7 +134,6 @@ export default function WaypointsScreen({ route }: Props) {
   );
 }
 
-/** The total, counting up from `from` to `to` once the card has sprung in. */
 function CountTo({ from, to }: { from: number; to: number }) {
   const still = useReduceMotion();
   const [target, setTarget] = useState(still ? to : from);

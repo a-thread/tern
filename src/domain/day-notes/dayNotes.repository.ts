@@ -1,6 +1,5 @@
 import type { DayNote } from './models/dayNote';
 
-/** One free-text note per local day. */
 export interface DayNotesRepository {
   /** Notes from day `from` to `to` inclusive, oldest first. */
   load(from: string, to: string): Promise<DayNote[]>;

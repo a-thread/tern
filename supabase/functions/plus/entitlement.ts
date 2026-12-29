@@ -8,7 +8,6 @@ export const ENTITLEMENT = 'plus';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** The parts of a RevenueCat webhook event that name who it's about. */
 export type WebhookEvent = {
   type?: string;
   app_user_id?: string;
@@ -18,7 +17,6 @@ export type WebhookEvent = {
   transferred_to?: string[];
 };
 
-/** The event in a webhook's body, or null if it isn't one. */
 export function parseWebhook(body: string): WebhookEvent | null {
   let event: unknown;
   try {
@@ -33,9 +31,8 @@ export function parseWebhook(body: string): WebhookEvent | null {
 }
 
 /**
- * Every Tern account an event touches. The app names RevenueCat customers by their Tern
- * user id once signed in; anonymous ids ($RCAnonymousID:…) aren't accounts, and a transfer
- * names both the old owner and the new one.
+ * Anonymous ids ($RCAnonymousID:…) aren't accounts,
+ * and a transfer names both the old and new owner.
  */
 export function accountsIn(event: WebhookEvent): string[] {
   const ids = [

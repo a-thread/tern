@@ -9,28 +9,21 @@ type Skies = Record<'midday' | 'dawn' | 'goalReached', readonly string[]>;
 /** Spread one and add layout rather than re-declaring font, size and colour. */
 const typographyFor = (colors: Palette) =>
   ({
-    /** A tab's big title ("Today", "Food"). */
     screenTitle: {
       fontFamily: font.display,
       fontSize: 28,
       color: colors.ink,
       letterSpacing: -0.3,
     },
-    /** A row's main line. */
     rowTitle: { fontFamily: font.medium, fontSize: 14, color: colors.ink },
-    /** A card or section heading. */
     heading: { fontFamily: font.semibold, fontSize: 15, color: colors.ink },
-    /** A big figure on a card. */
     stat: { fontFamily: font.displayMedium, fontSize: 24, color: colors.ink },
-    /** A card's small title. */
     label: { fontFamily: font.semibold, fontSize: 11.5, color: colors.ink2 },
-    /** The secondary line under a row's title. */
     caption: { fontFamily: font.body, fontSize: 11.5, color: colors.ink2 },
     /** Fine print under a figure. 11 is the smallest text size in the app. */
     small: { fontFamily: font.body, fontSize: 11, color: colors.ink2 },
     /** A chart axis, ruler tick or slider end label: the smallest size, in the quietest ink. */
     tick: { fontFamily: font.body, fontSize: 11, color: colors.ink3 },
-    /** Supporting copy, a step up from a caption. */
     meta: { fontFamily: font.body, fontSize: 12.5, color: colors.ink2 },
   }) as const;
 
@@ -49,7 +42,6 @@ const themeFor = (
     3: colors.sun,
     4: colors.coral,
   } as Record<Tier, string>,
-  /** The number on a tier dot, readable on that dot's colour. */
   tierTextColors,
 });
 

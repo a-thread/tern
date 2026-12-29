@@ -52,7 +52,7 @@ export function DayOptions({
   if (options.entry === DayOptionsEntry.None) return null;
 
   const takeRest = () => {
-    easeLayout(); // the page glides to its new shape
+    easeLayout();
     takeRestDay();
   };
   const choose = (action: () => void) => {

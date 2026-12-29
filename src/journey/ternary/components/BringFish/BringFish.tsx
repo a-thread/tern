@@ -18,10 +18,8 @@ import { LeapingFish } from './components/LeapingFish/LeapingFish';
 import { t } from '@shared/i18n/i18n';
 
 /**
- * Fish brought to you, and bringing one to a friend: terns court and feed each other with
- * fish. Any friend can be brought one, quiet or not, and it waits for them without a
- * push notification, so it never reads as "come back"; the Journey tab shows a fish badge
- * until you've seen it here. Fish earn nothing.
+ * Any friend can be brought a fish, quiet or not. It waits without a push notification, so it
+ * never reads as "come back", and earns nothing.
  */
 export function BringFish() {
   const { ternary, unseenFish, markFishSeen } = useTernary();

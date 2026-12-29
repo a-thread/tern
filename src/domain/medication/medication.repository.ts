@@ -7,7 +7,6 @@ export interface MedicationRepository {
   load(from: string, to: string): Promise<Dose[]>;
   take(medicationId: string, day: string): Promise<void>;
   untake(medicationId: string, day: string): Promise<void>;
-  /** Forgets every dose of a medication that was deleted. */
   forget(medicationId: string): Promise<void>;
 }
 

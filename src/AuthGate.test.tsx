@@ -123,7 +123,6 @@ const NO_PLUS = { active: false, renews: false, expiresAt: null };
 
 let mounts = 0;
 
-/** Stands in for the app: shows how many rest days the backend holds, and can erase them. */
 function Probe() {
   const backend = useBackend();
   const consent = useHealthConsent();

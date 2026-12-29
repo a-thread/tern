@@ -1,4 +1,3 @@
-/** Seed data only — swapping in real Supabase queries means replacing just this file. */
 import { type FoodEntry, Meal } from './models/foodEntry';
 
 export const foodLog: FoodEntry[] = [

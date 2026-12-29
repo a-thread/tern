@@ -8,7 +8,6 @@ import { useWater } from '@/domain/water/WaterContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { t } from '@shared/i18n/i18n';
 
-/** The day's water beside the settings gear; tapping it opens the water sheet. */
 export function WaterButton({ onPress }: { onPress: () => void }) {
   const { colors } = useTheme();
   const s = useStyles();

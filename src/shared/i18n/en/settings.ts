@@ -1,4 +1,3 @@
-/** Settings. */
 export const settings = {
   about: {
     aboutTern: 'About Tern',

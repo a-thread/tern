@@ -5,7 +5,6 @@ import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 import type { ColorToken } from '@shared/theme/palette';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
-/** How big a splash is: a drink gets a small one, the drink that reaches the goal a big one. */
 export class SplashSize {
   static readonly DROPS = 10;
   static readonly BIG_DROPS = 16;
@@ -30,7 +29,6 @@ class Splash {
   );
 }
 
-/** A drop's flight, sampled at each step: where it is, which way it points and how stretched it is. */
 type Flight = {
   xs: number[];
   ys: number[];

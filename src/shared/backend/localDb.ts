@@ -1,13 +1,10 @@
 import { LocalSchema } from './localSchema';
 
-/** A value SQLite can bind to a `?` placeholder. */
 export type SqlValue = string | number | null;
 
 /** Small on purpose so repositories test against `createSqlJsDb` without the native module. */
 export interface LocalDb {
-  /** Runs one or more statements with no parameters (schema changes). */
   exec(sql: string): Promise<void>;
-  /** Runs one write (insert, update, delete). */
   run(sql: string, params?: SqlValue[]): Promise<void>;
   /** Runs a select and returns its rows. A query that matched nothing gives `[]`. */
   all<T>(sql: string, params?: SqlValue[]): Promise<T[]>;
@@ -18,7 +15,6 @@ export interface LocalDb {
   transaction(work: (tx: LocalDb) => Promise<void>): Promise<void>;
 }
 
-/** The one SQLite connection a `LocalDb` runs on. */
 export type SqlConnection = Pick<LocalDb, 'exec' | 'run' | 'all'>;
 
 /**

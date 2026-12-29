@@ -11,14 +11,12 @@ class ArrivalTimes {
   static readonly BIRD = 44;
   /** Where it settles, as fractions of the map: beside the shared bird. */
   static readonly AT = { x: 0.42, y: 0.38 };
-  /** How high its path arcs on the way in, in points. */
   static readonly ARC = 28;
 }
 
 /**
- * Once, right after you join or start a ternary: your bird glides in from the edge of the map,
- * settles beside the shared bird, then fades as the flock takes over. With Reduce Motion it
- * isn't drawn; either way the phone gives a little "done" tap.
+ * Once, after joining or starting: your bird glides in beside the shared one, then fades.
+ * Not drawn with Reduce Motion; the "done" tap still happens.
  */
 export function ArrivalBird({
   look,

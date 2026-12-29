@@ -30,7 +30,6 @@ type TernaryContextValue = {
   /** Ternaries can be used here: signed in with Tern Plus. */
   available: boolean;
   ready: boolean;
-  /** The caller's ternary today, or null. */
   ternary: Ternary | null;
   /**
    * Hidden for now (a break, not leaving): Journey shows only a row to bring it back. No
@@ -60,7 +59,6 @@ type TernaryContextValue = {
   bringFish: (toUserId: string) => Promise<void>;
   /** Ids of the fish brought to you since you last looked: the Journey tab's badge. */
   unseenFish: string[];
-  /** You've looked at every fish waiting for you. */
   markFishSeen: () => void;
   sendPostcard: (stopId: string) => Promise<void>;
   bringDish: (stop: string, dish: SharedMeal) => Promise<void>;
@@ -77,12 +75,8 @@ const [TernaryContext, useTernary] = createRequiredContext<TernaryContextValue>(
 export { useTernary };
 
 /**
- * The signed-in person's ternary. App-wide, since both Journey (the tab) and the ternary's own
- * screens (in the root stack) read it. Without `repo` (on the phone, with no account) there's
- * nothing to load and `available` is false.
- *
- * Pays the arrival bonus: when the shared bird reaches a new stop, 25 waypoints on the
- * person's own journey, at most once a week (`arrivalDue`).
+ * App-wide, for both Journey and the ternary screens. Without `repo`, `available` is false.
+ * Pays the arrival bonus when the shared bird reaches a new stop (`arrivalDue`).
  */
 export function TernaryProvider({
   repo,

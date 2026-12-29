@@ -183,7 +183,6 @@ export const food: Messages<typeof en> = {
     addTo2: 'Agregar a {{meal}}',
   },
   manualFoodEntry: {
-    /** After the number typed in: "4 servings". */
     servingWord_one: 'porción',
     servingWord_other: 'porciones',
     enterAWholeNumber: 'Ingresa un número entero del 1 al {{maxServings}}.',

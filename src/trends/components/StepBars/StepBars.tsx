@@ -39,7 +39,6 @@ export function StepBars({
   goal?: number;
   showLegend?: boolean;
   showLabels?: boolean;
-  /** What a tapped bar's value reads as ("8,410 steps"). */
   formatValue?: (bar: DayBar) => string;
 }) {
   const { colors } = useTheme();
@@ -239,7 +238,6 @@ const useCs = themedStyles(({ colors, typography }) =>
   }),
 );
 
-/** The legend's entry for the dashed goal line. */
 function GoalKey() {
   const cs = useCs();
   return (

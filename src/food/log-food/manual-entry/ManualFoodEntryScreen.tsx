@@ -56,7 +56,6 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
   // Calories or macros are asked for; without them, the screen is just a name and a serving.
   const tracksNumbers = tracksCalories || showMacros;
   const { units } = useUnits();
-  // A serving's weight is typed in the person's own unit.
   const weightUnit = units === Units.Imperial ? WeightUnit.Oz : null;
   const gramsPerUnit = weightUnit ? weightGrams(weightUnit) : 1;
 
@@ -138,7 +137,6 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
     if (barcode)
       barcodeFoods.remember({ barcode, item: homemadeItem(homemade) });
     if (pick) {
-      // Building a saved meal: add to the meal being edited, not today's log.
       addDraftItem(homemadeItem(homemade));
       // Back to the editor already open underneath, not a second copy of it.
       navigation.popTo('MealEditor');
@@ -364,7 +362,6 @@ export default function ManualFoodEntryScreen({ navigation, route }: Props) {
   );
 }
 
-/** A labelled field, with its error (if any) shown right under it. */
 function FieldRow({
   label,
   value,

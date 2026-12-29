@@ -6,7 +6,6 @@ export class TrialReminder {
   static readonly DAYS_BEFORE = 3;
 }
 
-/** Whether a trial is long enough to be warned about before it ends. */
 export const trialGetsReminder = ({ count, unit }: Trial) =>
   unit !== TrialUnit.Day || count > TrialReminder.DAYS_BEFORE;
 

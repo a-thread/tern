@@ -1,7 +1,6 @@
 import type { Tier } from '../models/foodEntry';
 import { FoodSource } from '../models/foodSource';
 
-/** A named amount of a food and what it weighs, e.g. "cup" = 158 g. */
 export type Portion = { label: string; grams: number };
 
 /** Nutrition is for `servingLabel` (usually "100 g" for database foods). */

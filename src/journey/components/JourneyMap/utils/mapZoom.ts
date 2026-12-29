@@ -4,7 +4,6 @@ export type MapZoom = { scale: number; x: number; y: number; rotate: number };
 /** A point in the map's frame, in points. */
 export type FramePoint = { x: number; y: number };
 
-/** How far the map zooms. */
 export class ZoomLimits {
   static readonly MAX = 6;
 }
@@ -26,7 +25,6 @@ const turn = (p: FramePoint, degrees: number): FramePoint => {
 export const shortAngle = (degrees: number) =>
   ((((degrees + 180) % 360) + 360) % 360) - 180;
 
-/** Whether `z` is the whole route: normal size, north up. */
 export const isWhole = (z: MapZoom) =>
   z.scale <= 1.001 && Math.abs(shortAngle(z.rotate)) < 0.01;
 
@@ -51,13 +49,11 @@ export function clampZoom(z: MapZoom, width: number, height: number): MapZoom {
   };
 }
 
-/** Where a spot on the unzoomed map shows in the frame. */
 export function toFrame(z: MapZoom, p: FramePoint): FramePoint {
   const t = turn(p, z.rotate);
   return { x: z.x + t.x * z.scale, y: z.y + t.y * z.scale };
 }
 
-/** The spot on the unzoomed map under `p` in the frame. */
 export function toMap(z: MapZoom, p: FramePoint): FramePoint {
   return turn(
     { x: (p.x - z.x) / z.scale, y: (p.y - z.y) / z.scale },

@@ -11,7 +11,6 @@ const local = async (): Promise<WeightRepository> =>
 const memory = async (): Promise<WeightRepository> =>
   createMemoryWeightRepository([]);
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each([
   ['memory', memory],
   ['local', local],

@@ -24,13 +24,11 @@ import {
 } from '@/domain/movement/models/movementEntry';
 import { averageMinutes, bucketMinutes } from './models/movementBars';
 
-/** Active minutes over the Trends range: the daily average, a bar per day (or week), and what kinds. */
 export function MovementTrendCard({
   range,
   refreshKey = 0,
 }: {
   range: TrendRange;
-  /** Bump to read the history again (pull to refresh). */
   refreshKey?: number;
 }) {
   const { typography } = useTheme();

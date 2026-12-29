@@ -157,9 +157,7 @@ export const journey: Messages<typeof en> = {
     opensThePaper: '{{cite}}: {{title}}. Abre o artigo',
   },
   aboutTernary: {
-    /** `{{link}}` is `turnThatOn`. */
     resting: 'Que você está descansando, se você {{link}}',
-    /** `{{link}}` is `flyPrivatelyInTernary`. */
     offTheMap:
       'Quer ficar fora do mapa? Ative {{link}}. Dá para fazer uma pausa ou sair quando quiser, sem perder nenhum ponto de rota. Todo mundo no bando tem Tern Plus, e cada pessoa participa de um bando por vez.',
     howDoesItWork: 'Como funciona?',

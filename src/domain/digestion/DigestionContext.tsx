@@ -19,13 +19,9 @@ import { t } from '@shared/i18n/i18n';
 const HISTORY_DAYS = 180;
 
 type DigestionContextValue = {
-  /** False until entries have loaded once. */
   ready: boolean;
-  /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
-  /** Digestion tracking is switched on in Settings. */
   enabled: boolean;
-  /** The last 180 days of entries. */
   entries: DigestionEntry[];
   /** The viewed day's entries, in the order they were logged. */
   onDay: DigestionEntry[];

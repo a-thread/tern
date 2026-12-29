@@ -2,7 +2,6 @@ import { t } from '@shared/i18n/i18n';
 
 export type MacroGrams = { protein: number; carbs: number; fat: number };
 
-/** A split of calories between the three macros, in whole percents. */
 export type MacroSplit = { protein: number; carbs: number; fat: number };
 
 export type MacroKey = keyof MacroSplit;
@@ -104,7 +103,6 @@ export function isValidSplit(split: MacroSplit): boolean {
   );
 }
 
-/** Keeps each macro's share of calories when the calorie target changes. */
 export function rescaleMacros(
   grams: MacroGrams,
   fromCalories: number,

@@ -2,7 +2,6 @@ import { computeTrend } from '../../domain/weight/models/weightTrend';
 import type { WeightEntry } from '../../domain/weight/models/weightEntry';
 import { dayKey } from '@shared/utils/date';
 
-/** The weigh-ins logged in the last `rangeDays` days (all of them for `Infinity`), newest first. */
 function entriesInRange(
   entriesNewestFirst: WeightEntry[],
   rangeDays: number,

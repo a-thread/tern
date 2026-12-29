@@ -16,7 +16,6 @@ import { t } from '@shared/i18n/i18n';
 const PROMISES = [
   {
     key: 'waypoints',
-    // The tern mark, as on the waypoints chip.
     icon: (color: string) => <TernMark size={24} color={color} />,
     color: 'violet',
     tint: 'violetTint',
@@ -42,7 +41,6 @@ const PROMISES = [
   },
 ] as const;
 
-/** The first screen: what Tern promises, and the ways out (skip, or sign in to an account). */
 export default function IntroScreen() {
   const { colors } = useTheme();
   const s = useStyles();

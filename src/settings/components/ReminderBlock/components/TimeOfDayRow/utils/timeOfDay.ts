@@ -1,4 +1,3 @@
-/** Morning or afternoon, for a time shown on a 12-hour clock. */
 export enum Meridiem {
   Am = 'am',
   Pm = 'pm',
@@ -42,7 +41,6 @@ export function stepMinute(
   return fromParts(hour, wrap(next, 60), meridiem);
 }
 
-/** The same time in the other half of the day: 8 am → 8 pm. */
 export const withMeridiem = (minutes: number, meridiem: Meridiem): number => {
   const { hour, minute } = clockParts(minutes);
   return fromParts(hour, minute, meridiem);

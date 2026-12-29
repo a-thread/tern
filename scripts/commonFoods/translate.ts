@@ -26,7 +26,6 @@ export function translateDetail(
   return parts.every((p) => p !== null) ? parts.join(', ') : null;
 }
 
-/** Each food's name in the language by id, and what the dictionary lacks. */
 export function translateFoods(
   foods: CommonFood[],
   lang: FoodLang,

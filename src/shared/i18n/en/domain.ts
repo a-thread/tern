@@ -1,5 +1,4 @@
 import { domainNotifications } from './domainNotifications';
-/** Names, labels and messages that come with the data itself: meals, activities, reminders. */
 export const domain = {
   ...domainNotifications,
   savedMeals: {

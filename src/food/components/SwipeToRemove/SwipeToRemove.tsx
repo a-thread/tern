@@ -13,7 +13,6 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { t } from '@shared/i18n/i18n';
 
 class SwipeAction {
-  /** How far a row slides to show its Remove button. */
   static readonly ACTION_WIDTH = 88;
   /** A drag has to be mostly sideways before it takes over from scrolling. */
   static readonly SIDEWAYS = { MIN: 8, RATIO: 1.5 };
@@ -27,7 +26,6 @@ export function SwipeToRemove({
 }: {
   children: React.ReactNode;
   onRemove: () => void;
-  /** The button's text. */
   label?: string;
 }) {
   const s = useStyles();

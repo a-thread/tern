@@ -1,4 +1,3 @@
-/** How far ahead meals can be planned. */
 export class PlanAhead {
   static readonly DAYS = 14;
 

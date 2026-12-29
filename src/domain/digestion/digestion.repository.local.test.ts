@@ -12,7 +12,6 @@ const entry = (id: string, day: string, rating = 3, time = '08:00') => ({
   loggedAt: `${day}T${time}:00.000Z`,
 });
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<DigestionRepository>]>([
   ['memory', async () => createMemoryDigestionRepository()],
   [

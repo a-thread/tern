@@ -9,11 +9,9 @@ export type Medication = {
   name: string;
   /** Minutes since local midnight when it is due. */
   at: number;
-  /** Every day, or once a week on `weekday`. */
   frequency: Frequency;
   /** 1 = Sunday … 7 = Saturday. Only used when weekly. */
   weekday: number;
-  /** A reminder at `at` (on `weekday` when weekly). */
   remind: boolean;
   /** The day it was added (YYYY-MM-DD), so earlier days don't list it as due. Absent on older ones. */
   since?: string;
@@ -21,7 +19,6 @@ export type Medication = {
 
 const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
 
-/** How many medications can be tracked, and what a new one starts with. */
 export class MedicationLimits {
   static readonly MAX_COUNT = 10;
 
@@ -30,7 +27,6 @@ export class MedicationLimits {
   static readonly DEFAULT_TIME = 8 * 60;
 }
 
-/** Trimmed, with runs of spaces collapsed. */
 export const cleanMedName = cleanSpaces;
 
 /** Why `name` can't be used for a medication, or null when it can. Names may repeat: one taken twice a day is added once per time. */

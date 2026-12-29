@@ -26,7 +26,6 @@ import { useFoodDisplay } from '../domain/food/hooks/useFoodDisplay';
 import { useSubscription } from '../domain/subscription/SubscriptionContext';
 import { useTrendsRefresh } from './hooks/useTrendsRefresh';
 
-/** The Trends tab: a range picker over one card per thing being tracked. */
 export default function TrendsScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -60,9 +59,7 @@ export default function TrendsScreen() {
         />
 
         <StepsTrendCard range={range} />
-        {/* weight: gone when weight isn't tracked */}
         {settings.trackWeight ? <WeightTrendCard range={range} /> : null}
-        {/* nutrition: gone when neither calories nor macros are shown */}
         {showCalories || showMacros ? (
           <CaloriesTrendCard range={range} refreshKey={refreshKey} />
         ) : null}

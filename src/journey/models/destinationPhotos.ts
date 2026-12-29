@@ -3,7 +3,6 @@ import { t } from '@shared/i18n/i18n';
 
 export type DestinationPhoto = {
   source: ImageSourcePropType;
-  /** As the photographer is credited on Wikimedia Commons. */
   author: string;
   license: string;
   /** The photo's page on Wikimedia Commons, where its licence is given in full. */
@@ -172,7 +171,6 @@ export class DestinationPhotos {
   };
 }
 
-/** A license as shown: its code, except the one that is ordinary words. */
 export function licenseName(license: string): string {
   return license === 'Public domain'
     ? t('journey.destinationPhoto.publicDomain')

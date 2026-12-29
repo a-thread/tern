@@ -2,7 +2,6 @@ import { useCallback, useRef } from 'react';
 
 import { useToast } from '../state/ToastContext';
 
-/** What to say when a background write fails: a console note, and a message for the person. */
 export type PersistFailure = { log: string; toast: string };
 
 /** For optimistic writes: on failure, tells the person and reloads. */

@@ -66,7 +66,6 @@ export default function AccountScreen() {
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    // A white card, like the promises on the welcome screen.
     list: {
       gap: space.md,
       marginTop: space.xl,

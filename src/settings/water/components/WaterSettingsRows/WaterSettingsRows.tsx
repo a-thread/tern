@@ -7,7 +7,6 @@ import TimeStepperRow from '@/settings/components/TimeStepperRow/TimeStepperRow'
 import { clampWaterGoal } from '@/domain/settings/models/waterGoal';
 import { t } from '@shared/i18n/i18n';
 
-/** Whether water is tracked, and the daily goal. */
 export function WaterSettingsRows() {
   const { settings, updateSettings } = useSettings();
   const { formatVolume, stepWaterGoal } = useUnits();

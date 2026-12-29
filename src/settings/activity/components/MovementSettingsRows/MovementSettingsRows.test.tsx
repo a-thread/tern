@@ -26,7 +26,7 @@ async function open(workouts: WorkoutsSource | null) {
       </SettingsProvider>
     </ToastProvider>,
   );
-  await act(async () => {}); // let the first load settle
+  await act(async () => {});
   return ui;
 }
 

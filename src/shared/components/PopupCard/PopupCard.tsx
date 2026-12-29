@@ -115,7 +115,6 @@ const s = StyleSheet.create({
   },
 });
 
-/** Text styles the popups share. */
 export const popup = StyleSheet.create({
   label: {
     fontFamily: font.body,

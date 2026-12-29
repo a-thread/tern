@@ -4,7 +4,6 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
-/** A labelled text field on the ternary's pages: a name, or an invite code. */
 export function TernaryField({
   label,
   value,
@@ -15,7 +14,6 @@ export function TernaryField({
   label: string;
   value: string;
   onChangeText: (v: string) => void;
-  /** An invite code: capitals, no autocorrect. */
   code?: boolean;
   maxLength?: number;
 }) {

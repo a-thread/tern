@@ -20,10 +20,6 @@ import {
 import { ConsentNotices } from '@/auth-gate/models/consentNotices';
 import { ConsentStatus } from '@/auth-gate/models/consentStatus';
 
-/**
- * Whether this account has agreed to the current policy, and what agreeing, declining and
- * withdrawing do. A backend without a consent record (the memory preview) has nothing to ask.
- */
 export function useHealthConsent(userId: string, backend: Account) {
   const consent = backend.consent;
   const [status, setStatus] = useState(

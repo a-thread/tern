@@ -106,7 +106,6 @@ export function useMealAdder(
   };
 }
 
-/** The foods in a meal, the portion stepper, the meal to add to, and the Add button. */
 export function MealAdder({
   items,
   adder,

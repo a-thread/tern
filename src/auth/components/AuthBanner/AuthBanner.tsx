@@ -9,7 +9,6 @@ export enum BannerVariant {
   Info = 'info',
 }
 
-/** Error or info message above a form; renders nothing when there's no message. */
 export function AuthBanner({
   variant,
   message,

@@ -18,7 +18,6 @@ export function portugueseStem(word: string): string {
   return /[rz]e$/.test(one) ? one.slice(0, -1) : one;
 }
 
-/** How search reads each language's words. */
 export class SearchLanguage {
   /** Makes a word (longer than three letters) match its plural. */
   static readonly SINGULAR: Record<Lang, (word: string) => string> = {
@@ -38,14 +37,12 @@ export class SearchLanguage {
     ),
   };
 
-  /** What "&" stands for. */
   static readonly AND: Record<Lang, string> = {
     [Lang.En]: 'and',
     [Lang.Es]: 'y',
     [Lang.Pt]: 'e',
   };
 
-  /** Words that make a name a dish or a mix rather than the food itself. */
   static readonly DISH_WORDS: Record<Lang, readonly string[]> = {
     [Lang.En]: ['and', 'with', 'sandwich', 'salad', 'soup', 'stew', 'casserole', 'sauce'],
     [Lang.Es]: ['y', 'con', 'sándwich', 'ensalada', 'sopa', 'guiso', 'cazuela', 'salsa'],

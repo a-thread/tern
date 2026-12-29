@@ -1,4 +1,3 @@
-/** The Food tab and logging food. */
 export const food = {
   filter: { All: 'All', Meals: 'Meals', Recent: 'Recent' },
   daySwitcher: {

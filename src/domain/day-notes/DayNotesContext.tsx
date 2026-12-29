@@ -19,9 +19,7 @@ import { t } from '@shared/i18n/i18n';
 const HISTORY_DAYS = 180;
 
 type DayNotesContextValue = {
-  /** False until notes have loaded once. */
   ready: boolean;
-  /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
   /** Notes are switched on in Settings (they are by default). Off hides them; nothing is deleted. */
   enabled: boolean;
@@ -29,11 +27,9 @@ type DayNotesContextValue = {
   notes: DayNote[];
   /** The days with a note, for marking charts; empty while notes are switched off. */
   noted: ReadonlySet<string>;
-  /** The viewed day's note (today unless a past day is picked; see `useViewedDay`). */
   onDay: DayNote | undefined;
   /** Blank text removes it. False on a day that can't be edited. */
   save: (text: string) => boolean;
-  /** Removes the viewed day's note. */
   clearDay: () => void;
 };
 

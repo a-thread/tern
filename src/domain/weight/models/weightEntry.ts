@@ -10,12 +10,10 @@ import {
 /** `loggedAt` is an ISO timestamp; use `formatLoggedAt` to display it. */
 export type WeightEntry = { id: string; lb: number; loggedAt: string };
 
-/** Whether a weigh-in falls on today's local calendar date. */
 export function isLoggedToday(iso: string, now: Date = new Date()): boolean {
   return dayKey(new Date(iso)) === dayKey(now);
 }
 
-/** Whether a weigh-in logged at `iso` falls on the local day `day` (YYYY-MM-DD). */
 export function isLoggedOn(iso: string, day: string): boolean {
   return dayKey(new Date(iso)) === day;
 }

@@ -17,7 +17,6 @@ export const lbToKg = (lb: number) => lb / UnitFactors.LB_PER_KG;
 export const weightUnitLabel = (units: Units) =>
   units === Units.Imperial ? 'lb' : 'kg';
 
-/** Stored pounds as a number in the user's unit. */
 export function toDisplayWeight(lb: number, units: Units): number {
   return units === Units.Imperial ? lb : lbToKg(lb);
 }
@@ -28,7 +27,6 @@ export function fromDisplayWeight(value: number, units: Units): number {
   return Math.round(lb * 100) / 100;
 }
 
-/** e.g. "172.4 lb" or "78.2 kg", from stored pounds. */
 export function formatWeight(lb: number, units: Units, digits = 1): string {
   return `${formatDecimal(toDisplayWeight(lb, units).toFixed(digits))} ${weightUnitLabel(units)}`;
 }
@@ -47,11 +45,9 @@ export const volumeUnitLabel = (units: Units) =>
 export const toDisplayVolume = (oz: number, units: Units): number =>
   units === Units.Imperial ? Math.round(oz) : Math.round(ozToMl(oz) / 10) * 10;
 
-/** A number in the user's unit back to stored ounces. */
 export const fromDisplayVolume = (value: number, units: Units): number =>
   roundOz(units === Units.Imperial ? value : mlToOz(value));
 
-/** e.g. "64 oz" or "1,890 ml", from stored ounces. */
 export function formatVolume(oz: number, units: Units): string {
   return `${formatNumber(toDisplayVolume(oz, units))} ${volumeUnitLabel(units)}`;
 }

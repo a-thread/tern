@@ -75,7 +75,6 @@ export const en = {
   welcome,
 } as const;
 
-/** Every language Tern speaks. */
 export const resources = {
   en: { translation: en },
   es: {

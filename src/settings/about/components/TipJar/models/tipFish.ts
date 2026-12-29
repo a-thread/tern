@@ -7,7 +7,6 @@ export class TipFish {
     t('settings.tipFish.capelin'),
     t('settings.tipFish.herring'),
   ] as const;
-  /** The fish icon's size on each tile, growing with the tip. */
   static readonly SIZES = [16, 20, 24] as const;
 
   /** A 4th or later tip is the largest fish. */

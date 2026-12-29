@@ -5,7 +5,6 @@ import { searchProducts } from '../../sources/openFoodFacts';
 import { searchUsda } from '@/domain/food/sources/usda';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 
-/** When food search starts looking. */
 export class FoodSearch {
   static readonly DEBOUNCE_MS = 400;
 
@@ -64,7 +63,6 @@ const remember = (k: string, v: SearchResult[]) => {
   if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value as string);
 };
 
-/** Clears remembered searches (used by tests). */
 export const clearSearchCache = () => cache.clear();
 
 const lastResults = (

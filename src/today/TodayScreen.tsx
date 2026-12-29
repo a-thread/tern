@@ -27,7 +27,6 @@ import { useTodayTips } from './hooks/useTodayTips';
 import { TipOverlay } from '@shared/components/TipOverlay/TipOverlay';
 import { WaterSplashLayer } from '@shared/components/WaterSplashLayer/WaterSplashLayer';
 
-/** Every section follows the viewed day. */
 export default function TodayScreen() {
   const s = useStyles();
   const insets = useSafeAreaInsets();

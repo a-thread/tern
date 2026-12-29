@@ -16,8 +16,6 @@ import {
   type TernExport,
 } from './domain/settings/models/ternExport';
 
-// Moving the log between the phone's own and an account's, as Plus starts and ends.
-
 const isEmpty = (copy: TernExport) =>
   copy.settings === null &&
   TernExportLists.ALL.every((list) => copy[list].length === 0);

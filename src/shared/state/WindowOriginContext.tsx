@@ -22,7 +22,6 @@ export function WindowOrigin({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** The app root's ref, or null outside it. */
 export function useWindowOrigin(): OriginRef | null {
   return useContext(WindowOriginContext);
 }

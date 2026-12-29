@@ -7,7 +7,6 @@ import { Icon } from '@shared/components/ui';
 import { t } from '@shared/i18n/i18n';
 import { JourneyView } from '@/domain/settings/models/journeyView';
 
-/** The zoom button and, for a route with a globe, the flat map / globe toggle. */
 export function MapControls({
   whole,
   onToggleWhole,

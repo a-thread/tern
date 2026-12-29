@@ -33,7 +33,6 @@ const yoga: MovementEntry = {
   loggedAt: '2026-10-18T07:00:00.000Z',
 };
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<MovementRepository>]>([
   ['memory', async () => createMemoryMovementRepository()],
   [

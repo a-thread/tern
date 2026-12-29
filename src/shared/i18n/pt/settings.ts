@@ -628,7 +628,6 @@ export const settings: Messages<typeof en> = {
     stepGoal: 'Meta de passos',
     basedOnYourHistory: 'Com base no seu histórico',
     steps: '{{average}} passos',
-    /** `{{steps}}` is `steps`, in bold. */
     history:
       'Sua média foi de {{steps}} nos últimos {{days}} dias com dados de passos, e você atingiu a meta em {{goalDays}} deles.',
     movedDays_one: 'O movimento garantiu mais {{count}} dia de meta.',

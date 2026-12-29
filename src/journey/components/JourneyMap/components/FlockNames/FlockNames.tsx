@@ -7,7 +7,6 @@ import { FlockIcons } from '../../models/flockIcons';
 import { type PlacedFriend } from '../../utils/flockPlacement';
 import { type MapZoom, toFrame } from '../../utils/mapZoom';
 
-/** Friends' names, in pills like a stop's, each in its friend's colour. */
 export function FlockNames({
   friends,
   zoom,

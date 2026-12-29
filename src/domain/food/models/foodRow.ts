@@ -3,7 +3,6 @@ import type { FoodEntry, Meal, NewFoodEntry, Tier } from './foodEntry';
 import { brandName } from './foodName';
 import { MeasureShape, parseMeasure } from './measure';
 
-/** A `food_entries` row, as synced with the account. */
 export type FoodRow = {
   id: string;
   logged_on: string;
@@ -23,7 +22,6 @@ export type FoodRow = {
   measure?: unknown;
 };
 
-/** The same row as SQLite stores it. */
 export type LocalFoodRow = Omit<
   FoodRow,
   'tier_overridden' | 'planned' | 'measure'

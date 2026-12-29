@@ -29,9 +29,8 @@ const leapInto = (
   );
 
 /**
- * Bringing a fish: once the server has it, the fish leaps up from below the screen to the friend's badge,
- * which hops and splashes as it lands, with a "done" tap and a toast. Reduce Motion keeps the
- * tap and the toast.
+ * Once the server has the fish, it leaps to the friend's badge with a tap and a toast.
+ * Reduce Motion keeps only the tap and toast.
  */
 export function useBringFish() {
   const { ternary, bringFish } = useTernary();

@@ -60,7 +60,6 @@ class Flight {
   static readonly BIRD_UPDATE_MS = 33;
 }
 
-/** Point on the trail at `fraction` (0–1) of its total length. */
 function pointAlongTrail(fraction: number) {
   const target = Math.min(Math.max(fraction, 0), 1) * Flight.TRAIL_LEN;
   let i = 1;
@@ -88,7 +87,6 @@ function birdAt(value: number) {
   };
 }
 
-/** Bump `replayKey` to fly it again. */
 export function FlightPath({
   progress,
   replayKey = 0,

@@ -22,9 +22,7 @@ export function FoodRow({
   showTiers: boolean;
   showTierNumber: boolean;
   showCalories: boolean;
-  /** Leave out on a day that can only be looked at. */
   onPress?: () => void;
-  /** For planned food that can be marked eaten. */
   onAte?: () => void;
 }) {
   const { colors, tierColors } = useTheme();

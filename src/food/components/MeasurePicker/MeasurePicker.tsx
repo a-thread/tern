@@ -27,7 +27,6 @@ import {
 import { portionText } from '@/domain/food/models/portionText';
 import { t } from '@shared/i18n/i18n';
 
-/** A unit an amount is typed in, besides grams. */
 type TypedUnit = WeightUnit | VolumeUnit;
 // null is grams.
 type TypedChoice = null | TypedUnit;
@@ -80,7 +79,6 @@ export function MeasurePicker({
   const typedUnit = counted ? null : measure.unit;
   const typedIn = asTypedUnit(typedUnit);
 
-  // Every unit in one list: the food's sizes, then weights, then volumes it offers.
   const has = (unit: TypedChoice) =>
     unit === null || measure.portions.some((p) => p.label === unit);
   const unitList: (string | null)[] = [

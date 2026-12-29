@@ -6,7 +6,6 @@ const clockMinutes = (iso: string) => {
   return d.getHours() * 60 + d.getMinutes();
 };
 
-/** When a sleep started and ended, on the phone's clock. */
 export const clockNight = (times: { bedAt: string; wakeAt: string }) => ({
   bed: clockMinutes(times.bedAt),
   wake: clockMinutes(times.wakeAt),

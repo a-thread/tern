@@ -3,7 +3,6 @@ import {
   WaypointSource,
 } from '../../domain/waypoints/models/waypoint';
 
-/** What can earn waypoints right now, from what's tracked and set up. */
 export type Earnable = {
   food: boolean;
   mood: boolean;

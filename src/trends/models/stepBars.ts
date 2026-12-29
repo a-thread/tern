@@ -15,7 +15,6 @@ export type StepBar = BarDays & {
   state: DayState;
 };
 
-/** A tapped step bar's value: "8,410 steps", or "8,410 steps a day" for a week's average. */
 export const stepsValue = (
   bar: Pick<StepBar, 'week' | 'value'> & Partial<StepBar>,
 ): string =>

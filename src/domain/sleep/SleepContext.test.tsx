@@ -15,13 +15,11 @@ import { SleepStage, type SleepSample } from './models/sleepSample';
 import { SleepProvider, useSleep } from './SleepContext';
 
 const today = dayKey();
-/** A local time on `day` (YYYY-MM-DD), as ISO. */
 const on = (day: string, h: number, m = 0) => {
   const d = parseDayKey(day);
   d.setHours(h, m);
   return d.toISOString();
 };
-/** A night from the ring ending on `day`, 23:00 to 07:00. */
 const ringNight = (day: string): SleepSample => ({
   start: on(addDays(day, -1), 23),
   end: on(day, 7),

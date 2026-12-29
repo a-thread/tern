@@ -10,10 +10,8 @@ import { PostcardCard } from './components/PostcardCard/PostcardCard';
 import { t } from '@shared/i18n/i18n';
 
 /**
- * Postcards: from any stop your own tern has reached on this migration, you can choose to
- * send the ternary a card of the place, once per stop per lap. It never shows a date reached,
- * a total or how long the trip took, so "where's everyone?" is a moment someone chose to
- * share, never a scoreboard.
+ * A card from a stop is a moment someone chose to share: never a date reached, total or
+ * trip length, so it can't become a scoreboard.
  */
 export default function PostcardsScreen() {
   const { ternary, sendPostcard } = useTernary();

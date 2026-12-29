@@ -20,7 +20,6 @@ export function loadHealthConnect(): HealthConnect | null {
   return typeof hc?.getSdkStatus === 'function' ? hc : null;
 }
 
-/** Whether Tern may read `recordType` ("Steps", "SleepSession"…). */
 export async function readAccess(
   hc: HealthConnect,
   recordType: string,

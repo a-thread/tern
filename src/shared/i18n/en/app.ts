@@ -1,4 +1,3 @@
-/** Messages that belong to the whole app. */
 export const app = {
   authGate: {
     syncIsOffSo:

@@ -1,7 +1,6 @@
 /** One day's note: how the body felt, what shaped the day. `day` is the local day (YYYY-MM-DD). */
 export type DayNote = { day: string; text: string };
 
-/** The free-text note on a day. */
 export class DayNoteText {
   static readonly MAX_LENGTH = 500;
 }
@@ -17,11 +16,9 @@ export function cleanDayNote(
 export const noteFor = (notes: DayNote[], day: string): DayNote | undefined =>
   notes.find((n) => n.day === day);
 
-/** The days that have a note, for marking them on a chart. */
 export const notedDays = (notes: DayNote[]): Set<string> =>
   new Set(notes.map((n) => n.day));
 
-/** Every note, newest first. */
 export const newestFirst = (notes: DayNote[]): DayNote[] =>
   [...notes].sort((a, b) => b.day.localeCompare(a.day));
 

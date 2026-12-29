@@ -90,10 +90,8 @@ function sessionsOf(source: string, samples: SleepSample[]): Session[] {
 }
 
 /**
- * Each day's night from the health app's samples. The night is the longest sleep that ended on that
- * day, so night shifts work and naps are left out. When several sources recorded it (a ring and a
- * watch), one is used, never added together: the one with stages, else one that recorded sleep
- * rather than only time in bed, else the one with most sleep.
+ * The night is the longest sleep ending that day (keeps night shifts, drops naps). Sources are never
+ * added up: prefer one with stages, then one with actual sleep, then the most sleep.
  */
 export function nightsFromSamples(
   samples: readonly SleepSample[],

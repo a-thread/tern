@@ -22,7 +22,6 @@ export enum Presence {
 
 export type TernaryMember = {
   userId: string;
-  /** The name they gave the ternary. */
   name: string;
   you: boolean;
   presence: Presence | null;
@@ -75,12 +74,10 @@ export type Dish = {
    * never shown in the ternary. Absent for meals shared by older builds.
    */
   items?: SavedMealItem[];
-  /** How many servings the recipe makes. */
   servings?: number;
   yours: boolean;
 };
 
-/** A meal as it's shared: its name and foods, and its recipe. */
 export type SharedMeal = Pick<Dish, 'name' | 'foods' | 'items' | 'servings'>;
 
 export type Ternary = {
@@ -155,11 +152,9 @@ export function showUpPoints(showedUp: number, members: number): number {
   return Math.round(TernaryRules.SHOW_UP_POINTS * share);
 }
 
-/** A ternary or display name as stored: spaces tidied, capped; empty when only blank. */
 export const cleanTernaryName = (text: string) =>
   cleanSpaces(text).slice(0, TernaryRules.MAX_NAME_LENGTH);
 
-/** An invite code as typed: capitals, no spaces or dashes. */
 export const cleanInviteCode = (text: string) =>
   text
     .toUpperCase()
@@ -172,9 +167,8 @@ export class SharedRecipes {
 }
 
 /**
- * A saved meal as it's shared: its name and foods' names, and, for a recipe (a meal that
- * makes more than one serving), the amounts to save it from. A meal saved from your log
- * holds what you ate, so it never shares amounts: only names.
+ * A meal as shared: names, plus amounts only for a recipe (more than one serving).
+ * A meal saved from your log holds what you ate, so it never shares amounts.
  */
 export function dishFromSavedMeal(meal: SavedMeal): SharedMeal {
   const names = {
@@ -199,16 +193,11 @@ export function dishFromSavedMeal(meal: SavedMeal): SharedMeal {
 export const flock = (members: readonly TernaryMember[]) =>
   members.filter((m) => m.presence !== null);
 
-/**
- * Who's in the flock today, each with their look: the bird and colour they chose, so the map,
- * the list and their postcards' stamps all agree on who's who.
- */
 export const flockWithLooks = (members: readonly TernaryMember[]) =>
   members
     .filter((member) => member.presence !== null)
     .map((member) => ({ member, look: member.look }));
 
-/** Looks someone other than you flies, so they can't be chosen. */
 export const takenLooks = (members: readonly TernaryMember[]) =>
   new Set(members.filter((m) => !m.you).map((m) => m.look));
 
@@ -232,14 +221,11 @@ export function firstFreeLook(taken: ReadonlySet<number>, wanted = 0): number {
   return wanted;
 }
 
-/** The fish brought to you that you haven't looked at yet. */
 export const unseenFish = (fish: readonly Fish[], seen: readonly string[]) =>
   fish.filter((f) => !seen.includes(f.id));
 
-/** How many fish you've brought this friend today. */
 export const fishBroughtTo = (ternary: Ternary, userId: string) =>
   ternary.fishSentTo.filter((id) => id === userId).length;
 
-/** The friends you could bring a fish to: everyone but you. */
 export const fishable = (members: readonly TernaryMember[]) =>
   members.filter((m) => !m.you);

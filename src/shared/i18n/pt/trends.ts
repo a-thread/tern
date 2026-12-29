@@ -19,7 +19,6 @@ export const trends: Messages<typeof en> = {
     },
   },
 
-  /** Chart legends, and what a tapped day reads as. */
   legend: {
     goal: 'meta',
     note: 'nota',

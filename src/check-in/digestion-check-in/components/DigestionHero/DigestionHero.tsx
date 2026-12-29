@@ -27,7 +27,6 @@ export function DigestionHero({ rating }: { rating: number | null }) {
       ? weatherColors.calm.ink
       : weatherColors.skies[rating - 1].ink;
 
-  // The word rises into place each time the rating changes.
   const rise = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     if (still) {

@@ -1,6 +1,5 @@
 import { Language } from './i18n';
 
-/** "8,410" */
 export const formatNumber = (n: number) =>
   n.toLocaleString(Language.NUMBER_LOCALE);
 

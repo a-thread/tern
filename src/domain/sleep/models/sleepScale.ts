@@ -1,6 +1,5 @@
 import { t } from '@shared/i18n/i18n';
 
-/** The 1 to 5 scale a night is rated on, and its words. */
 export class SleepScale {
   static readonly RATINGS = [1, 2, 3, 4, 5] as const;
 

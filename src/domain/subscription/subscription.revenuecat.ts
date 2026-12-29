@@ -10,7 +10,6 @@ import { revenueCatSignIn } from './revenuecatSignIn';
 import { statusFrom } from './revenuecatStatus';
 import type { SubscriptionRepository } from './subscription.repository';
 
-/** Tern Plus through RevenueCat, which handles Google Play Billing and the App Store. */
 export function createRevenueCatSubscriptionRepository(
   api: PurchasesApi,
   apiKey: string,

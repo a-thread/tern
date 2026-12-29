@@ -13,13 +13,10 @@ export enum MigrationPhase {
 export type RouteStop = {
   id: string;
   name: string;
-  /** A line about the place, for the card that celebrates reaching it. */
   note: string;
-  /** A few short facts about the place, for its card on Journey. */
   facts: string[];
   /** Kilometres from the colony to this stop, as the tracked terns flew it. */
   km: number;
-  /** Where the stop is, for the map on Journey. */
   at: GeoPoint;
   phase: MigrationPhase;
 };
@@ -39,7 +36,6 @@ export class MigrationRoute {
     [MigrationPhase.North]: 25_700,
   };
 
-  /** The tracking studies the route is drawn from, for the card that explains it. */
   static readonly SOURCES: { cite: string; title: string; url: string }[] = [
     {
       cite: 'Egevang et al. 2010, PNAS',

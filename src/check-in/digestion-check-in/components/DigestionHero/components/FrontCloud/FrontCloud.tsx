@@ -7,7 +7,6 @@ import type { LayerProps } from '../../models/skyLayer';
 import { Cloud } from '../Cloud/Cloud';
 import { Drift } from '../Drift/Drift';
 
-/** The main cloud: it darkens toward the storm and leaves the sky when it's sunny. */
 export function FrontCloud({ rating, unit, still }: LayerProps) {
   const gone = rating === 5;
   let offset = 0;

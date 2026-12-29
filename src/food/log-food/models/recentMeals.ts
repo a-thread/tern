@@ -7,7 +7,6 @@ import {
 } from '@/domain/saved-meals/models/savedMeals';
 import { t } from '@shared/i18n/i18n';
 
-/** A meal you've already logged on some day, ready to log again. */
 export type RecentMeal = {
   /** `${day}-${meal}` — stable, so a screen can find it again by id. */
   id: string;

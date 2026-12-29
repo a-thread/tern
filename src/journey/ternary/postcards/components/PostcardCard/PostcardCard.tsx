@@ -33,7 +33,6 @@ export function PostcardCard({
   index,
 }: {
   card: Postcard;
-  /** Its place in the list, for the tilt. */
   index: number;
 }) {
   const { colors, typography } = useTheme();

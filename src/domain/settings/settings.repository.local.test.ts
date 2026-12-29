@@ -10,7 +10,6 @@ import {
 const settings = (stepGoal: number) =>
   ({ stepGoal, showCalories: false }) as unknown as AppSettings;
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<SettingsRepository>]>([
   ['memory', async () => createMemorySettingsRepository()],
   [

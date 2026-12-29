@@ -1,8 +1,6 @@
 /** Where someone's log lives right now (see AuthGate). */
 export enum LogHome {
-  /** On the phone: no account yet, or Tern Plus has ended. */
   Phone = 'phone',
-  /** In the Tern Plus account, synced. */
   Account = 'account',
 }
 

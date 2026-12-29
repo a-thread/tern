@@ -7,7 +7,6 @@ export class JoinLinks {
   static readonly APP = 'tern://join/';
 }
 
-/** The link to share for a ternary's invite code. */
 export const joinLinkFor = (code: string) =>
   `${JoinLinks.WEB}?code=${encodeURIComponent(code)}`;
 

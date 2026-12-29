@@ -28,7 +28,6 @@ class TabBarLayout {
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
-// Primary Pages
 export default function Tabs() {
   const { colors, typography } = useTheme();
   // The app draws edge-to-edge, so the bar must make room for the system

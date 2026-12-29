@@ -5,7 +5,6 @@ import {
   type WeightEntry,
 } from '../../domain/weight/models/weightEntry';
 
-/** How often the person weighs in. */
 export type WeighInPlan = { frequency: Frequency; weekday: number };
 
 const startOfDay = (d: Date) =>

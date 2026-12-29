@@ -2,7 +2,6 @@ import { useSettings } from '../../domain/settings/SettingsContext';
 import { describeReminders } from '../../domain/settings/models/reminderDescriptions';
 import type { ReminderConfig } from '../../domain/settings/models/reminder';
 
-/** The reminder settings, the sentence describing each, and a way to change one reminder at a time. */
 export function useReminders() {
   const { settings, updateSettings } = useSettings();
   const reminders = settings.reminders;

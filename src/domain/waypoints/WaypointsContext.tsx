@@ -19,7 +19,6 @@ import { t } from '@shared/i18n/i18n';
 
 export type { WaypointSource };
 
-/** An award the UI hasn't celebrated yet. */
 export type Celebration = {
   id: number;
   points: number;
@@ -31,9 +30,7 @@ export type Celebration = {
 type WaypointsContextValue = {
   /** Live waypoint total. Behavior-only — never adjusted for weight or calorie totals. */
   waypoints: number;
-  /** False until the ledger has loaded. */
   ready: boolean;
-  /** Reads the ledger again (pull to refresh). */
   reload: () => Promise<void>;
   /** The day the ledger is loaded for; awards are ignored until it matches today (briefly false after midnight). */
   day: string | null;

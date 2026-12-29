@@ -1,6 +1,5 @@
 import type { SavedMeal } from './models/savedMeals';
 
-/** Where saved meals are stored. `save` inserts or updates by id. */
 export interface SavedMealsRepository {
   list(): Promise<SavedMeal[]>;
   save(meal: SavedMeal): Promise<void>;

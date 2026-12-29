@@ -5,7 +5,6 @@ import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { FoodResultRow } from './components/FoodResultRow/FoodResultRow';
 import type { FoodSource } from '@/domain/food/models/foodSource';
 
-/** A labelled list of foods to pick from. Foods that carry a source (`from`) show it as a tag. */
 export function FoodGroup({
   label,
   foods,

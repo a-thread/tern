@@ -23,7 +23,6 @@ export enum TrialUnit {
 /** A free introductory period: "1 month". */
 export type Trial = { count: number; unit: TrialUnit };
 
-/** One way to buy Tern Plus, as the store prices it for this person. */
 export type PlanOption = {
   /** The store's id for it, passed back to buy it. */
   id: string;
@@ -43,9 +42,7 @@ export type PlanOption = {
 
 /** A one-off tip; unlocks nothing. */
 export type TipOption = {
-  /** The store's id for it, passed back to buy it. */
   id: string;
-  /** Already formatted in the person's currency: "$4.99". */
   price: string;
   amount: number;
   currency: string;
@@ -56,7 +53,6 @@ export const sortTips = (tips: TipOption[]) =>
   [...tips].sort((a, b) => a.amount - b.amount);
 
 export type SubscriptionStatus = {
-  /** Tern Plus is on: an account syncs. */
   active: boolean;
   /** It renews by itself (false once cancelled). */
   renews: boolean;
@@ -78,11 +74,9 @@ export class Subscriptions {
   static readonly TIER_ORDER = [Tier.Plus, Tier.Supporter];
 }
 
-/** What Tern Plus is called in the stores and in RevenueCat. */
 export class SubscriptionConfig {
   /** The RevenueCat entitlement every Tern Plus product unlocks. */
   static readonly ENTITLEMENT = 'plus';
-  /** The RevenueCat entitlement Supporter unlocks alongside `plus`. */
   static readonly SUPPORTER_ENTITLEMENT = 'supporter';
   /** The RevenueCat package (a custom one, billed yearly) that sells Supporter. */
   static readonly SUPPORTER_PACKAGE = 'supporter_annual';
@@ -193,10 +187,8 @@ export function planName(option: Pick<PlanOption, 'plan' | 'tier'>): string {
   }
 }
 
-/** How leaving a tip ended. */
 export enum TipResult {
   Paid = 'paid',
-  /** The person backed out of the store's sheet. */
   Cancelled = 'cancelled',
   /** The store took it, but the payment hasn't gone through yet (a slow card, cash at a shop). */
   Pending = 'pending',

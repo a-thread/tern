@@ -14,7 +14,6 @@ import { summarizeSteps } from '../../models/stepsSummary';
 import { useTrendsNavigation } from '@/navigation/useAppNavigation';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-/** Average steps for the range with the change since the range before, and a bar per day (or week). */
 export function StepsTrendCard({ range }: { range: TrendRange }) {
   const { colors, typography } = useTheme();
   const navigation = useTrendsNavigation();

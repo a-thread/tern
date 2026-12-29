@@ -39,7 +39,6 @@ export enum SyncResult {
 const aheadFor = (r: PlannedReminder, done: DoneToday) =>
   r.key === 'medication' ? [] : done.quietAhead;
 
-/** Build dated reminders with wording chosen for each day. */
 function rotated(
   r: PlannedReminder,
   now: Date,
@@ -62,9 +61,8 @@ let running: Promise<unknown> = Promise.resolve();
 let waiting: { args: SyncArgs; result: Promise<SyncResult> } | null = null;
 
 /**
- * Sync reminders, skipping today for goals already met. Resumes at the next sync.
- * One at a time, as overlapping syncs could leave behind a reminder the newer one dropped. While
- * one runs, only the newest change waits.
+ * Skips today for goals already met. One sync at a time, with only the newest change waiting:
+ * overlapping syncs could leave behind a reminder the newer one dropped.
  */
 export function syncReminders(
   config: ReminderConfig,

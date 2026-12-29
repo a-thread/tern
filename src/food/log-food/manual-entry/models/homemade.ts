@@ -17,21 +17,17 @@ import {
 import { typedServing } from '../../models/servingText';
 import { parseTyped } from '@shared/i18n/typedNumber';
 
-/** A food typed in by hand: what it's called, its serving, and the numbers as entered. */
 export type Homemade = {
   name: string;
-  /** "1 bowl", "2 cups": what one serving is. */
   serving: string;
   /** How many servings the numbers are for: 1 for a single serving, 8 for a pot of chili. */
   makes: number;
-  /** What one serving weighs, in grams, when known. */
   servingGrams: number | null;
   /** Calories and macros as typed: for one serving, or for the whole batch when it makes more. */
   totals: Macros;
   tier: Tier;
 };
 
-/** The words for a serving when none were typed. */
 export const DEFAULT_SERVING = '1 serving';
 
 /** One serving's calories and macros: the batch totals shared out, to a tenth. */
@@ -76,7 +72,6 @@ export function homemadeItem(h: Homemade): SavedMealItem {
   };
 }
 
-/** The log entry for eating one serving. */
 export const homemadeEntry = (h: Homemade, meal: Meal): NewFoodEntry => ({
   ...homemadeItem(h),
   meal,

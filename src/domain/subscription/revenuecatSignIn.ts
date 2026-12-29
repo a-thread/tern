@@ -6,7 +6,6 @@ import {
 import type { PurchasesApi } from './purchasesApi';
 import { statusFrom } from './revenuecatStatus';
 
-/** Follows the account in and out. */
 export function revenueCatSignIn(api: PurchasesApi, pending: PendingMove) {
   // RevenueCat doesn't always carry a phone purchase into an account it already knows.
   const account: PurchaseAccount = {

@@ -7,7 +7,6 @@ import type { SleepSample } from './models/sleepSample';
 import { sleepWindow } from './models/sleepWindow';
 import type { SleepReader } from './sleepReader';
 
-/** Apple Health on iPhone, Health Connect on Android; null where there isn't one. */
 export function createHealthSleep(): SleepReader | null {
   return Platform.OS === 'ios'
     ? createHealthKitSleep()

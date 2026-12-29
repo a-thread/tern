@@ -1,7 +1,5 @@
-/** A calorie "target zone" for the intake bar: the range someone aims to land in. */
 export type CalorieZone = { min: number; max: number };
 
-/** How far a zone can be nudged, and how tight it can get. */
 export class CalorieZoneLimits {
   static readonly STEP = 10;
   static readonly MIN_GAP = 100;

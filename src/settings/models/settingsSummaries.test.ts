@@ -19,8 +19,6 @@ import { moodSummary } from './moodSummary';
 import { notesSummary } from './notesSummary';
 import { medicationSummary } from './medicationSummary';
 
-// The one-line summaries on the Settings index, each owned by its feature.
-
 const with_ = (patch: Partial<AppSettings>): AppSettings => ({
   ...initialSettings,
   ...patch,

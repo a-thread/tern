@@ -32,7 +32,6 @@ export function TabAnchorsProvider({
   );
 }
 
-/** The tab buttons' refs, or null when there's no tab bar to point at. */
 export function useTabAnchors(): TabAnchors | null {
   return useContext(TabAnchorsContext);
 }

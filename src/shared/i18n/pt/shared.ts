@@ -2,9 +2,7 @@ import type { shared as en } from '../en/shared';
 import type { Messages } from '../messages';
 
 export const shared: Messages<typeof en> = {
-  /** Inside a sentence: "No lunch today". */
   when: { today: 'hoje', yesterday: 'ontem' },
-  /** Joining a list: "walk and swim". */
   list: {
     and: '{{first}} e {{next}}',
     or: '{{first}} ou {{next}}',
@@ -210,7 +208,6 @@ export const shared: Messages<typeof en> = {
     cancel: 'Cancelar',
   },
   healthApp: {
-    /** What the phone's health app is called: Apple's is "Salud" in Spanish, "Saúde" in Portuguese. */
     apple: 'Saúde',
     google: 'Conexão Saúde',
     settingsHealthDataAccess:

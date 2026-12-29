@@ -8,7 +8,6 @@ import { MoodMetric } from '@/domain/mood/models/moodEntry';
 import { CHECK_IN_METRICS } from '../../models/checkInMetrics';
 import { scoreColor } from '../../utils/scoreColor';
 
-/** Mood or Stress; Stress shows a dot until it has been looked at. */
 export function MetricSwitch({
   active,
   scores,
