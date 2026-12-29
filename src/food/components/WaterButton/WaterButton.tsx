@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { font, radius } from '@shared/theme';
+import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { useWater } from '@/domain/water/WaterContext';
@@ -39,7 +39,7 @@ const useStyles = themedStyles(({ colors }) =>
     chip: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 4,
+      gap: space.xs,
       backgroundColor: colors.waterTint,
       borderRadius: radius.md,
       paddingHorizontal: 9,

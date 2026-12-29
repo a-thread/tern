@@ -29,7 +29,7 @@ const s = StyleSheet.create({
   edge: {
     width: 64,
     height: 78,
-    padding: 4,
+    padding: space.xs,
     borderWidth: 2,
     borderStyle: 'dashed',
     borderColor: postcardColors.rule,

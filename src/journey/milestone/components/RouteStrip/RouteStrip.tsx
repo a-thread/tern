@@ -100,7 +100,7 @@ export function RouteStrip({
     >
       <Path
         d={pathBetween(0, 1)}
-        stroke='rgba(255,255,255,0.22)'
+        stroke={colors.routeStripLine}
         strokeWidth={2}
         strokeDasharray='3 4'
         fill='none'
@@ -125,12 +125,12 @@ export function RouteStrip({
             cx={pointAt(f).x}
             cy={pointAt(f).y}
             r={3}
-            fill={f < to ? colors.sunLight : 'rgba(255,255,255,0.35)'}
+            fill={f < to ? colors.sunLight : colors.routeStripStop}
           />
         ),
       )}
       {/* The stop just reached: grey until the bird lands, then a gold pop. */}
-      <Circle cx={landed.x} cy={landed.y} r={4} fill='rgba(255,255,255,0.35)' />
+      <Circle cx={landed.x} cy={landed.y} r={4} fill={colors.routeStripStop} />
       <AnimatedCircle
         cx={landed.x}
         cy={landed.y}
@@ -138,7 +138,7 @@ export function RouteStrip({
         fill={colors.sunLight}
       />
       <G transform={`translate(${bird.x} ${bird.y}) rotate(${angle})`}>
-        <Path d='M-7 0 L0 -3.2 L7 0 L0 -1 Z' fill='#FBFAF7' />
+        <Path d='M-7 0 L0 -3.2 L7 0 L0 -1 Z' fill={colors.onDark} />
       </G>
     </Svg>
   );

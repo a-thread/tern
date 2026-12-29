@@ -199,7 +199,7 @@ function WaterCardBody({ bare }: { bare: boolean }) {
   );
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     big: {
       fontFamily: font.displayMedium,
@@ -235,12 +235,7 @@ const useStyles = themedStyles(({ colors }) =>
       flexShrink: 1,
       textAlign: 'right',
     },
-    done: {
-      fontFamily: font.body,
-      fontSize: 11.5,
-      color: colors.water,
-      marginTop: 6,
-    },
+    done: { ...typography.caption, color: colors.water, marginTop: 6 },
     quickRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -248,8 +243,8 @@ const useStyles = themedStyles(({ colors }) =>
       marginTop: space.md,
     },
     quick: {
-      paddingHorizontal: 12,
-      paddingVertical: 8,
+      paddingHorizontal: space.md,
+      paddingVertical: space.sm,
       borderRadius: radius.md,
       backgroundColor: colors.waterTint,
     },
@@ -273,7 +268,7 @@ const useStyles = themedStyles(({ colors }) =>
       flex: 1,
       backgroundColor: colors.paper,
       borderRadius: radius.md,
-      paddingHorizontal: 12,
+      paddingHorizontal: space.md,
       paddingVertical: 9,
       fontFamily: font.body,
       fontSize: 14,
@@ -282,7 +277,7 @@ const useStyles = themedStyles(({ colors }) =>
     addBtn: {
       backgroundColor: colors.coralFill,
       borderRadius: radius.md,
-      paddingHorizontal: 16,
+      paddingHorizontal: space.lg,
       paddingVertical: 10,
     },
     addText: { fontFamily: font.bold, fontSize: 13.5, color: colors.onAction },

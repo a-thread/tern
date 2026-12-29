@@ -38,6 +38,19 @@ export const lightColors = {
   coralTint: '#FBEAE4',
   /** Text and icons on a coral, danger or other filled button. */
   onAction: '#FFFFFF',
+  /** The initial on the profile's avatar. */
+  onAvatar: '#EAF2F4',
+  // the thumb of a switch or slider, and a switch thumb's shadow
+  knob: '#fff',
+  knobShadow: '#000',
+  // what dims the page behind a popup, a bottom sheet and a tip
+  popupScrim: 'rgba(20,15,10,0.5)',
+  sheetScrim: 'rgba(43,38,34,0.35)',
+  tipScrim: 'rgba(38,38,43,0.68)',
+  // text on a popup card's gradient, and the tab header's eyebrow over Journey's sky
+  onPopup: 'rgba(255,255,255,0.88)',
+  onPopupSoft: 'rgba(255,255,255,0.75)',
+  onJourneyEyebrow: '#BDB4D6',
   danger: '#B3261E',
   dangerFill: '#B3261E',
 
@@ -81,13 +94,30 @@ export const lightColors = {
   onDarkSoft: 'rgba(251,250,247,0.86)',
   /** A chip or label's backing over a dark sky or card. */
   chipOnDark: 'rgba(0,0,0,0.35)',
-  /** The same, stronger and fainter. */
   chipOnDarkStrong: 'rgba(0,0,0,0.45)',
   chipOnDarkFaint: 'rgba(0,0,0,0.22)',
   /** The greeting on Today's step hero. */
   onSkyGreeting: '#E4DCE4',
   /** Behind the rest-day card: the screen dimmed. */
   restBackdrop: 'rgba(20,15,10,0.4)',
+  // barcode scanner: dark in both themes
+  scanner: '#14181B',
+  scannerView: '#0E1113',
+  scannerShade: 'rgba(14,17,19,0.55)',
+  onScanner: '#F2F6F7',
+  onScannerSoft: '#C9D4D9',
+  onScannerFaint: '#7C8B93',
+  scannerRule: 'rgba(255,255,255,0.12)',
+  scannerCard: 'rgba(255,255,255,0.07)',
+  scannerField: 'rgba(255,255,255,0.09)',
+  // Journey's night sky: the total, the milestone's route strip and the waypoints card
+  onJourneyHero: '#F4F1F8',
+  routeStripLine: 'rgba(255,255,255,0.22)',
+  routeStripStop: 'rgba(255,255,255,0.35)',
+  onPill: 'rgba(255,255,255,0.9)',
+  pillOnDark: 'rgba(255,255,255,0.12)',
+  trackOnDark: 'rgba(255,255,255,0.18)',
+  sunLightFaded: 'rgba(242,200,136,0.35)',
   /** The soft shadow under a hero, once the list below scrolls beneath it. */
   heroShadow: 'rgba(30,24,52,0.28)',
   /** The same, faded out: a gradient ends here, not at transparent black, so it doesn't grey. */

@@ -8,6 +8,7 @@ import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { TierDot } from '@shared/components/TierDot/TierDot';
 import { FoodSource } from '@/domain/food/models/foodSource';
 import { t } from '@shared/i18n/i18n';
+import { radius } from '@shared/theme';
 
 const SOURCE_TAG: Record<FoodSource, string> = {
   [FoodSource.Mine]: t('food.foodResultRow.yourFood'),
@@ -71,7 +72,7 @@ const useStyles = themedStyles(({ colors }) =>
     plusBtn: {
       width: 25,
       height: 25,
-      borderRadius: 8,
+      borderRadius: radius.sm,
       backgroundColor: colors.coralTint,
       alignItems: 'center',
       justifyContent: 'center',

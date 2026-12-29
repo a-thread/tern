@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { themedStyles, useTheme } from '../../theme/useTheme';
+import { space, radius } from '../../theme';
 
 export function Toggle({
   on,
@@ -70,7 +71,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
       gap: 11,
     },
     rowTitle: typography.rowTitle,
@@ -78,7 +79,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     toggle: {
       width: 44,
       height: 26,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       backgroundColor: colors.controlOff,
       justifyContent: 'center',
     },
@@ -88,8 +89,8 @@ const useStyles = themedStyles(({ colors, typography }) =>
       width: 21,
       height: 21,
       borderRadius: 11,
-      backgroundColor: '#fff',
-      shadowColor: '#000',
+      backgroundColor: colors.knob,
+      shadowColor: colors.knobShadow,
       shadowOpacity: 0.2,
       shadowRadius: 2,
       shadowOffset: { width: 0, height: 1 },

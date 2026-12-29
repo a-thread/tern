@@ -10,7 +10,8 @@ import {
 import Svg, { Path } from 'react-native-svg';
 
 import { font, radius, space } from '../../theme';
-import { themedStyles } from '../../theme/useTheme';
+import { themedStyles, useTheme } from '../../theme/useTheme';
+import type { ColorToken } from '../../theme/palette';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import type { Rect } from '../../utils/measureInWindow';
 import { t } from '../../i18n/i18n';
@@ -22,7 +23,7 @@ class TipLayout {
   /** Room around the thing pointed at, inside the outline. */
   static readonly HOLE_PAD = 6;
   /** Dark enough that text peeking past the card reads as background. */
-  static readonly SCRIM = 'rgba(38,38,43,0.68)';
+  static readonly SCRIM: ColorToken = 'tipScrim';
 }
 
 /** Holds screen-reader focus until dismissed. `rect` is null when there's nothing to point at. */
@@ -47,6 +48,7 @@ export function TipOverlay({
   onSkip: () => void;
 }) {
   const s = useStyles();
+  const { colors } = useTheme();
   const still = useReduceMotion();
   // The dimming fades in once; each new tip only fades its card.
   const appear = useRef(new Animated.Value(still ? 1 : 0)).current;
@@ -115,7 +117,7 @@ export function TipOverlay({
         >
           <Path
             d={scrimWithHole(size.width, size.height, hole, radius.md)}
-            fill={TipLayout.SCRIM}
+            fill={colors[TipLayout.SCRIM]}
             fillRule='evenodd'
           />
         </Svg>
@@ -189,7 +191,7 @@ function scrimWithHole(
   ].join(' ');
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     outline: {
       position: 'absolute',
@@ -220,11 +222,7 @@ const useStyles = themedStyles(({ colors }) =>
       alignItems: 'center',
       marginTop: space.md,
     },
-    count: {
-      fontFamily: font.body,
-      fontSize: 12.5,
-      color: colors.onBubbleSoft,
-    },
+    count: { ...typography.meta, color: colors.onBubbleSoft },
     gotIt: { fontFamily: font.semibold, fontSize: 14, color: colors.sun },
   }),
 );

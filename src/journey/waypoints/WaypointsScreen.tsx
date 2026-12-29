@@ -21,7 +21,7 @@ import {
 } from '../models/waypointSummary';
 import { PopupCard, popup } from '@shared/components/PopupCard/PopupCard';
 import { FadeIn } from '@shared/components/FadeIn/FadeIn';
-import { gradients } from '@shared/theme';
+import { gradients, space, radius } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
@@ -227,17 +227,17 @@ const useStyles = themedStyles(({ colors }) =>
     pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
     pill: {
       fontSize: 11.5,
-      color: 'rgba(255,255,255,0.9)',
-      backgroundColor: 'rgba(255,255,255,0.12)',
-      borderRadius: 12,
+      color: colors.onPill,
+      backgroundColor: colors.pillOnDark,
+      borderRadius: radius.md,
       paddingHorizontal: 10,
-      paddingVertical: 4,
+      paddingVertical: space.xs,
       overflow: 'hidden',
     },
     bar: {
       height: 6,
       borderRadius: 3,
-      backgroundColor: 'rgba(255,255,255,0.18)',
+      backgroundColor: colors.trackOnDark,
       overflow: 'hidden',
       marginTop: 6,
       marginBottom: 5,
@@ -247,7 +247,7 @@ const useStyles = themedStyles(({ colors }) =>
       left: 0,
       top: 0,
       bottom: 0,
-      backgroundColor: 'rgba(242,200,136,0.35)',
+      backgroundColor: colors.sunLightFaded,
     },
     barNow: {
       position: 'absolute',

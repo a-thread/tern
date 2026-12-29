@@ -276,7 +276,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     stepBtn: {
       minWidth: 56,
       alignItems: 'center',
-      paddingVertical: 8,
+      paddingVertical: space.sm,
       borderRadius: radius.md,
       backgroundColor: colors.card,
     },
@@ -328,7 +328,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       ...typography.caption,
       textAlign: 'center',
       lineHeight: 17,
-      paddingHorizontal: 12,
+      paddingHorizontal: space.md,
     },
     skip: {
       alignSelf: 'center',
@@ -349,7 +349,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'baseline',
-      marginBottom: 8,
+      marginBottom: space.sm,
     },
     weekVal: {
       fontFamily: font.displayMedium,
@@ -362,7 +362,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
     },
     rowTitle: typography.rowTitle,
     rowSub: { fontFamily: font.body, fontSize: 12, color: colors.ink2 },

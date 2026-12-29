@@ -220,29 +220,24 @@ export default function ExerciseDetailScreen({ navigation, route }: Props) {
   );
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
       paddingHorizontal: space.lg,
-      paddingVertical: 16,
+      paddingVertical: space.lg,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
     name: { fontFamily: font.medium, fontSize: 16, color: colors.ink },
     rowTitle: { fontFamily: font.body, fontSize: 15, color: colors.ink },
     value: { fontFamily: font.bold, fontSize: 16, color: colors.ink },
-    sub: {
-      fontFamily: font.body,
-      fontSize: 11.5,
-      color: colors.ink3,
-      marginTop: 2,
-    },
+    sub: { ...typography.caption, color: colors.ink3, marginTop: 2 },
     block: {
       paddingHorizontal: space.lg,
-      paddingVertical: 16,
+      paddingVertical: space.lg,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
@@ -252,7 +247,7 @@ const useStyles = themedStyles(({ colors }) =>
       letterSpacing: 0.4,
       textTransform: 'uppercase',
       color: colors.ink2,
-      marginBottom: 8,
+      marginBottom: space.sm,
     },
     note: {
       fontFamily: font.body,
@@ -263,12 +258,7 @@ const useStyles = themedStyles(({ colors }) =>
     },
     guide: { paddingHorizontal: space.lg, paddingTop: space.lg, gap: 6 },
     guideTitle: { fontFamily: font.semibold, fontSize: 13, color: colors.ink },
-    guideLine: {
-      fontFamily: font.body,
-      fontSize: 12.5,
-      lineHeight: 18,
-      color: colors.ink2,
-    },
+    guideLine: { ...typography.meta, lineHeight: 18 },
     guideLabel: { fontFamily: font.semibold, color: colors.ink },
     footer: {
       position: 'absolute',

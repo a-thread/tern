@@ -86,13 +86,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       color: colors.ink,
       marginBottom: space.xs,
     },
-    point: {
-      fontFamily: font.body,
-      fontSize: 12.5,
-      lineHeight: 18,
-      color: colors.ink2,
-      marginTop: space.sm,
-    },
+    point: { ...typography.meta, lineHeight: 18, marginTop: space.sm },
     action: {
       fontFamily: font.semibold,
       fontSize: 13,

@@ -7,7 +7,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import { font } from '../../theme';
+import { font, radius } from '../../theme';
 import { themedStyles } from '../../theme/useTheme';
 
 export function SegmentedControl<T extends string>({
@@ -59,7 +59,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flex: 1,
       alignItems: 'center',
       paddingVertical: 6,
-      borderRadius: 8,
+      borderRadius: radius.sm,
     },
     itemOn: { backgroundColor: colors.segment },
     text: typography.meta,

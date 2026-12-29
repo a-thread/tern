@@ -99,7 +99,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       color: colors.ink,
       letterSpacing: -0.2,
     },
-    sub: { ...typography.meta, marginTop: 4 },
+    sub: { ...typography.meta, marginTop: space.xs },
     note: {
       fontFamily: font.body,
       fontSize: 12,

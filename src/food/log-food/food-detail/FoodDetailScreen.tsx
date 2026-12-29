@@ -338,7 +338,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
     calBig: { fontFamily: font.displayMedium, fontSize: 32, color: colors.ink },
     calLabel: typography.caption,
-    macroMini: { flexDirection: 'row', gap: 16 },
+    macroMini: { flexDirection: 'row', gap: space.lg },
     macroVal: {
       fontFamily: font.bold,
       fontSize: 13.5,
@@ -350,8 +350,8 @@ const useStyles = themedStyles(({ colors, typography }) =>
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 13,
-      paddingVertical: 12,
-      gap: 8,
+      paddingVertical: space.md,
+      gap: space.sm,
     },
     rowTitle: typography.rowTitle,
     rowInput: {

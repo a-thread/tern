@@ -420,7 +420,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       alignItems: 'center',
       paddingHorizontal: 13,
       paddingVertical: 11,
-      gap: 8,
+      gap: space.sm,
     },
     // Wide enough for "Serving weighs" on one line.
     rowLabel: { ...typography.rowTitle, width: 112 },

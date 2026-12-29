@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { font } from '@shared/theme';
+import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 
 export function PillToggle<T extends string>({
@@ -45,7 +45,7 @@ const useStyles = themedStyles(({ colors }) =>
       borderRadius: 10,
       overflow: 'hidden',
     },
-    item: { paddingHorizontal: 16, paddingVertical: 7 },
+    item: { paddingHorizontal: space.lg, paddingVertical: 7 },
     itemOn: { backgroundColor: colors.ink },
     text: { fontFamily: font.semibold, fontSize: 13, color: colors.ink2 },
     textOn: { color: colors.paper },

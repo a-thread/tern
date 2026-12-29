@@ -176,7 +176,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       alignItems: 'center',
       gap: 11,
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
     },
     rowTitle: typography.rowTitle,
     rowSub: { ...typography.caption, marginTop: 2 },

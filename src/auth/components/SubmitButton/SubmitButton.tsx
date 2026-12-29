@@ -55,7 +55,7 @@ const useStyles = themedStyles(({ colors }) =>
       alignItems: 'center',
       marginTop: space.sm,
     },
-    busyRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    busyRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
     buttonText: {
       fontFamily: font.bold,
       fontSize: 14.5,

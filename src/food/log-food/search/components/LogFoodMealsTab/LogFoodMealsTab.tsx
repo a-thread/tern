@@ -69,11 +69,11 @@ const useStyles = themedStyles(({ colors }) =>
     newMeal: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 8,
+      gap: space.sm,
       backgroundColor: colors.card,
       borderRadius: radius.lg,
       paddingHorizontal: 13,
-      paddingVertical: 12,
+      paddingVertical: space.md,
       marginTop: space.md,
     },
     newMealText: {
