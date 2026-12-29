@@ -25,7 +25,6 @@ import {
 } from '../domain/weight/models/weightTrend';
 import { useSettings } from '../domain/settings/SettingsContext';
 import { TrendRanges } from '@shared/models/trendRange';
-import { useTrendRange } from '@shared/state/TrendRangeContext';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { atTimeOn, dayWord } from '@shared/utils/date';
 import { Units } from '@shared/utils/units';
@@ -119,8 +118,7 @@ export default function LogWeightScreen({ navigation }: Props) {
   }, [weight, rulerStart]);
 
   const { settings } = useSettings();
-  const [chosenRange] = useTrendRange();
-  const range = weightRange(chosenRange, settings.weighInFrequency);
+  const range = weightRange(settings.trendRange, settings.weighInFrequency);
   const recent = weightTrendFor(weightEntries, TrendRanges.DAYS[range]);
   const trendLb = recent.at(-1);
 

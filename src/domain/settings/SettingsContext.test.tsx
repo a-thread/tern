@@ -14,6 +14,7 @@ import {
   type SettingsRepository,
 } from './settings.repository';
 import { Onboarding } from './models/onboarding';
+import { TrendRange } from '@shared/models/trendRange';
 
 /** Settings as loaded over `defaults`, from `saved` (null: never saved). */
 async function loadWith(
@@ -31,6 +32,22 @@ async function loadWith(
   await waitFor(() => expect(result.current.ready).toBe(true));
   return result.current.settings;
 }
+
+describe('the period picked on Trends', () => {
+  it('is kept', async () => {
+    const s = await loadWith(initialSettings, {
+      trendRange: TrendRange.SixMonths,
+    });
+    expect(s.trendRange).toBe(TrendRange.SixMonths);
+  });
+
+  it('is a month when what’s saved isn’t a period', async () => {
+    const s = await loadWith(initialSettings, {
+      trendRange: 'year' as TrendRange,
+    });
+    expect(s.trendRange).toBe(TrendRange.Month);
+  });
+});
 
 describe('a missing name', () => {
   const nameWith = async (ownedByAccount: boolean) => {
