@@ -1,4 +1,6 @@
 import { dayKey } from '@shared/utils/date';
+import { TrendRange } from '@shared/models/trendRange';
+import { Frequency } from '@shared/models/frequency';
 import type { WeightEntry } from './weightEntry';
 
 export class TrendSmoothing {
@@ -23,6 +25,16 @@ export function computeTrend(
     trend.push(Math.round(next * 100) / 100);
   }
   return maxPoints > 0 ? trend.slice(-maxPoints) : [];
+}
+
+/** Weekly weigh-ins never put two in a week, so the Week period looks back a month instead. */
+export function weightRange(
+  chosen: TrendRange,
+  weighIns: Frequency,
+): TrendRange {
+  return chosen === TrendRange.Week && weighIns === Frequency.Weekly
+    ? TrendRange.Month
+    : chosen;
 }
 
 function entriesInRange(

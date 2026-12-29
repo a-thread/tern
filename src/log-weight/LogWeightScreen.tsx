@@ -19,7 +19,13 @@ import type { RootStackParamList } from '../navigation/types';
 import { useUnits } from '../domain/settings/hooks/useUnits';
 import { useWeight } from '../domain/weight/WeightContext';
 import { isLoggedOn } from '../domain/weight/models/weightEntry';
-import { weightTrendFor } from '../domain/weight/models/weightTrend';
+import {
+  weightRange,
+  weightTrendFor,
+} from '../domain/weight/models/weightTrend';
+import { useSettings } from '../domain/settings/SettingsContext';
+import { TrendRanges } from '@shared/models/trendRange';
+import { useTrendRange } from '@shared/state/TrendRangeContext';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { atTimeOn, dayWord } from '@shared/utils/date';
 import { Units } from '@shared/utils/units';
@@ -112,8 +118,10 @@ export default function LogWeightScreen({ navigation }: Props) {
     return list;
   }, [weight, rulerStart]);
 
-  // A month, so weekly weigh-ins still make a line.
-  const recent = weightTrendFor(weightEntries, 30);
+  const { settings } = useSettings();
+  const [chosenRange] = useTrendRange();
+  const range = weightRange(chosenRange, settings.weighInFrequency);
+  const recent = weightTrendFor(weightEntries, TrendRanges.DAYS[range]);
   const trendLb = recent.at(-1);
 
   const save = () => {
@@ -228,7 +236,10 @@ export default function LogWeightScreen({ navigation }: Props) {
         <>
           <GroupLabel>{t('logWeight.logWeight.trend')}</GroupLabel>
           <View style={s.trendCard}>
-            <Text style={s.trendValue}>{formatWeight(trendLb)}</Text>
+            <View style={s.trendTop}>
+              <Text style={s.trendValue}>{formatWeight(trendLb)}</Text>
+              <Text style={s.trendPeriod}>{TrendRanges.heading(range)}</Text>
+            </View>
             {/* One value has no line to draw, and its fill would look like a spike. */}
             {recent.length > 1 ? (
               <View style={s.trendChart}>
@@ -349,6 +360,12 @@ const useStyles = themedStyles(({ colors, typography }) =>
       fontSize: 19,
       color: colors.ink,
     },
+    trendTop: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'baseline',
+    },
+    trendPeriod: typography.caption,
     trendChart: { marginTop: space.sm },
     row: {
       flexDirection: 'row',

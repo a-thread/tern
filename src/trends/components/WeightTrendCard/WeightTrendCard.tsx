@@ -6,9 +6,10 @@ import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import { WeightTrend } from '@shared/components/WeightTrend/WeightTrend';
-import { TrendRanges, TrendRange } from '../../models/trendRange';
+import { TrendRanges, type TrendRange } from '@shared/models/trendRange';
 import { TrendCard, TrendHeader } from '../TrendCard/TrendCard';
 import {
+  weightRange,
   weightTrendDaysFor,
   weightTrendFor,
 } from '@/domain/weight/models/weightTrend';
@@ -17,7 +18,6 @@ import { useWeight } from '@/domain/weight/WeightContext';
 import { signedChange } from '@/domain/weight/models/weightEntry';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
-import { Frequency } from '@shared/models/frequency';
 import { formatDecimal } from '@shared/i18n/formatNumber';
 
 export function WeightTrendCard({ range }: { range: TrendRange }) {
@@ -27,10 +27,9 @@ export function WeightTrendCard({ range }: { range: TrendRange }) {
   const { settings } = useSettings();
   const { weightEntries, weightTrend } = useWeight();
   const { formatWeight, toDisplay, weightLabel } = useUnits();
-  // Weekly weigh-ins never put two in a week, so the Week range looks back a month instead.
-  const widened =
-    range === TrendRange.Week && settings.weighInFrequency === Frequency.Weekly;
-  const rangeDays = TrendRanges.DAYS[widened ? TrendRange.Month : range];
+  const shownRange = weightRange(range, settings.weighInFrequency);
+  const widened = shownRange !== range;
+  const rangeDays = TrendRanges.DAYS[shownRange];
   const rangeTrend = weightTrendFor(weightEntries, rangeDays);
   const trendDays = weightTrendDaysFor(weightEntries, rangeDays);
   const trendLabel = widened

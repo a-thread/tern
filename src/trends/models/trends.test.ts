@@ -1,4 +1,4 @@
-import { TrendRanges, TrendRange } from './trendRange';
+import { TrendRanges, TrendRange } from '@shared/models/trendRange';
 import { bucketSteps, stepsValue } from './stepBars';
 import {
   countHeldDays,

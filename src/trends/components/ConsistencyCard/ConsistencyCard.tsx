@@ -4,7 +4,7 @@ import { Text } from 'react-native';
 import { t } from '@shared/i18n/i18n';
 import { useTheme } from '@shared/theme/useTheme';
 import { Card, GroupLabel, Icon } from '@shared/components/ui';
-import { TrendRanges, type TrendRange } from '../../models/trendRange';
+import { TrendRanges, type TrendRange } from '@shared/models/trendRange';
 import { ConsistencyGrid } from '../ConsistencyGrid/ConsistencyGrid';
 import { Insight } from '../Insight/Insight';
 import { longestConsecutiveStreak } from '../../models/stepsSummary';

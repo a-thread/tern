@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -10,6 +10,11 @@ import { SettingsProvider } from '../domain/settings/SettingsContext';
 import { WaypointsProvider } from '../domain/waypoints/WaypointsContext';
 import { useWeight, WeightProvider } from '../domain/weight/WeightContext';
 import { WeightTrend } from '@shared/components/WeightTrend/WeightTrend';
+import { TrendRange } from '@shared/models/trendRange';
+import {
+  TrendRangeProvider,
+  useTrendRange,
+} from '@shared/state/TrendRangeContext';
 import LogWeightScreen from './LogWeightScreen';
 
 const metrics = {
@@ -24,18 +29,28 @@ function Loaded({ children }: { children: React.ReactNode }) {
   return useWeight().ready ? <>{children}</> : null;
 }
 
-function show(backend: Backend) {
+/** As picking a period on Trends would. */
+function Chosen({ range }: { range: TrendRange }) {
+  const [, choose] = useTrendRange();
+  useEffect(() => choose(range), [choose, range]);
+  return null;
+}
+
+function show(backend: Backend, range = TrendRange.Month) {
   render(
     <SafeAreaProvider initialMetrics={metrics}>
       <SettingsProvider repo={backend.settings}>
         <ViewedDayProvider>
           <WaypointsProvider repo={backend.waypoints}>
             <WeightProvider repo={backend.weight}>
-              <Loaded>
-                <LogWeightScreen
-                  {...({ navigation: { goBack() {} } } as any)}
-                />
-              </Loaded>
+              <TrendRangeProvider>
+                <Chosen range={range} />
+                <Loaded>
+                  <LogWeightScreen
+                    {...({ navigation: { goBack() {} } } as any)}
+                  />
+                </Loaded>
+              </TrendRangeProvider>
             </WeightProvider>
           </WaypointsProvider>
         </ViewedDayProvider>
@@ -56,7 +71,7 @@ async function weighedIn(...weighIns: [daysAgo: number, lb: number][]) {
   return backend;
 }
 
-it('shows the smoothed trend, charted over the last 30 days', async () => {
+it('shows the smoothed trend, charted over the chosen period', async () => {
   show(await weighedIn([29, 200], [0, 180]));
 
   // The trend is 200 at the first weigh-in and 194 today.
@@ -73,11 +88,25 @@ it('keeps the trend up between weekly weigh-ins, with no chart for only one', as
   expect(screen.UNSAFE_queryByType(WeightTrend)).toBeNull();
 });
 
-it('shows no trend without a weigh-in in the last 30 days', async () => {
+it('shows no trend without a weigh-in in the chosen period', async () => {
   show(await weighedIn([30, 200]));
 
   expect(await screen.findByDisplayValue('200.0')).toBeTruthy();
   expect(screen.queryByText('Trend')).toBeNull();
+});
+
+it('follows the period chosen on Trends', async () => {
+  show(await weighedIn([100, 200], [0, 180]), TrendRange.SixMonths);
+
+  expect(await screen.findByText('Last 6 months')).toBeTruthy();
+  expect(screen.UNSAFE_queryByType(WeightTrend)).not.toBeNull();
+});
+
+it('looks back a month for the Week period when weigh-ins are weekly', async () => {
+  show(await weighedIn([20, 200]), TrendRange.Week);
+
+  expect(await screen.findByText('200.0 lb')).toBeTruthy();
+  expect(screen.getByText('Last 30 days')).toBeTruthy();
 });
 
 it("writes the weight and the steps with the language's decimal mark", async () => {
