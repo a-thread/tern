@@ -3,7 +3,7 @@ import React from 'react';
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
 import { BackendProvider } from '@/BackendContext';
 import { usePhoneBackend } from './hooks/usePhoneBackend';
-import { type LapsedAccount } from '../../models/lapsedAccount';
+import { type LapsedAccount } from './models/lapsedAccount';
 
 export function PhoneBackend({
   lapsed,

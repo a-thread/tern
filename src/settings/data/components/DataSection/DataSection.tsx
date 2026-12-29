@@ -8,7 +8,7 @@ import { useToast } from '@shared/state/ToastContext';
 import { useData } from '@/domain/settings/DataContext';
 import { confirm } from '@shared/utils/confirm';
 import { parseTernExport } from '@/domain/settings/models/ternExport';
-import { ExportOutcome, pickExport, saveExport } from '../../utils/backupFile';
+import { ExportOutcome, pickExport, saveExport } from './utils/backupFile';
 import { usePlusLapsed } from '@/settings/hooks/usePlusLapsed';
 import { manageSubscription } from '../../utils/manageSubscription';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';

@@ -6,9 +6,9 @@ import { useFood } from '@/domain/food/FoodContext';
 import { LeftToDoList } from '../LeftToDoList/LeftToDoList';
 import { DoneList } from '../DoneList/DoneList';
 import { DayNoteCard } from '../DayNoteCard/DayNoteCard';
-import { LogSomethingLink } from '../LogSomethingLink/LogSomethingLink';
+import { LogSomethingLink } from './components/LogSomethingLink/LogSomethingLink';
 import { CalmKind } from '../../hooks/useCalmDay';
-import { UnwellTrackers } from '../../models/unwellTrackers';
+import { UnwellTrackers } from './models/unwellTrackers';
 
 /**
  * Rest and unwell days share one order. "Log something" brings back the usual lists;

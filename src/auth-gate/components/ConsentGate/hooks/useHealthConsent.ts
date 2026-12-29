@@ -17,8 +17,8 @@ import {
   readRememberedConsent,
   rememberedConsent,
 } from '@/domain/consent/models/healthConsent';
-import { ConsentNotices } from '@/auth-gate/models/consentNotices';
-import { ConsentStatus } from '@/auth-gate/models/consentStatus';
+import { ConsentNotices } from '../models/consentNotices';
+import { ConsentStatus } from '../models/consentStatus';
 
 export function useHealthConsent(userId: string, backend: Account) {
   const consent = backend.consent;

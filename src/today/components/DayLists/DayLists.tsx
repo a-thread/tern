@@ -5,9 +5,9 @@ import { IntakeBars } from '@shared/components/IntakeBars/IntakeBars';
 import { LeftToDoList } from '../LeftToDoList/LeftToDoList';
 import { DoneList } from '../DoneList/DoneList';
 import { DayNoteCard } from '../DayNoteCard/DayNoteCard';
-import { EstimateReadyCard } from '../EstimateReadyCard/EstimateReadyCard';
-import { TargetSuggestionCard } from '../TargetSuggestionCard/TargetSuggestionCard';
-import { GettingStarted } from '../GettingStarted/GettingStarted';
+import { EstimateReadyCard } from './components/EstimateReadyCard/EstimateReadyCard';
+import { TargetSuggestionCard } from './components/TargetSuggestionCard/TargetSuggestionCard';
+import { GettingStarted } from './components/GettingStarted/GettingStarted';
 
 /** `resting` is a rest day whose lists were revealed anyway. */
 export function DayLists({ resting }: { resting: boolean }) {

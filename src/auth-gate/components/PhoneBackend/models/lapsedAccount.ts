@@ -1,4 +1,4 @@
-import type { DataRepository } from '../../domain/settings/dataRepository';
+import type { DataRepository } from '@/domain/settings/dataRepository';
 
 /** An account whose log is copied down onto the phone before the phone's backend opens. */
 export type LapsedAccount = {

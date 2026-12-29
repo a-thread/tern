@@ -4,7 +4,7 @@ import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
 import { t } from '@shared/i18n/i18n';
 import { type Account, BackendProvider } from '@/BackendContext';
 import { useAccountBackend } from './hooks/useAccountBackend';
-import { AccountFallback } from '@/auth-gate/models/accountFallback';
+import { AccountFallback } from './models/accountFallback';
 import { PhoneBackend } from '@/auth-gate/components/PhoneBackend/PhoneBackend';
 
 const NOT_SYNCED_NOTICE = t('app.authGate.yourAccountCantSync');

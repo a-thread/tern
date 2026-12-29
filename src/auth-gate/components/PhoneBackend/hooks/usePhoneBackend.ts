@@ -11,7 +11,7 @@ import {
   createLocalBackend,
 } from '@/BackendContext';
 import { copyToPhone, lapsedData } from '@/accountMoves';
-import { type LapsedAccount } from '@/auth-gate/models/lapsedAccount';
+import { type LapsedAccount } from '../models/lapsedAccount';
 
 /** Opened once and kept across sign-ins; `lapsed` copies the account's log down first. */
 export function usePhoneBackend({
