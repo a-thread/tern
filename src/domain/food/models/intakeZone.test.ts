@@ -1,4 +1,5 @@
 import {
+  ZoneEnd,
   defaultZone,
   MINIMUM_MARK,
   minimumFill,
@@ -7,6 +8,7 @@ import {
   nudgeZone,
   resolveZone,
   zoneScale,
+  ZoneKind,
 } from './intakeZone';
 
 describe('intakeZone', () => {
@@ -24,9 +26,9 @@ describe('intakeZone', () => {
 
   it('keeps a minimum gap when nudging ends', () => {
     const zone = { min: 1900, max: 2000 };
-    expect(nudgeZone(zone, 'min', 1)).toEqual(zone);
-    expect(nudgeZone(zone, 'max', -1)).toEqual(zone);
-    expect(nudgeZone(zone, 'max', 1)).toEqual({ min: 1900, max: 2010 });
+    expect(nudgeZone(zone, ZoneEnd.Min, 1)).toEqual(zone);
+    expect(nudgeZone(zone, ZoneEnd.Max, -1)).toEqual(zone);
+    expect(nudgeZone(zone, ZoneEnd.Max, 1)).toEqual({ min: 1900, max: 2010 });
   });
 
   it('puts intake and the zone on one scale', () => {
@@ -50,9 +52,15 @@ describe('zoneStatus and minimumFill', () => {
   const zone = { min: 1700, max: 2300 };
 
   it('reports below, in and above the zone with the distance', () => {
-    expect(zoneStatus(1013, zone)).toEqual({ kind: 'below', amount: 687 });
-    expect(zoneStatus(2000, zone)).toEqual({ kind: 'in' });
-    expect(zoneStatus(2450, zone)).toEqual({ kind: 'above', amount: 150 });
+    expect(zoneStatus(1013, zone)).toEqual({
+      kind: ZoneKind.Below,
+      amount: 687,
+    });
+    expect(zoneStatus(2000, zone)).toEqual({ kind: ZoneKind.In });
+    expect(zoneStatus(2450, zone)).toEqual({
+      kind: ZoneKind.Above,
+      amount: 150,
+    });
   });
 
   it('puts a minimum target at the mark and keeps filling past it', () => {

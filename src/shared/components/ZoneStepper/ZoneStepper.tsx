@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Stepper } from '../ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
-import { nudgeZone } from '@/domain/food/models/intakeZone';
+import { nudgeZone, ZoneEnd } from '@/domain/food/models/intakeZone';
 import { type CalorieZone } from '@/domain/settings/models/calorieZone';
 import { t } from '../../i18n/i18n';
 import { formatNumber } from '../../i18n/formatNumber';
@@ -12,12 +12,12 @@ export function ZoneStepper({
   end,
   zone,
 }: {
-  end: 'min' | 'max';
+  end: ZoneEnd;
   zone: CalorieZone;
 }) {
   const { updateSettings } = useSettings();
   const label =
-    end === 'min'
+    end === ZoneEnd.Min
       ? t('shared.zoneStepper.minimum')
       : t('shared.zoneStepper.maximum');
   return (

@@ -4,19 +4,27 @@ import { StyleSheet, Text, View } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 
+export enum BannerVariant {
+  Error = 'error',
+  Info = 'info',
+}
+
 /** Error or info message above a form; renders nothing when there's no message. */
 export function AuthBanner({
   variant,
   message,
 }: {
-  variant: 'error' | 'info';
+  variant: BannerVariant;
   message: string | null;
 }) {
   const s = useStyles();
   if (!message) return null;
   return (
     <View
-      style={[s.banner, variant === 'error' ? s.bannerError : s.bannerInfo]}
+      style={[
+        s.banner,
+        variant === BannerVariant.Error ? s.bannerError : s.bannerInfo,
+      ]}
     >
       <Text style={s.bannerText}>{message}</Text>
     </View>

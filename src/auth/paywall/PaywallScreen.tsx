@@ -18,7 +18,7 @@ import {
   TrialReminder,
   trialGetsReminder,
 } from '../../domain/settings/models/trialReminder';
-import { AuthBanner } from '../components/AuthBanner/AuthBanner';
+import { BannerVariant, AuthBanner } from '../components/AuthBanner/AuthBanner';
 import { BulletList } from '../components/BulletList/BulletList';
 import { AuthLayout } from '../components/AuthLayout/AuthLayout';
 import { LinkButton } from '@shared/components/LinkButton/LinkButton';
@@ -127,9 +127,9 @@ export default function PaywallScreen({
       subtitle={t('auth.paywall.trackingStaysFree')}
       onBack={onBack}
     >
-      <AuthBanner variant='error' message={error || null} />
+      <AuthBanner variant={BannerVariant.Error} message={error || null} />
       <AuthBanner
-        variant='info'
+        variant={BannerVariant.Info}
         message={unavailable ? t('auth.paywall.ternPlusCantBe') : info}
       />
 

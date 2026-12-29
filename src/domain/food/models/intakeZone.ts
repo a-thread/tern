@@ -26,14 +26,25 @@ export function resolveZone(
   return zone ?? defaultZone(calorieTarget);
 }
 
+export enum ZoneEnd {
+  Min = 'min',
+  Max = 'max',
+}
+
+export enum ZoneKind {
+  Below = 'below',
+  In = 'in',
+  Above = 'above',
+}
+
 /** Moves one end of a zone by a step, keeping the minimum gap and the limits. */
 export function nudgeZone(
   zone: CalorieZone,
-  end: 'min' | 'max',
+  end: ZoneEnd,
   direction: 1 | -1,
 ): CalorieZone {
   const delta = direction * CalorieZoneLimits.STEP;
-  if (end === 'min') {
+  if (end === ZoneEnd.Min) {
     const min = Math.min(
       Math.max(zone.min + delta, CalorieZoneLimits.FLOOR),
       zone.max - CalorieZoneLimits.MIN_GAP,
@@ -67,17 +78,17 @@ export function macroFill(current: number, target: number): number {
 }
 
 export type ZoneStatus =
-  | { kind: 'below'; amount: number }
-  | { kind: 'in' }
-  | { kind: 'above'; amount: number };
+  | { kind: ZoneKind.Below; amount: number }
+  | { kind: ZoneKind.In }
+  | { kind: ZoneKind.Above; amount: number };
 
 /** Where intake sits against the zone, with how far outside it. Information only. */
 export function zoneStatus(intake: number, zone: CalorieZone): ZoneStatus {
   if (intake < zone.min)
-    return { kind: 'below', amount: Math.round(zone.min - intake) };
+    return { kind: ZoneKind.Below, amount: Math.round(zone.min - intake) };
   if (intake > zone.max)
-    return { kind: 'above', amount: Math.round(intake - zone.max) };
-  return { kind: 'in' };
+    return { kind: ZoneKind.Above, amount: Math.round(intake - zone.max) };
+  return { kind: ZoneKind.In };
 }
 
 /** Where a minimum's target mark sits on its bar, leaving room to go past it. */

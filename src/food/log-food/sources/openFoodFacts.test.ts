@@ -9,6 +9,8 @@ import {
 } from './openFoodFacts';
 import { FoodSource } from '@/domain/food/models/foodSource';
 import { Lang, Language } from '@shared/i18n/i18n';
+import { BarcodeStatus } from '../models/barcodeStatus';
+import { FoodApiErrorKind } from '@/domain/food/sources/http';
 
 // Trimmed copies of real Open Food Facts responses.
 const rolledOats: OffProduct = {
@@ -348,7 +350,7 @@ describe('getProductByBarcode', () => {
       json: async () => ({ status: 0 }),
     } as Response);
     expect(await getProductByBarcode('2999999999995')).toEqual({
-      status: 'not-found',
+      status: BarcodeStatus.NotFound,
     });
   });
 
@@ -359,7 +361,7 @@ describe('getProductByBarcode', () => {
       json: async () => ({}),
     } as Response);
     await expect(getProductByBarcode('2999999999995')).rejects.toMatchObject({
-      kind: 'http',
+      kind: FoodApiErrorKind.Http,
       status: 503,
     });
   });

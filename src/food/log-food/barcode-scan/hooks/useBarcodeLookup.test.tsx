@@ -6,6 +6,7 @@ import { createMemoryBarcodeFoodsRepository } from '@/domain/barcode-foods/barco
 import { getProductByBarcode } from '../../sources/openFoodFacts';
 import { ScanPhaseKind } from '../models/scanPhase';
 import { useBarcodeLookup } from './useBarcodeLookup';
+import { BarcodeStatus } from '../../models/barcodeStatus';
 
 jest.mock('@react-navigation/native', () => ({ useFocusEffect: jest.fn() }));
 jest.mock('../../sources/openFoodFacts', () => ({
@@ -56,7 +57,7 @@ it('finds a food added by hand for the barcode without asking Open Food Facts', 
 });
 
 it('keeps the barcode of a miss, so the food added next can be remembered', async () => {
-  offLookup.mockResolvedValueOnce({ status: 'not-found' });
+  offLookup.mockResolvedValueOnce({ status: BarcodeStatus.NotFound });
   const { onFound, hook } = await setUp();
   await act(() => hook.result.current.lookup(BAR));
   expect(offLookup).toHaveBeenCalledWith(BAR);

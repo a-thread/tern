@@ -30,21 +30,26 @@ import type { TrendsStackParamList } from '../navigation';
 
 type Props = NativeStackScreenProps<TrendsStackParamList, 'WeightDetail'>;
 
+enum WeightRange {
+  Month = 'month',
+  SixMonths = 'sixMonths',
+  All = 'all',
+}
+
 class WeightRanges {
-  static readonly RANGES = ['month', 'sixMonths', 'all'] as const;
-  static readonly RANGE_DAYS = {
-    month: 30,
-    sixMonths: 180,
-    all: Infinity,
-  } as const;
+  static readonly RANGES = Object.values(WeightRange);
+  static readonly RANGE_DAYS: Record<WeightRange, number> = {
+    [WeightRange.Month]: 30,
+    [WeightRange.SixMonths]: 180,
+    [WeightRange.All]: Infinity,
+  };
 }
 
 export default function WeightDetailScreen({ navigation }: Props) {
   const { colors } = useTheme();
   const s = useStyles();
   const insets = useSafeAreaInsets();
-  const [range, setRange] =
-    useState<(typeof WeightRanges.RANGES)[number]>('sixMonths');
+  const [range, setRange] = useState<WeightRange>(WeightRange.SixMonths);
   const { weightEntries, weightTrend: overallTrend } = useWeight();
   const { settings } = useSettings();
   const { formatWeight, formatGoal, toDisplay } = useUnits();

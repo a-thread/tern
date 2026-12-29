@@ -1,7 +1,13 @@
+export enum FoodApiErrorKind {
+  Network = 'network',
+  Timeout = 'timeout',
+  Http = 'http',
+}
+
 /** A failed request to a food database. `kind` says why, so the UI can word it. */
 export class FoodApiError extends Error {
   constructor(
-    public kind: 'network' | 'timeout' | 'http',
+    public kind: FoodApiErrorKind,
     message: string,
     /** The HTTP status, when the server answered. */
     public status?: number,
@@ -41,7 +47,7 @@ export async function getJson(
     });
     if (!res.ok)
       throw new FoodApiError(
-        'http',
+        FoodApiErrorKind.Http,
         `Food database returned ${res.status}`,
         res.status,
       );
@@ -50,7 +56,7 @@ export async function getJson(
     if (e instanceof FoodApiError) throw e;
     if (signal?.aborted) throw e;
     throw new FoodApiError(
-      ctrl.signal.aborted ? 'timeout' : 'network',
+      ctrl.signal.aborted ? FoodApiErrorKind.Timeout : FoodApiErrorKind.Network,
       'Could not reach the food database',
     );
   } finally {

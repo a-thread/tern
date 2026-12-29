@@ -1,6 +1,7 @@
 import { addDays } from '@shared/utils/date';
 import { Meal } from './foodEntry';
 import {
+  EnergyStatus,
   AdaptiveTarget,
   completeDays,
   dailyTrend,
@@ -90,8 +91,8 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 0),
       today: TODAY,
     });
-    expect(r.status).toBe('ready');
-    if (r.status === 'ready') expect(r.kcal).toBe(2100);
+    expect(r.status).toBe(EnergyStatus.Ready);
+    if (r.status === EnergyStatus.Ready) expect(r.kcal).toBe(2100);
   });
 
   it('adds what a falling trend says was burned: 1.2 lb over 3 weeks at 2,050 is about 2,250', () => {
@@ -100,8 +101,8 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 1.2 / 21),
       today: TODAY,
     });
-    expect(r.status).toBe('ready');
-    if (r.status === 'ready') {
+    expect(r.status).toBe(EnergyStatus.Ready);
+    if (r.status === EnergyStatus.Ready) {
       expect(Math.abs(r.kcal - 2250)).toBeLessThan(20);
       expect(r.trendChangeLb).toBeCloseTo(-1.2, 1);
       expect(r.low).toBeLessThan(r.kcal);
@@ -116,8 +117,9 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 0.1, 1, 14),
       today: TODAY,
     });
-    expect(r.status).toBe('ready');
-    if (r.status === 'ready') expect(Math.abs(r.kcal - 2400)).toBeLessThan(150);
+    expect(r.status).toBe(EnergyStatus.Ready);
+    if (r.status === EnergyStatus.Ready)
+      expect(Math.abs(r.kcal - 2400)).toBeLessThan(150);
   });
 
   it('keeps learning without enough logged days', () => {
@@ -127,7 +129,7 @@ describe('estimateBurn', () => {
       today: TODAY,
     });
     expect(r).toMatchObject({
-      status: 'learning',
+      status: EnergyStatus.Learning,
       loggedDays: 11,
       neededDays: AdaptiveTarget.MIN_LOGGED_DAYS,
     });
@@ -139,7 +141,7 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 0, 1, 5),
       today: TODAY,
     });
-    expect(r.status).toBe('learning');
+    expect(r.status).toBe(EnergyStatus.Learning);
   });
 
   it('leaves unlogged days out instead of counting them as nothing eaten', () => {
@@ -148,8 +150,8 @@ describe('estimateBurn', () => {
       weighs: weighing(170, 0),
       today: TODAY,
     });
-    expect(r.status).toBe('ready');
-    if (r.status === 'ready') expect(r.kcal).toBe(2100);
+    expect(r.status).toBe(EnergyStatus.Ready);
+    if (r.status === EnergyStatus.Ready) expect(r.kcal).toBe(2100);
   });
 });
 
@@ -233,7 +235,10 @@ describe('unwell days in the estimate', () => {
       ...input,
       excludedDays: unwellExclusion([addDays(TODAY, -10)]),
     });
-    if (base.status !== 'ready' || withUnwell.status !== 'ready')
+    if (
+      base.status !== EnergyStatus.Ready ||
+      withUnwell.status !== EnergyStatus.Ready
+    )
       throw new Error('expected a ready estimate');
     expect(withUnwell.loggedDays).toBe(base.loggedDays - 3);
     expect(withUnwell.kcal).toBe(base.kcal);
@@ -242,7 +247,7 @@ describe('unwell days in the estimate', () => {
       Array.from({ length: 11 }, (_, i) => addDays(TODAY, -(1 + i * 3))),
     );
     expect(estimateBurn({ ...input, excludedDays: mostly }).status).toBe(
-      'learning',
+      EnergyStatus.Learning,
     );
   });
 

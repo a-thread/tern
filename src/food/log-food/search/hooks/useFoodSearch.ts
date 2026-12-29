@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { FoodApiError } from '@/domain/food/sources/http';
+import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
 import { searchProducts } from '../../sources/openFoodFacts';
 import { searchUsda } from '@/domain/food/sources/usda';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
@@ -13,14 +13,25 @@ export class FoodSearch {
 }
 const CACHE_MAX = 60;
 
+export enum SearchPhase {
+  Idle = 'idle',
+  Loading = 'loading',
+  Done = 'done',
+  Error = 'error',
+}
+
 /** `results` keeps the last answer while a newer search runs, so the list never empties. */
 export type SearchState =
-  | { status: 'idle' }
-  | { status: 'loading'; results: SearchResult[]; query: string | null }
-  | { status: 'done'; results: SearchResult[]; query: string }
+  | { status: SearchPhase.Idle }
   | {
-      status: 'error';
-      kind: FoodApiError['kind'];
+      status: SearchPhase.Loading;
+      results: SearchResult[];
+      query: string | null;
+    }
+  | { status: SearchPhase.Done; results: SearchResult[]; query: string }
+  | {
+      status: SearchPhase.Error;
+      kind: FoodApiErrorKind;
       results: SearchResult[];
       query: string | null;
     };
@@ -59,7 +70,7 @@ export const clearSearchCache = () => cache.clear();
 const lastResults = (
   s: SearchState,
 ): { results: SearchResult[]; query: string | null } =>
-  s.status === 'idle'
+  s.status === SearchPhase.Idle
     ? { results: [], query: null }
     : { results: s.results, query: s.query };
 
@@ -69,7 +80,7 @@ export function useFoodSearch(
   enabled = true,
   source: SearchSource = offSource,
 ) {
-  const [state, setState] = useState<SearchState>({ status: 'idle' });
+  const [state, setState] = useState<SearchState>({ status: SearchPhase.Idle });
   const [attempt, setAttempt] = useState(0);
   const q = query.trim();
   const active = enabled && q.length >= FoodSearch.MIN_CHARS;
@@ -77,28 +88,28 @@ export function useFoodSearch(
 
   useEffect(() => {
     if (!active) {
-      setState({ status: 'idle' });
+      setState({ status: SearchPhase.Idle });
       return;
     }
     const cached = cache.get(cacheKey);
     if (cached) {
-      setState({ status: 'done', results: cached, query: q });
+      setState({ status: SearchPhase.Done, results: cached, query: q });
       return;
     }
 
     const ctrl = new AbortController();
     const timer = setTimeout(async () => {
-      setState((s) => ({ status: 'loading', ...lastResults(s) }));
+      setState((s) => ({ status: SearchPhase.Loading, ...lastResults(s) }));
       try {
         const results = await source.search(q, ctrl.signal);
         if (ctrl.signal.aborted) return;
         remember(cacheKey, results);
-        setState({ status: 'done', results, query: q });
+        setState({ status: SearchPhase.Done, results, query: q });
       } catch (e) {
         if (ctrl.signal.aborted) return;
         setState((s) => ({
-          status: 'error',
-          kind: e instanceof FoodApiError ? e.kind : 'network',
+          status: SearchPhase.Error,
+          kind: e instanceof FoodApiError ? e.kind : FoodApiErrorKind.Network,
           ...lastResults(s),
         }));
       }

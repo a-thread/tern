@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { FoodFilter } from './models/foodFilter';
 import { View, Text, ScrollView, StyleSheet, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -15,11 +16,7 @@ import { useFood } from '@/domain/food/FoodContext';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import { useMealCheckIns } from '@/domain/meal-check-ins/MealCheckInsContext';
 import { useSessionAdditions } from '../hooks/useSessionAdditions';
-import {
-  FOOD_FILTERS,
-  useFoodLookup,
-  type FoodFilter,
-} from './hooks/useFoodLookup';
+import { useFoodLookup } from './hooks/useFoodLookup';
 import AddedBanner from '../components/AddedBanner/AddedBanner';
 import { FoodGroup } from './components/FoodGroup/FoodGroup';
 import { FoodSearchBar } from './components/FoodSearchBar/FoodSearchBar';
@@ -41,7 +38,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   const { meal, pick: pickMode } = route.params;
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<FoodFilter>('All');
+  const [filter, setFilter] = useState<FoodFilter>(FoodFilter.All);
 
   // Adding a food returns here, so confirm what went in and offer Done. (Not when
   // choosing foods for a saved meal: those go to the meal being edited.)
@@ -49,8 +46,8 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   const addedMessage = pickMode ? null : describeAdditions(added);
   const { draft, startDraft } = useSavedMeals();
   const filters = pickMode
-    ? FOOD_FILTERS.filter((f) => f !== 'Meals')
-    : FOOD_FILTERS;
+    ? Object.values(FoodFilter).filter((f) => f !== FoodFilter.Meals)
+    : Object.values(FoodFilter);
 
   // Clear the query after adding: a stale one hides your own foods and meals.
   const goneIn = pickMode ? (draft?.items.length ?? 0) : added.length;
@@ -131,7 +128,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
         onScan={() =>
           navigation.navigate('BarcodeScan', { meal, pick: pickMode })
         }
-        busy={filter === 'All' && lookup.pending}
+        busy={filter === FoodFilter.All && lookup.pending}
       />
 
       <SegmentedControl
@@ -163,7 +160,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
         }}
         keyboardShouldPersistTaps='handled'
       >
-        {filter === 'All' ? (
+        {filter === FoodFilter.All ? (
           <LogFoodAllTab
             lookup={lookup}
             onPickFood={pickFood}
@@ -172,7 +169,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
           />
         ) : null}
 
-        {filter === 'Meals' ? (
+        {filter === FoodFilter.Meals ? (
           <LogFoodMealsTab
             lookup={lookup}
             onNewMeal={newMeal}
@@ -181,14 +178,14 @@ export default function LogFoodScreen({ navigation, route }: Props) {
           />
         ) : null}
 
-        {filter === 'Recent' && recent.length > 0 && (
+        {filter === FoodFilter.Recent && recent.length > 0 && (
           <FoodGroup
             label={t('food.logFood.loggedRecently')}
             foods={recent}
             onPick={pickFood}
           />
         )}
-        {filter === 'Recent' && recent.length === 0 && (
+        {filter === FoodFilter.Recent && recent.length === 0 && (
           <ListNote>
             {trimmed
               ? t('food.logFood.nothingRecentMatches', { trimmed })
