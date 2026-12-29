@@ -8,10 +8,12 @@ import {
 
 /** Asks for a store review as the card closes; the store decides whether to show it. */
 export function useReviewPrompt(events: readonly LedgerEvent[]) {
-  // Never right after a weigh-in, whatever the scale said.
+  // Never right after a weigh-in. Awards carry only a day, so any on the latest one counts.
+  const latestDay = events.reduce((d, e) => (e.day > d ? e.day : d), '');
   const afterWeighIn = useRef(false);
-  afterWeighIn.current =
-    events[events.length - 1]?.source === WaypointSource.Weight;
+  afterWeighIn.current = events.some(
+    (e) => e.day === latestDay && e.source === WaypointSource.Weight,
+  );
 
   useEffect(
     () => () => {

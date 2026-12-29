@@ -36,6 +36,25 @@ describe('useReviewPrompt', () => {
     expect(StoreReview.isAvailableAsync).not.toHaveBeenCalled();
   });
 
+  it('stays quiet when the latest day has a weigh-in, in any order', () => {
+    const events = [
+      { ...event(WaypointSource.Weight), day: '2026-12-13' },
+      { ...event(WaypointSource.Water), day: '2026-12-13' },
+      event(WaypointSource.Water),
+    ];
+    renderHook(() => useReviewPrompt(events)).unmount();
+    expect(StoreReview.isAvailableAsync).not.toHaveBeenCalled();
+  });
+
+  it('asks when the only weigh-in was an earlier day', async () => {
+    const events = [
+      { ...event(WaypointSource.Water), day: '2026-12-13' },
+      event(WaypointSource.Weight),
+    ];
+    renderHook(() => useReviewPrompt(events)).unmount();
+    await waitFor(() => expect(StoreReview.requestReview).toHaveBeenCalled());
+  });
+
   it('asks nothing where the store has no review sheet', async () => {
     jest.mocked(StoreReview.isAvailableAsync).mockResolvedValueOnce(false);
     open(WaypointSource.Water).unmount();
