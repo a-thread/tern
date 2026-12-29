@@ -20,11 +20,14 @@ documents.
 
 The app and the store listings link to these pages at `https://purlieus.dev/tern/`, which is the
 Purlieus site (`a-thread/purlieus`). That repository keeps a copy of everything here except the
-Markdown files, and a workflow there updates it from `main` every hour, so merging a change changes
-what people see. To publish at once:
+Markdown files. Merging a change to a page into `main` updates that copy, so it changes what people
+see: the [Publish pages](../.github/workflows/publish-pages.yml) workflow asks `purlieus` to copy the
+pages. It uses the `PURLIEUS_SYNC_TOKEN` secret, a fine-grained token for `a-thread/purlieus` with
+"Actions: Read and write". If the token expires the workflow fails; replace the secret, then run it
+again:
 
 ```powershell
-gh workflow run sync-tern.yml --repo a-thread/purlieus
+gh workflow run publish-pages.yml --repo a-thread/tern
 ```
 
 This repository's own GitHub Pages also serves the folder, at `https://a-thread.github.io/tern/`,

@@ -1,0 +1,23 @@
+name: Publish pages
+
+# purlieus.dev/tern/ is a copy of the web pages in docs/, kept by a-thread/purlieus.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '!docs/**/*.md'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask purlieus to copy the pages
+        env:
+          # A fine-grained token for a-thread/purlieus with "Actions: Read and write".
+          GH_TOKEN: ${{ secrets.PURLIEUS_SYNC_TOKEN }}
+        run: gh workflow run sync-tern.yml --repo a-thread/purlieus --ref main
