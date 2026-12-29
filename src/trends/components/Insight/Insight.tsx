@@ -28,7 +28,7 @@ const useStyles = themedStyles(({ colors }) =>
     insight: {
       flexDirection: 'row',
       gap: 10,
-      padding: 12,
+      padding: space.md,
       borderRadius: radius.md,
       marginTop: space.md,
     },

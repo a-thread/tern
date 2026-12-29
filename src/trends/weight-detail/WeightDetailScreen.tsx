@@ -3,7 +3,7 @@ import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { font, space } from '@shared/theme';
+import { font, space, radius } from '@shared/theme';
 import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import {
@@ -201,15 +201,11 @@ const useStyles = themedStyles(({ colors, typography }) =>
     metricSub: { ...typography.caption, marginTop: 2 },
     delta: {
       backgroundColor: colors.waterTint,
-      borderRadius: 8,
-      paddingHorizontal: 8,
+      borderRadius: radius.sm,
+      paddingHorizontal: space.sm,
       paddingVertical: 2,
     },
-    deltaText: {
-      fontFamily: font.semibold,
-      fontSize: 11.5,
-      color: colors.water,
-    },
+    deltaText: { ...typography.label, color: colors.water },
     legend: {
       flexDirection: 'row',
       justifyContent: 'center',
