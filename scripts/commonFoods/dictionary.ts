@@ -5,7 +5,6 @@ export enum FoodLang {
 }
 const COLUMNS = [FoodLang.Es, FoodLang.Pt];
 
-/** A translated name, with what details need to agree with it. */
 export type Name = {
   name: string;
   aliases: string[];

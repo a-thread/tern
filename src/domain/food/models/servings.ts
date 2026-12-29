@@ -28,7 +28,6 @@ export type Macros = {
 export const fiberField = (grams: number | undefined) =>
   grams === undefined ? {} : { fiber: round1(Math.max(grams, 0)) };
 
-/** Nutrition for `grams` of a food whose values are given for `baseGrams`. */
 export function scaleForGrams(
   per: Macros,
   baseGrams: number,
@@ -44,7 +43,6 @@ export function scaleForGrams(
   };
 }
 
-/** The most one typed amount can weigh, whatever unit it is typed in. */
 export class TypedLimits {
   static readonly MAX_GRAMS = 5000;
 }

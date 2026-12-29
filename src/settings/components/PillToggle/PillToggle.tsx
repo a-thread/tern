@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { font } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 
-/** A compact either/or switch with the chosen option filled in, e.g. lb / kg or Daily / Weekly. */
 export function PillToggle<T extends string>({
   options,
   value,

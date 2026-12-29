@@ -17,7 +17,6 @@ export type IntakeInfoCopy = {
 /** The macro split in whole percents, as the card's targets were set. */
 export type MacroSplit = { protein: number; carbs: number; fat: number };
 
-/** Fiber's minimum and where it comes from, while fiber is shown. */
 export type FiberInfo = { minimum: number; source: FiberMinimumSource };
 
 function fiberPoint({ minimum, source }: FiberInfo) {

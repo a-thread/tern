@@ -20,7 +20,6 @@ const food = (barcode: string, name: string): BarcodeFood => ({
   },
 });
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<BarcodeFoodsRepository>]>([
   ['memory', async () => createMemoryBarcodeFoodsRepository()],
   [

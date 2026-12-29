@@ -2,7 +2,6 @@ import { Platform } from 'react-native';
 
 import { healthEnabled } from './healthEnabled';
 
-/** A workout as HealthKit reports it, trimmed to what Tern uses. */
 export type HealthKitWorkout = {
   id: string;
   start: Date;
@@ -30,9 +29,7 @@ export interface HealthKitApi {
   requestAuthorization(types: readonly string[]): Promise<void>;
   /** Total steps for each local day from `from` (a local midnight) up to `to`, already de-duplicated across sources. */
   dailySteps(from: Date, to: Date): Promise<{ day: Date; steps: number }[]>;
-  /** Workouts that started between `from` and `to`. */
   workouts(from: Date, to: Date): Promise<HealthKitWorkout[]>;
-  /** Sleep samples between `from` and `to`. */
   sleepSamples(from: Date, to: Date): Promise<HealthKitSleepSample[]>;
 }
 
@@ -45,7 +42,6 @@ export class HealthKitTypes {
 // AuthorizationRequestStatus.shouldRequest in the library: the sheet has not been shown yet.
 const SHOULD_REQUEST = 1;
 
-/** The slice of `@kingstinct/react-native-healthkit` that Tern uses. */
 export type HealthKitModule = {
   isHealthDataAvailableAsync: () => Promise<boolean>;
   getRequestStatusForAuthorization: (types: {

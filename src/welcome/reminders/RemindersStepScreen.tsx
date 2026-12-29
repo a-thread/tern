@@ -10,7 +10,6 @@ import { space } from '@shared/theme';
 import { StyleSheet } from 'react-native';
 import { t } from '@shared/i18n/i18n';
 
-/** Asks for notifications here, once it's clear why. */
 export default function RemindersStepScreen() {
   const { settings, updateSettings } = useSettings();
   const wizard = useWizard(Step.Reminders);

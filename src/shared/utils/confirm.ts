@@ -13,7 +13,6 @@ export function confirm({
 }: {
   title: string;
   message: string;
-  /** The confirming button: "Delete", "Remove", "Replace". */
   action: string;
   onConfirm: () => void | Promise<void>;
   destructive?: boolean;

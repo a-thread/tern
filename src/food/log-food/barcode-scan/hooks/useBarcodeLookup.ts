@@ -22,7 +22,6 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     setPhase({ kind: ScanPhaseKind.Scanning });
   }, []);
 
-  // Coming back from the details screen (or first arriving) starts a fresh scan.
   useFocusEffect(scanAgain);
 
   const lookup = async (raw: string) => {

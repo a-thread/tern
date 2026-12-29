@@ -32,7 +32,6 @@ export type SavedMeal = {
   createdAt: string;
 };
 
-/** How long a saved meal's name can be, and how many foods it can hold. */
 export class SavedMealLimits {
   static readonly MAX_NAME_LENGTH = 60;
 
@@ -46,7 +45,6 @@ export class SavedMealLimits {
 
 /** A batch typed in on New food and saved as a recipe: one item standing for the whole pot. */
 export class HomemadeBatch {
-  /** What the item's serving is called. */
   static readonly LABEL = 'whole batch';
 }
 
@@ -68,14 +66,11 @@ export function typedYield(text: string): number | null {
     : null;
 }
 
-/** A recipe is a saved meal that makes more than one serving. */
 export const isRecipe = (meal: Pick<SavedMeal, 'servings'>) =>
   meal.servings > 1;
 
-/** A name as it will be stored: trimmed, with inner runs of spaces collapsed. */
 export const cleanName = cleanSpaces;
 
-/** A message for the user, or null when the name is fine. */
 export function validateMealName(name: string): string | null {
   const n = cleanName(name);
   if (!n) return t('domain.savedMeals.giveTheMealA');
@@ -125,7 +120,6 @@ export function itemsToEntries(
   }));
 }
 
-/** Calories and macros for a saved meal's items. */
 export const savedMealTotals = (items: SavedMealItem[]) => dayTotals(items);
 
 /** The tier covering the most calories among the items; a tie goes to the higher tier. */
@@ -188,7 +182,6 @@ export function recipeEntry(
   };
 }
 
-/** Why a meal can't be saved over the recipe called `name`. */
 export const recipeClash = (name: string) =>
   t('domain.savedMeals.isARecipePick', { name });
 
@@ -210,10 +203,8 @@ export function filterMeals(meals: SavedMeal[], query: string): SavedMeal[] {
   });
 }
 
-/** How each item of a saved meal is stored. */
 const ItemShape = new StoredShape(1);
 
-/** A saved meal's items as stored: each with its shape's version. */
 export const storedItems = (items: SavedMealItem[]) =>
   items.map((i) => ItemShape.stamp(i));
 

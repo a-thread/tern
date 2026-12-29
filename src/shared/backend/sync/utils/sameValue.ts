@@ -13,7 +13,6 @@ export function canonical(value: unknown): string {
   return JSON.stringify(value);
 }
 
-/** Whether a stored value and an incoming one (as `toColumn` makes it) are the same. */
 export function sameValue(
   s: SyncTable,
   column: string,

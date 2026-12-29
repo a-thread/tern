@@ -1,7 +1,6 @@
 /** One step-goal change: `goal` applies from `from` (a day key) until the next entry. */
 export type GoalChange = { from: string; goal: number };
 
-/** The limits of the daily step goal. */
 export class StepGoal {
   /** The first entry's `from`, meaning "since the beginning". */
   static readonly SINCE_ALWAYS = '0000-00-00';

@@ -6,9 +6,8 @@ import { cleanSharedItems } from './models/recipeSwap';
 import { cleanServings } from '../saved-meals/models/savedMeals';
 
 /**
- * Ternaries on the server. Every table is closed to the app; these call the functions in
- * the `20261111000000_ternaries` migration and those after it, which decide what a friend
- * may see.
+ * Every table is closed to the app: these call the functions from the `20261111000000_ternaries`
+ * migration onward, which decide what a friend may see.
  */
 export function createSupabaseTernaryRepository(
   db: TernClient,

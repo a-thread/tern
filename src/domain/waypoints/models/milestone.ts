@@ -6,7 +6,6 @@ import {
 } from './migrationRoute';
 import { RouteId, Routes } from './routes';
 
-/** A stop on a route at the running total within one trip that reaches it. */
 export type RouteMilestone = {
   id: string;
   name: string;
@@ -28,7 +27,6 @@ const toMilestones = (stops: RouteStop[]): RouteMilestone[] =>
 
 const BY_ROUTE = new Map<RouteId, RouteMilestone[]>();
 
-/** A route's stops, each at the running total within one trip that covers its distance. */
 export function routeMilestones(
   route: RouteId = RouteId.Greenland,
 ): RouteMilestone[] {
@@ -40,7 +38,6 @@ export function routeMilestones(
   return stops;
 }
 
-/** Waypoints in one full migration of a route. */
 export const migrationLength = (route: RouteId = RouteId.Greenland) => {
   const stops = routeMilestones(route);
   return stops[stops.length - 1].waypoints;
@@ -49,13 +46,10 @@ export const migrationLength = (route: RouteId = RouteId.Greenland) => {
 export type Milestone = {
   id: string;
   name: string;
-  /** A line about the place, for the card that celebrates reaching it. */
   note: string;
-  /** A few short facts about the place, for its card on Journey. */
   facts: string[];
   /** The running total that reaches this stop. */
   waypoints: number;
-  /** Where the stop is, for the map on Journey. */
   at: GeoPoint;
   /** Which migration this stop is on: 1 for the first trip, 2 for the second… */
   lap: number;
@@ -64,16 +58,13 @@ export type Milestone = {
   reachedOn?: string;
 };
 
-/** The stops on one migration. */
 export class Milestones {
   /**
-   * The stops of `MigrationRoute`, each at the running total within one trip that
-   * covers its distance (`MigrationRoute.KM_PER_WAYPOINT` km a waypoint). After the
-   * last stop the next migration begins, so the journey never runs out.
+   * `MigrationRoute`'s stops at their waypoint totals within one trip. After the last,
+   * the next migration begins, so the journey never runs out.
    */
   static readonly STOPS: RouteMilestone[] = routeMilestones(RouteId.Greenland);
 
-  /** Waypoints in one full migration. */
   static readonly MIGRATION_LENGTH = migrationLength(RouteId.Greenland);
 }
 
@@ -122,9 +113,8 @@ export function milestonesFor(
 }
 
 /**
- * The stop `total` has most recently reached, or null before the first one.
- * Between the end of one migration and the first stop of the next, that's the
- * last stop of the migration just finished.
+ * The stop `total` last reached, or null before the first. Before a new migration's first stop,
+ * that's the previous one's last.
  */
 export function latestMilestone(
   total: number,

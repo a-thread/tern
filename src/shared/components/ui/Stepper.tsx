@@ -38,7 +38,6 @@ export function Stepper({
   onChangeValue?: (text: string) => void;
   /** The field lost focus: show the real value again. */
   onEndEditing?: () => void;
-  /** Accessibility label of the typed value. */
   valueLabel?: string;
   /** 'number-pad' for whole numbers, so no decimal key is offered only to be ignored. */
   keyboardType?: 'decimal-pad' | 'number-pad';

@@ -25,18 +25,13 @@ function DayRingBase({
   label: string;
   today?: boolean;
   rest?: boolean;
-  /** The day was marked unwell. */
   unwell?: boolean;
-  /** A streak freeze covered this day. */
   frozen?: boolean;
-  /** The day being looked at: drawn with a thin outline. */
   selected?: boolean;
   /** The goal was reached by movement rather than steps: a small mark on the ring. */
   moved?: boolean;
   size?: number;
-  /** Bump to refill the ring from empty. */
   replayKey?: number;
-  /** Stagger, in ms, before the ring starts filling. */
   delay?: number;
 }) {
   const { colors } = useTheme();

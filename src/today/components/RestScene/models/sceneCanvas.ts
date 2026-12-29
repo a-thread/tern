@@ -1,4 +1,3 @@
-/** The scene's drawing: its size in scene units, and the fixed pieces of the sky and water. */
 export class SceneCanvas {
   static readonly WIDTH = 260;
   static readonly HEIGHT = 132;

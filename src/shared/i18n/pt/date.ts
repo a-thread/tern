@@ -11,7 +11,6 @@ export const date: Messages<typeof en> = {
     friday: 'sexta-feira',
     saturday: 'sábado',
   },
-  /** One letter per day, for charts and the week strip. */
   weekdayLetter: {
     sunday: 'D',
     monday: 'S',
@@ -21,7 +20,6 @@ export const date: Messages<typeof en> = {
     friday: 'S',
     saturday: 'S',
   },
-  /** "12" with an am/pm switch, or "24". */
   hourCycle: '24',
   weekdayShort: {
     sunday: 'dom.',
@@ -69,6 +67,5 @@ export const date: Messages<typeof en> = {
   dayAndTime: '{{day}} às {{time}}',
   am: '{{hour24}}:{{minute}}',
   pm: '{{hour24}}:{{minute}}',
-  /** The switch between the two halves of a 12-hour clock. */
   meridiem: { am: 'AM', pm: 'PM' },
 };

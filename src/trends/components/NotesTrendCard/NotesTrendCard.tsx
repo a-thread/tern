@@ -12,7 +12,6 @@ import { useTrendsNavigation } from '@/navigation/useAppNavigation';
 import { notesBetween } from '@/domain/day-notes/models/dayNote';
 import { useDayNotes } from '@/domain/day-notes/DayNotesContext';
 
-/** How many days in the range have a note, and the latest one. Tapping opens every note. */
 export default function NotesTrendCard({ range }: { range: TrendRange }) {
   const s = useStyles();
   const navigation = useTrendsNavigation();

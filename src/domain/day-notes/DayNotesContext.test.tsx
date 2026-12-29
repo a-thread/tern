@@ -26,7 +26,6 @@ async function setup(repo = createMemoryDayNotesRepository()) {
     expect(hook.result.current.notes.ready).toBe(true);
     expect(hook.result.current.settings.ready).toBe(true);
   });
-  // Most cases only need the notes.
   const result = {
     get current() {
       return hook.result.current.notes;

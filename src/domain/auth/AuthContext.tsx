@@ -13,18 +13,13 @@ import { Language } from '@shared/i18n/i18n';
 import { emailLinkParams, parseAuthLink } from './authUrl';
 
 type AuthContextValue = {
-  /** True while the stored session is being restored on launch. */
   loading: boolean;
   session: Session | null;
   /** The sign-in screens are open. Without an account the app runs on this phone's data. */
   signingIn: boolean;
-  /** Set when a password-reset link was opened; the app then asks for a new password. */
   passwordRecoveryPending: boolean;
-  /** Where the sign-in flow should open (after "Create account" in Settings). */
   startOnSignUp: boolean;
-  /** Opens the sign-in screens, or the create-account one. */
   openSignIn: (options?: { toSignUp?: boolean }) => void;
-  /** Leaves the sign-in screens for this phone's data. */
   closeSignIn: () => void;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string, firstName: string) => Promise<void>;
@@ -85,7 +80,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
   const closeSignIn = useCallback(() => setSigningIn(false), []);
 
-  // Once signed in (by password or an email link) the sign-in screens are done.
   useEffect(() => {
     if (session) setSigningIn(false);
   }, [session]);

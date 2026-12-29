@@ -11,10 +11,8 @@ import { isTypedUnit } from './measure';
 import { SearchLanguage } from './searchLanguage';
 import { Language, type Lang } from '@shared/i18n/i18n';
 
-/** A food in the one search list, with where it came from. */
 export type RankedFood = SearchResult & { from: FoodSource; score: number };
 
-/** How results are scored and merged. */
 export class FoodRanking {
   static readonly EXACT = 1000;
   /** "Scrambled eggs" for "Egg" · "scrambled": near exact, so packaged namesakes don't bury it. */
@@ -37,7 +35,6 @@ export class FoodRanking {
   static readonly LIMIT = 30;
 }
 
-// Each language's dish words as wordsOf gives them, worked out once.
 const dishWords = new Map<Lang, ReadonlySet<string>>();
 function dishWordsIn(lang: Lang): ReadonlySet<string> {
   let set = dishWords.get(lang);
@@ -182,7 +179,6 @@ export function dedupeFoods<T extends SearchResult>(list: T[]): T[] {
 export const hasSizes = (r: Pick<SearchResult, 'portions'>) =>
   !!r.portions?.some((p) => !isTypedUnit(p.label));
 
-/** Scores, sorts and de-duplicates foods from every source into one list. */
 export function rankFoods(
   query: string,
   groups: {

@@ -27,7 +27,6 @@ type TipAnchors = Pick<
   'skipMeal' | 'skipMealRef' | 'firstFoodId' | 'firstFoodRef'
 >;
 
-/** One meal's section of the day: its foods, plan, and the rows under them. */
 export function MealGroup({
   meal,
   label,
@@ -175,7 +174,6 @@ export function MealGroup({
               />
             </SwipeToRemove>
           )),
-          // One tap for a meal eaten as planned.
           ...(editable && planned.length > 1
             ? [
                 <QuietRow

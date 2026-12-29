@@ -1,4 +1,3 @@
-/** Sleep: the night's screen. */
 export const sleep = {
   sleepScreen: {
     title: 'Sleep',

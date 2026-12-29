@@ -11,7 +11,6 @@ const byDay = (doses: Dose[]) =>
     (a.day + a.medicationId).localeCompare(b.day + b.medicationId),
   );
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<MedicationRepository>]>([
   ['memory', async () => createMemoryMedicationRepository()],
   [

@@ -1,4 +1,3 @@
-/** Timings and sizes for the map's tern, labels and toggle. */
 export class MapLayout {
   static readonly FLIGHT_MS = 1800;
   /** The tern's position updates at most this often (about 30 per second). */

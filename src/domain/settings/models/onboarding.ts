@@ -49,7 +49,6 @@ export type OnboardingState = {
 };
 
 export class Onboarding {
-  /** A brand-new install: everything still to come. */
   static readonly NEW: OnboardingState = {
     wizardDone: false,
     tipsSeen: [],

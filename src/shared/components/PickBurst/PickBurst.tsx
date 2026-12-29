@@ -90,7 +90,6 @@ export function PickBurst({
   color: string;
   look?: BurstLook;
   flat?: boolean;
-  /** Where it comes from across its parent; the middle by default. */
   left?: number | `${number}%`;
 }) {
   const { colors } = useTheme();

@@ -19,7 +19,6 @@ export function legZoom(
   progress: number,
   width: number,
   height: number,
-  /** The route's stops, Greenland's unless given. */
   stops?: readonly RouteMilestone[],
 ): MapZoom {
   if (!width || !height) return NO_ZOOM;
@@ -40,7 +39,6 @@ export function legZoom(
     Math.max(((LegFrame.TO_X - LegFrame.FROM_X) * width) / length, 1),
     ZoomLimits.MAX,
   );
-  // Put the leg's middle where it belongs once turned and scaled.
   const mid = { x: ((a.x + b.x) / 2) * unit, y: ((a.y + b.y) / 2) * unit };
   const r = (rotate * Math.PI) / 180;
   const turned = {

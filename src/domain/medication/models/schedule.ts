@@ -10,7 +10,6 @@ export function isScheduledOn(med: Medication, weekday: number): boolean {
 export const trackedOn = (med: Medication, day: string) =>
   !med.since || med.since <= day;
 
-/** Medications scheduled for a weekday that are not yet taken today, earliest due first. */
 export function dueMeds(
   meds: readonly Medication[],
   takenToday: ReadonlySet<string>,
@@ -21,7 +20,6 @@ export function dueMeds(
     .sort((a, b) => a.at - b.at || a.name.localeCompare(b.name));
 }
 
-/** Medications taken today, earliest due first. */
 export function takenMeds(
   meds: readonly Medication[],
   takenToday: ReadonlySet<string>,

@@ -10,7 +10,6 @@ import { Insight } from '../Insight/Insight';
 import { longestConsecutiveStreak } from '../../models/stepsSummary';
 import { useActivity } from '@/domain/activity/ActivityContext';
 
-/** A grid of the range's days by how each went, with the longest streak kept up. */
 export function ConsistencyCard({ range }: { range: TrendRange }) {
   const { colors, typography } = useTheme();
   const { days } = useActivity();

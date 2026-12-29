@@ -11,7 +11,6 @@ import { syncReminders, SyncResult } from './domain/settings/reminders';
 import { syncStreakAlerts } from './domain/settings/streakAlertSync';
 import { t } from '@shared/i18n/i18n';
 
-/** Syncs scheduled reminders with settings. */
 export function RemindersSync() {
   const { settings, ready, updateSettings } = useSettings();
   const toast = useToast();
@@ -29,7 +28,6 @@ export function RemindersSync() {
   } = settings;
   // Completed goals stay quiet until undone or a new day begins.
   const { done, ready: doneReady } = useDoneToday();
-  // Reschedule when reminder settings or today's completion state changes.
   const key = JSON.stringify({
     today,
     done,

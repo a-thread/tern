@@ -7,7 +7,6 @@ export enum VolumeUnit {
   FlOz = 'fl oz',
 }
 
-/** How volumes step in a stepper, and the least one can log. */
 export class VolumeSteps {
   static readonly ML_STEP = 10;
 
@@ -29,7 +28,6 @@ export const isVolumeUnit = (unit: string | null): unit is VolumeUnit =>
 export const isVolumeAmount = (text: string | undefined) =>
   !!text && Volumes.VOLUME_AMOUNT.test(text);
 
-/** The millilitres a portion label names ("cup", "2 tbsp"), or null if it isn't a volume. */
 function mlOf(label: string): number | null {
   const m = /^(\d+(?:[.,]\d+)?)?\s*(.+)$/.exec(label.trim());
   if (!m) return null;
@@ -49,7 +47,6 @@ export function gramsPerMl(portions: Portion[]): number {
   return 1;
 }
 
-/** The cup and spoons offered for foods whose weight per cup is known. */
 export enum HouseholdVolume {
   Cup = 'cup',
   Tbsp = 'tbsp',
@@ -57,7 +54,6 @@ export enum HouseholdVolume {
 }
 
 export class Volumes {
-  /** Words that make a food a drink (or close enough to pour). */
   static readonly LIQUID_WORDS =
     /\b(milk|juice|coffee|tea|water|soda|cola|beer|wine|drink|smoothie|kombucha|lemonade|broth|shake|nectar)\b/i;
   // Foods that share a drink's word but aren't poured: milk chocolate, a tea biscuit, water chestnuts.
@@ -95,7 +91,6 @@ export class Density {
   static readonly MAX = 2.5;
 }
 
-/** Which foods are measured by the spoon as well as the cup. */
 export class SpoonedFoods {
   /** Plain "cream" so USDA's noun-first names ("Cream, sour") match too. */
   static readonly WORDS =
@@ -110,7 +105,6 @@ export class SpoonedFoods {
 export const isSpooned = (name: string) =>
   SpoonedFoods.WORDS.test(name) && !SpoonedFoods.EATEN_WHOLE.test(name);
 
-/** The millilitres a cup or spoon label holds ("cup, chopped" is one cup), or null. */
 function householdMl(label: string): number | null {
   const text = label.trim();
   for (const [re, unit] of Volumes.HOUSEHOLD_LABEL) {
@@ -194,7 +188,6 @@ export function isLiquid(
   return Volumes.LIQUID_WORDS.test(name) && !Volumes.NOT_POURED.test(name);
 }
 
-/** Appends fl oz and ml for drinks; other foods are unchanged. */
 export function withVolumes(
   portions: Portion[],
   name: string,

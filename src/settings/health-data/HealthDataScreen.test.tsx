@@ -116,7 +116,7 @@ async function open(
       </ToastProvider>
     </SafeAreaProvider>,
   );
-  await act(async () => {}); // let the first load settle
+  await act(async () => {});
   return ui;
 }
 
@@ -468,17 +468,17 @@ describe('Health data screen', () => {
 
       it('asks once, however many times it was switched on', async () => {
         const { connect, flip, finish } = await syncing();
-        await flip(); // on
-        await flip(); // off
-        await flip(); // on
+        await flip();
+        await flip();
+        await flip();
         await finish();
         expect(connect).toHaveBeenCalledTimes(1);
       });
 
       it('doesn’t ask once it has been switched back off', async () => {
         const { connect, flip, finish } = await syncing();
-        await flip(); // on
-        await flip(); // off
+        await flip();
+        await flip();
         await finish();
         expect(connect).not.toHaveBeenCalled();
       });

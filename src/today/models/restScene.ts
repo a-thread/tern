@@ -95,7 +95,6 @@ export class RestScenes {
   static readonly SUN = { disc: '#FBE8C8', glow: '#EFA25E' };
 }
 
-/** What the tern is doing: resting, flying in to land, or taking off. */
 export enum SceneMotion {
   Settled = 'settled',
   Arriving = 'arriving',
@@ -103,7 +102,6 @@ export enum SceneMotion {
 }
 
 export type ScenePose = {
-  /** The sky's gradient, top to horizon, and the water's, horizon to bottom. */
   sky: { top: string; horizon: string };
   water: { top: string; bottom: string };
   dusk: number;
@@ -327,7 +325,6 @@ export function poseAt(
   };
 }
 
-/** The scene as it stands when there is nothing in motion. */
 export const settledPose = () => poseAt(SceneMotion.Settled, 0, 0);
 
 /** Places the cell so the feet land on (x, y) after flipping, breathing and tilting about its centre. */

@@ -2,11 +2,8 @@ import { flockColors } from '@shared/theme';
 import { t } from '@shared/i18n/i18n';
 
 /**
- * How each friend looks in a ternary's flock: one of eight tern poses from design's Arctic
- * Tern Flying Logo set, each baked in its colour from `flockColors` (built by
- * scripts/buildFlockIcons.ts, in this order). Everyone chooses theirs when they start or
- * join a ternary (`TernaryMember.look`), so the map, the Flying today list and their
- * postcards' stamps all agree on who's who.
+ * The tern poses, in the order scripts/buildFlockIcons.ts builds them. Each friend picks one
+ * (`TernaryMember.look`), so the map, lists and postmarked stamps agree on who's who.
  */
 export class FlockLooks {
   /** Each look's colour, for its name ("Mint tern"); in `flockColors` order. */
@@ -49,12 +46,10 @@ export class FlockLooks {
     require('../../../assets/flock/flock-upward-sweep.png'),
   ];
 
-  /** The tern image for a look. */
   static source(look: number) {
     return FlockLooks.SOURCES[look % FlockLooks.SOURCES.length];
   }
 
-  /** The colour for a look, the same as its bird's. */
   static color(look: number): string {
     return flockColors[look % flockColors.length];
   }

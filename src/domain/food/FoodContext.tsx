@@ -30,7 +30,6 @@ type FoodContextValue = {
   loadedDay: string | null;
   /** False until the first load finishes — don't derive "nothing logged" from an unloaded log. */
   ready: boolean;
-  /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
   /** Eaten entries grouped by day for `from`..`to` inclusive, for averages and "recent foods". Days with nothing eaten are absent. */
   loadHistory: (

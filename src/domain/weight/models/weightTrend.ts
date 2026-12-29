@@ -1,8 +1,6 @@
 import type { WeightEntry } from './weightEntry';
 
-/** How the weight trend line is smoothed. */
 export class TrendSmoothing {
-  /** How far back the trend line reaches. */
   static readonly POINTS = 30;
 
   /** Smoothing weight of each new reading — low, so one heavy or light day barely moves the line. */

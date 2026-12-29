@@ -9,7 +9,6 @@ import { StepGoal } from '@/domain/settings/models/stepGoalHistory';
 import { t } from '../../i18n/i18n';
 import { formatNumber } from '../../i18n/formatNumber';
 
-/** One tap to a common goal, under the slider. */
 const PRESETS = [4800, 6000, 8000, 10000];
 
 export function StepGoalSlider() {

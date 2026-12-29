@@ -177,8 +177,6 @@ describe('summarizeSteps', () => {
   });
 });
 
-// ---- range-aware charts ----
-
 /** `count` consecutive days ending 2026-09-20, each with the given steps and state. */
 const dayRecords = (
   count: number,

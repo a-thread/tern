@@ -30,7 +30,6 @@ import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Sleep'>;
 
-/** The night that ended on `day`: the health app's times or your own, and how it went. */
 export default function SleepScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const s = useStyles();

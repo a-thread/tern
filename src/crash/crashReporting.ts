@@ -21,7 +21,6 @@ const KEPT_INTEGRATIONS = [
 
 let sentry: typeof SentrySdk | null = null;
 
-/** Whether this build sends crash reports on its own. */
 export function isCrashReportingOn(): boolean {
   return sentry !== null;
 }
@@ -66,7 +65,6 @@ export function reportCrash(error: Error): void {
   sentry?.captureException(error, { level: 'fatal' });
 }
 
-/** Tests only: forget that it started. */
 export function resetCrashReportingForTests(): void {
   sentry = null;
 }

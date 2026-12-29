@@ -15,7 +15,6 @@ export function FlockTerns({
   k,
 }: {
   friends: readonly PlacedFriend[];
-  /** The map's turn and zoom. */
   rotate: number;
   k: number;
 }) {

@@ -1,4 +1,3 @@
-/** Two day → steps maps with identical contents. */
 export function sameSteps(
   a: Readonly<Record<string, number>>,
   b: Readonly<Record<string, number>>,

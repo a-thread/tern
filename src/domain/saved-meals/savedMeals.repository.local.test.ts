@@ -34,7 +34,6 @@ const meal = (id: string, name: string): SavedMeal => ({
 const byName = (meals: SavedMeal[]) =>
   [...meals].sort((a, b) => a.name.localeCompare(b.name));
 
-// The local repository has to behave like the memory one the Contexts are tested against.
 describe.each<[string, () => Promise<SavedMealsRepository>]>([
   ['memory', async () => createMemorySavedMealsRepository()],
   [

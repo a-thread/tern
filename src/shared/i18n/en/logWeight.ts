@@ -1,4 +1,3 @@
-/** Logging a weight. */
 export const logWeight = {
   logWeight: {
     editWeight: 'Edit weight',

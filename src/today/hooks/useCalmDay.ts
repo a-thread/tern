@@ -13,9 +13,8 @@ export enum CalmKind {
 }
 
 /**
- * A rest or unwell day: one tern on one log. Going from one to the other keeps the tern where it
- * is (only the scenery changes); it flies in when either is taken here and off when it's undone.
- * `kind` stays what it was while the tern leaves.
+ * Rest and unwell share one tern, so switching keeps it in place; it flies in or out when one is
+ * taken or undone. `kind` holds its value while the tern leaves.
  */
 export type CalmDay = ScenePresence & {
   kind: CalmKind;

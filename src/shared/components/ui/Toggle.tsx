@@ -9,7 +9,6 @@ export function Toggle({
 }: {
   on: boolean;
   onPress?: () => void;
-  /** What it switches, for screen readers. */
   label?: string;
 }) {
   const { colors } = useTheme();
@@ -34,7 +33,6 @@ export function Toggle({
   );
 }
 
-/** A settings row: title/sub on the left, a toggle switch on the right. */
 export function ToggleRow({
   title,
   sub,
@@ -46,7 +44,6 @@ export function ToggleRow({
   sub?: string;
   on: boolean;
   onToggle: (next: boolean) => void;
-  /** An `IconBadge` before the title, as on a `Row`. */
   icon?: React.ReactNode;
 }) {
   const s = useStyles();

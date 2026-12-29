@@ -1,4 +1,3 @@
-/** Days, months, and how dates, times and numbers are written. */
 export const date = {
   weekday: {
     sunday: 'Sunday',

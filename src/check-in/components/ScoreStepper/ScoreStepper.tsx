@@ -7,7 +7,6 @@ import { t } from '@shared/i18n/i18n';
 import { MoodMetric } from '@/domain/mood/models/moodEntry';
 import { scoreColor, scoreTint } from '../../utils/scoreColor';
 
-/** −1 and +1 buttons, for a precise change without dragging. */
 export function ScoreStepper({
   metric,
   label,

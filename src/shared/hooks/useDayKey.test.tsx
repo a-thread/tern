@@ -15,11 +15,8 @@ describe('useDayKey', () => {
     expect(result.current).toBe(dayKey());
   });
 
-  // How many AppState listeners get registered by `consumers` calls of useDayKey.
-  // (Compared between runs rather than against a fixed number, since the test
-  // renderer may run effects more than once.) React Native's jest setup already
-  // makes addEventListener a mock, so only its call count is cleared; restoring
-  // it would drop the implementation that returns a subscription.
+  // Compared between runs, since effects may run more than once. Only the jest mock's calls are
+  // cleared: restoring it would drop the implementation that returns a subscription.
   const listeners = (consumers: number, shared: boolean) => {
     const mock = AppState.addEventListener as unknown as jest.Mock;
     mock.mockClear();

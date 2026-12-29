@@ -15,20 +15,16 @@ import { type Medication } from '../settings/models/medication';
 import { t } from '@shared/i18n/i18n';
 
 type MedicationContextValue = {
-  /** False until the doses have loaded once. */
   ready: boolean;
-  /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
   medications: Medication[];
   /** Ids of the medications taken today (the real today, whatever day is viewed). */
   takenToday: ReadonlySet<string>;
   /** Scheduled on the viewed day (today unless a past day is picked; see `useViewedDay`) and not yet taken, earliest due first. */
   due: Medication[];
-  /** Taken on the viewed day, earliest due first. */
   taken: Medication[];
   /** Marks a medication taken (or, with `false`, not taken) on the viewed day. Ignored if the day can't be edited. */
   setTaken: (medicationId: string, taken: boolean) => void;
-  /** Stops tracking a medication and forgets its doses. */
   removeMedication: (medicationId: string) => void;
 };
 

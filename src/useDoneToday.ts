@@ -13,7 +13,6 @@ import { useWeight } from './domain/weight/WeightContext';
 import { useTodayItems } from './today/hooks/useTodayItems';
 import { remindersDone } from './today/models/remindersDone';
 
-/** Today's completed goals, from the same items Today shows, and whether their data is loaded. */
 export function useDoneToday(): { done: DoneToday; ready: boolean } {
   const { isToday } = useViewedDay();
   const today = useDayKey();

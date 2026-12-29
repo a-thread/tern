@@ -91,7 +91,6 @@ export function productToResult(p: OffProduct): SearchResult | null {
   };
 }
 
-/** What a product said about its serving, and the portions we made of it, for the development log. */
 function productLogLine(p: OffProduct): string {
   const r = productToResult(p);
   return (

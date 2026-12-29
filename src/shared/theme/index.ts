@@ -1,9 +1,8 @@
 /** Tokens that are the same in light and dark. Colours and type come from `useTheme`. */
 
 /**
- * A ternary's flock on Journey: one colour per friend, all light enough to read on the dark
- * sky, as the bird and as its name. In step with assets/flock/ (each pose is baked in its
- * colour, in this order; scripts/buildFlockIcons.ts makes them).
+ * One colour per friend, light enough for the dark sky. Baked into assets/flock/ in this
+ * order, so rebuild with scripts/buildFlockIcons.ts after a change.
  */
 export const flockColors = [
   '#FBFAF7', // white

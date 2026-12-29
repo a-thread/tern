@@ -13,7 +13,6 @@ import PaywallScreen from './PaywallScreen';
 
 const REMINDER = /Tern reminds you 3 days before the free trial ends/;
 
-/** The paywall with the yearly plan, chosen to start with, offering `trial`. */
 async function paywall(trial?: Trial) {
   const repo = createMemorySubscriptionRepository();
   const [yearly] = await repo.plans();

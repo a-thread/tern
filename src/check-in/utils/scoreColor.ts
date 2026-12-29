@@ -24,7 +24,6 @@ export function scoreColor(
   return t < 0.5 ? mix(low, mid, t * 2) : mix(mid, high, (t - 0.5) * 2);
 }
 
-/** A soft wash of the score's colour, for backgrounds. */
 export const scoreTint = (metric: MoodMetric, score: number, colors: Palette) =>
   mix(scoreColor(metric, score, colors), colors.card, 0.82);
 

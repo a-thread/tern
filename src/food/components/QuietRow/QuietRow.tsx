@@ -4,7 +4,6 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon, type IconName } from '@shared/components/ui';
 
-/** A quiet row under a meal's foods: save, copy, skip, or mark the plan eaten. */
 export function QuietRow({
   icon,
   text,

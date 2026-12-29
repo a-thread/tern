@@ -35,7 +35,6 @@ export class TierGroups {
   ];
 }
 
-/** The food type a tier is logged as. */
 export function tierGroupOf(tier: Tier): TierGroup {
   return TierGroups.ALL.find((g) => g.tiers.includes(tier))!;
 }

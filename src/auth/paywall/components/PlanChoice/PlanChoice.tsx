@@ -10,9 +10,8 @@ import {
 } from '@/domain/subscription/models/subscription';
 
 /**
- * One plan to pick on the paywall: its name and price, marked when chosen. `note` is a
- * small badge beside the name, such as what the yearly plan saves; `description` is a plain
- * line under it, such as what Supporter adds.
+ * One plan on the paywall. `note` is a badge beside the name (what yearly saves);
+ * `description` is a line under it.
  */
 export function PlanChoice({
   option,

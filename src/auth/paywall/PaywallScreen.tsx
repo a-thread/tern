@@ -31,7 +31,6 @@ import { t } from '@shared/i18n/i18n';
 
 class PaywallCopy {
   static readonly STORE = storeName();
-  /** What Supporter adds, said plainly under its name. */
   static readonly SUPPORTER_THANKS = t('auth.paywall.everythingInPlusWith');
   static readonly CALORIE_TARGET = t('auth.paywall.calorieTargetThatLearns');
   static readonly WHAT_PLUS_ADDS = [

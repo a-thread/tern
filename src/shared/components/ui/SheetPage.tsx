@@ -28,9 +28,7 @@ export function SheetPage({
   onCancel: () => void;
   /** Its label also names the big button; a sheet whose main action is not Save passes its own. */
   save: { onPress: () => void; disabled?: boolean; label?: string };
-  /** A large line at the top of the body: the sheet's question ("How did you sleep?"). */
   heading?: string;
-  /** Under the heading, usually the day ("Today"). */
   subheading?: string;
   /** Off for a sheet whose only action is the big button at the bottom. */
   topSave?: boolean;

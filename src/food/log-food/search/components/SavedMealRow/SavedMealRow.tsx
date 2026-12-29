@@ -11,7 +11,6 @@ import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-/** A saved meal: its name, how many foods it holds and, if shown, its calories. */
 export function SavedMealRow({
   meal,
   onPress,

@@ -1,9 +1,6 @@
 /**
- * Whether the phone's health app itself is there to read from.
- * - `ready`: installed and up to date.
- * - `not-installed`: Health Connect is missing (Android 13 and earlier), and can be installed.
- * - `needs-update`: Health Connect is installed but too old to read from.
- * - `unavailable`: no health app on this device or build, and nothing to install.
+ * Whether the health app can be read. `not-installed` (Android 13 and earlier) and `needs-update`
+ * are about Health Connect; `unavailable` has nothing to install.
  */
 export enum HealthAppState {
   Ready = 'ready',

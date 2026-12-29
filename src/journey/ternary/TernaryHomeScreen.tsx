@@ -25,9 +25,8 @@ import { TernaryLoadFailed } from '../components/TernaryLoadFailed/TernaryLoadFa
 import { t } from '@shared/i18n/i18n';
 
 /**
- * Your ternary: the shared bird and who's flying with it today, fish, and the way to the
- * recipe swap, postcards and the ternary's settings. Out of a ternary, starting or joining
- * one. Only the friends who are here are listed; nobody is ever shown as missing.
+ * The ternary, or starting or joining one. Only friends who are here are listed:
+ * nobody is ever shown as missing.
  */
 export default function TernaryHomeScreen({
   route,

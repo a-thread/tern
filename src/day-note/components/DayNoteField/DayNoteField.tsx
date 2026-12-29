@@ -6,7 +6,6 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { DayNoteText } from '@/domain/day-notes/models/dayNote';
 import { t } from '@shared/i18n/i18n';
 
-/** Shows the remaining room near the limit, and `error` right under it. */
 export function DayNoteField({
   value,
   onChange,

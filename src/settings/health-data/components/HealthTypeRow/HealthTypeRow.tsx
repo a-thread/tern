@@ -4,7 +4,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { themedStyles } from '@shared/theme/useTheme';
 import { Toggle } from '@shared/components/ui';
 
-/** One kind of health data: its switch, what was read, and the one thing to do about it, if any. */
 export function HealthTypeRow({
   title,
   sub,

@@ -143,7 +143,6 @@ export function StepsHero({
         <View style={s.top}>
           <Text style={s.greeting}>{title}</Text>
           <View style={s.chips}>
-            {/* Either chip opens the card that explains streaks and freezes. */}
             {isToday && streak > 0 ? (
               <Pressable
                 style={s.streakChip}

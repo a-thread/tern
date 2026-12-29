@@ -4,7 +4,6 @@ import { Stepper } from '@shared/components/ui';
 import { SettingsSubRow } from '../SettingsSubRow/SettingsSubRow';
 import { t } from '@shared/i18n/i18n';
 
-/** A labelled row with a − / + stepper around a value, for times and days. */
 export default function TimeStepperRow({
   label,
   value,
@@ -14,7 +13,6 @@ export default function TimeStepperRow({
   label: string;
   value: string;
   onStep: (direction: 1 | -1) => void;
-  /** Indent under a reminder's toggle (default). */
   nested?: boolean;
 }) {
   return (

@@ -39,7 +39,6 @@ const optionFrom = (
   };
 };
 
-/** What the current offering sells as Tern Plus. */
 async function offering(api: PurchasesApi) {
   const current = (await api.getOfferings()).current;
   return {

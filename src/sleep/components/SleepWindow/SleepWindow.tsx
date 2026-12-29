@@ -22,7 +22,6 @@ export function SleepWindow({
   wake,
   onChange,
 }: {
-  /** Where the line starts. */
   start: Date;
   /** Minutes along the timeline. */
   bed: number;

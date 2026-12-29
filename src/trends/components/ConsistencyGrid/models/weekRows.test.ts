@@ -7,7 +7,6 @@ import {
   weekRows,
 } from './weekRows';
 
-/** `n` consecutive days from `from`. */
 const run = (from: string, n: number) =>
   Array.from({ length: n }, (_, i) => ({ day: addDays(from, i) }));
 

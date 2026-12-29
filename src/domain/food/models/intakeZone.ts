@@ -37,7 +37,6 @@ export enum ZoneKind {
   Above = 'above',
 }
 
-/** Moves one end of a zone by a step, keeping the minimum gap and the limits. */
 export function nudgeZone(
   zone: CalorieZone,
   end: ZoneEnd,
@@ -82,7 +81,6 @@ export type ZoneStatus =
   | { kind: ZoneKind.In }
   | { kind: ZoneKind.Above; amount: number };
 
-/** Where intake sits against the zone, with how far outside it. Information only. */
 export function zoneStatus(intake: number, zone: CalorieZone): ZoneStatus {
   if (intake < zone.min)
     return { kind: ZoneKind.Below, amount: Math.round(zone.min - intake) };

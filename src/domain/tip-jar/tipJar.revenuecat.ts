@@ -6,12 +6,10 @@ import {
 import type { PurchasesApi } from '../subscription/purchasesApi';
 import type { TipJarRepository } from './tipJar.repository';
 
-/** What `react-native-purchases` rejects with; `code` is one of its `PURCHASES_ERROR_CODE`s. */
 type PurchasesError = { userCancelled?: boolean; code?: string };
 /** `PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR`, written out so the adapter tests without the native module. */
 const PAYMENT_PENDING_ERROR = '20';
 
-/** The tip jar: one-off purchases that unlock nothing. */
 export function createRevenueCatTipJarRepository(
   api: PurchasesApi,
 ): TipJarRepository {

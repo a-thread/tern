@@ -65,13 +65,11 @@ void i18n.init({
   interpolation: { escapeValue: false },
 });
 
-/** Text in the app's language: `t('trends.title')`. */
 export const t = i18n.t;
 
 export class Language {
   private static numbers = phone.numbers;
 
-  /** How the language writes numbers: "8,410", or "8.410" in Brazil. */
   static get NUMBER_LOCALE() {
     return Language.numbers;
   }

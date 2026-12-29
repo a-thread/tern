@@ -11,9 +11,8 @@ import { CalmKind } from '../../hooks/useCalmDay';
 import { UnwellTrackers } from '../../models/unwellTrackers';
 
 /**
- * The lists on a rest or unwell day, in one order for both: "Log something" brings back the usual
- * lists (not while the tern is flying off); what was logged stays in "Today so far". An unwell
- * day also keeps medication, water and the check-in to do.
+ * Rest and unwell days share one order. "Log something" brings back the usual lists;
+ * an unwell day keeps medication, water and the check-in.
  */
 export function CalmDayLists({
   kind,

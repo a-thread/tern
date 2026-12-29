@@ -19,7 +19,6 @@ import {
 } from './models/subscription';
 
 type SubscriptionContextValue = {
-  /** False until the status and plans have loaded once. */
   ready: boolean;
   /** Tern Plus is on, so an account can be made and synced. */
   active: boolean;

@@ -8,7 +8,6 @@ export type TernExport = {
   settings: unknown;
 } & Record<DataList, unknown[]>;
 
-/** The lists in an export, each one table's rows. */
 export class TernExportLists {
   static readonly ALL: readonly DataList[] = DataTables.ALL.map((t) => t.list);
 }

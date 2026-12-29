@@ -4,7 +4,6 @@ import { View, Text, StyleSheet } from 'react-native';
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 
-/** A short note under a chart, with an optional icon. */
 export function Insight({
   children,
   bg,

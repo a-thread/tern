@@ -1,6 +1,5 @@
 import { Lang, Language } from '@shared/i18n/i18n';
 
-/** How a stop's name fits in a postmark's circle. */
 export class Postmark {
   static readonly LINE_CHARS = 11;
   static readonly MAX_LINES = 3;
@@ -26,10 +25,8 @@ function wrap(words: string[], width: number): string[] {
 }
 
 /**
- * A stop's name as a postmark prints it: capitals, without a leading article, in at most three
- * short lines ("The North Atlantic stopover" → NORTH / ATLANTIC / STOPOVER). A word too long
- * for a line gets a line of its own; a name too long for three lines gets longer ones, so no
- * word is lost.
+ * Capitals, no leading article, at most three short lines. Long words and names
+ * get longer lines, so no word is lost.
  */
 export function postmarkLines(name: string): string[] {
   const words = name

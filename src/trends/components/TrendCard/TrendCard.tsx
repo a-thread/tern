@@ -5,7 +5,6 @@ import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { Card } from '@shared/components/ui';
 
-/** A Trends card: a small title over whatever the card shows. Tappable when `onPress` is given. */
 export function TrendCard({
   title,
   onPress,
@@ -31,7 +30,6 @@ export function TrendCard({
   );
 }
 
-/** A card's headline figure and the line explaining it. */
 export function TrendFigure({ value, sub }: { value: string; sub: string }) {
   const s = useStyles();
   return (
@@ -42,7 +40,6 @@ export function TrendFigure({ value, sub }: { value: string; sub: string }) {
   );
 }
 
-/** A figure with a change badge at its right (e.g. "+8%"), the head of the steps and weight cards. */
 export function TrendHeader({
   title,
   value,

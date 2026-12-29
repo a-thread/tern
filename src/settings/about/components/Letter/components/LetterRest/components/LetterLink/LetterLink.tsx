@@ -6,7 +6,6 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 import type { IconName } from '@shared/components/ui/Icon';
 
-/** One link under the letter: it leaves Tern for the browser or the mail app. */
 export function LetterLink({
   icon,
   label,

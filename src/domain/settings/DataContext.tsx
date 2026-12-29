@@ -9,11 +9,9 @@ type DataContextValue = {
   available: boolean;
   /** Restoring from an export is offered: it goes into the phone's database, and syncs from there. */
   canImport: boolean;
-  /** A copy of everything Tern holds for the account. */
   exportAll: () => Promise<TernExport>;
   /** Erases everything stored for the account. The login is kept. */
   deleteAll: () => Promise<void>;
-  /** Deletes the account itself, and everything stored for it. */
   deleteAccount: () => Promise<void>;
   /** Adds everything in an export, keeping what is already here; resolves to how many rows were added. */
   importAll: (copy: TernExport, options?: ImportOptions) => Promise<number>;

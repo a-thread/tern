@@ -5,7 +5,6 @@ import { useReminders } from '../../hooks/useReminders';
 import { ReminderBlock, ReminderTimeRow } from '../ReminderBlock/ReminderBlock';
 import { t } from '@shared/i18n/i18n';
 
-/** For someone who doesn't track food. */
 export function EatReminderRows() {
   const { reminders, text, patch } = useReminders();
   const eat = reminders.eat;

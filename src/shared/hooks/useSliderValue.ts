@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { PanResponder, type LayoutChangeEvent } from 'react-native';
 
-/** Manages a slider value locally while dragging and commits it on release. */
 export function useSliderValue({
   value,
   min,

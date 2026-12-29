@@ -56,10 +56,8 @@ export function JourneyMap({
    */
   route?: RouteId;
   /**
-   * A ternary's flock: the friends who showed up today, drawn in a loose cluster around the
-   * bird (terns don't fly in a V, so there's no leader). Only who's here is passed, so a quiet
-   * friend is never drawn at all. `look` is which bird and colour a friend flies as: their
-   * place in the ternary, so it stays theirs from day to day.
+   * Friends who showed up today, clustered round the bird with no leader; a quiet friend is never
+   * drawn. `look` is their place in the ternary, so their bird stays theirs.
    */
   flock?: readonly FlockFriend[];
   /** How far through the current migration, 0 to 1. */

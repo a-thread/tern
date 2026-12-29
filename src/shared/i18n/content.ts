@@ -7,10 +7,8 @@ import { portionWords as ptPortions } from './pt/portionWords';
 import { routeStops as ptStops } from './pt/routeStops';
 import { ternFacts as ptFacts } from './pt/ternFacts';
 
-/** A stop's words: its name, the line when it's reached, and the facts on its card. */
 export type StopText = { name: string; note: string; facts: readonly string[] };
 
-/** Every stop of both routes, by id. */
 export type StopTexts = Readonly<Record<string, StopText>>;
 
 class TranslatedContent {
@@ -53,7 +51,6 @@ export type PortionWords = {
   sizes: Readonly<Record<string, readonly [string, string, string, string]>>;
   /** What follows a comma: "cup, cooked". */
   notes: Readonly<Record<string, string>>;
-  /** Whether a count takes the plural. */
   many: (count: number) => boolean;
 };
 

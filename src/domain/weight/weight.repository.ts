@@ -5,7 +5,6 @@ export interface WeightRepository {
   /** Newest first. */
   load(): Promise<WeightEntry[]>;
   add(entry: WeightEntry): Promise<void>;
-  /** Corrects a logged weight, keeping when it was logged. */
   update(id: string, lb: number): Promise<void>;
   /** The recent days (YYYY-MM-DD) marked "not weighing in". */
   loadSkipped(): Promise<string[]>;

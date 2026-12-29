@@ -8,7 +8,6 @@ export enum MoodMetric {
   Stress = 'stress',
 }
 
-/** The 1 to 10 scale mood and stress are scored on, and the word for each score. */
 export class MoodScale {
   static readonly MIN = 1;
 
@@ -47,7 +46,6 @@ export class MoodScale {
 export const isValidScore = (n: number) =>
   Number.isInteger(n) && n >= MoodScale.MIN && n <= MoodScale.MAX;
 
-/** Rounds to a whole score and keeps it on the scale. */
 export const clampScore = (n: number) =>
   Math.min(
     Math.max(
@@ -57,7 +55,6 @@ export const clampScore = (n: number) =>
     MoodScale.MAX,
   );
 
-/** A word for a score, so a bare number has some meaning. */
 export function scoreWord(metric: MoodMetric, score: number): string {
   const words =
     metric === MoodMetric.Mood ? MoodScale.MOOD_WORDS : MoodScale.STRESS_WORDS;

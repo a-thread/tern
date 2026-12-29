@@ -7,9 +7,8 @@ import { PostmarkStamp } from './components/PostmarkStamp/PostmarkStamp';
 import { t } from '@shared/i18n/i18n';
 
 /**
- * A postcard's message side: the stop's note and a fact about it in handwriting, signed by
- * the sender; their own tern as the stamp; a postmark with the place and no date; and the
- * ternary as the address.
+ * The message side: the stop's note and fact, the sender's tern as the stamp,
+ * and a postmark with no date.
  */
 export function PostcardBack({
   place,
@@ -21,13 +20,10 @@ export function PostcardBack({
   height,
 }: {
   place: string;
-  /** What's written: the stop's note, and a fact about it. */
   message: string[];
   /** "Maya", or "You" for a postcard you sent. */
   signed: string;
-  /** The ternary's name. */
   to: string;
-  /** The sender's look in the flock, for the stamp. */
   look: number;
   width: number;
   height: number;

@@ -26,7 +26,6 @@ export type BuildDaysInput = {
   stepsByDay: Record<string, number>;
   restDays: ReadonlySet<string>;
   unwellDays?: ReadonlySet<string>;
-  /** Days whose `goalFor` is an eased goal. */
   easedDays?: ReadonlySet<string>;
   goalFor: (day: string) => number;
   restPerWeek: number;
@@ -40,10 +39,8 @@ export type BuildDaysInput = {
 };
 
 /**
- * Day-by-day record, oldest to newest, Monday-to-Sunday weeks. An unwell day is decided first: it
- * holds the streak and uses no rest allowance. Like a chosen rest day, it stays as chosen even if
- * the goal is reached, and then still adds to the streak. Auto-detect covers past days under the goal within the weekly allowance
- * (chosen days first), starting from the first day with steps so pre-Tern time isn't rest.
+ * Oldest first, Monday weeks. Unwell and chosen rest days hold the streak (adding to it if the goal is
+ * met). Auto-rest fills under-goal past days, after chosen ones, from the first day with steps.
  */
 export function buildDays(input: BuildDaysInput): DayRecord[] {
   const {
@@ -133,8 +130,7 @@ export function computeStreak(days: DayRecord[]): number {
     const d = days[i];
     if (addsToStreak(d)) streak += 1;
     else if (isHold(d.state) || d.state === DayState.Frozen) continue;
-    else if (d.isToday)
-      continue; // still in progress
+    else if (d.isToday) continue;
     else break;
   }
   return streak;

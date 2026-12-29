@@ -20,7 +20,6 @@ export enum RestOption {
 
 export type DayOptionsInput = {
   isToday: boolean;
-  /** The viewed day can be marked unwell (`UnwellDayWindow`). */
   canMarkUnwell: boolean;
   isUnwell: boolean;
   todayIsRest: boolean;

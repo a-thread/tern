@@ -18,7 +18,6 @@ import {
 import { MACRO_LABEL } from '../../models/macroLabel';
 import { t } from '@shared/i18n/i18n';
 
-/** Sets the macro split by hand, a few percent at a time, until it adds up to 100%. */
 export function CustomSplitSheet({
   visible,
   onClose,
@@ -33,7 +32,6 @@ export function CustomSplitSheet({
     percentsFromMacros(settings.macroTargets),
   );
 
-  // Each time the sheet opens it starts from the split in use.
   useEffect(() => {
     if (visible) setDraft(percentsFromMacros(settings.macroTargets));
   }, [visible, settings.macroTargets]);

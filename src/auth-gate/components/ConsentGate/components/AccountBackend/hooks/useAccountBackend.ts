@@ -14,9 +14,8 @@ import { joinAccount, syncedData } from '@/accountMoves';
 import { AccountFallback } from '@/auth-gate/models/accountFallback';
 
 /**
- * Joins the phone to the account and syncs it: a backend once ready, or the reason the phone
- * has to be used instead. The server's Plus record is synced first, since it decides whether
- * writes are accepted.
+ * Joins the phone to the account and syncs it, or says why the phone has to be used instead.
+ * The server's Plus record syncs first, since it decides whether writes are accepted.
  */
 export function useAccountBackend({
   userId,

@@ -1,4 +1,3 @@
-/** The screen shown after a crash. */
 export const crash = {
   crash: {
     somethingWentWrong: 'Something went wrong',

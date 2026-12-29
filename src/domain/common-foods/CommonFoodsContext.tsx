@@ -31,7 +31,6 @@ const [CommonFoodsContext, useCommonFoods] =
   );
 export { useCommonFoods };
 
-/** Where the downloaded list is kept between launches. */
 export const COMMON_FOODS_KEY = 'tern.commonFoods';
 
 type Stored = { version: string; foods: CommonFood[] };

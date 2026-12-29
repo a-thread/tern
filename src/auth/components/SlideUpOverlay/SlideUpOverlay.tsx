@@ -13,7 +13,6 @@ import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 /** About as long as iOS's own sheet slide. */
 const SLIDE_MS = 350;
 
-/** Slides over native sheets and the full window on iOS, then slides away when closed. */
 export function SlideUpOverlay({
   open,
   children,

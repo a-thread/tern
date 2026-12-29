@@ -23,7 +23,6 @@ export function CaloriesTrendCard({
   refreshKey = 0,
 }: {
   range: TrendRange;
-  /** Bump to read the history again (pull to refresh). */
   refreshKey?: number;
 }) {
   const { colors } = useTheme();

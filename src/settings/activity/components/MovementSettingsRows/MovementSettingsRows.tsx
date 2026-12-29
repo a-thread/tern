@@ -8,7 +8,6 @@ import { useMovement } from '@/domain/movement/MovementContext';
 import { stepMovementGoal } from '@/domain/settings/models/movementGoal';
 import { t } from '@shared/i18n/i18n';
 
-/** Whether movement is tracked, and how many minutes make a goal day. */
 export function MovementSettingsRows() {
   const { settings, updateSettings } = useSettings();
   const movement = useMovement();

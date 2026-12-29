@@ -10,7 +10,6 @@ export type SleepEntry = {
   updatedAt: string;
 };
 
-/** A `sleep_nights` row. */
 export type SleepRow = {
   day: string;
   bed_at: string | null;

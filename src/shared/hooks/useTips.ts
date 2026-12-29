@@ -7,7 +7,6 @@ import type { Tip } from '../../domain/settings/models/onboarding';
 import { measureInWindow, type Rect } from '../utils/measureInWindow';
 import { useWindowOrigin } from '../state/WindowOriginContext';
 
-/** How long to wait for a position before showing the tip unpointed. */
 const MEASURE_WAIT_MS = 1000;
 
 export type ShownTip = {
@@ -36,7 +35,6 @@ export function useTips({
   group: readonly Tip[];
   relevant: readonly Tip[];
   anchors: Partial<Record<Tip, React.RefObject<HostInstance | null>>>;
-  /** The screen's root view, to tell whether an anchor is on screen. */
   rootRef: React.RefObject<HostInstance | null>;
   /** Anchored outside the screen's root (the tab bar). */
   outside?: readonly Tip[];

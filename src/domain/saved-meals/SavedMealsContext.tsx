@@ -43,7 +43,6 @@ type SavedMealsContextValue = {
   /** Sorted by name. */
   meals: SavedMeal[];
   ready: boolean;
-  /** Reads the list again from storage. */
   reload: () => Promise<unknown>;
   /**
    * `servings` > 1 makes a recipe. Replaces a same-named meal (ignoring case), keeping its id,
@@ -70,7 +69,6 @@ type SavedMealsContextValue = {
   renameMeal: (id: string, name: string) => string | null;
   deleteMeal: (id: string) => void;
 
-  /** The meal being built or edited, or null when none is open. */
   draft: MealDraft | null;
   /** Opens a draft: a copy of an existing meal, or an empty new one. */
   startDraft: (mealId?: string) => void;
@@ -81,7 +79,6 @@ type SavedMealsContextValue = {
   stepDraftItem: (index: number, delta: number) => void;
   removeDraftItem: (index: number) => void;
   discardDraft: () => void;
-  /** Saves the draft (creating or updating the meal) and closes it. */
   commitDraft: () => CommitOutcome;
 };
 

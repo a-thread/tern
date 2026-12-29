@@ -5,7 +5,6 @@ import { font, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon, type IconName } from '@shared/components/ui/Icon';
 
-/** A link at the end of the note, to where the thing it mentions can be changed. */
 export type NoteLink = { label: string; onPress: () => void };
 
 export function RestCaption({

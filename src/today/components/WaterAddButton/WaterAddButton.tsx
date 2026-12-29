@@ -8,7 +8,6 @@ import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useWater } from '@/domain/water/WaterContext';
 import { t } from '@shared/i18n/i18n';
 
-/** Water's quick add in "Left to do": it splashes when it logs a drink. */
 export function WaterAddButton() {
   const s = useStyles();
   const { totalOz, goalOz, addWater } = useWater();

@@ -87,11 +87,8 @@ export type ArrivalSeen = {
 };
 
 /**
- * Whether the shared bird's latest stop pays the 25-waypoint arrival bonus today, and what to
- * remember afterwards. The first look at a ternary only remembers, so joining one that's
- * already flown far doesn't pay out for stops reached without you, nor does leaving and
- * joining another. After that each new stop pays once, at most once a week, and the week
- * carries over from one ternary to the next.
+ * Whether the latest stop pays the arrival bonus, and what to remember. A first look never pays
+ * (no reward for joining or rejoining); then each new stop once, at most weekly across ternaries.
  */
 export function arrivalDue(
   total: number,

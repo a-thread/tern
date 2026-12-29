@@ -9,9 +9,8 @@ class BackSwipe {
 }
 
 /**
- * Back for the sign-in screens, which sit outside the app's navigator and so get no swipe or
- * back button of their own: a swipe in from the left edge slides the screen away, and Android's
- * back button does the same. Without `onBack` (choosing a new password) there's no way back.
+ * Swipe and Android back for the sign-in screens, which sit outside the navigator.
+ * Without `onBack` (choosing a new password) there's no way back.
  */
 export function useBackGesture(onBack?: () => void) {
   const x = useRef(new Animated.Value(0)).current;

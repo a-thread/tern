@@ -8,7 +8,6 @@ import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-/** A meal from a past day: the day and meal it was, and what was in it. */
 export function RecentMealRow({
   meal,
   onPress,

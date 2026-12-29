@@ -105,7 +105,6 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
   const needsAmount = measure !== null && (gramsValue ?? 0) <= 0;
   const blocked = needsTier || needsAmount || sizesLoading;
 
-  // What is being logged, scaled to the amount eaten.
   const shown = measure
     ? scaleForGrams(measure.per100, 100, gramsValue ?? 0)
     : {
@@ -141,7 +140,6 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
       tierOverridden: result.tier !== null && tier !== result.tier,
     };
     if (pick) {
-      // Building a saved meal: the food goes into the meal being edited, not today's log.
       addDraftItem(food);
       // Back to the editor already open underneath, not a second copy of it.
       navigation.popTo('MealEditor');
@@ -192,7 +190,6 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
           ) : null}
         </View>
 
-        {/* No card at all when neither calories nor macros are shown. */}
         {showCalories || showMacros ? (
           <View style={s.calCard}>
             {showCalories ? (
@@ -308,7 +305,6 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
   );
 }
 
-/** One macro in grams, or a dash while the amount isn't settled. */
 function MacroMini({ value, label }: { value: number | null; label: string }) {
   const s = useStyles();
   return (

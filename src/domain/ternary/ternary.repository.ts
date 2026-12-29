@@ -14,25 +14,20 @@ import { sampleTernary } from './ternary.mock';
 import { dayKey } from '@shared/utils/date';
 
 /**
- * Ternaries: the caller's circle of friends, and what they can do in it. Only an account
- * with Tern Plus has one, so there's no on-phone version: everyone in a ternary is signed in.
+ * No on-phone version: everyone in a ternary has an account with Tern Plus.
  * `today` is the caller's local day (YYYY-MM-DD) throughout.
  */
 export interface TernaryRepository {
-  /** The caller's ternary as it stands today, or null when they're in none. */
   mine(today: string): Promise<Ternary | null>;
-  /** Starts a ternary flying `route`, with you in it flying as `look`. */
   create(
     name: string,
     yourName: string,
     route: RouteId,
     look: number,
   ): Promise<void>;
-  /** The looks flown in the ternary with this invite code, or null if there's none. */
   looksTaken(code: string): Promise<number[] | null>;
   /** Joins as `look`, or the first free one if a friend already flies it. */
   join(code: string, yourName: string, look: number): Promise<JoinOutcome>;
-  /** Changes the bird you fly as; false if someone else in the ternary flies it. */
   setLook(look: number): Promise<boolean>;
   leave(): Promise<void>;
   setPrivacy(privacy: {
@@ -43,11 +38,9 @@ export interface TernaryRepository {
   sendPostcard(stopId: string, today: string): Promise<void>;
   /** Shares a meal at `stop`, up to `MAX_MEALS_PER_STOP`; the same name again updates it. */
   bringDish(stop: string, dish: SharedMeal): Promise<void>;
-  /** Takes back a meal you shared. */
   removeDish(dishId: string): Promise<void>;
   /** Silent: each stops seeing the other, and neither is told. */
   block(userId: string): Promise<void>;
-  /** Undoes a block you made. */
   unblock(userId: string): Promise<void>;
   report(kind: ReportKind, target: string): Promise<void>;
 }
@@ -66,7 +59,6 @@ export function createMemoryTernaryRepository(
   };
   let next = 1;
   const id = (prefix: string) => `${prefix}-${next++}`;
-  // Members you've blocked, kept so unblocking brings them back.
   const hidden = new Map<string, TernaryMember>();
 
   return {
@@ -169,7 +161,6 @@ export function createMemoryTernaryRepository(
       current = {
         ...t,
         dishes: [
-          // The same meal again updates it rather than adding a second.
           ...t.dishes.filter(
             (d) => !(d.yours && d.stop === stop && d.name === name),
           ),

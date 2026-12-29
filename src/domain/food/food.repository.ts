@@ -10,7 +10,6 @@ export interface FoodRepository {
   add(day: string, entry: FoodEntry): Promise<void>;
   update(id: string, patch: Partial<NewFoodEntry>): Promise<void>;
   remove(id: string): Promise<void>;
-  /** Core meals marked "nothing today" on `day`. */
   loadSkipped(day: string): Promise<Meal[]>;
   /** Meals marked "nothing today", grouped by day for `from`..`to` inclusive. */
   skippedHistory(from: string, to: string): Promise<Record<string, Meal[]>>;

@@ -30,12 +30,9 @@ export function WizardStep({
   children?: React.ReactNode;
   primary?: Action;
   secondary?: Action;
-  /** A second quiet link under the first. */
   tertiary?: Action;
   skip?: Action | null;
-  /** Centre everything on the screen, top to bottom (the welcome screen). */
   center?: boolean;
-  /** Shown above the title, e.g. the welcome screen's mark. */
   hero?: React.ReactNode;
 }) {
   const { colors } = useTheme();

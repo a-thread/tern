@@ -6,7 +6,6 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-/** A Settings row showing the calorie target; tapping it opens the calorie and macro targets. */
 export function CalorieTargetsRow({ onPress }: { onPress: () => void }) {
   const { colors } = useTheme();
   const { settings } = useSettings();

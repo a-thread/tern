@@ -21,7 +21,6 @@ import { scoreColor, scoreTint, smile } from '../../utils/scoreColor';
 import MoodFace from './components/MoodFace/MoodFace';
 import { ScoreRuler } from '../../models/scoreRuler';
 
-/** The face, the big number and the ruler that is dragged to change it. */
 export function ScoreHero({
   metric,
   label,
@@ -37,7 +36,6 @@ export function ScoreHero({
   const s = useStyles();
   const color = scoreColor(metric, value, colors);
 
-  // The number gives a small bounce each time the score changes (or the metric switches).
   const pop = useRef(new Animated.Value(1)).current;
   const still = useReduceMotion();
   useEffect(() => {

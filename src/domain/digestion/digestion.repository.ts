@@ -1,6 +1,5 @@
 import type { DigestionEntry } from './models/digestionEntry';
 
-/** Each logged bowel movement, by local day. */
 export interface DigestionRepository {
   /** Entries from day `from` to `to` inclusive, oldest first. */
   load(from: string, to: string): Promise<DigestionEntry[]>;

@@ -23,9 +23,8 @@ import {
 import { t } from '@shared/i18n/i18n';
 
 /**
- * The recipe swap: meals shared at the stop the shared bird rests at, with that stop's idea,
- * and the ones you've kept. Up to `MAX_MEALS_PER_STOP` each per stop; names and foods only.
- * Friends' recipes are hidden entirely when the person has turned that safeguard on.
+ * Meals shared at the shared bird's stop, and the ones you've kept. Names and foods only;
+ * friends' recipes are hidden when that safeguard is on.
  */
 export default function RecipeSwapScreen() {
   const { typography } = useTheme();

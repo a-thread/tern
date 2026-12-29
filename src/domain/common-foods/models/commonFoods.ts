@@ -25,7 +25,6 @@ export type CommonFood = {
   tier: Tier | null;
 };
 
-/** A common food's words in another language. */
 export type CommonFoodName = {
   name: string;
   detail?: string;
@@ -103,7 +102,6 @@ export const emptyCommonIndex: CommonFoodIndex = {
   aliases: new Map(),
 };
 
-/** The aliases of a common food result, for scoring. */
 export const aliasesOf = (index: CommonFoodIndex) => (r: SearchResult) =>
   index.aliases.get(r.id) ?? [];
 

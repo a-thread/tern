@@ -14,7 +14,6 @@ const WEEKDAYS_PLURAL = [
 ];
 export const weekdayPlural = (weekday: number) => WEEKDAYS_PLURAL[weekday - 1];
 
-/** Format reminder schedules for Settings. */
 export function describeReminders(
   c: ReminderConfig,
   weighInFrequency: Frequency = Reminders.DEFAULT_WEIGH_IN_FREQUENCY,

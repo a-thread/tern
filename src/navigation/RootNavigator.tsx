@@ -56,14 +56,12 @@ export default function RootNavigator() {
         />
       )}
 
-      {/* Primary Pages grouped by Tab */}
       <RootStack.Screen
         name='Tabs'
         component={Tabs}
         options={{ freezeOnBlur: false }}
       />
 
-      {/* Sub Pages displayed as modals for fluid transitions */}
       <RootStack.Group
         screenLayout={({ children }) => <SheetInsets>{children}</SheetInsets>}
         screenOptions={{
@@ -93,7 +91,6 @@ export default function RootNavigator() {
         <RootStack.Screen name='Plus' component={PlusScreen} />
       </RootStack.Group>
 
-      {/* Actual modals */}
       <RootStack.Group
         screenOptions={{
           presentation: 'transparentModal',

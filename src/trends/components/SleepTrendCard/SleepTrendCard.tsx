@@ -14,7 +14,6 @@ import { TrendRange, TrendRanges } from '../../models/trendRange';
 import { sleepBars } from './models/sleepBars';
 import { SleepBars } from './components/SleepBars/SleepBars';
 
-/** The nightly average and its rating, over a bar per night (or week), laid out like the steps card. */
 export function SleepTrendCard({ range }: { range: TrendRange }) {
   const today = useDayKey();
   const { colors } = useTheme();

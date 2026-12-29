@@ -28,7 +28,6 @@ import { showsRestLink } from '../../models/restLink';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
 
-/** Tapping a past day views it on Today and Food (`useViewedDay`). */
 export function WeekStrip({
   replayKey,
   stripRef,
@@ -89,7 +88,7 @@ export function WeekStrip({
       action: t('shared.action.undo'),
       destructive: !viewed?.reachedGoal,
       onConfirm: () => {
-        easeLayout(); // the page glides to its new shape
+        easeLayout();
         undoRestDay(selectedDay);
       },
     });
@@ -215,7 +214,7 @@ export function WeekStrip({
           <View ref={restRef} collapsable={false} style={s.restAnchor}>
             <Pressable
               onPress={() => {
-                easeLayout(); // the page glides to its new shape
+                easeLayout();
                 undoRestDay();
               }}
               hitSlop={8}

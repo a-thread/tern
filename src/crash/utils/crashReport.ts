@@ -20,7 +20,6 @@ export function asError(thrown: unknown): Error {
   }
 }
 
-/** A mail link to `to` with the report as its body. */
 export function crashEmailUrl(
   to: string,
   version: string,
@@ -30,7 +29,6 @@ export function crashEmailUrl(
   return `mailto:${to}?subject=${subject}&body=${encodeURIComponent(report)}`;
 }
 
-/** Plain text a person can paste into an email or issue. */
 export function crashReport(error: Error, ctx: CrashContext): string {
   const stack = (error?.stack ?? '')
     .split('\n')

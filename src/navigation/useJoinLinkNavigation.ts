@@ -12,10 +12,8 @@ type Nav = NavigationContainerRefWithCurrent<RootStackParamList>;
 let handled: string | null = null;
 
 /**
- * Opens Join a ternary with the code filled in when Tern is opened by a join link, whether it
- * launched the app or arrived while it was open, and again once someone who signed up for
- * Tern Plus to join is in (`rememberJoin`). Waits until the app is `ready` for it.
- * `underHome`: the ternary's home goes under Join; without Plus it doesn't, so Back leaves.
+ * Opens Join from a join link once `ready`, and again after signing up for Plus (`rememberJoin`).
+ * `underHome` puts the ternary's home beneath; without Plus it's left out so Back leaves.
  */
 export function useJoinLinkNavigation(
   nav: Nav,

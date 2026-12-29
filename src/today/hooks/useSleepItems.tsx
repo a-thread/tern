@@ -11,7 +11,6 @@ import { SleepRating } from '../components/SleepRating/SleepRating';
 import { TrackerId, TrackerOrder } from '../models/tracker';
 import type { TodayActions, TodayItem } from './todayItem';
 
-/** The night that ended on the viewed day: done once there is one, to log while there isn't. */
 export function useSleepItems(): TodayItem[] {
   const { day, isToday, editable } = useViewedDay();
   const sleep = useSleep();

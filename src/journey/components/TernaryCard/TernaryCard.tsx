@@ -10,10 +10,8 @@ import { t } from '@shared/i18n/i18n';
 import { TernaryLoadFailed } from '../TernaryLoadFailed/TernaryLoadFailed';
 
 /**
- * Your ternary on Journey: who's flying with the shared bird today, and any fish waiting.
- * Nothing at all without an account with Plus, so it never nags. Out of a ternary, one quiet
- * row to start or join one. While taking a break, one quiet row to show it again: this card
- * is the only way into the ternary, so hiding it mustn't lock the person out.
+ * Nothing without Plus, so it never nags. It stays as one row during a break, being the only
+ * way back into the ternary.
  */
 export function TernaryCard() {
   const { colors } = useTheme();

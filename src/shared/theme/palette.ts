@@ -1,6 +1,5 @@
 /** Coral is for the primary action only; every other area gets its own hue. */
 export const lightColors = {
-  // neutrals
   ink: '#26262B',
   ink2: '#63636A',
   /** Placeholders, ticks and quiet labels. The lightest grey that still passes AA on paper (4.7:1), not just on a card. */
@@ -32,7 +31,6 @@ export const lightColors = {
   onBubble: '#F5F3EE',
   onBubbleSoft: '#B7BCBA',
 
-  // primary action — use sparingly
   coral: '#C23A19',
   /** Coral behind `onAction`: buttons and switches. `coral` itself is for text and icons. */
   coralFill: '#C23A19',
@@ -40,7 +38,6 @@ export const lightColors = {
   coralTint: '#FBEAE4',
   /** Text and icons on a coral, danger or other filled button. */
   onAction: '#FFFFFF',
-  /** Errors and destructive actions (Delete, Remove). */
   danger: '#B3261E',
   dangerFill: '#B3261E',
 
@@ -76,7 +73,6 @@ export const lightColors = {
   /** Gold for points, the route and links on the dark cards. */
   sunLight: '#F2C888',
 
-  // on the dark heroes and cards
   /** Text over a dark sky or card. */
   onDark: '#FBFAF7',
   /** Text over the light end of a sky gradient (pale blue, peach, gold), where white can't be read. */

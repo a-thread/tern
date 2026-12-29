@@ -10,11 +10,9 @@ export enum NotificationTarget {
   CheckIn = 'checkIn',
   /** Water, medication, streak, and eat reminders (nothing to log). */
   Today = 'today',
-  /** What a streak freeze did, after one held the streak overnight. */
   Streak = 'streak',
 }
 
-/** The meal a meal target opens logging for. */
 export const targetMeal = (
   t: NotificationTarget.LogLunch | NotificationTarget.LogDinner,
 ): Meal => (t === NotificationTarget.LogLunch ? Meal.Lunch : Meal.Dinner);

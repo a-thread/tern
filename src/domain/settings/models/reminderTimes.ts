@@ -10,7 +10,6 @@ export function stepWeekday(weekday: number, delta: number): number {
   return ((((weekday - 1 + delta) % 7) + 7) % 7) + 1;
 }
 
-/** Water reminder times in minutes, from start through end. */
 export function waterTimes(w: ReminderConfig['water']): number[] {
   const step = Math.max(1, Math.round(w.everyHours)) * 60;
   const times: number[] = [];
@@ -36,14 +35,12 @@ export function upcomingDates(
       r.minute,
     );
     if (date <= now) continue;
-    // Match settings: 1 = Sunday through 7 = Saturday.
     if (r.weekday && date.getDay() + 1 !== r.weekday) continue;
     out.push(date);
   }
   return out;
 }
 
-/** The reminder's time on a day key. */
 export function reminderTimeOn(
   r: Pick<PlannedReminder, 'hour' | 'minute'>,
   day: string,

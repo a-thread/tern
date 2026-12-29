@@ -1,13 +1,6 @@
 /**
  * Publishes a built common-foods list to Supabase, so apps download it.
- *
- *   SUPABASE_URL=... SUPABASE_SECRET_KEY=... \
- *     npx tsx scripts/publishCommonFoods.ts [src/domain/common-foods/commonFoods.json]
- *
- * A secret key (or the legacy service-role key, as SUPABASE_SERVICE_ROLE_KEY) bypasses
- * row-level security; keep it in your own environment, never in the app or the repo. The
- * version is a hash of the list, so publishing the same list again doesn't make apps
- * re-download it.
+ * How to run it: docs/food-search.md, "Common foods".
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -58,7 +51,6 @@ async function main() {
     console.log(`Upserted ${Math.min(i + BATCH, foods.length)} of ${foods.length}`);
   }
 
-  // Foods dropped from the list since the last publish.
   const keep = new Set(foods.map((f) => f.id));
   const stale: string[] = [];
   for (let from = 0; ; from += 1000) {

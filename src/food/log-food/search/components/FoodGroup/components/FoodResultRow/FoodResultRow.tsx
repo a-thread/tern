@@ -26,7 +26,6 @@ export function resultSubline(
     .join(' · ');
 }
 
-/** One food from a search or your history: its type dot, name, where it's from, and a plus to add it. */
 export function FoodResultRow({
   result,
   from,

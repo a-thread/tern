@@ -27,7 +27,6 @@ export function TodayHeader({
   gearRef,
 }: {
   chipRef: React.RefObject<HostInstance | null>;
-  /** The settings gear, for the tip about Settings. */
   gearRef?: React.RefObject<HostInstance | null>;
 }) {
   const { colors } = useTheme();

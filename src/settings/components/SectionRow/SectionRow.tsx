@@ -5,7 +5,6 @@ import { IconBadge, Row } from '@shared/components/ui';
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 
-/** A row on the Settings index: a tinted icon, the section's name, a one-line summary, and a chevron. */
 export function SectionRow({
   icon,
   color,
@@ -15,7 +14,6 @@ export function SectionRow({
   onPress,
 }: {
   icon: IconName;
-  /** The icon's colour, and the paler `tint` behind it. */
   color: string;
   tint: string;
   title: string;

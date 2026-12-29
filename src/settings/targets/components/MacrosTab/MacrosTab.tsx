@@ -22,7 +22,6 @@ import { SettingsSubRow } from '@/settings/components/SettingsSubRow/SettingsSub
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-/** The Macros tab of Targets: the split, how protein is shown, and fiber as a fourth macro. */
 export function MacrosTab() {
   const { settings, updateSettings } = useSettings();
   const { trackFiber } = settings;

@@ -1,4 +1,3 @@
-/** Sizes for the flock's terns (their looks are in `FlockLooks`) and the names under them. */
 export class FlockIcons {
   /** Each silhouette's width on screen, in points; they're square. */
   static readonly SIZE = 16;

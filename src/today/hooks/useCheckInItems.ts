@@ -5,7 +5,6 @@ import { t } from '@shared/i18n/i18n';
 import { TrackerId, TrackerOrder } from '../models/tracker';
 import type { TodayItem } from './todayItem';
 
-/** The mood and stress check-in, to do or done. */
 export function useCheckInItems(): TodayItem[] {
   const { isToday, editable } = useViewedDay();
   const mood = useMood();

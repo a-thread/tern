@@ -17,7 +17,6 @@ import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { Frequency } from '@shared/models/frequency';
 import { formatDecimal } from '@shared/i18n/formatNumber';
 
-/** The smoothed weight line for the range and how far it moved. Tapping opens the weight detail. */
 export function WeightTrendCard({ range }: { range: TrendRange }) {
   const { colors } = useTheme();
   const s = useStyles();

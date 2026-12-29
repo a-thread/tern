@@ -1,7 +1,6 @@
 import { Tip } from '../../domain/settings/models/onboarding';
 import { t } from '@shared/i18n/i18n';
 
-/** What each tip on Journey says: a bold opening, then the rest. */
 export function journeyTipText(tip: Tip): { lead: string; rest: string } {
   switch (tip) {
     case Tip.MapZoom:

@@ -11,7 +11,6 @@ import { useMood } from '@/domain/mood/MoodContext';
 import { MoodMetric, scoreWord } from '@/domain/mood/models/moodEntry';
 import { scoreColor } from '../../utils/scoreColor';
 
-/** The day, both scores as they stand, and a way to remove a saved check-in. */
 export function CheckInDetails({
   scores,
   stressSet,

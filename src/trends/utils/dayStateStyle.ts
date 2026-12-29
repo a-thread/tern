@@ -39,7 +39,6 @@ export class DayStateLook {
     };
   }
 
-  /** What each kind of day is called in a legend. */
   static label(state: DayState): string {
     return t(`trends.day.${state}`);
   }

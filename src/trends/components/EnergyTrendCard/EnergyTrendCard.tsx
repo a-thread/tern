@@ -34,7 +34,6 @@ class EnergyChart {
 export function EnergyTrendCard({
   refreshKey = 0,
 }: {
-  /** Bump to read the history again (pull to refresh). */
   refreshKey?: number;
 } = {}) {
   const { colors } = useTheme();

@@ -10,7 +10,6 @@ import {
 import { font } from '../../theme';
 import { themedStyles } from '../../theme/useTheme';
 
-/** A row of equal pills where exactly one is chosen, e.g. a date range or a meal. */
 export function SegmentedControl<T extends string>({
   options,
   value,

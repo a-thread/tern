@@ -16,9 +16,8 @@ export type RoutePoint = {
 export const routePointCount = (shape: MapShape) => shape.route.length / 2;
 
 /**
- * Where on the route `progress` (0 to 1 through one migration, as `migrationProgress` gives it)
- * falls, as a fractional point index. Each leg runs between two stops' waypoint totals, so a
- * long leg (Cape Town to the Weddell Sea) takes as many waypoints as it says it does.
+ * The fractional point index at `progress` (0 to 1) through a migration. Legs are spaced by
+ * their stops' waypoint totals, so a long leg takes as many waypoints as it says.
  */
 export function routeIndex(
   progress: number,
@@ -35,10 +34,8 @@ export function routeIndex(
   return stops.length * n;
 }
 
-/** The point index of stop `i` in `Milestones.STOPS`. */
 export const stopIndex = (i: number) => (i + 1) * JourneyMapShapes.LEG_POINTS;
 
-/** The route at a fractional point index, between the two points either side of it. */
 export function pointAt(shape: MapShape, index: number): RoutePoint {
   const last = routePointCount(shape) - 1;
   const at = Math.min(Math.max(index, 0), last);
@@ -49,12 +46,10 @@ export function pointAt(shape: MapShape, index: number): RoutePoint {
     x: x0 + (x1 - x0) * k,
     y: y0 + (y1 - y0) * k,
     length: shape.lengths[i] + (shape.lengths[i + 1] - shape.lengths[i]) * k,
-    // The way the next stretch heads, in degrees clockwise from east.
     angle: (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI,
   };
 }
 
-/** The stop (an index into the route's stops, Greenland's unless given) drawn nearest to `x`, `y`. */
 export function nearestStop(
   shape: MapShape,
   x: number,
@@ -74,7 +69,6 @@ export function nearestStop(
   return best;
 }
 
-/** The route as one SVG path, for the line under and over the tern. */
 export function routePath(shape: MapShape): string {
   const r = shape.route;
   let d = `M${r[0]},${r[1]}`;

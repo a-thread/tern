@@ -25,7 +25,6 @@ type WaterSplashApi = {
 // Optional on purpose: outside a layer a drink still buzzes, it just doesn't splash.
 const WaterSplashContext = createContext<WaterSplashApi | null>(null);
 
-/** The nearest splash layer, or null when there is none. */
 export function useWaterSplash() {
   return useContext(WaterSplashContext);
 }

@@ -3,7 +3,6 @@ import { addDays, weekdayLetter, weekStartKey } from '@shared/utils/date';
 /** A week, Monday to Sunday: each slot is the index of that day in the list, or null if not in it. */
 export type WeekRow = (number | null)[];
 
-/** How the grid is laid out. */
 export enum GridLayout {
   /** A row per week, a column per weekday: a small calendar. */
   Calendar = 'calendar',
@@ -37,7 +36,6 @@ export function weekRows(days: readonly { day: string }[]): WeekRow[] {
   return rows;
 }
 
-/** Rows turned into columns: a row per weekday, a slot per week. */
 export const byWeekday = (rows: readonly WeekRow[]): WeekRow[] =>
   Array.from({ length: 7 }, (_, wd) => rows.map((r) => r[wd]));
 

@@ -17,7 +17,6 @@ export const trends = {
     },
   },
 
-  /** Chart legends, and what a tapped day reads as. */
   legend: {
     goal: 'goal',
     note: 'note',

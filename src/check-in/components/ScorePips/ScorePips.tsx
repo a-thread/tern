@@ -12,7 +12,6 @@ const PIPS = Array.from(
   (_, i) => MoodScale.MIN + i,
 );
 
-/** The whole scale as segments: tap one to jump to it. */
 export function ScorePips({
   metric,
   label,

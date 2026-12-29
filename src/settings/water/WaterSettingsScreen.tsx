@@ -7,7 +7,6 @@ import { WaterSettingsRows } from './components/WaterSettingsRows/WaterSettingsR
 import { WaterReminderRows } from '../components/WaterReminderRows/WaterReminderRows';
 import { t } from '@shared/i18n/i18n';
 
-/** Settings › Water: tracking, the daily goal, and the reminder. */
 export default function WaterSettingsScreen() {
   const { settings } = useSettings();
   return (

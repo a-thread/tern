@@ -13,7 +13,6 @@ const pending = new Map<string, Promise<Sizes | null>>();
 // Requests that failed this session: the list stops waiting on them; opening the food retries.
 const failed = new Set<string>();
 
-/** The food itself, or its database copy (`sizesFrom`). */
 function sourceOf(r: SearchResult): { id: string; source: FoodSource } | null {
   if (r.sizesFrom) return r.sizesFrom;
   if (r.last) return null;
@@ -22,13 +21,11 @@ function sourceOf(r: SearchResult): { id: string; source: FoodSource } | null {
     : null;
 }
 
-/** Whether a food arrived without sizes of its own that its database details have. */
 export const needsSizes = (r: SearchResult) =>
   !hasSizes(r) && sourceOf(r) !== null;
 
 const idOf = (r: SearchResult) => sourceOf(r)?.id ?? r.id;
 
-/** Whether the sizes of this food have been asked for and answered. */
 export const sizesKnown = (r: SearchResult) =>
   !needsSizes(r) || fetched.has(idOf(r));
 
@@ -36,7 +33,6 @@ export const sizesKnown = (r: SearchResult) =>
 export const sizesSettled = (r: SearchResult) =>
   sizesKnown(r) || failed.has(idOf(r));
 
-/** Fetched sizes go ahead of what it had. */
 export function withSizes(r: SearchResult): SearchResult {
   const sizes = needsSizes(r) ? fetched.get(idOf(r)) : null;
   if (!sizes?.portions?.length) return r;
@@ -76,7 +72,6 @@ export function loadSizes(r: SearchResult): Promise<Sizes | null> {
   return request;
 }
 
-/** Forgets every fetched size (used by tests). */
 export function clearSizes() {
   fetched.clear();
   pending.clear();

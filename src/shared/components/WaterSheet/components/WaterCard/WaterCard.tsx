@@ -23,7 +23,6 @@ import { WaterSplashLayer } from '@shared/components/WaterSplashLayer/WaterSplas
 import { t } from '@shared/i18n/i18n';
 import { parseTyped } from '@shared/i18n/typedNumber';
 
-/** Today's water on the Food screen: progress toward the goal, quick-add drink sizes and an undo. */
 export default function WaterCard({ bare = false }: { bare?: boolean }) {
   // Its own splash layer, so the splash draws over the card and, in the water sheet, inside the sheet's Modal.
   return (
@@ -48,7 +47,7 @@ function WaterCardBody({ bare }: { bare: boolean }) {
     volumeLabel,
   } = useUnits();
   const toast = useToast();
-  const [custom, setCustom] = useState<string | null>(null); // the typed amount, while "Other" is open
+  const [custom, setCustom] = useState<string | null>(null);
   const celebrate = useDrinkCelebration();
   // The buttons a drink can come from, so the splash comes out of the one that was tapped.
   const quickRefs = useRef<Record<number, HostInstance | null>>({});

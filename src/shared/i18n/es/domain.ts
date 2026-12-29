@@ -17,7 +17,6 @@ export const domain: Messages<typeof en> = {
     unknown: '–',
     amountAtLeast: '{{grams}}+',
   },
-  /** A meal inside a sentence: "Log lunch". */
   mealWord: {
     breakfast: 'desayuno',
     lunch: 'almuerzo',
@@ -134,9 +133,7 @@ export const domain: Messages<typeof en> = {
     couldntUndoThatPlease: 'No se pudo deshacer. Inténtalo de nuevo.',
   },
   movementEntry: {
-    /** "35 min swim" */
     amountKind: '{{amount}} de {{kind}}',
-    /** "50 min · swim and walk" */
     amountsKinds: '{{amounts}} · {{kinds}}',
     walking: 'Caminata',
     running: 'Carrera',

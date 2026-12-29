@@ -1,6 +1,5 @@
 import type { WaterEntry } from './waterEntry';
 
-/** A `water_entries` row. */
 export type WaterRow = {
   id: string;
   oz: number;

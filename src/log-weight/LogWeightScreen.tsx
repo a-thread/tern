@@ -72,7 +72,7 @@ export default function LogWeightScreen({ navigation }: Props) {
     setWeightState(next);
   };
   const dragStart = useRef(latest ?? rulerStart);
-  const [draft, setDraft] = useState<string | null>(null); // while typing
+  const [draft, setDraft] = useState<string | null>(null);
 
   const panResponder = useRef(
     PanResponder.create({

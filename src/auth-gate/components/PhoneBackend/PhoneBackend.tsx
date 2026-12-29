@@ -5,7 +5,6 @@ import { BackendProvider } from '@/BackendContext';
 import { usePhoneBackend } from './hooks/usePhoneBackend';
 import { type LapsedAccount } from '../../models/lapsedAccount';
 
-/** The phone's own log; for a lapsed account, with its log copied down first. */
 export function PhoneBackend({
   lapsed,
   signedOut,

@@ -7,7 +7,6 @@ export function dayKey(d: Date = new Date()): string {
   return `${d.getFullYear()}-${m}-${day}`;
 }
 
-/** The local-midnight Date for a YYYY-MM-DD key. */
 export function parseDayKey(key: string): Date {
   const [y, m, d] = key.split('-').map(Number);
   return new Date(y, m - 1, d);
@@ -26,7 +25,6 @@ export function weekStartKey(key: string): string {
   return addDays(key, -((d.getDay() + 6) % 7));
 }
 
-/** Milliseconds until the next local midnight. */
 export function msUntilMidnight(now: Date = new Date()): number {
   const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   return next.getTime() - now.getTime();
@@ -89,7 +87,6 @@ export const weekdayLetter = (key: string) =>
 /** Whether the language reads time on a 24-hour clock ("19:05"), with no am/pm. */
 export const uses24HourClock = () => (t('date.hourCycle') as string) === '24';
 
-/** "Thu" */
 export const weekdayShort = (key: string) =>
   t(`date.weekdayShort.${CalendarNames.WEEKDAYS[parseDayKey(key).getDay()]}`);
 
@@ -106,7 +103,6 @@ export function formatLongDate(
   });
 }
 
-/** "Aug 2" */
 export function formatShortDate(key: string): string {
   return once(`s${key}`, () => {
     const d = parseDayKey(key);
@@ -128,7 +124,6 @@ export function formatDayRange(from: string, to: string): string {
     : t('date.range', { from: formatShortDate(from), to: formatShortDate(to) });
 }
 
-/** "March" */
 export function monthName(key: string): string {
   return t(`date.month.${CalendarNames.MONTHS[parseDayKey(key).getMonth()]}`);
 }

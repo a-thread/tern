@@ -16,9 +16,8 @@ enum SendState {
 }
 
 /**
- * On a stop's card (the one that celebrates reaching it, or a past stop opened from Journey):
- * a quiet offer to send your ternary a postcard from it. Only in a ternary that isn't hidden,
- * and not once it's been sent; it's never asked twice, and nothing happens if it's left alone.
+ * A quiet offer on a stop's card to send the ternary a postcard. Not in a hidden ternary or
+ * once sent, never asked twice, and ignoring it does nothing.
  */
 export function SendPostcard({
   stopId,

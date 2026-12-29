@@ -1,6 +1,5 @@
 import type { DigestionEntry } from './digestionEntry';
 
-/** A `digestion_entries` row. */
 export type DigestionRow = {
   id: string;
   day: string;

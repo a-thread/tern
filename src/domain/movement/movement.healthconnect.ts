@@ -13,10 +13,8 @@ import {
   MovementSource,
 } from './models/movementEntry';
 
-/** Workouts from the phone's health app, as read-only movement entries. */
 export type WorkoutsSource = HealthReader<MovementEntry[]>;
 
-/** Health Connect's exercise type names, read as the activities Tern offers. */
 export function activityForExercise(name: string | undefined): Activity {
   const n = (name ?? '').toUpperCase();
   const rules: [RegExp, Activity][] = [

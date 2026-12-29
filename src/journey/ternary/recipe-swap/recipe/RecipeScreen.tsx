@@ -33,9 +33,8 @@ import { t } from '@shared/i18n/i18n';
 type Props = NativeStackScreenProps<TernaryStackParamList, 'Recipe'>;
 
 /**
- * One recipe from the swap: who shared it, its foods with their amounts, and saving it to your
- * own meals, ready to log. Its nutrition is never shown here; once saved it's yours, shown
- * your way. A friend's recipe can be reported; nobody is told.
+ * Nutrition is never shown here; once saved, it's yours and shown your way.
+ * Reporting a friend's recipe tells nobody.
  */
 export default function RecipeScreen({ route }: Props) {
   const s = useStyles();

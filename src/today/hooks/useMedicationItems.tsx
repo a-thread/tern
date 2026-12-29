@@ -12,7 +12,6 @@ import { clockTime } from '@shared/utils/date';
 
 const PILL: RowIcon = { name: 'pill', color: 'violet', bg: 'violetTint' };
 
-/** One item per medication: due on the viewed day, or taken. */
 export function useMedicationItems(): TodayItem[] {
   const { editable } = useViewedDay();
   const { due, taken, takenToday, setTaken } = useMedication();

@@ -7,9 +7,8 @@ import { Icon } from '@shared/components/ui';
 import type { IconName } from '@shared/components/ui/Icon';
 
 /**
- * One line of a bulleted list, with the dot in its own column so a line that wraps lines up
- * under the words, not under the dot. A `sub` line sits indented under the one above it,
- * with a dash.
+ * The dot has its own column so wrapped lines align under the words.
+ * A `sub` line is indented, with a dash.
  */
 export function Bullet({
   children,
@@ -20,9 +19,7 @@ export function Bullet({
 }: {
   /** Text, which may hold a link (a nested pressable `Text`). */
   children: React.ReactNode;
-  /** The list's first line, with no space above it. */
   first?: boolean;
-  /** A point under the line above, indented. */
   sub?: boolean;
   /** An icon in place of the dot, saying what kind of list it is (seen, never seen). */
   icon?: IconName;

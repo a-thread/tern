@@ -10,7 +10,6 @@ import {
 } from '../../domain/mood/models/moodEntry';
 import { ScoreRuler } from '../models/scoreRuler';
 
-/** The two scores being set, which one is showing, and the drag that changes it. */
 export function useCheckInScores() {
   const { onDay: todays } = useMood();
   // A new check-in starts in the middle, not at the last one, so yesterday's score doesn't

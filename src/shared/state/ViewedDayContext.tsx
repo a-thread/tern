@@ -18,7 +18,6 @@ import { StoreSheet } from './storeSheet';
 export type ViewedDay = {
   /** The day Home and Food are showing (YYYY-MM-DD). */
   day: string;
-  /** The real today. */
   today: string;
   isToday: boolean;
   /** Today and yesterday can still be filled in; earlier days are read-only. */
@@ -27,7 +26,6 @@ export type ViewedDay = {
   planning: boolean;
   /** Look at `day` instead. A day more than `PlanAhead.DAYS` after today is ignored. */
   setDay: (day: string) => void;
-  /** Back to today. */
   showToday: () => void;
 };
 

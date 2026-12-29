@@ -1,13 +1,6 @@
 /**
- * Builds the ternary flock's tern icons in assets/flock/ from the "Arctic Tern Flying Logo"
- * silhouettes (2000×2000 PNGs, navy on transparent). Each pose is recoloured to its colour
- * in `flockColors` (src/shared/theme), in the order below, keeping the transparency; cropped
- * to the bird, centred on a square and scaled to 96 px.
- *
- *   npx tsx scripts/buildFlockIcons.ts "path/to/Arctic Tern Flying Logo"
- *
- * jimp-compact comes with Expo's image tools, so nothing extra needs installing. Change the
- * order here and `FlockLooks.SOURCES` (src/journey/models/flockLooks.ts) together.
+ * Builds the flock's tern icons in assets/flock/, coloured from `flockColors` in the order of
+ * `FlockLooks.SOURCES`, so change the two together. How to run it: docs/ternaries.md.
  */
 import { join } from 'node:path';
 // eslint-disable-next-line @typescript-eslint/no-require-imports

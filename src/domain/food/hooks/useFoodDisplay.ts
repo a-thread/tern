@@ -1,6 +1,5 @@
 import { useSettings } from '../../settings/SettingsContext';
 
-/** The Settings → Food display preferences, in one place so every food screen honors them the same way. */
 export function useFoodDisplay() {
   const { settings } = useSettings();
   const tracksNutrients =
@@ -18,9 +17,7 @@ export function useFoodDisplay() {
     /** Fiber grams, a fourth macro: only while macros are tracked. */
     showFiber:
       settings.trackFood && settings.trackMacros && settings.trackFiber,
-    /** Calories or macros are tracked, so there are nutrient totals and targets. */
     tracksNutrients,
-    /** Nutrients, or processing levels alone (which need no targets). */
     hasIntakeSummary:
       tracksNutrients || (settings.trackFood && settings.showTiers),
   };

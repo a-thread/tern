@@ -4,7 +4,6 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon } from '@shared/components/ui';
 
-/** The coral "add" line at the foot of a group on the Food tab. */
 export function AddRow({
   label,
   onPress,

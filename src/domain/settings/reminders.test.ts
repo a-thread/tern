@@ -198,7 +198,6 @@ describe('syncReminders when the goal is already met', () => {
 describe('overlapping syncs', () => {
   const all = jest.mocked(Notifications.getAllScheduledNotificationsAsync);
   const cancel = jest.mocked(Notifications.cancelScheduledNotificationAsync);
-  /** What the phone holds. */
   const set = new Set<string>();
 
   beforeEach(() => {

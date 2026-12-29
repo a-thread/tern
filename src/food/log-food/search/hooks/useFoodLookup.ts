@@ -35,7 +35,6 @@ import { FoodSource } from '@/domain/food/models/foodSource';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { t } from '@shared/i18n/i18n';
 
-/** When the network is asked, on top of what the phone already knows. */
 export class LookupRules {
   /** Live USDA is a fallback: only when the phone has fewer matches than this. */
   static readonly USDA_BELOW = 3;
@@ -60,7 +59,6 @@ export function useFoodLookup({
 }: {
   query: string;
   filter: FoodFilter;
-  /** Choosing a food for a saved meal being built, not logging to today. */
   pickMode: boolean;
   /** The meal being added to; it is not offered back as a past meal. */
   meal: string;
@@ -76,7 +74,6 @@ export function useFoodLookup({
     () => (pickMode ? [] : filterMeals(savedMeals, query)),
     [savedMeals, query, pickMode],
   );
-  // The meal you're adding to isn't offered back to you — it's the list you're already looking at.
   const pastMeals = useMemo(
     () =>
       pickMode

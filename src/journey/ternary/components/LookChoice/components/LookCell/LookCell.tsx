@@ -11,13 +11,11 @@ import { t } from '@shared/i18n/i18n';
 class CellSizes {
   static readonly BADGE = 48;
   static readonly RING = 3;
-  /** The space between the ring and the badge. */
   static readonly INSET = 2;
   static readonly OUTER =
     CellSizes.BADGE + (CellSizes.RING + CellSizes.INSET) * 2;
 }
 
-/** One bird to choose: it hops and its ring eases in when picked, and fades when not. */
 export function LookCell({
   look,
   chosen,
@@ -26,7 +24,6 @@ export function LookCell({
 }: {
   look: number;
   chosen: boolean;
-  /** A friend flies it, so it can't be chosen. */
   off: boolean;
   onChoose: () => void;
 }) {

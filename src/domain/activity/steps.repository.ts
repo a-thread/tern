@@ -2,7 +2,6 @@ import { addDays, dayKey } from '@shared/utils/date';
 import { HealthAccess } from '../health/models/healthAccess';
 import type { HealthReader } from '../health/healthReader';
 
-/** Steps per local day, from the phone's health app. */
 export type StepsRepository = HealthReader<Record<string, number>>;
 
 export function createUnavailableStepsRepository(): StepsRepository {

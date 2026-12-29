@@ -3,7 +3,6 @@ import { Animated, StyleSheet } from 'react-native';
 
 import { useLoop } from '../../hooks/useLoop';
 
-/** A slow sway, `reach` grid units to either side. */
 export function Drift({
   ms,
   reach,

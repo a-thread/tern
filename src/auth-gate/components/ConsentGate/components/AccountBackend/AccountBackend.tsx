@@ -7,7 +7,6 @@ import { useAccountBackend } from './hooks/useAccountBackend';
 import { AccountFallback } from '@/auth-gate/models/accountFallback';
 import { PhoneBackend } from '@/auth-gate/components/PhoneBackend/PhoneBackend';
 
-/** Shown when the server doesn't count Plus yet, so the log is kept on the phone for now. */
 const NOT_SYNCED_NOTICE = t('app.authGate.yourAccountCantSync');
 
 /** The account's log, on the phone and synced; the phone alone if the account can't be used. */

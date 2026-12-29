@@ -24,7 +24,6 @@ import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Postcard'>;
 
-/** The card's widest, its turn, and the room under the picture for the credit line. */
 class Flip {
   static readonly MAX_WIDTH = 342;
   static readonly MS = 450;
@@ -32,9 +31,8 @@ class Flip {
 }
 
 /**
- * One postcard, opened from the list: its picture side first, and a tap turns it over to the
- * message side. Never a date reached, a total or a pace. Turned in place with Reduce Motion
- * on. Tapping outside the card, or ✕, closes it.
+ * Picture side first; a tap turns it over (in place with Reduce Motion).
+ * Never shows a date reached, total or pace.
  */
 export default function PostcardScreen({ navigation, route }: Props) {
   const { colors } = useTheme();

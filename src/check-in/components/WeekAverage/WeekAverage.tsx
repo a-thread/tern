@@ -17,7 +17,6 @@ import {
   seriesOf,
 } from '@/domain/mood/models/moodStats';
 
-/** The last seven days of one metric; nothing until there is something to average. */
 export function WeekAverage({
   metric,
   label,

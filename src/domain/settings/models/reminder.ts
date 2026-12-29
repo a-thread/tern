@@ -11,13 +11,10 @@ export type ReminderConfig = {
   weighIn: { on: boolean; weekday: number; at: number };
   /** Water reminders from `start` to `end` at `everyHours` intervals. */
   water: { on: boolean; start: number; end: number; everyHours: number };
-  /** Daily mood check-in. */
   mood: { on: boolean; at: number };
-  /** Streak status notifications. */
   streak: { on: boolean };
 };
 
-/** Defaults and limits for reminders. */
 export class Reminders {
   static readonly DEFAULT_WEIGH_IN_FREQUENCY: Frequency = Frequency.Weekly;
 
@@ -32,7 +29,6 @@ export class Reminders {
 
   static readonly WATER_EVERY_HOURS = { min: 1, max: 4 };
 
-  /** The two meal reminders: around lunch, and around dinner. */
   static readonly MIDDAY_MEALS_ID = 'tern-meals-midday';
   static readonly EVENING_MEALS_ID = 'tern-meals-evening';
   /** The two reminders to eat, used when food isn't tracked. */
@@ -46,7 +42,6 @@ export class Reminders {
   /** Medication reminders are `tern-med-<id>`, one per medication. */
   static readonly MEDICATION_ID_PREFIX = 'tern-med';
 
-  /** Fixed ids; medication reminders use `tern-med-<id>`. */
   static readonly ALL_IDS = [
     Reminders.MIDDAY_MEALS_ID,
     Reminders.EVENING_MEALS_ID,
@@ -78,7 +73,6 @@ export type PlannedReminder = {
   minute: number;
   /** Omitted for a daily reminder. */
   weekday?: number;
-  /** Wording rotated each day. */
   variants?: readonly ReminderText[];
 };
 
@@ -91,12 +85,8 @@ export const waterReminderId = (index: number) =>
 export type PlanExtras = {
   weighInFrequency?: Frequency;
   medications?: readonly Medication[];
-  /** Enable water reminders only when tracking water. */
   trackWater?: boolean;
-  /** Enable mood reminders only when tracking mood. */
   trackMood?: boolean;
-  /** Enable weigh-in reminders only when tracking weight. */
   trackWeight?: boolean;
-  /** Enable meal reminders only when tracking food. */
   trackFood?: boolean;
 };

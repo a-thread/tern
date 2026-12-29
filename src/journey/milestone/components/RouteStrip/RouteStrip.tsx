@@ -24,7 +24,6 @@ function pointAt(f: number) {
   };
 }
 
-/** The S as a path, from `a` to `b` along the migration. */
 function pathBetween(a: number, b: number): string {
   if (b <= a) return '';
   const n = Math.max(2, Math.round(RouteShape.SAMPLES * (b - a)));

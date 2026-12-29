@@ -1,4 +1,3 @@
-/** The Today tab. */
 export const today = {
   dayNoteCard: {
     notes: 'Notes',

@@ -12,14 +12,11 @@ export enum EnergyStatus {
 export class AdaptiveTarget {
   /** Days the estimate looks back over (yesterday and before; today is still being logged). */
   static readonly WINDOW_DAYS = 21;
-  /** Fully logged days needed in the window. */
   static readonly MIN_LOGGED_DAYS = 14;
   /** Weigh-ins needed in the window, and in each half of it. */
   static readonly MIN_WEIGH_INS = 6;
   static readonly MIN_WEIGH_INS_PER_HALF = 2;
-  /** Roughly the energy in a pound of body weight. */
   static readonly KCAL_PER_LB = 3500;
-  /** How far a suggestion may move the target in one week. */
   static readonly MAX_WEEKLY_CHANGE = 100;
   /** The fastest loss a target will aim for: this share of body weight a week. */
   static readonly MAX_LOSS_SHARE = 0.01;
@@ -31,9 +28,7 @@ export class AdaptiveTarget {
   static readonly ROUND = 50;
   /** A suggestion closer than this to the current target isn't worth offering. */
   static readonly MIN_DIFFERENCE = 50;
-  /** Days after an unwell day that also stay out of the intake window. */
   static readonly UNWELL_AFTER_DAYS = 2;
-  /** Days the daily weight trend averages over. */
   static readonly TREND_DAYS = 10;
   static readonly AIM_OFFSET: Record<Aim, number> = {
     [Aim.Lose]: -500,
@@ -82,7 +77,6 @@ export function dailyTrend(
       value = reading.get(d)!;
       prevDay = d;
     } else if (next < days.length) {
-      // On the line between the last weigh-in and the next one.
       const a = reading.get(prevDay)!;
       const b = reading.get(days[next])!;
       const span = daysBetween(prevDay, days[next]);
@@ -101,7 +95,6 @@ const daysBetween = (a: string, b: string) =>
     (Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000,
   );
 
-/** Unwell days and the days right after them, which eating isn't read from. */
 export function unwellExclusion(unwellDays: Iterable<string>): Set<string> {
   const out = new Set<string>();
   for (const d of unwellDays) {
@@ -145,7 +138,6 @@ export type BurnEstimate =
       meanIntake: number;
       /** Change in trend weight over the window, in pounds (negative is a loss). */
       trendChangeLb: number;
-      /** The same change per week, from the days the trend covers. */
       weeklyChangeLb: number;
       loggedDays: number;
       weightLb: number;
@@ -233,10 +225,8 @@ export function estimateBurn(input: {
   };
 }
 
-/** Recent eating and weight change, used to hold back cuts. */
 export type RecentPattern = { meanIntake: number; weeklyChangeLb: number };
 
-/** Already eating little, or already losing as fast as a target aims for. */
 export function holdsCuts(recent: RecentPattern, weightLb: number): boolean {
   const lossLb = -recent.weeklyChangeLb;
   return (

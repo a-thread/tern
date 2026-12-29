@@ -8,7 +8,6 @@ import { useTheme } from '@shared/theme/useTheme';
 import { PushHeader } from '@shared/components/ui';
 import { t } from '@shared/i18n/i18n';
 
-/** A page of the ternary: the header back, and its groups scrolling below. */
 export function TernaryPage({
   title,
   backLabel = t('shared.action.back'),

@@ -4,9 +4,7 @@ import { grantsOf, type HealthGrants, HealthType } from './models/healthType';
 
 export interface HealthAppRepository {
   state(): Promise<HealthAppState>;
-  /** Opens the store page to install or update the health app. */
   openStore(): Promise<void>;
-  /** Opens the health app's own settings, where a refused permission can be turned on. */
   openSettings(): Promise<void>;
   /** Asks to read all of `types` at once; resolves to what each is now. */
   askToRead(types: HealthType[]): Promise<HealthGrants>;

@@ -1,7 +1,6 @@
 import { HealthAccess } from './models/healthAccess';
 import { askToRead, readAccess, type HealthConnect } from './healthConnect';
 
-/** A Health Connect that grants what it's asked for, if `grants`. */
 function fake({ sdk = 3, grants = true } = {}) {
   let granted: { accessType: string; recordType: string }[] = [];
   const hc: HealthConnect = {

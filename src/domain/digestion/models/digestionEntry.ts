@@ -8,7 +8,6 @@ export type DigestionEntry = {
   loggedAt: string;
 };
 
-/** The 1 to 5 scale and a word for each rating, so a bare number has some meaning. */
 export class DigestionScale {
   static readonly RATINGS = [1, 2, 3, 4, 5] as const;
 
@@ -29,7 +28,6 @@ export const ratingWord = (rating: number) =>
     Math.min(Math.max(Math.round(rating), 1), DigestionScale.WORDS.length) - 1
   ];
 
-/** A day's entries, in the order they were logged. */
 export const entriesOn = (entries: readonly DigestionEntry[], day: string) =>
   entries
     .filter((e) => e.day === day)

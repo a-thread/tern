@@ -17,7 +17,6 @@ import type { Portion } from '@/domain/food/sources/searchResult';
 export type BulkKind = 'fndds' | 'foundation' | 'sr';
 const KIND_ORDER: Record<BulkKind, number> = { fndds: 0, foundation: 1, sr: 2 };
 
-/** A food as the bulk JSON files describe it. */
 export type BulkFood = {
   fdcId?: number;
   description?: string;
@@ -42,7 +41,6 @@ export type Override = {
   /** Lower is more common; overridden foods come before the rest. */
   rank?: number;
   tier?: Tier | null;
-  /** Leave this food out of the list. */
   exclude?: boolean;
   /**
    * Keep only the foods of this name that some override picked: "Egg" becomes
@@ -108,18 +106,16 @@ const wordCount = (s: string) => normalizeText(s).split(' ').filter(Boolean).len
 const sameText = (s: string) => wordsOf(s).join(' ');
 
 /**
- * Picks the list: one food per name and detail, general foods and plain forms
- * before specific ones and variants, hand overrides applied and ranked first, then
- * ranks numbered from 1 and the list capped at `limit`.
+ * One food per name and detail, general and plain forms first,
+ * hand overrides ranked on top, capped at `limit`.
  */
 export function selectCommonFoods(
   candidates: Candidate[],
   overrides: Override[],
   limit = 3000,
 ): { foods: CommonFood[]; unmatched: string[] } {
-  // One number for "how likely is this the food someone means": survey foods (as people eat
-  // them) before reference data, short general names before long ones, plain forms before
-  // variants. A single score rather than tie-breaks, so the cap doesn't keep only one-word names.
+  // How likely this is the food someone means. A single score rather than tie-breaks,
+  // so the cap doesn't keep only one-word names.
   const commonness = (c: Candidate) =>
     KIND_ORDER[c.kind] * 2 + (wordCount(c.food.name) - 1) * 2 + plainness(c.food.detail);
   const sorted = [...candidates].sort(
@@ -127,9 +123,8 @@ export function selectCommonFoods(
       commonness(a) - commonness(b) ||
       (a.food.detail ?? '').length - (b.food.detail ?? '').length,
   );
-  // Sizes and single items shared between the raw rows of the same food: the survey row
-  // for "Apple, raw" has no sizes, but SR Legacy's apples do. Only raw foods share, since
-  // "Bread" or "Potato" rows are different breads and dishes, not one food.
+  // Raw rows of one food share sizes (only SR Legacy has the apple's). Cooked rows don't,
+  // since "Bread" or "Potato" rows are different foods.
   const raw = (detail?: string) => /\braw\b/i.test(detail ?? '');
   const poolKey = (f: CommonFood) => sameText(f.name);
   const pool = new Map<string, Portion[]>();

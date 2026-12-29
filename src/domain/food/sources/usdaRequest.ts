@@ -1,9 +1,8 @@
 import { FoodApiError, getJson } from './http';
 
 /**
- * How USDA is reached: Tern's `food-search` function, which holds the key and caches the
- * answers, or USDA itself with a key built into the app. Not through the Supabase client:
- * a search must not carry who is signed in, and scripts import this in plain Node.
+ * Through `food-search`, which holds the key, or directly with a built-in one. Not the Supabase
+ * client: a search must not carry who is signed in, and scripts import this in plain Node.
  */
 export class UsdaApi {
   static readonly SEARCH_URL = 'https://api.nal.usda.gov/fdc/v1/foods/search';

@@ -4,7 +4,6 @@ export class SyncTiming {
   static readonly MAX_POLL_MS = 10 * 60_000;
 }
 
-/** Reset after changes; otherwise double the interval. */
 export const nextPollMs = (lastMs: number, changed: boolean) =>
   changed
     ? SyncTiming.INITIAL_POLL_MS

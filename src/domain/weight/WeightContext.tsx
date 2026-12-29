@@ -20,13 +20,11 @@ type WeightContextValue = {
   /** Smoothed trend, oldest to newest. Empty until something is logged. */
   weightTrend: number[];
   ready: boolean;
-  /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
   /** Logs a weigh-in, now unless `loggedAt` says otherwise (filling in yesterday). */
   addWeightEntry: (lb: number, loggedAt?: string) => void;
   /** Corrects an existing weigh-in in place, keeping when it was logged. */
   updateWeightEntry: (id: string, lb: number) => void;
-  /** Whether `day` (YYYY-MM-DD) was marked "not weighing in". */
   isWeighInSkipped: (day: string) => boolean;
   /** Marks `day` as not weighing in (or takes the mark back). It earns nothing and is not a weigh-in. */
   setWeighInSkipped: (day: string, skipped: boolean) => void;

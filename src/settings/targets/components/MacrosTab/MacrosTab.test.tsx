@@ -25,7 +25,7 @@ async function open(saved?: Record<string, unknown>) {
       </ToastProvider>
     </SafeAreaProvider>,
   );
-  await act(async () => {}); // let the first load settle
+  await act(async () => {});
   return { ...ui, backend };
 }
 

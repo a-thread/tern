@@ -13,7 +13,6 @@ import {
 } from '../../domain/auth/validation';
 import { t } from '@shared/i18n/i18n';
 
-/** Shown when a password-reset link brings someone back into the app. */
 export default function ResetPasswordScreen() {
   const auth = useAuth()!;
   const [password, setPassword] = useState('');

@@ -4,9 +4,8 @@ import { Modal, Platform, StyleSheet, View } from 'react-native';
 import { SlideUpOverlay } from '@/auth/components/SlideUpOverlay/SlideUpOverlay';
 
 /**
- * Over the app, not in place of it, so closing returns where you were. On iOS a root `Modal`
- * can't present over a native sheet (Settings, a ternary) and fails silently, so it's a
- * full-window overlay there instead; Android keeps the `Modal` for its back button.
+ * Over the app, so closing returns where you were. iOS uses a full-window overlay, as a root
+ * `Modal` fails silently over a native sheet; Android keeps the `Modal` for its back button.
  */
 export function SignInOver({
   open,

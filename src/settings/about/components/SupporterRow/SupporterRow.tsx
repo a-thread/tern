@@ -45,5 +45,4 @@ export function SupporterRow() {
   );
 }
 
-// Its own block under the tip card, not part of it.
 const s = StyleSheet.create({ apart: { marginTop: space.md } });

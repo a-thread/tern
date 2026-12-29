@@ -1,6 +1,5 @@
 import type { StopTexts } from '../content';
 
-/** Each stop of both routes, by id: its name, the line when it's reached, and its facts. */
 export const routeStops: StopTexts = {
   iceland: {
     name: 'Islandia',

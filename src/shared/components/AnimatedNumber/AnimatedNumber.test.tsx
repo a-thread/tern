@@ -8,7 +8,6 @@ import { AnimatedNumber, CountUp } from './AnimatedNumber';
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());
 
-/** Runs the clock forward in small steps, like a device would. */
 const play = (ms: number) => {
   for (let t = 0; t < ms; t += 33) {
     act(() => {

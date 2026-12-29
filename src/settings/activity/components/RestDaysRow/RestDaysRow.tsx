@@ -5,7 +5,6 @@ import { IconBadge, Row, Icon } from '@shared/components/ui';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { t } from '@shared/i18n/i18n';
 
-/** A Settings row showing the weekly rest-day allowance; tapping it opens the rest-days screen. */
 export function RestDaysRow({ onPress }: { onPress: () => void }) {
   const { colors } = useTheme();
   const { settings } = useSettings();

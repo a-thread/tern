@@ -4,7 +4,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import { font } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 
-/** One macro's average, as a tinted tile. */
 export function MacroBox({
   value,
   label,

@@ -7,7 +7,6 @@ import type { BarcodeFood } from './models/barcodeFood';
 import { t } from '@shared/i18n/i18n';
 
 type BarcodeFoodsContextValue = {
-  /** The food added by hand for this barcode, if any. */
   find: (barcode: string) => Promise<BarcodeFood | null>;
   /** Saves in the background; a failure only means the next scan asks again. */
   remember: (food: BarcodeFood) => void;

@@ -11,7 +11,6 @@ import { easeLayout } from '../utils/easeLayout';
 
 export type UnwellDay = {
   isUnwell: boolean;
-  /** The viewed day can be marked or cleared (`UnwellDayWindow`). */
   canEdit: boolean;
   tomorrowMarked: boolean;
   /** Marks the viewed day; replacing a rest day comes with an undo on a toast. */
@@ -28,7 +27,7 @@ export function useUnwellDay(): UnwellDay {
   const tomorrow = addDays(today, 1);
 
   const clear = useCallback(() => {
-    easeLayout(); // the page glides to its new shape
+    easeLayout();
     unmarkUnwell(day);
   }, [day, unmarkUnwell]);
 

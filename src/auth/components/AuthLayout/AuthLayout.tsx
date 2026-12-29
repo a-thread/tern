@@ -19,9 +19,8 @@ import { useBackGesture } from '../../hooks/useBackGesture';
 import { t } from '@shared/i18n/i18n';
 
 /**
- * Shared frame for every auth screen: a back button, logo, title, subtitle, then the form.
- * With `onBack`, the back button, a swipe in from the left edge and Android's back button all
- * go back (to Settings from sign-in, to sign-in from the others).
+ * Shared frame for the auth screens. With `onBack`, the back button, a left-edge swipe and
+ * Android's back button all go back.
  */
 export function AuthLayout({
   title,
@@ -35,7 +34,6 @@ export function AuthLayout({
   subtitle: string;
   showMark?: boolean;
   onBack?: () => void;
-  /** Where back goes, e.g. "Settings". */
   backLabel?: string;
   children: React.ReactNode;
 }) {
@@ -92,7 +90,6 @@ export function AuthLayout({
 
 const useStyles = themedStyles(({ colors }) =>
   StyleSheet.create({
-    // What shows behind the page while it is swiped away.
     backdrop: { flex: 1, backgroundColor: colors.dove },
     page: { flex: 1, backgroundColor: colors.paper },
     nav: { paddingHorizontal: space.md },

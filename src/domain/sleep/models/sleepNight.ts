@@ -6,7 +6,6 @@ export enum SleepSource {
   HealthConnect = 'healthConnect',
 }
 
-/** When someone was in bed and how long they slept. */
 export type SleepTimes = {
   bedAt: string;
   wakeAt: string;
@@ -31,7 +30,6 @@ export class SleepLimits {
   static readonly MAX_JOINED_MINUTES = 12 * 60;
   /** A night logged by hand can't be longer than this. */
   static readonly MAX_NIGHT_MINUTES = 16 * 60;
-  /** Where a new night's times start before there's any history. */
   static readonly DEFAULT_BED_MINUTES = 23 * 60;
   static readonly DEFAULT_WAKE_MINUTES = 7 * 60;
 }
@@ -39,7 +37,6 @@ export class SleepLimits {
 const minutesBetween = (a: string, b: string) =>
   (Date.parse(b) - Date.parse(a)) / 60_000;
 
-/** A night logged by hand, from its bedtime and wake time. */
 export const manualTimes = (bedAt: string, wakeAt: string): SleepTimes => ({
   bedAt,
   wakeAt,

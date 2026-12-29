@@ -42,7 +42,6 @@ class NightSky {
   ];
 }
 
-/** The night sky: a moon that waxes or wanes to the rating, the night's length and its word. */
 export function SleepHero({
   length,
   times,
@@ -50,7 +49,6 @@ export function SleepHero({
 }: {
   /** "7 h 20 m", or null with no times yet. */
   length: string | null;
-  /** "11:05 pm to 6:40 am". */
   times: string | null;
   rating: number | null;
 }) {

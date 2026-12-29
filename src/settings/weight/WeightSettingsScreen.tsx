@@ -8,7 +8,6 @@ import { WeighInFrequencyRow } from './components/WeighInFrequencyRow/WeighInFre
 import { WeightReminderRows } from '../components/WeightReminderRows/WeightReminderRows';
 import { t } from '@shared/i18n/i18n';
 
-/** Settings › Weight: tracking, the goal, how often to weigh in, and the reminder. */
 export default function WeightSettingsScreen() {
   const { settings } = useSettings();
   return (

@@ -1,4 +1,3 @@
-/** A provider in the app tree and the providers above it that it reads from. */
 export type ProviderSpec = { name: string; needs: readonly string[] };
 
 /** Turns a misordered provider's runtime failure into an error naming both. */

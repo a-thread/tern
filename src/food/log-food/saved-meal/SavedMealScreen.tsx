@@ -22,7 +22,6 @@ import { t } from '@shared/i18n/i18n';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'SavedMeal'>;
 
-/** A saved meal: what's in it, and one tap to add all of it to a meal. */
 export default function SavedMealScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const s = useStyles();

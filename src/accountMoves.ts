@@ -16,8 +16,6 @@ import {
   type TernExport,
 } from './domain/settings/models/ternExport';
 
-// Moving the log between the phone's own and an account's, as Plus starts and ends.
-
 const isEmpty = (copy: TernExport) =>
   copy.settings === null &&
   TernExportLists.ALL.every((list) => copy[list].length === 0);
@@ -59,7 +57,6 @@ export async function joinAccount(
   } else if (isEmpty(await phone.exportAll())) {
     await engine.start(userId, false);
   } else {
-    // Plus isn't confirmed, so the phone's log stays its own for now.
     return null;
   }
   await setLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT, userId);

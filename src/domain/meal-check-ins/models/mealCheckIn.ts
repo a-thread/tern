@@ -7,16 +7,13 @@ export type MealCheckIn = {
   meal: Meal;
   fullness: number;
   feeling: number;
-  /** Anything else worth remembering about the meal; absent when nothing was written. */
   note?: string;
 };
 
-/** The free-text note on a meal check-in. */
 export class MealCheckInNote {
   static readonly MAX_LENGTH = 280;
 }
 
-/** A note as stored: trimmed, capped, and absent when only blank space was typed. */
 export function cleanNote(text: string | null | undefined): string | undefined {
   const trimmed = (text ?? '').trim().slice(0, MealCheckInNote.MAX_LENGTH);
   return trimmed ? trimmed : undefined;
@@ -27,7 +24,6 @@ export enum MealCheckInMetric {
   Feeling = 'feeling',
 }
 
-/** The 1 to 5 scale both questions use, and a word for each score. */
 export class MealCheckInScale {
   static readonly MIN = 1;
 
@@ -50,7 +46,6 @@ export class MealCheckInScale {
   ];
 }
 
-/** Every score on the scale, lowest first. */
 export const MEAL_SCORES = Array.from(
   { length: MealCheckInScale.MAX - MealCheckInScale.MIN + 1 },
   (_, i) => MealCheckInScale.MIN + i,
@@ -59,7 +54,6 @@ export const MEAL_SCORES = Array.from(
 export const isValidMealScore = (n: number) =>
   Number.isInteger(n) && n >= MealCheckInScale.MIN && n <= MealCheckInScale.MAX;
 
-/** The word for a score, so a bare number has some meaning. */
 export function mealScoreWord(
   metric: MealCheckInMetric,
   score: number,
@@ -86,7 +80,6 @@ export function describeMealCheckIn(c: MealCheckIn): string {
   });
 }
 
-/** The check-in for one meal on one day, if there is one. */
 export const checkInFor = (
   entries: readonly MealCheckIn[],
   day: string,

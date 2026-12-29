@@ -11,7 +11,6 @@ import { RestScene } from '../RestScene/RestScene';
 import { IceBackdrop } from './components/IceBackdrop/IceBackdrop';
 import type { FrozenDay } from '../../hooks/useFrozenDay';
 
-/** In place of the sky card on a day a streak freeze covered. */
 export function FrozenDayHero({
   heroRef,
   frozen,

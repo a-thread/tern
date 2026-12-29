@@ -10,7 +10,6 @@ import { t } from '@shared/i18n/i18n';
 import { TrackerId, TrackerOrder } from '../models/tracker';
 import type { TodayItem } from './todayItem';
 
-/** The day's movement, once there is any. */
 export function useMovementItems(): TodayItem[] {
   const { day, editable } = useViewedDay();
   const movement = useMovement();

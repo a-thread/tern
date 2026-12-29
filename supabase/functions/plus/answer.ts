@@ -19,7 +19,6 @@ export type PlusDeps = {
   source: (userId: string) => Promise<string | null>;
   expiry: (userId: string) => Promise<{ row: { expiresAt: string | null } | null; error?: unknown }>;
   grant: (userId: string, expiresAt: string | null) => Promise<{ code?: string } | null>;
-  /** Takes back a RevenueCat grant. Rejects on failure. */
   revoke: (userId: string) => Promise<void>;
 };
 

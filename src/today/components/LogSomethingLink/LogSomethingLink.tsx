@@ -5,7 +5,6 @@ import { font, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { t } from '@shared/i18n/i18n';
 
-/** On a calm day, brings back the usual lists. */
 export function LogSomethingLink({ onPress }: { onPress: () => void }) {
   const s = useStyles();
   return (

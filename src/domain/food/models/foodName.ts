@@ -1,7 +1,6 @@
 /**
- * A food's name without the brand repeated in it. Open Food Facts names often run
- * "Almond Milk - Almond Breeze - Almond Breeze": repeated parts go, and so does a part that is
- * only the brand, which is shown on its own. A name that is nothing but the brand stays.
+ * A food's name without repeated parts or the brand, which is shown on its own (Open Food Facts
+ * often repeats it). A name that is only the brand stays.
  */
 export function cleanFoodName(name: string, brand?: string | null): string {
   const key = (part: string) => part.trim().toLowerCase();

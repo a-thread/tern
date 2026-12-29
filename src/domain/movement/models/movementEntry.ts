@@ -40,7 +40,6 @@ export enum Activity {
   Other = 'other',
 }
 
-/** How hard it felt. */
 export enum Effort {
   Easy = 'easy',
   Moderate = 'moderate',
@@ -54,11 +53,9 @@ type ActivityInfo = {
    * be logged as steps instead, for a walk without the phone.
    */
   inSteps?: boolean;
-  /** Offers an optional distance. */
   distance?: boolean;
 };
 
-/** The list filtered by a search ("ball" finds basketball, pickleball, volleyball). */
 export const searchActivities = (query: string) => {
   const q = query.trim().toLowerCase();
   return q
@@ -102,7 +99,6 @@ export class MovementLimits {
   static readonly MIN_STEPS = 1;
   static readonly MAX_STEPS = 100_000;
   static readonly DEFAULT_STEPS = 500;
-  /** How the steps stepper moves. */
   static readonly STEPS_STEP = 100;
 }
 
@@ -112,7 +108,6 @@ export const clampSteps = (s: number) =>
     MovementLimits.MAX_STEPS,
   );
 
-/** How an in-steps activity was measured. */
 export enum MovementMeasure {
   Minutes = 'minutes',
   Steps = 'steps',
@@ -140,7 +135,6 @@ export function loggedAmount(
 export const isStepsEntry = (e: Pick<MovementEntry, 'steps'>) =>
   (e.steps ?? 0) > 0;
 
-/** Manual steps per day, keyed by day. */
 export function stepsByDay(
   entries: readonly MovementEntry[],
 ): Record<string, number> {
@@ -150,7 +144,6 @@ export function stepsByDay(
   return out;
 }
 
-/** "600 steps" or "1,200 steps". */
 export const formatSteps = (n: number) =>
   t('domain.movementEntry.steps2', { n: formatNumber(n) });
 
@@ -172,7 +165,6 @@ export const isLoggableDay = isTodayOrYesterday;
 export const countsTowardGoal = (activity: Activity) =>
   !ActivityCatalog.ACTIVITY_INFO[activity].inSteps;
 
-/** Minutes moved per day, keyed by day. */
 export function minutesByDay(
   entries: readonly MovementEntry[],
 ): Record<string, number> {
@@ -181,18 +173,15 @@ export function minutesByDay(
   return out;
 }
 
-/** Minutes per day that count toward a goal day (everything but walks and runs). */
 export const goalMinutesByDay = (entries: readonly MovementEntry[]) =>
   minutesByDay(entries.filter((e) => countsTowardGoal(e.activity)));
 
-/** Anything logged that day, minutes or steps. */
 export const movedOn = (entries: readonly MovementEntry[], day: string) =>
   entries.some((e) => e.day === day && (e.minutes > 0 || isStepsEntry(e)));
 
 export const dayMinutes = (entries: readonly MovementEntry[], day: string) =>
   entries.reduce((sum, e) => (e.day === day ? sum + e.minutes : sum), 0);
 
-/** A day's entries, earliest first. */
 export const entriesOn = (entries: readonly MovementEntry[], day: string) =>
   entries
     .filter((e) => e.day === day)
@@ -304,7 +293,6 @@ export class ActivityCatalog {
     [Activity.Skating]: { label: t('domain.movementEntry.skating') },
     [Activity.Other]: { label: t('domain.movementEntry.other') },
   };
-  /** Activities in list order. */
   static readonly ACTIVITY_ORDER = Object.keys(
     ActivityCatalog.ACTIVITY_INFO,
   ) as Activity[];
@@ -326,7 +314,6 @@ export class ActivityCatalog {
   static readonly METERS_PER_MILE = 1609.344;
 }
 
-/** Stored meters as miles or kilometers, whichever the person uses. */
 export const distanceToDisplay = (m: number, units: Units) =>
   units === Units.Imperial ? m / ActivityCatalog.METERS_PER_MILE : m / 1000;
 
@@ -340,6 +327,5 @@ export const distanceFromDisplay = (value: number, units: Units) =>
 export const distanceUnit = (units: Units) =>
   units === Units.Imperial ? 'mi' : 'km';
 
-/** "2.5 mi", "4 km". */
 export const formatDistance = (m: number, units: Units) =>
   `${formatDecimal(Number(distanceToDisplay(m, units).toFixed(1)))} ${distanceUnit(units)}`;

@@ -28,12 +28,17 @@ and SR Legacy. [`scripts/buildCommonFoods.ts`](../scripts/buildCommonFoods.ts) d
   [`scripts/commonFoods/overrides.json`](../scripts/commonFoods/overrides.json). The build lists
   overrides that matched nothing.
 
-To update the list:
+To update the list, download the JSON versions of the three from
+[FoodData Central](https://fdc.nal.usda.gov/download-datasets), unzip them, then:
 
 ```
 npx tsx scripts/buildCommonFoods.ts --fndds <surveyDownload.json> --foundation <foundation.json> --sr <srLegacy.json>
 SUPABASE_URL=... SUPABASE_SECRET_KEY=... npx tsx scripts/publishCommonFoods.ts
 ```
+
+The build takes `--out` and `--limit` (3,000). The secret key (or the legacy
+`SUPABASE_SERVICE_ROLE_KEY`) bypasses row-level security, so keep it in your own environment,
+never in the app or the repo.
 
 The list ships in the app ([`commonFoods.json`](../src/domain/common-foods/commonFoods.json)), which is
 what people without an account search, offline. After a rebuild, set `BUNDLED_VERSION` (a test

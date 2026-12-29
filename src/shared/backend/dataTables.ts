@@ -24,9 +24,8 @@ export type DataTable = {
 const now = () => new Date().toISOString();
 
 /**
- * Every table of logged data. Export, restore, delete and "is this account in use" all read
- * this list, so a new table is added here once (and `dataTables.test.ts` checks it was).
- * Settings are one document, not rows, so they're handled on their own.
+ * Export, restore, delete and "is this account in use" read this list (a test checks it's
+ * complete). Settings are one document, so they're handled apart.
  */
 export class DataTables {
   static readonly ALL = [
@@ -209,7 +208,6 @@ export type DataTableName = (typeof DataTables.ALL)[number]['table'];
 
 type Row = Record<string, unknown>;
 
-/** How a table's columns are stored, which is all converting a row needs. */
 export type ColumnKinds = Pick<
   DataTable,
   'columns' | 'numbers' | 'times' | 'json' | 'flags' | 'defaults'

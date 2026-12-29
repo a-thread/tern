@@ -9,7 +9,6 @@ type ErrorUtilsApi = {
 let show: ((error: Error) => void) | null = null;
 let installed = false;
 
-/** The screen that shows a fatal error in place of closing the app; returns the unsubscribe. */
 export function onFatalError(listener: (error: Error) => void): () => void {
   show = listener;
   return () => {
@@ -36,7 +35,6 @@ export function installFatalHandler(
   });
 }
 
-/** Tests only: forget the installed handler. */
 export function resetFatalHandlerForTests(): void {
   installed = false;
   show = null;

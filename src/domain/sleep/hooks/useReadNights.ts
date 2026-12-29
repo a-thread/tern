@@ -9,7 +9,6 @@ import { SleepSource, type SleepNight } from '../models/sleepNight';
 import { nightsFromSamples } from '../models/nightsFromSamples';
 import type { SleepSample } from '../models/sleepSample';
 
-/** The health app's nights from `from` to `today`, with its permission, kept fresh. */
 export function useReadNights(
   reader: SleepReader | null | undefined,
   on: boolean,

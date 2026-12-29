@@ -15,7 +15,6 @@ const pkg = (identifier: string, packageType: string, priceString: string) => ({
   },
 });
 
-/** Only what the tip jar calls. */
 const fakeApi = (overrides: Partial<PurchasesApi> = {}) =>
   ({
     getOfferings: jest.fn().mockResolvedValue({ current: null }),

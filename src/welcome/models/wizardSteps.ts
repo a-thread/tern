@@ -12,7 +12,6 @@ export enum WizardStep {
 }
 
 export type WizardInput = {
-  /** A health app is on this phone to read steps from. */
   healthAvailable: boolean;
   trackFood: boolean;
   trackWeight: boolean;

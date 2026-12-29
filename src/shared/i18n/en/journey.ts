@@ -1,4 +1,3 @@
-/** The Journey tab and ternaries. */
 export const journey = {
   journeyMap: {
     globe: 'Globe',

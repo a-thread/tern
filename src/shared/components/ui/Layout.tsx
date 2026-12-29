@@ -32,8 +32,6 @@ export function FootNote({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* ---------- containers ---------- */
-
 export function Group({
   children,
   style,
@@ -76,8 +74,6 @@ export function Card({
   const s = useStyles();
   return <View style={[s.card, style]}>{children}</View>;
 }
-
-/* ---------- rows ---------- */
 
 type RowProps = {
   title: string;
@@ -170,8 +166,6 @@ export function IconBadge({
     </View>
   );
 }
-
-/* ---------- bits ---------- */
 
 export function Chip({
   children,

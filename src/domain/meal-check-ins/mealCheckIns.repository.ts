@@ -5,7 +5,6 @@ import type { MealCheckIn } from './models/mealCheckIn';
 export interface MealCheckInsRepository {
   /** Check-ins from day `from` to `to` inclusive, oldest first. */
   load(from: string, to: string): Promise<MealCheckIn[]>;
-  /** Saves the meal's check-in, replacing any earlier one for that meal and day. */
   save(entry: MealCheckIn): Promise<void>;
   remove(day: string, meal: Meal): Promise<void>;
 }

@@ -4,7 +4,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import { useEased } from '@shared/hooks/useEased';
 
-/** One rating's gradient, faded in and out. */
 export function Sky({
   colors,
   shown,

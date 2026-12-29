@@ -10,20 +10,8 @@ const winter = MigrationPhase.Winter;
 const north = MigrationPhase.North;
 
 /**
- * One year's migration as tracked Dutch Arctic terns fly it (Fijn et al. 2013; see
- * docs/journey-route-sources.md): west through the English Channel, a short North Atlantic
- * stopover, straight down the Atlantic to the Walvis Ridge off Namibia, round Africa into the
- * Indian Ocean past Amsterdam Island and the Great Australian Bight, to Wilkes Land; west along
- * the East Antarctic ice through the southern summer; then home up the Atlantic in about 34
- * days. About 90,000 km, the longest bird migration recorded.
- *
- * Each phase is as long as the tracked birds flew it (`PHASE_KM`); within a phase, a stop's
- * `km` shares that distance out by the great-circle length of each leg, rounded to 50. The
- * stops between the documented places are on or beside the route, close enough together that
- * no leg takes more than about four weeks at a typical pace. The paper gives the trip north's
- * length and speed, not its path, so the northward stops are places on the way home up the
- * Atlantic. Stop ids start with `nl-`, so they never clash with the Greenland route's.
- * Nothing here depends on weight or calories.
+ * The Dutch Arctic terns' year (Fijn et al. 2013). Sources and how stop distances were worked
+ * out: docs/journey-route-sources.md. Nothing here depends on weight or calories.
  */
 export class NetherlandsRoute {
   /**
@@ -45,7 +33,6 @@ export class NetherlandsRoute {
     },
   ];
 
-  /** Where the trip starts and ends: the Dutch coast. */
   static readonly COLONY: GeoPoint = { lat: 52.6, lon: 4.6 };
 
   static readonly STOPS: RouteStop[] = inAppLanguage([

@@ -28,9 +28,7 @@ export class Pace {
 }
 
 export type TargetAdvice = {
-  /** The target the estimate and aim point to. */
   suggestion: number;
-  /** The aim asked for a cut and the limits held it back. */
   heldBack: boolean;
   /** Already eating little or losing fast, so no diet feature is put in front of them. */
   cutsHeld: boolean;

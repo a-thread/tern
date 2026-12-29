@@ -15,7 +15,6 @@ import { useSettingsNavigation } from '@/navigation/useAppNavigation';
 import { t } from '@shared/i18n/i18n';
 import { initialOf } from '@shared/utils/initialOf';
 
-/** Signed out, offers sign-in; signed in, shows who and where the data is. */
 export function ProfileSection() {
   const auth = useAuth();
   if (auth && !auth.session)

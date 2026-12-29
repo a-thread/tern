@@ -9,7 +9,6 @@ import { RouteId, Routes } from './routes';
 const EARTH_RADIUS_KM = 6371;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
-/** Great-circle distance between two points, in km. */
 function greatCircle(a: GeoPoint, b: GeoPoint): number {
   const h =
     Math.sin(rad(b.lat - a.lat) / 2) ** 2 +

@@ -21,13 +21,9 @@ import { WaypointSource } from '../waypoints/models/waypoint';
 import { t } from '@shared/i18n/i18n';
 
 type WaterContextValue = {
-  /** False until the drinks have loaded once. */
   ready: boolean;
-  /** Reads everything again from storage (pull to refresh). */
   reload: () => Promise<unknown>;
-  /** Water tracking is switched on in Settings. */
   enabled: boolean;
-  /** Ounces drunk on the viewed day (today unless a past day is picked; see `useViewedDay`). */
   totalOz: number;
   goalOz: number;
   /** 0 to 1 toward today's goal. */
@@ -35,11 +31,8 @@ type WaterContextValue = {
   reached: boolean;
   /** Logs a drink of `oz` ounces on the viewed day. False if it isn't a drink Tern can store, or the day can't be edited. */
   addWater: (oz: number) => boolean;
-  /** Removes the viewed day's most recent drink. */
   undoLast: () => void;
-  /** Ounces in the viewed day's most recent drink, for the Undo label. */
   lastOz: number | null;
-  /** The drinks logged from `from` to `to` inclusive (YYYY-MM-DD), for the Trends history. */
   loadRange: (from: string, to: string) => Promise<WaterEntry[]>;
 };
 

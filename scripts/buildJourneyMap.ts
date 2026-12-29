@@ -1,21 +1,6 @@
 /**
- * Builds the shapes for the maps on Journey: coastlines from Natural Earth (public domain,
- * via the world-atlas package) and each migration route through its stops
- * (`routeMilestones`), projected into the hero's drawing size. The Greenland route (everyone's
- * own journey) gets a flat map and a globe; the Dutch route, which reaches East Antarctica on
- * the far side of the world, gets a flat map only, since no one view of a globe shows both
- * ends of it. The app only draws the result, so it needs no map data or projection code of
- * its own.
- *
- * Run it after moving a stop or changing a projection, and commit the output. The map
- * packages are only needed here, so they're installed for the run and not kept in
- * package.json (`npm ci` clears them again):
- *
- *   npm install --no-save d3-geo@3 topojson-client@3 world-atlas@2
- *   npx tsx scripts/buildJourneyMap.ts
- *   npx prettier --write src/journey/components/JourneyMap/models/journeyMapShapes.ts
- *
- * Being outside package.json, this file is left out of typecheck and lint.
+ * Builds the Journey map shapes, so the app needs no map data or projection code.
+ * How to run it: docs/journey-route-sources.md, "Redrawing the maps".
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -100,12 +85,8 @@ function globe(): GeoProjection {
 const round = (n: number, places: number) => Number(n.toFixed(places));
 
 /**
- * Leg `i` of a route's loop (from stop `i - 1`, or the colony, to stop `i`) as an arc: a
- * quadratic curve whose middle bows toward the centre of the loop by `bow` of the leg's
- * length. Bowing inward keeps the Greenland route's arcs over the ocean instead of across
- * Africa or the Americas; the Dutch route goes down and back up the same ocean, so it bows
- * only a little. Worked in degrees, which is fine here since no route crosses the date line
- * or a pole.
+ * Leg `i` as an arc bowed toward the loop's centre by `bow` of its length, to stay over the ocean.
+ * Worked in degrees, which is fine since no route crosses the date line or a pole.
  */
 function curvedLeg(
   loop: readonly (readonly [number, number])[],

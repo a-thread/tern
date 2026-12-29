@@ -25,7 +25,6 @@ export function FlockMap({
   arriving,
   onArrived,
 }: {
-  /** Just joined or started: your bird glides in once. */
   arriving?: boolean;
   onArrived?: () => void;
 }) {

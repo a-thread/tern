@@ -6,7 +6,6 @@ import { Activity } from '@/domain/movement/models/movementEntry';
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 
-/** The Material Community Icons picture for each exercise. */
 const ICONS: Record<Activity, IconName> = {
   [Activity.Walk]: 'walk',
   [Activity.Run]: 'run-fast',

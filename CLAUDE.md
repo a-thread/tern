@@ -71,9 +71,12 @@ src/
   beside the screen (`useTodayRefresh`) so the screen imports one thing.
 - **Split by reason to change**: when a file (a component, Context, repository or model) would be edited
   for two unrelated reasons, make it two.
-- **Comments say why, briefly**: one or two lines for a non-obvious rule, a magic number or a
-  workaround. Don't restate the name or the code, walk through a function, or repeat product
-  reasoning that belongs in `docs/design.md`.
+- **Code documents itself**: reach for a clearer name or a smaller function before a comment. A
+  declaration doesn't need one just for being exported.
+- **Comments say why, briefly**: one or two lines for what the code can't say: a non-obvious rule, a
+  magic number, a unit or format, what null means, or a workaround. Don't restate the name or the
+  code, label JSX blocks, walk through a function, or repeat product reasoning that belongs in
+  `docs/design.md`.
 
 ## Anti-patterns
 

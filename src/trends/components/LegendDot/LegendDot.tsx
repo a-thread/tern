@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { themedStyles } from '@shared/theme/useTheme';
 
-/** One entry in a chart legend: a small swatch and what it means. `border` outlines a pale swatch. */
 export function LegendDot({
   color,
   label,

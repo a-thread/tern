@@ -8,7 +8,6 @@ import { useWater } from '../../domain/water/WaterContext';
 import { useWaypoints } from '../../domain/waypoints/WaypointsContext';
 import { useWeight } from '../../domain/weight/WeightContext';
 
-/** Pull to refresh for everything Today shows: steps, the day's logs and the waypoint total. */
 export function useTodayRefresh() {
   const { refresh: refreshSteps } = useActivity();
   const { reload: reloadFood } = useFood();

@@ -8,7 +8,6 @@ export enum WeightUnit {
   Lb = 'lb',
 }
 
-/** How weights step in a stepper, and the least one can log. */
 export class WeightSteps {
   static readonly OZ_STEP = 1;
 
@@ -24,7 +23,6 @@ const GRAMS: Record<WeightUnit, number> = {
   [WeightUnit.Lb]: 453.6,
 };
 
-/** What one of a weight unit weighs in grams. */
 export const weightGrams = (unit: WeightUnit) => GRAMS[unit];
 
 export const isWeightUnit = (unit: string | null): unit is WeightUnit =>
@@ -44,7 +42,6 @@ export function weightNote(
     : `${formatDecimal(Math.round(grams * 10) / 10)} g`;
 }
 
-/** The portions with ounces and pounds added, unless the food already has them. */
 export function withWeights(portions: Portion[]): Portion[] {
   const added = Object.values(WeightUnit)
     .filter((unit) => !portions.some((p) => p.label === unit))

@@ -1,7 +1,6 @@
 import { round1 } from '@shared/utils/number';
 import type { MoodEntry, MoodMetric } from './moodEntry';
 
-/** The entry for a day, if there is one. */
 export const entryFor = (entries: readonly MoodEntry[], day: string) =>
   entries.find((e) => e.day === day);
 
@@ -15,7 +14,6 @@ export const entriesBetween = (
     .filter((e) => e.day >= from && e.day <= to)
     .sort((a, b) => a.day.localeCompare(b.day));
 
-/** The scores for one metric, oldest first, ready to chart. */
 export const seriesOf = (entries: readonly MoodEntry[], metric: MoodMetric) =>
   entries.map((e) => e[metric]);
 

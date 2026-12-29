@@ -14,7 +14,6 @@ import { SleepChart, type SleepBar } from '../../models/sleepBars';
 
 const HEIGHT = 76;
 
-/** Each night's sleep as a bar from the bottom, shaded by its rating, like the steps chart. Tap a bar for its times. */
 export function SleepBars({
   slots,
   scale,

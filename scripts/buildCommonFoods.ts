@@ -1,19 +1,6 @@
 /**
- * Builds the common-foods list from USDA FoodData Central bulk downloads
- * (public domain): https://fdc.nal.usda.gov/download-datasets
- *
- * Download the JSON versions of "Survey (FNDDS)", "Foundation Foods" and
- * "SR Legacy", unzip them, then:
- *
- *   npx tsx scripts/buildCommonFoods.ts \
- *     --fndds path/to/surveyDownload.json \
- *     --foundation path/to/foundationDownload.json \
- *     --sr path/to/srLegacyDownload.json \
- *     [--out src/domain/common-foods/commonFoods.json] [--limit 3000]
- *
- * Hand corrections live in scripts/commonFoods/overrides.json. Check the
- * output (and the overrides it couldn't match), then publish it with
- * scripts/publishCommonFoods.ts.
+ * Builds the common-foods list from USDA FoodData Central bulk downloads.
+ * How to run it: docs/food-search.md, "Common foods".
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -32,7 +19,6 @@ function arg(name: string): string | undefined {
   return i >= 0 ? process.argv[i + 1] : undefined;
 }
 
-// Each download wraps its foods in a differently named array.
 const ARRAY_KEYS: Record<BulkKind, string> = {
   fndds: 'SurveyFoods',
   foundation: 'FoundationFoods',

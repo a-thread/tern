@@ -111,7 +111,6 @@ export function PostcardFront({
   );
 }
 
-/** The white border and the picture's shape, taller than wide like a portrait postcard. */
 export class Frame {
   static readonly PAD = 10;
   static readonly RATIO = 1.3;

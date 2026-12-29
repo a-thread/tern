@@ -17,7 +17,6 @@ import { lateOn, weighInDue } from '../models/weighIn';
 import { TrackerId, TrackerOrder } from '../models/tracker';
 import type { DoneRow, TodayItem } from './todayItem';
 
-/** The weigh-in when it's due, and the weigh-in (or its skip) once done. */
 export function useWeightItems(): TodayItem[] {
   const { day, isToday, editable } = useViewedDay();
   const today = useDayKey();

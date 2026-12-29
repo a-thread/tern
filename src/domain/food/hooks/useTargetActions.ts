@@ -6,7 +6,6 @@ import { useSettings } from '../../settings/SettingsContext';
 import { CalorieTarget } from '../models/calorieTarget';
 import { rescaleMacros } from '../models/macroSplit';
 
-/** What someone can answer a target suggestion with. */
 export function useTargetActions(suggestion: number | null) {
   const { settings, updateSettings } = useSettings();
   const week = weekStartKey(useDayKey());

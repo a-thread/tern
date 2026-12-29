@@ -1,4 +1,3 @@
-/** Mood and meal check-ins. */
 export const checkIn = {
   checkIn: {
     mood: 'Mood',

@@ -11,7 +11,6 @@ const finite = (n: unknown): n is number =>
   typeof n === 'number' && Number.isFinite(n);
 const nonNegative = (n: unknown) => (finite(n) && n >= 0 ? n : 0);
 
-/** How long each part of a friend's food can be, once saved as yours. */
 export class SharedItemLimits {
   /** As the server allows for a shared food's name. */
   static readonly MAX_NAME = 80;
@@ -69,12 +68,10 @@ export function cleanSharedItems(raw: unknown): SavedMealItem[] | undefined {
 }
 
 /**
- * A friend's recipe you kept from the recipe swap: its name, its foods and who shared it.
- * Saving it to your meals is separate (`saveSharedMeal`); this is only the list. Kept on your
- * side, so it stays if the friend leaves or you do.
+ * A friend's recipe kept from the swap (saving it to your meals is separate). Kept on your side,
+ * so it stays if either of you leaves.
  */
 export type KeptRecipe = {
-  /** The dish it was kept from. */
   id: string;
   name: string;
   foods: string[];

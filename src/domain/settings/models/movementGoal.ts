@@ -1,6 +1,4 @@
-/** The daily movement goal in minutes: how it steps, and the range it can take. */
 export class MovementGoal {
-  /** How the goal stepper moves, up to `BIG_STEP_FROM`. */
   static readonly STEP = 5;
 
   /** Past an hour the stepper moves faster, so 300 isn't fifty taps away. */
@@ -8,7 +6,6 @@ export class MovementGoal {
 
   static readonly BIG_STEP_FROM = 60;
 
-  /** Minutes in a day that make it a goal day, until changed in settings. */
   static readonly DEFAULT = 30;
 
   static readonly MIN = 10;

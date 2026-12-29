@@ -21,7 +21,6 @@ import { formatDecimal } from '@shared/i18n/formatNumber';
 
 const METRICS = [MoodMetric.Mood, MoodMetric.Stress];
 
-/** Average mood and stress for the Trends range, each with its line. Tapping opens today's check-in. */
 export default function MoodTrendCard({ range }: { range: TrendRange }) {
   const s = useStyles();
   const navigation = useRootNavigation();

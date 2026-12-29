@@ -19,7 +19,6 @@ function useHarness() {
   return { ...food, ...points, ready: food.ready && points.ready };
 }
 
-/** Renders the food + waypoints providers over a fresh in-memory backend, once both have loaded. */
 async function setup(backend: Backend = createMemoryBackend()) {
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <WaypointsProvider repo={backend.waypoints}>
@@ -32,9 +31,8 @@ async function setup(backend: Backend = createMemoryBackend()) {
 }
 
 /**
- * Regression test for the bug where removing a food entry didn't affect
- * waypoints — the "logging all meals" bonus must be revoked the moment
- * coverage drops, not just awarded once and left stuck.
+ * Regression: removing a food entry must revoke the "logging all meals" bonus
+ * once coverage drops.
  */
 describe('waypoints meals bonus (reactive to foodLog)', () => {
   it('earns the bonus for a meal marked "nothing today", and un-marks it once food is added', async () => {
@@ -50,7 +48,7 @@ describe('waypoints meals bonus (reactive to foodLog)', () => {
     await act(async () => result.current.setMealSkipped(Meal.Lunch, true));
     await waitFor(() => expect(result.current.waypoints).toBe(initial - 5));
 
-    await act(async () => result.current.addFoodEntry(lunch[0])); // a fresh id is given on add
+    await act(async () => result.current.addFoodEntry(lunch[0]));
     await waitFor(() => expect(result.current.skippedMeals).toEqual([]));
     expect(result.current.waypoints).toBe(initial); // covered by food now, and lunch pays again
   });

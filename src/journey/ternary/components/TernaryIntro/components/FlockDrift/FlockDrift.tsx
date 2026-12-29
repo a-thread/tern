@@ -16,11 +16,9 @@ const BIRDS = [
 class DriftSizes {
   static readonly HEIGHT = 96;
   static readonly BIRD = 34;
-  /** How far each bird rises and falls, in points. */
   static readonly BOB = 5;
 }
 
-/** A small flock drifting on Journey's night sky, each bird a little out of step. */
 export function FlockDrift() {
   return (
     <LinearGradient

@@ -7,7 +7,6 @@ import type { LayerProps } from '../../models/skyLayer';
 import { Cloud } from '../Cloud/Cloud';
 import { Drift } from '../Drift/Drift';
 
-/** The second, grey cloud of an overcast sky. */
 export function BackCloud({ rating, unit, still }: LayerProps) {
   const on = rating === 3;
   const y = useEased(on ? 0 : 80 * unit, still);

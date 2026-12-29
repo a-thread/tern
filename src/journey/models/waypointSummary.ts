@@ -13,7 +13,6 @@ import { listText } from '@shared/i18n/listText';
 import { Meal } from '../../domain/food/models/foodEntry';
 import { mealWord } from '../../domain/food/models/meals';
 
-/** One line of "today" on the waypoints card: what was earned, and for how much. */
 export type EarnedLine = { label: string; points: number };
 
 class SummaryLabels {
@@ -155,7 +154,6 @@ export function stillOpen(
   return open.slice(0, max);
 }
 
-/** The stretch of the route the bird is on: the stop behind it, and the next one ahead. */
 export type Leg = {
   /** The stop just passed ("Greenland" at the start of a migration). */
   fromName: string;
@@ -164,7 +162,6 @@ export type Leg = {
   next: Milestone;
 };
 
-/** The leg `total` is on. */
 export function legFor(total: number, events: LedgerEvent[]): Leg {
   const stops = milestonesFor(total, events);
   const next = stops[stops.length - 1];
@@ -181,7 +178,6 @@ export function legFor(total: number, events: LedgerEvent[]): Leg {
   };
 }
 
-/** How far through a leg `total` is, 0 to 1. */
 export function legProgress(leg: Leg, total: number): number {
   const span = leg.next.waypoints - leg.from;
   return span > 0 ? Math.min(Math.max((total - leg.from) / span, 0), 1) : 0;

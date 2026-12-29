@@ -19,7 +19,6 @@ import { t } from '@shared/i18n/i18n';
 
 const UNITS: readonly Units[] = [Units.Imperial, Units.Metric];
 
-/** A row's badge, in the colour of what it tracks (as in Settings). */
 function Badge({
   name,
   color,

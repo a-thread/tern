@@ -158,9 +158,7 @@ export const journey: Messages<typeof en> = {
     opensThePaper: '{{cite}}: {{title}}. Abre el artículo',
   },
   aboutTernary: {
-    /** `{{link}}` is `turnThatOn`. */
     resting: 'Que estás descansando, si {{link}}',
-    /** `{{link}}` is `flyPrivatelyInTernary`. */
     offTheMap:
       '¿Prefieres no aparecer en el mapa? Activa {{link}}. Puedes tomarte un descanso o salir cuando quieras y conservar todos tus puntos de ruta. Todas las personas de una terna tienen Tern Plus, y solo puedes estar en una a la vez.',
     howDoesItWork: '¿Cómo funciona?',

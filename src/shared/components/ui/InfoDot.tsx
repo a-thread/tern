@@ -4,7 +4,6 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { font } from '../../theme';
 import { themedStyles } from '../../theme/useTheme';
 
-/** A small circled "i" that opens an explanation. `label` says what it explains, for screen readers. */
 export function InfoDot({
   label,
   onPress,

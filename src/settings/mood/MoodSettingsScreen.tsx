@@ -7,7 +7,6 @@ import { MoodSettingsRows } from './components/MoodSettingsRows/MoodSettingsRows
 import { MoodReminderRows } from '../components/MoodReminderRows/MoodReminderRows';
 import { t } from '@shared/i18n/i18n';
 
-/** Settings › Mood and stress: the daily check-in, and its reminder. */
 export default function MoodSettingsScreen() {
   const { settings } = useSettings();
   return (
