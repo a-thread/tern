@@ -62,6 +62,15 @@ const weekdayToday = parseDayKey(today).getDay() + 1; // 1 = Sunday … 7 = Satu
 const otherWeekday = (weekdayToday % 7) + 1;
 
 describe('MedicationProvider', () => {
+  it('calls nothing due when the doses couldn’t be read, so none is taken twice', async () => {
+    const backend = createMemoryBackend();
+    backend.medication.load = () => Promise.reject(new Error('unreadable'));
+    const { result } = await setup(backend);
+    await track(result, vitaminD);
+    expect(result.current.meds.due).toEqual([]);
+    expect(result.current.meds.taken).toEqual([]);
+  });
+
   it('earns a waypoint once everything due is taken, and takes it back if one is unmarked', async () => {
     const { result } = await setup();
     await track(result, vitaminD, iron);

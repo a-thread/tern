@@ -43,9 +43,13 @@ function OnDay({ day, children }: { day: string; children: React.ReactNode }) {
 async function show({
   notes = [] as { day: string; text: string }[],
   day = today,
+  failedReads = 0,
 } = {}) {
   const repo = createMemoryDayNotesRepository();
   for (const n of notes) await repo.save(n);
+  const load = jest.spyOn(repo, 'load');
+  for (let i = 0; i < failedReads; i++)
+    load.mockRejectedValueOnce(new Error('unreadable'));
   const goBack = jest.fn();
   const navigation = { goBack } as unknown as React.ComponentProps<
     typeof DayNoteScreen
@@ -74,6 +78,27 @@ async function show({
 beforeEach(() => jest.mocked(confirm).mockClear());
 
 describe('DayNoteScreen', () => {
+  const written = [{ day: today, text: 'Joint pain' }];
+
+  it('reads again on opening when the notes couldn’t be read', async () => {
+    const { ui } = await show({ notes: written, failedReads: 1 });
+    await waitFor(() =>
+      expect(ui.getByDisplayValue('Joint pain')).toBeTruthy(),
+    );
+  });
+
+  it('doesn’t save over a note it couldn’t read', async () => {
+    const { ui, repo, goBack } = await show({ notes: written, failedReads: 2 });
+    const field = await waitFor(() => ui.getByLabelText('Note about your day'));
+    fireEvent.changeText(field, 'Tired');
+    fireEvent.press(ui.getByText('Save'));
+    expect(goBack).not.toHaveBeenCalled();
+    expect(await repo.load(today, today)).toEqual(written);
+    await waitFor(() =>
+      expect(ui.getByText(/Couldn't save your note/)).toBeTruthy(),
+    );
+  });
+
   it('saves the note and closes', async () => {
     const { ui, repo, goBack } = await show();
     const field = await waitFor(() => ui.getByLabelText('Note about your day'));

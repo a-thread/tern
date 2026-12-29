@@ -27,7 +27,11 @@ const ringNight = (day: string): SleepSample => ({
   source: 'ring',
 });
 
-async function setup(samples: SleepSample[] = [], connected = true) {
+async function setup(
+  samples: SleepSample[] = [],
+  connected = true,
+  repo = createMemorySleepRepository(),
+) {
   const reader = createMemorySleepReader(samples, {
     access: connected ? HealthAccess.Connected : HealthAccess.NeedsPermission,
   });
@@ -35,7 +39,7 @@ async function setup(samples: SleepSample[] = [], connected = true) {
     <ToastProvider>
       <SettingsProvider repo={createMemorySettingsRepository()}>
         <ViewedDayProvider>
-          <SleepProvider repo={createMemorySleepRepository()} reader={reader}>
+          <SleepProvider repo={repo} reader={reader}>
             {children}
           </SleepProvider>
         </ViewedDayProvider>
@@ -61,6 +65,34 @@ describe('SleepProvider', () => {
   });
   afterEach(() => {
     jest.restoreAllMocks();
+  });
+
+  it('doesn’t save a rating over a night it couldn’t read, and reads again', async () => {
+    const repo = createMemorySleepRepository();
+    const night = {
+      day: today,
+      bedAt: on(addDays(today, -1), 23),
+      wakeAt: on(today, 7),
+      rating: null,
+      updatedAt: on(today, 8),
+    };
+    await repo.save(night);
+    jest.spyOn(repo, 'load').mockRejectedValueOnce(new Error('unreadable'));
+    const { result } = await setup([], false, repo);
+
+    let saved = true;
+    await act(async () => {
+      saved = result.current.sleep.rate(today, 4);
+    });
+    expect(saved).toBe(false);
+    expect(await repo.load(today, today)).toEqual([night]);
+
+    await act(async () => {
+      result.current.sleep.rate(today, 4);
+    });
+    expect(await repo.load(today, today)).toEqual([
+      expect.objectContaining({ bedAt: night.bedAt, rating: 4 }),
+    ]);
   });
 
   it('shows the ring’s night, and turns sleep on by itself the first time it finds one', async () => {

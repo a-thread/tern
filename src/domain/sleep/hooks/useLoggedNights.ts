@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 
 import { useSyncedList } from '@shared/hooks/useSyncedList';
+import { useToast } from '@shared/state/ToastContext';
 import { isTodayOrYesterday } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';
 import type { SleepRepository } from '../sleep.repository';
@@ -19,7 +20,8 @@ export function useLoggedNights(
   from: string,
   today: string,
 ) {
-  const { entries, ready, reload, change } = useSyncedList(
+  const toast = useToast();
+  const { entries, ready, loaded, reload, change } = useSyncedList(
     useCallback(() => repo.load(from, today), [repo, from, today]),
     'Could not load sleep',
   );
@@ -47,6 +49,13 @@ export function useLoggedNights(
     [repo, change],
   );
 
+  // A night that couldn't be read looks blank, and saving would replace what's stored.
+  const refuseUnread = useCallback(() => {
+    if (loaded) return false;
+    toast.show(FAILURE.toast);
+    return true;
+  }, [loaded, toast]);
+
   const saveNight = useCallback(
     (
       d: string,
@@ -57,7 +66,8 @@ export function useLoggedNights(
       if (
         !isTodayOrYesterday(d, today) ||
         (timed && !isValidNight(bedAt, wakeAt)) ||
-        (rating != null && !isValidSleepRating(rating))
+        (rating != null && !isValidSleepRating(rating)) ||
+        refuseUnread()
       )
         return false;
       save({
@@ -67,17 +77,22 @@ export function useLoggedNights(
       });
       return true;
     },
-    [today, entryOn, save],
+    [today, entryOn, save, refuseUnread],
   );
 
   const rate = useCallback(
     (d: string, rating: number) => {
       if (!isTodayOrYesterday(d, today) || !isValidSleepRating(rating))
         return false;
+      if (refuseUnread()) {
+        // Only here: a rating merges into the night, so trying again can't replace times unseen.
+        reload();
+        return false;
+      }
       save({ ...entryOn(d), rating });
       return true;
     },
-    [today, entryOn, save],
+    [today, entryOn, save, refuseUnread, reload],
   );
 
   const remove = useCallback(
