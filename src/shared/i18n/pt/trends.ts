@@ -103,12 +103,14 @@ export const trends: Messages<typeof en> = {
   energy: {
     title: 'Estimativa de energia',
     perDay: '{{calories}} por dia',
-    period: 'o que você parece gastar · últimas {{weeks}} semanas',
+    likely: 'o que você parece gastar · provavelmente entre {{low}} e {{high}}',
     learning:
       'ainda aprendendo: precisa de {{days}} dias registrados e {{weighIns}} pesagens',
-    chart: 'Gasto estimado de energia e consumo registrado por semana',
-    weekUse: 'gasto {{calories}}',
-    weekLogged: 'registrado {{calories}}',
+    chart:
+      'Gasto estimado de energia, sua faixa provável e consumo médio registrado',
+    band: 'A faixa sombreada é o intervalo provável. O que se move dentro dela pode não ser uma mudança real.',
+    pointUse: 'gasto {{calories}}',
+    pointLogged: 'registrado {{calories}}',
     legendUse: 'o que você parece gastar',
     legendLogged: 'consumo registrado',
   },

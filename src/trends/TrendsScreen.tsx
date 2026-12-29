@@ -67,7 +67,7 @@ export default function TrendsScreen() {
         settings.adaptTarget &&
         showCalories &&
         settings.trackWeight ? (
-          <EnergyTrendCard refreshKey={refreshKey} />
+          <EnergyTrendCard range={range} refreshKey={refreshKey} />
         ) : null}
         {settings.trackMovement ? (
           <MovementTrendCard range={range} refreshKey={refreshKey} />

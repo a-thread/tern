@@ -75,7 +75,11 @@ describe.each([
     <CaloriesTrendCard key='calories' range={TrendRange.Week} />,
     /no food logged/,
   ],
-  ['energy', <EnergyTrendCard key='energy' />, /weigh-ins/],
+  [
+    'energy',
+    <EnergyTrendCard key='energy' range={TrendRange.Week} />,
+    /weigh-ins/,
+  ],
 ])('the %s card', (_, card, empty) => {
   it('says nothing about the history while it is loading', async () => {
     mockRead.mockImplementation(() => new Promise(() => {}));
