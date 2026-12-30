@@ -100,7 +100,8 @@ shown only while the adaptive target is on, which requires Tern Plus.
 - **The figure is the estimate as it stands now**, the same one Settings shows, so it doesn't
   change with the range.
 - **The band is the likely range** from the estimate. The line moves by a few hundred calories
-  even when nothing has changed, so the band keeps that from reading as news.
+  even when nothing has changed, so the band keeps that from reading as news. Water weight and days
+  only partly logged can move it further than the band, and the note under the chart says so.
 - **Logged intake is the average over the same 21 days**, so the gap between the lines is what the
   weight trend adds. Single days aren't shown.
 
