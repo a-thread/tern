@@ -1,26 +1,27 @@
 import { mix } from '@shared/utils/color';
+import { Wingbeat } from '@shared/models/wingbeat';
 
 /**
- * assets/tern-landing.png, facing right: 0–8 flight, 9–12 braking, 13–17 landed. One fixed
+ * assets/tern-landing.png, facing right: 0–4 flight, 5–7 braking, 8–15 landed. One fixed
  * camera, so frames are placed by cell, not by bird.
  */
 export class Sprite {
-  static readonly FRAMES = 18;
-  static readonly CELL = { w: 2416 / 18, h: 130 };
+  static readonly FRAMES = 16;
+  static readonly CELL = { w: 124, h: 148 };
 
-  static readonly ACTIVE_FLAP_COUNT = 9;
-  static readonly BRAKE_START = 9;
-  static readonly BRAKE_COUNT = 4;
-  static readonly LANDED_START = 13;
-  static readonly REST_FRAME = 17;
-  static readonly RUFFLE_FRAME = 15;
+  static readonly ACTIVE_FLAP_COUNT = 5;
+  static readonly BRAKE_START = 5;
+  static readonly BRAKE_COUNT = 3;
+  static readonly LANDED_START = 8;
+  static readonly REST_FRAME = 15;
+  static readonly RUFFLE_FRAME = 12;
 
   /** The feet in the resting frame, in sprite pixels: the point the bird is placed by. */
-  static readonly ANCHOR = { x: 83, y: 87 };
+  static readonly ANCHOR = { x: 72, y: 130 };
   /** The lowest pixel of each frame. The standing frames are shifted so their feet share the ground. */
   static readonly LOWEST = [
-    116, 112, 100, 108, 105, 91, 87, 88, 86, 100, 96, 103, 92, 83, 85, 100, 91,
-    87,
+    120, 124, 131, 136, 146, 131, 131, 131, 131, 130, 130, 130, 131, 130, 131,
+    130,
   ];
 
   /** Scene units per sprite pixel: how big the bird is in the scene. */
@@ -34,10 +35,12 @@ export class RestScenes {
   static readonly SKY_MS = 2200;
   /** When, as a share of the flight, it stops flapping and flares to land, and when its feet touch. */
   static readonly BRAKE_THRESHOLD_K = 0.65;
-  static readonly TOUCHDOWN_K = 0.87;
+  static readonly TOUCHDOWN_K = 0.78;
   /** Going out: when its feet leave the driftwood, as a share of the flight. */
   static readonly LIFT_OFF_K = 0.14;
-  /** Wingbeats a second in the air (the nine flight frames are one beat). */
+  /** Going out: when the crouch and flare are over and it flies, as a share of the flight. */
+  static readonly LAUNCH_K = 0.28;
+  /** Wingbeats a second in the air. */
   static readonly FLAP_HZ = 2.2;
 
   /** The driftwood: where its centre is, and the height of its top, which the tern stands on. */
@@ -54,7 +57,7 @@ export class RestScenes {
     TILT: 0.9,
   };
   /** Off the edge of the scene, where it comes from and goes to. */
-  static readonly FAR = { x: 310, y: 14 };
+  static readonly FAR = { x: 310, y: 44 };
   /** Where sky meets water. */
   static readonly HORIZON = 82;
   /** At dusk it sinks half below the horizon (the water covers it). */
@@ -124,8 +127,12 @@ export type ScenePose = {
     pitch: number;
     /** -1 faces left, 1 faces right (it turns around to fly off). */
     facing: number;
-    /** Which of the 18 frames. */
+    /** Which of the 16 frames. */
     frame: number;
+    /** True from the moment it starts to take off. */
+    departing: boolean;
+    /** The flying tern's frame once airborne on the way out; null while the landing sheet shows. */
+    wingbeat: number | null;
     /** A slow rise and fall of the chest, as a vertical scale between 1 and 1.02, in every motion. */
     breath: number;
   };
@@ -151,9 +158,9 @@ const cubic = (a: number, b: number, c: number, d: number, t: number) => {
 const pathX = (t: number) =>
   cubic(RestScenes.FAR.x, 240, 190, RestScenes.REST.x, t);
 const pathY = (t: number) =>
-  cubic(RestScenes.FAR.y, -6, 24, RestScenes.REST.y, t);
+  cubic(RestScenes.FAR.y, 42, 50, RestScenes.REST.y, t);
 
-/** The frame in the air: the nine-frame wingbeat, looping. */
+/** The frame in the air: the five-frame wingbeat, looping. */
 const flapFrame = (sinceMs: number) =>
   Math.floor(
     (Math.max(sinceMs, 0) / 1000) *
@@ -209,6 +216,7 @@ export function poseAt(
     motion === SceneMotion.Leaving ? lerp(-1, 1, smooth(sinceMs / 300)) : -1;
 
   let frame: number;
+  let wingbeat: number | null = null;
   if (motion === SceneMotion.Arriving) {
     if (k < RestScenes.BRAKE_THRESHOLD_K) {
       frame = flapFrame(sinceMs);
@@ -226,15 +234,20 @@ export function poseAt(
         Sprite.LANDED_START + Math.min(Math.floor(p * landed), landed - 1);
     }
   } else if (motion === SceneMotion.Leaving) {
-    // The landing in reverse: stand, crouch, flare, then the wingbeat.
-    const launch = 0.28;
+    // The landing in reverse: stand, crouch, flare. Then the flying tern takes over.
+    const launch = RestScenes.LAUNCH_K;
     if (k < launch) {
       const steps = Sprite.REST_FRAME - Sprite.BRAKE_START;
       frame =
         Sprite.REST_FRAME -
         Math.min(Math.floor((k / launch) * (steps + 1)), steps);
     } else {
-      frame = flapFrame(sinceMs - launch * RestScenes.FLIGHT_MS);
+      frame = Sprite.BRAKE_START;
+      const beats =
+        ((sinceMs - launch * RestScenes.FLIGHT_MS) / 1000) * RestScenes.FLAP_HZ;
+      wingbeat =
+        Math.floor(Math.max(beats, 0) * Wingbeat.FRAME_COUNT) %
+        Wingbeat.FRAME_COUNT;
     }
   } else {
     // Every so often it ruffles, for a moment (never right after it has landed, when it should
@@ -319,6 +332,8 @@ export function poseAt(
       pitch,
       facing,
       frame,
+      departing: motion === SceneMotion.Leaving,
+      wingbeat,
       // Always, so it never jumps when the tern lands or takes off.
       breath: 1 + 0.02 * ((breath + 1) / 2),
     },

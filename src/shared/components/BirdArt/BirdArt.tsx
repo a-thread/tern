@@ -1,6 +1,7 @@
 import React from 'react';
 import { Animated, Image, StyleSheet, View } from 'react-native';
 
+import { BirdSheet } from '../../models/birdSheet';
 import { Wingbeat } from '../../models/wingbeat';
 
 class Sheet {
@@ -9,9 +10,6 @@ class Sheet {
   static readonly SOURCE = require('../../../../assets/bird-sprite.png');
   // The same frames filled in, cheek and feather lines too. A plain shape, so half the size.
   static readonly BACKING = require('../../../../assets/bird-sprite-backing.png');
-  static readonly FRAME_ASPECT = 551 / 256;
-  // The art leaves room in its cell, so it's drawn larger than the footprint, about its centre.
-  static readonly ART_SCALE = 1.25;
 }
 
 interface BirdArtProps {
@@ -28,8 +26,8 @@ interface BirdArtProps {
 /** The flying tern, one frame of its sprite sheet at a time. Says nothing to a screen reader. */
 export default function BirdArt({ size, color, backing, frame }: BirdArtProps) {
   // One uniform scale on both axes, so the bird is never squished.
-  const frameW = size * Sheet.ART_SCALE;
-  const frameH = frameW * Sheet.FRAME_ASPECT;
+  const frameW = size * BirdSheet.ART_SCALE;
+  const frameH = frameW * BirdSheet.FRAME_ASPECT;
   return (
     <View
       style={{ width: size, height: size }}
