@@ -5,7 +5,7 @@ sources (3 and 4) come with Tern Plus; barcode scanning doesn't need it. Without
 that finds nothing on the phone asks Open Food Facts, only to offer Plus if it has matches.
 
 1. **Your foods**: what you've logged in the last 90 days.
-2. **Common foods**: a list of about 3,000 everyday foods with clean names, kept on the
+2. **Common foods**: a list of about 3,250 everyday foods with clean names, kept on the
    phone and searched on every keystroke.
 3. **Packaged foods**: Open Food Facts, after a pause in typing.
 4. **USDA**: live FoodData Central search, only when the phone has fewer than three matches
@@ -36,7 +36,7 @@ npx tsx scripts/buildCommonFoods.ts --fndds <surveyDownload.json> --foundation <
 SUPABASE_URL=... SUPABASE_SECRET_KEY=... npx tsx scripts/publishCommonFoods.ts
 ```
 
-The build takes `--out` and `--limit` (3,000). The secret key (or the legacy
+The build takes `--out` and `--limit` (3,250). The secret key (or the legacy
 `SUPABASE_SERVICE_ROLE_KEY`) bypasses row-level security, so keep it in your own environment,
 never in the app or the repo.
 

@@ -1414,7 +1414,7 @@ Hot chocolate / cocoa ; Chocolate caliente | cocoa ; Chocolate quente
 Ice cream cone ; Cono de helado | barquillo ; Casquinha de sorvete {f}
 Ice cream sundae ; Sundae de helado ; Sundae
 Jam or jelly ; Mermelada o jalea {f} ; Geleia {f}
-Jew's ear ; Oreja de Judas {f} ; Orelha-de-judas {f}
+Wood ear mushroom ; Hongo oreja de madera ; Cogumelo orelha-de-pau
 Kidney beans ; Frijoles rojos {p} ; Feijão-vermelho
 Lactose free milk ; Leche deslactosada {f} | leche sin lactosa ; Leite sem lactose
 Lima beans ; Habas de Lima {fp} ; Feijão-de-lima
@@ -1453,6 +1453,56 @@ Venison ; Venado ; Carne de veado {f}
 White beans ; Frijoles blancos {p} ; Feijão-branco
 Whole milk ; Leche entera {f} | leche ; Leite integral | leite, leite inteiro
 Deviled egg ; Huevo relleno ; Ovo recheado
+Alfredo sauce with meat ; Salsa Alfredo con carne {f} ; Molho Alfredo com carne
+Alfredo sauce with poultry ; Salsa Alfredo con ave {f} ; Molho Alfredo com frango
+Alfredo sauce with seafood ; Salsa Alfredo con mariscos {f} ; Molho Alfredo com frutos do mar
+Beef curry with rice ; Curry de res con arroz ; Curry de carne com arroz
+Beef sausage with cheese ; Salchicha de res con queso {f} ; Linguiça de carne com queijo {f}
+Beef stroganoff with noodles ; Res stroganoff con fideos {f} ; Estrogonofe de carne com macarrão
+Beef with mushroom sauce ; Res en salsa de champiñones {f} ; Carne ao molho de cogumelos {f}
+Cabbage with ham hocks ; Repollo con codillo de cerdo ; Repolho com joelho de porco
+Chicken curry with rice ; Curry de pollo con arroz ; Curry de frango com arroz
+Chicken or turkey cacciatore ; Pollo o pavo a la cazadora ; Frango ou peru à caçadora
+Chicken or turkey divan ; Pollo o pavo diván ; Frango ou peru divan
+Chicken or turkey fricassee ; Fricasé de pollo o pavo ; Fricassê de frango ou peru
+Chicken or turkey hash ; Picadillo de pollo o pavo ; Picadinho de frango ou peru
+Chicken or turkey parmigiana ; Pollo o pavo a la parmesana ; Frango ou peru à parmegiana
+Chicken or turkey souffle ; Suflé de pollo o pavo ; Suflê de frango ou peru
+Chicken or turkey tetrazzini ; Pollo o pavo tetrazzini ; Frango ou peru tetrazzini
+Chicken tenders or strips ; Tiras de pollo {fp} | tenders de pollo ; Tiras de frango {fp} | iscas de frango
+Chicken with mole sauce ; Pollo con mole ; Frango com molho mole
+Clam cake or patty ; Torta o croqueta de almejas {f} ; Bolinho de amêijoas
+Fish curry with rice ; Curry de pescado con arroz ; Curry de peixe com arroz
+Fish timbale or mousse ; Timbal o mousse de pescado ; Timbale ou musse de peixe
+Flounder with crab stuffing ; Platija rellena de cangrejo {f} ; Linguado recheado com caranguejo
+Ham or pork salad ; Ensalada de jamón o cerdo {f} ; Salada de presunto ou porco {f}
+Ice cream candy bar ; Barra de helado cubierta {f} ; Barra de sorvete coberta {f}
+Ice cream cookie sandwich ; Sándwich de helado con galletas ; Sanduíche de sorvete com biscoitos
+Lamb or mutton loaf ; Pastel de cordero ; Bolo de carne de cordeiro
+Meatball sandwich or sub ; Sándwich o sub de albóndigas ; Sanduíche de almôndegas
+Milk shake with malt ; Malteada con malta {f} ; Milkshake maltado
+Moo goo gai pan ; Moo goo gai pan ; Moo goo gai pan
+Pork and beef sausage ; Salchicha de cerdo y res {f} ; Linguiça de porco e carne bovina {f}
+Puerto rican white cheese ; Queso blanco puertorriqueño ; Queijo branco porto-riquenho
+Quarter pounder with cheese ; Cuarto de libra con queso ; Quarterão com queijo
+Salisbury steak with gravy ; Bistec Salisbury con salsa ; Bife Salisbury com molho
+Shrimp with crab stuffing ; Camarones rellenos de cangrejo {p} ; Camarão recheado com caranguejo
+Shrimp with lobster sauce ; Camarones en salsa de langosta {p} ; Camarão ao molho de lagosta
+Spaghetti sauce with meat ; Salsa para espagueti con carne {f} ; Molho de espaguete com carne
+Spaghetti sauce with poultry ; Salsa para espagueti con ave {f} ; Molho de espaguete com frango
+Spaghetti sauce with seafood ; Salsa para espagueti con mariscos {f} ; Molho de espaguete com frutos do mar
+Spinach and artichoke dip ; Dip de espinaca y alcachofa ; Patê de espinafre e alcachofra
+Sweet and sour pork ; Cerdo agridulce ; Porco agridoce
+Sweet and sour shrimp ; Camarones agridulces {p} ; Camarão agridoce
+Topping from cheese pizza ; Cubierta de pizza de queso {f} ; Cobertura de pizza de queijo {f}
+Topping from meat pizza ; Cubierta de pizza de carne {f} ; Cobertura de pizza de carne {f}
+Topping from vegetable pizza ; Cubierta de pizza de verduras {f} ; Cobertura de pizza de legumes {f}
+Tuna cake or patty ; Torta o croqueta de atún {f} ; Bolinho de atum
+Tuna salad with cheese ; Ensalada de atún con queso {f} ; Salada de atum com queijo {f}
+Tuna salad with egg ; Ensalada de atún con huevo {f} ; Salada de atum com ovo {f}
+Turkey or chicken sausage ; Salchicha de pavo o pollo {f} ; Linguiça de peru ou frango {f}
+White sauce or gravy ; Salsa blanca {f} ; Molho branco
+Whopper jr with cheese ; Whopper Jr. con queso ; Whopper Jr. com queijo
 
 [details]
 raw ; crudo~ ; cru/crua/crus/cruas
@@ -2348,3 +2398,7 @@ mozzarella ; mozzarella ; muçarela
 ready-to-drink ; listo para beber ; pronto para beber
 with romaine ; con lechuga romana ; com alface romana
 pepperoni ; de pepperoni ; de pepperoni
+cauliflower and carrots ; coliflor y zanahorias ; couve-flor e cenoura
+cheese and vegetables ; queso y verduras ; queijo e legumes
+pasta ; para pasta ; para massa
+spaghetti/marinara ; para espagueti o marinara ; para espaguete ou marinara

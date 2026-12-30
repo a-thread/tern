@@ -433,4 +433,17 @@ export const englishCases: SearchCase[] = [
     expect: ['Port salut cheese'],
     within: 3,
   },
+  {
+    q: 'rolled oats',
+    category: MultiWord,
+    expect: ['Oats · whole grain, rolled, old fashioned'],
+    within: 3,
+  },
+  { q: 'kielbasa', category: MultiWord, expect: ['Kielbasa'], within: 3 },
+  {
+    q: 'wood ear',
+    category: MultiWord,
+    expect: ['Wood ear mushroom'],
+    within: 3,
+  },
 ];

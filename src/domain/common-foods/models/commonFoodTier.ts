@@ -4,7 +4,7 @@ class TierPatterns {
   // Build-time NOVA suggestion: clear cases (1–3) only, doubtful ones unset, never 4.
   // Signs that a food is more than its plain form, or a mixed dish: no suggestion.
   static readonly NOT_PLAIN =
-    /\b(fried|breaded|battered|candied|sweetened|frosted|glazed|with added|chips?|cookies?|cakes?|cereal|sausages?|bacon|ham|hot dogs?|frankfurters?|fries|hash|tots|creamer|bologna|salami|pepperoni|nuggets?|sodas?|soft drinks?|candy|candies|syrup|sauce|dressing|gravy|soup|pie|pastry|pastries|snack|bars?|instant|mix|prepared from|cocktail|drink|beverage|flavored|imitation|substitute|nfs|pizza|sandwich(es)?|burgers?|burritos?|tacos?|casserole|lasagna|stew|salad)\b/i;
+    /\b(fried|breaded|battered|candied|sweetened|frosted|glazed|with added|chips?|cookies?|cakes?|cereal|sausages?|bacon|ham|hot dogs?|frankfurters?|fries|hash|tots|creamer|bologna|salami|pepperoni|nuggets?|sodas?|soft drinks?|candy|candies|syrup|sauce|dressing|gravy|soup|pie|pastry|pastries|snack|bars?|instant|mix|prepared from|cocktail|drink|beverage|flavored|imitation|substitute|nfs|pizza|sandwich(es)?|burgers?|burritos?|tacos?|casserole|lasagna|stew|salad|tenders|curry|parmigiana|cacciatore|fricassee|tetrazzini|souffle|divan|stroganoff|sweet and sour|mutton loaf|mousse|stuffing|stuffed|shake)\b/i;
   static readonly CULINARY =
     /^(olive oil|vegetable oil|canola oil|coconut oil|oil|butter|ghee|lard|sugar|brown sugar|honey|maple syrup|salt|flour|cornstarch|vinegar)\b/i;
   // Processed by name (bread, cheese), or by preparation (canned, smoked).

@@ -116,7 +116,7 @@ const sameText = (s: string) => wordsOf(s).join(' ');
 export function selectCommonFoods(
   candidates: Candidate[],
   overrides: Override[],
-  limit = 3000,
+  limit = 3250,
 ): { foods: CommonFood[]; unmatched: string[] } {
   // How likely this is the food someone means. A single score rather than tie-breaks,
   // so the cap doesn't keep only one-word names.

@@ -136,6 +136,7 @@
   {"name": "Cheese", "matchDetail": "fresh, queso fresco", "exclude": true},
   {"name": "Cheese", "matchDetail": "port de salut", "exclude": true},
   {"name": "Cheese", "matchDetail": "pasteurized process cheese food or product, american, singles", "exclude": true},
+  {"name": "Jew's ear", "rename": "Wood ear mushroom"},
   {"name": "Chicken", "matchDetail": "meatless", "rename": "Meatless chicken", "detail": ""},
   {"name": "Chicken", "matchDetail": "back", "rename": "Chicken back", "detail": ""},
   {"name": "Chicken", "matchDetail": "tail", "rename": "Chicken tail", "detail": ""},

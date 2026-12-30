@@ -42,7 +42,7 @@ const overrides = JSON.parse(
   readFileSync(join(__dirname, 'commonFoods', 'overrides.json'), 'utf8'),
 ) as Override[];
 const candidates = [...load('fndds'), ...load('foundation'), ...load('sr')];
-const { foods, unmatched } = selectCommonFoods(candidates, overrides, Number(arg('limit') ?? 3000));
+const { foods, unmatched } = selectCommonFoods(candidates, overrides, Number(arg('limit') ?? 3250));
 
 const out = arg('out') ?? 'src/domain/common-foods/commonFoods.json';
 mkdirSync(dirname(out), { recursive: true });

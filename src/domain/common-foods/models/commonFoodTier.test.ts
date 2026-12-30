@@ -40,6 +40,14 @@ describe('suggestTier', () => {
     expect(suggestTier('Coffee creamer')).toBeNull();
   });
 
+  it('does not call a prepared dish whole because it names a meat', () => {
+    expect(suggestTier('Chicken tenders or strips')).toBeNull();
+    expect(suggestTier('Chicken curry with rice')).toBeNull();
+    expect(suggestTier('Sweet and sour pork')).toBeNull();
+    expect(suggestTier('Chicken or turkey parmigiana')).toBeNull();
+    expect(suggestTier('Milk shake with malt')).toBeNull();
+  });
+
   it('leaves anything doubtful unset, and never suggests ultra-processed', () => {
     expect(
       suggestTier('Chicken breast', 'breaded, fried', 'Poultry Products'),
