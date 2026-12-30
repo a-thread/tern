@@ -41,13 +41,11 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 | plurals    | 8/8     | 4/4   | 4/4   | 16/16   |
 | accents    | -       | 6/6   | 6/6   | 12/12   |
 | brand      | 7/7     | 3/3   | 3/3   | 13/13   |
-| repeats    | 0/5     | -     | -     | 5/5     |
+| repeats    | 5/5     | -     | -     | 5/5     |
 | half-typed | 11/11   | 4/4   | 4/4   | 19/19   |
-| typos      | 0/16    | 0/7   | 1/6   | 28/29   |
+| typos      | 15/16   | 7/7   | 6/6   | 28/29   |
 | history    | 3/4     | -     | -     | 3/4     |
 | total      | 114/116 | 52/52 | 50/50 | 216/218 |
-
-Late database rows changed the top five in 4 of 26 searches.
 
 ## Recorded answers
 
