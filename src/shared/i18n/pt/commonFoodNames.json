@@ -215,7 +215,7 @@
   "fdc-2709985": {"name":"Ervilhas-tortas","detail":"cozidas"},
   "fdc-2710002": {"name":"Nabo","detail":"cozido"},
   "fdc-2709216": {"name":"Purê de maçã","detail":"comum"},
-  "fdc-2709402": {"name":"Batata corada"},
+  "fdc-2709402": {"name":"Batata corada","aliases":["batata assada"]},
   "fdc-2710204": {"name":"Maionese","detail":"comum"},
   "fdc-2705384": {"name":"Leite"},
   "fdc-2705393": {"name":"Leitelho"},

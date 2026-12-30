@@ -1395,7 +1395,7 @@ Dried fruit ; Fruta seca {f} ; Fruta seca {f}
 Egg foo yung ; Egg foo yung ; Egg foo yung
 French fries ; Papas fritas {fp} | papas a la francesa, patatas fritas ; Batata frita {f} | fritas
 Meatless chicken ; Pollo vegetal ; Frango vegetal
-Roast potatoes ; Papas rostizadas {fp} ; Batata corada {f}
+Roast potatoes ; Papas rostizadas {fp} | papas asadas, patatas asadas ; Batata corada {f} | batata assada
 White fish ; Pescado blanco ; Peixe branco
 Fried rice ; Arroz frito | arroz chino ; Arroz frito | arroz chop suey
 Frozen dinner ; Comida congelada {f} ; Refeição congelada {f}

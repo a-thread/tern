@@ -215,7 +215,7 @@
   "fdc-2709985": {"name":"Chícharos chinos","detail":"cocidos","aliases":["arvejas chinas","tirabeques"]},
   "fdc-2710002": {"name":"Nabo","detail":"cocido"},
   "fdc-2709216": {"name":"Puré de manzana","detail":"normal"},
-  "fdc-2709402": {"name":"Papas rostizadas"},
+  "fdc-2709402": {"name":"Papas rostizadas","aliases":["papas asadas","patatas asadas"]},
   "fdc-2710204": {"name":"Mayonesa","detail":"normal"},
   "fdc-2705384": {"name":"Leche"},
   "fdc-2705393": {"name":"Suero de leche","aliases":["buttermilk"]},

@@ -403,4 +403,34 @@ export const englishCases: SearchCase[] = [
     expect: ['Whole milk'],
     within: 3,
   },
+  {
+    q: 'roquefort',
+    category: MultiWord,
+    expect: ['Blue cheese'],
+    within: 3,
+  },
+  {
+    q: 'roasted potatoes',
+    category: MultiWord,
+    expect: ['Roast potatoes'],
+    within: 3,
+  },
+  {
+    q: 'hash brown potatoes',
+    category: MultiWord,
+    expect: ['Hash browns'],
+    within: 3,
+  },
+  {
+    q: 'zucchini squash',
+    category: MultiWord,
+    expect: ['Zucchini'],
+    within: 3,
+  },
+  {
+    q: 'port du salut',
+    category: MultiWord,
+    expect: ['Port salut cheese'],
+    within: 3,
+  },
 ];
