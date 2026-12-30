@@ -23,7 +23,7 @@ function fish(i: number): RewardPiece {
   return {
     path: Feast.FISH_PATH,
     viewBox: [24, 14],
-    width: between(24, 34),
+    width: between(30, 42),
     color: Feast.FISH_COLORS[i % Feast.FISH_COLORS.length],
     mirrored: side < 0,
     pose: (t) => {
@@ -47,7 +47,7 @@ function drop(i: number): RewardPiece {
   return {
     path: Feast.DROP_PATH,
     viewBox: [10, 11],
-    width: between(5, 9),
+    width: between(6, 10),
     color: i % 2 === 0 ? 'water' : 'waterMid',
     pose: (t) => {
       const u = local(t, start, 0.6);
