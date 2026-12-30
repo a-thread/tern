@@ -1,8 +1,10 @@
 import type { Keys } from '../../BirdArt/models/steps';
-import { loopTheLoop, tallEight, type FlightPath } from './flightPaths';
+import { ribbon, type FlightPath } from './flightPaths';
 import { sampleTrack, type Wingmate } from './flightTrack';
 
 const sky = { width: 400, height: 800 };
+const looping = ribbon({ height: 0.34, swell: 0.065, loop: 0.075 }, sky);
+const straight = ribbon({ height: 0.18, swell: 0.03, loop: 0 }, sky);
 const leader: Wingmate = {
   lead: 0,
   dx: 0,
@@ -28,10 +30,10 @@ function valueAt({ at, values }: Keys, u: number) {
 }
 
 describe('sampleTrack', () => {
-  it.each([tallEight, loopTheLoop])(
+  it.each([looping, straight])(
     '%p gives keys that always move forward and never spin the long way round',
-    (make) => {
-      const track = fly(make(sky), 0.3);
+    (path) => {
+      const track = fly(path, 0.3);
       [track.at, track.frame.at, track.side.at].forEach((at) => {
         expect(at[0]).toBe(0);
         expect(at[at.length - 1]).toBe(1);
@@ -42,11 +44,12 @@ describe('sampleTrack', () => {
   );
 
   it('stays belly down whichever way it flies', () => {
-    const { at, x, side } = fly(tallEight(sky));
+    const { at, x, side } = fly(looping);
     x.slice(1).forEach((next, i) => {
       const facing = valueAt(side, (at[i] + at[i + 1]) / 2);
-      // Right at a turn the bird is barely moving sideways, so either side will do.
-      if (Math.abs(next - x[i]) > 1)
+      // Barely sideways right at a turn, and a whole sky at once when it jumps back.
+      const moved = Math.abs(next - x[i]);
+      if (moved > 1 && moved < sky.width)
         expect(Math.sign(next - x[i])).toBe(facing);
     });
     expect(side.values).toContain(-1);
@@ -54,7 +57,7 @@ describe('sampleTrack', () => {
   });
 
   it('shows only whole frames and never a bird half rolled over', () => {
-    const { frame, side } = fly(tallEight(sky), 0.3);
+    const { frame, side } = fly(looping, 0.3);
     for (let ms = 0; ms < 10000; ms += 1000 / 60) {
       expect(valueAt(frame, ms / 10000) % 1).toBeCloseTo(0);
       expect(Math.abs(valueAt(side, ms / 10000))).toBeCloseTo(1);
@@ -62,20 +65,20 @@ describe('sampleTrack', () => {
   });
 
   it('jumps back off screen at the end of a lap, without sweeping across', () => {
-    const { at, x } = fly(loopTheLoop(sky), 0.25);
+    const { at, x } = fly(looping, 0.25);
     const jump = steps(x).findIndex((d) => d > sky.width);
     expect(at[jump + 1] - at[jump]).toBeLessThan(0.001);
     expect(at[jump + 1]).toBeCloseTo(0.75);
   });
 
   it('ends a lap where it began', () => {
-    const track = fly(tallEight(sky), 0.4, { ...leader, bob: 6 });
+    const track = fly(looping, 0.4, { ...leader, bob: 6 });
     expect(track.x[track.x.length - 1]).toBeCloseTo(track.x[0]);
     expect(track.y[track.y.length - 1]).toBeCloseTo(track.y[0]);
   });
 
   it('puts a wingmate ahead of its leader and off to the side', () => {
-    const path = tallEight(sky);
+    const path = looping;
     const ahead = fly(path, 0.15);
     const mate = fly(path, 0.1, { ...leader, lead: 0.05, dx: 10, dy: -4 });
     expect(mate.x[0]).toBeCloseTo(ahead.x[0] + 10);

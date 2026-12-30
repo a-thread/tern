@@ -1,10 +1,10 @@
-import { loopTheLoop, paced, tallEight } from './flightPaths';
+import { paced, ribbon } from './flightPaths';
 
 const sky = { width: 400, height: 800 };
 const wide = { width: 914, height: 411 };
 
 /** Headings in radians along a path, each carrying on from the last. */
-function headings(path: ReturnType<typeof tallEight>, steps = 400) {
+function headings(path: ReturnType<typeof ribbon>, steps = 400) {
   const out: number[] = [];
   for (let i = 0; i < steps; i++) {
     const a = path(i / steps);
@@ -17,32 +17,21 @@ function headings(path: ReturnType<typeof tallEight>, steps = 400) {
 }
 
 describe('flight paths', () => {
-  it('closes the figure eight on itself', () => {
-    const path = tallEight(sky);
-    expect(path(1).x).toBeCloseTo(path(0).x);
-    expect(path(1).y).toBeCloseTo(path(0).y);
-  });
+  const loop = { height: 0.34, swell: 0.065, loop: 0.075 };
 
-  it('crosses the middle of the figure eight', () => {
-    const path = tallEight(sky);
-    expect(path(0.5).x).toBeCloseTo(path(0).x);
-    expect(path(0.5).y).toBeCloseTo(path(0).y);
-  });
-
-  it('starts and ends the loop-the-loop out of sight', () => {
-    const path = loopTheLoop(sky);
+  it('starts and ends a ribbon out of sight', () => {
+    const path = ribbon(loop, sky);
     expect(path(0).x).toBeLessThan(0);
     expect(path(1).x).toBeGreaterThan(sky.width);
   });
 
   it.each([sky, wide])(
-    'turns all the way over twice in the loop-the-loop, without leaving a %p sky',
+    'turns all the way over once in the loop, without leaving a %p sky',
     (size) => {
-      const path = loopTheLoop(size);
+      const path = ribbon(loop, size);
       const angles = headings(path);
-      expect(Math.abs(angles[angles.length - 1] - angles[0])).toBeCloseTo(
-        4 * Math.PI,
-        1,
+      expect(Math.abs(angles[angles.length - 1] - angles[0])).toBeGreaterThan(
+        1.5 * Math.PI,
       );
       for (let p = 0; p <= 1; p += 0.01) expect(path(p).y).toBeGreaterThan(20);
     },
@@ -50,14 +39,14 @@ describe('flight paths', () => {
 });
 
 describe('paced', () => {
-  const speed = (path: ReturnType<typeof tallEight>, u: number) => {
+  const speed = (path: ReturnType<typeof ribbon>, u: number) => {
     const a = path(u - 1e-3);
     const b = path(u + 1e-3);
     return Math.hypot(b.x - a.x, b.y - a.y);
   };
 
   it('starts, ends and carries on where the path does', () => {
-    const path = loopTheLoop(sky);
+    const path = ribbon({ height: 0.34, swell: 0, loop: 0.075 }, sky);
     const flown = paced(path);
     [0, 1, 1.01].forEach((u) =>
       expect(flown(u).y).toBeCloseTo(path(Math.floor(u)).y, 0),

@@ -12,23 +12,23 @@ export interface Sky {
   height: number;
 }
 
-/** A tall figure eight, like the terns' own route over the Atlantic. */
-export function tallEight({ width, height }: Sky): FlightPath {
-  // Kept in from the ends of a wide sky, where the turns would be hairpins.
-  const reach = Math.min(width * 0.36, height * 0.6);
-  return (p) => ({
-    x: width * 0.5 + reach * Math.sin(4 * Math.PI * p),
-    y: height * (0.5 + 0.36 * Math.sin(2 * Math.PI * p)),
-  });
+/** Where a ribbon of birds runs, its heights and reaches as shares of the sky. */
+export interface Ribbon {
+  height: number;
+  swell: number;
+  /** The radius of the loop-the-loop halfway across. 0 flies straight by. */
+  loop: number;
 }
 
-class Loops {
-  /** Where across the sky each loop-the-loop sits. */
-  static readonly CENTRES = [0.25, 0.75];
-  /** How far a loop swings out either side, as a share of the sky's width. */
-  static readonly REACH = 0.19;
-  /** The share of the way across spent in each loop, for one that size. */
-  static readonly SPAN = 0.35;
+class Ribbons {
+  /** How far out of sight each end is, as a share of the sky's width. */
+  static readonly MARGIN = 0.2;
+  static readonly WAVES = 1.1;
+  static readonly PHASE = 0.6;
+  /** The stretch of the way across spent in a full-sized loop. */
+  static readonly LOOP_SPAN = 0.28;
+  /** The widest a loop gets as a share of the width, so a wide sky doesn't stretch it. */
+  static readonly LOOP_WIDTH = 0.16;
 }
 
 /** Eases from 0 to 1. */
@@ -37,24 +37,23 @@ const ease = (t: number) => {
   return part * part * (3 - 2 * part);
 };
 
-/** Left to right with two loop-the-loops, starting and ending out of sight. */
-export function loopTheLoop({ width, height }: Sky): FlightPath {
-  const margin = width * 0.2;
-  const across = width + 2 * margin;
-  // Kept low on a wide sky, where a round loop would leave the top.
-  const rise = Math.min(width * Loops.REACH, height * 0.125);
-  const reach = Math.min(width * Loops.REACH, rise * 1.5);
-  const span = (Loops.SPAN * reach) / (width * Loops.REACH);
+/** A long wave from left to right, starting and ending out of sight. */
+export function ribbon(
+  { height: level, swell, loop }: Ribbon,
+  { width, height }: Sky,
+): FlightPath {
+  const margin = width * Ribbons.MARGIN;
+  const radius = Math.min(width * Ribbons.LOOP_WIDTH, height * loop);
+  // A smaller loop takes less of the way across, or it flattens into a wiggle.
+  const span =
+    (Ribbons.LOOP_SPAN * radius) / (width * Ribbons.LOOP_WIDTH) ||
+    Ribbons.LOOP_SPAN;
   return (p) => {
-    const x = -margin + across * p;
-    const turned = Loops.CENTRES.reduce((sum, centre) => {
-      const from = (margin + centre * width) / across - span / 2;
-      return sum + ease((p - from) / span);
-    }, 0);
-    const turn = 2 * Math.PI * turned;
+    const turn = 2 * Math.PI * ease((p - 0.5) / span + 0.5);
+    const wave = Math.sin(2 * Math.PI * Ribbons.WAVES * p + Ribbons.PHASE);
     return {
-      x: x + reach * Math.sin(turn),
-      y: height * 0.33 - rise * (1 - Math.cos(turn)),
+      x: -margin + (width + 2 * margin) * p + radius * Math.sin(turn),
+      y: height * (level + swell * wave) - radius * (1 - Math.cos(turn)),
     };
   };
 }
