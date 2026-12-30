@@ -11,7 +11,7 @@ import {
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { t } from '../../i18n/i18n';
 import BirdArt from '../BirdArt/BirdArt';
-import { BEAT_KEYS, Wingbeat } from '../../models/wingbeat';
+import { Wingbeat } from '../../models/wingbeat';
 
 // One rise and fall per beat: low with the wings up, high once the downstroke has lifted it.
 const BOB_KEYS = { at: [0, 0.25, 0.5, 0.75, 1], lift: [1, 0, -1, 0, 1] };
@@ -60,8 +60,8 @@ export default function LoadingBird({
   }, [beat, still, beatMs]);
 
   const frame = beat.interpolate({
-    inputRange: BEAT_KEYS.at,
-    outputRange: BEAT_KEYS.values,
+    inputRange: Wingbeat.KEYS.at,
+    outputRange: Wingbeat.KEYS.values,
   });
   const translateY = beat.interpolate({
     inputRange: BOB_KEYS.at,

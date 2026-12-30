@@ -13,14 +13,13 @@ export class Wingbeat {
   static readonly BOTTOM = 8;
   /** Wings coming level on the way down, where a glide holds. */
   static readonly LEVEL = [4, 5];
+  /** When each frame starts, as fractions of one beat, and which it is. */
+  static readonly KEYS = stepKeys(
+    Wingbeat.FRAME_MS.map(
+      (_, i) =>
+        Wingbeat.FRAME_MS.slice(0, i).reduce((sum, ms) => sum + ms, 0) /
+        Wingbeat.BEAT_MS,
+    ),
+    Wingbeat.FRAME_MS.map((_, i) => i),
+  );
 }
-
-/** When each frame starts, as fractions of one beat, and which it is. */
-export const BEAT_KEYS = stepKeys(
-  Wingbeat.FRAME_MS.map(
-    (_, i) =>
-      Wingbeat.FRAME_MS.slice(0, i).reduce((sum, ms) => sum + ms, 0) /
-      Wingbeat.BEAT_MS,
-  ),
-  Wingbeat.FRAME_MS.map((_, i) => i),
-);
