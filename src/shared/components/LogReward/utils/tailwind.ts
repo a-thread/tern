@@ -10,9 +10,9 @@ class Wind {
   static readonly GUST = 'M2 4C10 1 18 7 30 3';
   /** Each bird: [width, height above the row, start]. */
   static readonly BIRDS = [
-    [40, -26, 0.04],
-    [28, -58, 0.14],
-    [22, 2, 0.22],
+    [64, -26, 0.04],
+    [48, -62, 0.14],
+    [38, 6, 0.22],
   ] as const;
 }
 
@@ -47,9 +47,9 @@ function gust(i: number): RewardPiece {
   return {
     path: Wind.GUST,
     viewBox: [32, 8],
-    width: between(30, 56),
+    width: between(44, 76),
     color: 'waterMid',
-    line: 1.6,
+    line: 1.8,
     pose: (t) => {
       const u = local(t, start, 0.42);
       return { x: from + run * easeOut(u), y, opacity: 0.8 * appear(u, 0.4) };
