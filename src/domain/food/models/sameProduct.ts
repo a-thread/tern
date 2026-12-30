@@ -3,6 +3,10 @@ import { keyWords, normalizeText } from './foodQuery';
 import { FoodSource } from './foodSource';
 
 export class SameProduct {
+  /** Different names shown before one is repeated. */
+  static readonly NAMES_FIRST = 3;
+  /** Fewer listings than this have no usual figure. */
+  static readonly USUAL_NEEDS = 3;
   /** Energy per 100 g this close is label rounding or a recipe by region. */
   static readonly ENERGY_SHARE = 0.1;
   static readonly ENERGY_KCAL = 5;
@@ -118,17 +122,22 @@ export function productsIn<T extends SearchResult>(list: T[]): T[][] {
   return out.map((p) => p.map((l) => l.food));
 }
 
-/** Which packaged foods carry the name and maker of one already above them. */
-export function repeatedLabels(list: SearchResult[]): boolean[] {
+/**
+ * For each food, the index of the first with its name and maker: its own, unless it's a packaged
+ * food listed again.
+ */
+export function labelsOf(list: SearchResult[]): number[] {
   const { listings, brandNamed } = prepare(list);
-  const above = new Map<string, Listing<SearchResult>[]>();
-  return listings.map((l) => {
-    const named = above.get(l.name) ?? [];
-    above.set(l.name, [...named, l]);
-    return (
-      l.food.source === FoodSource.Off &&
-      named.some((other) => sameLabel(other, l, brandNamed.has(l.name)))
-    );
+  const firsts = new Map<string, number[]>();
+  return listings.map((l, i) => {
+    const named = firsts.get(l.name) ?? [];
+    const first =
+      l.food.source === FoodSource.Off
+        ? named.find((at) => sameLabel(listings[at], l, brandNamed.has(l.name)))
+        : undefined;
+    if (first !== undefined) return first;
+    firsts.set(l.name, [...named, i]);
+    return i;
   });
 }
 
@@ -139,6 +148,7 @@ const hasMacros = (f: SearchResult) => !!makeup(f);
  * usual one, so a mistyped entry doesn't stand for the rest.
  */
 export function typicalListing<T extends SearchResult>(listings: T[]): T {
+  if (listings.length < SameProduct.USUAL_NEEDS) return listings[0];
   const complete = listings.filter(hasMacros);
   const from = complete.length ? complete : listings;
   const energies = from.map((f) => f.calories).sort((a, b) => a - b);

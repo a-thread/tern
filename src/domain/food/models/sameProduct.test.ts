@@ -1,4 +1,4 @@
-import { dedupeFoods, rankFoods } from './foodRanking';
+import { appendFoods, dedupeFoods, rankFoods } from './foodRanking';
 import { FoodSource } from './foodSource';
 import type { SearchResult } from '../sources/searchResult';
 
@@ -76,13 +76,41 @@ describe('one packaged product under several labels', () => {
     expect(ids(rows)).toEqual(['a']);
   });
 
-  it('puts a listing with other figures below the other names', () => {
+  it('keeps a listing with other figures, below three other names', () => {
     const rows = ranked('coke zero', [
       off('a', 'Coke Zero', 'Coke', 0),
       off('odd', 'Coke Zero', 'Coke', 160, [1, 1, 16]),
       off('b', 'Coke Zero Cherry', 'Coke', 0),
+      off('c', 'Coke Zero Lime', 'Coke', 0),
+      off('d', 'Coke Zero Vanilla Bean', 'Coke', 0),
     ]);
-    expect(ids(rows)).toEqual(['a', 'b', 'odd']);
+    expect(ids(rows)).toEqual(['a', 'b', 'c', 'odd', 'd']);
+  });
+
+  it('leads with the figures most listings agree on', () => {
+    const rows = ranked('coke zero', [
+      off('odd', 'Coke Zero', 'Coke', 160, [1, 1, 16]),
+      off('a', 'Coke Zero', 'Coke', 0),
+      off('b', 'Coke Zero', 'Coke', 0),
+    ]);
+    expect(ids(rows)).toEqual(['a', 'odd']);
+  });
+
+  it('does not guess the usual figures from two listings', () => {
+    const rows = ranked('quaker oats', [
+      off('first', 'Quaker Oats', 'Quaker', 150, [5, 27, 3]),
+      off('second', 'Quaker Oats', 'Quaker', 375, [12.5, 67.5, 7.5]),
+    ]);
+    expect(ids(rows)).toEqual(['first']);
+  });
+
+  it('keeps every row on screen when a later page shows a name is a brand', () => {
+    const shown = ranked('crunchers', [
+      off('a', 'Crunchers', 'Acme', 400),
+      off('b', 'Crunchers', 'Bolt', 400),
+    ]);
+    const next = ranked('crunchers', [off('c', 'Crunchers', 'Crunchers', 400)]);
+    expect(ids(appendFoods(shown, next, 30))).toEqual(['a', 'b']);
   });
 
   it('keeps your own copy over the packaged ones', () => {

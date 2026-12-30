@@ -8,7 +8,12 @@ import {
 } from './foodQuery';
 import { FoodSource } from './foodSource';
 import { isTypedUnit } from './measure';
-import { productsIn, repeatedLabels, typicalListing } from './sameProduct';
+import {
+  labelsOf,
+  productsIn,
+  SameProduct,
+  typicalListing,
+} from './sameProduct';
 import { SearchLanguage } from './searchLanguage';
 import { Language, type Lang } from '@shared/i18n/i18n';
 
@@ -164,22 +169,48 @@ export function dedupeFoods<T extends SearchResult>(list: T[]): T[] {
   return productsIn(list).map(([first, ...copies]) => withSizes(first, copies));
 }
 
-/**
- * As `dedupeFoods`, but a packaged product shows its usual figures, and one listed again with
- * other figures goes to the bottom.
- */
+/** As `dedupeFoods`, but a packaged product shows its usual figures. */
 function rankedProducts(list: RankedFood[]): RankedFood[] {
-  const rows = productsIn(list).map(([first, ...copies]) => {
-    if (first.from !== FoodSource.Off) return withSizes(first, copies);
+  const products = productsIn(list).map(([first, ...copies]) => {
+    const listings = copies.length + 1;
+    if (first.from !== FoodSource.Off)
+      return { row: withSizes(first, copies), listings };
     const typical = typicalListing([first, ...copies]);
-    return { ...typical, score: first.score };
+    return { row: { ...typical, score: first.score }, listings };
   });
-  const repeated = repeatedLabels(rows);
-  const floor = Math.min(...rows.map((r) => r.score)) - 1;
-  return [
-    ...rows.filter((_, i) => !repeated[i]),
-    ...rows.filter((_, i) => repeated[i]).map((r) => ({ ...r, score: floor })),
-  ];
+  return repeatsLower(products);
+}
+
+/**
+ * A name and maker listed again with other figures may be another product, so it stays, below
+ * the first few other names. The figures most listings agree on lead.
+ */
+function repeatsLower(
+  products: { row: RankedFood; listings: number }[],
+): RankedFood[] {
+  const labels = labelsOf(products.map((p) => p.row));
+  const leaders = new Map<number, number>();
+  products.forEach((p, i) => {
+    const at = leaders.get(labels[i]);
+    if (at === undefined || p.listings > products[at].listings)
+      leaders.set(labels[i], i);
+  });
+  const rows = products.map((p, i) =>
+    leaders.get(labels[i]) === i
+      ? { ...p.row, score: products[labels[i]].row.score }
+      : p.row,
+  );
+  const leading = new Set(leaders.values());
+  const others = rows
+    .filter((_, i) => leading.has(i))
+    .map((r) => r.score)
+    .sort((a, b) => b - a);
+  const below = (others[SameProduct.NAMES_FIRST - 1] ?? others.at(-1) ?? 0) - 1;
+  return rows
+    .map((r, i) =>
+      leading.has(i) ? r : { ...r, score: Math.min(r.score, below) },
+    )
+    .sort((a, b) => b.score - a.score);
 }
 
 /** Whether a food has a size of its own (a packet, a cup), not just weights and volumes. */
@@ -212,10 +243,16 @@ export function appendFoods(
   limit: number,
 ): RankedFood[] {
   const ids = new Set(shown.map((r) => r.id));
-  return dedupeFoods([...shown, ...ranked.filter((r) => !ids.has(r.id))]).slice(
-    0,
-    limit,
-  );
+  const merged = dedupeFoods([
+    ...shown,
+    ...ranked.filter((r) => !ids.has(r.id)),
+  ]);
+  // Only new rows are dropped: a later page mustn't take one off the screen.
+  const byId = new Map(merged.map((r) => [r.id, r]));
+  return [
+    ...shown.map((r) => byId.get(r.id) ?? r),
+    ...merged.filter((r) => !ids.has(r.id)),
+  ].slice(0, limit);
 }
 
 /** Shown rows keep their order; a new row passes a top row only by `PIN_MARGIN`. */
