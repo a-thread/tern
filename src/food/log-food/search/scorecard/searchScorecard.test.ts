@@ -22,6 +22,7 @@ import { FoodSource } from '@/domain/food/models/foodSource';
 import { searchProducts } from '@/domain/food/sources/openFoodFacts';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { searchUsdaWith } from '@/domain/food/sources/usda';
+import { ownBrandWords, respell } from '@/domain/food/models/spelling';
 import { commonFoodNamesFor } from '@shared/i18n/content';
 import { Lang, Language } from '@shared/i18n/i18n';
 import { LookupRules } from '../hooks/useFoodLookup';
@@ -65,7 +66,6 @@ type Outcome = {
   lang: Lang;
   passed: boolean;
   shown: string[];
-  moved: boolean;
   /** Where the first expected row sits on the first screen, from 1. */
   at?: number;
 };
@@ -117,36 +117,33 @@ async function usdaRows(c: SearchCase, key: string) {
 }
 
 async function run(c: SearchCase, index: CommonFoodIndex) {
-  const mine = history.filter((r) => matchesQuery(r, c.q));
-  const common = searchCommonFoods(index, c.q);
+  const respelt = respell(c.q, index.vocabulary, ownBrandWords(history));
+  const mine = history.filter((r) => matchesQuery(r, c.q, respelt));
+  const common = searchCommonFoods(index, respelt ?? c.q);
   const phoneGroups = [
     { from: FoodSource.Mine, foods: mine },
     { from: FoodSource.Common, foods: common, aliases: aliasesOf(index) },
   ];
   // The first screen only: "Show more" never moves it.
   const firstScreen = (groups: Parameters<typeof rankFoods>[1]) =>
-    rankFoods(c.q, groups).slice(0, FoodRanking.LIMIT);
+    rankFoods(c.q, groups, respelt).slice(0, FoodRanking.LIMIT);
   const phone = firstScreen(phoneGroups);
   const usda =
-    c.usda && mine.length + common.length < LookupRules.USDA_BELOW
+    c.usda &&
+    LookupRules.certain(respelt, c.q, mine, common) < LookupRules.USDA_BELOW
       ? await usdaRows(c, c.usda)
       : [];
   const off = c.off ? await offRows(c, c.off) : [];
-  const all = firstScreen([
-    ...phoneGroups,
-    { from: FoodSource.Usda, foods: usda },
-    { from: FoodSource.Off, foods: off },
-  ]);
-  const rows = stableMerge(
-    phone.map((r) => r.id),
-    all,
+  const all = rankFoods(
+    c.q,
+    [
+      ...phoneGroups,
+      { from: FoodSource.Usda, foods: usda },
+      { from: FoodSource.Off, foods: off },
+    ],
+    respelt,
   );
-  const top = (list: typeof rows) =>
-    list
-      .slice(0, 5)
-      .map((r) => r.id)
-      .join();
-  return { rows, moved: phone.length > 0 && top(phone) !== top(rows) };
+  return stableMerge(phone, all);
 }
 
 function matches(row: SearchResult, label: string) {
@@ -174,7 +171,8 @@ function judge(c: SearchCase, rows: SearchResult[]) {
   const ok = isExpected(c);
   const found = rows.slice(0, c.within ?? 1).some(ok);
   const all =
-    !c.every || (rows.length >= c.every && rows.slice(0, c.every).every(ok));
+    !c.every ||
+    ((c.orFewer || rows.length >= c.every) && rows.slice(0, c.every).every(ok));
   const names = rows
     .slice(0, c.distinct ?? 0)
     .map((r) => normalizeText(r.name));
@@ -211,12 +209,10 @@ const realFetch = global.fetch;
 afterAll(async () => {
   global.fetch = realFetch;
   await Language.change(Lang.En);
-  const late = outcomes.filter((o) => o.case.off || o.case.usda);
   process.stdout.write(
     [
       '\nSearch scorecard',
       table(),
-      `Late rows changed the top 5 in ${late.filter((o) => o.moved).length} of ${late.length} database searches.`,
       '\nKnown misses (query: why · what shows first)',
       ...outcomes
         .filter((o) => !o.passed)
@@ -242,14 +238,13 @@ describe.each(Object.values(Lang))('search scorecard, %s', (lang) => {
     const index = buildCommonIndex(inLanguage(list, commonFoodNamesFor(lang)));
     pool.push(...index.entries.map((e) => e.result), ...history);
     for (const c of CASES[lang]) {
-      const { rows, moved } = await run(c, index);
+      const rows = await run(c, index);
       pool.push(...rows);
       const outcome = {
         case: c,
         lang,
         passed: judge(c, rows),
         shown: rows.slice(0, 5).map(describeRow),
-        moved,
         at: rows.findIndex(isExpected(c)) + 1 || undefined,
       };
       results.set(c, outcome);

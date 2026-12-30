@@ -131,6 +131,18 @@ describe('useFoodLookup', () => {
     expect(off).not.toHaveBeenCalled();
   });
 
+  it('finds a misspelled food, and still asks the databases as for a miss', async () => {
+    off.mockResolvedValue(page([]));
+    usda.mockResolvedValue([]);
+    const { result } = lookup('chiken');
+    expect(result.current.foods.map((f) => f.name)).toContain('Chicken breast');
+
+    await pause();
+    // The word may be a brand: USDA is asked, and no language is left out.
+    expect(usda).toHaveBeenCalledWith('chiken', expect.anything());
+    expect(off.mock.calls[0][2]).toBeUndefined();
+  });
+
   it('folds packaged results in after the pause without moving the rows on screen', async () => {
     const pending = deferred();
     off.mockReturnValueOnce(pending.promise);
@@ -152,6 +164,78 @@ describe('useFoodLookup', () => {
     expect(result.current.foods.find((f) => f.id === 'off-1')?.from).toBe(
       FoodSource.Off,
     );
+  });
+
+  it('puts even a much better late result below the rows on screen', async () => {
+    const pending = deferred();
+    off.mockReturnValueOnce(pending.promise);
+    mockLogged.mine = [food('Beef soup with zzzz', { id: 'logged-soup' })];
+    const { result } = lookup('zzzz');
+    await pause();
+    await act(async () =>
+      pending.resolve(page([food('Zzzz', { id: 'exact', brand: 'X' })])),
+    );
+    expect(result.current.foods.map((f) => f.id)).toEqual([
+      'logged-soup',
+      'exact',
+    ]);
+  });
+
+  it('ranks the first answer when nothing is on screen yet', async () => {
+    off.mockResolvedValue(
+      page([
+        food('Zzzz bar', { id: 'bar', brand: 'X' }),
+        food('Zzzz', { id: 'exact', brand: 'X' }),
+      ]),
+    );
+    const { result } = lookup('zzzz');
+    await pause();
+    expect(result.current.foods.map((f) => f.id)).toEqual(['exact', 'bar']);
+  });
+
+  it('keeps a row carried over from the last keystroke when the new answer leaves it out', async () => {
+    off.mockResolvedValueOnce(
+      page([food('Zzzz milk', { id: 'milk', brand: 'X' })]),
+    );
+    const { result, rerender } = lookup('zzzz');
+    await pause();
+
+    off.mockResolvedValueOnce(
+      page([food('Zzzz mild', { id: 'mild', brand: 'X' })]),
+    );
+    rerender({ q: 'zzzz mil' });
+    await pause();
+    expect(result.current.foods.map((f) => f.id)).toEqual(['milk', 'mild']);
+  });
+
+  it('drops your own food once it is gone from your log', async () => {
+    off.mockResolvedValue(page([]));
+    mockLogged.mine = [food('Zzzz stew', { id: 'logged-stew' })];
+    const { result, rerender } = lookup('zzzz');
+    await pause();
+
+    mockLogged = { mine: [], recent: [], meals: [] };
+    rerender({ q: 'zzzz' });
+    expect(result.current.foods).toEqual([]);
+  });
+
+  it('ranks a remembered search as it did the first time, not under the last rows', async () => {
+    off.mockResolvedValueOnce(
+      page([
+        food('Zzzz', { id: 'exact', brand: 'X' }),
+        food('Zzzz bar', { id: 'bar', brand: 'X' }),
+      ]),
+    );
+    const { result, rerender } = lookup('zzzz');
+    await pause();
+
+    off.mockResolvedValueOnce(
+      page([food('Zzzz bar', { id: 'bar', brand: 'X' })]),
+    );
+    rerender({ q: 'zzzz bar' });
+    await pause();
+    rerender({ q: 'zzzz' });
+    expect(result.current.foods.map((f) => f.id)).toEqual(['exact', 'bar']);
   });
 
   it('only asks USDA when the phone has fewer than three matches', async () => {

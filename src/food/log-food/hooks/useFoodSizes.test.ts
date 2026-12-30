@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react-native';
+import { renderHook, waitFor } from '@testing-library/react-native';
 
 import { FoodSource } from '@/domain/food/models/foodSource';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
@@ -38,15 +38,14 @@ describe('useListSizes', () => {
       product(i),
     );
     const { result } = renderHook(() => useListSizes(foods));
-    await act(
-      () =>
-        new Promise((done) => setTimeout(done, SizePrefetch.GATHER_MS + 20)),
+    // Wait for the answer itself: a fixed delay is too short on a slow machine.
+    await waitFor(() =>
+      expect(result.current[0].portions).toEqual([
+        { label: 'packet', grams: 35 },
+      ]),
     );
     // Only the top few are fetched.
     expect(loadSizes).toHaveBeenCalledTimes(SizePrefetch.TOP);
-    expect(result.current[0].portions).toEqual([
-      { label: 'packet', grams: 35 },
-    ]);
     expect(result.current[SizePrefetch.TOP].portions).toBeUndefined();
   });
 });
