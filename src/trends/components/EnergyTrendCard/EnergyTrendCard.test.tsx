@@ -86,3 +86,21 @@ describe('EnergyTrendCard', () => {
     expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
 });
+
+it('keeps the last chart, faded, until a newly picked range is read', async () => {
+  logged(200);
+  const ui = render(<EnergyTrendCard range={TrendRange.Week} />);
+  await act(async () => {});
+  const history = await mockLoadHistory.mock.results[0].value;
+
+  let answer = (_: unknown) => {};
+  mockLoadHistory.mockReturnValue(new Promise((done) => (answer = done)));
+  ui.rerender(<EnergyTrendCard range={TrendRange.Month} />);
+  await act(async () => {});
+  expect(screen.getByLabelText('Loading')).toBeTruthy();
+  expect(screen.getAllByRole('button')).toHaveLength(7);
+
+  await act(async () => answer(history));
+  expect(screen.queryByLabelText('Loading')).toBeNull();
+  expect(screen.getAllByRole('button')).toHaveLength(30);
+});

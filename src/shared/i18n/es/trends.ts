@@ -96,7 +96,6 @@ export const trends: Messages<typeof en> = {
     protein: 'proteína',
     carbs: 'carbohidratos',
     fat: 'grasa',
-    average: 'promedio diario · últimos {{days}} días',
     none: 'aún no hay comida registrada',
     target: 'meta {{calories}}',
   },
@@ -125,6 +124,7 @@ export const trends: Messages<typeof en> = {
     average: 'al día en promedio {{range}} · día de meta con {{goal}} min',
   },
 
+  loading: 'Cargando',
   loadFailed: {
     couldntLoad: 'No se pudo cargar',
     tryAgain: 'Intentar de nuevo',
@@ -153,7 +153,7 @@ export const trends: Messages<typeof en> = {
       'promedio de {{rating}} de 5 {{range}} · {{count}} registros',
     nothing: 'sin registros',
     point: 'valorada {{rating}}',
-    fiberADay: '{{fiber}} de fibra al día en los últimos {{days}} días.',
+    fiberADay: '{{fiber}} de fibra al día {{range}}.',
   },
   sleep: {
     mood: 'En {{nights}} noches con registro de ánimo, tu ánimo promedió {{short}} tras dormir menos de 6 h y {{longer}} tras noches más largas.',

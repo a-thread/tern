@@ -1,24 +1,48 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { font, space, radius } from '@shared/theme';
-import { themedStyles } from '@shared/theme/useTheme';
+import { t } from '@shared/i18n/i18n';
+import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Card } from '@shared/components/ui';
+import { Faded } from '../Faded/Faded';
 
 export function TrendCard({
   title,
   onPress,
+  loading = false,
   children,
 }: {
   title?: string;
   onPress?: () => void;
+  /** Fades what's there and turns a spinner beside the title. */
+  loading?: boolean;
   children: React.ReactNode;
 }) {
   const s = useStyles();
+  const { colors } = useTheme();
   const card = (
     <Card style={{ marginBottom: space.md }}>
-      {title ? <Text style={s.title}>{title}</Text> : null}
-      {children}
+      {title ? (
+        <View style={s.titleRow}>
+          <Text style={s.title}>{title}</Text>
+          {loading ? (
+            <ActivityIndicator
+              size='small'
+              color={colors.ink3}
+              style={s.spinner}
+              accessibilityLabel={t('trends.loading')}
+            />
+          ) : null}
+        </View>
+      ) : null}
+      <Faded on={loading}>{children}</Faded>
     </Card>
   );
   return onPress ? (
@@ -82,6 +106,9 @@ const useStyles = themedStyles(({ typography }) =>
       paddingVertical: 2,
     },
     deltaText: { fontFamily: font.semibold, fontSize: 11 },
+    titleRow: { flexDirection: 'row', justifyContent: 'space-between' },
+    // Out of the row's flow, so it can't make the card taller.
+    spinner: { position: 'absolute', right: 0, top: 0 },
     title: typography.label,
     value: typography.stat,
     sub: typography.small,

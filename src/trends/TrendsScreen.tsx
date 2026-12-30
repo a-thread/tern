@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useOptimistic, useTransition } from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -6,24 +6,13 @@ import { space } from '@shared/theme';
 import { t } from '@shared/i18n/i18n';
 import { useTheme } from '@shared/theme/useTheme';
 import { TabHeader } from '@shared/components/TabHeader/TabHeader';
-import { FootNote, SegmentedControl } from '@shared/components/ui';
+import { SegmentedControl } from '@shared/components/ui';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { monthName } from '@shared/utils/date';
-import { TrendRanges } from '@shared/models/trendRange';
-import { StepsTrendCard } from './components/StepsTrendCard/StepsTrendCard';
-import { WeightTrendCard } from './components/WeightTrendCard/WeightTrendCard';
-import { CaloriesTrendCard } from './components/CaloriesTrendCard/CaloriesTrendCard';
-import { EnergyTrendCard } from './components/EnergyTrendCard/EnergyTrendCard';
-import { MovementTrendCard } from './components/MovementTrendCard/MovementTrendCard';
-import WaterTrendCard from './components/WaterTrendCard/WaterTrendCard';
-import MoodTrendCard from './components/MoodTrendCard/MoodTrendCard';
-import { DigestionTrendCard } from './components/DigestionTrendCard/DigestionTrendCard';
-import { SleepTrendCard } from './components/SleepTrendCard/SleepTrendCard';
-import NotesTrendCard from './components/NotesTrendCard/NotesTrendCard';
-import { ConsistencyCard } from './components/ConsistencyCard/ConsistencyCard';
+import { TrendRanges, type TrendRange } from '@shared/models/trendRange';
+import { Faded } from './components/Faded/Faded';
+import { TrendCards } from './components/TrendCards/TrendCards';
 import { useSettings } from '../domain/settings/SettingsContext';
-import { useFoodDisplay } from '../domain/food/hooks/useFoodDisplay';
-import { useSubscription } from '../domain/subscription/SubscriptionContext';
 import { useTrendsRefresh } from './hooks/useTrendsRefresh';
 
 export default function TrendsScreen() {
@@ -31,11 +20,16 @@ export default function TrendsScreen() {
   const insets = useSafeAreaInsets();
   const { settings, updateSettings } = useSettings();
   const range = settings.trendRange;
-  // Calorie figures follow "show calorie counts" here as on every food screen.
-  const { showCalories, showMacros } = useFoodDisplay();
-  const { unlocked: plus } = useSubscription();
   const todayKey = useDayKey();
   const { refreshControl, refreshKey } = useTrendsRefresh();
+  // Redrawing every card is slow: the picker answers at once, and the cards follow.
+  const [picked, setPicked] = useOptimistic(range);
+  const [switching, startSwitch] = useTransition();
+  const pick = (trendRange: TrendRange) =>
+    startSwitch(() => {
+      setPicked(trendRange);
+      updateSettings({ trendRange });
+    });
 
   return (
     <View
@@ -53,42 +47,14 @@ export default function TrendsScreen() {
         <SegmentedControl
           options={TrendRanges.ALL}
           label={TrendRanges.tab}
-          value={range}
-          onChange={(trendRange) => updateSettings({ trendRange })}
+          value={picked}
+          onChange={pick}
           style={s.seg}
         />
 
-        <StepsTrendCard range={range} />
-        {settings.trackWeight ? <WeightTrendCard range={range} /> : null}
-        {showCalories || showMacros ? (
-          <CaloriesTrendCard range={range} refreshKey={refreshKey} />
-        ) : null}
-        {plus &&
-        settings.adaptTarget &&
-        showCalories &&
-        settings.trackWeight ? (
-          <EnergyTrendCard range={range} refreshKey={refreshKey} />
-        ) : null}
-        {settings.trackMovement ? (
-          <MovementTrendCard range={range} refreshKey={refreshKey} />
-        ) : null}
-        {settings.trackWater ? (
-          <WaterTrendCard range={range} refreshKey={refreshKey} />
-        ) : null}
-        {settings.trackMood ? <MoodTrendCard range={range} /> : null}
-        {settings.trackDigestion ? (
-          <DigestionTrendCard range={range} refreshKey={refreshKey} />
-        ) : null}
-        {settings.trackSleep ? <SleepTrendCard range={range} /> : null}
-        {settings.trackNotes ? <NotesTrendCard range={range} /> : null}
-
-        <ConsistencyCard range={range} />
-
-        <FootNote>
-          {settings.trackWeight
-            ? t('trends.noiseWithWeight')
-            : t('trends.noise')}
-        </FootNote>
+        <Faded on={switching}>
+          <TrendCards range={range} refreshKey={refreshKey} />
+        </Faded>
       </ScrollView>
     </View>
   );

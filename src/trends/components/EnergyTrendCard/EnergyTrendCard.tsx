@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
@@ -11,10 +11,9 @@ import {
   AdaptiveTarget,
   energyHistory,
   unwellExclusion,
-  type EnergyPoint,
 } from '@/domain/food/models/energyBalance';
 import type { TrendRange } from '@shared/models/trendRange';
-import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
+import { useRangeLoad } from '../../hooks/useRangeLoad';
 import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
 import { EnergyChart } from './components/EnergyChart/EnergyChart';
@@ -33,7 +32,6 @@ export function EnergyTrendCard({
   const { days: unwellDays } = useUnwellDays();
   const excludedDays = useMemo(() => unwellExclusion(unwellDays), [unwellDays]);
   const today = useDayKey();
-  const [points, setPoints] = useState<EnergyPoint[]>([]);
 
   const { count, stepDays } = energySpan(range);
   // The oldest point looks back a whole window of its own.
@@ -42,34 +40,36 @@ export function EnergyTrendCard({
     -((count - 1) * stepDays + AdaptiveTarget.WINDOW_DAYS + 1),
   );
   const to = addDays(today, -1);
-  const { state, retry } = useFocusLoad(
-    () => Promise.all([loadHistory(from, to), loadSkippedHistory(from, to)]),
-    ([foodByDay, skippedByDay]) =>
-      setPoints(
-        energyHistory({
-          foodByDay,
-          skippedByDay,
-          weighs: weightEntries,
-          today,
-          count,
-          stepDays,
-          excludedDays,
-        }),
-      ),
+  const { loaded, failed, loading, retry } = useRangeLoad(
+    range,
+    async () => {
+      const [foodByDay, skippedByDay] = await Promise.all([
+        loadHistory(from, to),
+        loadSkippedHistory(from, to),
+      ]);
+      return energyHistory({
+        foodByDay,
+        skippedByDay,
+        weighs: weightEntries,
+        today,
+        count,
+        stepDays,
+        excludedDays,
+      });
+    },
     [
       loadHistory,
       loadSkippedHistory,
       weightEntries,
       excludedDays,
       today,
-      range,
       foodLog.length,
       refreshKey,
     ], // foodLog.length: read again after logging
     'Could not load the energy estimate',
   );
 
-  if (state === LoadState.Failed) {
+  if (failed) {
     return (
       <TrendCard title={t('trends.energy.title')}>
         <TrendLoadFailed onRetry={retry} />
@@ -77,6 +77,7 @@ export function EnergyTrendCard({
     );
   }
 
+  const points = loaded?.data ?? [];
   // The estimate as it stands now, the one Settings shows, whatever the range.
   const now = points[points.length - 1]?.burn ?? null;
   const sub = now
@@ -90,14 +91,14 @@ export function EnergyTrendCard({
       });
 
   return (
-    <TrendCard title={t('trends.energy.title')}>
+    <TrendCard title={t('trends.energy.title')} loading={loading}>
       <TrendFigure
         value={
           now
             ? t('trends.energy.perDay', { calories: formatNumber(now.kcal) })
             : '—'
         }
-        sub={state === LoadState.Loading ? ' ' : sub}
+        sub={loaded ? sub : ' '}
       />
       {points.some((p) => p.burn !== null) ? (
         <EnergyChart points={points} />
