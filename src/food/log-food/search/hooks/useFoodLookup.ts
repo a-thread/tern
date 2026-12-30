@@ -10,7 +10,7 @@ import {
   CommonSearch,
   searchCommonFoods,
 } from '@/domain/common-foods/models/commonFoods';
-import { ownWords, respell } from '@/domain/food/models/spelling';
+import { ownBrandWords, respell } from '@/domain/food/models/spelling';
 import {
   appendFoods,
   FoodRanking,
@@ -45,11 +45,18 @@ export class LookupRules {
   static readonly USDA_BELOW = 3;
 
   /**
-   * Matches that settle a search. A guessed spelling may be a brand, so the databases are asked
-   * as if the phone had nothing.
+   * Matches that settle a search. A guessed spelling may be a brand, so then only your own
+   * foods that match as typed count.
    */
-  static certain(respelt: string | null, matches: number): number {
-    return respelt ? 0 : matches;
+  static certain(
+    respelt: string | null,
+    query: string,
+    mine: SearchResult[],
+    common: SearchResult[],
+  ): number {
+    return respelt
+      ? mine.filter((r) => matchesQuery(r, query)).length
+      : mine.length + common.length;
   }
 }
 
@@ -107,10 +114,10 @@ export function useFoodLookup({
   );
 
   // On the phone, so on every keystroke.
-  const yourWords = useMemo(() => ownWords(logged.mine), [logged.mine]);
+  const yourBrands = useMemo(() => ownBrandWords(logged.mine), [logged.mine]);
   const respelt = useMemo(
-    () => (searching ? respell(trimmed, index.vocabulary, yourWords) : null),
-    [index, yourWords, trimmed, searching],
+    () => (searching ? respell(trimmed, index.vocabulary, yourBrands) : null),
+    [index, yourBrands, trimmed, searching],
   );
   const mine = useMemo(
     () =>
@@ -133,7 +140,7 @@ export function useFoodLookup({
     () => (screens > 1 ? allCommon : allCommon.slice(0, CommonSearch.FIRST)),
     [allCommon, screens],
   );
-  const local = LookupRules.certain(respelt, mine.length + common.length);
+  const local = LookupRules.certain(respelt, trimmed, mine, common);
 
   // Over the network, after a pause in typing. Barcodes are looked up apart, and are free.
   const { unlocked: online, locked } = useSubscription();

@@ -22,7 +22,7 @@ import { FoodSource } from '@/domain/food/models/foodSource';
 import { searchProducts } from '@/domain/food/sources/openFoodFacts';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { searchUsdaWith } from '@/domain/food/sources/usda';
-import { ownWords, respell } from '@/domain/food/models/spelling';
+import { ownBrandWords, respell } from '@/domain/food/models/spelling';
 import { commonFoodNamesFor } from '@shared/i18n/content';
 import { Lang, Language } from '@shared/i18n/i18n';
 import { LookupRules } from '../hooks/useFoodLookup';
@@ -118,7 +118,7 @@ async function usdaRows(c: SearchCase, key: string) {
 }
 
 async function run(c: SearchCase, index: CommonFoodIndex) {
-  const respelt = respell(c.q, index.vocabulary, ownWords(history));
+  const respelt = respell(c.q, index.vocabulary, ownBrandWords(history));
   const mine = history.filter((r) => matchesQuery(r, c.q, respelt));
   const common = searchCommonFoods(index, respelt ?? c.q);
   const phoneGroups = [
@@ -131,8 +131,7 @@ async function run(c: SearchCase, index: CommonFoodIndex) {
   const phone = firstScreen(phoneGroups);
   const usda =
     c.usda &&
-    LookupRules.certain(respelt, mine.length + common.length) <
-      LookupRules.USDA_BELOW
+    LookupRules.certain(respelt, c.q, mine, common) < LookupRules.USDA_BELOW
       ? await usdaRows(c, c.usda)
       : [];
   const off = c.off ? await offRows(c, c.off) : [];

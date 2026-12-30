@@ -199,7 +199,10 @@ export function rankFoods(
     foods.map((r) => {
       const names = aliases?.(r);
       let score = scoreResult(query, r, from, names);
-      if (respelt)
+      // Your own food spelled your way goes above any guess, wherever in it the words are.
+      if (respelt && from === FoodSource.Mine && matchesQuery(r, query))
+        score += FoodRanking.RESPELT_PENALTY;
+      else if (respelt)
         score = Math.max(
           score,
           scoreResult(respelt, r, from, names) - FoodRanking.RESPELT_PENALTY,

@@ -5,7 +5,7 @@ import {
 } from '../../common-foods/models/commonFoods';
 import { rankFoods } from './foodRanking';
 import { FoodSource } from './foodSource';
-import { ownWords, respell } from './spelling';
+import { ownBrandWords, respell } from './spelling';
 import type { SearchResult } from '../sources/searchResult';
 import { Lang } from '@shared/i18n/i18n';
 
@@ -24,6 +24,8 @@ const vocabulary = new Map(
     'rice',
     'chicken',
     'breast',
+    'milk',
+    'powder',
   ].map((w) => [w, 1] as const),
 );
 const fix = (q: string) => respell(q, vocabulary, new Set(), Lang.En);
@@ -58,15 +60,22 @@ describe('respell', () => {
     // Still being typed.
     'brocc',
     'bananaf',
+    'milka',
+    'power',
     'chicken br',
     '12345',
   ])('leaves "%s" alone', (typed) => {
     expect(fix(typed)).toBeNull();
   });
 
-  it('leaves a word of your own food alone', () => {
-    const own = ownWords([{ name: 'Brocoli bowl' } as SearchResult]);
+  it('leaves the brand of your own food alone', () => {
+    const own = ownBrandWords([{ brand: 'Brocoli' } as SearchResult]);
     expect(respell('brocoli', vocabulary, own, Lang.En)).toBeNull();
+  });
+
+  it('still corrects a word you only have in a food name', () => {
+    const own = ownBrandWords([{ name: 'Brocoli' } as SearchResult]);
+    expect(respell('brocoli', vocabulary, own, Lang.En)).toBe('broccoli');
   });
 });
 
@@ -108,5 +117,25 @@ describe('a corrected search', () => {
       respelt,
     );
     expect(rows.map((r) => r.name)).toEqual(['Brocoli', 'Broccoli']);
+  });
+
+  it('keeps your own food first even when the typed word is late in its name', () => {
+    const own = {
+      ...packaged,
+      name: 'Cheesy baked brocoli',
+      source: undefined,
+    };
+    const rows = rankFoods(
+      'brocoli',
+      [
+        { from: FoodSource.Mine, foods: [own] },
+        {
+          from: FoodSource.Common,
+          foods: searchCommonFoods(index, 'broccoli'),
+        },
+      ],
+      'broccoli',
+    );
+    expect(rows[0].name).toBe('Cheesy baked brocoli');
   });
 });
