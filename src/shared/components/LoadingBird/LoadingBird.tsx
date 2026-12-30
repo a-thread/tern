@@ -17,6 +17,8 @@ class BirdSprite {
   // The beak is anchored at the same pixel in every cell, so the bird stays put.
   static readonly SPRITE = require('../../../../assets/bird-sprite.png');
   static readonly FRAME_ASPECT = 560 / 260;
+  // The art leaves room in its cell, so it's drawn larger than the footprint, about its centre.
+  static readonly ART_SCALE = 1.25;
   // One whole wingbeat, played straight through: how long each frame holds, quickest at the top.
   static readonly FRAME_MS = [
     40, 40, 40, 50, 70, 70, 60, 60, 60, 60, 70, 70, 50, 40, 40, 40,
@@ -80,8 +82,8 @@ export default function LoadingBird({
   }, [beat, still, speed, delay, frame]);
 
   // One uniform scale on both axes, so the bird is never squished.
-  const frameW = size;
-  const frameH = size * BirdSprite.FRAME_ASPECT;
+  const frameW = size * BirdSprite.ART_SCALE;
+  const frameH = frameW * BirdSprite.FRAME_ASPECT;
   const translateX =
     frame === undefined
       ? beat.interpolate({
@@ -107,7 +109,12 @@ export default function LoadingBird({
         pointerEvents='none'
         style={[
           styles.viewport,
-          { width: frameW, height: frameH, top: (size - frameH) / 2 },
+          {
+            width: frameW,
+            height: frameH,
+            top: (size - frameH) / 2,
+            left: (size - frameW) / 2,
+          },
         ]}
       >
         <Animated.View
@@ -136,7 +143,6 @@ const styles = StyleSheet.create({
   },
   viewport: {
     position: 'absolute',
-    left: 0,
     overflow: 'hidden',
   },
   sheet: { width: '100%', height: '100%' },
