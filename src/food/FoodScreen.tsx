@@ -31,6 +31,12 @@ import { useRootNavigation } from '../navigation/useAppNavigation';
 import { TipOverlay } from '@shared/components/TipOverlay/TipOverlay';
 import { useFoodTips } from './hooks/useFoodTips';
 import { t } from '@shared/i18n/i18n';
+import {
+  LogRewardLayer,
+  LogRewardTarget,
+} from '@shared/components/LogReward/LogRewardLayer';
+import { LogKind } from '@shared/components/LogReward/models/logKind';
+import { useMealLogs } from '@shared/components/LogReward/hooks/useMealLogs';
 
 export default function FoodScreen() {
   const { colors } = useTheme();
@@ -48,6 +54,7 @@ export default function FoodScreen() {
   const refreshControl = useFoodRefresh();
   const tips = useFoodTips();
   const waterSheet = useWaterSheet();
+  const mealLogs = useMealLogs();
 
   return (
     <View
@@ -80,57 +87,64 @@ export default function FoodScreen() {
         }
       />
 
-      <ScrollView
-        refreshControl={refreshControl}
-        contentContainerStyle={{
-          paddingHorizontal: space.lg,
-          paddingBottom: space.lg,
-        }}
-      >
-        <IntakeBars />
+      <LogRewardLayer logs={mealLogs} style={s.body}>
+        <ScrollView
+          refreshControl={refreshControl}
+          contentContainerStyle={{
+            paddingHorizontal: space.lg,
+            paddingBottom: space.lg,
+          }}
+        >
+          <IntakeBars />
 
-        {planning ? <FootNote>{t('food.food.planningNote')}</FootNote> : null}
+          {planning ? <FootNote>{t('food.food.planningNote')}</FootNote> : null}
 
-        {!dayLoaded && (
-          // Another day's food never shows under this day's date while it loads.
-          <ActivityIndicator
-            color={colors.ink3}
-            style={{ marginTop: space.xl }}
-          />
-        )}
-
-        {dayLoaded && !writable && !foodLog.length && !skippedMeals.length && (
-          <FootNote>{t('food.food.nothingLoggedThisDay')}</FootNote>
-        )}
-
-        {dayLoaded &&
-          (writable || foodLog.length > 0 || skippedMeals.length > 0) &&
-          Meals.OPTIONS.map(({ key, label }) => (
-            <MealGroup key={key} meal={key} label={label} tips={tips} />
-          ))}
-
-        {dayLoaded && (foodLog.length || (writable && plannedLog.length)) ? (
-          <Group style={{ marginTop: space.lg }}>
-            <QuietRow
-              icon='calendar-arrow-right'
-              text={t('food.food.copyThisDay')}
-              onPress={() => navigation.navigate('CopyFood')}
+          {!dayLoaded && (
+            // Another day's food never shows under this day's date while it loads.
+            <ActivityIndicator
+              color={colors.ink3}
+              style={{ marginTop: space.xl }}
             />
-          </Group>
-        ) : null}
+          )}
 
-        <DigestionSection />
+          {dayLoaded &&
+            !writable &&
+            !foodLog.length &&
+            !skippedMeals.length && (
+              <FootNote>{t('food.food.nothingLoggedThisDay')}</FootNote>
+            )}
 
-        {settings.showTiers ? (
-          <FootNote>
-            {settings.showTierNumber
-              ? t('food.food.numbersShowProcessingLevel')
-              : t('food.food.colorsShowProcessingLevel')}
-          </FootNote>
-        ) : (
-          <FootNote>{t('food.food.nutritionDataFromUsda')}</FootNote>
-        )}
-      </ScrollView>
+          {dayLoaded &&
+            (writable || foodLog.length > 0 || skippedMeals.length > 0) &&
+            Meals.OPTIONS.map(({ key, label }) => (
+              <LogRewardTarget key={key} name={`${LogKind.Meals}:${key}`}>
+                <MealGroup meal={key} label={label} tips={tips} />
+              </LogRewardTarget>
+            ))}
+
+          {dayLoaded && (foodLog.length || (writable && plannedLog.length)) ? (
+            <Group style={{ marginTop: space.lg }}>
+              <QuietRow
+                icon='calendar-arrow-right'
+                text={t('food.food.copyThisDay')}
+                onPress={() => navigation.navigate('CopyFood')}
+              />
+            </Group>
+          ) : null}
+
+          <DigestionSection />
+
+          {settings.showTiers ? (
+            <FootNote>
+              {settings.showTierNumber
+                ? t('food.food.numbersShowProcessingLevel')
+                : t('food.food.colorsShowProcessingLevel')}
+            </FootNote>
+          ) : (
+            <FootNote>{t('food.food.nutritionDataFromUsda')}</FootNote>
+          )}
+        </ScrollView>
+      </LogRewardLayer>
 
       {tips.shown && tips.text ? (
         <TipOverlay
@@ -156,6 +170,7 @@ export default function FoodScreen() {
 const useStyles = themedStyles(({ colors }) =>
   StyleSheet.create({
     header: { paddingBottom: space.sm },
+    body: { flex: 1 },
     backChip: {
       backgroundColor: colors.coralTint,
       borderRadius: radius.md,
