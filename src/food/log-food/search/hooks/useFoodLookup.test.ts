@@ -154,6 +154,48 @@ describe('useFoodLookup', () => {
     );
   });
 
+  it('puts even a much better late result below the rows on screen', async () => {
+    const pending = deferred();
+    off.mockReturnValueOnce(pending.promise);
+    mockLogged.mine = [food('Beef soup with zzzz', { id: 'logged-soup' })];
+    const { result } = lookup('zzzz');
+    await pause();
+    await act(async () =>
+      pending.resolve(page([food('Zzzz', { id: 'exact', brand: 'X' })])),
+    );
+    expect(result.current.foods.map((f) => f.id)).toEqual([
+      'logged-soup',
+      'exact',
+    ]);
+  });
+
+  it('ranks the first answer when nothing is on screen yet', async () => {
+    off.mockResolvedValue(
+      page([
+        food('Zzzz bar', { id: 'bar', brand: 'X' }),
+        food('Zzzz', { id: 'exact', brand: 'X' }),
+      ]),
+    );
+    const { result } = lookup('zzzz');
+    await pause();
+    expect(result.current.foods.map((f) => f.id)).toEqual(['exact', 'bar']);
+  });
+
+  it('keeps a row carried over from the last keystroke when the new answer leaves it out', async () => {
+    off.mockResolvedValueOnce(
+      page([food('Zzzz milk', { id: 'milk', brand: 'X' })]),
+    );
+    const { result, rerender } = lookup('zzzz');
+    await pause();
+
+    off.mockResolvedValueOnce(
+      page([food('Zzzz mild', { id: 'mild', brand: 'X' })]),
+    );
+    rerender({ q: 'zzzz mil' });
+    await pause();
+    expect(result.current.foods.map((f) => f.id)).toEqual(['milk', 'mild']);
+  });
+
   it('only asks USDA when the phone has fewer than three matches', async () => {
     off.mockResolvedValue(page([]));
     usda.mockResolvedValue([

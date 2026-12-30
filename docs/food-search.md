@@ -109,22 +109,24 @@ The list starts at 30 rows. "Show more" adds 30 below, leaving the rows on scree
 are: first everything already found (all matching common foods, not just the first 25), then
 one more Open Food Facts page per tap. It waits until the first answers are in.
 
-Each row is tagged with its source ("Your food", "Common", "Packaged", "USDA"). It shows the
-calories for its first portion ("1 large egg · 72 cal") when it has one.
+Each row is tagged with its source ("Your food", "Common", "Packaged", "USDA"), then its brand or
+detail. It shows no amount, so serving sizes that arrive later don't change the row.
 
 Nothing jumps:
 
-- **While you type:** network results from the last query stay on screen, narrowed to the new
-  words, until fresh ones arrive.
-- **Late results:** they fold in with [`stableMerge`](../src/domain/food/models/foodRanking.ts). Rows
-  already on screen keep their order, and only a much better match passes the top rows.
+- **While you type:** each new query is ranked afresh. Network results from the last one stay on
+  screen, narrowed to the new words.
+- **Late results:** [`stableMerge`](../src/domain/food/models/foodRanking.ts) adds them below the
+  rows on screen, even when they match better, and keeps a shown row that the new answer leaves
+  out. When nothing is on screen yet, they show in rank order. Past 30 rows, they wait behind
+  "Show more".
 - **Loading:** a thin line in the search field, not a spinner row.
 - **A source that fails:** one quiet line with Try again. What was found stays.
 - **"No matches":** shown only once every source has answered.
 
 ## Amounts and units
 
-Every source gives nutrition per 100 g, so Tern logs by *amount*: a unit and how many. The
+Every source gives nutrition per 100 g, so Tern logs by _amount_: a unit and how many. The
 units come from the food's household portions (a common food's "large egg" or "cup", an Open
 Food Facts product's own serving read as "bar" or "cookie"), plus grams. Switching unit keeps
 the weight, and every count steps in quarters.
