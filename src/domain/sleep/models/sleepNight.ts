@@ -34,6 +34,10 @@ export class SleepLimits {
   static readonly DEFAULT_WAKE_MINUTES = 7 * 60;
 }
 
+/** A night the health app brought isn't a log until it's rated. */
+export const isLoggedByHand = (night: SleepNight) =>
+  night.source === SleepSource.Manual || night.rating !== null;
+
 const minutesBetween = (a: string, b: string) =>
   (Date.parse(b) - Date.parse(a)) / 60_000;
 
