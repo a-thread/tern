@@ -2,4 +2,5 @@
 export enum LogKind {
   Meals = 'meals',
   Weight = 'weight',
+  Sleep = 'sleep',
 }

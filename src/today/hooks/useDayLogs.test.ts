@@ -28,12 +28,18 @@ jest.mock('../../domain/weight/WeightContext', () => ({
   useWeight: () => ({ loaded: mockRead, weightEntries: mockWeights }),
 }));
 
+let mockNights: Record<string, { source: string; rating: number | null }> = {};
+jest.mock('../../domain/sleep/SleepContext', () => ({
+  useSleep: () => ({ enabled: true, loaded: mockRead, nights: mockNights }),
+}));
+
 const logs = () => renderHook(useDayLogs).result.current;
 
 beforeEach(() => {
   mockTrackFood = true;
   mockLoadedDay = mockDay;
   mockRead = true;
+  mockNights = {};
   mockWeights = [];
 });
 
@@ -61,5 +67,17 @@ describe('useDayLogs', () => {
       { id: 'w0', loggedAt: '2026-12-01T12:00:00' },
     ];
     expect(logs()[LogKind.Weight]).toMatchObject([{ id: 'w1' }]);
+  });
+
+  it('has nothing to compare against until the nights are read', () => {
+    mockRead = false;
+    expect(logs()[LogKind.Sleep]).toBeNull();
+  });
+
+  it('waits for a rating before counting a night from the health app', () => {
+    mockNights = { [mockDay]: { source: 'healthKit', rating: null } };
+    expect(logs()[LogKind.Sleep]).toEqual([]);
+    mockNights = { [mockDay]: { source: 'healthKit', rating: 4 } };
+    expect(logs()[LogKind.Sleep]).toHaveLength(1);
   });
 });

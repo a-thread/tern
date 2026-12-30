@@ -20,6 +20,8 @@ const HISTORY_DAYS = 180;
 
 type SleepContextValue = {
   ready: boolean;
+  /** Logged nights were read: only then does a missing one mean none. */
+  loaded: boolean;
   /** Reads everything again, the health app included (pull to refresh, Sync now). */
   reload: () => Promise<unknown>;
   enabled: boolean;
@@ -108,6 +110,7 @@ export function SleepProvider({
   const value = useMemo<SleepContextValue>(
     () => ({
       ready: logged.ready && read.ready,
+      loaded: logged.loaded && read.ready,
       reload,
       reloadLogged,
       syncSleep: sync,
@@ -128,6 +131,7 @@ export function SleepProvider({
     }),
     [
       logged.ready,
+      logged.loaded,
       read.ready,
       reload,
       reloadLogged,
