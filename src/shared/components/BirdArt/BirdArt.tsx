@@ -54,6 +54,7 @@ export default function BirdArt({ size, color, frame }: BirdArtProps) {
           <Image
             source={Sheet.SOURCE}
             resizeMode='stretch'
+            resizeMethod='none'
             tintColor={color}
             style={styles.sheet}
           />

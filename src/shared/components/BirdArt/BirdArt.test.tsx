@@ -1,5 +1,5 @@
 import React from 'react';
-import { Animated, StyleSheet } from 'react-native';
+import { Animated, Image, StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import BirdArt from './BirdArt';
@@ -10,6 +10,12 @@ const frame = new Animated.Value(3).interpolate({
 });
 
 describe('BirdArt', () => {
+  // Android halves an image over 2048 px wide unless told not to, and this sheet is 4160.
+  it('draws the sheet at full resolution', () => {
+    const { UNSAFE_getByType } = render(<BirdArt size={72} frame={frame} />);
+    expect(UNSAFE_getByType(Image).props.resizeMethod).toBe('none');
+  });
+
   it('slides the sheet along to the frame it is given', () => {
     const { UNSAFE_getAllByType } = render(<BirdArt size={80} frame={frame} />);
     const { transform } = StyleSheet.flatten(
