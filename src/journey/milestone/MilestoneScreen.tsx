@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import Flock from '@shared/components/Flock/Flock';
+import { QuietSkies } from '@shared/components/Flock/models/quietSkies';
 import TernMark from '@shared/components/TernMark/TernMark';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import type { RootStackParamList } from '../../navigation/types';
@@ -82,6 +84,7 @@ export default function MilestoneScreen({ route }: Props) {
   return (
     <PopupCard
       colors={gradients.journey}
+      sky={<Flock groups={QuietSkies.AROUND_CARD} />}
       overlay={
         burst ? (
           <WaypointBurst

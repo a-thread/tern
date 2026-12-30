@@ -3,6 +3,8 @@ import { Animated, Easing, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { gradients, radius, space } from '@shared/theme';
+import Flock from '@shared/components/Flock/Flock';
+import { QuietSkies } from '@shared/components/Flock/models/quietSkies';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { FlockLooks } from '@/journey/models/flockLooks';
 
@@ -27,6 +29,7 @@ export function FlockDrift() {
       importantForAccessibility='no-hide-descendants'
       accessibilityElementsHidden
     >
+      <Flock groups={QuietSkies.BAND} />
       {BIRDS.map((b) => (
         <DriftingBird key={b.look} {...b} />
       ))}
