@@ -1,11 +1,5 @@
 import type { Keys } from '../../BirdArt/models/steps';
-import {
-  loopTheLoop,
-  passOver,
-  tallEight,
-  wideEight,
-  type FlightPath,
-} from './flightPaths';
+import { loopTheLoop, tallEight, type FlightPath } from './flightPaths';
 import { sampleTrack, type Wingmate } from './flightTrack';
 
 const sky = { width: 400, height: 800 };
@@ -34,7 +28,7 @@ function valueAt({ at, values }: Keys, u: number) {
 }
 
 describe('sampleTrack', () => {
-  it.each([tallEight, wideEight, loopTheLoop, passOver])(
+  it.each([tallEight, loopTheLoop])(
     '%p gives keys that always move forward and never spin the long way round',
     (make) => {
       const track = fly(make(sky), 0.3);
@@ -48,7 +42,7 @@ describe('sampleTrack', () => {
   );
 
   it('stays belly down whichever way it flies', () => {
-    const { at, x, side } = fly(wideEight(sky));
+    const { at, x, side } = fly(tallEight(sky));
     x.slice(1).forEach((next, i) => {
       const facing = valueAt(side, (at[i] + at[i + 1]) / 2);
       // Right at a turn the bird is barely moving sideways, so either side will do.

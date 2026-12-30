@@ -1,9 +1,7 @@
 import type { ColorToken } from '@shared/theme/palette';
 import {
   loopTheLoop,
-  passOver,
   tallEight,
-  wideEight,
   type FlightPath,
   type Sky,
 } from './flightPaths';
@@ -18,8 +16,6 @@ export interface Group {
   lapMs: number;
   /** How far round the group is when it first appears. */
   start: number;
-  /** How solid its birds are, for a group so far off it fades into the sky. */
-  opacity?: number;
   birds: Member[];
 }
 
@@ -27,27 +23,6 @@ export interface Group {
 export class Migration {
   // prettier-ignore
   static readonly GROUPS: Group[] = [
-    {
-      path: passOver,
-      lapMs: 28000,
-      start: 0.3,
-      opacity: 0.6,
-      birds: [
-        { lead: 0.09, dx: 0, dy: 0, bob: 3, bobs: 5, speed: 1.4, size: 13, color: 'dove' },
-        { lead: 0.03, dx: 0, dy: 16, bob: 4, bobs: 4, speed: 1.6, size: 11, color: 'dove' },
-        { lead: 0, dx: 0, dy: -9, bob: 3, bobs: 6, speed: 1.5, size: 12, color: 'dove' },
-      ],
-    },
-    {
-      path: wideEight,
-      lapMs: 13333,
-      start: 0.7,
-      birds: [
-        { lead: 0.06, dx: 0, dy: 0, bob: 5, bobs: 4, speed: 1.5, size: 26, color: 'dove' },
-        { lead: 0.012, dx: -8, dy: 17, bob: 4, bobs: 6, speed: 1.6, size: 21, color: 'waterLight' },
-        { lead: 0, dx: 26, dy: 24, bob: 6, bobs: 3, speed: 1.35, size: 18, color: 'dove' },
-      ],
-    },
     {
       path: loopTheLoop,
       lapMs: 11333,

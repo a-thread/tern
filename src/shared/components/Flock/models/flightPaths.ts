@@ -22,14 +22,6 @@ export function tallEight({ width, height }: Sky): FlightPath {
   });
 }
 
-/** A wide figure eight low in the sky. */
-export function wideEight({ width, height }: Sky): FlightPath {
-  return (p) => ({
-    x: width * (0.5 + 0.36 * Math.sin(2 * Math.PI * p)),
-    y: height * (0.78 + 0.09 * Math.sin(4 * Math.PI * p)),
-  });
-}
-
 class Loops {
   /** Where across the sky each loop-the-loop sits. */
   static readonly CENTRES = [0.25, 0.75];
@@ -65,15 +57,6 @@ export function loopTheLoop({ width, height }: Sky): FlightPath {
       y: height * 0.33 - rise * (1 - Math.cos(turn)),
     };
   };
-}
-
-/** Straight over from left to right on a long, shallow wave, high and far off. */
-export function passOver({ width, height }: Sky): FlightPath {
-  const margin = width * 0.2;
-  return (p) => ({
-    x: -margin + (width + 2 * margin) * p,
-    y: height * (0.11 - 0.03 * p + 0.01 * Math.sin(4 * Math.PI * p)),
-  });
 }
 
 class Pace {

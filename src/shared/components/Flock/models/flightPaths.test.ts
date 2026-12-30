@@ -1,4 +1,4 @@
-import { loopTheLoop, paced, tallEight, wideEight } from './flightPaths';
+import { loopTheLoop, paced, tallEight } from './flightPaths';
 
 const sky = { width: 400, height: 800 };
 const wide = { width: 914, height: 411 };
@@ -17,14 +17,14 @@ function headings(path: ReturnType<typeof tallEight>, steps = 400) {
 }
 
 describe('flight paths', () => {
-  it.each([tallEight, wideEight])('%p closes on itself', (make) => {
-    const path = make(sky);
+  it('closes the figure eight on itself', () => {
+    const path = tallEight(sky);
     expect(path(1).x).toBeCloseTo(path(0).x);
     expect(path(1).y).toBeCloseTo(path(0).y);
   });
 
-  it.each([tallEight, wideEight])('%p crosses its own middle', (make) => {
-    const path = make(sky);
+  it('crosses the middle of the figure eight', () => {
+    const path = tallEight(sky);
     expect(path(0.5).x).toBeCloseTo(path(0).x);
     expect(path(0.5).y).toBeCloseTo(path(0).y);
   });

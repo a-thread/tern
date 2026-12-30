@@ -31,12 +31,10 @@ function Flyer({
   clock,
   track,
   bird,
-  opacity,
 }: {
   clock: Animated.Value;
   track: Track;
   bird: Member;
-  opacity?: number;
 }) {
   const { colors } = useTheme();
   const along = (outputRange: number[], inputRange = track.at) =>
@@ -52,7 +50,6 @@ function Flyer({
         {
           left: -bird.size / 2,
           top: -bird.size / 2,
-          opacity,
           transform: [
             { translateX: along(track.x) },
             { translateY: along(track.y) },
@@ -80,13 +77,7 @@ function FlockGroup({ group, width, height }: { group: Group } & Sky) {
   return (
     <>
       {group.birds.map((bird, i) => (
-        <Flyer
-          key={i}
-          clock={clock}
-          track={tracks[i]}
-          bird={bird}
-          opacity={group.opacity}
-        />
+        <Flyer key={i} clock={clock} track={tracks[i]} bird={bird} />
       ))}
     </>
   );
