@@ -3,6 +3,7 @@ import type { Tier } from '../../food/models/foodEntry';
 import { allWordsPrefix, keyWords, wordsOf } from '../../food/models/foodQuery';
 import { scoreResult } from '../../food/models/foodRanking';
 import { FoodSource } from '../../food/models/foodSource';
+import type { Vocabulary } from '../../food/models/spelling';
 import { fiberField } from '../../food/models/servings';
 
 /** Built from USDA data, synced from the backend. Nutrition per 100 g. */
@@ -77,6 +78,8 @@ type Entry = { food: CommonFood; result: SearchResult; words: string[] };
 export type CommonFoodIndex = {
   entries: Entry[];
   aliases: Map<string, string[]>;
+  /** For spelling correction. */
+  vocabulary: Vocabulary;
 };
 
 export function buildCommonIndex(foods: CommonFood[]): CommonFoodIndex {
@@ -94,12 +97,17 @@ export function buildCommonIndex(foods: CommonFood[]): CommonFoodIndex {
       ],
     };
   });
-  return { entries, aliases };
+  const vocabulary = new Map<string, number>();
+  for (const { words } of entries)
+    for (const w of new Set(words))
+      vocabulary.set(w, (vocabulary.get(w) ?? 0) + 1);
+  return { entries, aliases, vocabulary };
 }
 
 export const emptyCommonIndex: CommonFoodIndex = {
   entries: [],
   aliases: new Map(),
+  vocabulary: new Map(),
 };
 
 export const aliasesOf = (index: CommonFoodIndex) => (r: SearchResult) =>

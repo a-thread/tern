@@ -7,9 +7,9 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
-import type { ColorToken } from '../../theme/palette';
 import { themedStyles, useTheme } from '../../theme/useTheme';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
+import Flock from '../Flock/Flock';
 import LoadingBird from '../LoadingBird/LoadingBird';
 
 /** Loops 0 → 1 over `ms`, offset by `start` so things on screen aren't in step. */
@@ -39,115 +39,15 @@ function useLap(start: number, ms: number) {
   return t;
 }
 
-/** Another bird crossing the sky behind the main one. Smaller and paler reads as farther away. */
-type Flyer = {
-  /** How far across it is at the start, so some are already in view. */
-  start: number;
-  /** Time to cross, in ms. */
-  ms: number;
-  size: number;
-  /** Height in the sky, as a fraction of the screen. */
-  top: number;
-  color: ColorToken;
-  /** Wingbeat speed; farther birds beat slower. */
-  speed: number;
-  /** How much it rises and falls on the way, in points. */
-  drift: number;
-};
-
 class Scene {
-  static readonly FLOCK: Flyer[] = [
-    {
-      start: 0.12,
-      ms: 9500,
-      size: 34,
-      top: 0.2,
-      color: 'waterLight',
-      speed: 1.1,
-      drift: 8,
-    },
-    {
-      start: 0.58,
-      ms: 12000,
-      size: 24,
-      top: 0.3,
-      color: 'dove',
-      speed: 0.95,
-      drift: 12,
-    },
-    {
-      start: 0.82,
-      ms: 8500,
-      size: 40,
-      top: 0.7,
-      color: 'waterMid',
-      speed: 1.2,
-      drift: 9,
-    },
-    {
-      start: 0.36,
-      ms: 13000,
-      size: 22,
-      top: 0.8,
-      color: 'dove',
-      speed: 1.0,
-      drift: 6,
-    },
-  ];
+  // The big tern beats a little quicker than the sprite's own pace, and rides up and down with it.
+  static readonly BEAT_MS = 750;
+  static readonly BOB = 2;
   static readonly STREAKS: Streak[] = [
     { start: 0.1, ms: 1900, top: 0.43, length: 70 },
     { start: 0.55, ms: 2500, top: 0.52, length: 110 },
     { start: 0.8, ms: 1600, top: 0.6, length: 50 },
   ];
-}
-
-function Crossing({
-  bird,
-  width,
-  height,
-}: {
-  bird: Flyer;
-  width: number;
-  height: number;
-}) {
-  const { colors } = useTheme();
-  const s = useStyles();
-  const t = useLap(bird.start, bird.ms);
-  // Up and down on the way across, a little nearer in the middle than at either edge.
-  const wobble = [0, 0.25, -0.1, 0.45, 0.15, -0.2, 0.3, 0, 0.2, -0.1, 0].map(
-    (f) => f * bird.drift,
-  );
-  const translateX = t.interpolate({
-    inputRange: [0, 1],
-    outputRange: [-bird.size * 1.5, width + bird.size * 0.5],
-  });
-  const translateY = t.interpolate({
-    inputRange: wobble.map((_, i) => i / (wobble.length - 1)),
-    outputRange: wobble,
-  });
-  const scale = t.interpolate({
-    inputRange: [0, 0.5, 1],
-    outputRange: [0.8, 1, 0.9],
-  });
-  return (
-    <Animated.View
-      pointerEvents='none'
-      style={[
-        s.flyer,
-        {
-          top: height * bird.top,
-          transform: [{ translateX }, { translateY }, { scale }],
-        },
-      ]}
-    >
-      <LoadingBird
-        decorative
-        size={bird.size}
-        color={colors[bird.color]}
-        speed={bird.speed}
-      />
-    </Animated.View>
-  );
 }
 
 /** A faint line of wind sliding the other way, so the main bird seems to be moving forward. */
@@ -194,8 +94,9 @@ export default function LoadingScreen({ background }: { background?: string }) {
   const s = useStyles();
   const { width, height } = useWindowDimensions();
   const still = useReduceMotion();
+  const paper = background ?? colors.paper;
   return (
-    <View style={[s.screen, { backgroundColor: background ?? colors.paper }]}>
+    <View style={[s.screen, { backgroundColor: paper }]}>
       {still
         ? null
         : Scene.STREAKS.map((streak, i) => (
@@ -206,17 +107,13 @@ export default function LoadingScreen({ background }: { background?: string }) {
               height={height}
             />
           ))}
-      {still
-        ? null
-        : Scene.FLOCK.map((bird, i) => (
-            <Crossing
-              key={`bird-${i}`}
-              bird={bird}
-              width={width}
-              height={height}
-            />
-          ))}
-      <LoadingBird size={72} />
+      <Flock width={width} height={height} />
+      <LoadingBird
+        size={72}
+        backing={paper}
+        beatMs={Scene.BEAT_MS}
+        bob={Scene.BOB}
+      />
     </View>
   );
 }
@@ -229,7 +126,6 @@ const useStyles = themedStyles(({ colors }) =>
       justifyContent: 'center',
       overflow: 'hidden',
     },
-    flyer: { position: 'absolute', left: 0 },
     streak: {
       position: 'absolute',
       left: 0,

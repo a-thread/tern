@@ -287,50 +287,39 @@ export function cutHeldBack(
 export const worthSuggesting = (suggested: number, currentTarget: number) =>
   Math.abs(suggested - currentTarget) >= AdaptiveTarget.MIN_DIFFERENCE;
 
-export type EnergyWeek = {
-  weekEnd: string;
-  burn: number | null;
-  intake: number | null;
+/** The estimate as it stood once `day` was over; burn is null while still learning. */
+export type EnergyPoint = {
+  day: string;
+  burn: { kcal: number; low: number; high: number; meanIntake: number } | null;
 };
 
-/** Oldest first; burn is null while still learning. */
-export function weeklyEnergy(input: {
+/**
+ * The estimate at `count` points, `stepDays` apart and ending yesterday, oldest first. Every
+ * point looks back the full window: over a shorter one, water weight outweighs the answer.
+ */
+export function energyHistory(input: {
   foodByDay: Record<string, readonly Logged[]>;
   skippedByDay?: Record<string, readonly Meal[]>;
   weighs: readonly Weigh[];
   today: string;
-  weeks: number;
+  count: number;
+  stepDays: number;
   excludedDays?: ReadonlySet<string>;
-}): EnergyWeek[] {
-  const complete = new Set(
-    completeDays(input.foodByDay, input.skippedByDay, input.excludedDays),
-  );
-  return Array.from({ length: input.weeks }, (_, k) => {
-    const w = input.weeks - 1 - k;
-    // The estimate as it stood the day after this week ended.
-    const asOf = addDays(input.today, -7 * w);
-    const weekEnd = addDays(asOf, -1);
-    const days = Array.from({ length: 7 }, (_, i) =>
-      addDays(weekEnd, -i),
-    ).filter((d) => complete.has(d));
-    const intake = days.length
-      ? Math.round(
-          days.reduce(
-            (s, d) =>
-              s +
-              input.foodByDay[d].reduce(
-                (t, e) => t + e.calories * e.servings,
-                0,
-              ),
-            0,
-          ) / days.length,
-        )
-      : null;
+}): EnergyPoint[] {
+  return Array.from({ length: input.count }, (_, i) => {
+    const asOf = addDays(input.today, -input.stepDays * (input.count - 1 - i));
     const est = estimateBurn({ ...input, today: asOf });
     return {
-      weekEnd,
-      burn: est.status === EnergyStatus.Ready ? est.kcal : null,
-      intake,
+      day: addDays(asOf, -1),
+      burn:
+        est.status === EnergyStatus.Ready
+          ? {
+              kcal: est.kcal,
+              low: est.low,
+              high: est.high,
+              meanIntake: est.meanIntake,
+            }
+          : null,
     };
   });
 }
