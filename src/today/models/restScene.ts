@@ -13,7 +13,7 @@ export class Sprite {
   static readonly BRAKE_COUNT = 3;
   static readonly LANDED_START = 8;
   static readonly REST_FRAME = 15;
-  static readonly RUFFLE_FRAME = 11;
+  static readonly RUFFLE_FRAME = 12;
 
   /** The feet in the resting frame, in sprite pixels: the point the bird is placed by. */
   static readonly ANCHOR = { x: 72, y: 130 };
@@ -54,7 +54,7 @@ export class RestScenes {
     TILT: 0.9,
   };
   /** Off the edge of the scene, where it comes from and goes to. */
-  static readonly FAR = { x: 310, y: 14 };
+  static readonly FAR = { x: 310, y: 44 };
   /** Where sky meets water. */
   static readonly HORIZON = 82;
   /** At dusk it sinks half below the horizon (the water covers it). */
@@ -151,7 +151,7 @@ const cubic = (a: number, b: number, c: number, d: number, t: number) => {
 const pathX = (t: number) =>
   cubic(RestScenes.FAR.x, 240, 190, RestScenes.REST.x, t);
 const pathY = (t: number) =>
-  cubic(RestScenes.FAR.y, -6, 24, RestScenes.REST.y, t);
+  cubic(RestScenes.FAR.y, 42, 50, RestScenes.REST.y, t);
 
 /** The frame in the air: the five-frame wingbeat, looping. */
 const flapFrame = (sinceMs: number) =>

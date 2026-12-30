@@ -9,6 +9,7 @@ import {
   Sprite,
   SceneMotion,
 } from './restScene';
+import { SceneCanvas } from '../components/RestScene/models/sceneCanvas';
 
 /** The size of a PNG in assets/, read from its header. */
 const pngSize = (name: string) => {
@@ -83,6 +84,20 @@ describe('the rest day scene', () => {
       bottom: lower(RestScenes.DUSK.waterBottom),
     });
   });
+
+  it.each([SceneMotion.Arriving, SceneMotion.Leaving] as const)(
+    'keeps its raised wings below the top of the card while %s',
+    (motion) => {
+      // The highest painted row of any airborne frame on the 1x sheet.
+      const wingTip = 2;
+      for (let ms = 0; ms <= FLIGHT_MS; ms += 10) {
+        const { bird } = poseAt(motion, ms, 0);
+        if (birdBox(bird, 1).left >= SceneCanvas.WIDTH) continue;
+        const top = bird.y - (Sprite.ANCHOR.y - wingTip) * Sprite.SCALE;
+        expect(top).toBeGreaterThanOrEqual(0);
+      }
+    },
+  );
 
   describe('arriving', () => {
     it('begins with a day sky and the tern off the edge, in the air', () => {
