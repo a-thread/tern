@@ -5,7 +5,15 @@ import { render, act } from '@testing-library/react-native';
 import { useCountUp } from '../../hooks/useAnimatedNumber';
 import { AnimatedNumber, CountUp } from './AnimatedNumber';
 
-beforeEach(() => jest.useFakeTimers());
+let mockStill = false;
+jest.mock('@shared/hooks/useReduceMotion', () => ({
+  useReduceMotion: () => mockStill,
+}));
+
+beforeEach(() => {
+  mockStill = false;
+  jest.useFakeTimers();
+});
 afterEach(() => jest.useRealTimers());
 
 const play = (ms: number) => {
@@ -34,6 +42,23 @@ describe('CountUp', () => {
     expect(() => getByText('5,000')).toThrow();
     play(2100);
     getByText('5,000');
+  });
+});
+
+describe('with Reduce Motion on', () => {
+  beforeEach(() => {
+    mockStill = true;
+  });
+
+  it('shows the target at once, without counting up', () => {
+    const { getByText } = render(<CountUp target={6842} />);
+    getByText('6,842');
+  });
+
+  it('shows a new value at once', () => {
+    const { getByText, rerender } = render(<AnimatedNumber value={1240} />);
+    rerender(<AnimatedNumber value={1280} />);
+    getByText('1,280');
   });
 });
 
