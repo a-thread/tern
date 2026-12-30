@@ -78,6 +78,35 @@ describe('useNewLogs', () => {
     expect(second.onNew).not.toHaveBeenCalled();
   });
 
+  it('plays on return when the screen is covered before it could', () => {
+    const { onNew, update } = watch();
+    wait();
+    mockFocused = false;
+    update(meals('f'));
+    mockFocused = true;
+    update();
+    wait(100);
+    mockFocused = false;
+    update();
+    wait();
+    expect(onNew).not.toHaveBeenCalled();
+
+    mockFocused = true;
+    update();
+    wait();
+    expect(onNew).toHaveBeenCalledTimes(1);
+  });
+
+  it('counts a log again after everything was removed', () => {
+    const { onNew, update } = watch();
+    update(meals('g'));
+    wait();
+    update(meals());
+    update(meals('g'));
+    wait();
+    expect(onNew).toHaveBeenCalledTimes(2);
+  });
+
   it('does not count another day as it loads', () => {
     const { onNew, update } = watch();
     mockDay = '2026-12-28';

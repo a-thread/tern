@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react-native';
 
-import { LogKind } from '../models/logKind';
+import { LogKind } from '@shared/components/LogReward/models/logKind';
 import { useDayLogs } from './useDayLogs';
 
 const mockDay = '2026-12-29';
@@ -9,10 +9,10 @@ let mockLoadedDay = mockDay;
 jest.mock('@shared/state/ViewedDayContext', () => ({
   useViewedDay: () => ({ day: mockDay }),
 }));
-jest.mock('@/domain/settings/SettingsContext', () => ({
+jest.mock('../../domain/settings/SettingsContext', () => ({
   useSettings: () => ({ settings: { trackFood: mockTrackFood } }),
 }));
-jest.mock('@/domain/food/FoodContext', () => ({
+jest.mock('../../domain/food/FoodContext', () => ({
   useFood: () => ({
     loadedDay: mockLoadedDay,
     foodLog: [{ id: 'f1', meal: 'lunch' }],

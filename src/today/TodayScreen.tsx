@@ -27,7 +27,7 @@ import { useTodayTips } from './hooks/useTodayTips';
 import { TipOverlay } from '@shared/components/TipOverlay/TipOverlay';
 import { WaterSplashLayer } from '@shared/components/WaterSplashLayer/WaterSplashLayer';
 import { LogRewardLayer } from '@shared/components/LogReward/LogRewardLayer';
-import { useDayLogs } from '@shared/components/LogReward/hooks/useDayLogs';
+import { useDayLogs } from './hooks/useDayLogs';
 
 export default function TodayScreen() {
   const s = useStyles();

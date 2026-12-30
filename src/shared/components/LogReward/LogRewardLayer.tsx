@@ -22,6 +22,9 @@ import { Rewards } from './models/rewards';
 import type { LogKind } from './models/logKind';
 import type { DayLogs } from './models/logged';
 
+/** The target for rows folded out of sight, so their rewards still burst from the list. */
+export const FOLDED_ROWS = 'folded';
+
 class Origin {
   /** A tall card bursts from near its title, not its middle. */
   static readonly FROM_TOP = 30;
@@ -79,7 +82,10 @@ export function LogRewardLayer({
   const play = useCallback(
     async ({ kind, spot }: NewLog) => {
       if (still) return;
-      const target = targets.get(`${kind}:${spot}`) ?? targets.get(kind);
+      const target =
+        targets.get(`${kind}:${spot}`) ??
+        targets.get(kind) ??
+        targets.get(FOLDED_ROWS);
       const [layer, box] = await Promise.all([
         measureInWindow(layerRef),
         target ? measureInWindow(target) : null,

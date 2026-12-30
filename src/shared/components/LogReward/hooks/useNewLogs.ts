@@ -24,13 +24,25 @@ export function useNewLogs(logs: DayLogs, onNew: (log: NewLog) => void) {
   const { day } = useViewedDay();
   const known = useRef(new Map<string, Set<string>>());
   const focusedAt = useRef<number | null>(null);
-  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  // Rewards still waiting for the screen to clear, with the logs they're for.
+  const timers = useRef(
+    new Map<ReturnType<typeof setTimeout>, { key: string; ids: string[] }>(),
+  );
   const notify = useRef(onNew);
   notify.current = onNew;
 
   useEffect(() => {
     if (!focused) {
       focusedAt.current = null;
+      // Covered before it played: it would be lost behind, so count it as new again.
+      timers.current.forEach(({ key, ids }, timer) => {
+        clearTimeout(timer);
+        ids.forEach((id) => {
+          known.current.get(key)?.delete(id);
+          rewarded.delete(id);
+        });
+      });
+      timers.current.clear();
       return;
     }
     focusedAt.current ??= Date.now();
@@ -44,6 +56,11 @@ export function useNewLogs(logs: DayLogs, onNew: (log: NewLog) => void) {
         known.current.set(key, new Set(entries.map((e) => e.id)));
         continue;
       }
+      // All removed: logging it again counts, even under the same id (a night's).
+      if (!entries.length) {
+        seen.forEach((id) => rewarded.delete(id));
+        seen.clear();
+      }
       const fresh = entries.filter((e) => !seen.has(e.id));
       fresh.forEach((e) => seen.add(e.id));
       const news = fresh.filter((e) => !rewarded.has(e.id));
@@ -53,12 +70,12 @@ export function useNewLogs(logs: DayLogs, onNew: (log: NewLog) => void) {
         timers.current.delete(timer);
         notify.current({ kind, spot: news[0].spot });
       }, wait);
-      timers.current.add(timer);
+      timers.current.set(timer, { key, ids: news.map((e) => e.id) });
     }
   });
 
   useEffect(() => {
     const pending = timers.current;
-    return () => pending.forEach(clearTimeout);
+    return () => pending.forEach((_, timer) => clearTimeout(timer));
   }, []);
 }

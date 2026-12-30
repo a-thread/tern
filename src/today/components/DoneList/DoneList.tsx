@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 
 import { FootNote, Group, GroupLabel, Row } from '@shared/components/ui';
-import { LogRewardTarget } from '@shared/components/LogReward/LogRewardLayer';
+import {
+  FOLDED_ROWS,
+  LogRewardTarget,
+} from '@shared/components/LogReward/LogRewardLayer';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { dayWord } from '@shared/utils/date';
 import type { DoneRow } from '../../hooks/todayItem';
@@ -55,14 +58,15 @@ export function DoneList({
       <GroupLabel>{heading}</GroupLabel>
       {folded && openedOn !== day ? (
         <Group>
-          <Row
-            key='fold'
-            title={foldSummary(briefs)}
-            icon={<DoneBadge />}
-            chevron
-            onPress={() => setOpenedOn(day)}
-            accessibilityLabel={foldLabel(heading, briefs)}
-          />
+          <LogRewardTarget key='fold' name={FOLDED_ROWS}>
+            <Row
+              title={foldSummary(briefs)}
+              icon={<DoneBadge />}
+              chevron
+              onPress={() => setOpenedOn(day)}
+              accessibilityLabel={foldLabel(heading, briefs)}
+            />
+          </LogRewardTarget>
           {done.flatMap(({ key, row }) =>
             folded.some((f) => f.key === key)
               ? // Inline controls stay visible while their row is folded.
