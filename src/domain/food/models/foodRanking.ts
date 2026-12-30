@@ -202,8 +202,14 @@ export function stableMerge(
 ): RankedFood[] {
   const latest = new Map(ranked.map((r) => [r.id, r]));
   const ids = new Set(shown.map((r) => r.id));
-  return dedupeFoods([
+  const merged = dedupeFoods([
     ...shown.map((r) => latest.get(r.id) ?? r),
     ...ranked.filter((r) => !ids.has(r.id)),
-  ]).slice(0, limit);
+  ]);
+  // Only new rows are dropped as repeats: a later answer mustn't take one off the screen.
+  const byId = new Map(merged.map((r) => [r.id, r]));
+  return [
+    ...shown.map((r) => byId.get(r.id) ?? latest.get(r.id) ?? r),
+    ...merged.filter((r) => !ids.has(r.id)),
+  ].slice(0, limit);
 }

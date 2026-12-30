@@ -226,6 +226,12 @@ describe('stableMerge', () => {
     expect(ids(stableMerge([shown], [late]))).toEqual(['mine']);
   });
 
+  it('never drops a shown row, even one that now reads like another', () => {
+    const shown = [ranked('a', 600), ranked('b', 500)];
+    const latest = shown.map((r) => ({ ...r, name: 'Oats' }));
+    expect(ids(stableMerge(shown, latest))).toEqual(['a', 'b']);
+  });
+
   it('stops at the limit without pushing out a shown row', () => {
     const merged = stableMerge(
       [ranked('a', 600), ranked('b', 500)],
