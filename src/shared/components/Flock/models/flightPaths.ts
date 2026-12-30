@@ -12,59 +12,12 @@ export interface Sky {
   height: number;
 }
 
-/** How one bird strays from its group's path. */
-export interface Wingmate {
-  /** How far ahead of the group's leader it flies, as a fraction of a lap. */
-  lead: number;
-  /** Its place beside the path, in points. */
-  dx: number;
-  dy: number;
-  /** How far it rises and falls on its own, in points, and how many times a lap (a whole number). */
-  bob: number;
-  bobs: number;
-}
-
-export enum Pose {
-  Flap = 'flap',
-  Glide = 'glide',
-  Bank = 'bank',
-}
-
-export interface Keys {
-  at: number[];
-  values: number[];
-}
-
-/** Keyframes for one lap of the clock, ready for `Animated` interpolation. */
-export interface Track {
-  at: number[];
-  x: number[];
-  y: number[];
-  /** Heading in degrees, 0 flying right and clockwise positive. It never jumps by a half turn. */
-  angle: number[];
-  /** Vertical scale: -1 when flying left, so the bird stays belly down. It has its own keys. */
-  rollAt: number[];
-  roll: number[];
-  /** For each pose, 1 while the bird holds it and 0 otherwise. */
-  poses: Record<Pose, Keys>;
-}
-
-class Sampling {
-  static readonly STEPS = 180;
-  /** How close either side of the wrap a key may sit. */
-  static readonly EPSILON = 1e-4;
-  static readonly HEADING_STEP = 1e-3;
-  /** A bird banks while its heading is this close to vertical (as a cosine). */
-  static readonly BANKING = 0.35;
-  static readonly GLIDES_PER_LAP = 8;
-  /** The share of each of those stretches spent gliding, unless the bird is climbing. */
-  static readonly GLIDE_SHARE = 0.3;
-}
-
 /** A tall figure eight, like the terns' own route over the Atlantic. */
 export function tallEight({ width, height }: Sky): FlightPath {
+  // Kept in from the ends of a wide sky, where the turns would be hairpins.
+  const reach = Math.min(width * 0.36, height * 0.6);
   return (p) => ({
-    x: width * (0.5 + 0.36 * Math.sin(4 * Math.PI * p)),
+    x: width * 0.5 + reach * Math.sin(4 * Math.PI * p),
     y: height * (0.5 + 0.36 * Math.sin(2 * Math.PI * p)),
   });
 }
@@ -72,121 +25,103 @@ export function tallEight({ width, height }: Sky): FlightPath {
 /** A wide figure eight low in the sky. */
 export function wideEight({ width, height }: Sky): FlightPath {
   return (p) => ({
-    x: width * (0.5 + 0.38 * Math.sin(2 * Math.PI * p)),
+    x: width * (0.5 + 0.36 * Math.sin(2 * Math.PI * p)),
     y: height * (0.78 + 0.09 * Math.sin(4 * Math.PI * p)),
   });
 }
 
+class Loops {
+  /** Where across the sky each loop-the-loop sits. */
+  static readonly CENTRES = [0.25, 0.75];
+  /** How far a loop swings out either side, as a share of the sky's width. */
+  static readonly REACH = 0.19;
+  /** The share of the way across spent in each loop, for one that size. */
+  static readonly SPAN = 0.35;
+}
+
+/** Eases from 0 to 1. */
+const ease = (t: number) => {
+  const part = Math.min(1, Math.max(0, t));
+  return part * part * (3 - 2 * part);
+};
+
 /** Left to right with two loop-the-loops, starting and ending out of sight. */
 export function loopTheLoop({ width, height }: Sky): FlightPath {
-  const margin = width * 0.25;
-  const reach = width * 0.16;
-  // Flattened on a wide sky: a round loop would leave the top, and a narrower one wouldn't loop.
-  const rise = Math.min(reach, height * 0.14);
+  const margin = width * 0.2;
+  const across = width + 2 * margin;
+  // Kept low on a wide sky, where a round loop would leave the top.
+  const rise = Math.min(width * Loops.REACH, height * 0.125);
+  const reach = Math.min(width * Loops.REACH, rise * 1.5);
+  const span = (Loops.SPAN * reach) / (width * Loops.REACH);
   return (p) => {
-    const turn = 4 * Math.PI * p;
+    const x = -margin + across * p;
+    const turned = Loops.CENTRES.reduce((sum, centre) => {
+      const from = (margin + centre * width) / across - span / 2;
+      return sum + ease((p - from) / span);
+    }, 0);
+    const turn = 2 * Math.PI * turned;
     return {
-      x: -margin + (width + 2 * margin) * p + reach * Math.sin(turn),
-      y: height * 0.3 - rise * (1 - Math.cos(turn)),
+      x: x + reach * Math.sin(turn),
+      y: height * 0.33 - rise * (1 - Math.cos(turn)),
     };
   };
 }
 
-const wrap = (n: number) => ((n % 1) + 1) % 1;
-
-function heading(path: FlightPath, p: number): number {
-  const a = path(p - Sampling.HEADING_STEP);
-  const b = path(p + Sampling.HEADING_STEP);
-  return (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-}
-
-/** Cuts from one value to the next: easing would show a bird edge on, or half in two poses. */
-function cutKeys(at: number[], values: number[]): Keys {
-  const keys: Keys = { at: [at[0]], values: [values[0]] };
-  for (let i = 1; i < at.length; i++) {
-    const middle = (at[i - 1] + at[i]) / 2;
-    // Keys either side of the path's own seam are already too close to cut between.
-    if (
-      values[i] !== values[i - 1] &&
-      at[i] - at[i - 1] > 4 * Sampling.EPSILON
-    ) {
-      keys.at.push(middle - Sampling.EPSILON, middle);
-      keys.values.push(values[i - 1], values[i]);
-    }
-    keys.at.push(at[i]);
-    keys.values.push(values[i]);
-  }
-  return keys;
-}
-
-function poseAt(angle: number, u: number, mate: Wingmate): Pose {
-  const radians = (angle * Math.PI) / 180;
-  if (Math.abs(Math.cos(radians)) < Sampling.BANKING) return Pose.Bank;
-  // Each bird's lead sets it apart, so they don't all stop beating together.
-  const stretch = wrap(u * Sampling.GLIDES_PER_LAP + mate.lead * 37);
-  const climbing = Math.sin(radians) < -0.2;
-  return !climbing && stretch < Sampling.GLIDE_SHARE ? Pose.Glide : Pose.Flap;
-}
-
-/** One lap for a bird that is `start` of the way round when the clock reads 0. */
-export function sampleTrack(
-  path: FlightPath,
-  start: number,
-  mate: Wingmate,
-): Track {
-  const offset = wrap(start + mate.lead);
-  // The clock time at which this bird reaches the end of the path and starts again.
-  const seam = 1 - offset;
-  const grid = Array.from(
-    { length: Sampling.STEPS + 1 },
-    (_, i) => i / Sampling.STEPS,
-  );
-  // Keys hard against the seam, so a path that ends off screen jumps back instead of sweeping.
-  const at =
-    offset === 0
-      ? grid
-      : [
-          ...grid.filter((u) => Math.abs(u - seam) > 2 * Sampling.EPSILON),
-          seam - Sampling.EPSILON,
-          seam,
-        ].sort((a, b) => a - b);
-
-  const track = { at, x: [], y: [], angle: [] } as Pick<
-    Track,
-    'at' | 'x' | 'y' | 'angle'
-  >;
-  const roll: number[] = [];
-  const held: Pose[] = [];
-  at.forEach((u, i) => {
-    const p = u < seam ? u + offset : u - seam;
-    const { x, y } = path(p);
-    let angle = heading(path, p);
-    if (i > 0) {
-      const last = track.angle[i - 1];
-      angle -= 360 * Math.round((angle - last) / 360);
-    }
-    track.x.push(x + mate.dx);
-    track.y.push(
-      y + mate.dy + mate.bob * Math.sin(2 * Math.PI * mate.bobs * u + mate.dx),
-    );
-    track.angle.push(angle);
-    roll.push(Math.cos((angle * Math.PI) / 180) < 0 ? -1 : 1);
-    held.push(poseAt(angle, u, mate));
+/** Straight over from left to right on a long, shallow wave, high and far off. */
+export function passOver({ width, height }: Sky): FlightPath {
+  const margin = width * 0.2;
+  return (p) => ({
+    x: -margin + (width + 2 * margin) * p,
+    y: height * (0.11 - 0.03 * p + 0.01 * Math.sin(4 * Math.PI * p)),
   });
-  const shows = (pose: Pose) =>
-    cutKeys(
-      at,
-      held.map((p) => (p === pose ? 1 : 0)),
-    );
-  const flips = cutKeys(at, roll);
-  return {
-    ...track,
-    rollAt: flips.at,
-    roll: flips.values,
-    poses: {
-      [Pose.Flap]: shows(Pose.Flap),
-      [Pose.Glide]: shows(Pose.Glide),
-      [Pose.Bank]: shows(Pose.Bank),
-    },
+}
+
+class Pace {
+  static readonly STEPS = 400;
+  /** How much faster than level a bird flies straight down, and slower straight up. */
+  static readonly DIVE = 0.35;
+  /** How sharply a bird slows to turn: in a turn of this radius, in points, to half its speed. */
+  static readonly TURNING = 15;
+}
+
+/** The same path flown at a bird's pace: quicker diving, slower climbing and slower in tight turns. */
+export function paced(path: FlightPath): FlightPath {
+  const elapsed = [0];
+  const leg = (i: number) => {
+    const a = path((i - 1) / Pace.STEPS);
+    const b = path(i / Pace.STEPS);
+    return { x: b.x - a.x, y: b.y - a.y };
   };
+  let last = leg(0);
+  for (let i = 1; i <= Pace.STEPS; i++) {
+    const next = leg(i);
+    const length = Math.hypot(next.x, next.y);
+    const turned = Math.atan2(
+      last.x * next.y - last.y * next.x,
+      last.x * next.x + last.y * next.y,
+    );
+    const effort = length + Pace.TURNING * Math.abs(turned);
+    elapsed.push(elapsed[i - 1] + effort / (1 + (Pace.DIVE * next.y) / length));
+    last = next;
+  }
+  const lap = elapsed[Pace.STEPS];
+  return (u) => {
+    const laps = Math.floor(u);
+    const time = (u - laps) * lap;
+    const i = lastAtOrBefore(elapsed, time);
+    const part = (time - elapsed[i]) / (elapsed[i + 1] - elapsed[i]);
+    return path(laps + (i + part) / Pace.STEPS);
+  };
+}
+
+/** The index of the last of the rising `values` that isn't past `limit`, leaving one after it. */
+function lastAtOrBefore(values: number[], limit: number): number {
+  let low = 0;
+  let high = values.length - 1;
+  while (high - low > 1) {
+    const middle = (low + high) >> 1;
+    if (values[middle] <= limit) low = middle;
+    else high = middle;
+  }
+  return low;
 }

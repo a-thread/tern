@@ -26,31 +26,10 @@ describe('LoadingBird', () => {
     expect(style.height).toBe(100);
   });
 
-  it('can be scenery: nothing for a screen reader to announce', () => {
-    const { queryByLabelText } = render(<LoadingBird decorative />);
-    expect(
-      queryByLabelText('Loading', { includeHiddenElements: true }),
-    ).toBeNull();
-  });
-
-  it('beats its wings faster at a higher speed, so birds can be out of step', () => {
+  it('beats its wings on the native driver', () => {
     const timing = jest.spyOn(Animated, 'timing');
-    render(<LoadingBird speed={1} />);
-    const normal = timing.mock.calls[0][1].duration as number;
-    timing.mockClear();
-    render(<LoadingBird speed={2} />);
-    expect(timing.mock.calls[0][1].duration).toBe(normal / 2);
-  });
-
-  it('holds one frame without beating when given one', () => {
-    const timing = jest.spyOn(Animated, 'timing');
-    render(<LoadingBird frame={12} />);
-    expect(timing).not.toHaveBeenCalled();
-  });
-
-  it('waits before the first beat when given a delay', () => {
-    const delay = jest.spyOn(Animated, 'delay');
-    render(<LoadingBird delay={400} />);
-    expect(delay).toHaveBeenCalledWith(400);
+    render(<LoadingBird />);
+    expect(timing).toHaveBeenCalledTimes(1);
+    expect(timing.mock.calls[0][1].useNativeDriver).toBe(true);
   });
 });

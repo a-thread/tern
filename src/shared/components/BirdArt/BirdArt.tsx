@@ -1,0 +1,72 @@
+import React from 'react';
+import { Animated, Image, StyleSheet, View } from 'react-native';
+
+import { Wingbeat } from './models/wingbeat';
+
+class Sheet {
+  // bird-sprite.png: 16 frames, each 260 x 560 px, laid out horizontally (4160 x 560).
+  // The beak is anchored at the same pixel in every cell, so the bird stays put.
+  static readonly SOURCE = require('../../../../assets/bird-sprite.png');
+  static readonly FRAME_ASPECT = 560 / 260;
+  // The art leaves room in its cell, so it's drawn larger than the footprint, about its centre.
+  static readonly ART_SCALE = 1.25;
+}
+
+interface BirdArtProps {
+  /** Width of the bird in points. The footprint is a square this size; the wings sweep past it vertically. */
+  size: number;
+  /** Flat colour for the silhouette. Leave out to keep the sprite's own orange. */
+  color?: string;
+  /** The frame showing (0–15), driven by an animation that cuts between whole numbers. */
+  frame: Animated.AnimatedInterpolation<number>;
+}
+
+/** The flying tern, one frame of its sprite sheet at a time. Says nothing to a screen reader. */
+export default function BirdArt({ size, color, frame }: BirdArtProps) {
+  // One uniform scale on both axes, so the bird is never squished.
+  const frameW = size * Sheet.ART_SCALE;
+  const frameH = frameW * Sheet.FRAME_ASPECT;
+  return (
+    <View
+      style={{ width: size, height: size }}
+      importantForAccessibility='no-hide-descendants'
+    >
+      {/* Fixed clipping window onto the sheet: never moves, never scales. */}
+      <View
+        pointerEvents='none'
+        style={[
+          styles.viewport,
+          {
+            width: frameW,
+            height: frameH,
+            top: (size - frameH) / 2,
+            left: (size - frameW) / 2,
+          },
+        ]}
+      >
+        <Animated.View
+          style={{
+            width: frameW * Wingbeat.FRAME_COUNT,
+            height: frameH,
+            transform: [{ translateX: Animated.multiply(frame, -frameW) }],
+          }}
+        >
+          <Image
+            source={Sheet.SOURCE}
+            resizeMode='stretch'
+            tintColor={color}
+            style={styles.sheet}
+          />
+        </Animated.View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  viewport: {
+    position: 'absolute',
+    overflow: 'hidden',
+  },
+  sheet: { width: '100%', height: '100%' },
+});

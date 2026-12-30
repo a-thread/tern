@@ -2,7 +2,7 @@ import React from 'react';
 import { AccessibilityInfo, Animated } from 'react-native';
 import { act, render } from '@testing-library/react-native';
 
-import LoadingBird from '../LoadingBird/LoadingBird';
+import BirdArt from '../BirdArt/BirdArt';
 import Flock from './Flock';
 
 afterEach(() => jest.restoreAllMocks());
@@ -18,7 +18,7 @@ describe('Flock', () => {
       <Flock width={400} height={800} />,
     );
     await act(async () => {});
-    expect(UNSAFE_getAllByType(LoadingBird).length).toBeGreaterThan(3);
+    expect(UNSAFE_getAllByType(BirdArt).length).toBeGreaterThan(3);
     expect(queryByRole('progressbar')).toBeNull();
     expect(timing.mock.calls.every(([, c]) => c.useNativeDriver)).toBe(true);
   });

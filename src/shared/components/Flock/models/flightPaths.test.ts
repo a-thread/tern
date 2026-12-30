@@ -1,26 +1,19 @@
-import {
-  loopTheLoop,
-  Pose,
-  sampleTrack,
-  tallEight,
-  wideEight,
-  type Wingmate,
-} from './flightPaths';
+import { loopTheLoop, paced, tallEight, wideEight } from './flightPaths';
 
 const sky = { width: 400, height: 800 };
-const leader: Wingmate = { lead: 0, dx: 0, dy: 0, bob: 0, bobs: 1 };
+const wide = { width: 914, height: 411 };
 
-const steps = (values: number[]) =>
-  values.slice(1).map((v, i) => Math.abs(v - values[i]));
-
-/** What `Animated` shows at clock time `u`. */
-function valueAt(at: number[], values: number[], u: number) {
-  const i = Math.max(
-    1,
-    at.findIndex((key) => key >= u),
-  );
-  const k = (u - at[i - 1]) / (at[i] - at[i - 1]);
-  return values[i - 1] + (values[i] - values[i - 1]) * k;
+/** Headings in radians along a path, each carrying on from the last. */
+function headings(path: ReturnType<typeof tallEight>, steps = 400) {
+  const out: number[] = [];
+  for (let i = 0; i < steps; i++) {
+    const a = path(i / steps);
+    const b = path((i + 1) / steps);
+    const angle = Math.atan2(b.y - a.y, b.x - a.x);
+    const last = i > 0 ? out[i - 1] : angle;
+    out.push(angle - 2 * Math.PI * Math.round((angle - last) / (2 * Math.PI)));
+  }
+  return out;
 }
 
 describe('flight paths', () => {
@@ -42,95 +35,56 @@ describe('flight paths', () => {
     expect(path(1).x).toBeGreaterThan(sky.width);
   });
 
-  it.each([sky, { width: 914, height: 411 }])(
+  it.each([sky, wide])(
     'turns all the way over twice in the loop-the-loop, without leaving a %p sky',
     (size) => {
-      const { angle, y } = sampleTrack(loopTheLoop(size), 0, leader);
-      expect(Math.abs(angle[angle.length - 1] - angle[0])).toBeCloseTo(720, 0);
-      expect(Math.min(...y)).toBeGreaterThanOrEqual(0);
+      const path = loopTheLoop(size);
+      const angles = headings(path);
+      expect(Math.abs(angles[angles.length - 1] - angles[0])).toBeCloseTo(
+        4 * Math.PI,
+        1,
+      );
+      for (let p = 0; p <= 1; p += 0.01) expect(path(p).y).toBeGreaterThan(20);
     },
   );
 });
 
-describe('sampleTrack', () => {
-  it.each([tallEight, wideEight, loopTheLoop])(
-    '%p gives keys that always move forward and never spin the long way round',
-    (make) => {
-      const { at, angle } = sampleTrack(make(sky), 0.3, leader);
-      expect(at[0]).toBe(0);
-      expect(at[at.length - 1]).toBe(1);
-      expect(at.every((u, i) => i === 0 || u > at[i - 1])).toBe(true);
-      expect(Math.max(...steps(angle))).toBeLessThan(45);
-    },
-  );
+describe('paced', () => {
+  const speed = (path: ReturnType<typeof tallEight>, u: number) => {
+    const a = path(u - 1e-3);
+    const b = path(u + 1e-3);
+    return Math.hypot(b.x - a.x, b.y - a.y);
+  };
 
-  it('stays belly down whichever way it flies', () => {
-    const { at, x, rollAt, roll } = sampleTrack(wideEight(sky), 0, leader);
-    x.slice(1).forEach((next, i) => {
-      const facing = valueAt(rollAt, roll, (at[i] + at[i + 1]) / 2);
-      // Right at a turn the bird is barely moving sideways, so either side will do.
-      if (Math.abs(next - x[i]) > 1)
-        expect(Math.sign(next - x[i])).toBe(Math.sign(facing));
-    });
-    expect(roll).toContain(-1);
-    expect(roll).toContain(1);
+  it('starts, ends and carries on where the path does', () => {
+    const path = loopTheLoop(sky);
+    const flown = paced(path);
+    [0, 1, 1.01].forEach((u) =>
+      expect(flown(u).y).toBeCloseTo(path(Math.floor(u)).y, 0),
+    );
+    expect(flown(0).x).toBeCloseTo(path(0).x);
+    expect(flown(1).x).toBeCloseTo(path(1).x);
+    expect(flown(1.01).x).toBeGreaterThan(path(1).x);
   });
 
-  it.each([tallEight, wideEight, loopTheLoop])(
-    '%p shows exactly one pose at any moment, spread wide as it turns around',
-    (make) => {
-      const { rollAt, roll, poses } = sampleTrack(make(sky), 0.3, leader);
-      const shown = (pose: Pose, u: number) =>
-        valueAt(poses[pose].at, poses[pose].values, u);
-      for (let i = 1; i < rollAt.length; i++) {
-        // A flip: the side changes between these two keys.
-        if (roll[i] !== roll[i - 1])
-          expect(shown(Pose.Bank, rollAt[i])).toBeCloseTo(1);
-      }
-      for (let u = 0.0005; u < 1; u += 0.01) {
-        const total = Object.values(Pose).reduce(
-          (sum, pose) => sum + Math.round(shown(pose, u)),
-          0,
-        );
-        expect(total).toBe(1);
-      }
-    },
-  );
-
-  it('glides in short bursts, never for more than a moment', () => {
-    const { at, values } = sampleTrack(tallEight(sky), 0, leader).poses[
-      Pose.Glide
-    ];
-    const gliding = Array.from({ length: 1000 }, (_, i) =>
-      Math.round(valueAt(at, values, i / 999)),
-    ).join('');
-    const bursts = gliding.match(/1+/g) ?? [];
-    expect(bursts.length).toBeGreaterThan(2);
-    expect(Math.max(...bursts.map((run) => run.length))).toBeLessThan(60);
+  it('dives faster than it climbs', () => {
+    const drop = paced((p) => ({ x: 0, y: 200 * Math.sin(2 * Math.PI * p) }));
+    const down = Array.from({ length: 100 }, (_, i) => drop(i / 100)).filter(
+      (_, i, all) => all[(i + 1) % 100].y > all[i].y,
+    );
+    expect(down.length).toBeLessThan(45);
   });
 
-  it('jumps back off screen at the end of a lap, without sweeping across', () => {
-    const { at, x } = sampleTrack(loopTheLoop(sky), 0.25, leader);
-    const jump = steps(x).findIndex((d) => d > sky.width);
-    expect(at[jump + 1] - at[jump]).toBeLessThan(0.001);
-    expect(at[jump + 1]).toBeCloseTo(0.75);
+  it('flies level at a steady speed, however the path is written', () => {
+    const uneven = paced((p) => ({ x: 400 * p * p + 100 * p, y: 0 }));
+    expect(speed(uneven, 0.2)).toBeCloseTo(speed(uneven, 0.8), 1);
   });
 
-  it('ends a lap where it began', () => {
-    const track = sampleTrack(tallEight(sky), 0.4, { ...leader, bob: 6 });
-    expect(track.x[track.x.length - 1]).toBeCloseTo(track.x[0]);
-    expect(track.y[track.y.length - 1]).toBeCloseTo(track.y[0]);
-  });
-
-  it('puts a wingmate ahead of its leader and off to the side', () => {
-    const path = tallEight(sky);
-    const { x, y } = sampleTrack(path, 0.1, {
-      ...leader,
-      lead: 0.05,
-      dx: 10,
-      dy: -4,
-    });
-    expect(x[0]).toBeCloseTo(path(0.15).x + 10);
-    expect(y[0]).toBeCloseTo(path(0.15).y - 4);
+  it('slows for a tight turn', () => {
+    const hairpin = paced((p) => ({
+      x: 300 * Math.sin(2 * Math.PI * p),
+      y: 10 * Math.cos(2 * Math.PI * p),
+    }));
+    expect(speed(hairpin, 0.25)).toBeLessThan(speed(hairpin, 0) / 2);
   });
 });
