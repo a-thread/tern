@@ -10,7 +10,7 @@ import { sleepMoodContrast } from './models/sleepMoodContrast';
 import { sleepLength } from '@/domain/sleep/models/sleepWords';
 import { TrendCard, TrendHeader } from '../TrendCard/TrendCard';
 import { Insight } from '../Insight/Insight';
-import { TrendRange, TrendRanges } from '../../models/trendRange';
+import { TrendRange, TrendRanges } from '@shared/models/trendRange';
 import { sleepBars } from './models/sleepBars';
 import { SleepBars } from './components/SleepBars/SleepBars';
 

@@ -1,4 +1,4 @@
-import { TrendRanges, TrendRange } from '@/trends/models/trendRange';
+import { TrendRanges, TrendRange } from '@shared/models/trendRange';
 import { monthName, weekdayLetter } from '@shared/utils/date';
 import { round2 } from '@/domain/water/models/waterEntry';
 import { DayState } from '@shared/models/dayState';

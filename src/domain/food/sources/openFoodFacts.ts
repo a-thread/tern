@@ -7,7 +7,7 @@ import type { Tier } from '../models/foodEntry';
 import { servingPortion } from '../models/servingText';
 import { isVolumeAmount } from '../models/volume';
 import { FoodApiError, getJson } from './http';
-import type { SearchResult } from './searchResult';
+import type { SearchPage, SearchResult } from './searchResult';
 import { FoodSource } from '../models/foodSource';
 import { fiberField } from '../models/servings';
 import { brandName, cleanFoodName } from '../models/foodName';
@@ -100,8 +100,9 @@ async function runSearch(
   q: string,
   lang: Lang,
   signal?: AbortSignal,
-): Promise<SearchResult[]> {
-  const url = `${OpenFoodFactsApi.SEARCH_URL}?q=${encodeURIComponent(q)}&page_size=${OpenFoodFactsApi.PAGE_SIZE}&langs=${lang}&fields=${OpenFoodFactsApi.FIELDS}`;
+  page = 1,
+): Promise<SearchPage> {
+  const url = `${OpenFoodFactsApi.SEARCH_URL}?q=${encodeURIComponent(q)}&page_size=${OpenFoodFactsApi.PAGE_SIZE}&page=${page}&langs=${lang}&fields=${OpenFoodFactsApi.FIELDS}`;
   const json = (await getJson(
     url,
     signal,
@@ -110,6 +111,7 @@ async function runSearch(
     OpenFoodFactsApi.SEARCH_TIMEOUT_MS,
   )) as {
     hits?: OffProduct[];
+    page_count?: number;
   };
   // The same product is often listed under several barcodes; show it once.
   const seen = new Set<string>();
@@ -127,7 +129,13 @@ async function runSearch(
     seen.add(key);
     out.push(r);
   }
-  return out;
+  return {
+    results: out,
+    more:
+      page < (json.page_count ?? 1)
+        ? (next) => runSearch(q, lang, next, page + 1)
+        : null,
+  };
 }
 
 /**
@@ -138,18 +146,18 @@ export async function searchProducts(
   query: string,
   signal?: AbortSignal,
   { fallback = true }: { fallback?: boolean } = {},
-): Promise<SearchResult[]> {
+): Promise<SearchPage> {
   const lang = Language.current;
   // Colons, quotes and brackets are search syntax; typed text mustn't change the filter.
   const typed = query
     .replace(/[:"()\\]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  if (!typed) return [];
+  if (!typed) return { results: [], more: null };
   const text =
     lang === Lang.En ? typed : restoreAccents(typed, accentsFor(lang));
   const own = await runSearch(`${text} lang:${lang}`, lang, signal);
-  return own.length || !fallback ? own : runSearch(text, lang, signal);
+  return own.results.length || !fallback ? own : runSearch(text, lang, signal);
 }
 
 export type BarcodeLookup =

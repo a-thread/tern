@@ -11,7 +11,7 @@ import { Insight } from '../Insight/Insight';
 import { DigestionForecast } from './components/DigestionForecast/DigestionForecast';
 import { digestionSlots } from './models/digestionSlots';
 import { useFocusLoad } from '../../hooks/useFocusLoad';
-import { TrendRange, TrendRanges } from '../../models/trendRange';
+import { TrendRange, TrendRanges } from '@shared/models/trendRange';
 import { averageFiber } from '../../models/intake';
 import { useDigestion } from '@/domain/digestion/DigestionContext';
 import {

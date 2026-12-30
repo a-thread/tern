@@ -1,4 +1,4 @@
-import { t } from '@shared/i18n/i18n';
+import { t } from '../i18n/i18n';
 
 export enum TrendRange {
   Week = 'week',
