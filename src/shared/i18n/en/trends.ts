@@ -99,12 +99,13 @@ export const trends = {
   energy: {
     title: 'Energy estimate',
     perDay: '{{calories}} a day',
-    period: 'what you seem to use · last {{weeks}} weeks',
+    likely: 'what you seem to use · likely {{low}} to {{high}}',
     learning:
       'still learning: needs {{days}} logged days and {{weighIns}} weigh-ins',
-    chart: 'Estimated energy use and logged intake by week',
-    weekUse: 'use {{calories}}',
-    weekLogged: 'logged {{calories}}',
+    chart: 'Estimated energy use, its likely range and average logged intake',
+    band: 'The shaded band is the likely range. Movement inside it may not be real change.',
+    pointUse: 'use {{calories}}',
+    pointLogged: 'logged {{calories}}',
     legendUse: 'what you seem to use',
     legendLogged: 'logged intake',
   },

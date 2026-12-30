@@ -202,25 +202,43 @@ describe('stableMerge', () => {
     score,
   });
 
-  it('keeps rows already shown in place when ordinary results arrive late', () => {
-    const merged = stableMerge(
-      ['a', 'b'],
-      [ranked('c', 650), ranked('a', 600), ranked('b', 500)],
-    );
-    expect(merged.map((r) => r.id)).toEqual(['a', 'b', 'c']);
-  });
+  const ids = (rows: RankedFood[]) => rows.map((r) => r.id);
 
-  it('lets a much better late result rise to the top', () => {
+  it('adds late results below the rows shown, however well they score', () => {
     const merged = stableMerge(
-      ['a', 'b'],
+      [ranked('a', 600), ranked('b', 500)],
       [ranked('exact', 1100), ranked('a', 600), ranked('b', 500)],
     );
-    expect(merged.map((r) => r.id)).toEqual(['exact', 'a', 'b']);
+    expect(ids(merged)).toEqual(['a', 'b', 'exact']);
   });
 
-  it('drops rows that no longer match', () => {
-    const merged = stableMerge(['gone', 'a'], [ranked('a', 600)]);
-    expect(merged.map((r) => r.id)).toEqual(['a']);
+  it('keeps a shown row that the latest ranking left out', () => {
+    const merged = stableMerge(
+      [ranked('a', 600), ranked('b', 500)],
+      [ranked('b', 500)],
+    );
+    expect(ids(merged)).toEqual(['a', 'b']);
+  });
+
+  it('keeps the shown copy when a late duplicate outranks it', () => {
+    const shown = { ...ranked('mine', 500), name: 'Oats' };
+    const late = { ...ranked('packaged', 900), name: 'Oats' };
+    expect(ids(stableMerge([shown], [late]))).toEqual(['mine']);
+  });
+
+  it('never drops a shown row, even one that now reads like another', () => {
+    const shown = [ranked('a', 600), ranked('b', 500)];
+    const latest = shown.map((r) => ({ ...r, name: 'Oats' }));
+    expect(ids(stableMerge(shown, latest))).toEqual(['a', 'b']);
+  });
+
+  it('stops at the limit without pushing out a shown row', () => {
+    const merged = stableMerge(
+      [ranked('a', 600), ranked('b', 500)],
+      [ranked('exact', 1100), ranked('a', 600), ranked('b', 500)],
+      2,
+    );
+    expect(ids(merged)).toEqual(['a', 'b']);
   });
 });
 
