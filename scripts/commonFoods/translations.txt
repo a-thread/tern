@@ -6,7 +6,7 @@
 Egg ; Huevo | blanquillo ; Ovo
 Banana ; Plátano | banana, banano, guineo, cambur ; Banana {f}
 Apple ; Manzana {f} ; Maçã {f}
-Chicken breast ; Pechuga de pollo {f} ; Peito de frango
+Chicken breast ; Pechuga de pollo {f} | pollo ; Peito de frango | frango
 Rice ; Arroz ; Arroz
 Oats ; Avena {f} | hojuelas de avena ; Aveia {f}
 Milk ; Leche {f} ; Leite
@@ -22,7 +22,7 @@ Broccoli ; Brócoli | brécol ; Brócolis {p}
 Salmon ; Salmón ; Salmão
 Olive oil ; Aceite de oliva ; Azeite de oliva | azeite
 Butter ; Mantequilla {f} | manteca ; Manteiga {f}
-Cheddar cheese ; Queso cheddar ; Queijo cheddar
+Cheddar cheese ; Queso cheddar | queso ; Queijo cheddar | queijo
 Pasta ; Pasta {f} ; Macarrão | massa
 Spaghetti ; Espagueti | spaghetti, fideos ; Espaguete
 Potato ; Papa {f} | patata ; Batata {f}
@@ -50,7 +50,7 @@ Shrimp ; Camarón | camarones, gambas ; Camarão
 Tofu ; Tofu ; Tofu
 Hummus ; Hummus ; Homus | hummus
 Cottage cheese ; Requesón | queso cottage ; Queijo cottage
-Mozzarella cheese ; Queso mozzarella ; Muçarela {f} | mussarela, mozarela
+Mozzarella cheese ; Queso mozzarella | queso ; Muçarela {f} | mussarela, mozarela, queijo
 Honey ; Miel {f} ; Mel
 Sugar ; Azúcar ; Açúcar
 Quinoa ; Quinua {f} | quinoa ; Quinoa {f}
@@ -383,7 +383,7 @@ Tortilla chips ; Totopos {p} | nachos, chips de tortilla ; Nachos {p} | tortilla
 Popcorn chips ; Chips de palomitas {p} ; Chips de pipoca {p}
 Snack mix ; Botana mixta {f} ; Mix de petiscos
 French toast ; Pan francés | torreja, tostada francesa ; Rabanada {f}
-Potato chips ; Papas fritas {fp} | papitas, chips ; Batata frita {f} | batata chips
+Potato chips ; Papas chips {fp} | papitas, papas fritas de bolsa, chips ; Batata chips {f} | batata frita de pacote, chips
 Potato sticks ; Papas a la francesa {fp} | papas en palitos ; Batata palha {f}
 Olives ; Aceitunas {fp} ; Azeitonas {fp}
 Topping ; Cobertura {f} ; Cobertura {f}
@@ -840,7 +840,7 @@ Ghee ; Ghee | mantequilla clarificada ; Ghee | manteiga clarificada
 Flour ; Harina {f} ; Farinha {f}
 Sushi roll ; Rollo de sushi | sushi ; Sushi
 Enchilada sauce ; Salsa para enchiladas {f} ; Molho para enchilada
-Mixed salad greens ; Mezcla de hojas verdes {f} ; Mix de folhas
+Mixed salad greens ; Mezcla de hojas verdes {f} | ensalada ; Mix de folhas | salada
 Cashew nuts ; Nueces de la India {fp} | marañón, anacardos ; Castanhas-de-caju {fp}
 Pistachio nuts ; Pistaches {p} | pistachos ; Pistaches {p}
 Ground bison ; Bisonte molido ; Bisão moído
@@ -1372,6 +1372,85 @@ Sorghum ; Sorgo ; Sorgo
 Wonton ; Wonton ; Wonton
 Cannelloni ; Canelones {p} ; Canelone
 Egg noodles ; Fideos de huevo {p} ; Macarrão de ovos
+American and swiss cheese blend ; Mezcla de queso americano y suizo {f} ; Mistura de queijo americano e suíço {f}
+Barbecue meat ; Carne a la barbacoa {f} | carne BBQ ; Carne ao molho barbecue {f}
+Barbecue sandwich ; Sándwich a la barbacoa ; Sanduíche ao molho barbecue
+Berries ; Frutos rojos {p} ; Frutas vermelhas {fp}
+Blackeyed peas ; Frijoles de ojo negro {p} ; Feijão-fradinho
+Blue cheese ; Queso azul ; Queijo azul | gorgonzola, roquefort
+Breakfast bar ; Barra de desayuno {f} ; Barra de café da manhã {f}
+Breakfast pastry ; Bollo de desayuno ; Doce de café da manhã
+Cabbage salad ; Ensalada de repollo {f} ; Salada de repolho {f}
+Caesar salad ; Ensalada César {f} | ensalada ; Salada Caesar {f} | salada
+Cheese sandwich ; Sándwich de queso ; Sanduíche de queijo
+Chicken back ; Espalda de pollo {f} ; Dorso de frango
+Chicken fillet sandwich ; Sándwich de filete de pollo ; Sanduíche de filé de frango
+Chicken neck or ribs ; Cuello o costillas de pollo {p} ; Pescoço ou costelas de frango {p}
+Chicken nuggets ; Nuggets de pollo {p} ; Nuggets de frango {p}
+Chicken tail ; Cola de pollo {f} ; Rabo de frango
+Cocktail ; Cóctel | coctel ; Coquetel | drinque
+Cream of wheat ; Crema de trigo {f} ; Creme de trigo
+Dip ; Dip ; Patê
+Dried fruit ; Fruta seca {f} ; Fruta seca {f}
+Egg foo yung ; Egg foo yung ; Egg foo yung
+French fries ; Papas fritas {fp} | papas a la francesa, patatas fritas ; Batata frita {f} | fritas
+White fish ; Pescado blanco ; Peixe branco
+Fried rice ; Arroz frito | arroz chino ; Arroz frito | arroz chop suey
+Frozen dinner ; Comida congelada {f} ; Refeição congelada {f}
+Fruit nectar ; Néctar de fruta ; Néctar de fruta
+Fruit salad ; Ensalada de frutas {f} ; Salada de frutas {f}
+Garlic bread ; Pan de ajo ; Pão de alho
+Gouda or edam cheese ; Queso gouda o edam ; Queijo gouda ou edam
+Granola ; Granola {f} ; Granola {f}
+Granola bar ; Barra de granola {f} | barrita de cereal ; Barra de cereal {f} | barrinha de cereal
+Grilled cheese sandwich ; Sándwich de queso a la plancha ; Queijo quente
+Grits ; Sémola de maíz {f} ; Grits {p}
+Ground meat ; Carne molida {f} | carne picada ; Carne moída {f}
+Guacamole ; Guacamole ; Guacamole
+Hash browns ; Papas hash brown {fp} | croquetas de papa ; Batata hash brown {f}
+Hot chocolate / cocoa ; Chocolate caliente | cocoa ; Chocolate quente
+Ice cream cone ; Cono de helado | barquillo ; Casquinha de sorvete {f}
+Ice cream sundae ; Sundae de helado ; Sundae
+Jam or jelly ; Mermelada o jalea {f} ; Geleia {f}
+Jew's ear ; Oreja de Judas {f} ; Orelha-de-judas {f}
+Kidney beans ; Frijoles rojos {p} ; Feijão-vermelho
+Lactose free milk ; Leche deslactosada {f} | leche sin lactosa ; Leite sem lactose
+Lima beans ; Habas de Lima {fp} ; Feijão-de-lima
+Luncheon meat ; Carne fría {f} | fiambre ; Frios {p}
+Mac and cheese ; Macarrones con queso {p} | coditos con queso ; Macarrão com queijo
+Mashed potatoes ; Puré de papa | puré de patata, papa en puré ; Purê de batata
+Meat ; Carne {f} ; Carne {f}
+Non-dairy milk ; Leche vegetal {f} ; Leite vegetal
+Nutrition bar or meal replacement bar ; Barra nutritiva {f} | barra de proteína ; Barra nutritiva {f} | barra de proteína
+Paella ; Paella {f} ; Paella {f}
+Pasta with sauce ; Pasta con salsa {f} ; Macarrão com molho
+Peanut butter and jelly sandwich ; Sándwich de crema de maní y mermelada ; Sanduíche de pasta de amendoim e geleia
+Peanut butter sandwich ; Sándwich de crema de maní ; Sanduíche de pasta de amendoim
+Pinto beans ; Frijoles pintos {p} ; Feijão-carioca
+Port salut cheese ; Queso port salut ; Queijo port salut
+Potato skins ; Cáscaras de papa {fp} ; Cascas de batata {fp}
+Processed cheese food ; Queso procesado ; Queijo processado
+Protein shake ; Batido de proteína | licuado de proteína ; Shake de proteína
+Raw vegetable ; Verdura cruda {f} ; Legume cru
+Ribs ; Costillas {fp} ; Costelas {fp}
+Rice chips ; Papitas de arroz {fp} ; Salgadinho de arroz
+Rice pudding ; Arroz con leche ; Arroz-doce
+Salad dressing ; Aderezo para ensalada ; Molho para salada
+Sandwich ; Sándwich | emparedado ; Sanduíche
+Sandwich wrap ; Wrap ; Wrap
+Shellfish ; Mariscos {p} ; Frutos do mar {p}
+Skim milk ; Leche descremada {f} | leche sin grasa ; Leite desnatado
+Sprouts ; Germinados {p} | brotes ; Brotos {p}
+String cheese ; Queso en tiras | queso de hebra, queso Oaxaca ; Queijo em palito | queijo palito
+Sushi ; Sushi ; Sushi
+Table fat ; Grasa para untar {f} ; Gordura de mesa {f}
+Trail mix ; Mezcla de frutos secos {f} ; Mix de castanhas e frutas secas
+Tuna salad ; Ensalada de atún {f} ; Salada de atum {f}
+Vegetable oil ; Aceite vegetal ; Óleo vegetal
+Venison ; Venado ; Carne de veado {f}
+White beans ; Frijoles blancos {p} ; Feijão-branco
+Whole milk ; Leche entera {f} ; Leite integral
+Deviled egg ; Huevo relleno ; Ovo recheado
 
 [details]
 raw ; crudo~ ; cru/crua/crus/cruas
@@ -2255,3 +2334,15 @@ salted ; salado~ ; salgado~
 smooth ; cremoso~ ; cremoso~
 Atlantic ; del Atlántico ; do Atlântico
 ginger ale ; ginger ale ; ginger ale
+filled ; relleno~ ; recheado~
+flavors other than chocolate ; sabores que no sean chocolate ; sabores exceto chocolate
+home fries ; papas caseras ; batatas rústicas
+noodle ; de fideos ; de macarrão
+protein ; de proteína ; de proteína
+cereal ; cereal ; cereal
+for salads ; para ensaladas ; para saladas
+for sandwiches ; para sándwiches ; para sanduíches
+mozzarella ; mozzarella ; muçarela
+ready-to-drink ; listo para beber ; pronto para beber
+with romaine ; con lechuga romana ; com alface romana
+pepperoni ; de pepperoni ; de pepperoni

@@ -61,6 +61,21 @@ describe('bulkToCandidate', () => {
   });
 });
 
+describe('bulkToCandidate, everyday survey foods', () => {
+  it('keeps "not further specified" foods, which are not brands', () => {
+    expect(bulkToCandidate(bulk(1, 'Potato, mashed, NFS'), 'fndds')?.food).toMatchObject({
+      name: 'Potato',
+      detail: 'mashed',
+    });
+  });
+
+  it('keeps the plain restaurant pizzas, the only everyday ones', () => {
+    const slice = 'Pizza, cheese, from restaurant or fast food, medium crust';
+    expect(bulkToCandidate(bulk(1, slice), 'fndds')?.food.name).toBe('Pizza');
+    expect(bulkToCandidate(bulk(2, 'Potato, mashed, from restaurant'), 'fndds')).toBeNull();
+  });
+});
+
 describe('selectCommonFoods', () => {
   const cand = (id: number, name: string, kind: Candidate['kind'], detail?: string): Candidate => ({
     kind,
