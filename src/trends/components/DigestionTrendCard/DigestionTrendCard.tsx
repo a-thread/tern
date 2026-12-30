@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import { t } from '@shared/i18n/i18n';
@@ -10,7 +10,8 @@ import { TrendCard, TrendHeader } from '../TrendCard/TrendCard';
 import { Insight } from '../Insight/Insight';
 import { DigestionForecast } from './components/DigestionForecast/DigestionForecast';
 import { digestionSlots } from './models/digestionSlots';
-import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
+import { useRangeLoad } from '../../hooks/useRangeLoad';
+import { Faded } from '../Faded/Faded';
 import { TrendRanges, type TrendRange } from '@shared/models/trendRange';
 import { averageFiber } from '../../models/intake';
 import { useDigestion } from '@/domain/digestion/DigestionContext';
@@ -47,23 +48,18 @@ export function DigestionTrendCard({
     ? days.reduce((sum, d) => sum + d.average * d.count, 0) / count
     : null;
 
-  const [fiber, setFiber] = useState<ReturnType<typeof averageFiber>>(null);
-  const { state } = useFocusLoad(
+  const { loaded, failed, loading } = useRangeLoad(
+    range,
     () =>
       showFiber
         ? loadHistory(addDays(today, -(TrendRanges.DAYS[range] - 1)), today)
         : Promise.resolve({}),
-    (byDay) => setFiber(averageFiber(byDay, today)),
-    [showFiber, loadHistory, today, range, foodLog, refreshKey],
+    [showFiber, loadHistory, today, foodLog, refreshKey],
     'Could not load food history',
   );
 
-  // After a failed read, `fiber` still holds the last range's figure.
-  const fiberShown =
-    showFiber &&
-    state !== LoadState.Failed &&
-    fiber !== null &&
-    (fiber.complete || Math.round(fiber.grams) > 0);
+  const fiber =
+    showFiber && loaded && !failed ? averageFiber(loaded.data, today) : null;
 
   return (
     <TrendCard>
@@ -87,13 +83,15 @@ export function DigestionTrendCard({
         </>
       )}
       {/* No food had a fiber figure: nothing to say. */}
-      {fiberShown ? (
-        <Insight bg={colors.glacierTint}>
-          {t('trends.digestion.fiberADay', {
-            fiber: fiberText(fiber),
-            range: TrendRanges.inWords(range),
-          })}
-        </Insight>
+      {loaded && fiber && (fiber.complete || Math.round(fiber.grams) > 0) ? (
+        <Faded on={loading}>
+          <Insight bg={colors.glacierTint}>
+            {t('trends.digestion.fiberADay', {
+              fiber: fiberText(fiber),
+              range: TrendRanges.inWords(loaded.range),
+            })}
+          </Insight>
+        </Faded>
       ) : null}
     </TrendCard>
   );

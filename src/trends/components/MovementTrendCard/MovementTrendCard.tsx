@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Text } from 'react-native';
 
 import { space } from '@shared/theme';
@@ -7,7 +7,7 @@ import { useTheme } from '@shared/theme/useTheme';
 import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { StepBars } from '../StepBars/StepBars';
 import { useDayKey } from '@shared/hooks/useDayKey';
-import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
+import { useRangeLoad } from '../../hooks/useRangeLoad';
 import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
 import { addDays } from '@shared/utils/date';
 import { TrendRanges, TrendRange } from '@shared/models/trendRange';
@@ -20,7 +20,6 @@ import {
   formatDistance,
   goalMinutesByDay,
   minutesByDay,
-  type MovementEntry,
 } from '@/domain/movement/models/movementEntry';
 import { averageMinutes, bucketMinutes } from './models/movementBars';
 
@@ -36,21 +35,22 @@ export function MovementTrendCard({
   const { units } = useUnits();
   const { todayMinutes, loadRange } = useMovement(); // todayMinutes is a trigger: reload after logging
   const today = useDayKey();
-  const [entries, setEntries] = useState<MovementEntry[]>([]);
 
-  const { state, retry } = useFocusLoad(
+  const { loaded, failed, loading, retry } = useRangeLoad(
+    range,
     () => loadRange(addDays(today, -(TrendRanges.DAYS[range] - 1)), today),
-    setEntries,
-    [loadRange, today, range, todayMinutes, refreshKey],
+    [loadRange, today, todayMinutes, refreshKey],
     'Could not load movement history',
   );
 
+  const shown = loaded?.range ?? range;
+  const entries = loaded?.data ?? [];
   const byDay = minutesByDay(entries);
-  const average = averageMinutes(byDay, today, TrendRanges.DAYS[range]);
+  const average = averageMinutes(byDay, today, TrendRanges.DAYS[shown]);
   const bars = bucketMinutes(
     byDay,
     settings.movementGoalMinutes,
-    range,
+    shown,
     today,
     goalMinutesByDay(entries),
   );
@@ -73,7 +73,7 @@ export function MovementTrendCard({
     .filter(Boolean)
     .join(' · ');
 
-  if (state === LoadState.Failed) {
+  if (failed) {
     return (
       <TrendCard title={t('trends.movement.title')}>
         <TrendLoadFailed onRetry={retry} />
@@ -85,31 +85,31 @@ export function MovementTrendCard({
     average === null
       ? t('trends.movement.none')
       : t('trends.movement.average', {
-          range: TrendRanges.inWords(range),
+          range: TrendRanges.inWords(shown),
           goal: settings.movementGoalMinutes,
         });
 
   return (
-    <TrendCard title={t('trends.movement.title')}>
+    <TrendCard title={t('trends.movement.title')} loading={loading}>
       <TrendFigure
         value={
           average === null
             ? '—'
             : t('trends.movement.minutes', { minutes: average })
         }
-        sub={state === LoadState.Loading ? ' ' : sub}
+        sub={loaded ? sub : ' '}
       />
       {/* Nothing logged: the line above says so, without an empty chart under it. */}
       {average === null ? null : (
         <StepBars
           days={bars}
           goal={
-            range === TrendRange.Week || range === TrendRange.Month
+            shown === TrendRange.Week || shown === TrendRange.Month
               ? settings.movementGoalMinutes
               : settings.movementGoalMinutes * 7
           }
           showLegend={false}
-          showLabels={range !== TrendRange.Month}
+          showLabels={shown !== TrendRange.Month}
           formatValue={(bar) =>
             t(
               bar.week

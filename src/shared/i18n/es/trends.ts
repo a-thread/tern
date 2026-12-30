@@ -122,6 +122,7 @@ export const trends: Messages<typeof en> = {
     average: 'al día en promedio {{range}} · día de meta con {{goal}} min',
   },
 
+  loading: 'Cargando',
   loadFailed: {
     couldntLoad: 'No se pudo cargar',
     tryAgain: 'Intentar de nuevo',

@@ -118,6 +118,7 @@ export const trends = {
     average: 'a day on average {{range}} · goal day at {{goal}} min',
   },
 
+  loading: 'Loading',
   loadFailed: {
     couldntLoad: "Couldn't load",
     tryAgain: 'Try again',

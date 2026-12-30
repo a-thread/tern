@@ -83,3 +83,20 @@ it('drops the fiber line when the new range cannot be read', async () => {
   await act(async () => {});
   expect(screen.queryByText(/of fiber a day/)).toBeNull();
 });
+
+it('shows it is loading a new range, and keeps the last figure under its own words', async () => {
+  const ui = render(<CaloriesTrendCard range={TrendRange.Month} />);
+  await act(async () => {});
+  expect(screen.queryByLabelText('Loading')).toBeNull();
+
+  let answer = (_: unknown) => {};
+  mockLoadHistory.mockReturnValue(new Promise((done) => (answer = done)));
+  ui.rerender(<CaloriesTrendCard range={TrendRange.SixMonths} />);
+  await act(async () => {});
+  expect(screen.getByLabelText('Loading')).toBeTruthy();
+  expect(screen.getByText(/in the last 30 days/)).toBeTruthy();
+
+  await act(async () => answer({ [addDays(today, -90)]: [food] }));
+  expect(screen.queryByLabelText('Loading')).toBeNull();
+  expect(screen.getByText(/in the last 6 months/)).toBeTruthy();
+});

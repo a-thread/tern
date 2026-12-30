@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { t } from '@shared/i18n/i18n';
 import { StepBars } from '../StepBars/StepBars';
 import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { useDayKey } from '@shared/hooks/useDayKey';
-import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
+import { useRangeLoad } from '../../hooks/useRangeLoad';
 import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
 import { addDays } from '@shared/utils/date';
 import { useSettings } from '@/domain/settings/SettingsContext';
@@ -25,19 +25,20 @@ export default function WaterTrendCard({
   const { formatVolume } = useUnits();
   const { totalOz, loadRange } = useWater(); // totalOz is a trigger: reload after logging a drink
   const today = useDayKey();
-  const [byDay, setByDay] = useState<Record<string, number>>({});
 
-  const { state, retry } = useFocusLoad(
+  const { loaded, failed, loading, retry } = useRangeLoad(
+    range,
     () => loadRange(addDays(today, -(TrendRanges.DAYS[range] - 1)), today),
-    (entries) => setByDay(totalsByDay(entries)),
-    [loadRange, today, range, totalOz, refreshKey],
+    [loadRange, today, totalOz, refreshKey],
     'Could not load water history',
   );
 
-  const average = averageDaily(byDay, today, TrendRanges.DAYS[range]);
-  const bars = bucketWater(byDay, settings.waterGoalOz, range, today);
+  const shown = loaded?.range ?? range;
+  const byDay = totalsByDay(loaded?.data ?? []);
+  const average = averageDaily(byDay, today, TrendRanges.DAYS[shown]);
+  const bars = bucketWater(byDay, settings.waterGoalOz, shown, today);
 
-  if (state === LoadState.Failed) {
+  if (failed) {
     return (
       <TrendCard title={t('trends.water.title')}>
         <TrendLoadFailed onRetry={retry} />
@@ -49,15 +50,15 @@ export default function WaterTrendCard({
     average === null
       ? t('trends.water.none')
       : t('trends.water.average', {
-          range: TrendRanges.inWords(range),
+          range: TrendRanges.inWords(shown),
           goal: formatVolume(settings.waterGoalOz),
         });
 
   return (
-    <TrendCard title={t('trends.water.title')}>
+    <TrendCard title={t('trends.water.title')} loading={loading}>
       <TrendFigure
         value={average === null ? '—' : formatVolume(average)}
-        sub={state === LoadState.Loading ? ' ' : sub}
+        sub={loaded ? sub : ' '}
       />
       {/* Nothing logged: the line above says so, without an empty chart under it. */}
       {average === null ? null : (
@@ -65,7 +66,7 @@ export default function WaterTrendCard({
           days={bars}
           goal={settings.waterGoalOz}
           showLegend={false}
-          showLabels={range !== TrendRange.Month}
+          showLabels={shown !== TrendRange.Month}
           formatValue={(bar) =>
             bar.week
               ? t('trends.water.valueADay', { amount: formatVolume(bar.value) })
