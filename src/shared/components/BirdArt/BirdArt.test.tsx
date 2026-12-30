@@ -24,4 +24,15 @@ describe('BirdArt', () => {
     // Three cells along, each 1.25 times as wide as the bird.
     expect(transform[0].translateX.__getValue()).toBe(-300);
   });
+
+  // The cheek and feather lines are holes in the art, so whatever flies behind shows through.
+  it('fills the holes with the backing colour, under the art', () => {
+    const { UNSAFE_getAllByType } = render(
+      <BirdArt size={72} frame={frame} backing='#abcdef' />,
+    );
+    const [under, art] = UNSAFE_getAllByType(Image);
+    expect(under.props.tintColor).toBe('#abcdef');
+    expect(under.props.resizeMethod).toBe('none');
+    expect(art.props.tintColor).toBeUndefined();
+  });
 });

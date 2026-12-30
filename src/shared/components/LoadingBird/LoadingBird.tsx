@@ -18,6 +18,8 @@ interface LoadingBirdProps {
   size?: number;
   /** Flat colour for the silhouette. Leave out to keep the sprite's own orange. */
   color?: string;
+  /** The colour behind the bird, when things fly past it. */
+  backing?: string;
   label?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -25,6 +27,7 @@ interface LoadingBirdProps {
 export default function LoadingBird({
   size = 56,
   color,
+  backing,
   label = t('shared.loadingBird.loading'),
   style,
 }: LoadingBirdProps) {
@@ -59,7 +62,7 @@ export default function LoadingBird({
       accessibilityLabel={label}
       style={[styles.container, { width: size, height: size }, style]}
     >
-      <BirdArt size={size} color={color} frame={frame} />
+      <BirdArt size={size} color={color} backing={backing} frame={frame} />
     </View>
   );
 }

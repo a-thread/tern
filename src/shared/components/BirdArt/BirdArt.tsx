@@ -7,6 +7,8 @@ class Sheet {
   // bird-sprite.png: 16 frames, each 260 x 560 px, laid out horizontally (4160 x 560).
   // The beak is anchored at the same pixel in every cell, so the bird stays put.
   static readonly SOURCE = require('../../../../assets/bird-sprite.png');
+  // The same frames filled in: the body and its see-through cheek and feather lines.
+  static readonly BACKING = require('../../../../assets/bird-sprite-backing.png');
   static readonly FRAME_ASPECT = 560 / 260;
   // The art leaves room in its cell, so it's drawn larger than the footprint, about its centre.
   static readonly ART_SCALE = 1.25;
@@ -17,12 +19,14 @@ interface BirdArtProps {
   size: number;
   /** Flat colour for the silhouette. Leave out to keep the sprite's own orange. */
   color?: string;
+  /** Fills the art's holes with this, so nothing behind shows through. */
+  backing?: string;
   /** The frame showing (0–15), driven by an animation that cuts between whole numbers. */
   frame: Animated.AnimatedInterpolation<number>;
 }
 
 /** The flying tern, one frame of its sprite sheet at a time. Says nothing to a screen reader. */
-export default function BirdArt({ size, color, frame }: BirdArtProps) {
+export default function BirdArt({ size, color, backing, frame }: BirdArtProps) {
   // One uniform scale on both axes, so the bird is never squished.
   const frameW = size * Sheet.ART_SCALE;
   const frameH = frameW * Sheet.FRAME_ASPECT;
@@ -51,6 +55,15 @@ export default function BirdArt({ size, color, frame }: BirdArtProps) {
             transform: [{ translateX: Animated.multiply(frame, -frameW) }],
           }}
         >
+          {backing ? (
+            <Image
+              source={Sheet.BACKING}
+              resizeMode='stretch'
+              resizeMethod='none'
+              tintColor={backing}
+              style={[StyleSheet.absoluteFill, styles.sheet]}
+            />
+          ) : null}
           <Image
             source={Sheet.SOURCE}
             resizeMode='stretch'

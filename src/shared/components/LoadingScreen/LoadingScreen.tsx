@@ -91,8 +91,9 @@ export default function LoadingScreen({ background }: { background?: string }) {
   const s = useStyles();
   const { width, height } = useWindowDimensions();
   const still = useReduceMotion();
+  const paper = background ?? colors.paper;
   return (
-    <View style={[s.screen, { backgroundColor: background ?? colors.paper }]}>
+    <View style={[s.screen, { backgroundColor: paper }]}>
       {still
         ? null
         : Scene.STREAKS.map((streak, i) => (
@@ -104,7 +105,7 @@ export default function LoadingScreen({ background }: { background?: string }) {
             />
           ))}
       <Flock width={width} height={height} />
-      <LoadingBird size={72} />
+      <LoadingBird size={72} backing={paper} />
     </View>
   );
 }
