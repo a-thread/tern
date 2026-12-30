@@ -11,7 +11,6 @@ import {
   searchCommonFoods,
 } from '@/domain/common-foods/models/commonFoods';
 import {
-  appendFoods,
   FoodRanking,
   matchesQuery,
   rankFoods,
@@ -53,7 +52,7 @@ function rowsFor(state: SearchState, query: string): SearchResult[] {
 
 /**
  * Local results first. With Tern Plus, then OFF and USDA (when local is thin), folded in
- * without reordering.
+ * below the rows already on screen.
  */
 export function useFoodLookup({
   query,
@@ -181,32 +180,27 @@ export function useFoodLookup({
     ],
   );
 
-  // What's on screen for this query, so a late source slots in without shuffling it.
+  // What's on screen for this query, so a late source goes below it.
   const shown = useRef<{ query: string; foods: RankedFood[] }>({
     query: '',
     foods: [],
   });
   const foods = useMemo(() => {
-    const first = ranked.slice(0, FoodRanking.LIMIT);
-    if (shown.current.query !== trimmed) return first;
-    if (screens > 1)
-      return appendFoods(
-        shown.current.foods,
-        ranked,
-        screens * FoodRanking.LIMIT,
-      );
-    return stableMerge(
-      shown.current.foods.map((f) => f.id),
-      first,
+    if (shown.current.query !== trimmed)
+      return ranked.slice(0, FoodRanking.LIMIT);
+    // Your own foods are all on the phone, so one that's gone was removed from your log.
+    const still = shown.current.foods.filter(
+      (f) => f.from !== FoodSource.Mine || mine.some((m) => m.id === f.id),
     );
-  }, [ranked, trimmed, screens]);
+    return stableMerge(still, ranked, screens * FoodRanking.LIMIT);
+  }, [ranked, mine, trimmed, screens]);
   useEffect(() => {
     shown.current = { query: trimmed, foods };
   }, [foods, trimmed]);
   // Found already, but not on screen yet.
   const hidden =
     allCommon.length > common.length ||
-    appendFoods(foods, ranked, Infinity).length > foods.length;
+    stableMerge(foods, ranked, Infinity).length > foods.length;
   const showMore = () => {
     setOpened({ query: trimmed, screens: screens + 1 });
     // Only once everything found is on screen: Open Food Facts asks for gentle use.
@@ -235,7 +229,7 @@ export function useFoodLookup({
     pastMeals,
     recent,
     foods: sized,
-    // Not while a first answer is due: it folds in by rank, which "Show more" would end.
+    // Not while a first answer is due: rows revealed now would push it further down.
     canShowMore:
       settled && foods.length > 0 && (hidden || (more.hasNext && !more.failed)),
     showMore,

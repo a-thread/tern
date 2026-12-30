@@ -22,7 +22,7 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 
 ## What it judges
 
-- The first screen of rows: the phone's, then USDA and Open Food Facts folded in with `stableMerge`.
+- The first screen of rows: the phone's, then USDA and Open Food Facts added below with `stableMerge`.
 - Only searches with a recorded answer (`off`, `usda`) have database rows. The rest judge the
   phone's list alone, and a Tern Plus user may see packaged rows above it. Record an answer where
   that matters.
@@ -46,8 +46,6 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 | typos      | 0/16  | 0/7   | 1/6   | 1/29    |
 | history    | 3/4   | -     | -     | 3/4     |
 | total      | 57/93 | 31/42 | 32/41 | 120/176 |
-
-Late database rows changed the top five in 4 of 26 searches.
 
 ## Recorded answers
 

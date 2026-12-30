@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
 import { searchProducts } from '@/domain/food/sources/openFoodFacts';
@@ -137,5 +137,12 @@ export function useFoodSearch(
     setAttempt((n) => n + 1);
   }, [cacheKey]);
 
-  return { state, retry };
+  // On the first render, not one later: rows left over from the last query would count as shown.
+  const hit = active ? cache.get(cacheKey) : undefined;
+  const remembered = useMemo<SearchState | undefined>(
+    () => hit && { status: SearchPhase.Done, ...hit, query: q },
+    [hit, q],
+  );
+
+  return { state: remembered ?? state, retry };
 }

@@ -29,9 +29,6 @@ export class FoodRanking {
   };
   /** A dish the query only appears in ("Beans and white rice" for "white rice") sinks by this much. */
   static readonly DISH_PENALTY = 120;
-  /** Rows near the top don't move for a late result unless it beats them by this much. */
-  static readonly PIN_MARGIN = 300;
-  static readonly PINNED_ROWS = 5;
   /** Rows shown at first, and added by each "Show more". */
   static readonly LIMIT = 30;
 }
@@ -197,44 +194,22 @@ export function rankFoods(
   return dedupeFoods(all);
 }
 
-/** For "Show more": rows on screen stay exactly where they are, and the rest go below. */
-export function appendFoods(
+/** Rows on screen stay where they are, even ones the latest answer left out; new rows go below. */
+export function stableMerge(
   shown: RankedFood[],
   ranked: RankedFood[],
-  limit: number,
+  limit: number = FoodRanking.LIMIT,
 ): RankedFood[] {
+  const latest = new Map(ranked.map((r) => [r.id, r]));
   const ids = new Set(shown.map((r) => r.id));
-  return dedupeFoods([...shown, ...ranked.filter((r) => !ids.has(r.id))]).slice(
-    0,
-    limit,
-  );
-}
-
-/** Shown rows keep their order; a new row passes a top row only by `PIN_MARGIN`. */
-export function stableMerge(
-  shownIds: string[],
-  ranked: RankedFood[],
-): RankedFood[] {
-  const byId = new Map(ranked.map((r) => [r.id, r]));
-  const kept = shownIds
-    .map((id) => byId.get(id))
-    .filter((r): r is RankedFood => !!r);
-  const keptIds = new Set(kept.map((r) => r.id));
-  const out = [...kept];
-  for (const r of ranked) {
-    if (keptIds.has(r.id)) continue;
-    let at = out.length;
-    for (let i = 0; i < out.length; i++) {
-      const margin =
-        i < FoodRanking.PINNED_ROWS && keptIds.has(out[i].id)
-          ? FoodRanking.PIN_MARGIN
-          : 0;
-      if (r.score > out[i].score + margin) {
-        at = i;
-        break;
-      }
-    }
-    out.splice(at, 0, r);
-  }
-  return out.slice(0, FoodRanking.LIMIT);
+  const merged = dedupeFoods([
+    ...shown.map((r) => latest.get(r.id) ?? r),
+    ...ranked.filter((r) => !ids.has(r.id)),
+  ]);
+  // Only new rows are dropped as repeats: a later answer mustn't take one off the screen.
+  const byId = new Map(merged.map((r) => [r.id, r]));
+  return [
+    ...shown.map((r) => byId.get(r.id) ?? latest.get(r.id) ?? r),
+    ...merged.filter((r) => !ids.has(r.id)),
+  ].slice(0, limit);
 }
