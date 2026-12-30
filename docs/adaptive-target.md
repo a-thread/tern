@@ -66,7 +66,7 @@ While calorie counts are hidden, nothing is estimated on screen, suggested or so
 Days marked unwell are left out so a bout of illness doesn't move the target:
 
 - **The estimate:** `completeDays` skips each unwell day and the 2 days after it
-  (`AdaptiveTarget.UNWELL_AFTER_DAYS`), so `estimateBurn`, and `weeklyEnergy` on the Energy
+  (`AdaptiveTarget.UNWELL_AFTER_DAYS`), so `estimateBurn`, and `energyHistory` on the Energy
   estimate card, average intake only over the other days. Weigh-ins are not excluded; the
   trend is the trend.
 - **Suggestions:** none is offered while today is unwell or within those 2 days
@@ -91,9 +91,18 @@ Days marked unwell are left out so a bout of illness doesn't move the target:
 
 ## Trends
 
-The "Energy estimate" card (`EnergyTrendCard`) draws the estimate as it stood at the end of
-each of the last 8 weeks, next to that week's average logged intake (`weeklyEnergy`). It's
+The "Energy estimate" card (`EnergyTrendCard`) draws how the estimate has moved over the chosen
+range (`energyHistory`): a point a day for a week or a month, a point a week for 6 months. It's
 shown only while the adaptive target is on, which requires Tern Plus.
+
+- **Every point looks back the full 21 days**, whatever the range. Over 7 days, water weight
+  outweighs the answer.
+- **The figure is the estimate as it stands now**, the same one Settings shows, so it doesn't
+  change with the range.
+- **The band is the likely range** from the estimate. The line moves by a few hundred calories
+  even when nothing has changed, so the band keeps that from reading as news.
+- **Logged intake is the average over the same 21 days**, so the gap between the lines is what the
+  weight trend adds. Single days aren't shown.
 
 When a suggestion would move the target because weight is changing faster or slower than the
 aim, the card says so (`PaceReason`). Otherwise it gives no reason rather than a wrong one.

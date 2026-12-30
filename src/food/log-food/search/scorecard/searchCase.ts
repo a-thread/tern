@@ -22,6 +22,8 @@ export type SearchCase = {
   within?: number;
   /** All of this many top rows must match. */
   every?: number;
+  /** `every` is met by fewer rows: the recording has one product, which should show once. */
+  orFewer?: boolean;
   /** No two of this many top rows may share a name. */
   distinct?: number;
   /** Fixture keys of the recorded answers that arrive after the phone's results. */
