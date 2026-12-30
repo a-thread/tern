@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { space } from '@shared/theme';
@@ -6,18 +6,17 @@ import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays } from '@shared/utils/date';
-import { TrendRange } from '@shared/models/trendRange';
+import { TrendRanges, type TrendRange } from '@shared/models/trendRange';
 import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { MacroBox } from './components/MacroBox/MacroBox';
-import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
+import { useRangeLoad } from '../../hooks/useRangeLoad';
 import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
-import { averageIntake, type IntakeAverage } from '../../models/intake';
+import { averageIntake } from '../../models/intake';
 import { useFood } from '@/domain/food/FoodContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
-/** Average calories and macros logged over the last week (or 30 days for longer ranges). */
 export function CaloriesTrendCard({
   range,
   refreshKey = 0,
@@ -31,27 +30,26 @@ export function CaloriesTrendCard({
   const { showCalories, showMacros } = useFoodDisplay();
   const { foodLog, loadHistory } = useFood();
   const today = useDayKey();
-  const [intake, setIntake] = useState<IntakeAverage | null>(null);
-  // A longer window would mean loading a lot of rows for little gain.
-  const foodDays = range === TrendRange.Week ? 7 : 30;
 
-  const { state, retry } = useFocusLoad(
-    () => loadHistory(addDays(today, -(foodDays - 1)), today),
-    (byDay) => setIntake(averageIntake(byDay, today)),
-    [loadHistory, today, foodDays, foodLog, refreshKey], // foodLog and refreshKey: read again after logging or a pull
+  const { loaded, failed, loading, retry } = useRangeLoad(
+    range,
+    () => loadHistory(addDays(today, -(TrendRanges.DAYS[range] - 1)), today),
+    [loadHistory, today, foodLog, refreshKey], // foodLog and refreshKey: read again after logging or a pull
     'Could not load food history',
   );
 
-  const loadedAverage = intake
-    ? t('trends.food.average', { days: foodDays })
-    : t('trends.food.none');
-  const average = state === LoadState.Loading ? ' ' : loadedAverage;
+  const intake = loaded && averageIntake(loaded.data, today);
+  const loadedAverage =
+    loaded && intake
+      ? t('trends.dailyAverage', { range: TrendRanges.inWords(loaded.range) })
+      : t('trends.food.none');
+  const average = loaded ? loadedAverage : ' ';
   const title = showCalories
     ? t('trends.food.calories')
     : t('trends.food.macros');
 
   // Calories and macros are tracked separately; the card shows whichever are shown.
-  if (state === LoadState.Failed) {
+  if (failed) {
     return (
       <TrendCard title={title}>
         <TrendLoadFailed onRetry={retry} />
@@ -60,7 +58,7 @@ export function CaloriesTrendCard({
   }
 
   return (
-    <TrendCard title={title}>
+    <TrendCard title={title} loading={loading}>
       {showCalories ? (
         <TrendFigure
           value={intake ? formatNumber(intake.calories) : '—'}
