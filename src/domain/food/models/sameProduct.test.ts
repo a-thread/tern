@@ -1,0 +1,100 @@
+import { dedupeFoods, rankFoods } from './foodRanking';
+import { FoodSource } from './foodSource';
+import type { SearchResult } from '../sources/searchResult';
+
+const off = (
+  id: string,
+  name: string,
+  brand: string | undefined,
+  calories: number,
+  [protein, carbs, fat]: number[] = [0, 0, 0],
+): SearchResult => ({
+  id,
+  name,
+  brand,
+  calories,
+  protein,
+  carbs,
+  fat,
+  servingLabel: '100 g',
+  tier: null,
+  source: FoodSource.Off,
+});
+const ids = (list: SearchResult[]) => list.map((r) => r.id);
+const ranked = (q: string, foods: SearchResult[]) =>
+  rankFoods(q, [{ from: FoodSource.Off, foods }]);
+
+describe('one packaged product under several labels', () => {
+  it('shows once when its name is its brand, whatever the listing calls the maker', () => {
+    const list = [
+      off('a', 'Nutella', 'Nutella', 540),
+      off('b', 'Nutella', 'Ferrero', 529),
+      off('c', 'Nutella', undefined, 550),
+    ];
+    expect(ids(dedupeFoods(list))).toEqual(['a']);
+  });
+
+  it('reads two spellings of a brand, and a plural name, as one', () => {
+    const list = [
+      off('a', 'Sandwich cookie', 'Mondelez', 480),
+      off('b', 'Sandwich cookies', 'mondelez-international', 470),
+    ];
+    expect(ids(dedupeFoods(list))).toEqual(['a']);
+  });
+
+  it('keeps a generic name apart for each maker', () => {
+    const list = [
+      off('a', 'Peanut butter', 'Jif', 590),
+      off('b', 'Peanut butter', 'Skippy', 590),
+      off('c', 'Peanut butter', undefined, 590),
+    ];
+    expect(ids(dedupeFoods(list))).toEqual(['a', 'b', 'c']);
+  });
+
+  it('keeps a leaner version of the same name', () => {
+    const list = [
+      off('full', 'Greek yogurt', 'Fage', 97, [9, 4, 5]),
+      off('lean', 'Greek yogurt', 'Fage', 54, [10, 3, 0]),
+    ];
+    expect(ids(dedupeFoods(list))).toEqual(['full', 'lean']);
+  });
+
+  it('does not take drinks of one macro for each other', () => {
+    const list = [
+      off('a', 'Lemonade', 'Acme', 44, [0, 11, 0]),
+      off('b', 'Lemonade', 'Acme', 20, [0, 5, 0]),
+    ];
+    expect(ids(dedupeFoods(list))).toEqual(['a', 'b']);
+  });
+
+  it('shows the usual figures when a serving was entered as 100 g', () => {
+    const rows = ranked('quaker oats', [
+      off('serving', 'Quaker Oats', 'Quaker', 150, [5, 27, 3]),
+      off('a', 'Quaker Oats', 'Quaker', 375, [12.5, 67.5, 7.5]),
+      off('b', 'Quaker Oats', 'Quaker', 370, [11, 59, 7.7]),
+    ]);
+    expect(ids(rows)).toEqual(['a']);
+  });
+
+  it('puts a listing with other figures below the other names', () => {
+    const rows = ranked('coke zero', [
+      off('a', 'Coke Zero', 'Coke', 0),
+      off('odd', 'Coke Zero', 'Coke', 160, [1, 1, 16]),
+      off('b', 'Coke Zero Cherry', 'Coke', 0),
+    ]);
+    expect(ids(rows)).toEqual(['a', 'b', 'odd']);
+  });
+
+  it('keeps your own copy over the packaged ones', () => {
+    const mine = {
+      ...off('mine', 'Nutella', 'Nutella', 530),
+      source: undefined,
+    };
+    const rows = rankFoods('nutella', [
+      { from: FoodSource.Mine, foods: [mine] },
+      { from: FoodSource.Off, foods: [off('a', 'Nutella', 'Ferrero', 540)] },
+    ]);
+    expect(ids(rows)).toEqual(['mine']);
+    expect(rows[0].sizesFrom).toEqual({ id: 'a', source: FoodSource.Off });
+  });
+});

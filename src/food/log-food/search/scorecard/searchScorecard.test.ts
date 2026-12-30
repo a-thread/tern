@@ -174,7 +174,9 @@ function judge(c: SearchCase, rows: SearchResult[]) {
   const ok = isExpected(c);
   const found = rows.slice(0, c.within ?? 1).some(ok);
   const all =
-    !c.every || (rows.length >= c.every && rows.slice(0, c.every).every(ok));
+    !c.every ||
+    ((c.orFewer || rows.length >= c.every) &&
+      rows.slice(0, c.every).every(ok));
   const names = rows
     .slice(0, c.distinct ?? 0)
     .map((r) => normalizeText(r.name));

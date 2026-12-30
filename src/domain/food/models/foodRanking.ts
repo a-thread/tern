@@ -8,6 +8,7 @@ import {
 } from './foodQuery';
 import { FoodSource } from './foodSource';
 import { isTypedUnit } from './measure';
+import { productsIn, repeatedLabels, typicalListing } from './sameProduct';
 import { SearchLanguage } from './searchLanguage';
 import { Language, type Lang } from '@shared/i18n/i18n';
 
@@ -149,29 +150,36 @@ export function scoreResult(
 const isDatabase = (f: SearchResult) =>
   f.source === FoodSource.Usda || f.source === FoodSource.Off;
 
+/** Your own copy wins, but borrows the database copy's id to fetch sizes it lacks. */
+function withSizes<T extends SearchResult>(winner: T, copies: T[]): T {
+  if (isDatabase(winner) || hasSizes(winner) || winner.sizesFrom) return winner;
+  const from = copies.find(isDatabase);
+  return from
+    ? { ...winner, sizesFrom: { id: from.id, source: from.source } }
+    : winner;
+}
+
 /** The same food from several places (or listed twice) shows once; the first, best-scored copy wins. */
 export function dedupeFoods<T extends SearchResult>(list: T[]): T[] {
-  const kept = new Map<string, number>();
-  const out: T[] = [];
-  for (const r of list) {
-    const key = `${normalizeText(r.name)}|${normalizeText(r.brand ?? '')}|${Math.round(r.calories / 10)}`;
-    const at = kept.get(key);
-    if (at === undefined) {
-      kept.set(key, out.length);
-      out.push(r);
-      continue;
-    }
-    // Your own copy wins, but borrows the database copy's id to fetch sizes it lacks.
-    const winner = out[at];
-    if (
-      !isDatabase(winner) &&
-      !hasSizes(winner) &&
-      !winner.sizesFrom &&
-      isDatabase(r)
-    )
-      out[at] = { ...winner, sizesFrom: { id: r.id, source: r.source } };
-  }
-  return out;
+  return productsIn(list).map(([first, ...copies]) => withSizes(first, copies));
+}
+
+/**
+ * As `dedupeFoods`, but a packaged product shows its usual figures, and one listed again with
+ * other figures goes to the bottom.
+ */
+function rankedProducts(list: RankedFood[]): RankedFood[] {
+  const rows = productsIn(list).map(([first, ...copies]) => {
+    if (first.from !== FoodSource.Off) return withSizes(first, copies);
+    const typical = typicalListing([first, ...copies]);
+    return { ...typical, score: first.score };
+  });
+  const repeated = repeatedLabels(rows);
+  const floor = Math.min(...rows.map((r) => r.score)) - 1;
+  return [
+    ...rows.filter((_, i) => !repeated[i]),
+    ...rows.filter((_, i) => repeated[i]).map((r) => ({ ...r, score: floor })),
+  ];
 }
 
 /** Whether a food has a size of its own (a packet, a cup), not just weights and volumes. */
@@ -194,7 +202,7 @@ export function rankFoods(
     })),
   );
   all.sort((a, b) => b.score - a.score);
-  return dedupeFoods(all);
+  return rankedProducts(all);
 }
 
 /** For "Show more": rows on screen stay exactly where they are, and the rest go below. */
