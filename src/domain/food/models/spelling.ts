@@ -10,8 +10,8 @@ export class Spelling {
   /** Shorter words are too close to each other to guess at. */
   static readonly MIN_LETTERS = 5;
   /**
-   * Below this only a doubled or swapped letter is a slip; anything else makes another word:
-   * "ninho" is not "vinho", nor "milka" "milk".
+   * Below this only a doubled, swapped or missing vowel is a slip; anything else makes another
+   * word: "ninho" is not "vinho", nor "milka" "milk".
    */
   static readonly MIN_LETTERS_TO_CHANGE = 6;
   /**
@@ -32,17 +32,23 @@ const soundsAlike = (a: string, b: string) =>
 
 const collapseDoubles = (word: string) => word.replace(/(.)\1+/g, '$1');
 
-/** One letter swapped with its neighbor or, in a `long` word, added, dropped or sounded out. */
+const isVowel = (letter: string) => 'aeiou'.includes(letter);
+
+/**
+ * `a` is one slip from `b`: a letter swapped with its neighbor or a vowel left out; in a `long`
+ * word also any letter left out, one added or one sounded out.
+ */
 function isOneEdit(a: string, b: string, long: boolean): boolean {
   if (Math.abs(a.length - b.length) > 1) return false;
   let i = 0;
   while (i < a.length && a[i] === b[i]) i++;
-  if (a.length !== b.length && !long) return false;
   // People rarely miss the first letter: "olipop" is not "lollipop".
-  if (a.length < b.length) return i > 0 && a.slice(i) === b.slice(i + 1);
+  if (a.length < b.length)
+    return i > 0 && (long || isVowel(b[i])) && a.slice(i) === b.slice(i + 1);
   if (a.length > b.length) {
+    if (!long) return false;
     // A last consonant is the next letter of a word still being typed ("goldf"), not a slip.
-    if (i === b.length) return 'aeiou'.includes(a[i]);
+    if (i === b.length) return isVowel(a[i]);
     return i > 0 && a.slice(i + 1) === b.slice(i);
   }
   if (a[i] === b[i + 1] && a[i + 1] === b[i])

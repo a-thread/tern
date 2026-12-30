@@ -36,6 +36,7 @@ describe('respell', () => {
     ['brocolli', 'broccoli'],
     ['bannana', 'banana'],
     ['chese', 'cheese'],
+    ['bnana', 'banana'],
     ['avocadoe', 'avocado'],
     ['spagetti', 'spaghetti'],
     ['avacado', 'avocado'],
