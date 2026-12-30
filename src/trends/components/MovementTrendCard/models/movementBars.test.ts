@@ -1,4 +1,4 @@
-import { TrendRange } from '@/trends/models/trendRange';
+import { TrendRange } from '@shared/models/trendRange';
 import { DayState } from '@shared/models/dayState';
 import { averageMinutes, bucketMinutes } from './movementBars';
 

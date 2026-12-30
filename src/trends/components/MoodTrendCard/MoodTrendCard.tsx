@@ -9,7 +9,7 @@ import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays } from '@shared/utils/date';
-import { TrendRanges, type TrendRange } from '../../models/trendRange';
+import { TrendRanges, type TrendRange } from '@shared/models/trendRange';
 import {
   average,
   entriesBetween,

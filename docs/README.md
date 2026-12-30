@@ -18,10 +18,21 @@ documents.
 
 ## Hosted pages
 
-GitHub Pages serves this folder at `https://purlieus.dev/tern/`, because the Purlieus site
-(`a-thread/a-thread.github.io`) is the account's user site. The pages are linked from the app and
-the store listings, so changing one changes what people see. They share the company site's
-`/styles.css` and fonts; Tern's own images are in `assets/img/`. Each page has its own header and
+The app and the store listings link to these pages at `https://purlieus.dev/tern/`, which is the
+Purlieus site (`a-thread/purlieus`). That repository keeps a copy of everything here except the
+Markdown files. Merging a change to a page into `main` updates that copy, so it changes what people
+see: the [Publish pages](../.github/workflows/publish-pages.yml) workflow asks `purlieus` to copy the
+pages. It uses the `PURLIEUS_SYNC_TOKEN` secret, a fine-grained token for `a-thread/purlieus` with
+"Actions: Read and write". If the token expires the workflow fails; replace the secret, then run it
+again:
+
+```powershell
+gh workflow run publish-pages.yml --repo a-thread/tern
+```
+
+This repository's own GitHub Pages also serves the folder, at `https://a-thread.github.io/tern/`,
+but unstyled: the pages share the company site's `/styles.css` and fonts. Tern's own images are in
+`assets/img/`. Each page has its own header and
 footer, so a change to one goes in all of them (and in the Purlieus home and 404 pages).
 
 - `index.html` — Tern's page: who it's for, features, store links

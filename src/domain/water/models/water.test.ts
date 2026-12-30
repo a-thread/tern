@@ -11,7 +11,7 @@ import {
   averageDaily,
   bucketWater,
 } from '@/trends/components/WaterTrendCard/models/waterBars';
-import { TrendRange } from '@/trends/models/trendRange';
+import { TrendRange } from '@shared/models/trendRange';
 
 const drink = (
   id: string,
