@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { font } from '../../theme';
+import { font, radius, space } from '../../theme';
 import { lightColors } from '../../theme/palette';
 import { useTheme } from '../../theme/useTheme';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
@@ -183,8 +183,10 @@ export default function WaypointBurst({
             },
           ]}
         >
-          <Text style={s.points}>+{points}</Text>
-          {label ? <Text style={s.reason}>{label}</Text> : null}
+          <View style={s.backing}>
+            <Text style={s.points}>+{points}</Text>
+            {label ? <Text style={s.reason}>{label}</Text> : null}
+          </View>
         </Animated.View>
       ) : null}
     </View>
@@ -200,6 +202,14 @@ const s = StyleSheet.create({
     height: 20,
   },
   label: { position: 'absolute', width: 180, alignItems: 'center' },
+  // The burst starts wherever the hero is, which once scrolled is the pale page.
+  backing: {
+    alignItems: 'center',
+    paddingHorizontal: space.md,
+    paddingBottom: space.xs,
+    borderRadius: radius.lg,
+    backgroundColor: lightColors.waypointBacking,
+  },
   points: {
     fontFamily: font.displayMedium,
     fontSize: 30,
@@ -208,6 +218,7 @@ const s = StyleSheet.create({
     textShadowRadius: 6,
   },
   reason: {
+    textAlign: 'center',
     fontFamily: font.semibold,
     fontSize: 11.5,
     color: lightColors.onDark,

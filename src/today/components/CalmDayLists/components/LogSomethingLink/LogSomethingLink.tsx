@@ -10,7 +10,8 @@ export function LogSomethingLink({ onPress }: { onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
-      hitSlop={8}
+      // No top: it would cover "Unwell instead?" just above, and take its taps.
+      hitSlop={{ bottom: 8, left: 8, right: 8 }}
       style={s.anyway}
       accessibilityRole='button'
     >

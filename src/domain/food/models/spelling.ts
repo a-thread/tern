@@ -14,6 +14,8 @@ export class Spelling {
    * word: "ninho" is not "vinho", nor "milka" "milk".
    */
   static readonly MIN_LETTERS_TO_CHANGE = 6;
+  /** Brands one slip from a food in some language: "monster" is not "munster". */
+  static readonly BRANDS: readonly string[] = ['monster'];
   /**
    * Letters people write for each other by ear. Any other swap usually makes another word, or
    * turns a brand into a food ("snickers" into "sticker").
@@ -119,6 +121,7 @@ export function respell(
         word.length < Spelling.MIN_LETTERS ||
         /\d/.test(word) ||
         startsAny(word, vocabulary.keys()) ||
+        startsAny(word, Spelling.BRANDS) ||
         startsAny(word, brands)
       )
         return typed;

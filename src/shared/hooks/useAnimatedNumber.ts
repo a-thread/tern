@@ -9,8 +9,14 @@ export function useAnimatedNumber(value: number, duration = 650) {
   const [display, setDisplay] = useState(value);
   const anim = useRef(new Animated.Value(value)).current;
   const prevValue = useRef(value);
+  const still = useReduceMotion();
 
   useEffect(() => {
+    if (still) {
+      prevValue.current = value;
+      setDisplay(value);
+      return;
+    }
     if (prevValue.current === value) return;
     anim.setValue(prevValue.current);
     let lastAt = 0;
@@ -34,9 +40,9 @@ export function useAnimatedNumber(value: number, duration = 650) {
       anim.removeListener(listenerId);
       anim.stopAnimation();
     };
-  }, [value, duration, anim]);
+  }, [value, duration, anim, still]);
 
-  return display;
+  return still ? value : display;
 }
 
 /** A scale bounce that fires only when the watched value goes up — not on mount, not on decrease. */
@@ -72,8 +78,10 @@ export function usePulseOnIncrease(value: number) {
 /** Replays when `replayKey` changes. Use through `<CountUp>` so only a Text re-renders. */
 export function useCountUp(target: number, replayKey = 0, duration = 1800) {
   const [display, setDisplay] = useState(0);
+  const still = useReduceMotion();
 
   useEffect(() => {
+    if (still) return;
     const anim = new Animated.Value(0);
     let lastAt = 0;
     const id = anim.addListener(({ value }) => {
@@ -94,7 +102,7 @@ export function useCountUp(target: number, replayKey = 0, duration = 1800) {
       anim.removeListener(id);
       anim.stopAnimation();
     };
-  }, [target, replayKey, duration]);
+  }, [target, replayKey, duration, still]);
 
-  return display;
+  return still ? target : display;
 }

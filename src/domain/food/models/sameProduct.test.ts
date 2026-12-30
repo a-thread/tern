@@ -165,3 +165,58 @@ describe('one packaged product under several labels', () => {
     expect(rows[0].sizesFrom).toEqual({ id: 'a', source: FoodSource.Off });
   });
 });
+
+describe('one common food filed two ways', () => {
+  const common = (
+    id: string,
+    name: string,
+    calories: number,
+    detail?: string,
+  ) =>
+    ({
+      id,
+      name,
+      ...(detail ? { detail } : {}),
+      servingLabel: '100 g',
+      calories,
+      protein: 1,
+      carbs: 20,
+      fat: 1,
+      tier: null,
+      source: FoodSource.Common,
+    }) as SearchResult;
+
+  it('shows once when a word only moved from the name to the detail', () => {
+    const list = [
+      common('a', 'Salsa barbecue', 172),
+      common('b', 'Salsa', 165, 'barbecue'),
+    ];
+    expect(dedupeFoods(list).map((r) => r.id)).toEqual(['a']);
+  });
+
+  it('keeps both when their energy differs', () => {
+    const list = [
+      common('a', 'Crema batida', 250),
+      common('b', 'Crema', 340, 'batida'),
+    ];
+    expect(dedupeFoods(list).map((r) => r.id)).toEqual(['a', 'b']);
+  });
+
+  it('still merges an exact twin of the copy it moved', () => {
+    const list = [
+      common('a', 'Salsa barbecue', 172),
+      common('b', 'Salsa', 172, 'barbecue'),
+      { ...common('c', 'Salsa', 172), source: FoodSource.Usda as const },
+    ];
+    expect(dedupeFoods(list).map((r) => r.id)).toEqual(['a']);
+  });
+
+  it('still shows once after you have logged one of them', () => {
+    const list = [
+      { ...common('mine', 'Salsa barbecue', 172), source: undefined },
+      common('a', 'Salsa barbecue', 172),
+      common('b', 'Salsa', 172, 'barbecue'),
+    ];
+    expect(dedupeFoods(list).map((r) => r.id)).toEqual(['mine']);
+  });
+});

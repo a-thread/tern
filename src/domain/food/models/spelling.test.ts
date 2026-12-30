@@ -22,6 +22,7 @@ const vocabulary = new Map(
     'melancia',
     'spaghetti',
     'rice',
+    'munster',
     'chicken',
     'breast',
     'milk',
@@ -31,6 +32,10 @@ const vocabulary = new Map(
 const fix = (q: string) => respell(q, vocabulary, new Set(), Lang.En);
 
 describe('respell', () => {
+  it('leaves a well-known brand alone', () => {
+    expect(fix('monster')).toBeNull();
+  });
+
   it.each([
     ['brocoli', 'broccoli'],
     ['brocolli', 'broccoli'],
