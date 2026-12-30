@@ -92,7 +92,7 @@ export const trends = {
     protein: 'protein',
     carbs: 'carbs',
     fat: 'fat',
-    none: 'no food logged yet',
+    none: 'no food logged {{range}}',
     target: 'target {{calories}}',
   },
 
@@ -103,7 +103,7 @@ export const trends = {
     learning:
       'still learning: needs {{days}} logged days and {{weighIns}} weigh-ins',
     chart: 'Estimated energy use, its likely range and average logged intake',
-    band: 'The shaded band is the likely range. Movement inside it may not be real change.',
+    band: 'The shaded band is the likely range. Water weight and missed logging can move the line too.',
     pointUse: 'use {{calories}}',
     pointLogged: 'logged {{calories}}',
     legendUse: 'what you seem to use',
@@ -115,7 +115,7 @@ export const trends = {
     minutes: '{{minutes}} min',
     minutesInAll: '{{minutes}} min in all',
     distanceInAll: '{{distance}} in all',
-    none: 'no movement logged yet',
+    none: 'no movement logged {{range}}',
     average: 'a day on average {{range}} · goal day at {{goal}} min',
   },
 
@@ -128,7 +128,7 @@ export const trends = {
   water: {
     title: 'Water',
     valueADay: '{{amount}} a day',
-    none: 'no water logged yet',
+    none: 'no water logged {{range}}',
     average: 'daily average {{range}} · goal {{goal}}',
   },
 

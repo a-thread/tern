@@ -100,8 +100,8 @@ export function EnergyTrendCard({
         }
         sub={loaded ? sub : ' '}
       />
-      {points.some((p) => p.burn !== null) ? (
-        <EnergyChart points={points} />
+      {loaded && points.some((p) => p.burn !== null) ? (
+        <EnergyChart points={points} range={loaded.range} />
       ) : null}
     </TrendCard>
   );

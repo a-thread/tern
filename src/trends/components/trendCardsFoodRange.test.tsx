@@ -129,3 +129,10 @@ it('goes straight back to a range it already has after another one fails', async
   await act(async () => {});
   expect(screen.getByText(/in the last 30 days/)).toBeTruthy();
 });
+
+it('says nothing was logged in the range, not that nothing ever was', async () => {
+  mockLoadHistory.mockResolvedValue({});
+  render(<CaloriesTrendCard range={TrendRange.Week} />);
+  await act(async () => {});
+  expect(screen.getByText(/^no food logged in the last 7 days/)).toBeTruthy();
+});

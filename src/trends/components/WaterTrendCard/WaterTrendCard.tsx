@@ -48,7 +48,7 @@ export default function WaterTrendCard({
 
   const sub =
     average === null
-      ? t('trends.water.none')
+      ? t('trends.water.none', { range: TrendRanges.inWords(shown) })
       : t('trends.water.average', {
           range: TrendRanges.inWords(shown),
           goal: formatVolume(settings.waterGoalOz),

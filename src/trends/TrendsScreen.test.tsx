@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { ScrollView } from 'react-native';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react-native';
 
 import { TrendRange } from '@shared/models/trendRange';
 import TrendsScreen from './TrendsScreen';
@@ -63,4 +70,11 @@ it('highlights the picked range before the cards have redrawn', async () => {
   await act(async () => finish());
   expect(selected('6 months')).toBe(true);
   expect(mockCards.drawn).toContain(TrendRange.SixMonths);
+});
+
+it('keeps the range picker out of what scrolls', () => {
+  render(<App />);
+  const scroller = within(screen.UNSAFE_getByType(ScrollView));
+  expect(scroller.queryByRole('button', { name: 'Month' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Month' })).toBeTruthy();
 });
