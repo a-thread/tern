@@ -6,11 +6,14 @@ import { useDayLogs } from './useDayLogs';
 const mockDay = '2026-12-29';
 let mockTrackFood = true;
 let mockLoadedDay = mockDay;
+let mockRead = true;
 jest.mock('@shared/state/ViewedDayContext', () => ({
   useViewedDay: () => ({ day: mockDay }),
 }));
 jest.mock('../../domain/settings/SettingsContext', () => ({
-  useSettings: () => ({ settings: { trackFood: mockTrackFood } }),
+  useSettings: () => ({
+    settings: { trackWeight: true, trackFood: mockTrackFood },
+  }),
 }));
 jest.mock('../../domain/food/FoodContext', () => ({
   useFood: () => ({
@@ -20,11 +23,18 @@ jest.mock('../../domain/food/FoodContext', () => ({
   }),
 }));
 
+let mockWeights: { id: string; loggedAt: string }[] = [];
+jest.mock('../../domain/weight/WeightContext', () => ({
+  useWeight: () => ({ loaded: mockRead, weightEntries: mockWeights }),
+}));
+
 const logs = () => renderHook(useDayLogs).result.current;
 
 beforeEach(() => {
   mockTrackFood = true;
   mockLoadedDay = mockDay;
+  mockRead = true;
+  mockWeights = [];
 });
 
 describe('useDayLogs', () => {
@@ -38,5 +48,18 @@ describe('useDayLogs', () => {
     mockTrackFood = true;
     mockLoadedDay = '2026-12-28';
     expect(logs()[LogKind.Meals]).toBeNull();
+  });
+
+  it('has nothing to compare against until the weigh-ins are read', () => {
+    mockRead = false;
+    expect(logs()[LogKind.Weight]).toBeNull();
+  });
+
+  it('counts a weigh-in on the viewed day only', () => {
+    mockWeights = [
+      { id: 'w1', loggedAt: `${mockDay}T12:00:00` },
+      { id: 'w0', loggedAt: '2026-12-01T12:00:00' },
+    ];
+    expect(logs()[LogKind.Weight]).toMatchObject([{ id: 'w1' }]);
   });
 });

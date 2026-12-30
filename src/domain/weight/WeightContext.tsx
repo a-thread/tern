@@ -20,6 +20,8 @@ type WeightContextValue = {
   /** Smoothed trend, oldest to newest. Empty until something is logged. */
   weightTrend: number[];
   ready: boolean;
+  /** The weigh-ins were read: only then does a missing one mean none. */
+  loaded: boolean;
   reload: () => Promise<unknown>;
   /** Logs a weigh-in, now unless `loggedAt` says otherwise (filling in yesterday). */
   addWeightEntry: (lb: number, loggedAt?: string) => void;
@@ -150,6 +152,7 @@ export function WeightProvider({
       weightEntries,
       weightTrend,
       ready,
+      loaded: entriesLoaded,
       reload,
       addWeightEntry,
       updateWeightEntry,
@@ -160,6 +163,7 @@ export function WeightProvider({
       weightEntries,
       weightTrend,
       ready,
+      entriesLoaded,
       reload,
       addWeightEntry,
       updateWeightEntry,
