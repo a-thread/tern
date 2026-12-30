@@ -34,6 +34,7 @@ describe('respell', () => {
     ['brocolli', 'broccoli'],
     ['bannana', 'banana'],
     ['chese', 'cheese'],
+    ['avocadoe', 'avocado'],
     ['spagetti', 'spaghetti'],
     ['avacado', 'avocado'],
     ['abocado', 'avocado'],
@@ -56,6 +57,7 @@ describe('respell', () => {
     'chobani',
     // Still being typed.
     'brocc',
+    'bananaf',
     'chicken br',
     '12345',
   ])('leaves "%s" alone', (typed) => {
