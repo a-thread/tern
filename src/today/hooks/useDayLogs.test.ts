@@ -16,6 +16,7 @@ jest.mock('../../domain/food/FoodContext', () => ({
   useFood: () => ({
     loadedDay: mockLoadedDay,
     foodLog: [{ id: 'f1', meal: 'lunch' }],
+    wasPutBack: () => false,
   }),
 }));
 

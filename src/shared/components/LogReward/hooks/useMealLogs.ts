@@ -12,7 +12,9 @@ export function useMealLogs(): DayLogs {
   return {
     [LogKind.Meals]:
       settings.trackFood && food.loadedDay === day
-        ? food.foodLog.map((f) => ({ id: f.id, spot: f.meal }))
+        ? food.foodLog
+            .filter((f) => !food.wasPutBack(f.id))
+            .map((f) => ({ id: f.id, spot: f.meal }))
         : null,
   };
 }

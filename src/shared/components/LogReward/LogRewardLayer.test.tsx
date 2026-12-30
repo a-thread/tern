@@ -8,6 +8,11 @@ import type { NewLog } from './hooks/useNewLogs';
 
 let mockStill = false;
 let mockRects: object[] = [];
+let mockWindow = { width: 360, height: 800, scale: 2, fontScale: 1 };
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true,
+  default: () => mockWindow,
+}));
 let mockNewLog: (log: NewLog) => void = () => {};
 jest.mock('./hooks/useNewLogs', () => ({
   useNewLogs: (_: unknown, onNew: (log: NewLog) => void) => {
@@ -28,14 +33,16 @@ jest.mock('./components/RewardBurst/RewardBurst', () => ({
   },
 }));
 
+const layer = () => (
+  <LogRewardLayer logs={{}}>
+    <LogRewardTarget name={LogKind.Meals}>
+      <Text>Meals logged</Text>
+    </LogRewardTarget>
+  </LogRewardLayer>
+);
+
 async function log() {
-  const screen = render(
-    <LogRewardLayer logs={{}}>
-      <LogRewardTarget name={LogKind.Meals}>
-        <Text>Meals logged</Text>
-      </LogRewardTarget>
-    </LogRewardLayer>,
-  );
+  const screen = render(layer());
   await act(async () => mockNewLog({ kind: LogKind.Meals }));
   return screen;
 }
@@ -44,6 +51,7 @@ describe('LogRewardLayer', () => {
   beforeEach(() => {
     mockStill = false;
     mockRects = [];
+    mockWindow = { ...mockWindow, height: 800 };
   });
 
   it('plays a burst for a new log', async () => {
@@ -60,6 +68,20 @@ describe('LogRewardLayer', () => {
     ];
     await act(async () => mockNewLog({ kind: LogKind.Meals }));
     expect(screen.getByTestId('at 470')).toBeTruthy();
+  });
+
+  it('forgets the taller height once the window shrinks, as on folding', async () => {
+    const screen = await log();
+    const layout = { nativeEvent: { layout: { height: 600 } } };
+    fireEvent(screen.getByText('Meals logged'), 'layout', layout);
+    mockWindow = { ...mockWindow, height: 500 };
+    screen.rerender(layer());
+    mockRects = [
+      { x: 0, y: 200, width: 360, height: 300 },
+      { x: 0, y: 640, width: 360, height: 60 },
+    ];
+    await act(async () => mockNewLog({ kind: LogKind.Meals }));
+    expect(screen.getByTestId('at 250')).toBeTruthy();
   });
 
   it('plays nothing with Reduce Motion on', async () => {

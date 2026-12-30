@@ -27,7 +27,7 @@ function watch(first = meals()) {
     logs = next;
     hook.rerender({});
   };
-  return { onNew, update };
+  return { onNew, update, unmount: hook.unmount };
 }
 
 beforeEach(() => {
@@ -105,6 +105,18 @@ describe('useNewLogs', () => {
     update(meals('g'));
     wait();
     expect(onNew).toHaveBeenCalledTimes(2);
+  });
+
+  it('forgets what it rewarded once every screen is gone, as on sign-out', () => {
+    const first = watch();
+    first.update(meals('night'));
+    wait();
+    first.unmount();
+
+    const next = watch();
+    next.update(meals('night'));
+    wait();
+    expect(next.onNew).toHaveBeenCalledTimes(1);
   });
 
   it('does not count another day as it loads', () => {

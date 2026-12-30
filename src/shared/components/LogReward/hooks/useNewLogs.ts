@@ -12,6 +12,7 @@ class NewLogs {
 
 /** Rewarded already, so a second screen showing the same log stays quiet. */
 const rewarded = new Set<string>();
+let screens = 0;
 
 export type NewLog = { kind: LogKind; spot?: string };
 
@@ -75,7 +76,12 @@ export function useNewLogs(logs: DayLogs, onNew: (log: NewLog) => void) {
   });
 
   useEffect(() => {
+    screens += 1;
     const pending = timers.current;
-    return () => pending.forEach((_, timer) => clearTimeout(timer));
+    return () => {
+      pending.forEach((_, timer) => clearTimeout(timer));
+      // Signed out: a night's id is only its day, and the next account's is a new log.
+      if (--screens === 0) rewarded.clear();
+    };
   }, []);
 }

@@ -89,6 +89,24 @@ describe('undo after moving to another day', () => {
   });
 });
 
+describe('food that was not newly eaten', () => {
+  it('is told apart when put back or swapped in', async () => {
+    const { result } = await setup();
+    const log = () => result.current.food.foodLog;
+    await act(async () => result.current.food.addFoodEntry(oats));
+    expect(result.current.food.wasPutBack(log()[0].id)).toBe(false);
+
+    await act(async () => result.current.food.removeFoodEntry(log()[0].id));
+    await act(async () => result.current.food.restoreFoodEntry(oats));
+    expect(result.current.food.wasPutBack(log()[0].id)).toBe(true);
+
+    await act(async () => {
+      result.current.food.replaceFoodEntries([log()[0].id], [oats]);
+    });
+    expect(result.current.food.wasPutBack(log()[0].id)).toBe(true);
+  });
+});
+
 describe('planning food ahead', () => {
   it('saves food added on a day ahead as planned, apart from what was eaten', async () => {
     const { result, view, repo } = await setup();

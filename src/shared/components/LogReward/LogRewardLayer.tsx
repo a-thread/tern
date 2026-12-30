@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 import {
   StyleSheet,
+  useWindowDimensions,
   View,
   type HostInstance,
   type StyleProp,
@@ -77,8 +78,10 @@ export function LogRewardLayer({
   const layerRef = useRef<HostInstance>(null);
   const targets = useRef<Targets>(new Map()).current;
   const nextId = useRef(0);
-  // A closing sheet's keyboard can still be shrinking the layer when a reward starts.
-  const tallest = useRef(0);
+  const screen = useWindowDimensions();
+  const size = `${screen.width}x${screen.height}`;
+  // The layer's tallest in a window this size: a closing sheet's keyboard can still be shrinking it.
+  const tallest = useRef({ size, height: 0 });
   const [playing, setPlaying] = useState<Playing[]>([]);
 
   const play = useCallback(
@@ -97,17 +100,15 @@ export function LogRewardLayer({
       const wanted = box
         ? box.y - layer.y + Math.min(box.height / 2, Origin.FROM_TOP)
         : layer.height;
+      const full = tallest.current.size === size ? tallest.current.height : 0;
       const y = Math.max(
         Origin.HEADROOM,
-        Math.min(
-          wanted,
-          Math.max(layer.height, tallest.current) - Origin.FOOTROOM,
-        ),
+        Math.min(wanted, Math.max(layer.height, full) - Origin.FOOTROOM),
       );
       const id = ++nextId.current;
       setPlaying((prev) => [...prev, { id, kind, x, y }]);
     },
-    [still, targets],
+    [still, targets, size],
   );
   useNewLogs(logs, play);
 
@@ -118,10 +119,10 @@ export function LogRewardLayer({
         collapsable={false}
         style={style}
         onLayout={({ nativeEvent }) => {
-          tallest.current = Math.max(
-            tallest.current,
-            nativeEvent.layout.height,
-          );
+          const { height } = nativeEvent.layout;
+          const kept =
+            tallest.current.size === size ? tallest.current.height : 0;
+          tallest.current = { size, height: Math.max(kept, height) };
         }}
       >
         {children}
