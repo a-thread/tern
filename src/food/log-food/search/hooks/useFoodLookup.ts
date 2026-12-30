@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { FoodFilter } from '../models/foodFilter';
 import { useDayKey } from '@shared/hooks/useDayKey';
@@ -7,9 +7,12 @@ import { isUsdaEnabled } from '@/domain/food/sources/usda';
 import { useCommonFoods } from '@/domain/common-foods/CommonFoodsContext';
 import {
   aliasesOf,
+  CommonSearch,
   searchCommonFoods,
 } from '@/domain/common-foods/models/commonFoods';
 import {
+  appendFoods,
+  FoodRanking,
   matchesQuery,
   rankFoods,
   stableMerge,
@@ -31,6 +34,7 @@ import {
   usdaSource,
   type SearchState,
 } from './useFoodSearch';
+import { useMorePackaged } from './useMorePackaged';
 import { FoodSource } from '@/domain/food/models/foodSource';
 import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { t } from '@shared/i18n/i18n';
@@ -95,9 +99,16 @@ export function useFoodLookup({
       searching ? logged.mine.filter((r) => matchesQuery(r, trimmed)) : [],
     [logged.mine, trimmed, searching],
   );
-  const common = useMemo(
-    () => (searching ? searchCommonFoods(index, trimmed) : []),
+  const allCommon = useMemo(
+    () => (searching ? searchCommonFoods(index, trimmed, Infinity) : []),
     [index, trimmed, searching],
+  );
+  // How many screens of results "Show more" has opened for this query.
+  const [opened, setOpened] = useState({ query: '', screens: 1 });
+  const screens = opened.query === trimmed ? opened.screens : 1;
+  const common = useMemo(
+    () => (screens > 1 ? allCommon : allCommon.slice(0, CommonSearch.FIRST)),
+    [allCommon, screens],
   );
   const local = mine.length + common.length;
 
@@ -121,6 +132,7 @@ export function useFoodLookup({
     onPhone: local + yourMeals.length,
   });
   const withPlus = useFoodSearch(query, missed, offSource);
+  const more = useMorePackaged(trimmed, packaged.state);
   const sources = [
     ...(usdaOn ? [{ label: 'USDA', ...everyday }] : []),
     ...(online
@@ -129,7 +141,10 @@ export function useFoodLookup({
   ];
   const pending = sources.some((x) => x.state.status === SearchPhase.Loading);
   const failed = sources.filter((x) => x.state.status === SearchPhase.Error);
-  const retryFailed = () => failed.forEach((x) => x.retry());
+  const retryFailed = () => {
+    failed.forEach((x) => x.retry());
+    if (more.failed) more.load();
+  };
 
   const ranked = useMemo(
     () =>
@@ -145,7 +160,10 @@ export function useFoodLookup({
               from: FoodSource.Usda,
               foods: usdaOn ? rowsFor(everyday.state, trimmed) : [],
             },
-            { from: FoodSource.Off, foods: rowsFor(packaged.state, trimmed) },
+            {
+              from: FoodSource.Off,
+              foods: [...rowsFor(packaged.state, trimmed), ...more.results],
+            },
           ])
         : [],
     [
@@ -157,24 +175,41 @@ export function useFoodLookup({
       usdaOn,
       everyday.state,
       packaged.state,
+      more.results,
     ],
   );
 
   // What's on screen for this query, so a late source slots in without shuffling it.
-  const shown = useRef<{ query: string; ids: string[] }>({
+  const shown = useRef<{ query: string; foods: RankedFood[] }>({
     query: '',
-    ids: [],
+    foods: [],
   });
-  const foods: RankedFood[] = useMemo(
-    () =>
-      shown.current.query === trimmed
-        ? stableMerge(shown.current.ids, ranked)
-        : ranked,
-    [ranked, trimmed],
-  );
+  const foods = useMemo(() => {
+    const first = ranked.slice(0, FoodRanking.LIMIT);
+    if (shown.current.query !== trimmed) return first;
+    if (screens > 1)
+      return appendFoods(
+        shown.current.foods,
+        ranked,
+        screens * FoodRanking.LIMIT,
+      );
+    return stableMerge(
+      shown.current.foods.map((f) => f.id),
+      first,
+    );
+  }, [ranked, trimmed, screens]);
   useEffect(() => {
-    shown.current = { query: trimmed, ids: foods.map((f) => f.id) };
+    shown.current = { query: trimmed, foods };
   }, [foods, trimmed]);
+  // Found already, but not on screen yet.
+  const hidden =
+    allCommon.length > common.length ||
+    appendFoods(foods, ranked, Infinity).length > foods.length;
+  const showMore = () => {
+    setOpened({ query: trimmed, screens: screens + 1 });
+    // Only once everything found is on screen: Open Food Facts asks for gentle use.
+    if (!hidden) more.load();
+  };
   // Sizes for the top foods that came without ("1 packet" rather than "100 g").
   const sized = useListSizes(foods);
 
@@ -198,8 +233,16 @@ export function useFoodLookup({
     pastMeals,
     recent,
     foods: sized,
-    pending,
-    failedLabels: failed.map((x) => x.label),
+    // Not while a first answer is due: it folds in by rank, which "Show more" would end.
+    canShowMore:
+      settled && foods.length > 0 && (hidden || (more.hasNext && !more.failed)),
+    showMore,
+    loadingMore: more.loading,
+    pending: pending || more.loading,
+    failedLabels: [
+      ...failed.map((x) => x.label),
+      ...(more.failed ? [t('food.useFoodLookup.packagedFoods')] : []),
+    ],
     failedAll: failed.length > 0 && failed.length === sources.length,
     lockedMatches:
       missed &&

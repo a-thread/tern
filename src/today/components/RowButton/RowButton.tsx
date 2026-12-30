@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text } from 'react-native';
-import * as Haptics from 'expo-haptics';
 
 import { font, radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
@@ -59,7 +58,6 @@ export function RowButton({
     if (pending.current) return;
     pending.current = true;
     setConfirming(true);
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     scale.setValue(0.88);
     Animated.parallel([
       Animated.spring(scale, {
