@@ -33,6 +33,13 @@ describe('suggestTier', () => {
     ).toBe(3);
   });
 
+  it('does not call a made-up form of a plain food whole', () => {
+    expect(suggestTier('Potato', 'french fries')).toBeNull();
+    expect(suggestTier('Potato', 'hash brown')).toBeNull();
+    expect(suggestTier('Potato tots')).toBeNull();
+    expect(suggestTier('Coffee creamer')).toBeNull();
+  });
+
   it('leaves anything doubtful unset, and never suggests ultra-processed', () => {
     expect(
       suggestTier('Chicken breast', 'breaded, fried', 'Poultry Products'),

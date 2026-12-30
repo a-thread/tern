@@ -367,7 +367,7 @@ Candy ; Dulce | caramelo, golosina ; Bala {f} | doce
 Chocolate milk ; Leche con chocolate {f} ; Leite com chocolate | achocolatado
 Strawberry milk ; Leche de fresa {f} ; Leite com morango
 Cream ; Crema {f} | nata ; Creme de leite
-Chili ; Chili con carne ; Chili
+Chili ; Chili ; Chili
 Biscuit ; Bísquet | biscuit ; Biscoito amanteigado
 Corn pone ; Pan de maíz ; Broa de milho {f}
 Cake ; Pastel | torta, bizcocho, queque ; Bolo
@@ -1131,7 +1131,7 @@ Frozen coffee drink ; Frappé de café ; Café frapê
 Fruit juice drink ; Bebida de jugo de frutas {f} ; Bebida de suco de frutas {f}
 Fruit flavored drink ; Bebida sabor a fruta {f} ; Bebida sabor fruta {f} | refresco
 Slush frozen drink ; Granizado ; Raspadinha {f}
-Atole de avena ; Atole de avena ; Mingau de aveia
+Atole de avena ; Atole de avena ; Atole de aveia
 Sugar cane beverage ; Jugo de caña | guarapo ; Caldo de cana | garapa
 Atole de chocolate ; Champurrado | atole de chocolate ; Mingau de chocolate
 Alcoholic malt beverage ; Bebida de malta con alcohol {f} ; Bebida de malte alcoólica {f}
@@ -1380,7 +1380,7 @@ Blackeyed peas ; Frijoles de ojo negro {p} ; Feijão-fradinho
 Blue cheese ; Queso azul ; Queijo azul | gorgonzola, roquefort
 Breakfast bar ; Barra de desayuno {f} ; Barra de café da manhã {f}
 Breakfast pastry ; Bollo de desayuno ; Doce de café da manhã
-Cabbage salad ; Ensalada de repollo {f} ; Salada de repolho {f}
+Cabbage salad ; Ensalada de repollo sencilla {f} ; Salada de repolho simples {f}
 Caesar salad ; Ensalada César {f} | ensalada ; Salada Caesar {f} | salada
 Cheese sandwich ; Sándwich de queso ; Sanduíche de queijo
 Chicken back ; Espalda de pollo {f} ; Dorso de frango
@@ -1394,6 +1394,8 @@ Dip ; Dip ; Patê
 Dried fruit ; Fruta seca {f} ; Fruta seca {f}
 Egg foo yung ; Egg foo yung ; Egg foo yung
 French fries ; Papas fritas {fp} | papas a la francesa, patatas fritas ; Batata frita {f} | fritas
+Meatless chicken ; Pollo vegetal ; Frango vegetal
+Roast potatoes ; Papas rostizadas {fp} ; Batata corada {f}
 White fish ; Pescado blanco ; Peixe branco
 Fried rice ; Arroz frito | arroz chino ; Arroz frito | arroz chop suey
 Frozen dinner ; Comida congelada {f} ; Refeição congelada {f}
@@ -1405,7 +1407,7 @@ Granola ; Granola {f} ; Granola {f}
 Granola bar ; Barra de granola {f} | barrita de cereal ; Barra de cereal {f} | barrinha de cereal
 Grilled cheese sandwich ; Sándwich de queso a la plancha ; Queijo quente
 Grits ; Sémola de maíz {f} ; Grits {p}
-Ground meat ; Carne molida {f} | carne picada ; Carne moída {f}
+Ground meat ; Carne molida sin especificar {f} | carne picada ; Carne moída não especificada {f}
 Guacamole ; Guacamole ; Guacamole
 Hash browns ; Papas hash brown {fp} | croquetas de papa ; Batata hash brown {f}
 Hot chocolate / cocoa ; Chocolate caliente | cocoa ; Chocolate quente
@@ -1421,7 +1423,7 @@ Mac and cheese ; Macarrones con queso {p} | coditos con queso ; Macarrão com qu
 Mashed potatoes ; Puré de papa | puré de patata, papa en puré ; Purê de batata
 Meat ; Carne {f} ; Carne {f}
 Non-dairy milk ; Leche vegetal {f} ; Leite vegetal
-Nutrition bar or meal replacement bar ; Barra nutritiva {f} | barra de proteína ; Barra nutritiva {f} | barra de proteína
+Nutrition bar or meal replacement bar ; Barra nutritiva o sustituto de comida {f} | barra de proteína ; Barra nutritiva ou substituto de refeição {f} | barra de proteína
 Paella ; Paella {f} ; Paella {f}
 Pasta with sauce ; Pasta con salsa {f} ; Macarrão com molho
 Peanut butter and jelly sandwich ; Sándwich de crema de maní y mermelada ; Sanduíche de pasta de amendoim e geleia
@@ -1439,9 +1441,9 @@ Salad dressing ; Aderezo para ensalada ; Molho para salada
 Sandwich ; Sándwich | emparedado ; Sanduíche
 Sandwich wrap ; Wrap ; Wrap
 Shellfish ; Mariscos {p} ; Frutos do mar {p}
-Skim milk ; Leche descremada {f} | leche sin grasa ; Leite desnatado
+Skim milk ; Leche descremada {f} | leche, leche sin grasa ; Leite desnatado | leite
 Sprouts ; Germinados {p} | brotes ; Brotos {p}
-String cheese ; Queso en tiras | queso de hebra, queso Oaxaca ; Queijo em palito | queijo palito
+String cheese ; Queso en tiras | queso de hebra ; Queijo em palito | queijo palito
 Sushi ; Sushi ; Sushi
 Table fat ; Grasa para untar {f} ; Gordura de mesa {f}
 Trail mix ; Mezcla de frutos secos {f} ; Mix de castanhas e frutas secas
@@ -1449,7 +1451,7 @@ Tuna salad ; Ensalada de atún {f} ; Salada de atum {f}
 Vegetable oil ; Aceite vegetal ; Óleo vegetal
 Venison ; Venado ; Carne de veado {f}
 White beans ; Frijoles blancos {p} ; Feijão-branco
-Whole milk ; Leche entera {f} ; Leite integral
+Whole milk ; Leche entera {f} | leche ; Leite integral | leite
 Deviled egg ; Huevo relleno ; Ovo recheado
 
 [details]

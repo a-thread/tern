@@ -156,4 +156,10 @@ export const spanishCases: SearchCase[] = [
     expect: ['Leche deslactosada'],
   },
   { q: 'arroz con leche', category: MultiWord, expect: ['Arroz con leche'] },
+  {
+    q: 'leche',
+    category: MultiWord,
+    expect: ['Leche entera'],
+    within: 3,
+  },
 ];
