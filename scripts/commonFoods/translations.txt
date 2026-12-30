@@ -1224,7 +1224,7 @@ Fluid replacement ; Suero oral | electrolitos ; Soro de reidratação
 Sauce ; Salsa {f} ; Molho
 Pork bacon ; Tocino de cerdo ; Bacon de porco
 Nuts ; Nueces {fp} | frutos secos ; Castanhas {fp} | nozes
-Sausage ; Salchicha {f} | embutido, chorizo ; Linguiça {f} | salsicha
+Sausage ; Salchicha {f} | embutido, chorizo ; Linguiça {f}
 Textured vegetable protein ; Proteína vegetal texturizada {f} | soya texturizada ; Proteína texturizada de soja {f} | PTS
 Cannellini beans ; Alubias {fp} | frijoles blancos ; Feijão-branco
 Blackeye pea ; Frijol de ojo negro ; Feijão-fradinho

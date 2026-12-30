@@ -380,7 +380,7 @@ export const englishCases: SearchCase[] = [
     category: History,
     expect: ['Chicken burrito bowl'],
     miss: 'common burritos outrank your own logged one',
-    at: 9,
+    at: 8,
   },
   { q: 'bowl chicken', category: History, expect: ['Chicken burrito bowl'] },
   { q: 'fries', category: Everyday, expect: ['French fries'] },

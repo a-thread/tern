@@ -17,12 +17,7 @@ export const portugueseCases: SearchCase[] = [
   {
     q: 'queijo',
     category: Everyday,
-    expect: [
-      'Queijo cheddar',
-      'Muçarela',
-      'Queijo · fresco, queijo fresco',
-      'Queijo fresco',
-    ],
+    expect: ['Queijo cheddar', 'Muçarela', 'Queijo fresco'],
     within: 3,
   },
   { q: 'refrigerante', category: Everyday, expect: ['Refrigerante · de cola'] },
