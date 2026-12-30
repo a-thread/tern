@@ -5,30 +5,34 @@ import { themedStyles } from '@shared/theme/useTheme';
 const SPRITE = require('../../../../assets/tern-landing.png');
 
 class LandingSprite {
-  static readonly FRAMES = 18;
-  static readonly CELL = { w: 2416 / 18, h: 130 };
+  static readonly FRAMES = 16;
+  static readonly CELL = { w: 124, h: 148 };
   /** The last frame: standing, wings folded. */
-  static readonly REST_FRAME = 17;
-  static readonly FEET_Y = 87 / 130;
+  static readonly REST_FRAME = 15;
+  static readonly FEET_Y = 130 / 148;
+  /** The share of the cell above the standing bird that is only there for raised wings. */
+  static readonly HEADROOM = 48 / 148;
 }
 
 export default function RestingTern({ width = 120 }: { width?: number }) {
   const s = useStyles();
   const height = (width * LandingSprite.CELL.h) / LandingSprite.CELL.w;
-  const feet = height * LandingSprite.FEET_Y;
+  const crop = height * LandingSprite.HEADROOM;
+  const feet = height * LandingSprite.FEET_Y - crop;
   return (
     <View
       style={{ width, height: feet + 2 }}
       accessibilityElementsHidden
       importantForAccessibility='no-hide-descendants'
     >
-      <View style={[s.frame, { width, height }]}>
+      <View style={[s.frame, { width, height: height - crop }]}>
         <Image
           source={SPRITE}
           resizeMode='stretch'
           fadeDuration={0}
           style={{
             position: 'absolute',
+            top: -crop,
             left: -LandingSprite.REST_FRAME * width,
             width: width * LandingSprite.FRAMES,
             height,

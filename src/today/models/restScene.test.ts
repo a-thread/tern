@@ -108,13 +108,13 @@ describe('the rest day scene', () => {
       expect(p.dusk).toBe(1);
     });
 
-    it('beats its wings through the nine flight frames, in order, until it brakes', () => {
+    it('beats its wings through the five flight frames, in order, until it brakes', () => {
       const frames = framesBetween(
         SceneMotion.Arriving,
         0,
         BRAKE_THRESHOLD_K - 0.01,
       );
-      expect(new Set(frames)).toEqual(new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]));
+      expect(new Set(frames)).toEqual(new Set([0, 1, 2, 3, 4]));
       frames
         .slice(1)
         .forEach((f, i) =>
@@ -122,17 +122,17 @@ describe('the rest day scene', () => {
         );
     });
 
-    it('then flares through the four braking frames, then touches down through the five landed ones', () => {
+    it('then flares through the three braking frames, then touches down through the eight landed ones', () => {
       expect(
         framesBetween(
           SceneMotion.Arriving,
           BRAKE_THRESHOLD_K + 0.001,
           TOUCHDOWN_K - 0.001,
         ),
-      ).toEqual([9, 10, 11, 12]);
+      ).toEqual([5, 6, 7]);
       expect(
         framesBetween(SceneMotion.Arriving, TOUCHDOWN_K + 0.001, 1),
-      ).toEqual([13, 14, 15, 16, 17]);
+      ).toEqual([8, 9, 10, 11, 12, 13, 14, 15]);
     });
 
     it('comes in from the right and down, and is almost there by the time it brakes', () => {
@@ -447,7 +447,7 @@ describe('the sun', () => {
 describe('the sheet', () => {
   it('ships at 1x, 2x and 3x so it stays sharp on any screen, every frame in the same place', () => {
     const base = pngSize('tern-landing.png');
-    expect(base).toEqual({ w: 2416, h: 130 });
+    expect(base).toEqual({ w: 1984, h: 148 });
     expect(pngSize('tern-landing@2x.png')).toEqual({
       w: base.w * 2,
       h: base.h * 2,
@@ -461,10 +461,10 @@ describe('the sheet', () => {
     expect(base.h).toBe(Sprite.CELL.h);
   });
 
-  it('has the eighteen frames the animation steps through', () => {
-    expect(Sprite.FRAMES).toBe(18);
+  it('has the sixteen frames the animation steps through', () => {
+    expect(Sprite.FRAMES).toBe(16);
     expect(Sprite.LOWEST).toHaveLength(Sprite.FRAMES);
-    expect(Sprite.CELL.w * Sprite.FRAMES).toBeCloseTo(2416);
+    expect(Sprite.CELL.w * Sprite.FRAMES).toBeCloseTo(1984);
     expect(
       Sprite.ACTIVE_FLAP_COUNT +
         Sprite.BRAKE_COUNT +
@@ -526,8 +526,8 @@ describe('birdBox', () => {
       // Facing left, a point at sheet x lies at box.left + (cell width - x) * k.
       const atSheetX = (x: number) =>
         (box.left + (Sprite.CELL.w - x) * k) / unit;
-      const head = atSheetX(120);
-      const tail = atSheetX(11);
+      const head = atSheetX(109);
+      const tail = atSheetX(2);
       expect(head).toBeLessThan(tail);
       expect(head).toBeGreaterThan(RestScenes.DRIFTWOOD.x - 31); // the driftwood is 62 wide
       expect(tail).toBeLessThan(RestScenes.DRIFTWOOD.x + 31);
