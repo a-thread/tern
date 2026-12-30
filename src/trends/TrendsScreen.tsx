@@ -37,6 +37,14 @@ export default function TrendsScreen() {
     >
       <TabHeader eyebrow={monthName(todayKey)} title={t('trends.title')} />
 
+      <SegmentedControl
+        options={TrendRanges.ALL}
+        label={TrendRanges.tab}
+        value={picked}
+        onChange={pick}
+        style={s.seg}
+      />
+
       <ScrollView
         refreshControl={refreshControl}
         contentContainerStyle={{
@@ -44,14 +52,6 @@ export default function TrendsScreen() {
           paddingBottom: space.lg,
         }}
       >
-        <SegmentedControl
-          options={TrendRanges.ALL}
-          label={TrendRanges.tab}
-          value={picked}
-          onChange={pick}
-          style={s.seg}
-        />
-
         <Faded on={switching}>
           <TrendCards range={range} refreshKey={refreshKey} />
         </Faded>
@@ -61,7 +61,10 @@ export default function TrendsScreen() {
 }
 
 const s = StyleSheet.create({
+  // Above the scroller, so the range can be changed from any card.
   seg: {
-    marginVertical: space.md,
+    marginHorizontal: space.lg,
+    marginTop: space.sm,
+    marginBottom: space.md,
   },
 });

@@ -10,8 +10,8 @@ import {
   CommonSearch,
   searchCommonFoods,
 } from '@/domain/common-foods/models/commonFoods';
+import { ownBrandWords, respell } from '@/domain/food/models/spelling';
 import {
-  appendFoods,
   FoodRanking,
   matchesQuery,
   rankFoods,
@@ -42,18 +42,37 @@ import { t } from '@shared/i18n/i18n';
 export class LookupRules {
   /** Live USDA is a fallback: only when the phone has fewer matches than this. */
   static readonly USDA_BELOW = 3;
+
+  /**
+   * Matches that settle a search. A guessed spelling may be a brand, so then only your own
+   * foods that match as typed count.
+   */
+  static certain(
+    respelt: string | null,
+    query: string,
+    mine: SearchResult[],
+    common: SearchResult[],
+  ): number {
+    return respelt
+      ? mine.filter((r) => matchesQuery(r, query)).length
+      : mine.length + common.length;
+  }
 }
 
 /** What a source has to show for `query`: its answer, or its last answer narrowed to the new words. */
-function rowsFor(state: SearchState, query: string): SearchResult[] {
+function rowsFor(
+  state: SearchState,
+  query: string,
+  respelt: string | null,
+): SearchResult[] {
   if (state.status === SearchPhase.Idle) return [];
   if (state.query === query) return state.results;
-  return state.results.filter((r) => matchesQuery(r, query));
+  return state.results.filter((r) => matchesQuery(r, query, respelt));
 }
 
 /**
  * Local results first. With Tern Plus, then OFF and USDA (when local is thin), folded in
- * without reordering.
+ * below the rows already on screen.
  */
 export function useFoodLookup({
   query,
@@ -94,14 +113,22 @@ export function useFoodLookup({
   );
 
   // On the phone, so on every keystroke.
+  const yourBrands = useMemo(() => ownBrandWords(logged.mine), [logged.mine]);
+  const respelt = useMemo(
+    () => (searching ? respell(trimmed, index.vocabulary, yourBrands) : null),
+    [index, yourBrands, trimmed, searching],
+  );
   const mine = useMemo(
     () =>
-      searching ? logged.mine.filter((r) => matchesQuery(r, trimmed)) : [],
-    [logged.mine, trimmed, searching],
+      searching
+        ? logged.mine.filter((r) => matchesQuery(r, trimmed, respelt))
+        : [],
+    [logged.mine, trimmed, searching, respelt],
   );
   const allCommon = useMemo(
-    () => (searching ? searchCommonFoods(index, trimmed, Infinity) : []),
-    [index, trimmed, searching],
+    () =>
+      searching ? searchCommonFoods(index, respelt ?? trimmed, Infinity) : [],
+    [index, trimmed, searching, respelt],
   );
   // How many screens of results "Show more" has opened for this query.
   const [opened, setOpened] = useState({ query: '', screens: 1 });
@@ -112,7 +139,7 @@ export function useFoodLookup({
     () => (screens > 1 ? allCommon : allCommon.slice(0, CommonSearch.FIRST)),
     [allCommon, screens],
   );
-  const local = mine.length + common.length;
+  const local = LookupRules.certain(respelt, trimmed, mine, common);
 
   // Over the network, after a pause in typing. Barcodes are looked up apart, and are free.
   const { unlocked: online, locked } = useSubscription();
@@ -151,22 +178,29 @@ export function useFoodLookup({
   const ranked = useMemo(
     () =>
       searching
-        ? rankFoods(trimmed, [
-            { from: FoodSource.Mine, foods: mine },
-            {
-              from: FoodSource.Common,
-              foods: common,
-              aliases: aliasesOf(index),
-            },
-            {
-              from: FoodSource.Usda,
-              foods: usdaOn ? rowsFor(everyday.state, trimmed) : [],
-            },
-            {
-              from: FoodSource.Off,
-              foods: [...rowsFor(packaged.state, trimmed), ...more.results],
-            },
-          ])
+        ? rankFoods(
+            trimmed,
+            [
+              { from: FoodSource.Mine, foods: mine },
+              {
+                from: FoodSource.Common,
+                foods: common,
+                aliases: aliasesOf(index),
+              },
+              {
+                from: FoodSource.Usda,
+                foods: usdaOn ? rowsFor(everyday.state, trimmed, respelt) : [],
+              },
+              {
+                from: FoodSource.Off,
+                foods: [
+                  ...rowsFor(packaged.state, trimmed, respelt),
+                  ...more.results,
+                ],
+              },
+            ],
+            respelt,
+          )
         : [],
     [
       searching,
@@ -178,35 +212,31 @@ export function useFoodLookup({
       everyday.state,
       packaged.state,
       more.results,
+      respelt,
     ],
   );
 
-  // What's on screen for this query, so a late source slots in without shuffling it.
+  // What's on screen for this query, so a late source goes below it.
   const shown = useRef<{ query: string; foods: RankedFood[] }>({
     query: '',
     foods: [],
   });
   const foods = useMemo(() => {
-    const first = ranked.slice(0, FoodRanking.LIMIT);
-    if (shown.current.query !== trimmed) return first;
-    if (screens > 1)
-      return appendFoods(
-        shown.current.foods,
-        ranked,
-        screens * FoodRanking.LIMIT,
-      );
-    return stableMerge(
-      shown.current.foods.map((f) => f.id),
-      first,
+    if (shown.current.query !== trimmed)
+      return ranked.slice(0, FoodRanking.LIMIT);
+    // Your own foods are all on the phone, so one that's gone was removed from your log.
+    const still = shown.current.foods.filter(
+      (f) => f.from !== FoodSource.Mine || mine.some((m) => m.id === f.id),
     );
-  }, [ranked, trimmed, screens]);
+    return stableMerge(still, ranked, screens * FoodRanking.LIMIT);
+  }, [ranked, mine, trimmed, screens]);
   useEffect(() => {
     shown.current = { query: trimmed, foods };
   }, [foods, trimmed]);
   // Found already, but not on screen yet.
   const hidden =
     allCommon.length > common.length ||
-    appendFoods(foods, ranked, Infinity).length > foods.length;
+    stableMerge(foods, ranked, Infinity).length > foods.length;
   const showMore = () => {
     setOpened({ query: trimmed, screens: screens + 1 });
     // Only once everything found is on screen: Open Food Facts asks for gentle use.
@@ -235,7 +265,7 @@ export function useFoodLookup({
     pastMeals,
     recent,
     foods: sized,
-    // Not while a first answer is due: it folds in by rank, which "Show more" would end.
+    // Not while a first answer is due: rows revealed now would push it further down.
     canShowMore:
       settled && foods.length > 0 && (hidden || (more.hasNext && !more.failed)),
     showMore,

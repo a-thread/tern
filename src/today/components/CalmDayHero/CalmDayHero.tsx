@@ -1,10 +1,13 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, type HostInstance } from 'react-native';
+import { useIsFocused } from '@react-navigation/native';
 
 import { radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { t } from '@shared/i18n/i18n';
+import Flock from '@shared/components/Flock/Flock';
+import { QuietSkies } from '@shared/components/Flock/models/quietSkies';
 import { useActivity } from '@/domain/activity/ActivityContext';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { remindersOn } from '@/domain/settings/models/reminderConfig';
@@ -33,6 +36,7 @@ export function CalmDayHero({
   const { todaySteps, streak, stepsReadable } = useActivity();
   const { settings } = useSettings();
   const navigation = useRootNavigation();
+  const focused = useIsFocused();
   const unwell = useUnwellDay();
   const scenery = useScenery(calm.kind === CalmKind.Unwell ? 1 : 0);
   const isUnwell = calm.kind === CalmKind.Unwell;
@@ -70,6 +74,8 @@ export function CalmDayHero({
         calm.finishLeaving();
       }}
       onTouchdown={calm.markTouchedDown}
+      // Not while Today is off screen: the flight would carry on unseen.
+      sky={focused ? <Flock groups={QuietSkies.CALM_SCENE} /> : null}
       scenery={scenery}
       icon={isUnwell ? 'weather-night' : undefined}
       title={

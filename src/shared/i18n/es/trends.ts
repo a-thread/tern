@@ -96,19 +96,21 @@ export const trends: Messages<typeof en> = {
     protein: 'proteína',
     carbs: 'carbohidratos',
     fat: 'grasa',
-    none: 'aún no hay comida registrada',
+    none: 'no hay comida registrada {{range}}',
     target: 'meta {{calories}}',
   },
 
   energy: {
     title: 'Estimación de energía',
     perDay: '{{calories}} al día',
-    period: 'lo que parece que gastas · últimas {{weeks}} semanas',
+    likely: 'lo que parece que gastas · probablemente entre {{low}} y {{high}}',
     learning:
       'aún aprendiendo: necesita {{days}} días registrados y {{weighIns}} pesajes',
-    chart: 'Gasto de energía estimado y consumo registrado por semana',
-    weekUse: 'gasto {{calories}}',
-    weekLogged: 'registrado {{calories}}',
+    chart:
+      'Gasto de energía estimado, su rango probable y consumo registrado promedio',
+    band: 'La banda sombreada es el rango probable. La retención de líquidos y los registros incompletos también pueden mover la línea.',
+    pointUse: 'gasto {{calories}}',
+    pointLogged: 'registrado {{calories}}',
     legendUse: 'lo que parece que gastas',
     legendLogged: 'consumo registrado',
   },
@@ -118,7 +120,7 @@ export const trends: Messages<typeof en> = {
     minutes: '{{minutes}} min',
     minutesInAll: '{{minutes}} min en total',
     distanceInAll: '{{distance}} en total',
-    none: 'aún no hay movimiento registrado',
+    none: 'no hay movimiento registrado {{range}}',
     average: 'al día en promedio {{range}} · día de meta con {{goal}} min',
   },
 
@@ -131,7 +133,7 @@ export const trends: Messages<typeof en> = {
   water: {
     title: 'Agua',
     valueADay: '{{amount}} al día',
-    none: 'aún no hay agua registrada',
+    none: 'no hay agua registrada {{range}}',
     average: 'promedio diario {{range}} · meta {{goal}}',
   },
 

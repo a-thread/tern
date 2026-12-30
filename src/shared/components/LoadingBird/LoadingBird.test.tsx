@@ -1,4 +1,5 @@
 import React from 'react';
+import { Animated } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import LoadingBird from './LoadingBird';
@@ -25,34 +26,25 @@ describe('LoadingBird', () => {
     expect(style.height).toBe(100);
   });
 
-  it('can be scenery: nothing for a screen reader to announce', () => {
-    const { queryByLabelText } = render(<LoadingBird decorative />);
-    expect(
-      queryByLabelText('Loading', { includeHiddenElements: true }),
-    ).toBeNull();
+  it('beats its wings on the native driver', () => {
+    const timing = jest.spyOn(Animated, 'timing');
+    render(<LoadingBird />);
+    expect(timing).toHaveBeenCalledTimes(1);
+    expect(timing.mock.calls[0][1].useNativeDriver).toBe(true);
   });
 
-  it('beats its wings faster at a higher speed, so birds can be out of step', () => {
-    jest.useFakeTimers();
-    const interval = jest.spyOn(global, 'setInterval');
-    render(<LoadingBird speed={1} />);
-    jest.advanceTimersByTime(1);
-    const normal = interval.mock.calls[0][1] as number;
-    interval.mockClear();
-    render(<LoadingBird speed={2} />);
-    jest.advanceTimersByTime(1);
-    expect(interval.mock.calls[0][1]).toBe(normal / 2);
-    jest.useRealTimers();
+  it('takes as long over a beat as it is told', () => {
+    const timing = jest.spyOn(Animated, 'timing');
+    render(<LoadingBird beatMs={600} />);
+    expect(timing.mock.calls[0][1].duration).toBe(600);
   });
 
-  it('waits before the first beat when given a delay', () => {
-    jest.useFakeTimers();
-    const interval = jest.spyOn(global, 'setInterval');
-    render(<LoadingBird delay={400} />);
-    jest.advanceTimersByTime(399);
-    expect(interval).not.toHaveBeenCalled();
-    jest.advanceTimersByTime(1);
-    expect(interval).toHaveBeenCalled();
-    jest.useRealTimers();
+  it('bobs only when asked to', () => {
+    const lift = (bob?: number) =>
+      render(<LoadingBird bob={bob} />)
+        .UNSAFE_getAllByType(Animated.View)[0]
+        .props.style.transform[0].translateY.__getValue();
+    expect(lift()).toBe(0);
+    expect(lift(3)).toBe(3);
   });
 });
