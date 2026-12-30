@@ -106,6 +106,8 @@ export function useFoodLookup({
   // How many screens of results "Show more" has opened for this query.
   const [opened, setOpened] = useState({ query: '', screens: 1 });
   const screens = opened.query === trimmed ? opened.screens : 1;
+  // Forgotten on leaving, so coming back to a query starts at one screen.
+  useEffect(() => setOpened({ query: '', screens: 1 }), [trimmed]);
   const common = useMemo(
     () => (screens > 1 ? allCommon : allCommon.slice(0, CommonSearch.FIRST)),
     [allCommon, screens],

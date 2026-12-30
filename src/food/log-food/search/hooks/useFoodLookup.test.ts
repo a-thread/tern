@@ -286,6 +286,17 @@ describe('useFoodLookup with more matches than one screen', () => {
     hook.rerender({ q: 'zzz' });
     expect(ids(result)).toHaveLength(30);
   });
+
+  it('goes back to one screen for a query seen before', async () => {
+    mockLogged.mine = many('mine', 40);
+    off.mockResolvedValue(page([]));
+    const hook = lookup('zzzz');
+    result = hook.result;
+    await showMore();
+    hook.rerender({ q: 'zzz' });
+    hook.rerender({ q: 'zzzz' });
+    expect(ids(result)).toHaveLength(30);
+  });
 });
 
 describe('useFoodLookup without Tern Plus', () => {
