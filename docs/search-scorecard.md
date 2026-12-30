@@ -15,16 +15,21 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 - A case that passes today must keep passing.
 - A known miss carries a `miss` reason. When it starts passing, the test fails until the reason is
   deleted, so the gain is held.
+- `at` is the row where a known miss shows what's wanted today; it fails if that sinks further. Lower
+  it when search improves.
 - A new query goes in the language's case file. Say what a person would want first, not what
   search does now.
 
 ## What it judges
 
-- The rows a Tern Plus user ends up with: the phone's rows first, then USDA and Open Food Facts
-  folded in with `stableMerge`. Only searches with a recorded answer (`off`, `usda`) have database
-  rows, so most queries measure the phone's list alone.
+- The first screen of rows: the phone's, then USDA and Open Food Facts folded in with `stableMerge`.
+- Only searches with a recorded answer (`off`, `usda`) have database rows. The rest judge the
+  phone's list alone, and a Tern Plus user may see packaged rows above it. Record an answer where
+  that matters.
 - `brand` asks that the top rows be that brand. `repeats` asks that the top three not repeat a name.
 - A half-typed database search is ranked against the answer recorded for the whole words.
+- The request must match what was recorded, so a change to what's sent (say, correcting a typo
+  first) fails until the new request's answer is recorded.
 - It doesn't cover the screen: debouncing, narrowing old answers while typing, or serving sizes.
 
 ## Baseline (December 2026)
@@ -42,7 +47,7 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 | history    | 3/4   | -     | -     | 3/4     |
 | total      | 57/93 | 31/42 | 32/41 | 120/176 |
 
-Late database rows changed the top five in 3 of 24 searches.
+Late database rows changed the top five in 4 of 26 searches.
 
 ## Recorded answers
 

@@ -26,6 +26,7 @@ export const spanishCases: SearchCase[] = [
     ],
     within: 3,
     miss: 'gouda and port du salut rank above common cheeses',
+    at: 5,
   },
   { q: 'refresco', category: Everyday, expect: ['Refresco · de cola'] },
   { q: 'palta', category: Everyday, expect: ['Aguacate'] },

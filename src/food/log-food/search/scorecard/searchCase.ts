@@ -14,8 +14,8 @@ export type SearchCase = {
   q: string;
   category: Category;
   /**
-   * Any of these passes: "Name" (any detail), "Name · detail", or "@word" for a row whose name or
-   * brand contains the word.
+   * Any of these passes: "Name" (any detail), "Name · detail", "^Name" for a name that is it or goes on after a
+   * comma, or "@words" for a row whose name or brand has them as whole words.
    */
   expect: string[];
   /** One of them must be in this many top rows; 1 when unset. */
@@ -31,4 +31,6 @@ export type SearchCase = {
   absent?: boolean;
   /** Why search gets this wrong today. Delete once it passes. */
   miss?: string;
+  /** A known miss's row for what's wanted today, so it can't sink further unnoticed. */
+  at?: number;
 };

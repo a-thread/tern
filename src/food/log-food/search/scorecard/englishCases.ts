@@ -33,6 +33,7 @@ export const englishCases: SearchCase[] = [
     expect: ['Cheddar cheese', 'Mozzarella cheese'],
     within: 3,
     miss: 'obscure cheeses outrank cheddar and mozzarella',
+    at: 21,
   },
   { q: 'yogurt', category: Everyday, expect: ['Yogurt', 'Greek yogurt'] },
   { q: 'butter', category: Everyday, expect: ['Butter'] },
@@ -53,6 +54,7 @@ export const englishCases: SearchCase[] = [
     expect: ['Mixed salad greens', 'Caesar salad'],
     within: 3,
     miss: 'meat and seafood salads come first',
+    at: 8,
   },
   {
     q: 'chips',
@@ -60,20 +62,25 @@ export const englishCases: SearchCase[] = [
     expect: ['Potato chips', 'Tortilla chips'],
     within: 3,
     miss: 'rice chips and chipotle dip come first',
+    at: 5,
   },
   {
     q: 'soda',
     category: Everyday,
     expect: ['Soft drink'],
+    off: 'en:soda',
     within: 3,
-    miss: 'listed as Soft drink, so soda bread and cocktails show',
+    miss: 'packaged rows named Soda fill the screen',
+    at: 18,
   },
   {
     q: 'coke',
     category: Everyday,
     expect: ['Soft drink · cola'],
+    off: 'en:coke',
+    usda: 'coke',
     within: 3,
-    miss: 'no coke alias for cola',
+    miss: 'only packaged Coke rows and cocktails: no coke alias for cola',
   },
   {
     q: 'donut',
@@ -88,6 +95,7 @@ export const englishCases: SearchCase[] = [
     expect: ['Cereal · granola', 'Granola'],
     usda: 'granola',
     miss: 'a granola cookie ranks above granola cereal',
+    at: 2,
   },
   { q: 'oj', category: Everyday, expect: ['Orange juice'] },
   { q: 'pb', category: Everyday, expect: ['Peanut butter'] },
@@ -118,6 +126,7 @@ export const englishCases: SearchCase[] = [
     category: MultiWord,
     expect: ['Almond milk · unsweetened'],
     miss: 'chocolate ranks above unsweetened',
+    at: 2,
   },
   {
     q: 'mashed potatoes',
@@ -181,7 +190,13 @@ export const englishCases: SearchCase[] = [
     every: 3,
     off: 'en:coke zero',
   },
-  { q: 'oreo', category: Brand, expect: ['@oreo'], every: 3, off: 'en:oreo' },
+  {
+    q: 'oreo',
+    category: Brand,
+    expect: ['@oreo', '@oreos'],
+    every: 3,
+    off: 'en:oreo',
+  },
   {
     q: 'kind bar',
     category: Brand,
@@ -204,6 +219,7 @@ export const englishCases: SearchCase[] = [
     distinct: 3,
     off: 'en:nutella',
     miss: 'one product repeats under other brand spellings',
+    at: 1,
   },
   {
     q: 'cheerios',
@@ -212,14 +228,16 @@ export const englishCases: SearchCase[] = [
     distinct: 3,
     off: 'en:cheerios',
     miss: 'one product repeats under other brand spellings',
+    at: 1,
   },
   {
     q: 'oreo',
     category: Repeats,
-    expect: ['@oreo'],
+    expect: ['@oreo', '@oreos'],
     distinct: 3,
     off: 'en:oreo',
     miss: 'one product repeats under other brand spellings',
+    at: 1,
   },
   {
     q: 'coke zero',
@@ -228,6 +246,7 @@ export const englishCases: SearchCase[] = [
     distinct: 3,
     off: 'en:coke zero',
     miss: 'one product repeats under other brand spellings',
+    at: 1,
   },
   {
     q: 'quaker oats',
@@ -236,6 +255,7 @@ export const englishCases: SearchCase[] = [
     distinct: 3,
     off: 'en:quaker oats',
     miss: 'one product repeats under other brand spellings',
+    at: 1,
   },
 
   {
@@ -243,6 +263,7 @@ export const englishCases: SearchCase[] = [
     category: HalfTyped,
     expect: ['Chicken', 'Chicken breast'],
     miss: 'chickpeas rank above chicken',
+    at: 2,
   },
   { q: 'chicken br', category: HalfTyped, expect: ['Chicken breast'] },
   { q: 'banan', category: HalfTyped, expect: ['Banana'] },
@@ -286,10 +307,11 @@ export const englishCases: SearchCase[] = [
   {
     q: 'chiken breast',
     category: Typo,
-    expect: ['Chicken breast', 'Chicken, breast'],
+    expect: ['^Chicken breast', '^Chicken, breast'],
     within: 3,
     usda: 'chiken breast',
     miss: 'only USDA answers, lunch meat first',
+    at: 4,
   },
   {
     q: 'avacado',
@@ -383,6 +405,7 @@ export const englishCases: SearchCase[] = [
     category: History,
     expect: ['Chicken burrito bowl'],
     miss: 'common burritos outrank your own logged one',
+    at: 7,
   },
   { q: 'bowl chicken', category: History, expect: ['Chicken burrito bowl'] },
 ];

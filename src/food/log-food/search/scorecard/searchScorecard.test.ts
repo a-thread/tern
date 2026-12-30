@@ -1,6 +1,7 @@
 /**
  * The measuring stick for search ranking: see docs/search-scorecard.md. It judges what a Tern Plus
- * user ends up seeing: the phone's rows first, then the recorded database answers folded in.
+ * user ends up seeing: the phone's rows first, then the recorded database answers folded in. A case
+ * without `off` or `usda` judges the phone's rows alone, so the screen may show packaged rows too.
  */
 import {
   aliasesOf,
@@ -65,15 +66,28 @@ type Outcome = {
   passed: boolean;
   shown: string[];
   moved: boolean;
+  /** Where the first expected row sits on the first screen, from 1. */
+  at?: number;
 };
 const outcomes: Outcome[] = [];
 
-function answer(json: unknown) {
-  global.fetch = jest.fn(async () => ({
-    ok: true,
-    status: 200,
-    json: async () => json,
-  })) as unknown as typeof fetch;
+function answer(json: unknown, asked: (url: string, body?: string) => void) {
+  global.fetch = jest.fn(async (url: string, init?: RequestInit) => {
+    asked(url, init?.body as string | undefined);
+    return { ok: true, status: 200, json: async () => json };
+  }) as unknown as typeof fetch;
+}
+
+/** A recorded answer only stands for the request it was recorded from. */
+function checkRequest(c: SearchCase, sent: string, fixture: string) {
+  const same =
+    c.category === Category.HalfTyped
+      ? fixture.startsWith(sent)
+      : fixture === sent;
+  if (!same)
+    throw new Error(
+      `"${c.q}" asked for "${sent}", but "${fixture}" was recorded`,
+    );
 }
 
 function recorded(answers: Record<string, unknown[]>, key: string) {
@@ -81,14 +95,25 @@ function recorded(answers: Record<string, unknown[]>, key: string) {
   return answers[key];
 }
 
-async function offRows(key: string, query: string) {
-  answer({ hits: recorded(offAnswers, key) });
-  return (await searchProducts(query)).results;
+async function offRows(c: SearchCase, key: string) {
+  const sent: string[] = [];
+  answer({ hits: recorded(offAnswers, key) }, (url) =>
+    sent.push(new URL(url).searchParams.get('q') ?? ''),
+  );
+  const { results } = await searchProducts(c.q);
+  const [lang, ...fixture] = key.split(':');
+  checkRequest(c, sent[0].replace(` lang:${lang}`, ''), fixture.join(':'));
+  return results;
 }
 
-async function usdaRows(key: string, query: string) {
-  answer({ foods: recorded(usdaAnswers, key) });
-  return searchUsdaWith(query, { key: 'fixture' });
+async function usdaRows(c: SearchCase, key: string) {
+  let sent = '';
+  answer({ foods: recorded(usdaAnswers, key) }, (_, body) => {
+    sent = JSON.parse(body ?? '{}').query;
+  });
+  const results = await searchUsdaWith(c.q, { key: 'fixture' });
+  checkRequest(c, sent, key);
+  return results;
 }
 
 async function run(c: SearchCase, index: CommonFoodIndex) {
@@ -104,9 +129,9 @@ async function run(c: SearchCase, index: CommonFoodIndex) {
   const phone = firstScreen(phoneGroups);
   const usda =
     c.usda && mine.length + common.length < LookupRules.USDA_BELOW
-      ? await usdaRows(c.usda, c.q)
+      ? await usdaRows(c, c.usda)
       : [];
-  const off = c.off ? await offRows(c.off, c.q) : [];
+  const off = c.off ? await offRows(c, c.off) : [];
   const all = firstScreen([
     ...phoneGroups,
     { from: FoodSource.Usda, foods: usda },
@@ -125,10 +150,16 @@ async function run(c: SearchCase, index: CommonFoodIndex) {
 }
 
 function matches(row: SearchResult, label: string) {
+  // Whole words, so "Kinder" isn't "Kind".
   if (label.startsWith('@'))
-    return normalizeText(`${row.name} ${row.brand ?? ''}`).includes(
-      normalizeText(label.slice(1)),
+    return ` ${normalizeText(`${row.name} ${row.brand ?? ''}`)} `.includes(
+      ` ${normalizeText(label.slice(1))} `,
     );
+  if (label.startsWith('^')) {
+    const name = row.name.toLowerCase();
+    const wanted = label.slice(1).toLowerCase();
+    return name === wanted || name.startsWith(`${wanted},`);
+  }
   const [name, detail] = label.split(' · ');
   return (
     normalizeText(row.name) === normalizeText(name) &&
@@ -136,8 +167,11 @@ function matches(row: SearchResult, label: string) {
   );
 }
 
+const isExpected = (c: SearchCase) => (r: SearchResult) =>
+  c.expect.some((label) => matches(r, label));
+
 function judge(c: SearchCase, rows: SearchResult[]) {
-  const ok = (r: SearchResult) => c.expect.some((label) => matches(r, label));
+  const ok = isExpected(c);
   const found = rows.slice(0, c.within ?? 1).some(ok);
   const all =
     !c.every || (rows.length >= c.every && rows.slice(0, c.every).every(ok));
@@ -216,6 +250,7 @@ describe.each(Object.values(Lang))('search scorecard, %s', (lang) => {
         passed: judge(c, rows),
         shown: rows.slice(0, 5).map(describeRow),
         moved,
+        at: rows.findIndex(isExpected(c)) + 1 || undefined,
       };
       results.set(c, outcome);
       outcomes.push(outcome);
@@ -236,6 +271,11 @@ describe.each(Object.values(Lang))('search scorecard, %s', (lang) => {
       const { passed, shown } = results.get(c)!;
       expect({ passed, shown }).toMatchObject({ passed: true });
     });
+    const { at } = c;
+    if (at)
+      it(`${c.category}: "${c.q}" still shows what's wanted by row ${at}`, () => {
+        expect(results.get(c)!.at ?? Infinity).toBeLessThanOrEqual(at);
+      });
   }
 });
 

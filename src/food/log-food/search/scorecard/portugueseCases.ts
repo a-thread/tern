@@ -21,6 +21,7 @@ export const portugueseCases: SearchCase[] = [
     expect: ['Queijo cheddar', 'Muçarela', 'Queijo · fresco, queijo fresco'],
     within: 3,
     miss: 'gouda and port du salut rank above common cheeses',
+    at: 5,
   },
   { q: 'refrigerante', category: Everyday, expect: ['Refrigerante · de cola'] },
   { q: 'cenoura', category: Everyday, expect: ['Cenouras'] },
@@ -47,6 +48,7 @@ export const portugueseCases: SearchCase[] = [
     expect: ['Batata · batata frita'],
     within: 3,
     miss: 'chips rank above french fries',
+    at: 6,
   },
   {
     q: 'leite desnatado',
