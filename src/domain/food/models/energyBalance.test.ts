@@ -5,11 +5,11 @@ import {
   AdaptiveTarget,
   completeDays,
   dailyTrend,
+  energyHistory,
   estimateBurn,
   cutHeldBack,
   suggestTarget,
   unwellExclusion,
-  weeklyEnergy,
   worthSuggesting,
 } from './energyBalance';
 import { Aim } from '../../settings/models/aim';
@@ -190,19 +190,43 @@ describe('suggestTarget', () => {
   });
 });
 
-describe('weeklyEnergy', () => {
-  it('gives intake for every logged week and burn once there is enough history', () => {
-    const weeks = weeklyEnergy({
-      foodByDay: eating(2050, 60),
-      weighs: weighing(170, 1.2 / 21, 1, 70),
-      today: TODAY,
-      weeks: 6,
+describe('energyHistory', () => {
+  const steady = {
+    foodByDay: eating(2050, 60),
+    weighs: weighing(170, 1.2 / 21, 1, 70),
+    today: TODAY,
+  };
+
+  it('ends on the estimate Settings shows, whatever the spacing', () => {
+    const now = estimateBurn(steady);
+    if (now.status !== EnergyStatus.Ready) throw new Error('expected ready');
+    for (const stepDays of [1, 7]) {
+      const points = energyHistory({ ...steady, count: 4, stepDays });
+      expect(points.map((p) => p.day)).toEqual(
+        [3, 2, 1, 0].map((n) => addDays(TODAY, -1 - n * stepDays)),
+      );
+      expect(points[3].burn).toEqual({
+        kcal: now.kcal,
+        low: now.low,
+        high: now.high,
+        meanIntake: 2050,
+      });
+    }
+  });
+
+  it('has no figures for a point from before there was enough history', () => {
+    const points = energyHistory({
+      ...steady,
+      foodByDay: eating(2050, 20),
+      count: 4,
+      stepDays: 7,
     });
-    expect(weeks).toHaveLength(6);
-    expect(weeks.every((w) => w.intake === 2050)).toBe(true);
-    const latest = weeks[weeks.length - 1];
-    expect(latest.weekEnd).toBe(addDays(TODAY, -1));
-    expect(Math.abs((latest.burn ?? 0) - 2250)).toBeLessThan(20);
+    expect(points.map((p) => p.burn !== null)).toEqual([
+      false,
+      false,
+      false,
+      true,
+    ]);
   });
 });
 
@@ -251,20 +275,19 @@ describe('unwell days in the estimate', () => {
     );
   });
 
-  it('leaves excluded days out of a the week’s intake too', () => {
+  it('leaves excluded days out of the average intake too', () => {
     const food = eating(2050, 60);
-    // A week with every day excluded has no intake.
-    const weekDays = Array.from({ length: 7 }, (_, i) =>
-      addDays(TODAY, -(1 + i)),
-    );
-    const weeks = weeklyEnergy({
+    const unwell = [1, 2, 3].map((n) => addDays(TODAY, -n));
+    for (const d of unwell)
+      food[d] = food[d].map((e) => ({ ...e, calories: 100 }));
+    const [point] = energyHistory({
       foodByDay: food,
       weighs: weighing(170, 0, 1, 70),
       today: TODAY,
-      weeks: 2,
-      excludedDays: new Set(weekDays),
+      count: 1,
+      stepDays: 1,
+      excludedDays: new Set(unwell),
     });
-    expect(weeks[1].intake).toBeNull();
-    expect(weeks[0].intake).toBe(2050);
+    expect(point.burn?.meanIntake).toBe(2050);
   });
 });
