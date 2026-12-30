@@ -63,12 +63,14 @@ export function wideEight({ width, height }: Sky): FlightPath {
 /** Left to right with two loop-the-loops, starting and ending out of sight. */
 export function loopTheLoop({ width, height }: Sky): FlightPath {
   const margin = width * 0.25;
-  const radius = width * 0.16;
+  const reach = width * 0.16;
+  // Flattened on a wide sky: a round loop would leave the top, and a narrower one wouldn't loop.
+  const rise = Math.min(reach, height * 0.14);
   return (p) => {
     const turn = 4 * Math.PI * p;
     return {
-      x: -margin + (width + 2 * margin) * p + radius * Math.sin(turn),
-      y: height * 0.3 - radius * (1 - Math.cos(turn)),
+      x: -margin + (width + 2 * margin) * p + reach * Math.sin(turn),
+      y: height * 0.3 - rise * (1 - Math.cos(turn)),
     };
   };
 }

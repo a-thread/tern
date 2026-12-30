@@ -31,10 +31,14 @@ describe('flight paths', () => {
     expect(path(1).x).toBeGreaterThan(sky.width);
   });
 
-  it('turns all the way over twice in the loop-the-loop', () => {
-    const { angle } = sampleTrack(loopTheLoop(sky), 0, leader);
-    expect(Math.abs(angle[angle.length - 1] - angle[0])).toBeCloseTo(720, 0);
-  });
+  it.each([sky, { width: 914, height: 411 }])(
+    'turns all the way over twice in the loop-the-loop, without leaving a %p sky',
+    (size) => {
+      const { angle, y } = sampleTrack(loopTheLoop(size), 0, leader);
+      expect(Math.abs(angle[angle.length - 1] - angle[0])).toBeCloseTo(720, 0);
+      expect(Math.min(...y)).toBeGreaterThanOrEqual(0);
+    },
+  );
 });
 
 describe('sampleTrack', () => {
