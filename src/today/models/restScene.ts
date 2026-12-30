@@ -1,4 +1,5 @@
 import { mix } from '@shared/utils/color';
+import { Wingbeat } from '@shared/models/wingbeat';
 
 /**
  * assets/tern-landing.png, facing right: 0–4 flight, 5–7 braking, 8–15 landed. One fixed
@@ -37,7 +38,9 @@ export class RestScenes {
   static readonly TOUCHDOWN_K = 0.78;
   /** Going out: when its feet leave the driftwood, as a share of the flight. */
   static readonly LIFT_OFF_K = 0.14;
-  /** Wingbeats a second in the air (the five flight frames are one beat). */
+  /** Going out: when the crouch and flare are over and it flies, as a share of the flight. */
+  static readonly LAUNCH_K = 0.28;
+  /** Wingbeats a second in the air. */
   static readonly FLAP_HZ = 2.2;
 
   /** The driftwood: where its centre is, and the height of its top, which the tern stands on. */
@@ -126,6 +129,10 @@ export type ScenePose = {
     facing: number;
     /** Which of the 16 frames. */
     frame: number;
+    /** True from the moment it starts to take off. */
+    departing: boolean;
+    /** The flying tern's frame once airborne on the way out; null while the landing sheet shows. */
+    wingbeat: number | null;
     /** A slow rise and fall of the chest, as a vertical scale between 1 and 1.02, in every motion. */
     breath: number;
   };
@@ -209,6 +216,7 @@ export function poseAt(
     motion === SceneMotion.Leaving ? lerp(-1, 1, smooth(sinceMs / 300)) : -1;
 
   let frame: number;
+  let wingbeat: number | null = null;
   if (motion === SceneMotion.Arriving) {
     if (k < RestScenes.BRAKE_THRESHOLD_K) {
       frame = flapFrame(sinceMs);
@@ -226,15 +234,20 @@ export function poseAt(
         Sprite.LANDED_START + Math.min(Math.floor(p * landed), landed - 1);
     }
   } else if (motion === SceneMotion.Leaving) {
-    // The landing in reverse: stand, crouch, flare, then the wingbeat.
-    const launch = 0.28;
+    // The landing in reverse: stand, crouch, flare. Then the flying tern takes over.
+    const launch = RestScenes.LAUNCH_K;
     if (k < launch) {
       const steps = Sprite.REST_FRAME - Sprite.BRAKE_START;
       frame =
         Sprite.REST_FRAME -
         Math.min(Math.floor((k / launch) * (steps + 1)), steps);
     } else {
-      frame = flapFrame(sinceMs - launch * RestScenes.FLIGHT_MS);
+      frame = Sprite.BRAKE_START;
+      const beats =
+        ((sinceMs - launch * RestScenes.FLIGHT_MS) / 1000) * RestScenes.FLAP_HZ;
+      wingbeat =
+        Math.floor(Math.max(beats, 0) * Wingbeat.FRAME_COUNT) %
+        Wingbeat.FRAME_COUNT;
     }
   } else {
     // Every so often it ruffles, for a moment (never right after it has landed, when it should
@@ -319,6 +332,8 @@ export function poseAt(
       pitch,
       facing,
       frame,
+      departing: motion === SceneMotion.Leaving,
+      wingbeat,
       // Always, so it never jumps when the tern lands or takes off.
       breath: 1 + 0.02 * ((breath + 1) / 2),
     },

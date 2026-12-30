@@ -9,6 +9,8 @@ import {
   Sprite,
   SceneMotion,
 } from './restScene';
+import { departureBox, DepartureArt } from './departureArt';
+import { Wingbeat } from '@shared/models/wingbeat';
 import { SceneCanvas } from '../components/RestScene/models/sceneCanvas';
 
 /** The size of a PNG in assets/, read from its header. */
@@ -93,7 +95,11 @@ describe('the rest day scene', () => {
       for (let ms = 0; ms <= FLIGHT_MS; ms += 10) {
         const { bird } = poseAt(motion, ms, 0);
         if (birdBox(bird, 1).left >= SceneCanvas.WIDTH) continue;
-        const top = bird.y - (Sprite.ANCHOR.y - wingTip) * Sprite.SCALE;
+        const top =
+          bird.wingbeat === null
+            ? bird.y - (Sprite.ANCHOR.y - wingTip) * Sprite.SCALE
+            : departureBox(bird, 1).top +
+              departureBox(bird, 1).height * (DepartureArt.HIGHEST_ROW / 551);
         expect(top).toBeGreaterThanOrEqual(0);
       }
     },
@@ -203,8 +209,28 @@ describe('the rest day scene', () => {
       expect(launch[0]).toBe(Sprite.REST_FRAME);
       expect(launch[launch.length - 1]).toBe(Sprite.BRAKE_START);
       launch.slice(1).forEach((f, i) => expect(f).toBe(launch[i] - 1));
-      const air = framesBetween(SceneMotion.Leaving, 0.3, 0.95);
-      expect(Math.max(...air)).toBeLessThan(Sprite.ACTIVE_FLAP_COUNT);
+    });
+
+    it("flies away on the loading screen's wingbeat once it is airborne", () => {
+      const at = (k: number) =>
+        poseAt(SceneMotion.Leaving, FLIGHT_MS * k, 0).bird;
+      expect(at(0.1)).toMatchObject({ departing: true, wingbeat: null });
+      const beats = new Set<number>();
+      for (let k = RestScenes.LAUNCH_K; k <= 1; k += 0.002) {
+        beats.add(at(k).wingbeat as number);
+      }
+      expect([...beats].sort((a, b) => a - b)).toEqual(
+        Array.from({ length: Wingbeat.FRAME_COUNT }, (_, i) => i),
+      );
+    });
+
+    it('uses the landing art alone when flying in or standing', () => {
+      for (const bird of [
+        poseAt(SceneMotion.Arriving, FLIGHT_MS * 0.4, 0).bird,
+        settledPose().bird,
+      ]) {
+        expect(bird).toMatchObject({ departing: false, wingbeat: null });
+      }
     });
 
     it('climbs away to the right, nose up, and ends off the edge in a day sky', () => {
@@ -488,6 +514,22 @@ describe('the sheet', () => {
     expect(Sprite.BRAKE_START).toBe(Sprite.ACTIVE_FLAP_COUNT);
     expect(Sprite.LANDED_START).toBe(Sprite.BRAKE_START + Sprite.BRAKE_COUNT);
     expect(Sprite.REST_FRAME).toBe(Sprite.FRAMES - 1);
+  });
+});
+
+describe('departureBox', () => {
+  it("puts the flying tern's beak where the landing tern's beak was", () => {
+    const { bird } = poseAt(SceneMotion.Leaving, FLIGHT_MS * 0.6, 0);
+    for (const unit of [1, 2.5]) {
+      const box = departureBox(bird, unit);
+      const k = Sprite.SCALE * unit;
+      expect(box.left + box.width * DepartureArt.BEAK.x).toBeCloseTo(
+        bird.x * unit + (DepartureArt.LANDING_BEAK.x - Sprite.ANCHOR.x) * k,
+      );
+      expect(box.top + box.height * DepartureArt.BEAK.y).toBeCloseTo(
+        bird.y * unit + (DepartureArt.LANDING_BEAK.y - Sprite.ANCHOR.y) * k,
+      );
+    }
   });
 });
 
