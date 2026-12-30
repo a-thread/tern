@@ -9,15 +9,15 @@ class Night {
   static readonly HALO = 'M20 0a20 20 0 1 1 0 40a20 20 0 1 1 0 -40Z';
   /** Where each star comes out, and when: [x, y, width, start]. */
   static readonly STARS = [
-    [-44, -58, 14, 0.14],
-    [46, -84, 11, 0.2],
-    [-92, -30, 10, 0.26],
-    [84, -44, 16, 0.3],
-    [-66, -92, 9, 0.36],
-    [22, -30, 8, 0.4],
-    [-128, -66, 13, 0.44],
-    [124, -78, 9, 0.48],
-    [112, -10, 11, 0.52],
+    [-44, -58, 20, 0.14],
+    [46, -84, 16, 0.2],
+    [-92, -30, 14, 0.26],
+    [84, -44, 22, 0.3],
+    [-66, -92, 13, 0.36],
+    [22, -30, 12, 0.4],
+    [-128, -66, 18, 0.44],
+    [124, -78, 13, 0.48],
+    [112, -10, 15, 0.52],
   ] as const;
 }
 
@@ -50,7 +50,7 @@ function star(
 const moon: RewardPiece = {
   path: Night.CRESCENT,
   viewBox: [21, 20],
-  width: 42,
+  width: 50,
   color: 'sun',
   pose: (t) => ({
     x: 0,
@@ -61,21 +61,29 @@ const moon: RewardPiece = {
   }),
 };
 
-const halo: RewardPiece = {
-  path: Night.HALO,
-  viewBox: [40, 40],
-  width: 72,
-  color: 'night',
-  pose: (t) => ({
-    x: 0,
-    y: rise(t),
-    scale: 0.6 + 0.6 * easeOut(local(t, 0, 0.8)),
-    opacity: 0.18 * appear(local(t, 0.08, 0.85), 0.5),
-  }),
-};
+/** Faint discs, stacked so the glow has no hard edge. */
+function glow(width: number, strength: number): RewardPiece {
+  return {
+    path: Night.HALO,
+    viewBox: [40, 40],
+    width,
+    color: 'sun',
+    pose: (t) => ({
+      x: 0,
+      y: rise(t),
+      scale: 0.6 + 0.6 * easeOut(local(t, 0, 0.8)),
+      opacity: strength * appear(local(t, 0.08, 0.85), 0.5),
+    }),
+  };
+}
 
 /** Sleep: the moon comes up and the stars come out round it. */
 export const moonrise: Reward = {
   duration: Night.MS,
-  pieces: () => [halo, moon, ...Night.STARS.map(star)],
+  pieces: () => [
+    glow(104, 0.08),
+    glow(76, 0.12),
+    moon,
+    ...Night.STARS.map(star),
+  ],
 };
