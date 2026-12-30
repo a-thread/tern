@@ -32,4 +32,19 @@ describe('LoadingBird', () => {
     expect(timing).toHaveBeenCalledTimes(1);
     expect(timing.mock.calls[0][1].useNativeDriver).toBe(true);
   });
+
+  it('takes as long over a beat as it is told', () => {
+    const timing = jest.spyOn(Animated, 'timing');
+    render(<LoadingBird beatMs={600} />);
+    expect(timing.mock.calls[0][1].duration).toBe(600);
+  });
+
+  it('bobs only when asked to', () => {
+    const lift = (bob?: number) =>
+      render(<LoadingBird bob={bob} />)
+        .UNSAFE_getAllByType(Animated.View)[0]
+        .props.style.transform[0].translateY.__getValue();
+    expect(lift()).toBe(0);
+    expect(lift(3)).toBe(3);
+  });
 });

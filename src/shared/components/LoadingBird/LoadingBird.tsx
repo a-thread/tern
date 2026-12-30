@@ -13,6 +13,9 @@ import { t } from '../../i18n/i18n';
 import BirdArt from '../BirdArt/BirdArt';
 import { BEAT_KEYS, Wingbeat } from '../BirdArt/models/wingbeat';
 
+// One rise and fall per beat: low with the wings up, high once the downstroke has lifted it.
+const BOB_KEYS = { at: [0, 0.25, 0.5, 0.75, 1], lift: [1, 0, -1, 0, 1] };
+
 interface LoadingBirdProps {
   /** Width of the bird in points. The footprint is a square this size; the wings sweep past it vertically. */
   size?: number;
@@ -21,6 +24,10 @@ interface LoadingBirdProps {
   /** The colour behind the bird, when things fly past it. */
   backing?: string;
   label?: string;
+  /** How long one wingbeat takes. */
+  beatMs?: number;
+  /** How far the body rises and falls each side of centre, in points. */
+  bob?: number;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -29,6 +36,8 @@ export default function LoadingBird({
   color,
   backing,
   label = t('shared.loadingBird.loading'),
+  beatMs = Wingbeat.BEAT_MS,
+  bob = 0,
   style,
 }: LoadingBirdProps) {
   const still = useReduceMotion();
@@ -41,18 +50,22 @@ export default function LoadingBird({
     const run = Animated.loop(
       Animated.timing(beat, {
         toValue: 1,
-        duration: Wingbeat.BEAT_MS,
+        duration: beatMs,
         easing: Easing.linear,
         useNativeDriver: true,
       }),
     );
     run.start();
     return () => run.stop();
-  }, [beat, still]);
+  }, [beat, still, beatMs]);
 
   const frame = beat.interpolate({
     inputRange: BEAT_KEYS.at,
     outputRange: BEAT_KEYS.values,
+  });
+  const translateY = beat.interpolate({
+    inputRange: BOB_KEYS.at,
+    outputRange: BOB_KEYS.lift.map((lift) => (still ? 0 : lift * bob)),
   });
 
   return (
@@ -62,7 +75,9 @@ export default function LoadingBird({
       accessibilityLabel={label}
       style={[styles.container, { width: size, height: size }, style]}
     >
-      <BirdArt size={size} color={color} backing={backing} frame={frame} />
+      <Animated.View style={{ transform: [{ translateY }] }}>
+        <BirdArt size={size} color={color} backing={backing} frame={frame} />
+      </Animated.View>
     </View>
   );
 }

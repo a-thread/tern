@@ -40,6 +40,9 @@ function useLap(start: number, ms: number) {
 }
 
 class Scene {
+  // The big tern beats a little quicker than the sprite's own pace, and rides up and down with it.
+  static readonly BEAT_MS = 750;
+  static readonly BOB = 2;
   static readonly STREAKS: Streak[] = [
     { start: 0.1, ms: 1900, top: 0.43, length: 70 },
     { start: 0.55, ms: 2500, top: 0.52, length: 110 },
@@ -105,7 +108,12 @@ export default function LoadingScreen({ background }: { background?: string }) {
             />
           ))}
       <Flock width={width} height={height} />
-      <LoadingBird size={72} backing={paper} />
+      <LoadingBird
+        size={72}
+        backing={paper}
+        beatMs={Scene.BEAT_MS}
+        bob={Scene.BOB}
+      />
     </View>
   );
 }
