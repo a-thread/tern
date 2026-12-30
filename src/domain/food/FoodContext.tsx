@@ -170,17 +170,22 @@ export function FoodProvider({
       const full: FoodEntry = { ...entry, id: newId(), ...plannedIf(planning) };
       showAdded(day, (prev) => [...prev, full]);
       persist(food.add(day, full));
-      return full.id;
+      return full;
     },
     [food, day, writable, planning, persist, showAdded],
   );
 
+  // A plan isn't recorded: eating it later is new.
+  const markPutBack = useCallback((entry: FoodEntry) => {
+    if (!entry.planned) putBack.current.add(entry.id);
+  }, []);
+
   const restoreFoodEntry = useCallback(
     (entry: NewFoodEntry) => {
-      const id = addFoodEntry(entry);
-      if (id) putBack.current.add(id);
+      const added = addFoodEntry(entry);
+      if (added) markPutBack(added);
     },
-    [addFoodEntry],
+    [addFoodEntry, markPutBack],
   );
 
   const addFoodEntries = useCallback(
@@ -291,7 +296,7 @@ export function FoodProvider({
         id: newId(),
         ...plannedIf(planning),
       }));
-      full.forEach((f) => putBack.current.add(f.id));
+      full.forEach(markPutBack);
       showAdded(day, (prev) => [
         ...prev.filter((f) => !gone.has(f.id)),
         ...full,
@@ -304,7 +309,7 @@ export function FoodProvider({
       );
       return full;
     },
-    [food, day, writable, planning, persist, showAdded],
+    [food, day, writable, planning, persist, showAdded, markPutBack],
   );
 
   const removeFoodEntry = useCallback(

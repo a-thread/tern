@@ -122,6 +122,19 @@ describe('planning food ahead', () => {
     );
   });
 
+  it('leaves a restored or swapped plan new for the day it is eaten', async () => {
+    const { result, view } = await setup();
+    await view(ahead);
+    const planned = () => result.current.food.plannedLog;
+    await act(async () => result.current.food.restoreFoodEntry(oats));
+    expect(result.current.food.wasPutBack(planned()[0].id)).toBe(false);
+
+    await act(async () => {
+      result.current.food.replaceFoodEntries([planned()[0].id], [oats]);
+    });
+    expect(result.current.food.wasPutBack(planned()[0].id)).toBe(false);
+  });
+
   it('keeps planned food out of history', async () => {
     const { result, view } = await setup();
     await view(ahead);
