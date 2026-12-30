@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import React from 'react';
 import { Animated, Image, StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
@@ -10,7 +12,7 @@ const frame = new Animated.Value(3).interpolate({
 });
 
 describe('BirdArt', () => {
-  // Android halves an image over 2048 px wide unless told not to, and this sheet is 4160.
+  // Android halves an image over 2048 px wide unless told not to, and this sheet is 4096.
   it('draws the sheet at full resolution', () => {
     const { UNSAFE_getByType } = render(<BirdArt size={72} frame={frame} />);
     expect(UNSAFE_getByType(Image).props.resizeMethod).toBe('none');
@@ -35,4 +37,13 @@ describe('BirdArt', () => {
     expect(under.props.resizeMethod).toBe('none');
     expect(art.props.tintColor).toBeUndefined();
   });
+
+  // Older Android graphics chips can't draw an image wider than 4096 px.
+  it.each(['bird-sprite.png', 'bird-sprite-backing.png'])(
+    'ships %s no wider than 4096 px',
+    (name) => {
+      const png = readFileSync(join(__dirname, '../../../../assets', name));
+      expect(png.readUInt32BE(16)).toBeLessThanOrEqual(4096);
+    },
+  );
 });

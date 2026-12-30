@@ -5,7 +5,8 @@ import { useTheme } from '../../theme/useTheme';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import BirdArt from '../BirdArt/BirdArt';
 import type { Sky } from './models/flightPaths';
-import { sampleTrack, type Track } from './models/flightTrack';
+import type { Track } from './models/flightTrack';
+import { groupTracks } from './models/groupTracks';
 import { Migration, type Group, type Member } from './models/migration';
 
 /** Loops 0 → 1 on the native thread, so a busy JS thread can't stall the flight. */
@@ -70,10 +71,10 @@ function Flyer({
 
 function FlockGroup({ group, width, height }: { group: Group } & Sky) {
   const clock = useClock(group.lapMs);
-  const tracks = useMemo(() => {
-    const path = group.path({ width, height });
-    return group.birds.map((bird) => sampleTrack({ ...group, path }, bird));
-  }, [group, width, height]);
+  const tracks = useMemo(
+    () => groupTracks(group, { width, height }),
+    [group, width, height],
+  );
   return (
     <>
       {group.birds.map((bird, i) => (
@@ -84,7 +85,7 @@ function FlockGroup({ group, width, height }: { group: Group } & Sky) {
 }
 
 /**
- * Migrating terns flying loops and figure eights over a sky of the given size, behind whatever is
+ * Migrating terns crossing in long lines, one looping the loop, over a sky of the given size, behind whatever is
  * drawn after it. Scenery only: with Reduce Motion on there is nothing, so keep a still bird of your own.
  */
 export default function Flock({ width, height }: Sky) {

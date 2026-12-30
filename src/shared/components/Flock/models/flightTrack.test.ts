@@ -30,9 +30,12 @@ function valueAt({ at, values }: Keys, u: number) {
 }
 
 describe('sampleTrack', () => {
-  it.each([looping, straight])(
-    '%p gives keys that always move forward and never spin the long way round',
-    (path) => {
+  it.each([
+    ['looping', looping],
+    ['straight', straight],
+  ])(
+    'a %s ribbon gives keys that always move forward and never spin the long way round',
+    (_, path) => {
       const track = fly(path, 0.3);
       [track.at, track.frame.at, track.side.at].forEach((at) => {
         expect(at[0]).toBe(0);

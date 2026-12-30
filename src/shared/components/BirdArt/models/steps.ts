@@ -12,7 +12,8 @@ export function stepKeys(starts: number[], values: number[]): Keys {
   const keys: Keys = { at: [0], values: [values[0]] };
   for (let i = 1; i < starts.length; i++) {
     if (values[i] === values[i - 1]) continue;
-    keys.at.push(starts[i] - CUT, starts[i]);
+    const before = Math.max(keys.at[keys.at.length - 1], starts[i] - CUT);
+    keys.at.push(before, starts[i]);
     keys.values.push(values[i - 1], values[i]);
   }
   keys.at.push(1);

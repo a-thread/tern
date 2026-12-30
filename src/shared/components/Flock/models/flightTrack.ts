@@ -1,5 +1,5 @@
 import { stepKeys, type Keys } from '../../BirdArt/models/steps';
-import { paced, type FlightPath, type Point } from './flightPaths';
+import type { FlightPath, Point } from './flightPaths';
 import { planWings } from './wingPlan';
 
 /** How one bird strays from its group's path. */
@@ -12,11 +12,12 @@ export interface Wingmate {
   /** How far it rises and falls on its own, in points, and how many times a lap (a whole number). */
   bob: number;
   bobs: number;
-  /** Wingbeat speed: 1 is the sprite's own. No two alike, so none flap in step for long. */
+  /** Wingbeat speed: 1 is the sprite's own. Neighbours differ, so they don't flap in step. */
   speed: number;
 }
 
 export interface Flight {
+  /** Flown as given, so pace it first. */
   path: FlightPath;
   /** Time for one lap, in ms. */
   lapMs: number;
@@ -51,13 +52,12 @@ export function sampleTrack(
   { path, lapMs, start }: Flight,
   mate: Wingmate,
 ): Track {
-  const route = paced(path);
   const offset = wrap(start + mate.lead);
   // The clock time at which this bird reaches the end of the path and starts again.
   const seam = 1 - offset;
   // `lap` is whether the bird is before or after its seam, so a heading never looks across it.
   const position = (u: number, lap: number): Point => {
-    const { x, y } = route(u + offset - lap);
+    const { x, y } = path(u + offset - lap);
     const bob = mate.bob * Math.sin(2 * Math.PI * mate.bobs * u + mate.dx);
     return { x: x + mate.dx, y: y + mate.dy + bob };
   };
