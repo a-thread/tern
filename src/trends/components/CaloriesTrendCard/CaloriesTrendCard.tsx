@@ -39,10 +39,10 @@ export function CaloriesTrendCard({
   );
 
   const intake = loaded && averageIntake(loaded.data, today);
-  const loadedAverage =
-    loaded && intake
-      ? t('trends.dailyAverage', { range: TrendRanges.inWords(loaded.range) })
-      : t('trends.food.none');
+  const words = { range: TrendRanges.inWords(loaded?.range ?? range) };
+  const loadedAverage = intake
+    ? t('trends.dailyAverage', words)
+    : t('trends.food.none', words);
   const average = loaded ? loadedAverage : ' ';
   const title = showCalories
     ? t('trends.food.calories')

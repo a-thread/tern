@@ -1,3 +1,4 @@
+import { ChartEdge } from '@shared/models/chartEdge';
 import type { EnergyPoint } from '@/domain/food/models/energyBalance';
 
 type Dot = {
@@ -11,26 +12,27 @@ type Dot = {
 type Run = { dots: Dot[]; use: string; logged: string; band: string };
 
 export class EnergyChartSize {
-  static readonly W = 300;
   static readonly H = 90;
   /** Calories left clear above and below what is drawn. */
   static readonly PAD = 50;
 }
 
-export function energyShape(points: readonly EnergyPoint[]): {
+export function energyShape(
+  points: readonly EnergyPoint[],
+  width: number,
+): {
   /** One per point, null where there was no estimate. */
   dots: (Dot | null)[];
   runs: Run[];
 } {
-  const { W, H, PAD } = EnergyChartSize;
+  const { H, PAD } = EnergyChartSize;
   const values = points.flatMap(({ burn }) =>
     burn ? [burn.low, burn.high, burn.meanIntake] : [],
   );
   const min = Math.min(...values) - PAD;
   const max = Math.max(...values) + PAD;
   const y = (v: number) => H - ((v - min) / (max - min)) * H;
-  const x = (i: number) =>
-    points.length > 1 ? (i / (points.length - 1)) * W : W / 2;
+  const x = (i: number) => ChartEdge.x(i, points.length, width);
   const at = (px: number, py: number) => `${px.toFixed(1)},${py.toFixed(1)}`;
 
   const dots = points.map(({ burn }, i) =>

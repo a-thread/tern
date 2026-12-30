@@ -83,7 +83,7 @@ export function MovementTrendCard({
 
   const sub =
     average === null
-      ? t('trends.movement.none')
+      ? t('trends.movement.none', { range: TrendRanges.inWords(shown) })
       : t('trends.movement.average', {
           range: TrendRanges.inWords(shown),
           goal: settings.movementGoalMinutes,
