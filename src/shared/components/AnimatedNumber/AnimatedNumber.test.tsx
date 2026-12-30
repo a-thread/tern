@@ -6,7 +6,7 @@ import { useCountUp } from '../../hooks/useAnimatedNumber';
 import { AnimatedNumber, CountUp } from './AnimatedNumber';
 
 let mockStill = false;
-jest.mock('@shared/hooks/useReduceMotion', () => ({
+jest.mock('../../hooks/useReduceMotion', () => ({
   useReduceMotion: () => mockStill,
 }));
 
