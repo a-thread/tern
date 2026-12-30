@@ -52,8 +52,11 @@ export type Override = {
 export type Candidate = { kind: BulkKind; category: string; food: CommonFood };
 
 const EXCLUDE = /\b(baby ?foods?|infant|toddler|formula|restaurant|fast foods?)\b/i;
-// SR Legacy names brands in capitals ("KELLOGG'S"); packaged products come from Open Food Facts instead.
-const BRANDED = /\b[A-Z]{3,}(?:'S)?\b/;
+// SR Legacy names brands in capitals ("KELLOGG'S"); packaged products come from Open Food Facts
+// instead. "NFS" is USDA's "not further specified", the most everyday form of a food.
+const BRANDED = /\b(?!NFS\b)[A-Z]{3,}(?:'S)?\b/;
+// USDA has no other everyday cheese or pepperoni pizza.
+const KEPT = /^Pizza(, cheese,| with pepperoni,) from restaurant or fast food, +medium crust$/;
 
 export function bulkToCandidate(f: BulkFood | null, kind: BulkKind): Candidate | null {
   // The downloads have the odd null entry.
@@ -61,7 +64,8 @@ export function bulkToCandidate(f: BulkFood | null, kind: BulkKind): Candidate |
   const description = (f.description ?? '').trim();
   if (!description || f.fdcId === undefined) return null;
   const category = f.foodCategory?.description ?? f.wweiaFoodCategory?.wweiaFoodCategoryDescription ?? '';
-  if (EXCLUDE.test(description) || EXCLUDE.test(category) || BRANDED.test(description)) return null;
+  const excluded = EXCLUDE.test(description) && !KEPT.test(description);
+  if (excluded || EXCLUDE.test(category) || BRANDED.test(description)) return null;
 
   const r = usdaFoodToResult({
     fdcId: f.fdcId,
@@ -112,7 +116,7 @@ const sameText = (s: string) => wordsOf(s).join(' ');
 export function selectCommonFoods(
   candidates: Candidate[],
   overrides: Override[],
-  limit = 3000,
+  limit = 3250,
 ): { foods: CommonFood[]; unmatched: string[] } {
   // How likely this is the food someone means. A single score rather than tie-breaks,
   // so the cap doesn't keep only one-word names.
