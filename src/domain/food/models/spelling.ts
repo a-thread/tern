@@ -1,0 +1,123 @@
+import { normalizeText, wordsOf } from './foodQuery';
+import { Language } from '@shared/i18n/i18n';
+import type { SearchResult } from '../sources/searchResult';
+
+/** Each searchable word of the food list, with how many foods use it. */
+export type Vocabulary = ReadonlyMap<string, number>;
+
+export class Spelling {
+  /** Shorter words are too close to each other to guess at. */
+  static readonly MIN_LETTERS = 5;
+  /** Below this a swapped letter makes another word: "ninho" is not "vinho". */
+  static readonly MIN_LETTERS_TO_SUBSTITUTE = 6;
+  /**
+   * Letters people write for each other by ear. Any other swap usually makes another word, or
+   * turns a brand into a food ("snickers" into "sticker").
+   */
+  static readonly SOUND_ALIKE: readonly string[] = [
+    'aeiou',
+    'iy',
+    'cksqxz',
+    'bv',
+    'gj',
+  ];
+}
+
+const soundsAlike = (a: string, b: string) =>
+  Spelling.SOUND_ALIKE.some((group) => group.includes(a) && group.includes(b));
+
+const collapseDoubles = (word: string) => word.replace(/(.)\1+/g, '$1');
+
+/** One letter added, dropped, swapped with its neighbor or (if `substitution`) sounded out. */
+function isOneEdit(a: string, b: string, substitution: boolean): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  // People rarely miss the first letter: "olipop" is not "lollipop".
+  if (a.length !== b.length)
+    return (
+      i > 0 &&
+      (a.length < b.length
+        ? a.slice(i) === b.slice(i + 1)
+        : a.slice(i + 1) === b.slice(i))
+    );
+  if (a[i] === b[i + 1] && a[i + 1] === b[i])
+    return a.slice(i + 2) === b.slice(i + 2);
+  return (
+    substitution && soundsAlike(a[i], b[i]) && a.slice(i + 1) === b.slice(i + 1)
+  );
+}
+
+const collapsedWords = new WeakMap<Vocabulary, Map<string, string>>();
+function collapsedOf(vocabulary: Vocabulary): Map<string, string> {
+  let map = collapsedWords.get(vocabulary);
+  if (!map) {
+    map = new Map(
+      [...vocabulary.keys()]
+        .filter((w) => w.length >= Spelling.MIN_LETTERS - 1)
+        .map((w) => [w, collapseDoubles(w)]),
+    );
+    collapsedWords.set(vocabulary, map);
+  }
+  return map;
+}
+
+/** The known word `word` most likely misspells: doubled letters first, then the most used. */
+function closest(word: string, vocabulary: Vocabulary): string | undefined {
+  const collapsed = collapseDoubles(word);
+  const substitution = word.length >= Spelling.MIN_LETTERS_TO_SUBSTITUTE;
+  let best: string | undefined;
+  let bestScore = 0;
+  for (const [known, short] of collapsedOf(vocabulary)) {
+    const doubled = short === collapsed;
+    if (!doubled && !isOneEdit(word, known, substitution)) continue;
+    const score = vocabulary.get(known)! + (doubled ? 1e6 : 0);
+    if (score > bestScore) [best, bestScore] = [known, score];
+  }
+  return best;
+}
+
+const startsAny = (word: string, words: Iterable<string>) => {
+  for (const w of words) if (w.startsWith(word)) return true;
+  return false;
+};
+
+/** The words of a person's own foods, which are spelled right as far as search is concerned. */
+export const ownWords = (foods: SearchResult[]): Set<string> =>
+  new Set(
+    foods.flatMap((r) =>
+      wordsOf(`${r.name} ${r.detail ?? ''} ${r.brand ?? ''}`),
+    ),
+  );
+
+/**
+ * `query` with its misspelled words replaced, or null when there's nothing to correct. A word
+ * that starts any word on the phone (the list's, or `own`) is left alone, so a guess never
+ * competes with a real match.
+ */
+export function respell(
+  query: string,
+  vocabulary: Vocabulary,
+  own: ReadonlySet<string> = new Set(),
+  lang = Language.current,
+): string | null {
+  let changed = false;
+  const words = normalizeText(query)
+    .split(' ')
+    .map((typed) => {
+      const [word] = wordsOf(typed, lang);
+      if (
+        !word ||
+        word.length < Spelling.MIN_LETTERS ||
+        /\d/.test(word) ||
+        startsAny(word, vocabulary.keys()) ||
+        startsAny(word, own)
+      )
+        return typed;
+      const found = closest(word, vocabulary);
+      if (!found) return typed;
+      changed = true;
+      return found;
+    });
+  return changed ? words.join(' ') : null;
+}

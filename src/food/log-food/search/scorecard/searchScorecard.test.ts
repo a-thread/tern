@@ -22,6 +22,7 @@ import { FoodSource } from '@/domain/food/models/foodSource';
 import { searchProducts } from '@/domain/food/sources/openFoodFacts';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { searchUsdaWith } from '@/domain/food/sources/usda';
+import { ownWords, respell } from '@/domain/food/models/spelling';
 import { commonFoodNamesFor } from '@shared/i18n/content';
 import { Lang, Language } from '@shared/i18n/i18n';
 import { LookupRules } from '../hooks/useFoodLookup';
@@ -117,15 +118,16 @@ async function usdaRows(c: SearchCase, key: string) {
 }
 
 async function run(c: SearchCase, index: CommonFoodIndex) {
-  const mine = history.filter((r) => matchesQuery(r, c.q));
-  const common = searchCommonFoods(index, c.q);
+  const respelt = respell(c.q, index.vocabulary, ownWords(history));
+  const mine = history.filter((r) => matchesQuery(r, c.q, respelt));
+  const common = searchCommonFoods(index, respelt ?? c.q);
   const phoneGroups = [
     { from: FoodSource.Mine, foods: mine },
     { from: FoodSource.Common, foods: common, aliases: aliasesOf(index) },
   ];
   // The first screen only: "Show more" never moves it.
   const firstScreen = (groups: Parameters<typeof rankFoods>[1]) =>
-    rankFoods(c.q, groups).slice(0, FoodRanking.LIMIT);
+    rankFoods(c.q, groups, respelt).slice(0, FoodRanking.LIMIT);
   const phone = firstScreen(phoneGroups);
   const usda =
     c.usda && mine.length + common.length < LookupRules.USDA_BELOW

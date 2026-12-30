@@ -21,6 +21,8 @@ export class FoodRanking {
   static readonly NAME_WORDS = 600;
   static readonly WITH_DETAIL = 400;
   static readonly WITH_BRAND = 300;
+  /** Taken off a row that matches only the corrected spelling, so what was typed comes first. */
+  static readonly RESPELT_PENALTY = 250;
   static readonly SOURCE_BONUS: Record<FoodSource, number> = {
     [FoodSource.Mine]: 150,
     [FoodSource.Common]: 40,
@@ -56,20 +58,26 @@ const phraseOf = (text: string) =>
 const sameName = (a: string, b: string) =>
   keyWords(a).join(' ') === keyWords(b).join(' ');
 
-/** Every word of the query starts a word of the food's name, detail, brand or aliases. */
+/**
+ * Every word of the query, as typed or `respelt`, starts a word of the food's name, detail,
+ * brand or aliases.
+ */
 export function matchesQuery(
   r: SearchResult,
   query: string,
-  aliases: string[] = [],
+  respelt: string | null = null,
 ): boolean {
   const q = keyWords(query);
   if (!q.length) return true;
-  return allWordsPrefix(q, [
+  const words = [
     ...wordsOf(r.name),
     ...wordsOf(r.detail ?? ''),
     ...wordsOf(r.brand ?? ''),
-    ...aliases.flatMap((a) => wordsOf(a)),
-  ]);
+  ];
+  return (
+    allWordsPrefix(q, words) ||
+    (!!respelt && allWordsPrefix(keyWords(respelt), words))
+  );
 }
 
 /** Name match first, then shorter names, commonness and history; incomplete packaged rows sink. */
@@ -185,13 +193,19 @@ export function rankFoods(
     foods: SearchResult[];
     aliases?: (r: SearchResult) => string[];
   }[],
+  respelt: string | null = null,
 ): RankedFood[] {
   const all = groups.flatMap(({ from, foods, aliases }) =>
-    foods.map((r) => ({
-      ...r,
-      from,
-      score: scoreResult(query, r, from, aliases?.(r)),
-    })),
+    foods.map((r) => {
+      const names = aliases?.(r);
+      let score = scoreResult(query, r, from, names);
+      if (respelt)
+        score = Math.max(
+          score,
+          scoreResult(respelt, r, from, names) - FoodRanking.RESPELT_PENALTY,
+        );
+      return { ...r, from, score };
+    }),
   );
   all.sort((a, b) => b.score - a.score);
   return dedupeFoods(all);

@@ -43,9 +43,9 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 | brand      | 7/7   | 3/3   | 3/3   | 13/13   |
 | repeats    | 0/5   | -     | -     | 0/5     |
 | half-typed | 10/11 | 4/4   | 4/4   | 18/19   |
-| typos      | 0/16  | 0/7   | 1/6   | 1/29    |
+| typos      | 15/16 | 7/7   | 6/6   | 28/29   |
 | history    | 3/4   | -     | -     | 3/4     |
-| total      | 57/93 | 31/42 | 32/41 | 120/176 |
+| total      | 72/93 | 38/42 | 37/41 | 147/176 |
 
 Late database rows changed the top five in 4 of 26 searches.
 
