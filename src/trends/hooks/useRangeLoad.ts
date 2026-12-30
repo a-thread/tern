@@ -16,17 +16,21 @@ export function useRangeLoad<T>(
   const [loaded, setLoaded] = useState<{ range: TrendRange; data: T } | null>(
     null,
   );
+  // A failure belongs to the range it was for, not to the one picked after it.
+  const [failedRange, setFailedRange] = useState<TrendRange | null>(null);
   const { state, retry } = useFocusLoad(
     load,
     (data) => setLoaded({ range, data }),
     [range, ...deps],
     warning,
+    () => setFailedRange(range),
   );
+  const failed = state === LoadState.Failed && failedRange === range;
   return {
     loaded,
-    failed: state === LoadState.Failed,
+    failed,
     /** The first read, or a newly picked range's; not a refresh of what's already shown. */
-    loading: state !== LoadState.Failed && loaded?.range !== range,
+    loading: !failed && loaded?.range !== range,
     retry,
   };
 }

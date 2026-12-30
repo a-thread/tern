@@ -100,3 +100,32 @@ it('shows it is loading a new range, and keeps the last figure under its own wor
   expect(screen.queryByLabelText('Loading')).toBeNull();
   expect(screen.getByText(/in the last 6 months/)).toBeTruthy();
 });
+
+it("doesn't call a newly picked range failed while it is still being read", async () => {
+  jest.spyOn(console, 'warn').mockImplementation(() => {});
+  mockLoadHistory.mockRejectedValue(new Error('unreadable'));
+  const ui = render(<CaloriesTrendCard range={TrendRange.Month} />);
+  await act(async () => {});
+  expect(screen.getByText("Couldn't load")).toBeTruthy();
+
+  mockLoadHistory.mockReturnValue(new Promise(() => {}));
+  ui.rerender(<CaloriesTrendCard range={TrendRange.SixMonths} />);
+  await act(async () => {});
+  expect(screen.queryByText("Couldn't load")).toBeNull();
+  expect(screen.getByLabelText('Loading')).toBeTruthy();
+});
+
+it('goes straight back to a range it already has after another one fails', async () => {
+  jest.spyOn(console, 'warn').mockImplementation(() => {});
+  const ui = render(<CaloriesTrendCard range={TrendRange.Month} />);
+  await act(async () => {});
+  mockLoadHistory.mockRejectedValue(new Error('unreadable'));
+  ui.rerender(<CaloriesTrendCard range={TrendRange.SixMonths} />);
+  await act(async () => {});
+  expect(screen.getByText("Couldn't load")).toBeTruthy();
+
+  mockLoadHistory.mockReturnValue(new Promise(() => {}));
+  ui.rerender(<CaloriesTrendCard range={TrendRange.Month} />);
+  await act(async () => {});
+  expect(screen.getByText(/in the last 30 days/)).toBeTruthy();
+});

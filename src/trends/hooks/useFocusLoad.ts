@@ -13,6 +13,7 @@ export function useFocusLoad<T>(
   apply: (loaded: T) => void,
   deps: React.DependencyList,
   warning: string,
+  onFail?: () => void,
 ) {
   // A re-read keeps the last state, so what's on screen doesn't blink.
   const [state, setState] = useState(LoadState.Loading);
@@ -28,7 +29,9 @@ export function useFocusLoad<T>(
         })
         .catch((e) => {
           console.warn(warning, e);
-          if (!cancelled) setState(LoadState.Failed);
+          if (cancelled) return;
+          onFail?.();
+          setState(LoadState.Failed);
         });
       return () => {
         cancelled = true;
