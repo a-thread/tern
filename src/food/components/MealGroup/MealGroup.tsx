@@ -52,7 +52,7 @@ export function MealGroup({
     skippedMeals,
     setMealSkipped,
     removeFoodEntry,
-    addFoodEntry,
+    restoreFoodEntry,
     markEaten,
     markMealEaten,
   } = useFood();
@@ -74,7 +74,7 @@ export function MealGroup({
     removeFoodEntry(id);
     toast.show(t('food.food.removed', { name: entry.name }), {
       label: t('shared.action.undo'),
-      onPress: () => addFoodEntry(entry),
+      onPress: () => restoreFoodEntry(entry),
     });
   };
   const edit = (id: string) => () =>

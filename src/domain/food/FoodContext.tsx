@@ -47,6 +47,10 @@ type FoodContextValue = {
   addFoodEntries: (entries: NewFoodEntry[]) => void;
   updateFoodEntry: (id: string, patch: Partial<NewFoodEntry>) => void;
   removeFoodEntry: (id: string) => void;
+  /** Adds a removed entry back, as a toast's Undo does. */
+  restoreFoodEntry: (entry: NewFoodEntry) => void;
+  /** Put back or swapped in, so not something newly eaten. */
+  wasPutBack: (id: string) => boolean;
   /** Marks planned food as eaten, today or yesterday; only then does it count. */
   markEaten: (id: string) => void;
   /** Marks all of a meal's planned food eaten at once, under the same rule as `markEaten`. */
@@ -157,14 +161,31 @@ export function FoodProvider({
     [food],
   );
 
+  const putBack = useRef(new Set<string>());
+  const wasPutBack = useCallback((id: string) => putBack.current.has(id), []);
+
   const addFoodEntry = useCallback(
     (entry: NewFoodEntry) => {
       if (!writable) return;
       const full: FoodEntry = { ...entry, id: newId(), ...plannedIf(planning) };
       showAdded(day, (prev) => [...prev, full]);
       persist(food.add(day, full));
+      return full;
     },
     [food, day, writable, planning, persist, showAdded],
+  );
+
+  // A plan isn't recorded: eating it later is new.
+  const markPutBack = useCallback((entry: FoodEntry) => {
+    if (!entry.planned) putBack.current.add(entry.id);
+  }, []);
+
+  const restoreFoodEntry = useCallback(
+    (entry: NewFoodEntry) => {
+      const added = addFoodEntry(entry);
+      if (added) markPutBack(added);
+    },
+    [addFoodEntry, markPutBack],
   );
 
   const addFoodEntries = useCallback(
@@ -275,6 +296,7 @@ export function FoodProvider({
         id: newId(),
         ...plannedIf(planning),
       }));
+      full.forEach(markPutBack);
       showAdded(day, (prev) => [
         ...prev.filter((f) => !gone.has(f.id)),
         ...full,
@@ -287,7 +309,7 @@ export function FoodProvider({
       );
       return full;
     },
-    [food, day, writable, planning, persist, showAdded],
+    [food, day, writable, planning, persist, showAdded, markPutBack],
   );
 
   const removeFoodEntry = useCallback(
@@ -366,6 +388,8 @@ export function FoodProvider({
       addFoodEntries,
       updateFoodEntry,
       removeFoodEntry,
+      restoreFoodEntry,
+      wasPutBack,
       markEaten,
       markMealEaten,
       copyToDays,
@@ -387,6 +411,8 @@ export function FoodProvider({
       addFoodEntries,
       updateFoodEntry,
       removeFoodEntry,
+      restoreFoodEntry,
+      wasPutBack,
       markEaten,
       markMealEaten,
       copyToDays,
