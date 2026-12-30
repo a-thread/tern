@@ -173,8 +173,11 @@ export function dedupeFoods<T extends SearchResult>(list: T[]): T[] {
 function rankedProducts(list: RankedFood[]): RankedFood[] {
   const products = productsIn(list).map(([first, ...copies]) => {
     const listings = copies.length + 1;
-    if (first.from !== FoodSource.Off)
-      return { row: withSizes(first, copies), listings };
+    const mine = [first, ...copies].find((r) => r.from === FoodSource.Mine);
+    if (mine || first.from !== FoodSource.Off) {
+      const row = withSizes(mine ?? first, [first, ...copies]);
+      return { row: { ...row, score: first.score }, listings };
+    }
     const typical = typicalListing([first, ...copies]);
     return { row: { ...typical, score: first.score }, listings };
   });
@@ -206,9 +209,12 @@ function repeatsLower(
     .map((r) => r.score)
     .sort((a, b) => b - a);
   const below = (others[SameProduct.NAMES_FIRST - 1] ?? others.at(-1) ?? 0) - 1;
+  // Only packaged rows move down: your own foods and the common ones are never repeats.
   return rows
     .map((r, i) =>
-      leading.has(i) ? r : { ...r, score: Math.min(r.score, below) },
+      leading.has(i) || r.from !== FoodSource.Off
+        ? r
+        : { ...r, score: Math.min(r.score, below) },
     )
     .sort((a, b) => b.score - a.score);
 }

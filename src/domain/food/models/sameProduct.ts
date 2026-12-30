@@ -3,6 +3,8 @@ import { keyWords, normalizeText } from './foodQuery';
 import { FoodSource } from './foodSource';
 
 export class SameProduct {
+  /** Of a name's branded listings, this many naming the brand make it a brand's name; fewer is junk data. */
+  static readonly NAMED_SHARE = 0.25;
   /** Different names shown before one is repeated. */
   static readonly NAMES_FIRST = 3;
   /** Fewer listings than this have no usual figure. */
@@ -97,7 +99,19 @@ function isSameProduct(
 
 function prepare<T extends SearchResult>(list: T[]) {
   const listings = list.map(listingOf);
-  const brandNamed = new Set(listings.filter(namesItsBrand).map((l) => l.name));
+  const branded = new Map<string, number>();
+  const named = new Map<string, number>();
+  for (const l of listings) {
+    if (l.brand.length) branded.set(l.name, (branded.get(l.name) ?? 0) + 1);
+    if (namesItsBrand(l)) named.set(l.name, (named.get(l.name) ?? 0) + 1);
+  }
+  const brandNamed = new Set(
+    [...named]
+      .filter(
+        ([n, count]) => count >= branded.get(n)! * SameProduct.NAMED_SHARE,
+      )
+      .map(([n]) => n),
+  );
   return { listings, brandNamed };
 }
 
@@ -108,8 +122,11 @@ export function productsIn<T extends SearchResult>(list: T[]): T[][] {
   const byName = new Map<string, Listing<T>[][]>();
   for (const l of listings) {
     const named = byName.get(l.name) ?? [];
-    const found = named.find((p) =>
-      isSameProduct(p[0], l, brandNamed.has(l.name)),
+    // Compared with the first only, so figures can't drift; an exact twin of any joins.
+    const found = named.find(
+      (p) =>
+        isSameProduct(p[0], l, brandNamed.has(l.name)) ||
+        p.some((m) => m.exact === l.exact),
     );
     if (found) {
       found.push(l);

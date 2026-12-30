@@ -51,6 +51,15 @@ describe('one packaged product under several labels', () => {
     expect(ids(dedupeFoods(list))).toEqual(['a', 'b', 'c']);
   });
 
+  it('is not fooled by one listing that gives the food as its brand', () => {
+    const makers = ['Jif', 'Skippy', 'Pintola', 'Amul'];
+    const list = [
+      ...makers.map((m) => off(m, 'Peanut butter', m, 590)),
+      off('junk', 'Peanut butter', 'Peanut Butter', 590),
+    ];
+    expect(ids(dedupeFoods(list))).toEqual([...makers, 'junk']);
+  });
+
   it('keeps a leaner version of the same name', () => {
     const list = [
       off('full', 'Greek yogurt', 'Fage', 97, [9, 4, 5]),
@@ -111,6 +120,36 @@ describe('one packaged product under several labels', () => {
     ]);
     const next = ranked('crunchers', [off('c', 'Crunchers', 'Crunchers', 400)]);
     expect(ids(appendFoods(shown, next, 30))).toEqual(['a', 'b']);
+  });
+
+  it('does not show an exact twin of a listing it merged', () => {
+    const list = [
+      off('serving', 'Quaker Oats', 'Quaker', 150, [5, 27, 3]),
+      off('full', 'Quaker Oats', 'Quaker', 375, [12.5, 67.5, 7.5]),
+      off('bare', 'Quaker Oats', 'Quaker', 375),
+    ];
+    expect(ids(dedupeFoods(list))).toEqual(['serving']);
+  });
+
+  it('never moves your own food down for packaged listings', () => {
+    const mine = {
+      ...off('mine', 'Coke Zero', 'Coke', 90, [1, 20, 0]),
+      source: undefined,
+    };
+    const rows = rankFoods('coke zero', [
+      { from: FoodSource.Mine, foods: [mine] },
+      {
+        from: FoodSource.Off,
+        foods: [
+          off('a', 'Coke Zero', 'Coke', 0),
+          off('b', 'Coke Zero', 'Coke', 0),
+          off('c', 'Coke Zero Cherry', 'Coke', 0),
+          off('d', 'Coke Zero Lime', 'Coke', 0),
+          off('e', 'Coke Zero Vanilla', 'Coke', 0),
+        ],
+      },
+    ]);
+    expect(ids(rows)[0]).toBe('mine');
   });
 
   it('keeps your own copy over the packaged ones', () => {
