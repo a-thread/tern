@@ -138,4 +138,7 @@ export const portugueseCases: SearchCase[] = [
     expect: ['Leite integral'],
     within: 3,
   },
+  { q: 'leite inteiro', category: MultiWord, expect: ['Leite integral'] },
+  { q: 'leite sem gordura', category: MultiWord, expect: ['Leite desnatado'] },
+  { q: 'pudim de arroz', category: MultiWord, expect: ['Arroz-doce'] },
 ];

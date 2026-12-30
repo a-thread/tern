@@ -1,6 +1,6 @@
 # Search scorecard
 
-211 queries in English, Spanish and Portuguese, run through the real ranking code, to judge
+215 queries in English, Spanish and Portuguese, run through the real ranking code, to judge
 ranking and typo-tolerance changes by. No network: database answers are recorded.
 
 ```
@@ -37,7 +37,7 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 | Category   | en     | es    | pt    | all     |
 | ---------- | ------ | ----- | ----- | ------- |
 | everyday   | 29/29  | 12/12 | 11/11 | 52/52   |
-| multi-word | 33/33  | 15/15 | 13/13 | 61/61   |
+| multi-word | 33/33  | 16/16 | 16/16 | 65/65   |
 | plurals    | 8/8    | 4/4   | 4/4   | 16/16   |
 | accents    | -      | 6/6   | 6/6   | 12/12   |
 | brand      | 7/7    | 3/3   | 3/3   | 13/13   |
@@ -45,7 +45,7 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 | half-typed | 11/11  | 4/4   | 4/4   | 19/19   |
 | typos      | 0/16   | 0/7   | 1/6   | 1/29    |
 | history    | 3/4    | -     | -     | 3/4     |
-| total      | 91/113 | 44/51 | 42/47 | 177/211 |
+| total      | 91/113 | 45/52 | 45/50 | 181/215 |
 
 Late database rows changed the top five in 4 of 26 searches.
 

@@ -168,4 +168,5 @@ export const spanishCases: SearchCase[] = [
     expect: ['Papas rostizadas'],
     within: 3,
   },
+  { q: 'pudín de arroz', category: MultiWord, expect: ['Arroz con leche'] },
 ];
