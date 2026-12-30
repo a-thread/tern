@@ -115,21 +115,22 @@ function prepare<T extends SearchResult>(list: T[]) {
   return { listings, brandNamed };
 }
 
-/** Common foods whose words match however they're split: "Salsa barbecue" and "Salsa" · "barbecue". */
-const isRefiled = (a: SearchResult, b: SearchResult) =>
-  a.source === FoodSource.Common &&
-  b.source === FoodSource.Common &&
-  wordsOf(`${a.name} ${a.detail ?? ''}`).join(' ') ===
-    wordsOf(`${b.name} ${b.detail ?? ''}`).join(' ') &&
-  sameEnergy(a.calories, b.calories);
+/** The same however it's split: "Salsa barbecue" and "Salsa" · "barbecue". */
+const wordingOf = (f: SearchResult) =>
+  wordsOf(`${f.name} ${f.detail ?? ''}`).join(' ');
 
 /** Listings of one food, in the order each was first seen. */
 export function productsIn<T extends SearchResult>(list: T[]): T[][] {
   const { listings, brandNamed } = prepare(list);
   const out: Listing<T>[][] = [];
   const byName = new Map<string, Listing<T>[][]>();
+  // Common foods by their wording, so one filed two ways is found without comparing every pair.
+  const byWording = new Map<string, { kcal: number; product: Listing<T>[] }>();
   for (const l of listings) {
     const named = byName.get(l.name) ?? [];
+    const wording =
+      l.food.source === FoodSource.Common ? wordingOf(l.food) : undefined;
+    const twin = wording === undefined ? undefined : byWording.get(wording);
     // Compared with the first only, so figures can't drift; an exact twin of any joins.
     const found =
       named.find(
@@ -137,16 +138,16 @@ export function productsIn<T extends SearchResult>(list: T[]): T[][] {
           isSameProduct(p[0], l, brandNamed.has(l.name)) ||
           p.some((m) => m.exact === l.exact),
       ) ??
-      (l.food.source === FoodSource.Common
-        ? out.find((p) => isRefiled(p[0].food, l.food))
+      (twin && sameEnergy(twin.kcal, l.food.calories)
+        ? twin.product
         : undefined);
-    if (found) {
-      found.push(l);
-      continue;
-    }
-    const product = [l];
-    out.push(product);
-    byName.set(l.name, [...named, product]);
+    const product = found ?? [];
+    product.push(l);
+    if (!found) out.push(product);
+    // Under its own name too, so a later exact twin of this copy finds it.
+    if (!named.includes(product)) byName.set(l.name, [...named, product]);
+    if (wording !== undefined && !twin)
+      byWording.set(wording, { kcal: l.food.calories, product });
   }
   return out.map((p) => p.map((l) => l.food));
 }

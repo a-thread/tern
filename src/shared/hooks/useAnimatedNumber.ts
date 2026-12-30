@@ -12,12 +12,12 @@ export function useAnimatedNumber(value: number, duration = 650) {
   const still = useReduceMotion();
 
   useEffect(() => {
-    if (prevValue.current === value) return;
     if (still) {
       prevValue.current = value;
       setDisplay(value);
       return;
     }
+    if (prevValue.current === value) return;
     anim.setValue(prevValue.current);
     let lastAt = 0;
     const listenerId = anim.addListener(({ value: v }) => {

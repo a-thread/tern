@@ -96,6 +96,8 @@ export const lightColors = {
   chipOnDark: 'rgba(0,0,0,0.35)',
   chipOnDarkStrong: 'rgba(0,0,0,0.45)',
   chipOnDarkFaint: 'rgba(0,0,0,0.22)',
+  /** Behind the flying "+5": it can start over the pale page, where white can't be read. */
+  waypointBacking: 'rgba(0,0,0,0.55)',
   /** The greeting on Today's step hero. */
   onSkyGreeting: '#E4DCE4',
   /** Behind the rest-day card: the screen dimmed. */

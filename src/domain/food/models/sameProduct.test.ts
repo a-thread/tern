@@ -201,4 +201,22 @@ describe('one common food filed two ways', () => {
     ];
     expect(dedupeFoods(list).map((r) => r.id)).toEqual(['a', 'b']);
   });
+
+  it('still merges an exact twin of the copy it moved', () => {
+    const list = [
+      common('a', 'Salsa barbecue', 172),
+      common('b', 'Salsa', 172, 'barbecue'),
+      { ...common('c', 'Salsa', 172), source: FoodSource.Usda },
+    ];
+    expect(dedupeFoods(list).map((r) => r.id)).toEqual(['a']);
+  });
+
+  it('still shows once after you have logged one of them', () => {
+    const list = [
+      { ...common('mine', 'Salsa barbecue', 172), source: undefined },
+      common('a', 'Salsa barbecue', 172),
+      common('b', 'Salsa', 172, 'barbecue'),
+    ];
+    expect(dedupeFoods(list).map((r) => r.id)).toEqual(['mine']);
+  });
 });

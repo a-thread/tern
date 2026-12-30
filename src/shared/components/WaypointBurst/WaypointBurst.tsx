@@ -208,7 +208,7 @@ const s = StyleSheet.create({
     paddingHorizontal: space.md,
     paddingBottom: space.xs,
     borderRadius: radius.lg,
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    backgroundColor: lightColors.waypointBacking,
   },
   points: {
     fontFamily: font.displayMedium,
@@ -218,6 +218,7 @@ const s = StyleSheet.create({
     textShadowRadius: 6,
   },
   reason: {
+    textAlign: 'center',
     fontFamily: font.semibold,
     fontSize: 11.5,
     color: lightColors.onDark,
