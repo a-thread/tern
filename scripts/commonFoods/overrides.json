@@ -118,6 +118,8 @@
   {"name": "Pepperoni", "matchDetail": "", "portions": [{"label": "slice", "grams": 2},{"label": "oz", "grams": 28.35},{"label": "cup", "grams": 140}]},
   {"name": "Pie", "matchDetail": "", "portions": [{"label": "regular slice", "grams": 150},{"label": "large slice", "grams": 250},{"label": "mini/small slice", "grams": 75}]},
   {"name": "Burrito bowl", "matchDetail": "", "exclude": true},
+  {"name": "Sauce", "matchDetail": "", "exclude": true},
+  {"name": "Jam or jelly", "matchDetail": "", "exclude": true},
   {"name": "Dried", "matchDetail": "fruit", "rename": "Dried fruit", "detail": ""},
   {"name": "White", "matchDetail": "mixed species", "rename": "White fish", "detail": ""},
   {"name": "Cheese", "matchDetail": "gouda or edam", "rename": "Gouda or edam cheese", "detail": ""},
