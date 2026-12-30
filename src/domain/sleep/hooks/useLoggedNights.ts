@@ -115,5 +115,14 @@ export function useLoggedNights(
     [entryOn, remove, save],
   );
 
-  return { entries, ready, reload, saveNight, rate, remove, clearOwnTimes };
+  return {
+    entries,
+    ready,
+    loaded,
+    reload,
+    saveNight,
+    rate,
+    remove,
+    clearOwnTimes,
+  };
 }
