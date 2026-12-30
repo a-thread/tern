@@ -1,4 +1,4 @@
-import { appendFoods, dedupeFoods, rankFoods } from './foodRanking';
+import { stableMerge, dedupeFoods, rankFoods } from './foodRanking';
 import { FoodSource } from './foodSource';
 import type { SearchResult } from '../sources/searchResult';
 
@@ -119,7 +119,7 @@ describe('one packaged product under several labels', () => {
       off('b', 'Crunchers', 'Bolt', 400),
     ]);
     const next = ranked('crunchers', [off('c', 'Crunchers', 'Crunchers', 400)]);
-    expect(ids(appendFoods(shown, next, 30))).toEqual(['a', 'b']);
+    expect(ids(stableMerge(shown, next, 30))).toEqual(['a', 'b']);
   });
 
   it('does not show an exact twin of a listing it merged', () => {
