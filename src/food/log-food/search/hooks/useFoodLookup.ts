@@ -10,6 +10,7 @@ import {
   CommonSearch,
   searchCommonFoods,
 } from '@/domain/common-foods/models/commonFoods';
+import { ownBrandWords, respell } from '@/domain/food/models/spelling';
 import {
   FoodRanking,
   matchesQuery,
@@ -41,13 +42,32 @@ import { t } from '@shared/i18n/i18n';
 export class LookupRules {
   /** Live USDA is a fallback: only when the phone has fewer matches than this. */
   static readonly USDA_BELOW = 3;
+
+  /**
+   * Matches that settle a search. A guessed spelling may be a brand, so then only your own
+   * foods that match as typed count.
+   */
+  static certain(
+    respelt: string | null,
+    query: string,
+    mine: SearchResult[],
+    common: SearchResult[],
+  ): number {
+    return respelt
+      ? mine.filter((r) => matchesQuery(r, query)).length
+      : mine.length + common.length;
+  }
 }
 
 /** What a source has to show for `query`: its answer, or its last answer narrowed to the new words. */
-function rowsFor(state: SearchState, query: string): SearchResult[] {
+function rowsFor(
+  state: SearchState,
+  query: string,
+  respelt: string | null,
+): SearchResult[] {
   if (state.status === SearchPhase.Idle) return [];
   if (state.query === query) return state.results;
-  return state.results.filter((r) => matchesQuery(r, query));
+  return state.results.filter((r) => matchesQuery(r, query, respelt));
 }
 
 /**
@@ -93,14 +113,22 @@ export function useFoodLookup({
   );
 
   // On the phone, so on every keystroke.
+  const yourBrands = useMemo(() => ownBrandWords(logged.mine), [logged.mine]);
+  const respelt = useMemo(
+    () => (searching ? respell(trimmed, index.vocabulary, yourBrands) : null),
+    [index, yourBrands, trimmed, searching],
+  );
   const mine = useMemo(
     () =>
-      searching ? logged.mine.filter((r) => matchesQuery(r, trimmed)) : [],
-    [logged.mine, trimmed, searching],
+      searching
+        ? logged.mine.filter((r) => matchesQuery(r, trimmed, respelt))
+        : [],
+    [logged.mine, trimmed, searching, respelt],
   );
   const allCommon = useMemo(
-    () => (searching ? searchCommonFoods(index, trimmed, Infinity) : []),
-    [index, trimmed, searching],
+    () =>
+      searching ? searchCommonFoods(index, respelt ?? trimmed, Infinity) : [],
+    [index, trimmed, searching, respelt],
   );
   // How many screens of results "Show more" has opened for this query.
   const [opened, setOpened] = useState({ query: '', screens: 1 });
@@ -111,7 +139,7 @@ export function useFoodLookup({
     () => (screens > 1 ? allCommon : allCommon.slice(0, CommonSearch.FIRST)),
     [allCommon, screens],
   );
-  const local = mine.length + common.length;
+  const local = LookupRules.certain(respelt, trimmed, mine, common);
 
   // Over the network, after a pause in typing. Barcodes are looked up apart, and are free.
   const { unlocked: online, locked } = useSubscription();
@@ -150,22 +178,29 @@ export function useFoodLookup({
   const ranked = useMemo(
     () =>
       searching
-        ? rankFoods(trimmed, [
-            { from: FoodSource.Mine, foods: mine },
-            {
-              from: FoodSource.Common,
-              foods: common,
-              aliases: aliasesOf(index),
-            },
-            {
-              from: FoodSource.Usda,
-              foods: usdaOn ? rowsFor(everyday.state, trimmed) : [],
-            },
-            {
-              from: FoodSource.Off,
-              foods: [...rowsFor(packaged.state, trimmed), ...more.results],
-            },
-          ])
+        ? rankFoods(
+            trimmed,
+            [
+              { from: FoodSource.Mine, foods: mine },
+              {
+                from: FoodSource.Common,
+                foods: common,
+                aliases: aliasesOf(index),
+              },
+              {
+                from: FoodSource.Usda,
+                foods: usdaOn ? rowsFor(everyday.state, trimmed, respelt) : [],
+              },
+              {
+                from: FoodSource.Off,
+                foods: [
+                  ...rowsFor(packaged.state, trimmed, respelt),
+                  ...more.results,
+                ],
+              },
+            ],
+            respelt,
+          )
         : [],
     [
       searching,
@@ -177,6 +212,7 @@ export function useFoodLookup({
       everyday.state,
       packaged.state,
       more.results,
+      respelt,
     ],
   );
 
