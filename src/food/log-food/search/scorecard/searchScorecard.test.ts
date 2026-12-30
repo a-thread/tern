@@ -12,6 +12,7 @@ import {
 } from '@/domain/common-foods/models/commonFoods';
 import { normalizeText } from '@/domain/food/models/foodQuery';
 import {
+  FoodRanking,
   matchesQuery,
   rankFoods,
   stableMerge,
@@ -82,7 +83,7 @@ function recorded(answers: Record<string, unknown[]>, key: string) {
 
 async function offRows(key: string, query: string) {
   answer({ hits: recorded(offAnswers, key) });
-  return searchProducts(query);
+  return (await searchProducts(query)).results;
 }
 
 async function usdaRows(key: string, query: string) {
@@ -97,13 +98,16 @@ async function run(c: SearchCase, index: CommonFoodIndex) {
     { from: FoodSource.Mine, foods: mine },
     { from: FoodSource.Common, foods: common, aliases: aliasesOf(index) },
   ];
-  const phone = rankFoods(c.q, phoneGroups);
+  // The first screen only: "Show more" never moves it.
+  const firstScreen = (groups: Parameters<typeof rankFoods>[1]) =>
+    rankFoods(c.q, groups).slice(0, FoodRanking.LIMIT);
+  const phone = firstScreen(phoneGroups);
   const usda =
     c.usda && mine.length + common.length < LookupRules.USDA_BELOW
       ? await usdaRows(c.usda, c.q)
       : [];
   const off = c.off ? await offRows(c.off, c.q) : [];
-  const all = rankFoods(c.q, [
+  const all = firstScreen([
     ...phoneGroups,
     { from: FoodSource.Usda, foods: usda },
     { from: FoodSource.Off, foods: off },
