@@ -85,6 +85,7 @@ function useClock(ms: number) {
         useNativeDriver: true,
       }),
     );
+    clock.setValue(0);
     run.start();
     return () => run.stop();
   }, [clock, ms]);
