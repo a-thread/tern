@@ -35,11 +35,11 @@ type Group = {
   birds: Member[];
 };
 
-/** The sprite frame each pose holds: wings out to glide, fully spread to bank. Flapping holds none. */
+/** The sprite frame each pose holds: wings level to glide, both raised and open to bank. Flapping holds none. */
 const HELD_FRAME: Record<Pose, number | undefined> = {
   [Pose.Flap]: undefined,
-  [Pose.Glide]: 3,
-  [Pose.Bank]: 12,
+  [Pose.Glide]: 5,
+  [Pose.Bank]: 1,
 };
 
 /** Terns travel in small loose flocks, not a V. */

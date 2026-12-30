@@ -16,22 +16,18 @@ class BirdSprite {
   // bird-sprite.png: 16 frames, each 260 x 560 px, laid out horizontally (4160 x 560).
   // The beak is anchored at the same pixel in every cell, so the bird stays put.
   static readonly SPRITE = require('../../../../assets/bird-sprite.png');
-  static readonly FRAME_COUNT = 16;
   static readonly FRAME_ASPECT = 560 / 260;
-  static readonly FRAME_MS = 55;
-  // Ping-pong order: 0..15..1, so the last frame never jumps back to the first.
-  static readonly SEQUENCE: number[] = [
-    ...Array.from({ length: BirdSprite.FRAME_COUNT }, (_, i) => i),
-    ...Array.from(
-      { length: BirdSprite.FRAME_COUNT - 2 },
-      (_, i) => BirdSprite.FRAME_COUNT - 2 - i,
-    ),
+  // One whole wingbeat, played straight through: how long each frame holds, quickest at the top.
+  static readonly FRAME_MS = [
+    40, 40, 40, 50, 70, 70, 60, 60, 60, 60, 70, 70, 50, 40, 40, 40,
   ];
+  static readonly FRAME_COUNT = BirdSprite.FRAME_MS.length;
+  static readonly BEAT_MS = BirdSprite.FRAME_MS.reduce((sum, ms) => sum + ms);
   // Each frame holds for its whole slot, then cuts to the next: two keys per frame.
-  static readonly KEYS: number[] = BirdSprite.SEQUENCE.flatMap((_, i) => [
-    i / BirdSprite.SEQUENCE.length,
-    (i + 0.999) / BirdSprite.SEQUENCE.length,
-  ]);
+  static readonly KEYS: number[] = BirdSprite.FRAME_MS.flatMap((ms, i) => {
+    const from = BirdSprite.FRAME_MS.slice(0, i).reduce((sum, m) => sum + m, 0);
+    return [from, from + ms - 0.05].map((at) => at / BirdSprite.BEAT_MS);
+  });
 }
 
 interface LoadingBirdProps {
@@ -73,7 +69,7 @@ export default function LoadingBird({
       Animated.loop(
         Animated.timing(beat, {
           toValue: 1,
-          duration: (BirdSprite.SEQUENCE.length * BirdSprite.FRAME_MS) / speed,
+          duration: BirdSprite.BEAT_MS / speed,
           easing: Easing.linear,
           useNativeDriver: true,
         }),
@@ -90,7 +86,7 @@ export default function LoadingBird({
     frame === undefined
       ? beat.interpolate({
           inputRange: BirdSprite.KEYS,
-          outputRange: BirdSprite.SEQUENCE.flatMap((f) => [
+          outputRange: BirdSprite.FRAME_MS.flatMap((_, f) => [
             -f * frameW,
             -f * frameW,
           ]),
