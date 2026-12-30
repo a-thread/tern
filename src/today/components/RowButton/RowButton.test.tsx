@@ -1,5 +1,6 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import * as Haptics from 'expo-haptics';
 
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { CONFIRM_MS, RowButton } from './RowButton';
@@ -45,6 +46,12 @@ describe('RowButton', () => {
     expect(onPress).not.toHaveBeenCalled();
     act(() => jest.advanceTimersByTime(CONFIRM_MS));
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('confirms without a haptic', () => {
+    render(show('Taken'));
+    tap();
+    expect(Haptics.notificationAsync).not.toHaveBeenCalled();
   });
 
   it('goes back to a plain button when the row stays', () => {

@@ -105,11 +105,16 @@ export const emptyCommonIndex: CommonFoodIndex = {
 export const aliasesOf = (index: CommonFoodIndex) => (r: SearchResult) =>
   index.aliases.get(r.id) ?? [];
 
+export class CommonSearch {
+  /** Enough for the first screen of results. */
+  static readonly FIRST = 25;
+}
+
 /** Common foods whose name, detail or aliases contain every word of the query as a prefix, best first. */
 export function searchCommonFoods(
   index: CommonFoodIndex,
   query: string,
-  limit = 25,
+  limit: number = CommonSearch.FIRST,
 ): SearchResult[] {
   const q = keyWords(query);
   if (!q.length) return [];

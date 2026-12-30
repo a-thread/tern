@@ -323,6 +323,7 @@ export const food = {
       'Search foods above, or scan a barcode. Foods you log will show up here for next time.',
     foods: 'Foods',
     noMatches: 'No matches for “{{trimmed}}”.',
+    showMore: 'Show more',
   },
   logFoodMealsTab: {
     newMeal: 'New meal',
