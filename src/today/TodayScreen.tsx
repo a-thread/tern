@@ -26,6 +26,8 @@ import WaterSheet from '@shared/components/WaterSheet/WaterSheet';
 import { useTodayTips } from './hooks/useTodayTips';
 import { TipOverlay } from '@shared/components/TipOverlay/TipOverlay';
 import { WaterSplashLayer } from '@shared/components/WaterSplashLayer/WaterSplashLayer';
+import { LogRewardLayer } from '@shared/components/LogReward/LogRewardLayer';
+import { useDayLogs } from './hooks/useDayLogs';
 
 export default function TodayScreen() {
   const s = useStyles();
@@ -41,6 +43,7 @@ export default function TodayScreen() {
   const { replayKey, flightKey } = useFlightKey();
 
   const waterSheet = useWaterSheet();
+  const dayLogs = useDayLogs();
 
   // The waypoints for resting wait for the tern to land, and every award waits for the
   // water sheet to close: nothing may open over its modal.
@@ -66,34 +69,36 @@ export default function TodayScreen() {
 
         {/* Drinks logged from the lists splash over the whole scroll area, not clipped to their card. */}
         <WaterSplashLayer style={s.splashLayer}>
-          <ScrollView
-            refreshControl={refreshControl}
-            contentContainerStyle={s.content}
-          >
-            {frozen.showScene && (
-              <FrozenDayHero heroRef={heroRef} frozen={frozen} />
-            )}
-            {!frozen.showScene && calmDay.showScene && (
-              <CalmDayHero heroRef={heroRef} calm={calmDay} />
-            )}
-            {!frozen.showScene && !calmDay.showScene && (
-              <StepsHero heroRef={heroRef} replayKey={flightKey} />
-            )}
-            <WeekStrip
-              replayKey={replayKey}
-              stripRef={tips.stripRef}
-              restRef={tips.restRef}
-            />
-            {calm ? (
-              <CalmDayLists
-                kind={calmDay.kind}
-                onReveal={reveal}
-                leaving={calmDay.leaving}
+          <LogRewardLayer logs={dayLogs} style={s.splashLayer}>
+            <ScrollView
+              refreshControl={refreshControl}
+              contentContainerStyle={s.content}
+            >
+              {frozen.showScene && (
+                <FrozenDayHero heroRef={heroRef} frozen={frozen} />
+              )}
+              {!frozen.showScene && calmDay.showScene && (
+                <CalmDayHero heroRef={heroRef} calm={calmDay} />
+              )}
+              {!frozen.showScene && !calmDay.showScene && (
+                <StepsHero heroRef={heroRef} replayKey={flightKey} />
+              )}
+              <WeekStrip
+                replayKey={replayKey}
+                stripRef={tips.stripRef}
+                restRef={tips.restRef}
               />
-            ) : (
-              <DayLists resting={calmDay.isRest || calmDay.isUnwell} />
-            )}
-          </ScrollView>
+              {calm ? (
+                <CalmDayLists
+                  kind={calmDay.kind}
+                  onReveal={reveal}
+                  leaving={calmDay.leaving}
+                />
+              ) : (
+                <DayLists resting={calmDay.isRest || calmDay.isUnwell} />
+              )}
+            </ScrollView>
+          </LogRewardLayer>
         </WaterSplashLayer>
 
         {playing ? (

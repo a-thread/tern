@@ -18,7 +18,7 @@ export interface Group {
 type Place = [gap: number, dy: number, size: number];
 
 /** Birds strung out along one line, listed from the leader back. */
-function skein(
+export function skein(
   line: Ribbon & { lapMs: number; lead: number; color: ColorToken },
   places: Place[],
 ): Group {
