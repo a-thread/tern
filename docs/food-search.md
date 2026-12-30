@@ -115,7 +115,7 @@ detail. It shows no amount, so serving sizes that arrive later don't change the 
 Nothing jumps:
 
 - **While you type:** each new query is ranked afresh. Network results from the last one stay on
-  screen, narrowed to the new words.
+  screen, narrowed to the new words. A search remembered from earlier shows at once, ranked afresh.
 - **Late results:** [`stableMerge`](../src/domain/food/models/foodRanking.ts) adds them below the
   rows on screen, even when they match better, and keeps a shown row that the new answer leaves
   out. When nothing is on screen yet, they show in rank order. Past 30 rows, they wait behind

@@ -207,6 +207,25 @@ describe('useFoodLookup', () => {
     expect(result.current.foods).toEqual([]);
   });
 
+  it('ranks a remembered search as it did the first time, not under the last rows', async () => {
+    off.mockResolvedValueOnce(
+      page([
+        food('Zzzz', { id: 'exact', brand: 'X' }),
+        food('Zzzz bar', { id: 'bar', brand: 'X' }),
+      ]),
+    );
+    const { result, rerender } = lookup('zzzz');
+    await pause();
+
+    off.mockResolvedValueOnce(
+      page([food('Zzzz bar', { id: 'bar', brand: 'X' })]),
+    );
+    rerender({ q: 'zzzz bar' });
+    await pause();
+    rerender({ q: 'zzzz' });
+    expect(result.current.foods.map((f) => f.id)).toEqual(['exact', 'bar']);
+  });
+
   it('only asks USDA when the phone has fewer than three matches', async () => {
     off.mockResolvedValue(page([]));
     usda.mockResolvedValue([
