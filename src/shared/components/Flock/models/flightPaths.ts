@@ -24,6 +24,17 @@ export interface Wingmate {
   bobs: number;
 }
 
+export enum Pose {
+  Flap = 'flap',
+  Glide = 'glide',
+  Bank = 'bank',
+}
+
+export interface Keys {
+  at: number[];
+  values: number[];
+}
+
 /** Keyframes for one lap of the clock, ready for `Animated` interpolation. */
 export interface Track {
   at: number[];
@@ -31,9 +42,11 @@ export interface Track {
   y: number[];
   /** Heading in degrees, 0 flying right and clockwise positive. It never jumps by a half turn. */
   angle: number[];
-  /** Vertical scale: negative when flying left, so the bird stays belly down. It has its own keys. */
+  /** Vertical scale: -1 when flying left, so the bird stays belly down. It has its own keys. */
   rollAt: number[];
   roll: number[];
+  /** For each pose, 1 while the bird holds it and 0 otherwise. */
+  poses: Record<Pose, Keys>;
 }
 
 class Sampling {
@@ -41,9 +54,11 @@ class Sampling {
   /** How close either side of the wrap a key may sit. */
   static readonly EPSILON = 1e-4;
   static readonly HEADING_STEP = 1e-3;
-  /** How quickly a bird dips as it nears vertical, and how thin it gets before flipping. */
-  static readonly ROLL_SHARPNESS = 3;
-  static readonly THINNEST = 0.75;
+  /** A bird banks while its heading is this close to vertical (as a cosine). */
+  static readonly BANKING = 0.35;
+  static readonly GLIDES_PER_LAP = 8;
+  /** The share of each of those stretches spent gliding, unless the bird is climbing. */
+  static readonly GLIDE_SHARE = 0.3;
 }
 
 /** A tall figure eight, like the terns' own route over the Atlantic. */
@@ -85,20 +100,32 @@ function heading(path: FlightPath, p: number): number {
   return (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
 }
 
-/** Cuts from one side to the other: easing through zero would show the bird edge on. */
-function flipKeys(at: number[], roll: number[]) {
-  const keys = { rollAt: [at[0]], roll: [roll[0]] };
+/** Cuts from one value to the next: easing would show a bird edge on, or half in two poses. */
+function cutKeys(at: number[], values: number[]): Keys {
+  const keys: Keys = { at: [at[0]], values: [values[0]] };
   for (let i = 1; i < at.length; i++) {
     const middle = (at[i - 1] + at[i]) / 2;
     // Keys either side of the path's own seam are already too close to cut between.
-    if (roll[i] * roll[i - 1] < 0 && at[i] - at[i - 1] > 4 * Sampling.EPSILON) {
-      keys.rollAt.push(middle - Sampling.EPSILON, middle);
-      keys.roll.push(roll[i - 1], roll[i]);
+    if (
+      values[i] !== values[i - 1] &&
+      at[i] - at[i - 1] > 4 * Sampling.EPSILON
+    ) {
+      keys.at.push(middle - Sampling.EPSILON, middle);
+      keys.values.push(values[i - 1], values[i]);
     }
-    keys.rollAt.push(at[i]);
-    keys.roll.push(roll[i]);
+    keys.at.push(at[i]);
+    keys.values.push(values[i]);
   }
   return keys;
+}
+
+function poseAt(angle: number, u: number, mate: Wingmate): Pose {
+  const radians = (angle * Math.PI) / 180;
+  if (Math.abs(Math.cos(radians)) < Sampling.BANKING) return Pose.Bank;
+  // Each bird's lead sets it apart, so they don't all stop beating together.
+  const stretch = wrap(u * Sampling.GLIDES_PER_LAP + mate.lead * 37);
+  const climbing = Math.sin(radians) < -0.2;
+  return !climbing && stretch < Sampling.GLIDE_SHARE ? Pose.Glide : Pose.Flap;
 }
 
 /** One lap for a bird that is `start` of the way round when the clock reads 0. */
@@ -124,11 +151,12 @@ export function sampleTrack(
           seam,
         ].sort((a, b) => a - b);
 
-  const track = { at, x: [], y: [], angle: [] } as Omit<
+  const track = { at, x: [], y: [], angle: [] } as Pick<
     Track,
-    'rollAt' | 'roll'
+    'at' | 'x' | 'y' | 'angle'
   >;
   const roll: number[] = [];
+  const held: Pose[] = [];
   at.forEach((u, i) => {
     const p = u < seam ? u + offset : u - seam;
     const { x, y } = path(p);
@@ -137,17 +165,28 @@ export function sampleTrack(
       const last = track.angle[i - 1];
       angle -= 360 * Math.round((angle - last) / 360);
     }
-    const facing = Math.cos((angle * Math.PI) / 180);
     track.x.push(x + mate.dx);
     track.y.push(
       y + mate.dy + mate.bob * Math.sin(2 * Math.PI * mate.bobs * u + mate.dx),
     );
     track.angle.push(angle);
-    const thickness = Math.max(
-      Sampling.THINNEST,
-      Math.min(1, Math.abs(facing) * Sampling.ROLL_SHARPNESS),
-    );
-    roll.push(facing < 0 ? -thickness : thickness);
+    roll.push(Math.cos((angle * Math.PI) / 180) < 0 ? -1 : 1);
+    held.push(poseAt(angle, u, mate));
   });
-  return { ...track, ...flipKeys(at, roll) };
+  const shows = (pose: Pose) =>
+    cutKeys(
+      at,
+      held.map((p) => (p === pose ? 1 : 0)),
+    );
+  const flips = cutKeys(at, roll);
+  return {
+    ...track,
+    rollAt: flips.at,
+    roll: flips.values,
+    poses: {
+      [Pose.Flap]: shows(Pose.Flap),
+      [Pose.Glide]: shows(Pose.Glide),
+      [Pose.Bank]: shows(Pose.Bank),
+    },
+  };
 }

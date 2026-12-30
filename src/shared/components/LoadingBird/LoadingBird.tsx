@@ -45,6 +45,8 @@ interface LoadingBirdProps {
   speed?: number;
   /** Wait this long (ms) before the first beat. */
   delay?: number;
+  /** Hold this frame of the sprite (0–15) instead of beating, for a glide or a bank. */
+  frame?: number;
   /** Scenery rather than a loading signal: left out for screen readers. */
   decorative?: boolean;
 }
@@ -57,6 +59,7 @@ export default function LoadingBird({
   speed = 1,
   delay = 0,
   decorative = false,
+  frame,
 }: LoadingBirdProps) {
   const still = useReduceMotion();
   const beat = useRef(new Animated.Value(0)).current;
@@ -64,7 +67,7 @@ export default function LoadingBird({
   // The wingbeat runs on the native thread: no re-render per frame, however many birds there are.
   useEffect(() => {
     beat.setValue(0);
-    if (still) return;
+    if (still || frame !== undefined) return;
     const run = Animated.sequence([
       Animated.delay(delay),
       Animated.loop(
@@ -78,16 +81,22 @@ export default function LoadingBird({
     ]);
     run.start();
     return () => run.stop();
-  }, [beat, still, speed, delay]);
+  }, [beat, still, speed, delay, frame]);
 
   // One uniform scale on both axes, so the bird is never squished.
   const frameW = size;
   const frameH = size * BirdSprite.FRAME_ASPECT;
-  const translateX = beat.interpolate({
-    inputRange: BirdSprite.KEYS,
-    outputRange: BirdSprite.SEQUENCE.flatMap((f) => [-f * frameW, -f * frameW]),
-    extrapolate: 'clamp',
-  });
+  const translateX =
+    frame === undefined
+      ? beat.interpolate({
+          inputRange: BirdSprite.KEYS,
+          outputRange: BirdSprite.SEQUENCE.flatMap((f) => [
+            -f * frameW,
+            -f * frameW,
+          ]),
+          extrapolate: 'clamp',
+        })
+      : -frame * frameW;
 
   return (
     <View

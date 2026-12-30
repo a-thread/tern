@@ -7,6 +7,7 @@ import { useReduceMotion } from '../../hooks/useReduceMotion';
 import LoadingBird from '../LoadingBird/LoadingBird';
 import {
   loopTheLoop,
+  Pose,
   sampleTrack,
   tallEight,
   wideEight,
@@ -34,6 +35,13 @@ type Group = {
   birds: Member[];
 };
 
+/** The sprite frame each pose holds: wings out to glide, fully spread to bank. Flapping holds none. */
+const HELD_FRAME: Record<Pose, number | undefined> = {
+  [Pose.Flap]: undefined,
+  [Pose.Glide]: 3,
+  [Pose.Bank]: 12,
+};
+
 /** Terns travel in small loose flocks, not a V. */
 class Migration {
   static readonly GROUPS: Group[] = [
@@ -43,9 +51,9 @@ class Migration {
       start: 0.06,
       // prettier-ignore
       birds: [
-        { lead: 0.034, dx: 0, dy: 0, bob: 4, bobs: 5, size: 34, color: 'waterMid', speed: 1.15, delay: 0 },
-        { lead: 0, dx: -26, dy: 18, bob: 6, bobs: 4, size: 27, color: 'waterMid', speed: 1.05, delay: 190 },
-        { lead: 0.008, dx: 24, dy: 30, bob: 5, bobs: 6, size: 22, color: 'waterLight', speed: 1.2, delay: 90 },
+        { lead: 0.034, dx: 0, dy: 0, bob: 4, bobs: 5, size: 34, color: 'waterMid', speed: 2.3, delay: 0 },
+        { lead: 0, dx: -26, dy: 18, bob: 6, bobs: 4, size: 27, color: 'waterMid', speed: 2.1, delay: 190 },
+        { lead: 0.008, dx: 24, dy: 30, bob: 5, bobs: 6, size: 22, color: 'waterLight', speed: 2.4, delay: 90 },
       ],
     },
     {
@@ -54,9 +62,9 @@ class Migration {
       start: 0.16,
       // prettier-ignore
       birds: [
-        { lead: 0.062, dx: 0, dy: 0, bob: 3, bobs: 4, size: 30, color: 'waterLight', speed: 1.1, delay: 120 },
-        { lead: 0.03, dx: -6, dy: 22, bob: 4, bobs: 5, size: 24, color: 'dove', speed: 0.95, delay: 310 },
-        { lead: 0, dx: 8, dy: -10, bob: 5, bobs: 3, size: 21, color: 'waterLight', speed: 1.25, delay: 40 },
+        { lead: 0.062, dx: 0, dy: 0, bob: 3, bobs: 4, size: 30, color: 'waterLight', speed: 2.2, delay: 120 },
+        { lead: 0.03, dx: -6, dy: 22, bob: 4, bobs: 5, size: 24, color: 'dove', speed: 1.9, delay: 310 },
+        { lead: 0, dx: 8, dy: -10, bob: 5, bobs: 3, size: 21, color: 'waterLight', speed: 2.5, delay: 40 },
       ],
     },
     {
@@ -65,9 +73,9 @@ class Migration {
       start: 0.55,
       // prettier-ignore
       birds: [
-        { lead: 0.05, dx: 0, dy: 0, bob: 5, bobs: 4, size: 26, color: 'dove', speed: 1.0, delay: 250 },
-        { lead: 0.012, dx: 14, dy: 24, bob: 4, bobs: 6, size: 21, color: 'waterLight', speed: 1.15, delay: 70 },
-        { lead: 0, dx: -18, dy: -12, bob: 6, bobs: 3, size: 18, color: 'dove', speed: 0.9, delay: 160 },
+        { lead: 0.05, dx: 0, dy: 0, bob: 5, bobs: 4, size: 26, color: 'dove', speed: 2.0, delay: 250 },
+        { lead: 0.012, dx: 14, dy: 24, bob: 4, bobs: 6, size: 21, color: 'waterLight', speed: 2.3, delay: 70 },
+        { lead: 0, dx: -18, dy: -12, bob: 6, bobs: 3, size: 18, color: 'dove', speed: 1.8, delay: 160 },
       ],
     },
   ];
@@ -124,13 +132,26 @@ function Flyer({
         },
       ]}
     >
-      <LoadingBird
-        decorative
-        size={bird.size}
-        color={colors[bird.color]}
-        speed={bird.speed}
-        delay={bird.delay}
-      />
+      {Object.values(Pose).map((pose) => (
+        <Animated.View
+          key={pose}
+          style={[
+            pose !== Pose.Flap && StyleSheet.absoluteFill,
+            {
+              opacity: along(track.poses[pose].values, track.poses[pose].at),
+            },
+          ]}
+        >
+          <LoadingBird
+            decorative
+            size={bird.size}
+            color={colors[bird.color]}
+            speed={bird.speed}
+            delay={bird.delay}
+            frame={HELD_FRAME[pose]}
+          />
+        </Animated.View>
+      ))}
     </Animated.View>
   );
 }

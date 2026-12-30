@@ -1,5 +1,6 @@
 import {
   loopTheLoop,
+  Pose,
   sampleTrack,
   tallEight,
   wideEight,
@@ -67,23 +68,46 @@ describe('sampleTrack', () => {
     const { at, x, rollAt, roll } = sampleTrack(wideEight(sky), 0, leader);
     x.slice(1).forEach((next, i) => {
       const facing = valueAt(rollAt, roll, (at[i] + at[i + 1]) / 2);
-      if (Math.abs(facing) === 1) expect(Math.sign(next - x[i])).toBe(facing);
+      // Right at a turn the bird is barely moving sideways, so either side will do.
+      if (Math.abs(next - x[i]) > 1)
+        expect(Math.sign(next - x[i])).toBe(Math.sign(facing));
     });
     expect(roll).toContain(-1);
     expect(roll).toContain(1);
   });
 
   it.each([tallEight, wideEight, loopTheLoop])(
-    '%p never thins a bird to a sliver as it turns around',
+    '%p shows exactly one pose at any moment, spread wide as it turns around',
     (make) => {
-      const { rollAt, roll } = sampleTrack(make(sky), 0.3, leader);
-      // Every frame of a lap, but for the instant of the flip itself.
-      const flat = Array.from({ length: 2000 }, (_, i) => i / 1999).filter(
-        (u) => Math.abs(valueAt(rollAt, roll, u)) < 0.7,
-      );
-      expect(flat.length).toBeLessThanOrEqual(2);
+      const { rollAt, roll, poses } = sampleTrack(make(sky), 0.3, leader);
+      const shown = (pose: Pose, u: number) =>
+        valueAt(poses[pose].at, poses[pose].values, u);
+      for (let i = 1; i < rollAt.length; i++) {
+        // A flip: the side changes between these two keys.
+        if (roll[i] !== roll[i - 1])
+          expect(shown(Pose.Bank, rollAt[i])).toBeCloseTo(1);
+      }
+      for (let u = 0.0005; u < 1; u += 0.01) {
+        const total = Object.values(Pose).reduce(
+          (sum, pose) => sum + Math.round(shown(pose, u)),
+          0,
+        );
+        expect(total).toBe(1);
+      }
     },
   );
+
+  it('glides in short bursts, never for more than a moment', () => {
+    const { at, values } = sampleTrack(tallEight(sky), 0, leader).poses[
+      Pose.Glide
+    ];
+    const gliding = Array.from({ length: 1000 }, (_, i) =>
+      Math.round(valueAt(at, values, i / 999)),
+    ).join('');
+    const bursts = gliding.match(/1+/g) ?? [];
+    expect(bursts.length).toBeGreaterThan(2);
+    expect(Math.max(...bursts.map((run) => run.length))).toBeLessThan(60);
+  });
 
   it('jumps back off screen at the end of a lap, without sweeping across', () => {
     const { at, x } = sampleTrack(loopTheLoop(sky), 0.25, leader);

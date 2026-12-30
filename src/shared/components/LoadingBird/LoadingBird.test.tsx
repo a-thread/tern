@@ -42,6 +42,12 @@ describe('LoadingBird', () => {
     expect(timing.mock.calls[0][1].duration).toBe(normal / 2);
   });
 
+  it('holds one frame without beating when given one', () => {
+    const timing = jest.spyOn(Animated, 'timing');
+    render(<LoadingBird frame={12} />);
+    expect(timing).not.toHaveBeenCalled();
+  });
+
   it('waits before the first beat when given a delay', () => {
     const delay = jest.spyOn(Animated, 'delay');
     render(<LoadingBird delay={400} />);
