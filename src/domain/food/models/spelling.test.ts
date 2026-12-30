@@ -41,6 +41,7 @@ describe('respell', () => {
     ['melancya', 'melancia'],
     ['chiken breast', 'chicken breast'],
     ['Chiken Braest', 'chicken breast'],
+    ['chiken & rice', 'chicken and rice'],
   ])('corrects "%s"', (typed, expected) => {
     expect(fix(typed)).toBe(expected);
   });

@@ -43,6 +43,14 @@ import { t } from '@shared/i18n/i18n';
 export class LookupRules {
   /** Live USDA is a fallback: only when the phone has fewer matches than this. */
   static readonly USDA_BELOW = 3;
+
+  /**
+   * Matches that settle a search. A guessed spelling may be a brand, so the databases are asked
+   * as if the phone had nothing.
+   */
+  static certain(respelt: string | null, matches: number): number {
+    return respelt ? 0 : matches;
+  }
 }
 
 /** What a source has to show for `query`: its answer, or its last answer narrowed to the new words. */
@@ -125,7 +133,7 @@ export function useFoodLookup({
     () => (screens > 1 ? allCommon : allCommon.slice(0, CommonSearch.FIRST)),
     [allCommon, screens],
   );
-  const local = mine.length + common.length;
+  const local = LookupRules.certain(respelt, mine.length + common.length);
 
   // Over the network, after a pause in typing. Barcodes are looked up apart, and are free.
   const { unlocked: online, locked } = useSubscription();

@@ -131,6 +131,18 @@ describe('useFoodLookup', () => {
     expect(off).not.toHaveBeenCalled();
   });
 
+  it('finds a misspelled food, and still asks the databases as for a miss', async () => {
+    off.mockResolvedValue(page([]));
+    usda.mockResolvedValue([]);
+    const { result } = lookup('chiken');
+    expect(result.current.foods.map((f) => f.name)).toContain('Chicken breast');
+
+    await pause();
+    // The word may be a brand: USDA is asked, and no language is left out.
+    expect(usda).toHaveBeenCalledWith('chiken', expect.anything());
+    expect(off.mock.calls[0][2]).toBeUndefined();
+  });
+
   it('folds packaged results in after the pause without moving the rows on screen', async () => {
     const pending = deferred();
     off.mockReturnValueOnce(pending.promise);

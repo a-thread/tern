@@ -130,7 +130,9 @@ async function run(c: SearchCase, index: CommonFoodIndex) {
     rankFoods(c.q, groups, respelt).slice(0, FoodRanking.LIMIT);
   const phone = firstScreen(phoneGroups);
   const usda =
-    c.usda && mine.length + common.length < LookupRules.USDA_BELOW
+    c.usda &&
+    LookupRules.certain(respelt, mine.length + common.length) <
+      LookupRules.USDA_BELOW
       ? await usdaRows(c, c.usda)
       : [];
   const off = c.off ? await offRows(c, c.off) : [];

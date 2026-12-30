@@ -47,7 +47,7 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 | history    | 3/4   | -     | -     | 3/4     |
 | total      | 72/93 | 38/42 | 37/41 | 147/176 |
 
-Late database rows changed the top five in 4 of 26 searches.
+Late database rows changed the top five in 6 of 26 searches.
 
 ## Recorded answers
 

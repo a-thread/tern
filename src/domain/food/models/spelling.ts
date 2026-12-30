@@ -1,4 +1,5 @@
 import { normalizeText, wordsOf } from './foodQuery';
+import { SearchLanguage } from './searchLanguage';
 import { Language } from '@shared/i18n/i18n';
 import type { SearchResult } from '../sources/searchResult';
 
@@ -102,7 +103,9 @@ export function respell(
   lang = Language.current,
 ): string | null {
   let changed = false;
-  const words = normalizeText(query)
+  const words = normalizeText(
+    query.replace(/&/g, ` ${SearchLanguage.AND[lang]} `),
+  )
     .split(' ')
     .map((typed) => {
       const [word] = wordsOf(typed, lang);
