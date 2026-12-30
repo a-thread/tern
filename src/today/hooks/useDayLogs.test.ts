@@ -33,9 +33,15 @@ jest.mock('../../domain/sleep/SleepContext', () => ({
   useSleep: () => ({ enabled: true, loaded: mockRead, nights: mockNights }),
 }));
 
+let mockWorkoutsRead = true;
 let mockMoves: { id: string; day: string; source: string }[] = [];
 jest.mock('../../domain/movement/MovementContext', () => ({
-  useMovement: () => ({ enabled: true, loaded: mockRead, entries: mockMoves }),
+  useMovement: () => ({
+    enabled: true,
+    loaded: mockRead && mockWorkoutsRead,
+    loggedLoaded: mockRead,
+    entries: mockMoves,
+  }),
 }));
 
 const logs = () => renderHook(useDayLogs).result.current;
@@ -45,6 +51,7 @@ beforeEach(() => {
   mockLoadedDay = mockDay;
   mockRead = true;
   mockMoves = [];
+  mockWorkoutsRead = true;
   mockNights = {};
   mockWeights = [];
 });
@@ -98,5 +105,11 @@ describe('useDayLogs', () => {
       { id: 'm1', day: mockDay, source: 'manual' },
     ];
     expect(logs()[LogKind.Movement]).toMatchObject([{ id: 'm1' }]);
+  });
+
+  it('still counts movement while workouts fail to read', () => {
+    mockWorkoutsRead = false;
+    mockMoves = [{ id: 'm1', day: mockDay, source: 'manual' }];
+    expect(logs()[LogKind.Movement]).toHaveLength(1);
   });
 });

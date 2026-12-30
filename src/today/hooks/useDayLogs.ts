@@ -5,7 +5,7 @@ import { isLoggedOn } from '../../domain/weight/models/weightEntry';
 import { useSleep } from '../../domain/sleep/SleepContext';
 import { isLoggedByHand } from '../../domain/sleep/models/sleepNight';
 import { useMovement } from '../../domain/movement/MovementContext';
-import { MovementSource } from '../../domain/movement/models/movementEntry';
+import { isFromHealthApp } from '../../domain/movement/models/movementEntry';
 import { LogKind } from '@shared/components/LogReward/models/logKind';
 import { useMealLogs } from '@shared/components/LogReward/hooks/useMealLogs';
 import type { DayLogs } from '@shared/components/LogReward/models/logged';
@@ -27,10 +27,9 @@ export function useDayLogs(): DayLogs {
         : null,
     [LogKind.Sleep]: sleep.enabled && sleep.loaded ? nights : null,
     [LogKind.Movement]:
-      movement.enabled && movement.loaded
+      movement.enabled && movement.loggedLoaded
         ? movement.entries.filter(
-            // Workouts read from the health app weren't logged here.
-            (e) => e.day === day && e.source === MovementSource.Manual,
+            (e) => e.day === day && !isFromHealthApp(e.source),
           )
         : null,
   };

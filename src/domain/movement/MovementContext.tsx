@@ -38,6 +38,8 @@ type MovementContextValue = {
   loaded: boolean;
   reload: () => Promise<unknown>;
   enabled: boolean;
+  /** The hand-logged entries were read, whether or not the workouts could be. */
+  loggedLoaded: boolean;
   /** Everything loaded, manual and from Health Connect, oldest first. */
   entries: MovementEntry[];
   minutesByDay: Record<string, number>;
@@ -297,6 +299,7 @@ export function MovementProvider({
     () => ({
       ready,
       loaded,
+      loggedLoaded: manualLoaded,
       reload,
       enabled,
       entries: enabled ? entries : [],
@@ -317,6 +320,7 @@ export function MovementProvider({
     [
       ready,
       loaded,
+      manualLoaded,
       reload,
       enabled,
       entries,
