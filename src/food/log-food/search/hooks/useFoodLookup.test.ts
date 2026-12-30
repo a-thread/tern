@@ -196,6 +196,17 @@ describe('useFoodLookup', () => {
     expect(result.current.foods.map((f) => f.id)).toEqual(['milk', 'mild']);
   });
 
+  it('drops your own food once it is gone from your log', async () => {
+    off.mockResolvedValue(page([]));
+    mockLogged.mine = [food('Zzzz stew', { id: 'logged-stew' })];
+    const { result, rerender } = lookup('zzzz');
+    await pause();
+
+    mockLogged = { mine: [], recent: [], meals: [] };
+    rerender({ q: 'zzzz' });
+    expect(result.current.foods).toEqual([]);
+  });
+
   it('only asks USDA when the phone has fewer than three matches', async () => {
     off.mockResolvedValue(page([]));
     usda.mockResolvedValue([

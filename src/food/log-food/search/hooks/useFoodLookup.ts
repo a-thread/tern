@@ -188,12 +188,12 @@ export function useFoodLookup({
   const foods = useMemo(() => {
     if (shown.current.query !== trimmed)
       return ranked.slice(0, FoodRanking.LIMIT);
-    return stableMerge(
-      shown.current.foods,
-      ranked,
-      screens * FoodRanking.LIMIT,
+    // Your own foods are all on the phone, so one that's gone was removed from your log.
+    const still = shown.current.foods.filter(
+      (f) => f.from !== FoodSource.Mine || mine.some((m) => m.id === f.id),
     );
-  }, [ranked, trimmed, screens]);
+    return stableMerge(still, ranked, screens * FoodRanking.LIMIT);
+  }, [ranked, mine, trimmed, screens]);
   useEffect(() => {
     shown.current = { query: trimmed, foods };
   }, [foods, trimmed]);
@@ -229,7 +229,7 @@ export function useFoodLookup({
     pastMeals,
     recent,
     foods: sized,
-    // Not while a first answer is due: it folds in by rank, which "Show more" would end.
+    // Not while a first answer is due: rows revealed now would push it further down.
     canShowMore:
       settled && foods.length > 0 && (hidden || (more.hasNext && !more.failed)),
     showMore,
