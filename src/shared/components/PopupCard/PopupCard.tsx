@@ -18,15 +18,17 @@ export class PopupCardSize {
     PopupCardSize.CARD_WIDTH - PopupCardSize.CARD_PADDING * 2;
 }
 
-/** `overlay` (confetti) draws outside the card's rounded edge. */
+/** `sky` draws behind the card, over the scrim; `overlay` (confetti) in front, past its edges. */
 export function PopupCard({
   colors,
   children,
+  sky,
   overlay,
   journeyLink = true,
 }: {
   colors: readonly [string, string, string];
   children: React.ReactNode;
+  sky?: React.ReactNode;
   overlay?: React.ReactNode;
   journeyLink?: boolean;
 }) {
@@ -56,6 +58,7 @@ export function PopupCard({
 
   return (
     <Pressable style={s.overlay} onPress={close} accessible={false}>
+      {sky}
       <Pressable onPress={() => {}} accessible={false}>
         <Animated.View style={{ opacity, transform: [{ scale }] }}>
           <LinearGradient colors={colors} style={s.card}>

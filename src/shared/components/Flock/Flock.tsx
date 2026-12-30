@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '../../theme/useTheme';
@@ -19,6 +19,8 @@ function useClock(ms: number) {
         duration: ms,
         easing: Easing.linear,
         useNativeDriver: true,
+        // It never ends, so it mustn't hold back whatever waits for animations to finish.
+        isInteraction: false,
       }),
     );
     clock.setValue(0);
@@ -84,21 +86,39 @@ function FlockGroup({ group, width, height }: { group: Group } & Sky) {
   );
 }
 
+type FlockProps = Partial<Sky> & { groups?: Group[] };
+
 /**
- * Terns crossing a sky of the given size in long lines, one looping the loop, behind whatever is
- * drawn after it. Scenery only: with Reduce Motion on there is nothing, so keep a still bird of your own.
+ * Terns behind whatever is drawn after them, measuring their parent unless given a size.
+ * With Reduce Motion on there is nothing, so keep a still bird of your own.
  */
-export default function Flock({ width, height }: Sky) {
+function Flock({ width, height, groups = Migration.GROUPS }: FlockProps) {
   const still = useReduceMotion();
+  const [measured, setMeasured] = useState<Sky>();
+  const sky = width && height ? { width, height } : measured;
   if (still) return null;
   return (
-    <View pointerEvents='none' style={StyleSheet.absoluteFill}>
-      {Migration.GROUPS.map((group, i) => (
-        <FlockGroup key={i} group={group} width={width} height={height} />
-      ))}
+    <View
+      testID='flock'
+      pointerEvents='none'
+      style={StyleSheet.absoluteFill}
+      onLayout={(e) => {
+        const { width: w, height: h } = e.nativeEvent.layout;
+        // A hidden view can measure 0 x 0, which has no paths to fly.
+        if (w > 0 && h > 0) setMeasured({ width: w, height: h });
+      }}
+    >
+      {sky
+        ? groups.map((group, i) => (
+            <FlockGroup key={i} group={group} {...sky} />
+          ))
+        : null}
     </View>
   );
 }
+
+// The calm day's scene redraws many times a second, and nothing about its birds changes.
+export default memo(Flock);
 
 const styles = StyleSheet.create({
   bird: { position: 'absolute' },
