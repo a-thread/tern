@@ -1,4 +1,4 @@
-import { Wingbeat } from '../../BirdArt/models/wingbeat';
+import { Wingbeat } from '@shared/models/wingbeat';
 import { planWings, type Flier } from './wingPlan';
 
 /** Flies a circle: half a lap heading right, half heading left. */

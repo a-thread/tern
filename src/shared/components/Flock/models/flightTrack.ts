@@ -1,4 +1,4 @@
-import { stepKeys, type Keys } from '../../BirdArt/models/steps';
+import { stepKeys, type Keys } from '@shared/models/steps';
 import type { FlightPath, Point } from './flightPaths';
 import { planWings } from './wingPlan';
 

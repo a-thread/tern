@@ -39,11 +39,12 @@ describe('BirdArt', () => {
   });
 
   // Older Android graphics chips can't draw an image wider than 4096 px.
-  it.each(['bird-sprite.png', 'bird-sprite-backing.png'])(
-    'ships %s no wider than 4096 px',
-    (name) => {
-      const png = readFileSync(join(__dirname, '../../../../assets', name));
-      expect(png.readUInt32BE(16)).toBeLessThanOrEqual(4096);
-    },
-  );
+  it.each([
+    ['bird-sprite.png', 4096],
+    // A plain filled shape: full size would only cost memory.
+    ['bird-sprite-backing.png', 2048],
+  ])('ships %s no wider than %i px', (name, widest) => {
+    const png = readFileSync(join(__dirname, '../../../../assets', name));
+    expect(png.readUInt32BE(16)).toBeLessThanOrEqual(widest);
+  });
 });

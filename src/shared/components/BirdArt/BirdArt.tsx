@@ -1,13 +1,13 @@
 import React from 'react';
 import { Animated, Image, StyleSheet, View } from 'react-native';
 
-import { Wingbeat } from './models/wingbeat';
+import { Wingbeat } from '../../models/wingbeat';
 
 class Sheet {
   // bird-sprite.png: 16 frames, each 256 x 551 px, laid out horizontally (4096 x 551).
   // The beak is anchored at the same pixel in every cell, so the bird stays put.
   static readonly SOURCE = require('../../../../assets/bird-sprite.png');
-  // The same frames filled in: the body and its see-through cheek and feather lines.
+  // The same frames filled in, cheek and feather lines too. A plain shape, so half the size.
   static readonly BACKING = require('../../../../assets/bird-sprite-backing.png');
   static readonly FRAME_ASPECT = 551 / 256;
   // The art leaves room in its cell, so it's drawn larger than the footprint, about its centre.

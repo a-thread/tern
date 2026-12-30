@@ -1,4 +1,4 @@
-import { Wingbeat } from '../../BirdArt/models/wingbeat';
+import { Wingbeat } from '@shared/models/wingbeat';
 
 /** What the bird shows from `from`, in ms, until the next step. */
 export interface WingStep {

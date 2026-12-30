@@ -85,7 +85,7 @@ function FlockGroup({ group, width, height }: { group: Group } & Sky) {
 }
 
 /**
- * Migrating terns crossing in long lines, one looping the loop, over a sky of the given size, behind whatever is
+ * Terns crossing a sky of the given size in long lines, one looping the loop, behind whatever is
  * drawn after it. Scenery only: with Reduce Motion on there is nothing, so keep a still bird of your own.
  */
 export default function Flock({ width, height }: Sky) {

@@ -11,7 +11,7 @@ import {
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { t } from '../../i18n/i18n';
 import BirdArt from '../BirdArt/BirdArt';
-import { BEAT_KEYS, Wingbeat } from '../BirdArt/models/wingbeat';
+import { BEAT_KEYS, Wingbeat } from '../../models/wingbeat';
 
 // One rise and fall per beat: low with the wings up, high once the downstroke has lifted it.
 const BOB_KEYS = { at: [0, 0.25, 0.5, 0.75, 1], lift: [1, 0, -1, 0, 1] };
