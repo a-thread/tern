@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useIsFocused } from '@react-navigation/native';
 
 import { gradients, radius, space } from '@shared/theme';
 import Flock from '@shared/components/Flock/Flock';
@@ -22,6 +23,7 @@ class DriftSizes {
 }
 
 export function FlockDrift() {
+  const focused = useIsFocused();
   return (
     <LinearGradient
       colors={[...gradients.journey]}
@@ -29,7 +31,7 @@ export function FlockDrift() {
       importantForAccessibility='no-hide-descendants'
       accessibilityElementsHidden
     >
-      <Flock groups={QuietSkies.BAND} />
+      {focused ? <Flock groups={QuietSkies.BAND} /> : null}
       {BIRDS.map((b) => (
         <DriftingBird key={b.look} {...b} />
       ))}
