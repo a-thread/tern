@@ -10,7 +10,7 @@ import { useDayKey } from '@shared/hooks/useDayKey';
 import { LoadState, useFocusLoad } from '../../hooks/useFocusLoad';
 import { TrendLoadFailed } from '../TrendLoadFailed/TrendLoadFailed';
 import { addDays } from '@shared/utils/date';
-import { TrendRanges, TrendRange } from '../../models/trendRange';
+import { TrendRanges, TrendRange } from '@shared/models/trendRange';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { useMovement } from '@/domain/movement/MovementContext';

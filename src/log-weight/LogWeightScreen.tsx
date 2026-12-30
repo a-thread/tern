@@ -19,6 +19,12 @@ import type { RootStackParamList } from '../navigation/types';
 import { useUnits } from '../domain/settings/hooks/useUnits';
 import { useWeight } from '../domain/weight/WeightContext';
 import { isLoggedOn } from '../domain/weight/models/weightEntry';
+import {
+  weightRange,
+  weightTrendFor,
+} from '../domain/weight/models/weightTrend';
+import { useSettings } from '../domain/settings/SettingsContext';
+import { TrendRanges } from '@shared/models/trendRange';
 import { useViewedDay } from '@shared/state/ViewedDayContext';
 import { atTimeOn, dayWord } from '@shared/utils/date';
 import { Units } from '@shared/utils/units';
@@ -41,7 +47,6 @@ export default function LogWeightScreen({ navigation }: Props) {
   const s = useStyles();
   const {
     weightEntries,
-    weightTrend,
     addWeightEntry,
     updateWeightEntry,
     setWeighInSkipped,
@@ -112,10 +117,10 @@ export default function LogWeightScreen({ navigation }: Props) {
     return list;
   }, [weight, rulerStart]);
 
-  const week = weightTrend.slice(-7);
-  const weekAvgLb = week.length
-    ? week.reduce((a, b) => a + b, 0) / week.length
-    : null;
+  const { settings } = useSettings();
+  const range = weightRange(settings.trendRange, settings.weighInFrequency);
+  const recent = weightTrendFor(weightEntries, TrendRanges.DAYS[range]);
+  const trendLb = recent.at(-1);
 
   const save = () => {
     const value = typedOrCurrent();
@@ -225,17 +230,20 @@ export default function LogWeightScreen({ navigation }: Props) {
         </Pressable>
       ) : null}
 
-      {weekAvgLb !== null ? (
+      {trendLb !== undefined ? (
         <>
-          <GroupLabel>{t('logWeight.logWeight.thisWeek')}</GroupLabel>
-          <View style={s.weekCard}>
-            <View style={s.weekTop}>
-              <Text style={s.weekVal}>{formatWeight(weekAvgLb)}</Text>
-              <Text style={s.weekSub}>
-                {t('logWeight.logWeight.n7DayAverage')}
-              </Text>
+          <GroupLabel>{t('logWeight.logWeight.trend')}</GroupLabel>
+          <View style={s.trendCard}>
+            <View style={s.trendTop}>
+              <Text style={s.trendValue}>{formatWeight(trendLb)}</Text>
+              <Text style={s.trendPeriod}>{TrendRanges.heading(range)}</Text>
             </View>
-            <WeightTrend trend={week} spread={0.5} height={44} />
+            {/* One value has no line to draw, and its fill would look like a spike. */}
+            {recent.length > 1 ? (
+              <View style={s.trendChart}>
+                <WeightTrend trend={recent} spread={0.5} height={44} />
+              </View>
+            ) : null}
           </View>
         </>
       ) : null}
@@ -340,23 +348,23 @@ const useStyles = themedStyles(({ colors, typography }) =>
       fontSize: 13.5,
       color: colors.coral,
     },
-    weekCard: {
+    trendCard: {
       backgroundColor: colors.card,
       borderRadius: radius.lg,
       padding: space.md + 1,
     },
-    weekTop: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'baseline',
-      marginBottom: space.sm,
-    },
-    weekVal: {
+    trendValue: {
       fontFamily: font.displayMedium,
       fontSize: 19,
       color: colors.ink,
     },
-    weekSub: typography.caption,
+    trendTop: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'baseline',
+    },
+    trendPeriod: typography.caption,
+    trendChart: { marginTop: space.sm },
     row: {
       flexDirection: 'row',
       alignItems: 'center',

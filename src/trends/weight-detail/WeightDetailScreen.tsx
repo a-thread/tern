@@ -25,7 +25,7 @@ import {
   formatLoggedAt,
   signedChange,
 } from '../../domain/weight/models/weightEntry';
-import { weightTrendFor } from '../models/weightTrend';
+import { weightTrendFor } from '../../domain/weight/models/weightTrend';
 import type { TrendsStackParamList } from '../navigation';
 
 type Props = NativeStackScreenProps<TrendsStackParamList, 'WeightDetail'>;

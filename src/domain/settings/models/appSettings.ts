@@ -6,6 +6,7 @@ import { WaterGoal } from './waterGoal';
 import { MovementGoal } from './movementGoal';
 import { Aim } from './aim';
 import { JourneyView } from './journeyView';
+import { TrendRange } from '@shared/models/trendRange';
 import { TrailColor } from './trailColor';
 import type { ArrivalSeen } from '../../ternary/models/stopover';
 import type { KeptRecipe } from '../../ternary/models/recipeSwap';
@@ -85,6 +86,8 @@ export type AppSettings = {
   /** Null until first checked, then set to what's already passed so it isn't re-celebrated. */
   celebratedMilestone: number | null;
   journeyView: JourneyView;
+  /** The period picked on Trends, which the weigh-in screen follows too. */
+  trendRange: TrendRange;
   /** A Supporter's colour for the line their tern has flown; see `trailFor`. */
   trailColor: TrailColor;
   /** Taking a break from the ternary without leaving it: Journey shows nothing of it. */
@@ -147,6 +150,7 @@ export const initialSettings: AppSettings = {
   lastSuggestionWeek: null,
   celebratedMilestone: null,
   journeyView: JourneyView.Map,
+  trendRange: TrendRange.Month,
   trailColor: TrailColor.Arctic,
   hideTernary: false,
   hideFriendsFood: false,

@@ -15,7 +15,7 @@ import { createMemoryWaypointsRepository } from '@/domain/waypoints/waypoints.re
 import { SleepProvider } from '@/domain/sleep/SleepContext';
 import { createMemorySleepRepository } from '@/domain/sleep/sleep.repository';
 import type { SleepEntry } from '@/domain/sleep/models/sleepEntry';
-import { TrendRange } from '../../models/trendRange';
+import { TrendRange } from '@shared/models/trendRange';
 import { SleepTrendCard } from './SleepTrendCard';
 
 const today = dayKey();

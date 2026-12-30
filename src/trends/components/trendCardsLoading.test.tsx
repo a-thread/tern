@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { createMemoryBackend } from '../../BackendContext';
 import { SettingsProvider } from '../../domain/settings/SettingsContext';
-import { TrendRange } from '../models/trendRange';
+import { TrendRange } from '@shared/models/trendRange';
 import { CaloriesTrendCard } from './CaloriesTrendCard/CaloriesTrendCard';
 import { EnergyTrendCard } from './EnergyTrendCard/EnergyTrendCard';
 import { MovementTrendCard } from './MovementTrendCard/MovementTrendCard';

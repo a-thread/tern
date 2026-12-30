@@ -7,7 +7,7 @@ import { themedStyles } from '@shared/theme/useTheme';
 import { useDayKey } from '@shared/hooks/useDayKey';
 import { addDays, formatShortDate } from '@shared/utils/date';
 import { TrendCard, TrendFigure } from '../TrendCard/TrendCard';
-import { TrendRanges, type TrendRange } from '../../models/trendRange';
+import { TrendRanges, type TrendRange } from '@shared/models/trendRange';
 import { useTrendsNavigation } from '@/navigation/useAppNavigation';
 import { notesBetween } from '@/domain/day-notes/models/dayNote';
 import { useDayNotes } from '@/domain/day-notes/DayNotesContext';

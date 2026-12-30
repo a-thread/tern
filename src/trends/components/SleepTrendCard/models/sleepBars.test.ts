@@ -1,5 +1,5 @@
 import { SleepSource, type SleepNight } from '@/domain/sleep/models/sleepNight';
-import { TrendRange } from '@/trends/models/trendRange';
+import { TrendRange } from '@shared/models/trendRange';
 import { fromNoon, sleepBars } from './sleepBars';
 
 const at = (day: number, h: number, m = 0) =>

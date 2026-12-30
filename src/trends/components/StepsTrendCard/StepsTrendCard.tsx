@@ -3,7 +3,7 @@ import { Text } from 'react-native';
 
 import { t } from '@shared/i18n/i18n';
 import { useTheme } from '@shared/theme/useTheme';
-import { TrendRanges, TrendRange } from '../../models/trendRange';
+import { TrendRanges, TrendRange } from '@shared/models/trendRange';
 import { TrendCard, TrendHeader } from '../TrendCard/TrendCard';
 import { StepBars } from '../StepBars/StepBars';
 import { useActivity } from '@/domain/activity/ActivityContext';
