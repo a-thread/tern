@@ -12,6 +12,16 @@ const leader: Wingmate = { lead: 0, dx: 0, dy: 0, bob: 0, bobs: 1 };
 const steps = (values: number[]) =>
   values.slice(1).map((v, i) => Math.abs(v - values[i]));
 
+/** What `Animated` shows at clock time `u`. */
+function valueAt(at: number[], values: number[], u: number) {
+  const i = Math.max(
+    1,
+    at.findIndex((key) => key >= u),
+  );
+  const k = (u - at[i - 1]) / (at[i] - at[i - 1]);
+  return values[i - 1] + (values[i] - values[i - 1]) * k;
+}
+
 describe('flight paths', () => {
   it.each([tallEight, wideEight])('%p closes on itself', (make) => {
     const path = make(sky);
@@ -54,14 +64,26 @@ describe('sampleTrack', () => {
   );
 
   it('stays belly down whichever way it flies', () => {
-    const { x, roll } = sampleTrack(wideEight(sky), 0, leader);
+    const { at, x, rollAt, roll } = sampleTrack(wideEight(sky), 0, leader);
     x.slice(1).forEach((next, i) => {
-      if (Math.abs(roll[i]) === 1 && roll[i] === roll[i + 1])
-        expect(Math.sign(next - x[i])).toBe(roll[i]);
+      const facing = valueAt(rollAt, roll, (at[i] + at[i + 1]) / 2);
+      if (Math.abs(facing) === 1) expect(Math.sign(next - x[i])).toBe(facing);
     });
     expect(roll).toContain(-1);
     expect(roll).toContain(1);
   });
+
+  it.each([tallEight, wideEight, loopTheLoop])(
+    '%p never thins a bird to a sliver as it turns around',
+    (make) => {
+      const { rollAt, roll } = sampleTrack(make(sky), 0.3, leader);
+      // Every frame of a lap, but for the instant of the flip itself.
+      const flat = Array.from({ length: 2000 }, (_, i) => i / 1999).filter(
+        (u) => Math.abs(valueAt(rollAt, roll, u)) < 0.7,
+      );
+      expect(flat.length).toBeLessThanOrEqual(2);
+    },
+  );
 
   it('jumps back off screen at the end of a lap, without sweeping across', () => {
     const { at, x } = sampleTrack(loopTheLoop(sky), 0.25, leader);

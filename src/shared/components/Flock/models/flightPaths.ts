@@ -31,7 +31,8 @@ export interface Track {
   y: number[];
   /** Heading in degrees, 0 flying right and clockwise positive. It never jumps by a half turn. */
   angle: number[];
-  /** Vertical scale: -1 when flying left, so the bird stays belly down. */
+  /** Vertical scale: negative when flying left, so the bird stays belly down. It has its own keys. */
+  rollAt: number[];
   roll: number[];
 }
 
@@ -40,8 +41,9 @@ class Sampling {
   /** How close either side of the wrap a key may sit. */
   static readonly EPSILON = 1e-4;
   static readonly HEADING_STEP = 1e-3;
-  /** How quickly a bird rolls over as it passes vertical. */
+  /** How quickly a bird dips as it nears vertical, and how thin it gets before flipping. */
   static readonly ROLL_SHARPNESS = 3;
+  static readonly THINNEST = 0.75;
 }
 
 /** A tall figure eight, like the terns' own route over the Atlantic. */
@@ -83,6 +85,22 @@ function heading(path: FlightPath, p: number): number {
   return (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
 }
 
+/** Cuts from one side to the other: easing through zero would show the bird edge on. */
+function flipKeys(at: number[], roll: number[]) {
+  const keys = { rollAt: [at[0]], roll: [roll[0]] };
+  for (let i = 1; i < at.length; i++) {
+    const middle = (at[i - 1] + at[i]) / 2;
+    // Keys either side of the path's own seam are already too close to cut between.
+    if (roll[i] * roll[i - 1] < 0 && at[i] - at[i - 1] > 4 * Sampling.EPSILON) {
+      keys.rollAt.push(middle - Sampling.EPSILON, middle);
+      keys.roll.push(roll[i - 1], roll[i]);
+    }
+    keys.rollAt.push(at[i]);
+    keys.roll.push(roll[i]);
+  }
+  return keys;
+}
+
 /** One lap for a bird that is `start` of the way round when the clock reads 0. */
 export function sampleTrack(
   path: FlightPath,
@@ -106,7 +124,11 @@ export function sampleTrack(
           seam,
         ].sort((a, b) => a - b);
 
-  const track: Track = { at, x: [], y: [], angle: [], roll: [] };
+  const track = { at, x: [], y: [], angle: [] } as Omit<
+    Track,
+    'rollAt' | 'roll'
+  >;
+  const roll: number[] = [];
   at.forEach((u, i) => {
     const p = u < seam ? u + offset : u - seam;
     const { x, y } = path(p);
@@ -121,9 +143,11 @@ export function sampleTrack(
       y + mate.dy + mate.bob * Math.sin(2 * Math.PI * mate.bobs * u + mate.dx),
     );
     track.angle.push(angle);
-    track.roll.push(
-      Math.max(-1, Math.min(1, facing * Sampling.ROLL_SHARPNESS)),
+    const thickness = Math.max(
+      Sampling.THINNEST,
+      Math.min(1, Math.abs(facing) * Sampling.ROLL_SHARPNESS),
     );
+    roll.push(facing < 0 ? -thickness : thickness);
   });
-  return track;
+  return { ...track, ...flipKeys(at, roll) };
 }

@@ -101,8 +101,8 @@ function Flyer({
   bird: Member;
 }) {
   const { colors } = useTheme();
-  const along = (outputRange: number[]) =>
-    clock.interpolate({ inputRange: track.at, outputRange });
+  const along = (outputRange: number[], inputRange = track.at) =>
+    clock.interpolate({ inputRange, outputRange });
   const rotate = clock.interpolate({
     inputRange: track.at,
     outputRange: track.angle.map((a) => `${a}deg`),
@@ -118,7 +118,7 @@ function Flyer({
             { translateX: along(track.x) },
             { translateY: along(track.y) },
             { rotate },
-            { scaleY: along(track.roll) },
+            { scaleY: along(track.roll, track.rollAt) },
           ],
         },
       ]}
