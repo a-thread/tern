@@ -206,7 +206,7 @@ describe('one common food filed two ways', () => {
     const list = [
       common('a', 'Salsa barbecue', 172),
       common('b', 'Salsa', 172, 'barbecue'),
-      { ...common('c', 'Salsa', 172), source: FoodSource.Usda },
+      { ...common('c', 'Salsa', 172), source: FoodSource.Usda as const },
     ];
     expect(dedupeFoods(list).map((r) => r.id)).toEqual(['a']);
   });
