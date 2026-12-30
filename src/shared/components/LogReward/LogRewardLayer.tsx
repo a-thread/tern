@@ -77,6 +77,8 @@ export function LogRewardLayer({
   const layerRef = useRef<HostInstance>(null);
   const targets = useRef<Targets>(new Map()).current;
   const nextId = useRef(0);
+  // A closing sheet's keyboard can still be shrinking the layer when a reward starts.
+  const tallest = useRef(0);
   const [playing, setPlaying] = useState<Playing[]>([]);
 
   const play = useCallback(
@@ -97,7 +99,10 @@ export function LogRewardLayer({
         : layer.height;
       const y = Math.max(
         Origin.HEADROOM,
-        Math.min(wanted, layer.height - Origin.FOOTROOM),
+        Math.min(
+          wanted,
+          Math.max(layer.height, tallest.current) - Origin.FOOTROOM,
+        ),
       );
       const id = ++nextId.current;
       setPlaying((prev) => [...prev, { id, kind, x, y }]);
@@ -108,7 +113,17 @@ export function LogRewardLayer({
 
   return (
     <TargetsContext.Provider value={targets}>
-      <View ref={layerRef} collapsable={false} style={style}>
+      <View
+        ref={layerRef}
+        collapsable={false}
+        style={style}
+        onLayout={({ nativeEvent }) => {
+          tallest.current = Math.max(
+            tallest.current,
+            nativeEvent.layout.height,
+          );
+        }}
+      >
         {children}
         <View style={StyleSheet.absoluteFill} pointerEvents='none'>
           {playing.map((p) => (
