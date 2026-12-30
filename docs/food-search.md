@@ -60,6 +60,9 @@ https://search.openfoodfacts.org/search?q=...&langs=en&fields=...   (search)
 https://world.openfoodfacts.org/api/v2/product/{barcode}.json        (barcode)
 ```
 
+Search takes 25 products a page. Later pages (`page`, counting from 1, up to the reply's
+`page_count`) are fetched only when someone taps "Show more", never ahead of time.
+
 Search asks for products in the app's language (`lang:en`, `lang:es`, `lang:pt`), putting back
 accents left out of Spanish and Portuguese words first. It retries in every language only when
 nothing came back and the phone had nothing either, since that second request is slow. A
@@ -69,7 +72,7 @@ The data is ODbL, so **credit Open Food Facts in-app**. The credit is in the foo
 food screen and in the store listing. The project runs on donations and asks that you don't
 hammer the live API.
 
-Tern caches search results in memory for the session
+Tern caches first pages of search results in memory for the session
 ([`useFoodSearch.ts`](../src/food/log-food/search/hooks/useFoodSearch.ts), the last 60 queries per source).
 
 ## USDA FoodData Central (live)
@@ -101,6 +104,10 @@ One list: [`rankFoods`](../src/domain/food/models/foodRanking.ts) scores every r
 - Shorter, more common names and your own foods rank higher.
 - Packaged rows sink when their macros are missing, and rise when the query names their brand.
 - Repeats are removed.
+
+The list starts at 30 rows. "Show more" adds 30 below, leaving the rows on screen where they
+are: first everything already found (all matching common foods, not just the first 25), then
+one more Open Food Facts page per tap. It waits until the first answers are in.
 
 Each row is tagged with its source ("Your food", "Common", "Packaged", "USDA"). It shows the
 calories for its first portion ("1 large egg · 72 cal") when it has one.

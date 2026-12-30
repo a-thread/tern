@@ -32,6 +32,7 @@ export class FoodRanking {
   /** Rows near the top don't move for a late result unless it beats them by this much. */
   static readonly PIN_MARGIN = 300;
   static readonly PINNED_ROWS = 5;
+  /** Rows shown at first, and added by each "Show more". */
   static readonly LIMIT = 30;
 }
 
@@ -81,9 +82,7 @@ export function scoreResult(
   const q = keyWords(query);
   if (!q.length) return 0;
   const lang = Language.current;
-  const typed = wordsOf(
-    query.replace(/&/g, ` ${SearchLanguage.AND[lang]} `),
-  );
+  const typed = wordsOf(query.replace(/&/g, ` ${SearchLanguage.AND[lang]} `));
   const nameWords = wordsOf(r.name);
   const detailWords = wordsOf(r.detail ?? '');
   const brandWords = wordsOf(r.brand ?? '');
@@ -195,7 +194,20 @@ export function rankFoods(
     })),
   );
   all.sort((a, b) => b.score - a.score);
-  return dedupeFoods(all).slice(0, FoodRanking.LIMIT);
+  return dedupeFoods(all);
+}
+
+/** For "Show more": rows on screen stay exactly where they are, and the rest go below. */
+export function appendFoods(
+  shown: RankedFood[],
+  ranked: RankedFood[],
+  limit: number,
+): RankedFood[] {
+  const ids = new Set(shown.map((r) => r.id));
+  return dedupeFoods([...shown, ...ranked.filter((r) => !ids.has(r.id))]).slice(
+    0,
+    limit,
+  );
 }
 
 /** Shown rows keep their order; a new row passes a top row only by `PIN_MARGIN`. */

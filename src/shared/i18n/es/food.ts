@@ -326,6 +326,7 @@ export const food: Messages<typeof en> = {
       'Busca alimentos arriba o escanea un código de barras. Los alimentos que registres aparecerán aquí para la próxima vez.',
     foods: 'Alimentos',
     noMatches: 'No hay resultados para “{{trimmed}}”.',
+    showMore: 'Ver más',
   },
   logFoodMealsTab: {
     newMeal: 'Nueva comida',

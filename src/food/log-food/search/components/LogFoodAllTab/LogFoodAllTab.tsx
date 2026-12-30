@@ -10,6 +10,7 @@ import { ListNote } from '@/food/log-food/components/ListNote/ListNote';
 import { MealGroup } from '../MealGroup/MealGroup';
 import { RecentMealRow } from '../RecentMealRow/RecentMealRow';
 import { SavedMealRow } from '../SavedMealRow/SavedMealRow';
+import { ShowMore } from './components/ShowMore/ShowMore';
 import { SearchStatus } from './components/SearchStatus/SearchStatus';
 import { t } from '@shared/i18n/i18n';
 
@@ -87,6 +88,9 @@ export function LogFoodAllTab({
           foods={l.foods}
           onPick={onPickFood}
         />
+      ) : null}
+      {l.canShowMore ? (
+        <ShowMore busy={l.loadingMore} onPress={l.showMore} />
       ) : null}
       <SearchStatus
         failedLabels={l.failedLabels}
