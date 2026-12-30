@@ -36,6 +36,15 @@ describe('UnwellDaysProvider', () => {
     expect(result.current.todayIsUnwell).toBe(false);
   });
 
+  it('reads back past 6 months, to the days behind the oldest energy estimate', async () => {
+    // 24 weeks, then the estimate's 22 days, then an unwell day's 2 days after.
+    const oldest = addDays(today, -(24 * 7 + 22 + 2));
+    const repo = createMemoryUnwellDaysRepository();
+    await repo.add(oldest);
+    const { result } = await setup(repo);
+    expect(result.current.days.has(oldest)).toBe(true);
+  });
+
   it('marks today and yesterday unwell, and saves them', async () => {
     const { result, repo } = await setup();
     await act(async () => {

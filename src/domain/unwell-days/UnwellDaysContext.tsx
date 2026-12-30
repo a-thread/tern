@@ -9,8 +9,8 @@ import type { UnwellDaysRepository } from './unwellDays.repository';
 import { canEditUnwellDay, UnwellDayWindow } from './models/unwellDayWindow';
 
 class UnwellHistory {
-  /** How much history is read: enough for the 6-month views. */
-  static readonly HISTORY_DAYS = 180;
+  /** The 6-month views, and the weeks the oldest energy estimate on Trends looks back over. */
+  static readonly HISTORY_DAYS = 210;
   static readonly UNWELL_FAILURE = {
     log: 'Could not save a day',
     toast: t('domain.unwellDaysContext.couldntSaveThatDay'),

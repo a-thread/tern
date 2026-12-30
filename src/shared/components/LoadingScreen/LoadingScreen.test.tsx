@@ -2,7 +2,7 @@ import React from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { act, render } from '@testing-library/react-native';
 
-import LoadingBird from '../LoadingBird/LoadingBird';
+import BirdArt from '../BirdArt/BirdArt';
 import LoadingScreen from './LoadingScreen';
 
 afterEach(() => jest.restoreAllMocks());
@@ -16,7 +16,7 @@ describe('LoadingScreen', () => {
     await act(async () => {});
     // Only the main bird is announced; the rest are scenery.
     expect(getAllByRole('progressbar')).toHaveLength(1);
-    expect(UNSAFE_getAllByType(LoadingBird).length).toBeGreaterThan(1);
+    expect(UNSAFE_getAllByType(BirdArt).length).toBeGreaterThan(1);
   });
 
   it('is the one bird, still, when reduce motion is on', async () => {
@@ -25,6 +25,6 @@ describe('LoadingScreen', () => {
       .mockResolvedValue(true);
     const { UNSAFE_getAllByType } = render(<LoadingScreen />);
     await act(async () => {});
-    expect(UNSAFE_getAllByType(LoadingBird)).toHaveLength(1);
+    expect(UNSAFE_getAllByType(BirdArt)).toHaveLength(1);
   });
 });
