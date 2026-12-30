@@ -1,5 +1,5 @@
 import type { SearchResult } from '../sources/searchResult';
-import { keyWords, normalizeText } from './foodQuery';
+import { keyWords, normalizeText, wordsOf } from './foodQuery';
 import { FoodSource } from './foodSource';
 
 export class SameProduct {
@@ -115,6 +115,14 @@ function prepare<T extends SearchResult>(list: T[]) {
   return { listings, brandNamed };
 }
 
+/** Common foods whose words match however they're split: "Salsa barbecue" and "Salsa" · "barbecue". */
+const isRefiled = (a: SearchResult, b: SearchResult) =>
+  a.source === FoodSource.Common &&
+  b.source === FoodSource.Common &&
+  wordsOf(`${a.name} ${a.detail ?? ''}`).join(' ') ===
+    wordsOf(`${b.name} ${b.detail ?? ''}`).join(' ') &&
+  sameEnergy(a.calories, b.calories);
+
 /** Listings of one food, in the order each was first seen. */
 export function productsIn<T extends SearchResult>(list: T[]): T[][] {
   const { listings, brandNamed } = prepare(list);
@@ -123,11 +131,15 @@ export function productsIn<T extends SearchResult>(list: T[]): T[][] {
   for (const l of listings) {
     const named = byName.get(l.name) ?? [];
     // Compared with the first only, so figures can't drift; an exact twin of any joins.
-    const found = named.find(
-      (p) =>
-        isSameProduct(p[0], l, brandNamed.has(l.name)) ||
-        p.some((m) => m.exact === l.exact),
-    );
+    const found =
+      named.find(
+        (p) =>
+          isSameProduct(p[0], l, brandNamed.has(l.name)) ||
+          p.some((m) => m.exact === l.exact),
+      ) ??
+      (l.food.source === FoodSource.Common
+        ? out.find((p) => isRefiled(p[0].food, l.food))
+        : undefined);
     if (found) {
       found.push(l);
       continue;
