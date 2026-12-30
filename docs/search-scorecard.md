@@ -1,6 +1,6 @@
 # Search scorecard
 
-176 queries in English, Spanish and Portuguese, run through the real ranking code, to judge
+218 queries in English, Spanish and Portuguese, run through the real ranking code, to judge
 ranking and typo-tolerance changes by. No network: database answers are recorded.
 
 ```
@@ -22,7 +22,7 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 
 ## What it judges
 
-- The first screen of rows: the phone's, then USDA and Open Food Facts folded in with `stableMerge`.
+- The first screen of rows: the phone's, then USDA and Open Food Facts added below with `stableMerge`.
 - Only searches with a recorded answer (`off`, `usda`) have database rows. The rest judge the
   phone's list alone, and a Tern Plus user may see packaged rows above it. Record an answer where
   that matters.
@@ -34,18 +34,18 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 
 ## Baseline (December 2026)
 
-| Category   | en    | es    | pt    | all     |
-| ---------- | ----- | ----- | ----- | ------- |
-| everyday   | 18/26 | 8/10  | 7/9   | 33/45   |
-| multi-word | 12/16 | 6/8   | 7/9   | 25/33   |
-| plurals    | 7/8   | 4/4   | 4/4   | 15/16   |
-| accents    | -     | 6/6   | 6/6   | 12/12   |
-| brand      | 7/7   | 3/3   | 3/3   | 13/13   |
-| repeats    | 0/5   | -     | -     | 0/5     |
-| half-typed | 10/11 | 4/4   | 4/4   | 18/19   |
-| typos      | 0/16  | 0/7   | 1/6   | 1/29    |
-| history    | 3/4   | -     | -     | 3/4     |
-| total      | 57/93 | 31/42 | 32/41 | 120/176 |
+| Category   | en      | es    | pt    | all     |
+| ---------- | ------- | ----- | ----- | ------- |
+| everyday   | 29/29   | 12/12 | 11/11 | 52/52   |
+| multi-word | 36/36   | 16/16 | 16/16 | 68/68   |
+| plurals    | 8/8     | 4/4   | 4/4   | 16/16   |
+| accents    | -       | 6/6   | 6/6   | 12/12   |
+| brand      | 7/7     | 3/3   | 3/3   | 13/13   |
+| repeats    | 0/5     | -     | -     | 5/5     |
+| half-typed | 11/11   | 4/4   | 4/4   | 19/19   |
+| typos      | 0/16    | 0/7   | 1/6   | 28/29   |
+| history    | 3/4     | -     | -     | 3/4     |
+| total      | 114/116 | 52/52 | 50/50 | 216/218 |
 
 Late database rows changed the top five in 4 of 26 searches.
 

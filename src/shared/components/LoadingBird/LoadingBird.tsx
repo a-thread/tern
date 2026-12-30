@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
-  Image,
+  Animated,
+  Easing,
   StyleSheet,
   View,
   type StyleProp,
@@ -9,103 +10,74 @@ import {
 
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { t } from '../../i18n/i18n';
+import BirdArt from '../BirdArt/BirdArt';
+import { Wingbeat } from '../../models/wingbeat';
 
-class BirdSprite {
-  // bird-sprite.png: 16 frames, each 260 x 560 px, laid out horizontally (4160 x 560).
-  // The beak is anchored at the same pixel in every cell, so the bird stays put.
-  static readonly SPRITE = require('../../../../assets/bird-sprite.png');
-  static readonly FRAME_COUNT = 16;
-  static readonly FRAME_ASPECT = 560 / 260;
-  static readonly FRAME_MS = 55;
-  // Ping-pong order: 0..15..1, so the last frame never jumps back to the first.
-  static readonly SEQUENCE: number[] = [
-    ...Array.from({ length: BirdSprite.FRAME_COUNT }, (_, i) => i),
-    ...Array.from(
-      { length: BirdSprite.FRAME_COUNT - 2 },
-      (_, i) => BirdSprite.FRAME_COUNT - 2 - i,
-    ),
-  ];
-}
+// One rise and fall per beat: low with the wings up, high once the downstroke has lifted it.
+const BOB_KEYS = { at: [0, 0.25, 0.5, 0.75, 1], lift: [1, 0, -1, 0, 1] };
 
 interface LoadingBirdProps {
   /** Width of the bird in points. The footprint is a square this size; the wings sweep past it vertically. */
   size?: number;
   /** Flat colour for the silhouette. Leave out to keep the sprite's own orange. */
   color?: string;
+  /** The colour behind the bird, when things fly past it. */
+  backing?: string;
   label?: string;
+  /** How long one wingbeat takes. */
+  beatMs?: number;
+  /** How far the body rises and falls each side of centre, in points. */
+  bob?: number;
   style?: StyleProp<ViewStyle>;
-  /** Wingbeat speed: 1 is normal, 1.2 a fifth faster. Birds on one screen shouldn't flap in step. */
-  speed?: number;
-  /** Wait this long (ms) before the first beat. */
-  delay?: number;
-  /** Scenery rather than a loading signal: left out for screen readers. */
-  decorative?: boolean;
 }
 
 export default function LoadingBird({
   size = 56,
   color,
+  backing,
   label = t('shared.loadingBird.loading'),
+  beatMs = Wingbeat.BEAT_MS,
+  bob = 0,
   style,
-  speed = 1,
-  delay = 0,
-  decorative = false,
 }: LoadingBirdProps) {
   const still = useReduceMotion();
-  const [step, setStep] = useState(0);
+  const beat = useRef(new Animated.Value(0)).current;
 
+  // The wingbeat runs on the native thread: no re-render per frame.
   useEffect(() => {
-    if (still) {
-      setStep(0);
-      return;
-    }
-    let interval: ReturnType<typeof setInterval> | undefined;
-    const start = setTimeout(() => {
-      interval = setInterval(
-        () => setStep((s) => (s + 1) % BirdSprite.SEQUENCE.length),
-        BirdSprite.FRAME_MS / speed,
-      );
-    }, delay);
-    return () => {
-      clearTimeout(start);
-      if (interval) clearInterval(interval);
-    };
-  }, [still, speed, delay]);
+    beat.setValue(0);
+    if (still) return;
+    const run = Animated.loop(
+      Animated.timing(beat, {
+        toValue: 1,
+        duration: beatMs,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }),
+    );
+    run.start();
+    return () => run.stop();
+  }, [beat, still, beatMs]);
 
-  // One uniform scale on both axes, so the bird is never squished.
-  const frameW = size;
-  const frameH = size * BirdSprite.FRAME_ASPECT;
-  const frame = BirdSprite.SEQUENCE[step];
+  const frame = beat.interpolate({
+    inputRange: Wingbeat.KEYS.at,
+    outputRange: Wingbeat.KEYS.values,
+  });
+  const translateY = beat.interpolate({
+    inputRange: BOB_KEYS.at,
+    outputRange: BOB_KEYS.lift.map((lift) => (still ? 0 : lift * bob)),
+  });
 
   return (
     <View
-      accessible={!decorative}
-      accessibilityRole={decorative ? undefined : 'progressbar'}
-      accessibilityLabel={decorative ? undefined : label}
-      importantForAccessibility={decorative ? 'no-hide-descendants' : 'auto'}
+      accessible
+      accessibilityRole='progressbar'
+      accessibilityLabel={label}
       style={[styles.container, { width: size, height: size }, style]}
     >
-      {/* Fixed clipping window onto the sheet: never moves, never scales. */}
-      <View
-        pointerEvents='none'
-        style={[
-          styles.viewport,
-          { width: frameW, height: frameH, top: (size - frameH) / 2 },
-        ]}
-      >
-        <Image
-          source={BirdSprite.SPRITE}
-          resizeMode='stretch'
-          tintColor={color}
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: -frame * frameW,
-            width: frameW * BirdSprite.FRAME_COUNT,
-            height: frameH,
-          }}
-        />
-      </View>
+      <Animated.View style={{ transform: [{ translateY }] }}>
+        <BirdArt size={size} color={color} backing={backing} frame={frame} />
+      </Animated.View>
     </View>
   );
 }
@@ -114,10 +86,5 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  viewport: {
-    position: 'absolute',
-    left: 0,
-    overflow: 'hidden',
   },
 });
