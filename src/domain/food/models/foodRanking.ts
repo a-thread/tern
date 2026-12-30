@@ -8,6 +8,12 @@ import {
 } from './foodQuery';
 import { FoodSource } from './foodSource';
 import { isTypedUnit } from './measure';
+import {
+  labelsOf,
+  productsIn,
+  SameProduct,
+  typicalListing,
+} from './sameProduct';
 import { SearchLanguage } from './searchLanguage';
 import { Language, type Lang } from '@shared/i18n/i18n';
 
@@ -146,29 +152,68 @@ export function scoreResult(
 const isDatabase = (f: SearchResult) =>
   f.source === FoodSource.Usda || f.source === FoodSource.Off;
 
+/** Your own copy wins, but borrows the database copy's id to fetch sizes it lacks. */
+function withSizes<T extends SearchResult>(winner: T, copies: T[]): T {
+  if (isDatabase(winner) || hasSizes(winner) || winner.sizesFrom) return winner;
+  const from = copies.find(isDatabase);
+  return from
+    ? { ...winner, sizesFrom: { id: from.id, source: from.source } }
+    : winner;
+}
+
 /** The same food from several places (or listed twice) shows once; the first, best-scored copy wins. */
 export function dedupeFoods<T extends SearchResult>(list: T[]): T[] {
-  const kept = new Map<string, number>();
-  const out: T[] = [];
-  for (const r of list) {
-    const key = `${normalizeText(r.name)}|${normalizeText(r.brand ?? '')}|${Math.round(r.calories / 10)}`;
-    const at = kept.get(key);
-    if (at === undefined) {
-      kept.set(key, out.length);
-      out.push(r);
-      continue;
+  return productsIn(list).map(([first, ...copies]) => withSizes(first, copies));
+}
+
+/** As `dedupeFoods`, but a packaged product shows its usual figures. */
+function rankedProducts(list: RankedFood[]): RankedFood[] {
+  const products = productsIn(list).map(([first, ...copies]) => {
+    const listings = copies.length + 1;
+    const mine = [first, ...copies].find((r) => r.from === FoodSource.Mine);
+    if (mine || first.from !== FoodSource.Off) {
+      const row = withSizes(mine ?? first, [first, ...copies]);
+      return { row: { ...row, score: first.score }, listings };
     }
-    // Your own copy wins, but borrows the database copy's id to fetch sizes it lacks.
-    const winner = out[at];
-    if (
-      !isDatabase(winner) &&
-      !hasSizes(winner) &&
-      !winner.sizesFrom &&
-      isDatabase(r)
+    const typical = typicalListing([first, ...copies]);
+    return { row: { ...typical, score: first.score }, listings };
+  });
+  return repeatsLower(products);
+}
+
+/**
+ * A name and maker listed again with other figures may be another product, so it stays, below
+ * the first few other names. The figures most listings agree on lead.
+ */
+function repeatsLower(
+  products: { row: RankedFood; listings: number }[],
+): RankedFood[] {
+  const labels = labelsOf(products.map((p) => p.row));
+  const leaders = new Map<number, number>();
+  products.forEach((p, i) => {
+    const at = leaders.get(labels[i]);
+    if (at === undefined || p.listings > products[at].listings)
+      leaders.set(labels[i], i);
+  });
+  const rows = products.map((p, i) =>
+    leaders.get(labels[i]) === i
+      ? { ...p.row, score: products[labels[i]].row.score }
+      : p.row,
+  );
+  const leading = new Set(leaders.values());
+  const others = rows
+    .filter((_, i) => leading.has(i))
+    .map((r) => r.score)
+    .sort((a, b) => b - a);
+  const below = (others[SameProduct.NAMES_FIRST - 1] ?? others.at(-1) ?? 0) - 1;
+  // Only packaged rows move down: your own foods and the common ones are never repeats.
+  return rows
+    .map((r, i) =>
+      leading.has(i) || r.from !== FoodSource.Off
+        ? r
+        : { ...r, score: Math.min(r.score, below) },
     )
-      out[at] = { ...winner, sizesFrom: { id: r.id, source: r.source } };
-  }
-  return out;
+    .sort((a, b) => b.score - a.score);
 }
 
 /** Whether a food has a size of its own (a packet, a cup), not just weights and volumes. */
@@ -191,7 +236,7 @@ export function rankFoods(
     })),
   );
   all.sort((a, b) => b.score - a.score);
-  return dedupeFoods(all);
+  return rankedProducts(all);
 }
 
 /** Rows on screen stay where they are, even ones the latest answer left out; new rows go below. */

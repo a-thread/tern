@@ -173,6 +173,7 @@ export const englishCases: SearchCase[] = [
     category: Brand,
     expect: ['@cheerios'],
     every: 3,
+    orFewer: true,
     off: 'en:cheerios',
   },
   {
@@ -218,8 +219,6 @@ export const englishCases: SearchCase[] = [
     expect: ['@nutella'],
     distinct: 3,
     off: 'en:nutella',
-    miss: 'one product repeats under other brand spellings',
-    at: 1,
   },
   {
     q: 'cheerios',
@@ -227,8 +226,6 @@ export const englishCases: SearchCase[] = [
     expect: ['@cheerios'],
     distinct: 3,
     off: 'en:cheerios',
-    miss: 'one product repeats under other brand spellings',
-    at: 1,
   },
   {
     q: 'oreo',
@@ -236,8 +233,6 @@ export const englishCases: SearchCase[] = [
     expect: ['@oreo', '@oreos'],
     distinct: 3,
     off: 'en:oreo',
-    miss: 'one product repeats under other brand spellings',
-    at: 1,
   },
   {
     q: 'coke zero',
@@ -245,8 +240,6 @@ export const englishCases: SearchCase[] = [
     expect: ['@zero'],
     distinct: 3,
     off: 'en:coke zero',
-    miss: 'one product repeats under other brand spellings',
-    at: 1,
   },
   {
     q: 'quaker oats',
@@ -254,8 +247,6 @@ export const englishCases: SearchCase[] = [
     expect: ['@quaker'],
     distinct: 3,
     off: 'en:quaker oats',
-    miss: 'one product repeats under other brand spellings',
-    at: 1,
   },
 
   {
