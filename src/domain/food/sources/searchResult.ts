@@ -33,3 +33,9 @@ export type SearchResult = {
   /** 1 is the most common. */
   rank?: number;
 };
+
+/** One page of a source's matches; `more` fetches the next, and is null after the last. */
+export type SearchPage = {
+  results: SearchResult[];
+  more: ((signal?: AbortSignal) => Promise<SearchPage>) | null;
+};

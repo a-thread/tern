@@ -3,7 +3,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
 import { searchProducts } from '@/domain/food/sources/openFoodFacts';
 import { searchUsda } from '@/domain/food/sources/usda';
-import type { SearchResult } from '@/domain/food/sources/searchResult';
+import type {
+  SearchPage,
+  SearchResult,
+} from '@/domain/food/sources/searchResult';
 
 export class FoodSearch {
   static readonly DEBOUNCE_MS = 400;
@@ -27,7 +30,12 @@ export type SearchState =
       results: SearchResult[];
       query: string | null;
     }
-  | { status: SearchPhase.Done; results: SearchResult[]; query: string }
+  | {
+      status: SearchPhase.Done;
+      results: SearchResult[];
+      query: string;
+      more: SearchPage['more'];
+    }
   | {
       status: SearchPhase.Error;
       kind: FoodApiErrorKind;
@@ -38,7 +46,7 @@ export type SearchState =
 /** A food database to search: `key` keeps each source's cached queries apart. */
 export type SearchSource = {
   key: string;
-  search: (query: string, signal?: AbortSignal) => Promise<SearchResult[]>;
+  search: (query: string, signal?: AbortSignal) => Promise<SearchPage>;
 };
 
 export const offSource: SearchSource = {
@@ -52,12 +60,15 @@ export const offOwnLanguageSource: SearchSource = {
 };
 export const usdaSource: SearchSource = {
   key: 'usda',
-  search: (q, signal) => searchUsda(q, signal),
+  search: async (q, signal) => ({
+    results: await searchUsda(q, signal),
+    more: null,
+  }),
 };
 
 // Recent queries, so going back and forth doesn't re-hit the network.
-const cache = new Map<string, SearchResult[]>();
-const remember = (k: string, v: SearchResult[]) => {
+const cache = new Map<string, SearchPage>();
+const remember = (k: string, v: SearchPage) => {
   cache.delete(k);
   cache.set(k, v);
   if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value as string);
@@ -91,7 +102,7 @@ export function useFoodSearch(
     }
     const cached = cache.get(cacheKey);
     if (cached) {
-      setState({ status: SearchPhase.Done, results: cached, query: q });
+      setState({ status: SearchPhase.Done, ...cached, query: q });
       return;
     }
 
@@ -99,10 +110,10 @@ export function useFoodSearch(
     const timer = setTimeout(async () => {
       setState((s) => ({ status: SearchPhase.Loading, ...lastResults(s) }));
       try {
-        const results = await source.search(q, ctrl.signal);
+        const page = await source.search(q, ctrl.signal);
         if (ctrl.signal.aborted) return;
-        remember(cacheKey, results);
-        setState({ status: SearchPhase.Done, results, query: q });
+        remember(cacheKey, page);
+        setState({ status: SearchPhase.Done, ...page, query: q });
       } catch (e) {
         if (ctrl.signal.aborted) return;
         setState((s) => ({

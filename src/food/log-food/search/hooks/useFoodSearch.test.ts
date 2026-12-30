@@ -14,6 +14,7 @@ jest.mock('@/domain/food/sources/openFoodFacts', () => {
   const actual = jest.requireActual('@/domain/food/sources/openFoodFacts');
   return { ...actual, searchProducts: jest.fn() };
 });
+const page = (results: SearchResult[]) => ({ results, more: null });
 const search = searchProducts as jest.MockedFunction<typeof searchProducts>;
 
 const food = (name: string): SearchResult => ({
@@ -53,7 +54,7 @@ describe('useFoodSearch', () => {
   });
 
   it('waits for a pause in typing, then searches once', async () => {
-    search.mockResolvedValue([food('Rolled oats')]);
+    search.mockResolvedValue(page([food('Rolled oats')]));
     const { result, rerender } = renderHook(
       ({ q }: { q: string }) => useFoodSearch(q),
       { initialProps: { q: 'ro' } },
@@ -96,7 +97,7 @@ describe('useFoodSearch', () => {
       }),
     );
 
-    search.mockResolvedValueOnce([food('Oats')]);
+    search.mockResolvedValueOnce(page([food('Oats')]));
     act(() => result.current.retry());
     await type();
     await waitFor(() =>
@@ -105,8 +106,8 @@ describe('useFoodSearch', () => {
   });
 
   it('keeps the last results on screen while the next search runs', async () => {
-    let resolve: (r: SearchResult[]) => void = () => {};
-    search.mockResolvedValueOnce([food('Oats')]);
+    let resolve: (r: ReturnType<typeof page>) => void = () => {};
+    search.mockResolvedValueOnce(page([food('Oats')]));
     const { result, rerender } = renderHook(
       ({ q }: { q: string }) => useFoodSearch(q),
       { initialProps: { q: 'oats' } },
@@ -130,7 +131,7 @@ describe('useFoodSearch', () => {
       results: [food('Oats')],
     });
 
-    await act(async () => resolve([food('Oat milk')]));
+    await act(async () => resolve(page([food('Oat milk')])));
     expect(result.current.state).toMatchObject({
       status: SearchPhase.Done,
       query: 'oat milk',
@@ -139,7 +140,7 @@ describe('useFoodSearch', () => {
   });
 
   it('reuses a remembered search instead of asking again', async () => {
-    search.mockResolvedValue([food('Oats')]);
+    search.mockResolvedValue(page([food('Oats')]));
     const first = renderHook(() => useFoodSearch('oats'));
     await type();
     await waitFor(() =>

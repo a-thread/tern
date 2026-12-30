@@ -3,7 +3,10 @@ import { act, renderHook } from '@testing-library/react-native';
 import { searchProducts } from '@/domain/food/sources/openFoodFacts';
 import { isUsdaEnabled, searchUsda } from '@/domain/food/sources/usda';
 import { FoodApiErrorKind, FoodApiError } from '@/domain/food/sources/http';
-import type { SearchResult } from '@/domain/food/sources/searchResult';
+import type {
+  SearchPage,
+  SearchResult,
+} from '@/domain/food/sources/searchResult';
 import { mockPlus } from '@/domain/subscription/subscription.mock';
 import { commonFoodsSeed } from '@/domain/common-foods/commonFoods.seed';
 import { buildCommonIndex } from '@/domain/common-foods/models/commonFoods';
@@ -68,10 +71,15 @@ let mockLogged: { mine: SearchResult[]; recent: SearchResult[]; meals: [] } = {
   meals: [],
 };
 
+const page = (
+  results: SearchResult[],
+  more: SearchPage['more'] = null,
+): SearchPage => ({ results, more });
+
 const deferred = () => {
-  let resolve: (r: SearchResult[]) => void = () => {};
+  let resolve: (r: SearchPage) => void = () => {};
   let reject: (e: unknown) => void = () => {};
-  const promise = new Promise<SearchResult[]>((res, rej) => {
+  const promise = new Promise<SearchPage>((res, rej) => {
     resolve = res;
     reject = rej;
   });
@@ -132,7 +140,9 @@ describe('useFoodLookup', () => {
     await pause();
     expect(result.current.pending).toBe(true);
     await act(async () =>
-      pending.resolve([food('Egg bites', { id: 'off-1', brand: 'Starbucks' })]),
+      pending.resolve(
+        page([food('Egg bites', { id: 'off-1', brand: 'Starbucks' })]),
+      ),
     );
 
     const after = result.current.foods.map((f) => f.id);
@@ -145,7 +155,7 @@ describe('useFoodLookup', () => {
   });
 
   it('only asks USDA when the phone has fewer than three matches', async () => {
-    off.mockResolvedValue([]);
+    off.mockResolvedValue(page([]));
     usda.mockResolvedValue([
       food('Quinoa, cooked', { id: 'usda-1', source: FoodSource.Usda }),
     ]);
@@ -161,10 +171,12 @@ describe('useFoodLookup', () => {
   });
 
   it('keeps the last packaged results, narrowed, while the next search runs', async () => {
-    off.mockResolvedValueOnce([
-      food('Oat milk', { id: 'off-oat-milk', brand: 'Oatly' }),
-      food('Oat bar', { id: 'off-oat-bar', brand: 'X' }),
-    ]);
+    off.mockResolvedValueOnce(
+      page([
+        food('Oat milk', { id: 'off-oat-milk', brand: 'Oatly' }),
+        food('Oat bar', { id: 'off-oat-bar', brand: 'X' }),
+      ]),
+    );
     const { result, rerender } = lookup('oat');
     await pause();
     expect(result.current.foods.map((f) => f.id)).toContain('off-oat-milk');
@@ -178,7 +190,7 @@ describe('useFoodLookup', () => {
 
   it('says nothing matched only once every source has answered', async () => {
     usdaOn.mockReturnValue(false);
-    off.mockResolvedValue([]);
+    off.mockResolvedValue(page([]));
     const { result } = lookup('zzzz');
     expect(result.current.nothingFound).toBe(false); // still waiting to ask
     await pause();
@@ -198,6 +210,95 @@ describe('useFoodLookup', () => {
   });
 });
 
+describe('useFoodLookup with more matches than one screen', () => {
+  const many = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) =>
+      food(`Zzzz ${prefix} ${i}`, { id: `${prefix}-${i}` }),
+    );
+  const ids = (r: { current: ReturnType<typeof useFoodLookup> }) =>
+    r.current.foods.map((f) => f.id);
+  const showMore = () => act(async () => result.current.showMore());
+  let result: { current: ReturnType<typeof useFoodLookup> };
+
+  it('reveals the rest below the rows on screen, without asking again', async () => {
+    mockLogged.mine = many('mine', 70);
+    off.mockResolvedValue(page([]));
+    ({ result } = lookup('zzzz'));
+    await pause();
+    const first = ids(result);
+    expect(first).toHaveLength(30);
+
+    await showMore();
+    expect(ids(result).slice(0, 30)).toEqual(first);
+    expect(ids(result)).toHaveLength(60);
+
+    await showMore();
+    expect(new Set(ids(result)).size).toBe(70);
+    expect(result.current.canShowMore).toBe(false);
+    expect(off).toHaveBeenCalledTimes(1);
+  });
+
+  it('fetches another packaged page only on a tap, once the phone has no more', async () => {
+    // Would outrank everything on screen if it were folded in.
+    const next = jest
+      .fn()
+      .mockResolvedValue(page([food('Zzzz', { id: 'exact' })]));
+    off.mockResolvedValue(page(many('off', 25), next));
+    ({ result } = lookup('zzzz'));
+    expect(result.current.canShowMore).toBe(false);
+    await pause();
+    const first = ids(result);
+    expect(next).not.toHaveBeenCalled();
+    expect(result.current.canShowMore).toBe(true);
+
+    await showMore();
+    expect(next).toHaveBeenCalledTimes(1);
+    expect(ids(result)).toEqual([...first, 'exact']);
+    expect(result.current.canShowMore).toBe(false);
+  });
+
+  it('keeps the rows and offers a retry when the next page fails', async () => {
+    const next = jest
+      .fn()
+      .mockRejectedValueOnce(new FoodApiError(FoodApiErrorKind.Network, 'down'))
+      .mockResolvedValue(page(many('later', 2)));
+    off.mockResolvedValue(page(many('off', 3), next));
+    ({ result } = lookup('zzzz'));
+    await pause();
+
+    await showMore();
+    expect(ids(result)).toHaveLength(3);
+    expect(result.current.failedLabels).toEqual(['packaged foods']);
+    expect(result.current.failedAll).toBe(false);
+
+    await act(async () => result.current.retryFailed());
+    expect(ids(result)).toHaveLength(5);
+    expect(result.current.failedLabels).toEqual([]);
+  });
+
+  it('goes back to one screen for a new query', async () => {
+    mockLogged.mine = many('mine', 40);
+    off.mockResolvedValue(page([]));
+    const hook = lookup('zzzz');
+    result = hook.result;
+    await showMore();
+    expect(ids(result)).toHaveLength(40);
+    hook.rerender({ q: 'zzz' });
+    expect(ids(result)).toHaveLength(30);
+  });
+
+  it('goes back to one screen for a query seen before', async () => {
+    mockLogged.mine = many('mine', 40);
+    off.mockResolvedValue(page([]));
+    const hook = lookup('zzzz');
+    result = hook.result;
+    await showMore();
+    hook.rerender({ q: 'zzz' });
+    hook.rerender({ q: 'zzzz' });
+    expect(ids(result)).toHaveLength(30);
+  });
+});
+
 describe('useFoodLookup without Tern Plus', () => {
   beforeEach(() => {
     mockPlus.active = false;
@@ -213,7 +314,9 @@ describe('useFoodLookup without Tern Plus', () => {
   });
 
   it('offers Plus for a miss that packaged foods could answer', async () => {
-    off.mockResolvedValue([food('Zzzz bar', { id: 'off-1', brand: 'X' })]);
+    off.mockResolvedValue(
+      page([food('Zzzz bar', { id: 'off-1', brand: 'X' })]),
+    );
     const { result } = lookup('zzzz');
     expect(result.current.lockedMatches).toEqual([]); // not known yet
     await pause();
@@ -225,7 +328,7 @@ describe('useFoodLookup without Tern Plus', () => {
   });
 
   it('checks all languages, as Plus would', async () => {
-    off.mockResolvedValue([]);
+    off.mockResolvedValue(page([]));
     lookup('zzzz');
     await pause();
     expect(off).toHaveBeenCalledTimes(1);
@@ -233,10 +336,12 @@ describe('useFoodLookup without Tern Plus', () => {
   });
 
   it('does not lead with a product named only for what was typed', async () => {
-    off.mockResolvedValue([
-      food('Zzzz', { id: 'vague' }),
-      food('Zzzz eggs', { id: 'eggs', brand: 'X' }),
-    ]);
+    off.mockResolvedValue(
+      page([
+        food('Zzzz', { id: 'vague' }),
+        food('Zzzz eggs', { id: 'eggs', brand: 'X' }),
+      ]),
+    );
     const { result } = lookup('zzzz');
     await pause();
     expect(result.current.lockedMatches.map((f) => f.id)).toEqual([
@@ -246,7 +351,7 @@ describe('useFoodLookup without Tern Plus', () => {
   });
 
   it('keeps quiet when there is nothing to find', async () => {
-    off.mockResolvedValue([]);
+    off.mockResolvedValue(page([]));
     const { result } = lookup('zzzz');
     await pause();
     expect(result.current.lockedMatches).toEqual([]);
