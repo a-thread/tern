@@ -11,7 +11,7 @@ import { useSettings } from '@/domain/settings/SettingsContext';
 import { useUnits } from '@/domain/settings/hooks/useUnits';
 import { averageDaily, bucketWater } from './models/waterBars';
 import { totalsByDay } from '@/domain/water/models/waterEntry';
-import { TrendRanges, TrendRange } from '../../models/trendRange';
+import { TrendRanges, TrendRange } from '@shared/models/trendRange';
 import { useWater } from '@/domain/water/WaterContext';
 
 export default function WaterTrendCard({

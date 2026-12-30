@@ -1,4 +1,4 @@
-import { TrendRanges, TrendRange } from '@/trends/models/trendRange';
+import { TrendRanges, TrendRange } from '@shared/models/trendRange';
 import { addDays, monthName, weekdayLetter } from '@shared/utils/date';
 import { DayState } from '@shared/models/dayState';
 import type { BarDays } from '@/trends/models/barDate';

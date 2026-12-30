@@ -13,7 +13,7 @@ import { formatDecimal } from '@shared/i18n/formatNumber';
 import { t } from '@shared/i18n/i18n';
 import { DigestionScale } from '@/domain/digestion/models/digestionEntry';
 import { barDate } from '@/trends/models/barDate';
-import { TrendRange } from '@/trends/models/trendRange';
+import { TrendRange } from '@shared/models/trendRange';
 import type { DigestionSlot } from '../../models/digestionSlots';
 
 class ForecastBars {
