@@ -97,7 +97,7 @@
   "fdc-2707554": {"name":"Sándwich de crema de maní y mermelada"},
   "fdc-2709477": {"name":"Papas hash brown","aliases":["croquetas de papa"]},
   "fdc-2709511": {"name":"Croquetas de papa"},
-  "fdc-2705685": {"name":"Arroz con leche"},
+  "fdc-2705685": {"name":"Arroz con leche","aliases":["pudín de arroz"]},
   "fdc-2710769": {"name":"Bebida deportiva","aliases":["bebida hidratante"]},
   "fdc-2707181": {"name":"Huevo relleno"},
   "fdc-2708708": {"name":"Wonton","detail":"dumpling o empanadilla, al vapor"},

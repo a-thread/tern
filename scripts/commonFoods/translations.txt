@@ -1436,12 +1436,12 @@ Protein shake ; Batido de proteína | licuado de proteína ; Shake de proteína
 Raw vegetable ; Verdura cruda {f} ; Legume cru
 Ribs ; Costillas {fp} ; Costelas {fp}
 Rice chips ; Papitas de arroz {fp} ; Salgadinho de arroz
-Rice pudding ; Arroz con leche ; Arroz-doce
+Rice pudding ; Arroz con leche | pudín de arroz ; Arroz-doce | pudim de arroz
 Salad dressing ; Aderezo para ensalada ; Molho para salada
 Sandwich ; Sándwich | emparedado ; Sanduíche
 Sandwich wrap ; Wrap ; Wrap
 Shellfish ; Mariscos {p} ; Frutos do mar {p}
-Skim milk ; Leche descremada {f} | leche, leche sin grasa ; Leite desnatado | leite
+Skim milk ; Leche descremada {f} | leche, leche sin grasa ; Leite desnatado | leite, leite sem gordura
 Sprouts ; Germinados {p} | brotes ; Brotos {p}
 String cheese ; Queso en tiras | queso de hebra ; Queijo em palito | queijo palito
 Sushi ; Sushi ; Sushi
@@ -1451,7 +1451,7 @@ Tuna salad ; Ensalada de atún {f} ; Salada de atum {f}
 Vegetable oil ; Aceite vegetal ; Óleo vegetal
 Venison ; Venado ; Carne de veado {f}
 White beans ; Frijoles blancos {p} ; Feijão-branco
-Whole milk ; Leche entera {f} | leche ; Leite integral | leite
+Whole milk ; Leche entera {f} | leche ; Leite integral | leite, leite inteiro
 Deviled egg ; Huevo relleno ; Ovo recheado
 
 [details]
