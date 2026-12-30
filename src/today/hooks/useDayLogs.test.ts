@@ -33,12 +33,18 @@ jest.mock('../../domain/sleep/SleepContext', () => ({
   useSleep: () => ({ enabled: true, loaded: mockRead, nights: mockNights }),
 }));
 
+let mockMoves: { id: string; day: string; source: string }[] = [];
+jest.mock('../../domain/movement/MovementContext', () => ({
+  useMovement: () => ({ enabled: true, loaded: mockRead, entries: mockMoves }),
+}));
+
 const logs = () => renderHook(useDayLogs).result.current;
 
 beforeEach(() => {
   mockTrackFood = true;
   mockLoadedDay = mockDay;
   mockRead = true;
+  mockMoves = [];
   mockNights = {};
   mockWeights = [];
 });
@@ -79,5 +85,18 @@ describe('useDayLogs', () => {
     expect(logs()[LogKind.Sleep]).toEqual([]);
     mockNights = { [mockDay]: { source: 'healthKit', rating: 4 } };
     expect(logs()[LogKind.Sleep]).toHaveLength(1);
+  });
+
+  it('has nothing to compare against until movement is read', () => {
+    mockRead = false;
+    expect(logs()[LogKind.Movement]).toBeNull();
+  });
+
+  it('leaves workouts from the health app out', () => {
+    mockMoves = [
+      { id: 'h1', day: mockDay, source: 'healthKit' },
+      { id: 'm1', day: mockDay, source: 'manual' },
+    ];
+    expect(logs()[LogKind.Movement]).toMatchObject([{ id: 'm1' }]);
   });
 });
