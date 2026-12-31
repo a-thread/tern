@@ -113,7 +113,6 @@ function FlyingTern({
     >
       <BirdArt
         size={size}
-        color={DepartureArt.BODY}
         backing={DepartureArt.CHEEK}
         frame={frame}
       />

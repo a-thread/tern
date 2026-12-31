@@ -32,6 +32,12 @@ describe('SpriteBird', () => {
     expect(opacityOf(ui, 'landing-tern')).toBe(1);
   });
 
+  // A tint would paint over the cap and far wing the landing sheet has.
+  it('leaves the flying art its own colours', () => {
+    const ui = show(SceneMotion.Leaving, 0);
+    expect(ui.UNSAFE_getByType(BirdArt).props.color).toBeUndefined();
+  });
+
   it('slides the flying sheet to the wingbeat it is on', () => {
     const { bird } = poseAt(SceneMotion.Leaving, RestScenes.FLIGHT_MS * 0.6, 0);
     const ui = show(SceneMotion.Leaving, RestScenes.FLIGHT_MS * 0.6);
