@@ -46,7 +46,7 @@ export const routeStops: StopTexts = {
   },
   bijagos: {
     name: 'Arquipélago dos Bijagós',
-    note: 'Por aqui as rotas se separam: a maioria das andorinhas-do-mar rastreadas seguiu pela costa africana, enquanto alguns cruzaram o oceano até o Brasil.',
+    note: 'Por aqui as rotas se separam: a maioria das andorinhas-do-mar rastreadas seguiu pela costa africana, enquanto algumas cruzaram o oceano até o Brasil.',
     facts: [
       'O arquipélago, ao largo da Guiné-Bissau, tem 88 ilhas e ilhotas, e só cerca de 20 delas são habitadas.',
       'Seus lodaçais de maré abrigam centenas de milhares de aves limícolas no inverno, uma das maiores concentrações da África Ocidental.',
