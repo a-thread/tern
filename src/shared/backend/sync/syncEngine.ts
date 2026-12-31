@@ -140,7 +140,6 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
         ),
       );
       const refused = await server.push(changes);
-      // Sending it again would be refused again; the phone keeps its copy.
       for (const r of refused) {
         console.warn(
           'The account refused a synced change',
@@ -148,8 +147,10 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           r.error,
         );
       }
+      // A refused change stays waiting, so logging out doesn't clear the only copy.
+      const kept = new Set(refused.map((r) => r.index));
       await db.transaction(async (tx) => {
-        for (const w of batch) {
+        for (const w of batch.filter((_, i) => !kept.has(i))) {
           await tx.run(
             'DELETE FROM sync_outbox WHERE tbl = ? AND key = ? AND seq <= ?',
             [w.tbl, w.key, w.seq],
