@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
+import { useAnnounce } from '@shared/hooks/useAnnounce';
 
 export enum BannerVariant {
   Error = 'error',
@@ -17,9 +18,11 @@ export function AuthBanner({
   message: string | null;
 }) {
   const s = useStyles();
+  useAnnounce(message);
   if (!message) return null;
   return (
     <View
+      accessibilityLiveRegion='polite'
       style={[
         s.banner,
         variant === BannerVariant.Error ? s.bannerError : s.bannerInfo,

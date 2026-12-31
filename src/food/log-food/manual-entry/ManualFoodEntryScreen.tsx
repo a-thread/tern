@@ -39,6 +39,7 @@ import { FoodTypeLabel } from '../../components/FoodTypeLabel/FoodTypeLabel';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import type { LogFoodStackParamList } from '../navigation';
 import { t } from '@shared/i18n/i18n';
+import { useAnnounce } from '@shared/hooks/useAnnounce';
 import { formatNumber } from '@shared/i18n/formatNumber';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'ManualFoodEntry'>;
@@ -386,6 +387,7 @@ function FieldRow({
 }) {
   const { colors } = useTheme();
   const s = useStyles();
+  useAnnounce(error);
   return (
     <View>
       <View style={s.row}>

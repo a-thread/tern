@@ -7,7 +7,14 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { Pressable, Text, View, StyleSheet } from 'react-native';
+import {
+  AccessibilityInfo,
+  Platform,
+  Pressable,
+  Text,
+  View,
+  StyleSheet,
+} from 'react-native';
 import { FullWindowOverlay } from 'react-native-screens';
 
 import { font, radius, space } from '../theme';
@@ -43,6 +50,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
   const show = useCallback((message: string, action?: ToastAction) => {
     setToast({ message, action });
+    // Android reads it from the live region below. Here rather than in an effect, so the same
+    // message shown twice is read twice.
+    if (Platform.OS === 'ios')
+      AccessibilityInfo.announceForAccessibilityWithOptions(message, {
+        queue: true,
+      });
     clearTimeout(timer.current);
     timer.current = setTimeout(
       () => setToast(null),
