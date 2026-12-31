@@ -336,6 +336,34 @@ describe('sync engine', () => {
     expect(await moodOn(a.db, '2026-11-28')).toBe(3);
   });
 
+  it('keeps what was logged while it was sending, when it then reads everything again', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    await mood(a.db, '2026-11-28', 3);
+    await a.engine.sync();
+    const old = new Date(
+      Date.now() -
+        (SyncLimits.DELETIONS_TRUSTED_DAYS + 1) * 24 * 60 * 60 * 1000,
+    ).toISOString();
+    await a.db.run(
+      "UPDATE meta SET value = ? WHERE key = 'sync_cursor:deletions_checked'",
+      [old],
+    );
+    await mood(a.db, '2026-11-28', 4);
+    const push = account.server.push;
+    account.server.push = async (changes) => {
+      const answer = await push(changes);
+      account.server.push = push;
+      await mood(a.db, '2026-11-29', 5);
+      return answer;
+    };
+
+    await a.engine.sync();
+    expect(await moodOn(a.db, '2026-11-29')).toBe(5);
+    await a.engine.sync();
+    expect(account.rows('mood_checkins')).toHaveLength(2);
+  });
+
   it('hears of a deletion when the phone’s clock is ahead of the account’s', async () => {
     const account = createFakeServer(1000, Date.now() - 60 * 60 * 1000);
     const a = await phone(account.server);
