@@ -332,3 +332,56 @@ describe('copying food to another day', () => {
     );
   });
 });
+
+describe("today's meal awards", () => {
+  const meals = [
+    WaypointSource.Breakfast,
+    WaypointSource.Lunch,
+    WaypointSource.Dinner,
+    WaypointSource.Meals,
+  ];
+  // The sample ledger has other awards today.
+  const paid = (events: { source: WaypointSource; day: string }[]) =>
+    events
+      .filter((e) => e.day === today && meals.includes(e.source))
+      .map((e) => e.source)
+      .sort();
+
+  it('pays each meal with food in it, and takes the award back once it is removed', async () => {
+    const { result } = await setup();
+    await act(async () =>
+      result.current.food.addFoodEntries([
+        oats,
+        { ...oats, meal: Meal.Lunch },
+        { ...oats, meal: Meal.Dinner },
+      ]),
+    );
+    await waitFor(() =>
+      expect(paid(result.current.points.events)).toEqual([...meals].sort()),
+    );
+
+    const lunch = result.current.food.foodLog.find(
+      (f) => f.meal === Meal.Lunch,
+    )!;
+    await act(async () => result.current.food.removeFoodEntry(lunch.id));
+    await waitFor(() =>
+      expect(paid(result.current.points.events)).toEqual(
+        [WaypointSource.Breakfast, WaypointSource.Dinner].sort(),
+      ),
+    );
+  });
+
+  it('counts "nothing today" toward all meals, but not as a meal of its own', async () => {
+    const { result } = await setup();
+    await act(async () => result.current.food.addFoodEntry(oats));
+    await act(async () => result.current.food.setMealSkipped(Meal.Lunch, true));
+    await act(async () =>
+      result.current.food.setMealSkipped(Meal.Dinner, true),
+    );
+    await waitFor(() =>
+      expect(paid(result.current.points.events)).toEqual(
+        [WaypointSource.Breakfast, WaypointSource.Meals].sort(),
+      ),
+    );
+  });
+});
