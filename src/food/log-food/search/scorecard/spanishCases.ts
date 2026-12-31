@@ -210,7 +210,6 @@ export const spanishCases: SearchCase[] = [
     category: MultiWord,
     expect: ['Vino · rojo'],
     within: 3,
-    miss: 'red wine is listed as "rojo"',
   },
   { q: 'te', category: Everyday, expect: ['^Té'], within: 3 },
   {
@@ -294,7 +293,6 @@ export const spanishCases: SearchCase[] = [
     category: MultiWord,
     expect: ['Huevo · duro', 'Huevo · cocido'],
     within: 3,
-    miss: 'a hard-boiled egg is not listed as "duro"',
   },
   {
     q: 'pan integral',
@@ -318,7 +316,6 @@ export const spanishCases: SearchCase[] = [
     category: MultiWord,
     expect: ['Atún', '@atún'],
     within: 3,
-    miss: 'no tuna is listed as packed in water',
   },
   { q: 'tocino', category: Everyday, expect: ['Tocino · cocido', 'Tocino'] },
   { q: 'chorizo', category: Everyday, expect: ['Chorizo'], within: 3 },
@@ -335,7 +332,6 @@ export const spanishCases: SearchCase[] = [
     category: Typo,
     expect: ['Yogur', 'Yogurt', 'Yogur griego'],
     within: 3,
-    miss: 'no spelling tolerance: nothing on the phone',
   },
   { q: 'garbansos', category: Typo, expect: ['Garbanzos'], within: 3 },
   { q: 'lechga', category: Typo, expect: ['Lechuga'], within: 3 },

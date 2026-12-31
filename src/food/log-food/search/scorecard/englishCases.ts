@@ -327,7 +327,6 @@ export const englishCases: SearchCase[] = [
     category: Typo,
     expect: ['Egg · omelet'],
     within: 3,
-    miss: 'no spelling tolerance: nothing on the phone',
   },
   {
     q: 'peanut buter',
@@ -527,7 +526,6 @@ export const englishCases: SearchCase[] = [
     q: 'black coffee',
     category: MultiWord,
     expect: ['Coffee · brewed', 'Coffee'],
-    miss: '"black" is on no coffee: nothing on the phone',
   },
   {
     q: 'iced coffee',
@@ -600,7 +598,6 @@ export const englishCases: SearchCase[] = [
     category: MultiWord,
     expect: ['Milk · reduced fat'],
     within: 3,
-    miss: 'the percentage is in no name: nothing on the phone',
   },
   {
     q: 'veggie burger',
@@ -654,26 +651,22 @@ export const englishCases: SearchCase[] = [
     category: MultiWord,
     expect: ['Salmon'],
     within: 3,
-    miss: '"fillet" is in no name: nothing on the phone',
   },
   {
     q: 'slice of pizza',
     category: MultiWord,
     expect: ['@pizza'],
-    miss: 'a typed amount is read as part of the name',
   },
   {
     q: 'cup of rice',
     category: MultiWord,
     expect: ['Rice · white, cooked'],
     within: 3,
-    miss: 'a typed amount is read as part of the name',
   },
   {
     q: 'glass of milk',
     category: MultiWord,
     expect: ['Milk', 'Whole milk'],
     within: 3,
-    miss: 'a typed amount is read as part of the name',
   },
 ];
