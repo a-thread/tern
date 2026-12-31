@@ -82,7 +82,7 @@ export function PushHeader({
           {backLabel}
         </Text>
       </Pressable>
-      <Text style={s.pushTitle} numberOfLines={1}>
+      <Text style={s.pushTitle} numberOfLines={1} accessibilityRole='header'>
         {title}
       </Text>
       <View style={s.pushSpacer} />

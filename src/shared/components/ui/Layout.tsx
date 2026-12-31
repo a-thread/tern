@@ -15,7 +15,9 @@ export function GroupLabel({
   const s = useStyles();
   return (
     <View style={s.groupLabelRow}>
-      <Text style={s.groupLabel}>{children}</Text>
+      <Text style={s.groupLabel} accessibilityRole='header'>
+        {children}
+      </Text>
       {accessory}
     </View>
   );
