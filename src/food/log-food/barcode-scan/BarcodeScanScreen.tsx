@@ -147,7 +147,9 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
             {addedMessage ? t('shared.action.done') : t('shared.action.cancel')}
           </Text>
         </Pressable>
-        <Text style={s.title}>{t('food.barcodeScan.scanBarcode')}</Text>
+        <Text style={s.title} accessibilityRole='header'>
+          {t('food.barcodeScan.scanBarcode')}
+        </Text>
         <View style={{ width: 44 }} />
       </View>
 
