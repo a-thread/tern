@@ -7,7 +7,7 @@ export const checkIn: Messages<typeof en> = {
     n1IsVeryLow: '1 é muito baixo, 10 é ótimo.',
     stress: 'Estresse',
     n1IsCalm10: '1 é calma, 10 é estresse muito alto.',
-    checkIn: 'Registrar',
+    checkIn: 'Registro de humor',
     next: 'Próximo',
     notSet: '{{label}}, sem valor',
     outOf: '{{label}} {{score}} de {{max}}',

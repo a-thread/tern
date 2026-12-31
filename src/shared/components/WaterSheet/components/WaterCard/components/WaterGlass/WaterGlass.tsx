@@ -4,6 +4,7 @@ import Svg, { ClipPath, Circle, Defs, Path } from 'react-native-svg';
 
 import { useTheme } from '@shared/theme/useTheme';
 import { t } from '@shared/i18n/i18n';
+import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 
 class GlassShape {
   static readonly W = 200;
@@ -58,7 +59,7 @@ function surfacePath(
   return `${d} L ${GlassShape.W + GlassShape.WAVE_LENGTH} ${GlassShape.BOTTOM + 20} Z`;
 }
 
-/** `progress` 0–1; past the goal it just stays full. Still except when the level changes. */
+/** `progress` 0–1; past the goal it just stays full. Still except when the level changes, and always with reduce motion. */
 export default function WaterGlass({
   progress,
   pourKey,
@@ -72,9 +73,10 @@ export default function WaterGlass({
   const level = useRef(new Animated.Value(target)).current;
   // 0 at the start of a pour, 1 once the water has settled.
   const pour = useRef(new Animated.Value(1)).current;
-  const first = useRef(true);
+  const settled = useRef({ target, pourKey });
   const [shownLevel, setShownLevel] = useState(target);
   const [time, setTime] = useState(1);
+  const still = useReduceMotion();
 
   useEffect(() => {
     const levelId = level.addListener(({ value }) => setShownLevel(value));
@@ -86,11 +88,16 @@ export default function WaterGlass({
   }, [level, pour]);
 
   useEffect(() => {
-    // Opening the sheet shows the glass as it is, with no pour.
-    if (first.current) {
-      first.current = false;
+    // Only water going in or out pours: not opening the sheet, nor the setting changing.
+    const last = settled.current;
+    const changed = last.target !== target || last.pourKey !== pourKey;
+    settled.current = { target, pourKey };
+    if (still) {
+      level.setValue(target);
+      pour.setValue(1);
       return;
     }
+    if (!changed) return;
     pour.setValue(0);
     Animated.parallel([
       Animated.timing(level, {
@@ -106,7 +113,7 @@ export default function WaterGlass({
         useNativeDriver: false,
       }),
     ]).start();
-  }, [target, pourKey, level, pour]);
+  }, [target, pourKey, still, level, pour]);
 
   // Energy fades to zero, so the surface is perfectly flat at rest.
   const energy = Math.pow(1 - time, 1.6);

@@ -11,12 +11,10 @@ import { PlanAhead } from '@shared/models/planAhead';
 import { addDays } from '@shared/utils/date';
 import { useLoader } from '@shared/hooks/useLoader';
 import { usePersist } from '@shared/hooks/usePersist';
-import { useAward } from '../waypoints/hooks/useAward';
-import { allMealsLogged } from './models/meals';
+import { useMealAwards } from './hooks/useMealAwards';
 import { newId } from '@shared/utils/id';
 import { type FoodEntry, Meal, type NewFoodEntry } from './models/foodEntry';
 import type { FoodRepository } from './food.repository';
-import { WaypointSource } from '../waypoints/models/waypoint';
 import { t } from '@shared/i18n/i18n';
 
 type FoodContextValue = {
@@ -335,34 +333,13 @@ export function FoodProvider({
 
   // Meal awards follow the loaded day's log (today or yesterday). Waiting for the load keeps
   // an empty, unloaded log from taking them back.
-  const loaded = loadedDay === day && editable;
-  const award = { day, complete: dayLoaded };
-  useAward(
-    WaypointSource.Meals,
-    allMealsLogged(foodLog, skippedMeals),
-    loaded,
-    award,
-  );
-
-  // Per-meal awards need food; "nothing today" only counts toward all meals.
-  useAward(
-    WaypointSource.Breakfast,
-    foodLog.some((f) => f.meal === Meal.Breakfast),
-    loaded,
-    award,
-  );
-  useAward(
-    WaypointSource.Lunch,
-    foodLog.some((f) => f.meal === Meal.Lunch),
-    loaded,
-    award,
-  );
-  useAward(
-    WaypointSource.Dinner,
-    foodLog.some((f) => f.meal === Meal.Dinner),
-    loaded,
-    award,
-  );
+  useMealAwards({
+    day,
+    eaten: foodLog,
+    skipped: skippedMeals,
+    active: loadedDay === day && editable,
+    complete: dayLoaded,
+  });
 
   // A meal with food in it isn't skipped, however the food got there.
   useEffect(() => {

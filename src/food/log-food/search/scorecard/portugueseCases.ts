@@ -157,7 +157,6 @@ export const portugueseCases: SearchCase[] = [
     category: MultiWord,
     expect: ['Vinho · vermelho'],
     within: 3,
-    miss: 'red wine is listed as "vermelho"',
   },
   { q: 'cha', category: Accent, expect: ['^Chá'], within: 3 },
   {
@@ -271,7 +270,6 @@ export const portugueseCases: SearchCase[] = [
     category: Typo,
     expect: ['Abacaxi'],
     within: 3,
-    miss: '"ch" for "x" is two letters: nothing on the phone',
   },
   { q: 'morrango', category: Typo, expect: ['Morangos'], within: 3 },
   {
@@ -279,7 +277,6 @@ export const portugueseCases: SearchCase[] = [
     category: Typo,
     expect: ['@chocolate'],
     within: 3,
-    miss: 'a wrong first letter is not corrected',
   },
   { q: 'lranja', category: Typo, expect: ['Laranja', 'Laranjas'], within: 3 },
   {

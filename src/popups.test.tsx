@@ -122,7 +122,9 @@ describe('waypoints card', () => {
 describe('milestone card', () => {
   it('names the stop, says something about it, and points to the next', async () => {
     const ui = open(<MilestoneScreen {...milestoneProps} />);
-    await waitFor(() => expect(ui.getByText('The Azores')).toBeTruthy());
+    await waitFor(() =>
+      expect(ui.getByRole('header', { name: 'The Azores' })).toBeTruthy(),
+    );
     expect(ui.getByText('Milestone reached')).toBeTruthy();
     expect(ui.getByText(/a rare patch of land/)).toBeTruthy();
     expect(ui.getByText(/^The Canary Islands · /)).toBeTruthy();
@@ -160,7 +162,9 @@ describe('destination card', () => {
 
   it('shows a photo with its credit, and facts about the stop', async () => {
     const ui = open(<DestinationScreen {...destinationProps} />);
-    await waitFor(() => expect(ui.getByText('The Azores')).toBeTruthy());
+    await waitFor(() =>
+      expect(ui.getByRole('header', { name: 'The Azores' })).toBeTruthy(),
+    );
     expect(ui.getByLabelText('Photo of The Azores')).toBeTruthy();
     expect(
       ui.getByText('Photo: Jules Verne Times Two · CC BY-SA 4.0'),
@@ -223,7 +227,9 @@ describe('route info card', () => {
   it('says where the route comes from, and opens each paper', async () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     const ui = open(<RouteInfoScreen />);
-    expect(ui.getByText("A real tern's route")).toBeTruthy();
+    expect(
+      ui.getByRole('header', { name: "A real tern's route" }),
+    ).toBeTruthy();
     expect(ui.getByText('26 stops · 71,200 km')).toBeTruthy();
     expect(ui.getByText(/34,600 km south/)).toBeTruthy();
     fireEvent.press(
@@ -258,7 +264,9 @@ describe('trail card', () => {
 
   it('offers no choice to anyone else', async () => {
     const ui = open(<TrailScreen />, { ...SUPPORTER, supporter: false });
-    expect(await ui.findByText('Your tern’s trail')).toBeTruthy();
+    expect(
+      await ui.findByRole('header', { name: 'Your tern’s trail' }),
+    ).toBeTruthy();
     expect(ui.queryByLabelText('Twilight trail')).toBeNull();
     expect(
       ui.getByText('Supporters choose the color of their tern’s trail.'),

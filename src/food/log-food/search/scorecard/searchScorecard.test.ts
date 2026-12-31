@@ -22,10 +22,10 @@ import { FoodSource } from '@/domain/food/models/foodSource';
 import { searchProducts } from '@/domain/food/sources/openFoodFacts';
 import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { searchUsdaWith } from '@/domain/food/sources/usda';
-import { ownBrandWords, respell } from '@/domain/food/models/spelling';
 import { commonFoodNamesFor } from '@shared/i18n/content';
 import { Lang, Language } from '@shared/i18n/i18n';
 import { LookupRules } from '../hooks/useFoodLookup';
+import { correctedQuery } from '../models/correctedQuery';
 import { englishCases } from './englishCases';
 import { portugueseCases } from './portugueseCases';
 import { Category, type SearchCase } from './searchCase';
@@ -117,7 +117,7 @@ async function usdaRows(c: SearchCase, key: string) {
 }
 
 async function run(c: SearchCase, index: CommonFoodIndex) {
-  const respelt = respell(c.q, index.vocabulary, ownBrandWords(history));
+  const respelt = correctedQuery(c.q, index, history);
   const mine = history.filter((r) => matchesQuery(r, c.q, respelt));
   const common = searchCommonFoods(index, respelt ?? c.q);
   const phoneGroups = [

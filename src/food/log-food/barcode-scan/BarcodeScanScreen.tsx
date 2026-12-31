@@ -15,6 +15,7 @@ import { font, space, radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import LoadingBird from '@shared/components/LoadingBird/LoadingBird';
 import { useSessionAdditions } from '../hooks/useSessionAdditions';
+import { useAnnounceAddition } from '../hooks/useAnnounceAddition';
 import { describeAdditions } from '../models/sessionAdditions';
 import AddedBanner from '../components/AddedBanner/AddedBanner';
 import { isValidBarcode } from '@/domain/food/sources/openFoodFacts';
@@ -37,6 +38,7 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
   // Adding a food returns here to scan the next one; confirm it and offer Done.
   const added = useSessionAdditions();
   const addedMessage = pick ? null : describeAdditions(added);
+  useAnnounceAddition(addedMessage, navigation);
   const { phase, lookup, scanAgain } = useBarcodeLookup((result) =>
     navigation.navigate('FoodDetail', { meal, result, pick }),
   );
@@ -147,7 +149,9 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
             {addedMessage ? t('shared.action.done') : t('shared.action.cancel')}
           </Text>
         </Pressable>
-        <Text style={s.title}>{t('food.barcodeScan.scanBarcode')}</Text>
+        <Text style={s.title} accessibilityRole='header'>
+          {t('food.barcodeScan.scanBarcode')}
+        </Text>
         <View style={{ width: 44 }} />
       </View>
 

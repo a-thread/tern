@@ -162,7 +162,6 @@ export const food = {
     addToMeal: 'Add to {{meal}}',
   },
   foodDetail: {
-    aMeal: 'meal',
     details: 'Details',
     calories: 'calories',
     protein: 'protein',
@@ -178,6 +177,8 @@ export const food = {
     chooseAFoodType: 'Choose a food type to add',
     addTo: 'Add {{amountText}} to {{meal}}',
     addTo2: 'Add to {{meal}}',
+    addAmountToAMeal: 'Add {{amountText}} to meal',
+    addToAMeal: 'Add to meal',
   },
   manualFoodEntry: {
     /** After the number typed in: "4 servings". */

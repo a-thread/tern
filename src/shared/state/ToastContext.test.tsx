@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import { Text } from 'react-native';
+import { AccessibilityInfo, Platform, Text } from 'react-native';
 import { FullWindowOverlay } from 'react-native-screens';
-import { render, screen } from '@testing-library/react-native';
+import { act, render, screen } from '@testing-library/react-native';
 
 import { ToastProvider, useToast } from './ToastContext';
 
@@ -32,5 +32,38 @@ describe('ToastProvider', () => {
       </ToastProvider>,
     );
     expect(screen.UNSAFE_queryByType(FullWindowOverlay)).toBeNull();
+  });
+
+  it('reads a burst of the same message once', () => {
+    jest.useFakeTimers();
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    const announce = jest.mocked(
+      AccessibilityInfo.announceForAccessibilityWithOptions,
+    );
+    announce.mockClear();
+    let show: (message: string) => void = () => {};
+    function Capture() {
+      show = useToast().show;
+      return null;
+    }
+    render(
+      <ToastProvider>
+        <Capture />
+      </ToastProvider>,
+    );
+
+    act(() => {
+      show('Not saved');
+      show('Not saved');
+    });
+    expect(announce).toHaveBeenCalledTimes(1);
+
+    // Said again later, it is read again.
+    act(() => {
+      jest.advanceTimersByTime(2000);
+      show('Not saved');
+    });
+    expect(announce).toHaveBeenCalledTimes(2);
+    jest.useRealTimers();
   });
 });

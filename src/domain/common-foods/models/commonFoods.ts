@@ -118,6 +118,12 @@ export class CommonSearch {
   static readonly FIRST = 25;
 }
 
+/** Whether any common food matches `query`, without ranking them. */
+export function hasCommonFood(index: CommonFoodIndex, query: string): boolean {
+  const q = keyWords(query);
+  return q.length > 0 && index.entries.some((e) => allWordsPrefix(q, e.words));
+}
+
 /** Common foods whose name, detail or aliases contain every word of the query as a prefix, best first. */
 export function searchCommonFoods(
   index: CommonFoodIndex,
