@@ -4,7 +4,14 @@ import {
   rememberNavigation,
 } from './navigation/navigationMemory';
 import React, { useEffect, useState } from 'react';
-import { Modal, Platform, Pressable, Text } from 'react-native';
+import {
+  AppState,
+  type AppStateStatus,
+  Modal,
+  Platform,
+  Pressable,
+  Text,
+} from 'react-native';
 import { FullWindowOverlay } from 'react-native-screens';
 import {
   act,
@@ -671,6 +678,59 @@ describe('AuthGate health data consent', () => {
     ).toBeTruthy();
     expect(screen.queryByText(/Tern Plus has ended/)).toBeNull();
     warn.mockRestore();
+  });
+
+  const withdrawElsewhere = async () => {
+    await consent.withdraw();
+    await createLocalDataRepository(mockAccountDb).deleteAll();
+  };
+
+  async function syncedPhone() {
+    await consent.give(HealthConsent.POLICY_VERSION);
+    await createLocalBackend(mockPhoneDb).restDays.add('2026-10-17');
+    render(app());
+    await screen.findByText('1 rest days');
+    await waitFor(async () =>
+      expect(await accountRestDays()).toEqual(['2026-10-17']),
+    );
+  }
+
+  const agreeAgain = async () => {
+    await act(async () => fireEvent.press(screen.getByText('Agree and sync')));
+    await waitFor(async () =>
+      expect(await accountRestDays()).toEqual(['2026-10-17']),
+    );
+  };
+
+  it('stops syncing when consent was withdrawn on another phone', async () => {
+    await syncedPhone();
+    screen.unmount();
+    await withdrawElsewhere();
+
+    render(app());
+    await screen.findByText(CONSENT_TITLE);
+    expect(await syncsWith()).toBeNull();
+    expect(await phoneRestDays()).toEqual(['2026-10-17']);
+    await agreeAgain();
+  });
+
+  it('notices the withdrawal on coming back to the foreground', async () => {
+    const listeners: ((state: AppStateStatus) => void)[] = [];
+    // Not restored: that would strip React Native's own mock for the tests after.
+    jest
+      .spyOn(AppState, 'addEventListener')
+      .mockImplementation((_, listener) => {
+        listeners.push(listener as (state: AppStateStatus) => void);
+        return { remove: jest.fn() };
+      });
+    await syncedPhone();
+    await withdrawElsewhere();
+
+    await act(async () => listeners.forEach((listen) => listen('active')));
+    await screen.findByText(CONSENT_TITLE);
+    expect(await syncsWith()).toBeNull();
+    expect(await phoneRestDays()).toEqual(['2026-10-17']);
+    await agreeAgain();
   });
 
   it('offline, goes by the consent this phone last saw instead of asking again', async () => {
