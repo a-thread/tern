@@ -1,4 +1,5 @@
 import React from 'react';
+import { AccessibilityInfo, Platform } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 
 import LogFoodScreen from './LogFoodScreen';
@@ -18,8 +19,9 @@ jest.mock('@/domain/saved-meals/SavedMealsContext', () => ({
 jest.mock('@/domain/meal-check-ins/MealCheckInsContext', () => ({
   useMealCheckIns: () => ({ enabled: false, forMeal: () => null }),
 }));
+let mockAdditions: { name: string; meal: string }[] = [];
 jest.mock('../hooks/useSessionAdditions', () => ({
-  useSessionAdditions: () => [],
+  useSessionAdditions: () => mockAdditions,
 }));
 // A free search that missed: nothing on the phone, one packaged match.
 jest.mock('./hooks/useFoodLookup', () => ({
@@ -51,5 +53,46 @@ describe('LogFoodScreen', () => {
     const create = tree.indexOf('Create a food manually');
     expect(create).toBeGreaterThan(-1);
     expect(tree.indexOf('Zzzz bar')).toBeGreaterThan(create);
+  });
+
+  it('reads out an addition only while it is the screen in view', () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    const announce = jest.mocked(
+      AccessibilityInfo.announceForAccessibilityWithOptions,
+    );
+    announce.mockClear();
+    let focused = true;
+    const props = {
+      navigation: { isFocused: () => focused },
+      route: { params: { meal: 'lunch' } },
+    } as unknown as React.ComponentProps<typeof LogFoodScreen>;
+    const ui = render(<LogFoodScreen {...props} />);
+
+    mockAdditions = [{ name: 'Oats', meal: 'lunch' }];
+    ui.rerender(<LogFoodScreen {...props} />);
+    expect(announce).toHaveBeenCalledTimes(1);
+
+    // Under the scanner, which says it itself.
+    focused = false;
+    mockAdditions = [...mockAdditions, { name: 'Banana', meal: 'lunch' }];
+    ui.rerender(<LogFoodScreen {...props} />);
+    focused = true;
+    ui.rerender(<LogFoodScreen {...props} />);
+    expect(announce).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not repeat what was added before the screen opened', () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    const announce = jest.mocked(
+      AccessibilityInfo.announceForAccessibilityWithOptions,
+    );
+    announce.mockClear();
+    mockAdditions = [{ name: 'Oats', meal: 'lunch' }];
+    const props = {
+      navigation: { isFocused: () => true },
+      route: { params: { meal: 'lunch' } },
+    } as unknown as React.ComponentProps<typeof LogFoodScreen>;
+    render(<LogFoodScreen {...props} />);
+    expect(announce).not.toHaveBeenCalled();
   });
 });

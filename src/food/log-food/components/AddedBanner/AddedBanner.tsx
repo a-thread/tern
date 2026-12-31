@@ -3,7 +3,6 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { useAnnounce } from '@shared/hooks/useAnnounce';
 
 export default function AddedBanner({
   message,
@@ -15,7 +14,6 @@ export default function AddedBanner({
 }) {
   const { colors } = useTheme();
   const s = useStyles();
-  useAnnounce(message);
   return (
     <View
       style={[s.banner, dark ? s.dark : s.light]}

@@ -7,18 +7,12 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {
-  AccessibilityInfo,
-  Platform,
-  Pressable,
-  Text,
-  View,
-  StyleSheet,
-} from 'react-native';
+import { Pressable, Text, View, StyleSheet } from 'react-native';
 import { FullWindowOverlay } from 'react-native-screens';
 
 import { font, radius, space } from '../theme';
 import { themedStyles } from '../theme/useTheme';
+import { announce } from '../hooks/useAnnounce';
 
 export type ToastAction = { label: string; onPress: () => void };
 
@@ -33,6 +27,8 @@ class ToastTiming {
   static readonly VISIBLE_MS = 4000;
   /** A toast with a button stays a little longer, so there is time to reach it. */
   static readonly VISIBLE_WITH_ACTION_MS = 6000;
+  /** The same message again this soon is one event, such as several saves failing at once. */
+  static readonly REPEAT_MS = 1000;
 }
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
@@ -43,6 +39,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
+  const spoken = useRef({ message: '', at: 0 });
+
   const hide = useCallback(() => {
     clearTimeout(timer.current);
     setToast(null);
@@ -51,11 +49,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const show = useCallback((message: string, action?: ToastAction) => {
     setToast({ message, action });
     // Android reads it from the live region below. Here rather than in an effect, so the same
-    // message shown twice is read twice.
-    if (Platform.OS === 'ios')
-      AccessibilityInfo.announceForAccessibilityWithOptions(message, {
-        queue: true,
-      });
+    // message shown again later is read again.
+    const at = Date.now();
+    if (
+      message !== spoken.current.message ||
+      at - spoken.current.at >= ToastTiming.REPEAT_MS
+    )
+      announce(message);
+    spoken.current = { message, at };
     clearTimeout(timer.current);
     timer.current = setTimeout(
       () => setToast(null),
