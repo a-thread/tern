@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 
 import { openLocalDb } from '@shared/backend/localDb.expo';
 import {
@@ -19,6 +20,7 @@ import {
 } from '@/domain/consent/models/healthConsent';
 import { ConsentNotices } from '../models/consentNotices';
 import { ConsentStatus } from '../models/consentStatus';
+import { leaveWithdrawnSync } from '../utils/leaveWithdrawnSync';
 
 export function useHealthConsent(userId: string, backend: Account) {
   const consent = backend.consent;
@@ -29,6 +31,9 @@ export function useHealthConsent(userId: string, backend: Account) {
   const [phoneNotice, setPhoneNotice] = useState<string>(
     ConsentNotices.DECLINED,
   );
+
+  // Its own withdrawal removes the record partway through, which mustn't look like another's.
+  const withdrawing = useRef(false);
 
   // Kept on the phone so a launch without a connection doesn't ask again.
   const remember = useCallback(
@@ -54,6 +59,8 @@ export function useHealthConsent(userId: string, backend: Account) {
       try {
         const record = await consent.get();
         await remember(hasCurrentConsent(record) ? record : null);
+        // None at all, unlike an out of date one, means it was withdrawn.
+        if (!record) await leaveWithdrawnSync(userId);
         return record;
       } catch (e) {
         // Offline: go by what this phone last heard. Nothing known means asking.
@@ -78,6 +85,30 @@ export function useHealthConsent(userId: string, backend: Account) {
     };
   }, [consent, remember, userId]);
 
+  // The app can stay open for days, so a withdrawal elsewhere is looked for on each return.
+  useEffect(() => {
+    if (!consent || status !== ConsentStatus.Given) return;
+    let live = true;
+    const recheck = async () => {
+      if ((await consent.get()) || withdrawing.current) return;
+      await leaveWithdrawnSync(userId);
+      await remember(null);
+      if (!live) return;
+      setGiven(null);
+      setStatus(ConsentStatus.Needed);
+    };
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      recheck().catch((e) =>
+        console.warn('Could not check health data consent', e),
+      );
+    });
+    return () => {
+      live = false;
+      appState.remove();
+    };
+  }, [consent, remember, status, userId]);
+
   const agree = useCallback(async () => {
     const record = await consent!.give(HealthConsent.POLICY_VERSION);
     await remember(record);
@@ -90,7 +121,7 @@ export function useHealthConsent(userId: string, backend: Account) {
     setStatus(ConsentStatus.Declined);
   }, []);
 
-  const withdraw = useCallback(async () => {
+  const runWithdrawal = useCallback(async () => {
     const account = backend.data;
     // Both need the server, so they go before anything changes here: offline, syncing carries on.
     const copy = await account.exportAll();
@@ -122,6 +153,15 @@ export function useHealthConsent(userId: string, backend: Account) {
     }
     setStatus(ConsentStatus.Declined);
   }, [backend, consent, remember, userId]);
+
+  const withdraw = useCallback(async () => {
+    withdrawing.current = true;
+    try {
+      await runWithdrawal();
+    } finally {
+      withdrawing.current = false;
+    }
+  }, [runWithdrawal]);
 
   const ask = useCallback(() => setStatus(ConsentStatus.Needed), []);
 
