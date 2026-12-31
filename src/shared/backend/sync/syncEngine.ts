@@ -351,7 +351,13 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     await quietly(async (tx) => {
       if (await stoppedFor(userId, tx)) return;
       for (const s of SyncSchema.SYNC_TABLES) {
-        await tx.run(`DELETE FROM ${s.table}`);
+        // Rows still waiting to be sent exist only here.
+        const key = s.key.map((k) => `'${k}', ${k}`).join(', ');
+        await tx.run(
+          `DELETE FROM ${s.table} WHERE json_object(${key}) NOT IN
+             (SELECT key FROM sync_outbox WHERE tbl = ?)`,
+          [s.table],
+        );
       }
       await clearCursors(tx);
     });
