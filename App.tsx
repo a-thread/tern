@@ -3,6 +3,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { enableFreeze } from 'react-native-screens';
 import { StatusBar } from 'expo-status-bar';
 import LoadingScreen from '@shared/components/LoadingScreen/LoadingScreen';
+import { LoadingHost } from '@shared/components/LoadingScreen/LoadingHost';
 
 import {
   useFonts,
@@ -51,28 +52,33 @@ export default function App() {
     Manrope_700Bold,
   });
 
-  if (!loaded || !updated) {
-    return <LoadingScreen />;
-  }
-
   return (
+    // Outermost: it draws nothing until measured, which mid-startup would restart the loading scene.
     <SafeAreaProvider>
-      <StatusBar style='auto' />
-      <WindowOrigin>
-        <SideInsets>
-          <CrashBoundary>
-            <ToastProvider>
-              <AuthGate>
-                <AppProviders>
-                  <AppNavigationContainer>
-                    <RootNavigator />
-                  </AppNavigationContainer>
-                </AppProviders>
-              </AuthGate>
-            </ToastProvider>
-          </CrashBoundary>
-        </SideInsets>
-      </WindowOrigin>
+      <LoadingHost>
+        {!loaded || !updated ? (
+          <LoadingScreen />
+        ) : (
+          <>
+            <StatusBar style='auto' />
+            <WindowOrigin>
+              <SideInsets>
+                <CrashBoundary>
+                  <ToastProvider>
+                    <AuthGate>
+                      <AppProviders>
+                        <AppNavigationContainer>
+                          <RootNavigator />
+                        </AppNavigationContainer>
+                      </AppProviders>
+                    </AuthGate>
+                  </ToastProvider>
+                </CrashBoundary>
+              </SideInsets>
+            </WindowOrigin>
+          </>
+        )}
+      </LoadingHost>
     </SafeAreaProvider>
   );
 }
