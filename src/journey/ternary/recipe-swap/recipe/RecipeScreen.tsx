@@ -128,7 +128,9 @@ export default function RecipeScreen({ route }: Props) {
           ? t('journey.recipe.sharedByAt', { from, where })
           : t('journey.recipe.sharedBy', { from })}
       </Text>
-      <Text style={s.name}>{recipe.name}</Text>
+      <Text style={s.name} accessibilityRole='header'>
+        {recipe.name}
+      </Text>
 
       <GroupLabel>
         {items && (dish?.servings ?? 1) > 1

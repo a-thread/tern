@@ -184,7 +184,9 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
         keyboardShouldPersistTaps='handled'
       >
         <View style={s.head}>
-          <Text style={s.name}>{result.name}</Text>
+          <Text style={s.name} accessibilityRole='header'>
+            {result.name}
+          </Text>
           {result.brand || result.detail ? (
             <Text style={s.brand}>{result.brand ?? result.detail}</Text>
           ) : null}

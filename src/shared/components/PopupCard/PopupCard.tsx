@@ -7,6 +7,7 @@ import { lightColors } from '../../theme/palette';
 import { lightTheme } from '../../theme/themes';
 import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { t } from '../../i18n/i18n';
+import { useReduceMotion } from '../../hooks/useReduceMotion';
 
 export class PopupCardSize {
   /** The card's width; the confetti and route are laid out against it. */
@@ -36,21 +37,28 @@ export function PopupCard({
   const scale = useRef(new Animated.Value(0.85)).current;
   const opacity = useRef(new Animated.Value(0)).current;
 
+  const still = useReduceMotion();
+
   useEffect(() => {
+    if (still) scale.setValue(1);
     Animated.parallel([
       Animated.timing(opacity, {
         toValue: 1,
         duration: 200,
         useNativeDriver: true,
       }),
-      Animated.spring(scale, {
-        toValue: 1,
-        friction: 7,
-        tension: 80,
-        useNativeDriver: true,
-      }),
+      ...(still
+        ? []
+        : [
+            Animated.spring(scale, {
+              toValue: 1,
+              friction: 7,
+              tension: 80,
+              useNativeDriver: true,
+            }),
+          ]),
     ]).start();
-  }, [opacity, scale]);
+  }, [opacity, scale, still]);
 
   const close = () => navigation.goBack();
   // `navigate` would push a second set of tabs and leave the card mounted under it.

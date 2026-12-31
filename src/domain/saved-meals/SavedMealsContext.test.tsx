@@ -2,6 +2,7 @@ import React from 'react';
 import { renderHook, act, waitFor } from '@testing-library/react-native';
 
 import { createMemoryBackend, type Backend } from '../../BackendContext';
+import { RemountMemory } from '@shared/state/remountMemory';
 import { dayKey } from '@shared/utils/date';
 import { WaypointsProvider, useWaypoints } from '../waypoints/WaypointsContext';
 import { FoodProvider, useFood } from '../food/FoodContext';
@@ -309,6 +310,18 @@ describe('building a meal from scratch', () => {
     expect((outcome as { error: string }).error).toMatch(/already have/);
     expect(result.current.saved.draft).not.toBeNull(); // still open to fix
     expect(result.current.saved.meals).toHaveLength(1);
+  });
+
+  it('keeps the draft through a remount under the same person', async () => {
+    RemountMemory.ownedBy('a');
+    const first = await setup();
+    act(() => first.result.current.saved.startDraft());
+    act(() => first.result.current.saved.setDraftName('Snack'));
+    first.unmount();
+
+    const { result } = await setup();
+    expect(result.current.saved.draft).toMatchObject({ name: 'Snack' });
+    act(() => result.current.saved.discardDraft());
   });
 
   it('discarding leaves the meals alone', async () => {

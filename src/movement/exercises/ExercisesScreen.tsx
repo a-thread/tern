@@ -117,6 +117,7 @@ export default function ExercisesScreen({ navigation, route }: Props) {
                           })
                       : undefined
                   }
+                  rightControl
                   right={
                     e.source === MovementSource.Manual && canLog ? (
                       <Pressable
