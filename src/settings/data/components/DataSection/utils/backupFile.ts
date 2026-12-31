@@ -17,6 +17,15 @@ export enum ExportOutcome {
   Cancelled = 'cancelled',
 }
 
+/** An export is the whole log in plain text, so no copy of it stays in the cache. */
+function removeCached(file: File) {
+  try {
+    file.delete();
+  } catch (e) {
+    console.warn('Could not remove the cached export', e);
+  }
+}
+
 /**
  * Android uses a folder picker (its share sheet can't save to the device); iPhone's share
  * sheet has "Save to Files". Falls back to sharing the text.
@@ -53,12 +62,7 @@ export async function saveExport(
       dialogTitle: t('settings.backupFile.saveYourTernData'),
     });
   } finally {
-    // The whole log in plain text: don't leave it in the cache once it's been handed over.
-    try {
-      file.delete();
-    } catch (e) {
-      console.warn('Could not remove the cached export', e);
-    }
+    removeCached(file);
   }
   return { outcome: ExportOutcome.Shared };
 }
@@ -71,5 +75,10 @@ export async function pickExport(): Promise<string | null> {
     copyToCacheDirectory: true,
   });
   if (picked.canceled || !picked.assets.length) return null;
-  return new File(picked.assets[0].uri).text();
+  const file = new File(picked.assets[0].uri);
+  try {
+    return await file.text();
+  } finally {
+    removeCached(file);
+  }
 }

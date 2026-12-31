@@ -1,21 +1,11 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 
 import type { SavedMealsRepository } from './savedMeals.repository';
-import { RemountMemory } from '@shared/state/remountMemory';
 import { createRequiredContext } from '@shared/state/createRequiredContext';
 import { useLoader } from '@shared/hooks/useLoader';
 import { usePersist } from '@shared/hooks/usePersist';
 import { newId } from '@shared/utils/id';
 import type { FoodEntry } from '../food/models/foodEntry';
-import {
-  addItem,
-  draftFromMeal,
-  emptyDraft,
-  removeItemAt,
-  stepItemServings,
-  validateDraft,
-  type MealDraft,
-} from './models/mealDraft';
 import {
   cleanName,
   cleanServings,
@@ -30,16 +20,13 @@ import {
   type SavedMealItem,
 } from './models/savedMeals';
 import { t } from '@shared/i18n/i18n';
+import { useMealDraft, type MealDraftState } from './hooks/useMealDraft';
 
 type SaveOutcome =
   | { ok: true; replaced: boolean; meal: SavedMeal }
   | { ok: false; error: string };
 
-type CommitOutcome =
-  | { ok: true; meal: SavedMeal; created: boolean }
-  | { ok: false; error: string };
-
-type SavedMealsContextValue = {
+type SavedMealsContextValue = MealDraftState & {
   /** Sorted by name. */
   meals: SavedMeal[];
   ready: boolean;
@@ -68,18 +55,6 @@ type SavedMealsContextValue = {
   /** Returns an error message, or null on success. */
   renameMeal: (id: string, name: string) => string | null;
   deleteMeal: (id: string) => void;
-
-  draft: MealDraft | null;
-  /** Opens a draft: a copy of an existing meal, or an empty new one. */
-  startDraft: (mealId?: string) => void;
-  setDraftName: (name: string) => void;
-  /** How many servings the draft makes (whole, 1–100). */
-  setDraftServings: (servings: number) => void;
-  addDraftItem: (item: SavedMealItem) => void;
-  stepDraftItem: (index: number, delta: number) => void;
-  removeDraftItem: (index: number) => void;
-  discardDraft: () => void;
-  commitDraft: () => CommitOutcome;
 };
 
 const [SavedMealsContext, useSavedMeals] =
@@ -90,8 +65,6 @@ const [SavedMealsContext, useSavedMeals] =
 export { useSavedMeals };
 
 /** Optimistic edits; a failed write reloads the list. */
-const DRAFT = 'mealDraft';
-
 export function SavedMealsProvider({
   repo,
   children,
@@ -100,10 +73,6 @@ export function SavedMealsProvider({
   children: React.ReactNode;
 }) {
   const [meals, setMeals] = useState<SavedMeal[]>([]);
-  const [draft, setDraft] = useState<MealDraft | null>(
-    () => RemountMemory.get<MealDraft | null>(DRAFT) ?? null,
-  );
-  const draftRef = useRef<MealDraft | null>(draft);
   // The latest list, so saveMeal/renameMeal can decide synchronously.
   const latest = useRef<SavedMeal[]>([]);
   latest.current = meals;
@@ -260,101 +229,21 @@ export function SavedMealsProvider({
     [repo, persist, commit],
   );
 
-  // Drafts. The ref is updated straight away so a food picked and a screen
-  // change in the same moment see each other's result.
-  const changeDraft = useCallback((next: MealDraft | null) => {
-    draftRef.current = next;
-    RemountMemory.set(DRAFT, next);
-    setDraft(next);
-  }, []);
-
-  const startDraft = useCallback(
-    (mealId?: string) => {
-      const meal = mealId
-        ? latest.current.find((m) => m.id === mealId)
-        : undefined;
-      changeDraft(meal ? draftFromMeal(meal) : emptyDraft());
+  const storeMeal = useCallback(
+    (meal: SavedMeal) => {
+      const existing = latest.current.some((m) => m.id === meal.id);
+      commit(
+        sortMeals(
+          existing
+            ? latest.current.map((m) => (m.id === meal.id ? meal : m))
+            : [...latest.current, meal],
+        ),
+      );
+      persist(repo.save(meal));
     },
-    [changeDraft],
+    [repo, persist, commit],
   );
-
-  const setDraftName = useCallback(
-    (name: string) => {
-      if (draftRef.current) changeDraft({ ...draftRef.current, name });
-    },
-    [changeDraft],
-  );
-
-  const setDraftServings = useCallback(
-    (servings: number) => {
-      if (draftRef.current)
-        changeDraft({
-          ...draftRef.current,
-          servings: cleanServings(servings),
-        });
-    },
-    [changeDraft],
-  );
-
-  const addDraftItem = useCallback(
-    (item: SavedMealItem) => {
-      const d = draftRef.current ?? emptyDraft();
-      changeDraft({ ...d, items: addItem(d.items, item) });
-    },
-    [changeDraft],
-  );
-
-  const stepDraftItem = useCallback(
-    (index: number, delta: number) => {
-      const d = draftRef.current;
-      if (d)
-        changeDraft({ ...d, items: stepItemServings(d.items, index, delta) });
-    },
-    [changeDraft],
-  );
-
-  const removeDraftItem = useCallback(
-    (index: number) => {
-      const d = draftRef.current;
-      if (d) changeDraft({ ...d, items: removeItemAt(d.items, index) });
-    },
-    [changeDraft],
-  );
-
-  const discardDraft = useCallback(() => changeDraft(null), [changeDraft]);
-
-  const commitDraft = useCallback((): CommitOutcome => {
-    const d = draftRef.current;
-    if (!d)
-      return { ok: false, error: t('domain.savedMealsContext.thereIsNoMeal') };
-    const problem = validateDraft(d, latest.current);
-    if (problem) return { ok: false, error: problem };
-
-    const clean = cleanName(d.name);
-    const existing = d.id
-      ? latest.current.find((m) => m.id === d.id)
-      : undefined;
-    const meal: SavedMeal = existing
-      ? { ...existing, name: clean, items: d.items, servings: d.servings }
-      : {
-          id: d.id ?? newId(),
-          name: clean,
-          items: d.items,
-          servings: d.servings,
-          createdAt: new Date().toISOString(),
-        };
-
-    commit(
-      sortMeals(
-        existing
-          ? latest.current.map((m) => (m.id === meal.id ? meal : m))
-          : [...latest.current, meal],
-      ),
-    );
-    persist(repo.save(meal));
-    changeDraft(null);
-    return { ok: true, meal, created: !existing };
-  }, [repo, persist, commit, changeDraft]);
+  const mealDraft = useMealDraft(latest, storeMeal);
 
   const value = useMemo<SavedMealsContextValue>(
     () => ({
@@ -366,15 +255,7 @@ export function SavedMealsProvider({
       saveSharedMeal,
       renameMeal,
       deleteMeal,
-      draft,
-      startDraft,
-      setDraftName,
-      setDraftServings,
-      addDraftItem,
-      stepDraftItem,
-      removeDraftItem,
-      discardDraft,
-      commitDraft,
+      ...mealDraft,
     }),
     [
       meals,
@@ -385,15 +266,7 @@ export function SavedMealsProvider({
       saveSharedMeal,
       renameMeal,
       deleteMeal,
-      draft,
-      startDraft,
-      setDraftName,
-      setDraftServings,
-      addDraftItem,
-      stepDraftItem,
-      removeDraftItem,
-      discardDraft,
-      commitDraft,
+      mealDraft,
     ],
   );
 

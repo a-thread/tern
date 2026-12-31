@@ -111,10 +111,18 @@ export function DataSection() {
         try {
           // On the phone, Tern reloads itself once the data is gone.
           await data.deleteAll();
-          if (signedIn) await auth?.signOut();
         } catch (e) {
           console.warn('Could not delete data', e);
           toast.show(t('settings.dataSection.couldntDeleteYourData'));
+          setBusy(false);
+          return;
+        }
+        // The data is gone, so ending the session is best effort.
+        try {
+          if (signedIn) await auth?.signOut();
+        } catch (e) {
+          console.warn('Could not sign out after deleting the data', e);
+          toast.show(t('settings.logOutSection.couldntLogOutPlease'));
           setBusy(false);
         }
       },
