@@ -16,14 +16,14 @@ class Rewording {
       [/\bomlette/, 'omelet'],
     ],
     [Lang.Es]: [
-      [/^(una? )?(vaso|taza|rebanada|plato|trozo|porcion|lata)s? de /, ''],
+      [/^(una? )?(vaso|taza|rebanada|plato|trozo|porcione?|lata)s? de /, ''],
       [/ en agua\b/, ''],
       [/\bvino tinto\b/, 'vino rojo'],
       [/\bhuevos? duros?\b/, 'huevo cocido'],
       [/\byogurth\b/, 'yogurt'],
     ],
     [Lang.Pt]: [
-      [/^(uma? )?(copo|xicara|fatia|prato|pedaco|porcao|lata)s? de /, ''],
+      [/^(uma? )?(copo|xicara|fatia|prato|pedaco|porcao|porcoe|lata)s? de /, ''],
       [/\bvinho tinto\b/, 'vinho vermelho'],
     ],
   };
@@ -35,7 +35,7 @@ class Rewording {
     ],
   };
   /** Less than this left over would match nearly anything. */
-  static readonly MIN_LETTERS = 3;
+  static readonly MIN_LETTERS = 2;
 }
 
 const apply = (text: string, [from, to]: Rule) =>

@@ -16,5 +16,8 @@ export function correctedQuery(
   const respelt = respell(query, index.vocabulary, ownBrandWords(yours));
   const finds = (q: string) =>
     hasCommonFood(index, q) || yours.some((r) => matchesQuery(r, q));
-  return reword(respelt ?? query, finds) ?? respelt;
+  // As typed first: respelling can turn an amount into a food ("porção" into "porco").
+  return (
+    reword(query, finds) ?? (respelt && reword(respelt, finds)) ?? respelt
+  );
 }
