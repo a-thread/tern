@@ -15,6 +15,8 @@ describe('createSupabaseAuthRepository', () => {
       signUp: answers(refused),
       resetPasswordForEmail: answers(refused),
       updateUser: answers(refused),
+      // Offline: the session stays, so the screen has to say it didn't log out.
+      signOut: answers(refused),
     });
     await expect(repo.signIn('a@b.co', 'pw')).rejects.toBe(refused);
     await expect(repo.signUp('a@b.co', 'pw', 'tern://', {})).rejects.toBe(
@@ -24,6 +26,7 @@ describe('createSupabaseAuthRepository', () => {
       refused,
     );
     await expect(repo.updatePassword('pw')).rejects.toBe(refused);
+    await expect(repo.signOut()).rejects.toBe(refused);
   });
 
   it('sends the sign-up’s redirect and name', async () => {
