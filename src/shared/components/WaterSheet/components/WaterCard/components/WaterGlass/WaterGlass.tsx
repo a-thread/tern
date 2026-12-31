@@ -73,7 +73,7 @@ export default function WaterGlass({
   const level = useRef(new Animated.Value(target)).current;
   // 0 at the start of a pour, 1 once the water has settled.
   const pour = useRef(new Animated.Value(1)).current;
-  const first = useRef(true);
+  const settled = useRef({ target, pourKey });
   const [shownLevel, setShownLevel] = useState(target);
   const [time, setTime] = useState(1);
   const still = useReduceMotion();
@@ -88,16 +88,16 @@ export default function WaterGlass({
   }, [level, pour]);
 
   useEffect(() => {
-    // Opening the sheet shows the glass as it is, with no pour.
-    if (first.current) {
-      first.current = false;
-      return;
-    }
+    // Only water going in or out pours: not opening the sheet, nor the setting changing.
+    const last = settled.current;
+    const changed = last.target !== target || last.pourKey !== pourKey;
+    settled.current = { target, pourKey };
     if (still) {
       level.setValue(target);
       pour.setValue(1);
       return;
     }
+    if (!changed) return;
     pour.setValue(0);
     Animated.parallel([
       Animated.timing(level, {

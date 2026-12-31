@@ -1,6 +1,6 @@
 import React from 'react';
 import { Animated, Text } from 'react-native';
-import { render } from '@testing-library/react-native';
+import { act, render } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { BottomSheet } from './BottomSheet';
@@ -14,9 +14,9 @@ const metrics = {
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
-const sheet = (visible: boolean) => (
+const sheet = (visible: boolean, onHidden?: () => void) => (
   <SafeAreaProvider initialMetrics={metrics}>
-    <BottomSheet visible={visible} onClose={() => {}}>
+    <BottomSheet visible={visible} onClose={() => {}} onHidden={onHidden}>
       <Text>Body</Text>
     </BottomSheet>
   </SafeAreaProvider>
@@ -32,5 +32,17 @@ describe('BottomSheet with reduce motion', () => {
     expect(durations.filter((d) => d === 0)).toHaveLength(2);
     expect(durations).toHaveLength(4);
     timing.mockRestore();
+  });
+
+  it('still lets the modal go once closed', () => {
+    jest.useFakeTimers();
+    const onHidden = jest.fn();
+    const ui = render(sheet(true, onHidden));
+    act(() => jest.advanceTimersByTime(1000));
+    ui.rerender(sheet(false, onHidden));
+    act(() => jest.advanceTimersByTime(1000));
+    expect(onHidden).toHaveBeenCalledTimes(1);
+    expect(ui.queryByText('Body')).toBeNull();
+    jest.useRealTimers();
   });
 });
