@@ -44,6 +44,7 @@ export function ScorePips({
             n === value && s.pipCurrent,
           ]}
           accessibilityRole='button'
+          accessibilityState={{ selected: n === value }}
           accessibilityLabel={t('checkIn.checkIn.setTo', {
             label: label.toLowerCase(),
             score: n,
