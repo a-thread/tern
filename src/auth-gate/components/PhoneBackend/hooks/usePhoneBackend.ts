@@ -12,14 +12,17 @@ import {
 } from '@/BackendContext';
 import { copyToPhone, lapsedData } from '@/accountMoves';
 import { type LapsedAccount } from '../models/lapsedAccount';
+import type { DataRepository } from '@/domain/settings/data.repository';
 
 /** Opened once and kept across sign-ins; `lapsed` copies the account's log down first. */
 export function usePhoneBackend({
   lapsed,
   signedOut = false,
+  signedIn,
 }: {
   lapsed?: LapsedAccount;
   signedOut?: boolean;
+  signedIn?: DataRepository;
 }) {
   const toast = useToast();
   const [backend, setBackend] = useState<Backend | null>(null);
@@ -46,6 +49,9 @@ export function usePhoneBackend({
           await stopSyncing(db);
           await local.data!.deleteAll();
         }
+      }
+      if (signedIn) {
+        return { ...local, data: lapsedData(local.data!, signedIn) };
       }
       if (lapsedFor && account) {
         try {
@@ -87,7 +93,16 @@ export function usePhoneBackend({
     return () => {
       live = false;
     };
-  }, [toast, lapsedFor, account, notice, failedNotice, always, signedOut]);
+  }, [
+    toast,
+    lapsedFor,
+    account,
+    notice,
+    failedNotice,
+    always,
+    signedOut,
+    signedIn,
+  ]);
 
   return { backend, lapsedFor };
 }
