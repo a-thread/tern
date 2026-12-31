@@ -161,6 +161,29 @@ describe('sync engine', () => {
     expect(await outbox(db)).toBe(0);
   });
 
+  it('keeps a change the account refused waiting, and sends it once it’s taken', async () => {
+    const account = createFakeServer();
+    const { db, engine } = await phone(account.server);
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    await mood(db, '2026-11-27', 2);
+    await mood(db, '2026-11-28', 3);
+    const push = account.server.push;
+    account.server.push = async (changes) => {
+      await push(changes.slice(0, 1));
+      return [{ index: 1, error: 'violates check constraint' }];
+    };
+
+    await engine.sync();
+    expect(await engine.pending()).toBe(1);
+    expect(await moodOn(db, '2026-11-28')).toBe(3);
+
+    account.server.push = push;
+    await engine.sync();
+    expect(await engine.pending()).toBe(0);
+    expect(account.rows('mood_checkins')).toHaveLength(2);
+    warn.mockRestore();
+  });
+
   it('brings two phones into step, the later edit winning', async () => {
     const account = createFakeServer();
     const a = await phone(account.server);
