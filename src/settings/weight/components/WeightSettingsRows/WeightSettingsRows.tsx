@@ -65,6 +65,12 @@ export function WeightSettingsRows() {
                   value={formatGoal(settings.weightGoalLb)}
                   onDecrement={() => stepGoal(-1)}
                   onIncrement={() => stepGoal(1)}
+                  decrementLabel={t(
+                    'settings.weightSettingsRows.lowerGoalWeight',
+                  )}
+                  incrementLabel={t(
+                    'settings.weightSettingsRows.raiseGoalWeight',
+                  )}
                   valueMinWidth={52}
                 />
                 <Pressable
