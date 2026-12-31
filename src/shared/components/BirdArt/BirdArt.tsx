@@ -23,12 +23,20 @@ interface BirdArtProps {
   color?: string;
   /** Fills the art's holes with this, so nothing behind shows through. */
   backing?: string;
+  /** Keeps the navy cap in dark mode, for a bird over a painted sky rather than the page. */
+  navyCap?: boolean;
   /** The frame showing (0–15), driven by an animation that cuts between whole numbers. */
   frame: Animated.AnimatedInterpolation<number>;
 }
 
 /** The flying tern, one frame of its sprite sheet at a time. Says nothing to a screen reader. */
-export default function BirdArt({ size, color, backing, frame }: BirdArtProps) {
+export default function BirdArt({
+  size,
+  color,
+  backing,
+  navyCap,
+  frame,
+}: BirdArtProps) {
   const { colors } = useTheme();
   // One uniform scale on both axes, so the bird is never squished.
   const frameW = size * BirdSheet.ART_SCALE;
@@ -68,7 +76,7 @@ export default function BirdArt({ size, color, backing, frame }: BirdArtProps) {
             />
           ) : null}
           <Image
-            source={colors === darkColors ? Sheet.DARK : Sheet.SOURCE}
+            source={colors === darkColors && !navyCap ? Sheet.DARK : Sheet.SOURCE}
             resizeMode='stretch'
             resizeMethod='none'
             tintColor={color}
