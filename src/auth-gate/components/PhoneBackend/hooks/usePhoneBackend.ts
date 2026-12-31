@@ -74,7 +74,11 @@ export function usePhoneBackend({
               (await getLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT)) ===
               lapsedFor,
           }
-        : local;
+        : // There is no account here: erasing the phone's log also forgets one it synced with.
+          {
+            ...local,
+            data: { ...local.data!, deleteAll: local.data!.deleteAccount },
+          };
     };
     open().then(
       (next) => live && setBackend(next),
