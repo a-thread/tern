@@ -2,7 +2,9 @@ import { Platform } from 'react-native';
 import * as Sharing from 'expo-sharing';
 import { Directory, File } from 'expo-file-system';
 
-import { ExportOutcome, saveExport } from './backupFile';
+import * as DocumentPicker from 'expo-document-picker';
+
+import { ExportOutcome, pickExport, saveExport } from './backupFile';
 import type { TernExport } from '@/domain/settings/models/ternExport';
 
 const mockWrite = jest.fn();
@@ -15,6 +17,7 @@ jest.mock('expo-file-system', () => ({
     create: jest.fn(),
     delete: jest.fn(),
     write: jest.fn(),
+    text: jest.fn(async () => '{}'),
     uri: 'file:///cache/tern-export.json',
   })),
   Paths: { cache: 'file:///cache' },
@@ -23,7 +26,7 @@ jest.mock('expo-sharing', () => ({
   isAvailableAsync: jest.fn(async () => true),
   shareAsync: jest.fn(async () => {}),
 }));
-jest.mock('expo-document-picker', () => ({}));
+jest.mock('expo-document-picker', () => ({ getDocumentAsync: jest.fn() }));
 
 const copy = {
   exportedAt: '2026-10-21T08:00:00.000Z',
@@ -87,5 +90,33 @@ describe('saveExport on iPhone', () => {
     await expect(saveExport(copy)).rejects.toThrow('gone');
     const cached = (File as unknown as jest.Mock).mock.results[0].value;
     expect(cached.delete).toHaveBeenCalled();
+  });
+});
+
+describe('pickExport', () => {
+  const choose = () =>
+    jest.mocked(DocumentPicker.getDocumentAsync).mockResolvedValue({
+      canceled: false,
+      assets: [{ uri: 'file:///cache/picked.json' }],
+    } as never);
+  const picked = () => (File as unknown as jest.Mock).mock.results[0].value;
+
+  it('removes the picker’s copy of the log once it is read', async () => {
+    choose();
+    expect(await pickExport()).toBe('{}');
+    expect(picked().delete).toHaveBeenCalled();
+  });
+
+  it('removes it even when it cannot be read', async () => {
+    choose();
+    jest.mocked(File).mockImplementationOnce(
+      () =>
+        ({
+          text: jest.fn().mockRejectedValue(new Error('unreadable')),
+          delete: jest.fn(),
+        }) as never,
+    );
+    await expect(pickExport()).rejects.toThrow('unreadable');
+    expect(picked().delete).toHaveBeenCalled();
   });
 });
