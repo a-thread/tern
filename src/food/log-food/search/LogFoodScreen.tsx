@@ -16,6 +16,7 @@ import { useFood } from '@/domain/food/FoodContext';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import { useMealCheckIns } from '@/domain/meal-check-ins/MealCheckInsContext';
 import { useSessionAdditions } from '../hooks/useSessionAdditions';
+import { useAnnounceAddition } from '../hooks/useAnnounceAddition';
 import { useFoodLookup } from './hooks/useFoodLookup';
 import AddedBanner from '../components/AddedBanner/AddedBanner';
 import { FoodGroup } from './components/FoodGroup/FoodGroup';
@@ -43,6 +44,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   // choosing foods for a saved meal: those go to the meal being edited.)
   const added = useSessionAdditions();
   const addedMessage = pickMode ? null : describeAdditions(added);
+  useAnnounceAddition(addedMessage, navigation);
   const { draft, startDraft } = useSavedMeals();
   const filters = pickMode
     ? Object.values(FoodFilter).filter((f) => f !== FoodFilter.Meals)
