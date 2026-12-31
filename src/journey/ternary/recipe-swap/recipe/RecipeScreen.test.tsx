@@ -94,6 +94,7 @@ describe('a shared recipe', () => {
   it('shows its amounts and servings, never its nutrition', async () => {
     open();
     expect(await screen.findByText('2 × 1 cup')).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Lentil soup' })).toBeTruthy();
     expect(screen.getByText('1 can (400 ml)')).toBeTruthy();
     expect(screen.getByText('What’s in it · makes 4')).toBeTruthy();
     expect(screen.queryByText(/calorie|kcal|680|445/i)).toBeNull();

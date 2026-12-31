@@ -78,7 +78,9 @@ export function AuthLayout({
                 <TernLogo style={s.markImage} />
               </View>
             ) : null}
-            <Text style={s.title}>{title}</Text>
+            <Text style={s.title} accessibilityRole='header'>
+              {title}
+            </Text>
             <Text style={s.subtitle}>{subtitle}</Text>
             {children}
           </ScrollView>

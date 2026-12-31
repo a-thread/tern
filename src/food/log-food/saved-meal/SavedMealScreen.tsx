@@ -19,6 +19,7 @@ import type { LogFoodStackParamList } from '../navigation';
 import { MealAdder, useMealAdder } from '../components/MealAdder/MealAdder';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
+import { useAnnounce } from '@shared/hooks/useAnnounce';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'SavedMeal'>;
 
@@ -34,6 +35,7 @@ export default function SavedMealScreen({ navigation, route }: Props) {
 
   const [name, setName] = useState(saved?.name ?? '');
   const [nameError, setNameError] = useState<string | null>(null);
+  useAnnounce(nameError);
   // Follow the stored name when it changes from elsewhere (e.g. after a refresh).
   useEffect(() => {
     if (saved) setName(saved.name);
@@ -113,7 +115,11 @@ export default function SavedMealScreen({ navigation, route }: Props) {
             accessibilityLabel={t('food.savedMeal.mealName')}
             style={s.name}
           />
-          {nameError ? <Text style={s.error}>{nameError}</Text> : null}
+          {nameError ? (
+            <Text style={s.error} accessibilityLiveRegion='polite'>
+              {nameError}
+            </Text>
+          ) : null}
           <Text style={s.sub}>{adder.summary}</Text>
         </View>
 

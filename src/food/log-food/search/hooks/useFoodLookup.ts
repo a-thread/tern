@@ -10,7 +10,6 @@ import {
   CommonSearch,
   searchCommonFoods,
 } from '@/domain/common-foods/models/commonFoods';
-import { ownBrandWords, respell } from '@/domain/food/models/spelling';
 import {
   FoodRanking,
   matchesQuery,
@@ -21,6 +20,7 @@ import {
 import { filterFoods } from '../../models/recentFoods';
 import { filterRecentMeals } from '../../models/recentMeals';
 import { filterMeals } from '@/domain/saved-meals/models/savedMeals';
+import { correctedQuery } from '../models/correctedQuery';
 import { asExamples, isFreeMiss } from '../models/packagedMatches';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import { useLoggedFoods } from '../../hooks/useLoggedFoods';
@@ -113,10 +113,9 @@ export function useFoodLookup({
   );
 
   // On the phone, so on every keystroke.
-  const yourBrands = useMemo(() => ownBrandWords(logged.mine), [logged.mine]);
   const respelt = useMemo(
-    () => (searching ? respell(trimmed, index.vocabulary, yourBrands) : null),
-    [index, yourBrands, trimmed, searching],
+    () => (searching ? correctedQuery(trimmed, index, logged.mine) : null),
+    [index, logged.mine, trimmed, searching],
   );
   const mine = useMemo(
     () =>

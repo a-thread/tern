@@ -238,7 +238,7 @@ export function AdaptiveTargetCard() {
 
       <BottomSheet visible={info} onClose={() => setInfo(false)}>
         <View style={s.sheetTop}>
-          <Text style={s.sheetTitle}>
+          <Text style={s.sheetTitle} accessibilityRole='header'>
             {t('settings.adaptiveTargetCard.howTheAdaptiveTarget')}
           </Text>
           <Pressable

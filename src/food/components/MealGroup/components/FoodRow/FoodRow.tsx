@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { font, radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Chevron } from '@shared/components/ui';
+import { Chevron, WordsButton } from '@shared/components/ui';
 import { TierDot } from '@shared/components/TierDot/TierDot';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
@@ -27,9 +27,25 @@ export function FoodRow({
 }) {
   const { colors, tierColors } = useTheme();
   const s = useStyles();
+  // A screen reader can't reach "Ate this" inside a row that is one button, so then only the
+  // words are its button.
+  const split = !!onPress && !!onAte;
+  const words = (
+    <>
+      <Text style={s.name}>{item.name}</Text>
+      <Text style={s.sub}>
+        {item.planned ? t('food.food.planned') : ''}
+        {servingsText(item.servings, item.servingLabel)}
+        {item.tierOverridden ? t('food.food.custom') : ''}
+      </Text>
+    </>
+  );
   return (
     <Pressable
-      accessibilityRole={onPress ? 'button' : undefined}
+      accessible={!split}
+      // Or TalkBack still stops on the row, with nothing to call it.
+      focusable={!split}
+      accessibilityRole={onPress && !split ? 'button' : undefined}
       style={[s.row, item.planned && s.planned]}
       android_ripple={onPress ? { color: colors.doveTint } : undefined}
       onPress={onPress}
@@ -42,14 +58,11 @@ export function FoodRow({
           showNumber={showTierNumber}
         />
       ) : null}
-      <View style={{ flex: 1 }}>
-        <Text style={s.name}>{item.name}</Text>
-        <Text style={s.sub}>
-          {item.planned ? t('food.food.planned') : ''}
-          {servingsText(item.servings, item.servingLabel)}
-          {item.tierOverridden ? t('food.food.custom') : ''}
-        </Text>
-      </View>
+      {split ? (
+        <WordsButton onPress={onPress}>{words}</WordsButton>
+      ) : (
+        <View style={{ flex: 1 }}>{words}</View>
+      )}
       {onAte ? (
         <Pressable
           onPress={onAte}

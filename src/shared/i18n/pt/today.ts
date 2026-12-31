@@ -166,7 +166,7 @@ export const today: Messages<typeof en> = {
     yourTargetCouldBe:
       'Sua meta pode ser {{suggestion}} (atual: {{calorieTarget}})',
     whyYoureSeeingThis:
-      'Você está vendo isto porque a meta adaptável está ativada. Pelo que você registrou e pela tendência do peso nos últimos {{windowDays}} dias, você gasta cerca de {{kcal}} por dia.',
+      'Você está vendo isto porque a meta adaptativa está ativada. Pelo que você registrou e pela tendência do peso nos últimos {{windowDays}} dias, você gasta cerca de {{kcal}} por dia.',
     onlyASuggestion:
       'É só uma sugestão, e nunca muda mais de 100 por semana. Nada muda a menos que você toque em Usar.',
     use: 'Usar {{suggestion}}',

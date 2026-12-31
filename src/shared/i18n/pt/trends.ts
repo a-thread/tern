@@ -72,7 +72,7 @@ export const trends: Messages<typeof en> = {
     trend: 'Tendência',
     trendLastMonth: 'Tendência · último mês',
     trendWithGoal: 'Tendência · meta {{goal}}',
-    fromGoal: 'A {{amount}} da meta',
+    fromGoal: 'a {{amount}} da meta',
     point: 'tendência {{weight}}',
     noChange: 'Sem mudança',
     band: 'A faixa sombreada mostra uma oscilação típica do dia a dia: variação normal, não mudança.',

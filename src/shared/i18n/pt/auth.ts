@@ -91,7 +91,8 @@ export const auth: Messages<typeof en> = {
     onlineFoodSearch: 'Busque produtos embalados e do USDA pelo nome',
     calorieTargetThatLearns:
       'Uma meta de calorias que aprende com o seu registro',
-    ternariesWithFriends: 'Bandos: voem uma ave compartilhada com amigos',
+    ternariesWithFriends:
+      'Bandos: voem com um pássaro compartilhado entre amigos',
     trackingStaysFree: 'Registrar no Tern é grátis. O Tern Plus adiciona mais.',
     startFreeTrial: 'Começar o teste grátis',
     reminderBeforeTrialEnds_one:

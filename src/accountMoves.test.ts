@@ -400,4 +400,37 @@ describe('lapsedData', () => {
     expect(await restDays(s.phoneRest)).toEqual([]);
     expect(await restDays(s.accountRest)).toEqual([]);
   });
+
+  async function lapsed() {
+    const s = await sides();
+    const engine = createSyncEngine(
+      s.phoneDb,
+      createLocalDbSyncServer(s.accountDb),
+    );
+    await joinAccount(engine, s.phone, s.account, s.phoneDb, 'me', true);
+    await s.phoneRest.add('2026-10-18');
+    await engine.sync();
+    return { ...s, engine, data: lapsedData(s.phone, s.account) };
+  }
+
+  it('leaves no erasure waiting to be sent to the account later', async () => {
+    const s = await lapsed();
+    await s.data.deleteAll();
+    expect(await s.engine.pending()).toBe(0);
+  });
+
+  it('keeps what is logged after deleting the account when another is made', async () => {
+    const s = await lapsed();
+    await s.data.deleteAccount();
+    await s.phoneRest.add('2026-10-20');
+    await joinAccount(
+      s.engine,
+      s.phone,
+      s.account,
+      s.phoneDb,
+      'new-account',
+      true,
+    );
+    expect(await restDays(s.phoneRest)).toEqual(['2026-10-20']);
+  });
 });

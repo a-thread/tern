@@ -13,7 +13,9 @@ export default function TrailScreen() {
 
   return (
     <PopupCard colors={gradients.journey} journeyLink={false}>
-      <Text style={popup.title}>{t('journey.trail.yourTernsTrail')}</Text>
+      <Text style={popup.title} accessibilityRole='header'>
+        {t('journey.trail.yourTernsTrail')}
+      </Text>
       <Text style={popup.label}>{t('journey.trail.aThankYouFor')}</Text>
       {supporter ? <TrailPicker /> : null}
       <Text style={[popup.soft, s.note]}>

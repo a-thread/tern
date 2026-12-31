@@ -12,14 +12,17 @@ import {
 } from '@/BackendContext';
 import { copyToPhone, lapsedData } from '@/accountMoves';
 import { type LapsedAccount } from '../models/lapsedAccount';
+import type { DataRepository } from '@/domain/settings/data.repository';
 
 /** Opened once and kept across sign-ins; `lapsed` copies the account's log down first. */
 export function usePhoneBackend({
   lapsed,
   signedOut = false,
+  signedIn,
 }: {
   lapsed?: LapsedAccount;
   signedOut?: boolean;
+  signedIn?: DataRepository;
 }) {
   const toast = useToast();
   const [backend, setBackend] = useState<Backend | null>(null);
@@ -47,6 +50,9 @@ export function usePhoneBackend({
           await local.data!.deleteAll();
         }
       }
+      if (signedIn) {
+        return { ...local, data: lapsedData(local.data!, signedIn) };
+      }
       if (lapsedFor && account) {
         try {
           const copied = await copyToPhone(account, local.data!, db, lapsedFor);
@@ -68,7 +74,11 @@ export function usePhoneBackend({
               (await getLocalMeta(db, LocalMetaKey.COPIED_FROM_ACCOUNT)) ===
               lapsedFor,
           }
-        : local;
+        : // There is no account here: erasing the phone's log also forgets one it synced with.
+          {
+            ...local,
+            data: { ...local.data!, deleteAll: local.data!.deleteAccount },
+          };
     };
     open().then(
       (next) => live && setBackend(next),
@@ -83,7 +93,16 @@ export function usePhoneBackend({
     return () => {
       live = false;
     };
-  }, [toast, lapsedFor, account, notice, failedNotice, always, signedOut]);
+  }, [
+    toast,
+    lapsedFor,
+    account,
+    notice,
+    failedNotice,
+    always,
+    signedOut,
+    signedIn,
+  ]);
 
   return { backend, lapsedFor };
 }
