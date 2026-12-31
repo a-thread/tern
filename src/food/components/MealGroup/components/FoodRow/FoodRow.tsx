@@ -27,9 +27,23 @@ export function FoodRow({
 }) {
   const { colors, tierColors } = useTheme();
   const s = useStyles();
+  // A screen reader can't reach "Ate this" inside a row that is one button, so then only the
+  // words are its button.
+  const split = !!onPress && !!onAte;
+  const words = (
+    <>
+      <Text style={s.name}>{item.name}</Text>
+      <Text style={s.sub}>
+        {item.planned ? t('food.food.planned') : ''}
+        {servingsText(item.servings, item.servingLabel)}
+        {item.tierOverridden ? t('food.food.custom') : ''}
+      </Text>
+    </>
+  );
   return (
     <Pressable
-      accessibilityRole={onPress ? 'button' : undefined}
+      accessible={!split}
+      accessibilityRole={onPress && !split ? 'button' : undefined}
       style={[s.row, item.planned && s.planned]}
       android_ripple={onPress ? { color: colors.doveTint } : undefined}
       onPress={onPress}
@@ -42,14 +56,18 @@ export function FoodRow({
           showNumber={showTierNumber}
         />
       ) : null}
-      <View style={{ flex: 1 }}>
-        <Text style={s.name}>{item.name}</Text>
-        <Text style={s.sub}>
-          {item.planned ? t('food.food.planned') : ''}
-          {servingsText(item.servings, item.servingLabel)}
-          {item.tierOverridden ? t('food.food.custom') : ''}
-        </Text>
-      </View>
+      {split ? (
+        <Pressable
+          style={{ flex: 1 }}
+          onPress={onPress}
+          android_ripple={{ color: colors.doveTint }}
+          accessibilityRole='button'
+        >
+          {words}
+        </Pressable>
+      ) : (
+        <View style={{ flex: 1 }}>{words}</View>
+      )}
       {onAte ? (
         <Pressable
           onPress={onAte}
