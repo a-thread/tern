@@ -1,6 +1,7 @@
 import type { LocalDb } from '@shared/backend/localDb';
 import { LocalSchema } from '@shared/backend/localSchema';
 import { LocalMetaKey, setLocalMeta } from '@shared/backend/localMeta';
+import { stopSyncing } from '@shared/backend/sync/syncEngine';
 import type { DataRepository } from './data.repository';
 import type { TernExport } from './models/ternExport';
 import {
@@ -59,8 +60,11 @@ export function createLocalDataRepository(db: LocalDb): DataRepository {
     },
 
     deleteAll,
-    // There is no account on the phone: deleting it is deleting what it holds.
-    deleteAccount: deleteAll,
+    // For a phone that isn't syncing: left on, the erasure would be sent at the next sign-in.
+    async deleteAccount() {
+      await stopSyncing(db);
+      await deleteAll();
+    },
 
     async importAll(copy, options) {
       const before = await rowCount();
