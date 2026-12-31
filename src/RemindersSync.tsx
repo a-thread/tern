@@ -7,12 +7,16 @@ import { useUnwellDays } from './domain/unwell-days/UnwellDaysContext';
 import { useDoneToday } from './useDoneToday';
 import { DayState } from '@shared/models/dayState';
 import { useSettings } from './domain/settings/SettingsContext';
-import { syncReminders, SyncResult } from './domain/settings/reminders';
+import {
+  clearReminders,
+  syncReminders,
+  SyncResult,
+} from './domain/settings/reminders';
 import { syncStreakAlerts } from './domain/settings/streakAlertSync';
 import { t } from '@shared/i18n/i18n';
 
 export function RemindersSync() {
-  const { settings, ready, updateSettings } = useSettings();
+  const { settings, ready, loaded, updateSettings } = useSettings();
   const toast = useToast();
   const today = useDayKey();
   const activity = useActivity();
@@ -81,6 +85,15 @@ export function RemindersSync() {
       });
     }
   }, [ready, onboarding, choiceKey, anyOn, updateSettings]);
+
+  // An erased or signed-out log leaves its reminders (medication names included) on the phone.
+  useEffect(() => {
+    if (!ready || !loaded || onboarding.wizardDone) return;
+    lastKey.current = null;
+    clearReminders().catch((e) =>
+      console.warn('Could not cancel reminders', e),
+    );
+  }, [ready, loaded, onboarding.wizardDone]);
 
   useEffect(() => {
     // Wait until completion state is ready before scheduling.

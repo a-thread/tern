@@ -1,6 +1,6 @@
 # Search scorecard
 
-218 queries in English, Spanish and Portuguese, run through the real ranking code, to judge
+425 queries in English, Spanish and Portuguese, run through the real ranking code, to judge
 ranking and typo-tolerance changes by. No network: database answers are recorded.
 
 ```
@@ -34,18 +34,18 @@ cases are in [`scorecard/`](../src/food/log-food/search/scorecard).
 
 ## Baseline (December 2026)
 
-| Category   | en      | es    | pt    | all     |
-| ---------- | ------- | ----- | ----- | ------- |
-| everyday   | 29/29   | 12/12 | 11/11 | 52/52   |
-| multi-word | 36/36   | 16/16 | 16/16 | 68/68   |
-| plurals    | 8/8     | 4/4   | 4/4   | 16/16   |
-| accents    | -       | 6/6   | 6/6   | 12/12   |
-| brand      | 7/7     | 3/3   | 3/3   | 13/13   |
-| repeats    | 5/5     | -     | -     | 5/5     |
-| half-typed | 11/11   | 4/4   | 4/4   | 19/19   |
-| typos      | 15/16   | 7/7   | 6/6   | 28/29   |
-| history    | 3/4     | -     | -     | 3/4     |
-| total      | 114/116 | 52/52 | 50/50 | 216/218 |
+| Category   | en      | es      | pt      | all     |
+| ---------- | ------- | ------- | ------- | ------- |
+| everyday   | 57/58   | 43/43   | 36/38   | 136/139 |
+| multi-word | 62/68   | 28/31   | 26/27   | 116/126 |
+| plurals    | 11/11   | 13/13   | 7/7     | 31/31   |
+| accents    | -       | 11/11   | 16/16   | 27/27   |
+| brand      | 7/7     | 3/3     | 3/3     | 13/13   |
+| repeats    | 5/5     | -       | -       | 5/5     |
+| half-typed | 17/17   | 7/7     | 7/7     | 31/31   |
+| typos      | 23/24   | 12/13   | 10/12   | 45/49   |
+| history    | 3/4     | -       | -       | 3/4     |
+| total      | 185/194 | 117/121 | 105/110 | 407/425 |
 
 ## Recorded answers
 
