@@ -35,7 +35,9 @@ export function DayOptionsSheet({
   return (
     <BottomSheet visible={visible} onClose={onClose}>
       <View style={s.top}>
-        <Text style={s.title}>{t('today.dayOptions.today')}</Text>
+        <Text style={s.title} accessibilityRole='header'>
+          {t('today.dayOptions.today')}
+        </Text>
         <Pressable
           onPress={onClose}
           hitSlop={10}

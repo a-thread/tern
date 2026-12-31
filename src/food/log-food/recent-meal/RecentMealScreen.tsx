@@ -71,7 +71,9 @@ export default function RecentMealScreen({ navigation, route }: Props) {
         keyboardShouldPersistTaps='handled'
       >
         <View style={s.head}>
-          <Text style={s.name}>{recent.title}</Text>
+          <Text style={s.name} accessibilityRole='header'>
+            {recent.title}
+          </Text>
           <Text style={s.sub}>{adder.summary}</Text>
         </View>
 

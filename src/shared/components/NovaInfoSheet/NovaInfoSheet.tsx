@@ -32,7 +32,7 @@ export function NovaInfoSheet({
   return (
     <BottomSheet visible={visible} onClose={onClose}>
       <View style={s.top}>
-        <Text style={s.title}>
+        <Text style={s.title} accessibilityRole='header'>
           {t('shared.novaInfoSheet.aboutProcessingLevels')}
         </Text>
         <Pressable

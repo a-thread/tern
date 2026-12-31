@@ -33,7 +33,7 @@ const page = (props: Partial<React.ComponentProps<typeof SheetPage>> = {}) => {
 describe('SheetPage', () => {
   it('shows the title, heading and body, with Save at the top and as a big button', () => {
     const { ui, save, cancel } = page();
-    ui.getByText('How did you sleep?');
+    ui.getByRole('header', { name: 'How did you sleep?' });
     ui.getByText('Today');
     ui.getByText('Body');
     const saves = ui.getAllByText('Save', { includeHiddenElements: true });

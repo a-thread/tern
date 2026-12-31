@@ -77,7 +77,9 @@ export function SheetPage({
       >
         {heading ? (
           <View style={s.head}>
-            <Text style={s.heading}>{heading}</Text>
+            <Text style={s.heading} accessibilityRole='header'>
+              {heading}
+            </Text>
             {subheading ? <Text style={s.sub}>{subheading}</Text> : null}
           </View>
         ) : null}
