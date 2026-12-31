@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, Pressable, ViewStyle } from 'react-native';
 import { font, radius, space } from '../../theme';
 import { themedStyles, useTheme } from '../../theme/useTheme';
 import { Chevron } from './Chevron';
+import { WordsButton } from './WordsButton';
 
 /** A section heading. `accessory` sits right after the text, e.g. an info button. */
 export function GroupLabel({
@@ -89,6 +90,8 @@ type RowProps = {
   onPress?: () => void;
   /** For a pressable row whose text alone doesn't say everything it holds. */
   accessibilityLabel?: string;
+  /** `right` is a button itself, which a screen reader can't reach inside a row that is one. */
+  rightControl?: boolean;
 };
 
 export function Row({
@@ -102,24 +105,39 @@ export function Row({
   chevron,
   onPress,
   accessibilityLabel,
+  rightControl,
 }: RowProps) {
   const { colors } = useTheme();
   const s = useStyles();
+  // Then only the words are the screen reader's button, leaving `right` beside it.
+  const split = !!onPress && !!rightControl;
+  const words = (
+    <>
+      <Text style={s.rowTitle}>{title}</Text>
+      {sub ? (
+        <Text
+          style={[s.rowSub, subLink && s.rowSubLink]}
+          numberOfLines={subLines}
+          lineBreakStrategyIOS='push-out'
+        >
+          {sub}
+        </Text>
+      ) : null}
+    </>
+  );
   const body = (
     <View style={s.row}>
       {icon ? <View style={s.iconSlot}>{icon}</View> : null}
-      <View style={{ flex: 1 }}>
-        <Text style={s.rowTitle}>{title}</Text>
-        {sub ? (
-          <Text
-            style={[s.rowSub, subLink && s.rowSubLink]}
-            numberOfLines={subLines}
-            lineBreakStrategyIOS='push-out'
-          >
-            {sub}
-          </Text>
-        ) : null}
-      </View>
+      {split ? (
+        <WordsButton
+          onPress={onPress}
+          accessibilityLabel={accessibilityLabel}
+        >
+          {words}
+        </WordsButton>
+      ) : (
+        <View style={{ flex: 1 }}>{words}</View>
+      )}
       {value ? <Text style={s.rowValue}>{value}</Text> : null}
       {right}
       {chevron ? <Chevron /> : null}
@@ -129,8 +147,11 @@ export function Row({
     <Pressable
       onPress={onPress}
       android_ripple={{ color: colors.doveTint }}
-      accessibilityRole='button'
-      accessibilityLabel={accessibilityLabel}
+      accessible={!split}
+      // Or TalkBack still stops on the row, with nothing to call it.
+      focusable={!split}
+      accessibilityRole={split ? undefined : 'button'}
+      accessibilityLabel={split ? undefined : accessibilityLabel}
     >
       {body}
     </Pressable>
