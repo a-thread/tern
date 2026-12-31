@@ -26,7 +26,9 @@ export default function RouteInfoScreen() {
 
   return (
     <PopupCard colors={gradients.journey} journeyLink={false}>
-      <Text style={popup.title}>{t('journey.routeInfo.aRealTernsRoute')}</Text>
+      <Text style={popup.title} accessibilityRole='header'>
+        {t('journey.routeInfo.aRealTernsRoute')}
+      </Text>
       <Text style={popup.label}>
         {t('journey.routeInfo.stops', { stops: STOPS.length, km: km(total) })}
       </Text>

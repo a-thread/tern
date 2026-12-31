@@ -66,3 +66,15 @@ describe('text fields are named for screen readers', () => {
     expect(await screen.findByLabelText('Search exercises')).toBeTruthy();
   });
 });
+
+describe('a food is headed by its name for screen readers', () => {
+  it('while being logged', async () => {
+    show(FoodDetailScreen, { meal: Meal.Lunch, result: bar });
+    expect(await screen.findByRole('header', { name: 'Oat bar' })).toBeTruthy();
+  });
+
+  it('once logged', async () => {
+    open(<EditFirstEntry />);
+    expect(await screen.findByRole('header', { name: 'Oat bar' })).toBeTruthy();
+  });
+});

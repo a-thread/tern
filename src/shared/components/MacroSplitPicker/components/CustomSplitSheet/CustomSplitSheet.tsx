@@ -52,7 +52,7 @@ export function CustomSplitSheet({
     <BottomSheet visible={visible} onClose={onClose}>
       <View>
         <View style={s.sheetTop}>
-          <Text style={s.sheetTitle}>
+          <Text style={s.sheetTitle} accessibilityRole='header'>
             {t('shared.customSplitSheet.customSplit')}
           </Text>
           <Pressable

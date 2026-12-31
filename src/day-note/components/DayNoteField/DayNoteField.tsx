@@ -5,6 +5,7 @@ import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { DayNoteText } from '@/domain/day-notes/models/dayNote';
 import { t } from '@shared/i18n/i18n';
+import { useAnnounce } from '@shared/hooks/useAnnounce';
 
 export function DayNoteField({
   value,
@@ -17,6 +18,7 @@ export function DayNoteField({
 }) {
   const { colors } = useTheme();
   const s = useStyles();
+  useAnnounce(error);
   const left = DayNoteText.MAX_LENGTH - value.length;
   return (
     <>

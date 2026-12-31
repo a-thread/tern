@@ -3,6 +3,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles } from '@shared/theme/useTheme';
+import { useAnnounce } from '@shared/hooks/useAnnounce';
 
 export enum FieldKind {
   Email = 'email',
@@ -39,6 +40,7 @@ export function FormField({
   const s = useStyles();
   const [touched, setTouched] = useState(false);
   const showInvalid = touched && invalid;
+  useAnnounce(showInvalid ? errorMessage : null);
   let capitalize: 'words' | 'characters' | 'none' = 'none';
   if (kind === FieldKind.Name) capitalize = 'words';
   else if (kind === FieldKind.Code) capitalize = 'characters';
@@ -59,7 +61,9 @@ export function FormField({
         style={[s.input, showInvalid && s.inputInvalid]}
       />
       {showInvalid && errorMessage ? (
-        <Text style={s.fieldError}>{errorMessage}</Text>
+        <Text style={s.fieldError} accessibilityLiveRegion='polite'>
+          {errorMessage}
+        </Text>
       ) : null}
     </View>
   );

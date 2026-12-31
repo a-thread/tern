@@ -19,6 +19,7 @@ import { YouFields } from '../components/YouFields/YouFields';
 import { useYou } from '../hooks/useYou';
 import { RouteChoice } from './components/RouteChoice/RouteChoice';
 import { t } from '@shared/i18n/i18n';
+import { useAnnounce } from '@shared/hooks/useAnnounce';
 
 export default function StartTernaryScreen() {
   const s = useStyles();
@@ -30,6 +31,7 @@ export default function StartTernaryScreen() {
   const [route, setRoute] = useState(RouteId.Greenland);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  useAnnounce(error);
 
   const start = async () => {
     const ternaryName = cleanTernaryName(name);

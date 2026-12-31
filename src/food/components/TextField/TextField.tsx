@@ -9,6 +9,7 @@ import {
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
+import { useAnnounce } from '@shared/hooks/useAnnounce';
 
 export function TextField({
   error,
@@ -18,6 +19,7 @@ export function TextField({
 }) {
   const { colors } = useTheme();
   const s = useStyles();
+  useAnnounce(error);
   return (
     <>
       <View style={s.card}>
@@ -28,7 +30,11 @@ export function TextField({
           {...input}
         />
       </View>
-      {error ? <Text style={s.error}>{error}</Text> : null}
+      {error ? (
+        <Text style={s.error} accessibilityLiveRegion='polite'>
+          {error}
+        </Text>
+      ) : null}
     </>
   );
 }
