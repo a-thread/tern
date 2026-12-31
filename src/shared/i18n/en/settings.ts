@@ -556,6 +556,8 @@ export const settings = {
       "A reminder stays quiet once you've already done what it's for today, like logging every meal, weighing in, reaching your water goal, checking in or taking a medication.",
   },
   restDays: {
+    fewerRestDays: 'Fewer rest days per week',
+    moreRestDays: 'More rest days per week',
     restDays: 'Rest days',
     arcticTernsStopFor:
       "Arctic terns stop for weeks at a time mid-migration to rest and refuel. Rest days work the same way here: they're part of the route, not a break from it.",
@@ -730,6 +732,8 @@ export const settings = {
     weekly: 'Weekly',
   },
   weightSettingsRows: {
+    lowerGoalWeight: 'Lower goal weight',
+    raiseGoalWeight: 'Raise goal weight',
     trackWeight: 'Track weight',
     todayAsksYouTo: 'Today asks you to weigh in',
     goalWeight: 'Goal weight',

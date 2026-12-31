@@ -127,11 +127,11 @@ export function lapsedData(
     exportAll: () => phone.exportAll(),
     async deleteAll() {
       await account.deleteAll();
-      await phone.deleteAll();
+      await phone.deleteAccount();
     },
     async deleteAccount() {
       await account.deleteAccount();
-      await phone.deleteAll();
+      await phone.deleteAccount();
     },
     importAll: (copy, options) => phone.importAll!(copy, options),
   };
