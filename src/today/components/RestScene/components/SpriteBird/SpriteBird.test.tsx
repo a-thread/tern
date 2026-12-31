@@ -1,5 +1,6 @@
 import React from 'react';
-import { Animated, StyleSheet } from 'react-native';
+import * as ReactNative from 'react-native';
+import { Animated, Image, StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import BirdArt from '@shared/components/BirdArt/BirdArt';
@@ -30,6 +31,26 @@ describe('SpriteBird', () => {
     expect(ui.UNSAFE_getAllByType(BirdArt)).toHaveLength(1);
     expect(opacityOf(ui, 'flying-tern')).toBe(0);
     expect(opacityOf(ui, 'landing-tern')).toBe(1);
+  });
+
+  // A tint would paint over the cap and far wing the landing sheet has.
+  it('leaves the flying art its own colours', () => {
+    const ui = show(SceneMotion.Leaving, 0);
+    expect(ui.UNSAFE_getByType(BirdArt).props.color).toBeUndefined();
+  });
+
+  // The scene paints its own skies, where the dark page's slate cap washes out.
+  it('keeps the navy cap in dark mode, standing and flying', () => {
+    jest.spyOn(ReactNative, 'useColorScheme').mockReturnValue('dark');
+    const ui = show(SceneMotion.Leaving, 0);
+    const sources = ui.UNSAFE_getAllByType(Image).map((i) => i.props.source);
+    expect(sources).toContainEqual(
+      require('../../../../../../assets/tern-landing.png'),
+    );
+    expect(sources).toContainEqual(
+      require('../../../../../../assets/bird-sprite.png'),
+    );
+    jest.restoreAllMocks();
   });
 
   it('slides the flying sheet to the wingbeat it is on', () => {

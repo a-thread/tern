@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import React from 'react';
+import * as ReactNative from 'react-native';
 import { Animated, Image, StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
 
@@ -38,6 +39,17 @@ describe('BirdArt', () => {
     expect(art.props.tintColor).toBeUndefined();
   });
 
+  it('draws the slate-capped sheet in dark mode', () => {
+    jest
+      .spyOn(ReactNative, 'useColorScheme')
+      .mockReturnValue('dark');
+    const { UNSAFE_getByType } = render(<BirdArt size={72} frame={frame} />);
+    expect(UNSAFE_getByType(Image).props.source).toEqual(
+      require('../../../../assets/bird-sprite-dark.png'),
+    );
+    jest.restoreAllMocks();
+  });
+
   // Android fades a new image in, which blinked the bird on every remount.
   it('shows both sheets at once, without a fade', () => {
     const { UNSAFE_getAllByType } = render(
@@ -50,6 +62,7 @@ describe('BirdArt', () => {
   // Older Android graphics chips can't draw an image wider than 4096 px.
   it.each([
     ['bird-sprite.png', 4096],
+    ['bird-sprite-dark.png', 4096],
     // A plain filled shape: full size would only cost memory.
     ['bird-sprite-backing.png', 2048],
   ])('ships %s no wider than %i px', (name, widest) => {
