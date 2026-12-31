@@ -34,7 +34,7 @@ export function AccountBackend({
   }
   // The phone keeps its own log as it is, so the account's isn't mixed into it.
   if (fallback === AccountFallback.Unconfirmed) {
-    return <PhoneBackend>{children}</PhoneBackend>;
+    return <PhoneBackend account={account.data}>{children}</PhoneBackend>;
   }
   if (!backend) return <LoadingScreen />;
   return (
