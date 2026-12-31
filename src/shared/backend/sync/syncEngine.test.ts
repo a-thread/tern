@@ -479,4 +479,77 @@ describe('sync engine', () => {
     await b.engine.sync();
     expect(account.answers).toEqual(['unchanged']);
   });
+
+  /** Runs `then` once the account has answered a pull, before the phone applies it. */
+  const whilePulling = (server: SyncServer, then: () => Promise<void>) => {
+    const pull = server.pull;
+    server.pull = async (since) => {
+      const page = await pull(since);
+      server.pull = pull;
+      await then();
+      return page;
+    };
+  };
+
+  it('writes nothing from a pull that lands after syncing stopped', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    const b = await phone(account.server);
+    await mood(b.db, '2026-11-28', 3);
+    await b.engine.sync();
+
+    whilePulling(account.server, () => a.engine.stop());
+    expect(await a.engine.sync()).toEqual(new Set());
+    expect(await moodOn(a.db, '2026-11-28')).toBeUndefined();
+    expect(await a.engine.hasPulled()).toBe(false);
+  });
+
+  it('keeps the phone’s log when the account is erased after syncing stopped', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    const b = await phone(account.server);
+    await mood(a.db, '2026-11-28', 3);
+    await a.engine.sync();
+    await b.engine.sync();
+    await b.db.run('DELETE FROM mood_checkins');
+    await b.engine.sync();
+
+    whilePulling(account.server, () => a.engine.stop());
+    await a.engine.sync();
+    expect(await moodOn(a.db, '2026-11-28')).toBe(3);
+  });
+
+  it('never writes one account’s rows into the next one’s log', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    const b = await phone(account.server);
+    await mood(b.db, '2026-11-28', 3);
+    await b.engine.sync();
+
+    whilePulling(account.server, async () => {
+      await a.engine.stop();
+      await a.engine.start('u2', false);
+    });
+    await a.engine.sync();
+    expect(await moodOn(a.db, '2026-11-28')).toBeUndefined();
+  });
+
+  it('sends no further batches once syncing has stopped', async () => {
+    const account = createFakeServer();
+    const a = await phone(account.server);
+    for (let i = 0; i < SyncLimits.BATCH + 1; i++) {
+      await a.db.run(
+        'INSERT INTO water_entries (id, oz, logged_on, logged_at) VALUES (?, 8, ?, ?)',
+        [`w${i}`, '2026-11-28', '2026-11-28T08:00:00.000Z'],
+      );
+    }
+    const push = account.server.push;
+    account.server.push = async (changes) => {
+      const answer = await push(changes);
+      await a.engine.stop();
+      return answer;
+    };
+    await a.engine.sync();
+    expect(account.pushes()).toBe(1);
+  });
 });

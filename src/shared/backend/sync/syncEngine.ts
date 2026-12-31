@@ -79,6 +79,13 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       await setLocalMeta(tx, LocalMetaKey.SYNC_APPLYING, null);
     });
 
+  const syncsWith = (from: LocalDb = db) =>
+    getLocalMeta(from, LocalMetaKey.SYNC_USER);
+
+  // Logging out or withdrawing consent can stop syncing while a run is waiting on the account.
+  const stoppedFor = async (userId: string | null, from: LocalDb = db) =>
+    userId === null || (await syncsWith(from)) !== userId;
+
   const settingsHeld = async () =>
     (await getLocalMeta(db, LocalMetaKey.SETTINGS_HELD)) !== null;
 
@@ -122,7 +129,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
   }
 
   /** Sends what's waiting, oldest first, in batches; a batch leaves the outbox once it's in. */
-  async function push(): Promise<number> {
+  async function push(userId: string | null): Promise<number> {
     const waiting = await db.all<{ seq: number; tbl: string; key: string }>(
       'SELECT seq, tbl, key FROM sync_outbox ORDER BY seq',
     );
@@ -134,6 +141,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       .filter((w) => syncTable(w.tbl) && !(held && w.tbl === 'settings'))
       .sort((a, b) => a.seq - b.seq);
     for (const batch of chunks(items, SyncLimits.BATCH)) {
+      if (await stoppedFor(userId)) return 0;
       const changes = await Promise.all(
         batch.map((w) =>
           changeFor(syncTable(w.tbl)!, JSON.parse(w.key) as Row),
@@ -220,7 +228,8 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
    * Brings in what changed in the account, a page at a time. Rows edited here and not yet
    * sent stay as they are, and a row the phone already has as it is doesn't count as changed.
    */
-  async function pull(): Promise<Set<string>> {
+  async function pull(userId: string | null): Promise<Set<string>> {
+    if (await stoppedFor(userId)) return new Set();
     const changed = new Set<string>();
     let checked = await getLocalMeta(db, cursorKey(SyncKeys.CHECKED));
     if (checked === null) {
@@ -238,7 +247,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       Date.now() - new Date(checked).getTime() >
         SyncLimits.DELETIONS_TRUSTED_DAYS * 24 * 60 * 60 * 1000;
     // Deletions this old are forgotten, so start over from everything the account has.
-    if (stale) await forgetPulled();
+    if (stale) await forgetPulled(userId);
 
     const names = [
       ...SyncSchema.SYNC_TABLES.map((t) => t.table),
@@ -263,15 +272,21 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       const page = await server.pull(since);
       if (page.unchanged) {
         // Nothing changed, so nothing was deleted either: the deletions read is up to date.
-        await setLocalMeta(
-          db,
-          cursorKey(SyncKeys.CHECKED),
-          new Date().toISOString(),
-        );
+        await db.transaction(async (tx) => {
+          if (await stoppedFor(userId, tx)) return;
+          await setLocalMeta(
+            tx,
+            cursorKey(SyncKeys.CHECKED),
+            new Date().toISOString(),
+          );
+        });
         break;
       }
       let full = page.deletions.length >= page.page_size;
+      let stopped = false;
       await quietly(async (tx) => {
+        stopped = await stoppedFor(userId, tx);
+        if (stopped) return;
         // Read here, so an edit made while the page was on its way isn't written over.
         const waiting = await waitingKeys(tx);
         for (const s of SyncSchema.SYNC_TABLES) {
@@ -322,6 +337,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
           }
         }
       });
+      if (stopped) return new Set();
       if (!full) break;
       const next: SyncSince = { [SyncKeys.VERSION]: null, ...cursors };
       // A page full of rows written in the same instant can't move on; the next sync will.
@@ -331,8 +347,9 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
     return changed;
   }
 
-  async function forgetPulled() {
+  async function forgetPulled(userId: string | null) {
     await quietly(async (tx) => {
+      if (await stoppedFor(userId, tx)) return;
       for (const s of SyncSchema.SYNC_TABLES) {
         // Rows still waiting to be sent exist only here.
         const key = s.key.map((k) => `'${k}', ${k}`).join(', ');
@@ -349,8 +366,9 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
   const start = () =>
     (running ??= (async () => {
       try {
-        await push();
-        return await pull();
+        const userId = await syncsWith();
+        await push(userId);
+        return await pull(userId);
       } finally {
         running = null;
       }
@@ -371,7 +389,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       return following;
     },
 
-    push,
+    push: async () => push(await syncsWith()),
 
     async pending(): Promise<number> {
       return (await waitingKeys()).size;
@@ -385,7 +403,7 @@ export function createSyncEngine(db: LocalDb, server: SyncServer) {
       );
     },
 
-    syncsWith: () => getLocalMeta(db, LocalMetaKey.SYNC_USER),
+    syncsWith: () => syncsWith(),
 
     /**
      * `sendExisting` queues every row already here and returns how many. Without `sendSettings`,
