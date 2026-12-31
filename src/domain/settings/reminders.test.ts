@@ -236,7 +236,9 @@ describe('overlapping syncs', () => {
   });
 
   it('clears what a sync still running goes on to schedule', async () => {
-    const first = syncReminders(config, { medications: [med] });
+    const meds = [med, { ...med, id: 'n' }];
+    const first = syncReminders(config, { medications: meds });
+    while (!set.size) await Promise.resolve(); // it has started scheduling
     await clearReminders();
     await first;
     expect(set.size).toBe(0);
