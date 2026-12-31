@@ -201,7 +201,7 @@ export const settings: Messages<typeof en> = {
   },
   consentSection: {
     healthDataConsentNot:
-      'Consentimiento de datos de salud, no otorgado. Activar sincronización',
+      'Consentimiento para datos de salud, no otorgado. Activar sincronización',
     turnOnSync: 'Activar sincronización',
     yourLogIsOnly:
       'Tu registro solo está en este teléfono. Acepta guardarlo en tu cuenta y sincronizarlo con cada teléfono donde inicies sesión.',
@@ -212,7 +212,7 @@ export const settings: Messages<typeof en> = {
     couldntWithdrawConsentPlease:
       'No se pudo retirar el consentimiento. Inténtalo de nuevo.',
     healthDataConsentGiven:
-      'Consentimiento de datos de salud, otorgado el {{since}}. Retirar',
+      'Consentimiento para datos de salud, otorgado el {{since}}. Retirar',
     withdrawConsent2: 'Retirar consentimiento',
     youAgreedOnTo:
       'El {{since}} aceptaste guardar tus datos de salud en tu cuenta',
@@ -296,7 +296,7 @@ export const settings: Messages<typeof en> = {
     yourData: 'Tus datos',
     forAnAppointment: 'Para una consulta',
     exportAndDelete: 'Exportar y borrar',
-    healthDataConsent: 'Consentimiento de datos de salud',
+    healthDataConsent: 'Consentimiento para datos de salud',
     sampleDataIsntStored:
       'Los datos de ejemplo no se guardan, así que no hay nada que exportar.',
   },

@@ -165,7 +165,7 @@ export const today: Messages<typeof en> = {
     yourTargetCouldBe:
       'Tu meta podría ser {{suggestion}} (ahora es {{calorieTarget}})',
     whyYoureSeeingThis:
-      'Ves esto porque la meta adaptable está activada. Según lo que registraste y la tendencia de tu peso en los últimos {{windowDays}} días, gastas unas {{kcal}} al día.',
+      'Ves esto porque la meta adaptativa está activada. Según lo que registraste y la tendencia de tu peso en los últimos {{windowDays}} días, gastas unas {{kcal}} al día.',
     onlyASuggestion:
       'Es solo una sugerencia, y nunca cambia más de 100 por semana. Nada cambia a menos que toques Usar.',
     use: 'Usar {{suggestion}}',
@@ -204,7 +204,7 @@ export const today: Messages<typeof en> = {
     youReachedYourGoal:
       'Alcanzaste tu meta de todos modos, así que el día sigue contando y el día de descanso que usó vuelve a estar disponible.',
     yesterdayBecomesAMissed:
-      'Ayer pasa a ser un día sin meta, lo que puede cortar tu racha. No se puede volver a tomar como día de descanso.',
+      'Ayer pasa a ser un día perdido, lo que puede cortar tu racha. No se puede volver a tomar como día de descanso.',
     previousWeek: 'Semana anterior',
     nextWeek: 'Semana siguiente',
     undoYesterdaysRestDay2: 'Deshacer el día de descanso de ayer',

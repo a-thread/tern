@@ -54,7 +54,7 @@ export const food: Messages<typeof en> = {
   },
   recipeServings: {
     howManyServings: 'Quantas porções?',
-    thisMakes: 'Rende {{makes}}',
+    thisMakes: 'Rende {{makes}} porções',
     servingsEaten: 'Porções que você comeu',
   },
   servingsStepper: {
@@ -105,11 +105,11 @@ export const food: Messages<typeof en> = {
     custom: ' · personalizado',
     addFood: 'Adicionar alimento',
     planningNote:
-      'Planejando. A comida planejada não conta até você marcá-la como comida no dia.',
+      'Planejando. A comida planejada não conta até você marcar, no dia, que comeu.',
     planned: 'Planejado · ',
     ateThis: 'Comi',
     ateAll: 'Comi tudo',
-    markAllAte: 'Marcar tudo o que foi planejado no {{name}} como comido',
+    markAllAte: 'Marcar como comido tudo o que foi planejado: {{name}}',
     markAte: 'Marcar {{name}} como comido',
     copyToAnotherDay: 'Copiar para outro dia',
     copyThisDay: 'Copiar a comida deste dia',
@@ -165,7 +165,6 @@ export const food: Messages<typeof en> = {
     addToMeal: 'Adicionar ao {{meal}}',
   },
   foodDetail: {
-    aMeal: 'registro',
     details: 'Detalhes',
     calories: 'calorias',
     protein: 'proteína',
@@ -181,6 +180,8 @@ export const food: Messages<typeof en> = {
     chooseAFoodType: 'Escolha um tipo de alimento para adicionar',
     addTo: 'Adicionar {{amountText}} ao {{meal}}',
     addTo2: 'Adicionar ao {{meal}}',
+    addAmountToAMeal: 'Adicionar {{amountText}} à refeição',
+    addToAMeal: 'Adicionar à refeição',
   },
   manualFoodEntry: {
     servingWord_one: 'porção',
