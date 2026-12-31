@@ -65,7 +65,7 @@ let waiting: { args: SyncArgs; result: Promise<SyncResult> } | null = null;
  * overlapping syncs could leave behind a reminder the newer one dropped.
  */
 export function syncReminders(
-  config: ReminderConfig,
+  config: ReminderConfig | null,
   extras?: PlanExtras,
   done: DoneToday = NOTHING_DONE,
 ): Promise<SyncResult> {
@@ -84,12 +84,15 @@ export function syncReminders(
   return result;
 }
 
+/** In line with the syncs, so one still running can't schedule after it. */
+export const clearReminders = () => syncReminders(null);
+
 async function replaceReminders(
-  config: ReminderConfig,
+  config: ReminderConfig | null,
   extras: PlanExtras | undefined,
   done: DoneToday,
 ): Promise<SyncResult> {
-  const plan = planReminders(config, extras);
+  const plan = config ? planReminders(config, extras) : [];
 
   // Replace Tern reminders; streak alerts sync separately.
   await cancelScheduled(ScheduleGroup.Reminders);

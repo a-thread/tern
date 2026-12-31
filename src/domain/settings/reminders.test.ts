@@ -7,7 +7,7 @@ import {
   type ReminderConfig,
 } from './models/reminder';
 import { NOTHING_DONE } from './models/reminderQuiet';
-import { syncReminders } from './reminders';
+import { clearReminders, syncReminders } from './reminders';
 
 jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
@@ -233,5 +233,14 @@ describe('overlapping syncs', () => {
     expect(set.size).toBe(2);
     // The one in the middle was out of date before it could start.
     expect(ids()).not.toContain('tern-mood');
+  });
+
+  it('clears what a sync still running goes on to schedule', async () => {
+    const meds = [med, { ...med, id: 'n' }];
+    const first = syncReminders(config, { medications: meds });
+    while (!set.size) await Promise.resolve(); // it has started scheduling
+    await clearReminders();
+    await first;
+    expect(set.size).toBe(0);
   });
 });
