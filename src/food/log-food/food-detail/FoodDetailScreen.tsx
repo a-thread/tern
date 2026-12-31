@@ -154,14 +154,15 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
     if (sizesLoading) return t('food.foodDetail.findingServingSizes');
     if (needsAmount) return t('food.foodDetail.enterAnAmountTo');
     if (needsTier) return t('food.foodDetail.chooseAFoodType');
-    if (measure)
-      return t('food.foodDetail.addTo', {
-        amountText: amountText(measure),
-        meal: pick ? t('food.foodDetail.aMeal') : mealWord(meal),
-      });
-    return t('food.foodDetail.addTo2', {
-      meal: pick ? t('food.foodDetail.aMeal') : mealWord(meal),
-    });
+    if (measure) {
+      const amount = { amountText: amountText(measure) };
+      return pick
+        ? t('food.foodDetail.addAmountToAMeal', amount)
+        : t('food.foodDetail.addTo', { ...amount, meal: mealWord(meal) });
+    }
+    return pick
+      ? t('food.foodDetail.addToAMeal')
+      : t('food.foodDetail.addTo2', { meal: mealWord(meal) });
   }
 
   return (

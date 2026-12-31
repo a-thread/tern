@@ -105,7 +105,7 @@ export const food: Messages<typeof en> = {
     custom: ' · personalizado',
     addFood: 'Agregar alimento',
     planningNote:
-      'Planificando. La comida planificada no cuenta hasta que la marques como comida ese día.',
+      'Estás planificando. La comida planificada no cuenta hasta que, ese día, indiques que la comiste.',
     planned: 'Planificado · ',
     ateThis: 'Lo comí',
     ateAll: 'Me lo comí todo',
@@ -165,7 +165,6 @@ export const food: Messages<typeof en> = {
     addToMeal: 'Agregar a {{meal}}',
   },
   foodDetail: {
-    aMeal: 'una comida',
     details: 'Detalles',
     calories: 'calorías',
     protein: 'proteína',
@@ -181,6 +180,8 @@ export const food: Messages<typeof en> = {
     chooseAFoodType: 'Elige un tipo de alimento para agregar',
     addTo: 'Agregar {{amountText}} a {{meal}}',
     addTo2: 'Agregar a {{meal}}',
+    addAmountToAMeal: 'Agregar {{amountText}} a la comida',
+    addToAMeal: 'Agregar a la comida',
   },
   manualFoodEntry: {
     servingWord_one: 'porción',
