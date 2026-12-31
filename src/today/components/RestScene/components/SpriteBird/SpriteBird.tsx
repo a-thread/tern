@@ -4,10 +4,9 @@ import { Animated, Image, StyleSheet, View } from 'react-native';
 import BirdArt from '@shared/components/BirdArt/BirdArt';
 import { BirdSheet } from '@shared/models/birdSheet';
 import { Wingbeat } from '@shared/models/wingbeat';
+import { useLandingSheet } from '@shared/hooks/useLandingSheet';
 import { birdBox, Sprite, type ScenePose } from '@/today/models/restScene';
 import { DepartureArt, departureBox } from '@/today/models/departureArt';
-
-const SPRITE = require('../../../../../../assets/tern-landing.png');
 
 /** `unit` is screen px per scene unit; `birdBox` puts the feet where the pose says. */
 export function SpriteBird({
@@ -39,6 +38,7 @@ function LandingTern({
   box: ReturnType<typeof birdBox>;
   hidden: boolean;
 }) {
+  const sheet = useLandingSheet();
   return (
     <View
       testID='landing-tern'
@@ -60,7 +60,7 @@ function LandingTern({
       ]}
     >
       <Image
-        source={SPRITE}
+        source={sheet}
         resizeMode='stretch'
         fadeDuration={0}
         style={{

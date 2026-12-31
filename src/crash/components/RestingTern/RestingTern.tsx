@@ -1,8 +1,7 @@
 import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { themedStyles } from '@shared/theme/useTheme';
-
-const SPRITE = require('../../../../assets/tern-landing.png');
+import { useLandingSheet } from '@shared/hooks/useLandingSheet';
 
 class LandingSprite {
   static readonly FRAMES = 16;
@@ -16,6 +15,7 @@ class LandingSprite {
 
 export default function RestingTern({ width = 120 }: { width?: number }) {
   const s = useStyles();
+  const sheet = useLandingSheet();
   const height = (width * LandingSprite.CELL.h) / LandingSprite.CELL.w;
   const crop = height * LandingSprite.HEADROOM;
   const feet = height * LandingSprite.FEET_Y - crop;
@@ -27,7 +27,7 @@ export default function RestingTern({ width = 120 }: { width?: number }) {
     >
       <View style={[s.frame, { width, height: height - crop }]}>
         <Image
-          source={SPRITE}
+          source={sheet}
           resizeMode='stretch'
           fadeDuration={0}
           style={{
