@@ -43,6 +43,7 @@ delete from tern.sync_deletions d
 where not exists (select 1 from auth.users u where u.id = d.user_id);
 
 -- Now that nothing notes a row for a missing user, keys can go with their login.
+alter table tern.sync_deletions drop constraint if exists sync_deletions_user_fkey;
 alter table tern.sync_deletions
   add constraint sync_deletions_user_fkey
   foreign key (user_id) references auth.users (id) on delete cascade;
