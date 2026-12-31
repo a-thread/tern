@@ -93,7 +93,9 @@ export default function DestinationScreen({ navigation, route }: Props) {
         </View>
       ) : null}
 
-      <Text style={popup.title}>{stop.name}</Text>
+      <Text style={popup.title} accessibilityRole='header'>
+        {stop.name}
+      </Text>
       <Text style={popup.label}>
         {[
           stop.reachedOn

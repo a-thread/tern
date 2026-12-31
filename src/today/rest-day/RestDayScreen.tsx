@@ -38,7 +38,9 @@ export default function RestDayScreen({ navigation, route }: Props) {
             <Icon name='weather-sunset' size={19} color={colors.driftwood} />
           </View>
           <View>
-            <Text style={s.title}>{t('today.restDay.restDay')}</Text>
+            <Text style={s.title} accessibilityRole='header'>
+              {t('today.restDay.restDay')}
+            </Text>
             <Text style={s.sub}>
               {t('today.restDay.stepsWaypoints', {
                 steps: formatNumber(steps),
