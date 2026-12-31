@@ -73,7 +73,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       padding: space.lg,
     },
     close: { position: 'absolute', top: 10, right: 12, padding: space.xs },
-    closeText: { color: colors.driftwood, fontSize: 14, opacity: 0.6 },
+    closeText: { color: colors.driftwood, fontSize: 14 },
     head: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -105,7 +105,6 @@ const useStyles = themedStyles(({ colors, typography }) =>
       ...typography.small,
       color: colors.driftwood,
       marginTop: space.md,
-      opacity: 0.7,
     },
   }),
 );
