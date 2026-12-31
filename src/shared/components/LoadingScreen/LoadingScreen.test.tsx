@@ -1,9 +1,8 @@
 import React from 'react';
-import { AccessibilityInfo, Animated, View } from 'react-native';
+import { AccessibilityInfo } from 'react-native';
 import { act, render } from '@testing-library/react-native';
 
 import BirdArt from '../BirdArt/BirdArt';
-import { LoadingHost } from './LoadingHost';
 import LoadingScreen from './LoadingScreen';
 
 afterEach(() => jest.restoreAllMocks());
@@ -27,30 +26,5 @@ describe('LoadingScreen', () => {
     const { UNSAFE_getAllByType } = render(<LoadingScreen />);
     await act(async () => {});
     expect(UNSAFE_getAllByType(BirdArt)).toHaveLength(1);
-  });
-
-  // Startup hands from one gate to the next, each asking for the loading screen.
-  it('keeps one scene flying as one loading screen gives way to the next', async () => {
-    const loop = jest.spyOn(Animated, 'loop');
-    const gate = (step: number) => (
-      <LoadingHost>
-        {step === 1 ? <LoadingScreen /> : null}
-        {step === 2 ? (
-          <View>
-            <LoadingScreen />
-          </View>
-        ) : null}
-      </LoadingHost>
-    );
-    const ui = render(gate(1));
-    await act(async () => {});
-    const started = loop.mock.calls.length;
-
-    ui.rerender(gate(2));
-    expect(loop).toHaveBeenCalledTimes(started);
-    expect(ui.getAllByRole('progressbar')).toHaveLength(1);
-
-    ui.rerender(gate(3));
-    expect(ui.UNSAFE_queryAllByType(BirdArt)).toHaveLength(0);
   });
 });

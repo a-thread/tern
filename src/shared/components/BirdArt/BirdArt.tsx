@@ -63,7 +63,6 @@ export default function BirdArt({ size, color, backing, frame }: BirdArtProps) {
               source={Sheet.BACKING}
               resizeMode='stretch'
               resizeMethod='none'
-              fadeDuration={0}
               tintColor={backing}
               style={[StyleSheet.absoluteFill, styles.sheet]}
             />
@@ -72,8 +71,6 @@ export default function BirdArt({ size, color, backing, frame }: BirdArtProps) {
             source={colors === darkColors ? Sheet.DARK : Sheet.SOURCE}
             resizeMode='stretch'
             resizeMethod='none'
-            // Android fades a new image in, which blinks the bird on every remount.
-            fadeDuration={0}
             tintColor={color}
             style={styles.sheet}
           />

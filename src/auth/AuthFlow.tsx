@@ -41,7 +41,7 @@ export default function AuthFlow() {
       subscription.checkedFor !== null ||
       (!subscription.active && !subscription.ready)
     ) {
-      return <LoadingScreen inline />;
+      return <LoadingScreen />;
     }
     if (!subscription.active) {
       return (
