@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, Pressable, ViewStyle } from 'react-native';
 import { font, radius, space } from '../../theme';
 import { themedStyles, useTheme } from '../../theme/useTheme';
 import { Chevron } from './Chevron';
+import { WordsButton } from './WordsButton';
 
 /** A section heading. `accessory` sits right after the text, e.g. an info button. */
 export function GroupLabel({
@@ -128,15 +129,12 @@ export function Row({
     <View style={s.row}>
       {icon ? <View style={s.iconSlot}>{icon}</View> : null}
       {split ? (
-        <Pressable
-          style={{ flex: 1 }}
+        <WordsButton
           onPress={onPress}
-          android_ripple={{ color: colors.doveTint }}
-          accessibilityRole='button'
           accessibilityLabel={accessibilityLabel}
         >
           {words}
-        </Pressable>
+        </WordsButton>
       ) : (
         <View style={{ flex: 1 }}>{words}</View>
       )}
@@ -150,6 +148,8 @@ export function Row({
       onPress={onPress}
       android_ripple={{ color: colors.doveTint }}
       accessible={!split}
+      // Or TalkBack still stops on the row, with nothing to call it.
+      focusable={!split}
       accessibilityRole={split ? undefined : 'button'}
       accessibilityLabel={split ? undefined : accessibilityLabel}
     >

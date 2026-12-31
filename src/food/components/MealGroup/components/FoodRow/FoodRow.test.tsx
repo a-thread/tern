@@ -42,5 +42,9 @@ describe('FoodRow', () => {
     fireEvent.press(ui.getByText('Oats'));
     expect(ate).toHaveBeenCalledTimes(1);
     expect(open).toHaveBeenCalledTimes(1);
+    const words = ui.getByRole('button', { name: /^Oats(?!.*eaten)/ });
+    expect(words.props.pointerEvents).toBe('none');
+    fireEvent(words, 'accessibilityTap');
+    expect(open).toHaveBeenCalledTimes(2);
   });
 });

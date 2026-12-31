@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { font, radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { Chevron } from '@shared/components/ui';
+import { Chevron, WordsButton } from '@shared/components/ui';
 import { TierDot } from '@shared/components/TierDot/TierDot';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
@@ -43,6 +43,8 @@ export function FoodRow({
   return (
     <Pressable
       accessible={!split}
+      // Or TalkBack still stops on the row, with nothing to call it.
+      focusable={!split}
       accessibilityRole={onPress && !split ? 'button' : undefined}
       style={[s.row, item.planned && s.planned]}
       android_ripple={onPress ? { color: colors.doveTint } : undefined}
@@ -57,14 +59,7 @@ export function FoodRow({
         />
       ) : null}
       {split ? (
-        <Pressable
-          style={{ flex: 1 }}
-          onPress={onPress}
-          android_ripple={{ color: colors.doveTint }}
-          accessibilityRole='button'
-        >
-          {words}
-        </Pressable>
+        <WordsButton onPress={onPress}>{words}</WordsButton>
       ) : (
         <View style={{ flex: 1 }}>{words}</View>
       )}
