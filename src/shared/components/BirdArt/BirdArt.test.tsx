@@ -38,6 +38,15 @@ describe('BirdArt', () => {
     expect(art.props.tintColor).toBeUndefined();
   });
 
+  // Android fades a new image in, which blinked the bird on every remount.
+  it('shows both sheets at once, without a fade', () => {
+    const { UNSAFE_getAllByType } = render(
+      <BirdArt size={72} frame={frame} backing='#abcdef' />,
+    );
+    const fades = UNSAFE_getAllByType(Image).map((i) => i.props.fadeDuration);
+    expect(fades).toEqual([0, 0]);
+  });
+
   // Older Android graphics chips can't draw an image wider than 4096 px.
   it.each([
     ['bird-sprite.png', 4096],
