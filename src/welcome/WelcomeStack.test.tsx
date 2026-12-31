@@ -30,6 +30,7 @@ jest.mock(
 );
 jest.mock('../domain/settings/reminders', () => ({
   SyncResult: { Ok: 'ok', Denied: 'denied' },
+  clearReminders: jest.fn(async () => undefined),
   syncReminders: jest.fn(async () => 'ok'),
 }));
 jest.mock('../domain/settings/streakAlertSync', () => ({

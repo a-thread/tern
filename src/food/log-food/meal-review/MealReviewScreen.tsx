@@ -58,7 +58,9 @@ export default function MealReviewScreen({ navigation, route }: Props) {
         }}
       >
         <View style={s.head}>
-          <Text style={s.name}>{label}</Text>
+          <Text style={s.name} accessibilityRole='header'>
+            {label}
+          </Text>
           <Text style={s.sub}>
             {t('food.mealReview.foods', { count: entries.length })}
             {showCalories

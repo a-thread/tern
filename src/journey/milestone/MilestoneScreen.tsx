@@ -112,7 +112,9 @@ export default function MilestoneScreen({ route }: Props) {
               })
             : t('journey.milestone.milestoneReached')}
         </Text>
-        <Text style={popup.title}>{stop.name}</Text>
+        <Text style={popup.title} accessibilityRole='header'>
+          {stop.name}
+        </Text>
         <Text style={popup.label}>
           {days > 0
             ? t('journey.milestone.waypointsDaysOfShowing', {

@@ -573,6 +573,8 @@ export const settings: Messages<typeof en> = {
       'Un recordatorio no suena si ya hiciste hoy lo que te recuerda: registrar todas las comidas, pesarte, llegar a tu meta de agua, registrar tu ánimo o tomar un medicamento.',
   },
   restDays: {
+    fewerRestDays: 'Menos días de descanso por semana',
+    moreRestDays: 'Más días de descanso por semana',
     restDays: 'Días de descanso',
     arcticTernsStopFor:
       'Los charranes árticos se detienen semanas enteras a mitad de la migración para descansar y reponer fuerzas. Aquí los días de descanso funcionan igual: son parte de la ruta, no un desvío.',
@@ -748,6 +750,8 @@ export const settings: Messages<typeof en> = {
     weekly: 'Semanal',
   },
   weightSettingsRows: {
+    lowerGoalWeight: 'Bajar el peso meta',
+    raiseGoalWeight: 'Subir el peso meta',
     trackWeight: 'Registrar peso',
     todayAsksYouTo: 'En Hoy se te pide el pesaje',
     goalWeight: 'Peso meta',

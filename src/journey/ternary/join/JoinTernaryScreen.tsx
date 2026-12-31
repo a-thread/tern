@@ -24,6 +24,7 @@ import { useYou } from '../hooks/useYou';
 import { useTakenLooks } from './hooks/useTakenLooks';
 import { NeedsPlus } from './components/NeedsPlus/NeedsPlus';
 import { t } from '@shared/i18n/i18n';
+import { useAnnounce } from '@shared/hooks/useAnnounce';
 
 const JOIN_MESSAGES: Record<JoinOutcome, string | null> = {
   [JoinOutcome.Joined]: null,
@@ -55,6 +56,7 @@ export default function JoinTernaryScreen({
   }, [taken, look, setLook]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  useAnnounce(error);
 
   const joinIt = async () => {
     const cleaned = cleanInviteCode(code);

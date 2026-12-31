@@ -37,8 +37,6 @@ export function createSupabaseAuthRepository(
       check(await client.auth.resetPasswordForEmail(email, { redirectTo })),
     updatePassword: async (password) =>
       check(await client.auth.updateUser({ password })),
-    signOut: async () => {
-      await client.auth.signOut();
-    },
+    signOut: async () => check(await client.auth.signOut()),
   };
 }

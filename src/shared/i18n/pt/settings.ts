@@ -571,6 +571,8 @@ export const settings: Messages<typeof en> = {
       'Um lembrete fica em silêncio quando você já fez o que ele pede no dia, como registrar todas as refeições, se pesar, chegar à meta de água, registrar o humor ou tomar uma medicação.',
   },
   restDays: {
+    fewerRestDays: 'Menos dias de descanso por semana',
+    moreRestDays: 'Mais dias de descanso por semana',
     restDays: 'Dias de descanso',
     arcticTernsStopFor:
       'As andorinhas-do-mar-árticas param por semanas no meio da migração para descansar e se reabastecer. Aqui os dias de descanso funcionam do mesmo jeito: fazem parte da rota, não são uma pausa nela.',
@@ -745,6 +747,8 @@ export const settings: Messages<typeof en> = {
     weekly: 'Semanal',
   },
   weightSettingsRows: {
+    lowerGoalWeight: 'Diminuir a meta de peso',
+    raiseGoalWeight: 'Aumentar a meta de peso',
     trackWeight: 'Registrar peso',
     todayAsksYouTo: 'A aba Hoje pede sua pesagem',
     goalWeight: 'Meta de peso',

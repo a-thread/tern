@@ -128,7 +128,9 @@ export default function EditFoodEntryScreen({ navigation, route }: Props) {
         keyboardShouldPersistTaps='handled'
       >
         <View style={s.head}>
-          <Text style={s.name}>{entry.name}</Text>
+          <Text style={s.name} accessibilityRole='header'>
+            {entry.name}
+          </Text>
           {entry.brand ? <Text style={s.brand}>{entry.brand}</Text> : null}
         </View>
 

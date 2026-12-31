@@ -1,10 +1,22 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react-native';
 
 import { AccountSection } from './AccountSection';
 
+let mockAuth: { session: object | null; signOut?: () => Promise<void> } = {
+  session: null,
+};
 jest.mock('@/domain/auth/AuthContext', () => ({
-  useAuth: () => ({ session: null }),
+  useAuth: () => mockAuth,
+}));
+const mockShow = jest.fn();
+jest.mock('@shared/state/ToastContext', () => ({
+  useToast: () => ({ show: mockShow }),
 }));
 
 const mockConfig: { version?: string } = {};
@@ -29,5 +41,20 @@ describe('AccountSection', () => {
     delete mockConfig.version;
     render(<AccountSection />);
     expect(screen.getByText('Tern')).toBeTruthy();
+  });
+
+  it('says when signing out fails', async () => {
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    mockAuth = {
+      session: {},
+      signOut: () => Promise.reject(new Error('offline')),
+    };
+    render(<AccountSection />);
+    fireEvent.press(screen.getByText('Sign out'));
+    await waitFor(() =>
+      expect(mockShow).toHaveBeenCalledWith(
+        "Couldn't log out — please try again.",
+      ),
+    );
   });
 });

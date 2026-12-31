@@ -72,6 +72,8 @@ export default function RestDaysScreen() {
               value={settings.restDaysPerWeek}
               onDecrement={() => stepAllowance(-1)}
               onIncrement={() => stepAllowance(1)}
+              decrementLabel={t('settings.restDays.fewerRestDays')}
+              incrementLabel={t('settings.restDays.moreRestDays')}
               valueMinWidth={26}
             />
           </View>

@@ -19,6 +19,8 @@ export function ItemRow({ row }: { row: TodoRow | DoneRow }) {
       sub={row.sub}
       icon={row.icon ? <ItemIcon icon={row.icon} /> : <DoneBadge />}
       right={row.right}
+      // A to-do row's `right` is a button; a done row's is only the word "Undo".
+      rightControl={!('brief' in row) && !!row.right}
       chevron={row.chevron}
       onPress={
         onPress ? () => onPress({ navigation, openWaterSheet }) : undefined

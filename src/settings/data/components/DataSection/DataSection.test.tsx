@@ -32,10 +32,11 @@ jest.mock('./utils/backupFile', () => ({
   pickExport: async () => mockFile,
 }));
 let mockSignedIn = true;
+const mockSignOut = jest.fn();
 jest.mock('@/domain/auth/AuthContext', () => ({
   useAuth: () => ({
     session: mockSignedIn ? { user: { id: 'me' } } : null,
-    signOut: jest.fn(),
+    signOut: mockSignOut,
   }),
 }));
 
@@ -176,6 +177,20 @@ describe('Delete my data', () => {
   it('without one, says it erases this phone', async () => {
     mockSignedIn = false;
     expect(await warning()).toMatch(/from this phone\..*Tern starts fresh/);
+  });
+
+  it('does not say the delete failed when only signing out did', async () => {
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    mockSignOut.mockRejectedValueOnce(new Error('offline'));
+    await warning();
+    const buttons = jest.mocked(Alert.alert).mock.calls[0][2]!;
+    await act(async () => buttons.find((b) => b.text === 'Delete')!.onPress!());
+    expect(repo.deleteAll).toHaveBeenCalled();
+    expect(screen.queryByText(/Couldn.t delete your data/)).toBeNull();
+    // Still signed in, so the rows have to work again.
+    expect(
+      screen.getByRole('button', { name: /Delete my data/ }),
+    ).not.toBeDisabled();
   });
 });
 

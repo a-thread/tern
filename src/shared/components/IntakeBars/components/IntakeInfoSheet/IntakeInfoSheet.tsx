@@ -37,7 +37,9 @@ export function IntakeInfoSheet({
     <BottomSheet visible={visible} onClose={onClose}>
       <View>
         <View style={s.top}>
-          <Text style={s.title}>{copy.title}</Text>
+          <Text style={s.title} accessibilityRole='header'>
+            {copy.title}
+          </Text>
           <Pressable
             accessibilityRole='button'
             onPress={onClose}
