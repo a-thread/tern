@@ -702,6 +702,43 @@ describe('AuthGate health data consent', () => {
     );
   };
 
+  /** Returns what brings the app back to the foreground. */
+  function watchForeground() {
+    const listeners: ((state: AppStateStatus) => void)[] = [];
+    // Not restored: that would strip React Native's own mock for the tests after.
+    jest
+      .spyOn(AppState, 'addEventListener')
+      .mockImplementation((_, listener) => {
+        listeners.push(listener as (state: AppStateStatus) => void);
+        return { remove: jest.fn() };
+      });
+    return () => listeners.forEach((listen) => listen('active'));
+  }
+
+  it('does not ask again while this phone is still withdrawing', async () => {
+    let erased = () => {};
+    const erasing = new Promise<void>((resolve) => {
+      erased = resolve;
+    });
+    mockAccount = {
+      ...mockAccount,
+      data: { ...mockAccount.data, deleteAll: () => erasing },
+    };
+    const foreground = watchForeground();
+    await syncedPhone();
+
+    // Braces, so `act` doesn't wait for the withdrawal held open here.
+    await act(async () => {
+      fireEvent.press(screen.getByText('Withdraw'));
+    });
+    await waitFor(async () => expect(await consent.get()).toBeNull());
+    await act(async () => foreground());
+    expect(screen.queryByText(CONSENT_TITLE)).toBeNull();
+
+    await act(async () => erased());
+    expect(await screen.findByText(/Consent withdrawn/)).toBeTruthy();
+  });
+
   it('stops syncing when consent was withdrawn on another phone', async () => {
     await syncedPhone();
     screen.unmount();
@@ -715,18 +752,11 @@ describe('AuthGate health data consent', () => {
   });
 
   it('notices the withdrawal on coming back to the foreground', async () => {
-    const listeners: ((state: AppStateStatus) => void)[] = [];
-    // Not restored: that would strip React Native's own mock for the tests after.
-    jest
-      .spyOn(AppState, 'addEventListener')
-      .mockImplementation((_, listener) => {
-        listeners.push(listener as (state: AppStateStatus) => void);
-        return { remove: jest.fn() };
-      });
+    const foreground = watchForeground();
     await syncedPhone();
     await withdrawElsewhere();
 
-    await act(async () => listeners.forEach((listen) => listen('active')));
+    await act(async () => foreground());
     await screen.findByText(CONSENT_TITLE);
     expect(await syncsWith()).toBeNull();
     expect(await phoneRestDays()).toEqual(['2026-10-17']);
