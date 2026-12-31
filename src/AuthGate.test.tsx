@@ -148,6 +148,12 @@ function Probe() {
       >
         <Text>Erase</Text>
       </Pressable>
+      <Pressable
+        onPress={() => backend.data!.deleteAccount()}
+        accessibilityRole='button'
+      >
+        <Text>Close account</Text>
+      </Pressable>
       {consent?.given ? (
         <Pressable
           onPress={() => consent.withdraw().catch(() => {})}
@@ -400,6 +406,25 @@ describe('AuthGate signed in', () => {
     warn.mockRestore();
   });
 
+  it.each(['Erase', 'Close account'])(
+    '"%s" reaches the account while Plus can’t be confirmed',
+    async (button) => {
+      mockPlus = createMemorySubscriptionRepository(NO_PLUS);
+      mockPlus.identify = async () => {
+        throw new Error('offline');
+      };
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+      await createLocalBackend(mockPhoneDb).restDays.add('2026-10-17');
+      await accountRest().add('2026-10-18');
+      render(app());
+      await screen.findByText('1 rest days');
+      await act(async () => fireEvent.press(screen.getByText(button)));
+      await waitFor(async () => expect(await accountRestDays()).toEqual([]));
+      expect(await phoneRestDays()).toEqual([]);
+      warn.mockRestore();
+    },
+  );
+
   it('when the store cannot be reached and the server says no Plus, saves to the phone', async () => {
     mockPlus = createMemorySubscriptionRepository(NO_PLUS);
     mockPlus.identify = async () => {
@@ -505,6 +530,23 @@ describe('AuthGate logging out of a synced account', () => {
     expect(await phoneRestDays()).toEqual([]);
     expect(await syncsWith()).toBeNull();
     expect(await accountRestDays()).toEqual(['2026-10-18']);
+  });
+
+  it('erasing from the phone once logged out erases nothing from the account later', async () => {
+    await accountRest().add('2026-10-17');
+    const ui = render(app());
+    await screen.findByText('1 rest days');
+    await act(async () => fireEvent.press(screen.getByText('Rest')));
+    mockAuth.session = null;
+    await act(async () => ui.rerender(app()));
+    await screen.findByText('2 rest days');
+
+    await act(async () => fireEvent.press(screen.getByText('Erase')));
+    await screen.findByText('0 rest days');
+    mockAuth.session = { user: { id: 'me', email: 'me@example.com' } };
+    await act(async () => ui.rerender(app()));
+    expect(await screen.findByText('1 rest days')).toBeTruthy();
+    expect(await accountRestDays()).toEqual(['2026-10-17']);
   });
 
   it('keeps it, and what is waiting to send, when not everything has reached the account', async () => {
