@@ -122,6 +122,8 @@ export function DataSection() {
           if (signedIn) await auth?.signOut();
         } catch (e) {
           console.warn('Could not sign out after deleting the data', e);
+          toast.show(t('settings.logOutSection.couldntLogOutPlease'));
+          setBusy(false);
         }
       },
     });
