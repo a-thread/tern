@@ -84,6 +84,8 @@ export function syncReminders(
   return result;
 }
 
+export const clearReminders = () => cancelScheduled(ScheduleGroup.Reminders);
+
 async function replaceReminders(
   config: ReminderConfig,
   extras: PlanExtras | undefined,
