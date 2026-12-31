@@ -1,5 +1,12 @@
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { View } from 'react-native';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthApiError } from '@supabase/supabase-js';
 
@@ -10,6 +17,7 @@ import {
 import { createMemorySubscriptionRepository } from '../domain/subscription/subscription.repository';
 import { SubscriptionProvider } from '../domain/subscription/SubscriptionContext';
 import AuthFlow from './AuthFlow';
+import { LoadingHost } from '@shared/components/LoadingScreen/LoadingHost';
 
 const mockAuth = {
   startOnSignUp: true,
@@ -185,5 +193,28 @@ describe('AuthFlow and Tern Plus', () => {
     await act(async () => answer(Subscriptions.NO_SUBSCRIPTION));
     expect(await screen.findByText('Tern Plus')).toBeTruthy();
     expect(screen.queryByText("Let's get started")).toBeNull();
+  });
+});
+
+// The sign-in screens can sit in a modal, which would cover a scene the host drew.
+describe('the wait for the store', () => {
+  it('draws its own loading scene, inside the sign-in screens', async () => {
+    const repo = createMemorySubscriptionRepository(
+      Subscriptions.NO_SUBSCRIPTION,
+    );
+    repo.identify = () => new Promise(() => {});
+    render(
+      <LoadingHost>
+        <View testID='sign-in'>
+          <SubscriptionProvider repo={repo} userId={null}>
+            <AuthFlow />
+          </SubscriptionProvider>
+        </View>
+      </LoadingHost>,
+    );
+    await act(async () => {});
+    expect(
+      within(screen.getByTestId('sign-in')).getByRole('progressbar'),
+    ).toBeTruthy();
   });
 });
