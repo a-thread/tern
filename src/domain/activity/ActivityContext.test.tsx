@@ -7,10 +7,11 @@ import { SettingsProvider, useSettings } from '../settings/SettingsContext';
 import { FoodProvider } from '../food/FoodContext';
 import { WaypointsProvider, useWaypoints } from '../waypoints/WaypointsContext';
 import { ActivityProvider, useActivity } from './ActivityContext';
-import { MovementProvider } from '../movement/MovementContext';
+import { MovementProvider, useMovement } from '../movement/MovementContext';
+import { Activity } from '../movement/models/movementEntry';
 import { type StepsRepository } from './steps.repository';
 import { HealthAccess } from '../health/models/healthAccess';
-import { WaypointSource } from '../waypoints/models/waypoint';
+import { StreakBonuses, WaypointSource } from '../waypoints/models/waypoint';
 import {
   UnwellDaysProvider,
   useUnwellDays,
@@ -63,6 +64,7 @@ async function setup(
       points: useWaypoints(),
       settings: useSettings(),
       unwell: useUnwellDays(),
+      movement: useMovement(),
     }),
     { wrapper },
   );
@@ -464,5 +466,56 @@ describe('reporting the result of a refresh and of connecting', () => {
       outcome = await result.current.activity.connect();
     });
     expect(outcome).toBe('unavailable');
+  });
+});
+
+describe('other awards', () => {
+  it('pays a streak bonus on its milestone, and takes it back if today falls short', async () => {
+    const [milestone] = StreakBonuses.MILESTONES;
+    const { result } = await setup({
+      ...stepsRepo(9000),
+      getRange: async () =>
+        Object.fromEntries(
+          Array.from({ length: milestone.days }, (_, i) => [
+            addDays(todayKey, -i),
+            9000,
+          ]),
+        ),
+    });
+    const bonus = () =>
+      result.current.points.events.filter(
+        (e) => e.day === todayKey && e.source === WaypointSource.Streak,
+      );
+    await waitFor(() => expect(bonus()).toHaveLength(1));
+
+    await act(async () =>
+      result.current.settings.updateSettings({ stepGoal: 20000 }),
+    );
+    await waitFor(() => expect(bonus()).toHaveLength(0));
+  });
+
+  it('pays the step award for reaching the movement goal without readable steps', async () => {
+    const { result } = await setup(stepsRepo(0, HealthAccess.Unavailable));
+    await act(async () =>
+      result.current.settings.updateSettings({
+        trackMovement: true,
+        movementGoalMinutes: 30,
+      }),
+    );
+    await act(async () => {
+      result.current.movement.add({
+        day: todayKey,
+        activity: Activity.Bike,
+        minutes: 45,
+        effort: null,
+      });
+    });
+    await waitFor(() =>
+      expect(
+        result.current.points.events.filter(
+          (e) => e.day === todayKey && e.source === WaypointSource.Steps,
+        ),
+      ).toHaveLength(1),
+    );
   });
 });
