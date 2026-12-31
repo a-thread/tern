@@ -13,6 +13,12 @@ const hidden = (node: Node): boolean =>
     node.parent.props.accessible === true) ||
     hidden(node.parent));
 
+/** TalkBack stops on anything focusable, named or not. */
+const inFocusable = (node: Node): boolean =>
+  !!node.parent &&
+  ((typeof node.parent.type === 'string' && !!node.parent.props.focusable) ||
+    inFocusable(node.parent));
+
 const oats = {
   name: 'Oats',
   tier: 1,
@@ -38,6 +44,7 @@ describe('FoodRow', () => {
     );
     const button = ui.getByRole('button', { name: /Oats as eaten/ });
     expect(hidden(button)).toBe(false);
+    expect(inFocusable(button)).toBe(false);
     fireEvent.press(button);
     fireEvent.press(ui.getByText('Oats'));
     expect(ate).toHaveBeenCalledTimes(1);
