@@ -37,7 +37,7 @@ export type IngredientLine = {
 export class Words {
   // Repeats, as a website's checkbox follows its bullet: "* ▢ 5 cups".
   static readonly BULLET =
-    /^\s*(?:(?:[-*•·▢☐]+|\[\s?x?\]|\d{1,2}[.)](?=\s))\s*)+/i;
+    /^\s*(?:(?:[-–*•·▢☐☑✓✔□○●◦]+|\[\s?x?\]|\d{1,2}[.)](?=\s))\s*)+/i;
 
   static readonly FRACTIONS: Record<string, string> = {
     '½': '1/2',
@@ -46,6 +46,12 @@ export class Words {
     '¼': '1/4',
     '¾': '3/4',
     '⅛': '1/8',
+    '⅜': '3/8',
+    '⅝': '5/8',
+    '⅞': '7/8',
+    '⅙': '1/6',
+    '⅚': '5/6',
+    '⅕': '1/5',
   };
 
   // English, Spanish and Portuguese together: a recipe needn't be in the app's language.
@@ -89,7 +95,7 @@ export class Words {
 
   /** Words for the cut, state or kind, which the food can be found without. */
   static readonly DESCRIBING =
-    /^(fresh|freshly|finely|roughly|thinly|frozen|dried|ground|ripe|packed|chopped|minced|diced|sliced|grated|shredded|crushed|drained|peeled|softened|melted|boneless|skinless|light|salted|unsalted|granulated|semisweet|semi-sweet|toasted|extra|extra-virgin|virgin|torn|dijon|old-fashioned|old|fashioned|shelf-stable|basmati|jasmine|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
+    /^(fresh|freshly|finely|roughly|thinly|frozen|dried|ground|ripe|packed|chopped|minced|diced|sliced|grated|shredded|crushed|drained|peeled|softened|melted|boneless|skinless|light|salted|unsalted|granulated|semisweet|semi-sweet|toasted|pure|fine|dark|baby|low-sodium|reduced-sodium|virgen|virgem|extra|extra-virgin|virgin|torn|dijon|old-fashioned|old|fashioned|shelf-stable|basmati|jasmine|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
 
   // "garlic cloves" and "celery sticks" name the unit after the food.
   static readonly TRAILING_UNIT: [RegExp, IngredientUnit][] = [
@@ -99,6 +105,18 @@ export class Words {
 
   // "a pinch", "one onion": one, written as a word.
   static readonly ONE = /^(a|an|one|un|una|um|uma)\s+/i;
+
+  static readonly COUNT_WORDS = ['two', 'three', 'four', 'five', 'six'];
+
+  static readonly COUNT_WORD = /^(two|three|four|five|six)\b/i;
+
+  // "c." is a cup, and a capital "T" a tablespoon.
+  static readonly SHORT_CUP = /^([\d\/ .]+)c\.(?=\s)/i;
+
+  static readonly SHORT_TBSP = /^([\d\/ .]+)T\.?(?=\s)/;
+
+  // Read as the cups they hold.
+  static readonly BIG_VOLUMES = /^(\d+)\s+(pint|quart)s?\b/i;
 
   // "1 x large egg": the x only counts.
   static readonly TIMES = /^(\d+)\s*[x×]\s+(?=\D)/i;
@@ -120,13 +138,17 @@ export class Words {
 
   // What a recipe says about the food after naming it.
   static readonly ASIDE =
-    /\s+(optional|(for|to) (garnish|serving|serve|topping|drizzling)\b.*|I (used|use|like|prefer)\b.*)$/i;
+    /\s+(optional|(for|to) (garnish|serving|serve|topping|drizzling)\b.*|I (used|use|like|prefer)\b.*|plus\b.*|para (decorar|servir)\b.*)$/i;
+
+  // The cut written after the food, with no comma.
+  static readonly TRAILING_CUT =
+    /\s+(minced|chopped|diced|sliced|grated|crushed|peeled|melted|softened|florets)$/i;
 
   static readonly UNMEASURED = /\b(to taste|as needed|al gusto|a gosto)\b/i;
 
   // "2 (14 oz) cans", "1 can (14 oz)", "2 x 400g tins": the size of each is what's measured.
   static readonly PACKAGED =
-    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|g|ml)\b\.?\s*\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s+)?/i;
+    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?-))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|g|ml)\b\.?\s*\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s+)?/i;
 
   static readonly NUMBER = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)`;
 
@@ -174,6 +196,7 @@ function foodWords(text: string) {
       part
         .trim()
         .replace(Words.ASIDE, '')
+        .replace(Words.TRAILING_CUT, '')
         .replace(/^(of|de|do|da)\s+/i, '')
         .split(/\s+/)
         .filter((word) => {
@@ -202,8 +225,8 @@ function leadingUnit(text: string) {
 
 export function parseIngredientLine(raw: string): IngredientLine {
   const text = raw.replace(Words.BULLET, '').replace(Words.LINK, '$1').trim();
-  let rest = unpacked(text)
-    .replace(/[½⅓⅔¼¾⅛]/g, (f) => ` ${Words.FRACTIONS[f]} `)
+  let rest = unpacked(text.replace(/⁄/g, '/'))
+    .replace(/[½⅓⅔¼¾⅛⅜⅝⅞⅙⅚⅕]/g, (f) => ` ${Words.FRACTIONS[f]} `)
     // Portuguese brackets the spoon: "colher (sopa)".
     .replace(/\((sopa|ch[aá]|sobremesa)\)/gi, 'de $1')
     .replace(/\([^)]*\)/g, ' ')
@@ -211,6 +234,17 @@ export function parseIngredientLine(raw: string): IngredientLine {
     .trim()
     .replace(Words.MIXED, '$1 ')
     .replace(Words.ONE, '1 ')
+    .replace(
+      Words.COUNT_WORD,
+      (word) => `${Words.COUNT_WORDS.indexOf(word.toLowerCase()) + 2}`,
+    )
+    .replace(Words.SHORT_CUP, '$1cup')
+    .replace(Words.SHORT_TBSP, '$1tbsp')
+    .replace(
+      Words.BIG_VOLUMES,
+      (_, n: string, size: string) =>
+        `${Number(n) * (size.toLowerCase() === 'pint' ? 2 : 4)} cups`,
+    )
     .replace(Words.TIMES, '$1 ');
 
   let quantity: number | null = null;

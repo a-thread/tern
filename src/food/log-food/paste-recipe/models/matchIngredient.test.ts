@@ -263,3 +263,79 @@ it('reads a baba ganoush copied from a website, links and checkboxes and all', (
     ['Parsley', LineProblem.NoAmount],
   ]);
 });
+
+describe('second review', () => {
+  const one = (text: string) => match(text, false);
+
+  it.each([
+    ['1 cup lentils', 600],
+    ['1 cup quinoa', 550],
+    ['200 g de quinoa', 650],
+    ['1 taza de leche de coco', 400],
+  ])('counts "%s" in full', (text, atLeast) => {
+    expect(one(text).items[0].calories).toBeGreaterThan(atLeast);
+  });
+
+  it.each([
+    '1/2 tsp ground ginger tea-free blend',
+    '1 tbsp poppy seeds',
+    '1 cup ice',
+    '1 cup frozen mixed vegetables',
+    '1 butternut squash',
+    '1 cup dried apricots',
+    '1 cup dried cranberries',
+    '1 taza de salsa de tomate',
+    '1 cdta de pimentón dulce',
+    '2 cebollas verdes',
+    '1 taza de tomate frito',
+    '1 taza de pan rallado',
+    '2 colheres de sopa de chocolate em pó',
+    '1/2 cup chopped green onions',
+  ])('adds nothing for "%s" rather than another food', (text) => {
+    expect(one(text).items).toEqual([]);
+  });
+
+  it('asks about bacon instead of using turkey bacon', () => {
+    const { items, unread } = one('8 oz bacon');
+    expect(items).toEqual([]);
+    expect(unread[0].reason).toBe(LineProblem.OnlyCooked);
+  });
+
+  it.each([
+    ['8 oz shells', 'Pasta'],
+    ['1 cup cake flour', 'Flour'],
+    ['1 lb crab meat', 'Crab'],
+    ['250 g self-raising flour', 'Flour'],
+    ['4 garlic cloves minced', 'Garlic'],
+    ['1 tsp salt plus more to taste', 'Salt'],
+    ['1 tsp fine sea salt', 'Salt'],
+    ['1 tsp pure vanilla extract', 'Vanilla extract'],
+    ['1 cup dark brown sugar', 'Sugar'],
+    ['1 cup low-sodium chicken broth', 'Chicken broth'],
+    ['1 c. sugar', 'Sugar'],
+    ['2 T olive oil', 'Olive oil'],
+    ['1 pint milk', 'Milk'],
+    ['1 quart chicken broth', 'Chicken broth'],
+    ['Two eggs', 'Egg'],
+    ['☑ ⅝ cup sugar', 'Sugar'],
+    ['1⁄2 cup sugar', 'Sugar'],
+    ['1 15-oz can diced tomatoes', 'Diced tomatoes'],
+  ])('reads "%s" as %s', (text, name) => {
+    expect(one(text).items.map((i) => i.name)).toEqual([name]);
+  });
+
+  it('drops no ingredient for sitting at the top of the text', () => {
+    for (const text of [
+      'Olive oil\n\n2 eggs',
+      'Cooking spray\nFor the sauce:\n2 eggs',
+    ])
+      expect(readRecipe(text).lines).toHaveLength(2);
+  });
+
+  it('reads past the tabs a page copies before the ingredients', () => {
+    const recipe = readRecipe(
+      'Ingredients\nInstructions\nNotes\nIngredients\n2 eggs',
+    );
+    expect(recipe.lines.map((l) => l.text)).toContain('2 eggs');
+  });
+});

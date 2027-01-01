@@ -26,8 +26,9 @@ class Headings {
     /^(servings|serves|yield|(prep|cook|total|active) time|porciones|raciones|por[cç][oõ]es)\s*:?$/i;
   static readonly TITLE_LABEL = /^(recipe|receta|receita)\s*:\s*/i;
   // "Porridge (serves 2)"
-  // "Baba Ganoush Recipe"
   static readonly TRAILING_LABEL = /\s+recipe$/i;
+  static readonly TIMING = /^(prep|cook|total|active)( time)?\b/i;
+  // "Baba Ganoush Recipe"
   static readonly BRACKETED = /\s*\(([^()]*)\)$/;
 }
 
@@ -41,7 +42,7 @@ const servingsIn = (row: string): number | null => {
  * line, the servings or a heading sets it off; otherwise it may be an ingredient too.
  */
 function titleOf(text: string) {
-  const [first = '', next = ''] = text.trimStart().split(/\r?\n/, 2);
+  const [first = ''] = text.trimStart().split(/\r?\n/, 1);
   const row = first.trim();
   const bracket = Headings.BRACKETED.exec(row);
   const servings = bracket ? servingsIn(bracket[1]) : null;
@@ -50,15 +51,14 @@ function titleOf(text: string) {
       .replace(Headings.TITLE_LABEL, '')
       .replace(servings === null ? '' : Headings.BRACKETED, ''),
   );
-  const after = next.trim();
+  const after = rowsOf(text)[1] ?? '';
   const apart =
     Headings.TITLE_LABEL.test(row) ||
     servings !== null ||
-    !after ||
+    Headings.TRAILING_LABEL.test(row) ||
     servingsIn(after) !== null ||
-    [Headings.INGREDIENTS, Headings.SKIPPED, Headings.STACKED].some((p) =>
-      p.test(after),
-    );
+    Headings.INGREDIENTS.test(after) ||
+    Headings.TIMING.test(after);
   const titled =
     text.trim().includes('\n') &&
     line.quantity === null &&
@@ -90,7 +90,11 @@ export function readRecipe(text: string): RecipeText {
   // A row that may be an ingredient stays listed, so nothing is dropped unseen.
   for (const row of rowsOf(text).slice(title?.apart ? 1 : 0)) {
     if (Headings.INGREDIENTS.test(row)) continue;
-    if (Headings.METHOD.test(row)) break;
+    // A page's tabs name the method before any ingredient.
+    if (Headings.METHOD.test(row)) {
+      if (lines.some((l) => l.quantity !== null)) break;
+      continue;
+    }
     const yields = servingsIn(row);
     if (yields !== null) servings = yields;
     else if (!Headings.SKIPPED.test(row)) lines.push(parseIngredientLine(row));

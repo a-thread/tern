@@ -46,10 +46,14 @@ class Matching {
     [/\b(?:(?:granulated|white) )+sugar\b/i, 'sugar'],
     // The list has no crushed tomatoes, and would offer scalloped ones.
     [/\bcrushed tomatoes\b/i, 'diced tomatoes'],
+    [/\bcrab ?meat\b/i, 'crab'],
+    [/^(leche|leite) de coco$/i, 'coconut milk'],
+    // Pasta shells, not the shellfish the word would find.
+    [/^(pasta )?shells$/i, 'pasta'],
     [/\b(kosher|sea|flaky) salt\b/i, 'salt'],
     [/^(italian|globe|japanese|chinese) eggplants?$/i, 'eggplant'],
     [/\btahini paste\b/i, 'tahini'],
-    [/\b(bread|self[- ]ri[sz]ing) flour\b/i, 'flour'],
+    [/\b(bread|cake|self[- ](?:rising|raising|rizing)) flour\b/i, 'flour'],
     [/\bicing sugar\b/i, 'powdered sugar'],
     [/\b(caster|castor|superfine) sugar\b/i, 'sugar'],
     [/\b(heavy )?whipping cream\b/i, 'heavy cream'],
@@ -58,7 +62,10 @@ class Matching {
     [/\bwhite vinegar\b/i, 'vinegar distilled'],
     [/^hot sauce$/i, 'hot pepper sauce'],
     // Otherwise a stuffed pepper, and a veggie burger.
-    [/^(fresh )?jalape[nñ]os?( peppers?)?$/i, 'jalapeno peppers'],
+    [
+      /^(?:(?:fresh|diced|chopped|sliced|minced) )*jalape[nñ]os?( peppers?)?$/i,
+      'jalapeno peppers',
+    ],
     [/^(ham)?burger (buns?|rolls?)$/i, 'roll white hamburger bun'],
     [/\b(sweet|hot|mild|spicy) italian sausage\b/i, 'italian sausage'],
     // Neither is measured, so the salt is offered rather than nothing.
@@ -71,14 +78,24 @@ class Matching {
 
   // Not in the list, which would offer chili sauce or a full-size onion instead.
   static readonly UNLISTED =
-    /^(tomato sauce|(green|spring) onions?|scallions?)$/i;
+    /^(tomato sauce|(green|spring) onions?|scallions?|salsa de tomate|molho de tomate|tomate frito|cebollas? verdes?|cebolinhas?|pimentón( dulce| picante)?|pan rallado|farinha de rosca|chocolate em pó|ice( cubes)?)$/i;
+
+  // The list has these fresh only, at a fraction of the dried weight's calories.
+  static readonly UNLISTED_DRIED =
+    /\bdried (apricots?|cranberr(y|ies)|cherr(y|ies)|mango(es)?|blueberr(y|ies)|strawberr(y|ies)|apples?|bananas?|pineapple)\b/i;
+
+  // A food that is another dish or a stand-in, unless the line names it.
+  static readonly ADDED =
+    /\b(tea|juice|dressing|cake|coffee|iced|shellfish|imitation|stuffed|sandwich|turkey|meatless)\b/gi;
 
   // Only coriander's leaves are listed, so a spoon of the seed has no match.
   static readonly UNLISTED_SPICE = /^(ground )?coriander$/i;
 
   // The kind a recipe means where the plain name is something else: the canned milk.
   static readonly PREFERRED: [RegExp, RegExp][] = [
-    [/^coconut milk$/i, /^raw$/],
+    [/^(coconut milk|(leche|leite) de coco)$/i, /^raw$/],
+    // Their plain entries are cooked weights.
+    [/\b(lentils?|lentejas|lentilhas|quinoa|quinua)$/i, /^(raw|dry|uncooked)$/],
   ];
 
   // The list counts zucchini by the "squash".
@@ -104,7 +121,16 @@ function searchWords({ food, unit }: IngredientLine): string {
 }
 
 /** The best match, then others of the same name: "Oats" comes listed raw, rolled and steel cut. */
-function findFoods(index: CommonFoodIndex, food: string): SearchResult[] {
+function findFoods(
+  index: CommonFoodIndex,
+  food: string,
+  said: string,
+): SearchResult[] {
+  const line = said.toLowerCase();
+  const isAnother = (r: SearchResult) =>
+    (`${r.name} ${r.detail ?? ''}`.match(Matching.ADDED) ?? []).some(
+      (word) => !line.includes(word.toLowerCase()),
+    );
   const plainer = food
     .split(' ')
     .filter((word) => !Words.DESCRIBING.test(word))
@@ -117,7 +143,10 @@ function findFoods(index: CommonFoodIndex, food: string): SearchResult[] {
     const ends = [words[0], words[words.length - 1]];
     return searchCommonFoods(index, query, Matching.CANDIDATES).filter((r) => {
       const named = [r.name, ...aliases(r)].flatMap((name) => wordsOf(name));
-      return ends.some((end) => named.some((word) => word.startsWith(end)));
+      return (
+        !isAnother(r) &&
+        ends.some((end) => named.some((word) => word.startsWith(end)))
+      );
     });
   };
   let found = search(food);
@@ -126,7 +155,9 @@ function findFoods(index: CommonFoodIndex, food: string): SearchResult[] {
     r.portions?.some((p) => p.label !== 'serving'),
   );
   if (byServing && plainer !== food) found = [...found, ...search(plainer)];
-  const kind = Matching.PREFERRED.find(([name]) => name.test(food))?.[1];
+  const kind = Matching.COOKED.test(said)
+    ? undefined
+    : Matching.PREFERRED.find(([name]) => name.test(food))?.[1];
   const preferred = (r: SearchResult) => Number(!!kind?.test(r.detail ?? ''));
   return found
     .filter((r) => r.name === found[0].name)
@@ -148,6 +179,9 @@ function countedPortion(
   const wanted =
     size ?? (noun === 'egg' ? IngredientSize.Large : IngredientSize.Medium);
   const labelled = (label: string) => portions.find((p) => p.label === label);
+  // The list's whole squashes are mis-sized: a "medium" one of 11 g.
+  if (noun === 'squash' && (labelled(`${wanted} squash`)?.grams ?? 0) < 50)
+    return undefined;
   // Only a portion that counts the food itself, never a slice or a piece of it.
   return (
     [full, noun, Matching.COUNTED_AS[noun]]
@@ -251,13 +285,19 @@ export function matchIngredients(
   const english = englishNameOf(index);
   for (const line of lines) {
     const words = searchWords(line);
+    const plain = words
+      .split(' ')
+      .filter((word) => !Words.DESCRIBING.test(word))
+      .join(' ');
     const found =
       !line.food ||
       Matching.UNLISTED.test(words) ||
+      Matching.UNLISTED.test(plain) ||
+      Matching.UNLISTED_DRIED.test(words) ||
       (Matching.UNLISTED_SPICE.test(words) &&
         Matching.SPICE_UNITS.includes(line.unit))
         ? []
-        : findFoods(index, words);
+        : findFoods(index, words, line.text);
     if (!found.length) {
       unread.push({
         text: line.text,
