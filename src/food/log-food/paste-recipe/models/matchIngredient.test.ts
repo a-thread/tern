@@ -1112,3 +1112,9 @@ describe('lines that must not find another food', () => {
     ).toEqual(['Egg', 'Oil', 'Ham']);
   });
 });
+
+it('reads a spoon of plain soy as the sauce', () => {
+  expect(match('1 tbsp soy', false).items.map((i) => i.name)).toEqual([
+    'Soy sauce',
+  ]);
+});

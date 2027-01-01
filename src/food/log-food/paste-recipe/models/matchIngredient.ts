@@ -371,7 +371,7 @@ class Matching {
     [/\bnapa cabbage\b/i, 'chinese cabbage'],
     [/\b((organic|pure|raw) )*(cane|coconut) sugar\b/i, 'sugar'],
     [/^mixed mushrooms$/i, 'mushrooms'],
-    [/^(light|dark) soy$|^tamari( sauce)?$/i, 'soy sauce'],
+    [/^((light|dark) )?soy$|^tamari( sauce)?$/i, 'soy sauce'],
     [
       /^((fine|finely|coarse|coarsely) )?(ground|cracked) pepper$/i,
       'black pepper',
@@ -685,7 +685,7 @@ function searchWords({ food, unit, text }: IngredientLine): string {
 /** A short word must be whole: "sal" isn't the start of salmon here. */
 const holds = (word: string, typed: string) =>
   typed.length <= 3
-    ? word === typed || word === `${typed}s`
+    ? word === typed || word === `${typed}s` || word === `${typed}es`
     : word.startsWith(typed);
 
 /** The best match, then others of the same name: "Oats" comes listed raw, rolled and steel cut. */

@@ -77,3 +77,10 @@ it.each([
 ])('finds the food and amount in "%s"', (text, quantity, unit, food) => {
   expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
 });
+
+it.each([
+  ['1 cup or so milk', 1, IngredientUnit.Cup, 'milk'],
+  ['2 tbsp or more olive oil', 2, IngredientUnit.Tbsp, 'olive oil'],
+])('looks past a hedge in "%s"', (text, quantity, unit, food) => {
+  expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
+});

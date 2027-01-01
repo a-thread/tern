@@ -189,3 +189,9 @@ describe('what a recipe says it makes', () => {
     expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
   });
 });
+
+it('reads servings with a note after them', () => {
+  const recipe = readRecipe('Chili\n6 servings (about 1 cup each)\n1 onion');
+  expect(recipe).toMatchObject({ name: 'Chili', servings: 6 });
+  expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
+});

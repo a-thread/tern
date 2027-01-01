@@ -532,6 +532,8 @@ export function parseIngredientLine(raw: string): IngredientLine {
       '',
     );
     rest = rest.replace(/^(?:inch(?:es)?)\s+(?=.*\bginger\b)/i, '');
+    // "1 cup or so milk", "2 tbsp or more olive oil".
+    rest = rest.replace(/^or (?:so|more|less),? (?=\p{L})/iu, '');
     // A handful or a pack isn't one of the food.
     if (!unit && Words.UNCOUNTED.test(rest)) quantity = null;
     // "1 2-inch piece ginger": two inches of it.

@@ -40,7 +40,9 @@ class Headings {
 }
 
 const servingsIn = (row: string): number | null => {
-  const yields = Headings.SERVINGS.exec(row);
+  // "6 servings (about 1 cup each)": the note isn't part of the count.
+  const said = row.replace(/\([^()]*\)/g, '').trim();
+  const yields = Headings.SERVINGS.exec(said);
   return yields ? Number(yields[1] ?? yields[2]) : null;
 };
 
