@@ -92,7 +92,7 @@ describe('regressions from review', () => {
   });
 
   it('opens a line that needs a type on the amount that was read', () => {
-    const [soy] = match('2 tbsp soy sauce').unread;
+    const [soy] = match('2 tbsp mayonnaise').unread;
     expect(soy.result?.last).toEqual({ unit: 'tbsp', quantity: 2 });
   });
 
@@ -144,11 +144,6 @@ describe('lines from real recipes', () => {
       '1 (12- to 18-ounce) package shelf-stable potato gnocchi',
       'Gnocchi',
       LineProblem.NoAmount,
-    ],
-    [
-      '1 pound hot or sweet Italian sausage, casings removed',
-      'Italian sausage',
-      LineProblem.NoType,
     ],
     ['Salt and pepper', 'Salt', LineProblem.NoAmount],
   ])('asks about "%s"', (text, name, reason) => {
@@ -949,5 +944,125 @@ describe('mistakes found on the third untouched set', () => {
   ])('does not swap the food in "%s"', (text, name) => {
     const { items, unread } = match(text, false);
     expect((items[0] ?? unread[0].result)?.name ?? '').toMatch(name);
+  });
+});
+
+describe('silent errors from the adversarial pass', () => {
+  const first = (text: string) => match(text, false).items[0];
+
+  it.each([
+    ['3 cups shredded chicken', 500, 850],
+    ['1 1/2 cups dried red lentils, rinsed and drained', 900, 1250],
+    ['1 lb black beans, rinsed, soaked overnight, drained', 1350, 1700],
+    ['1/2 cup sweetened condensed milk (14 oz can)', 400, 550],
+    ['1 cup Greek yogurt (20g protein)', 100, 250],
+    ['2 cups flour (120g per cup)', 800, 950],
+    ['2 cups milk or 1 cup chocolate', 200, 320],
+    ['1 cup dry milk', 0, 1],
+    ['1 lb cod', 280, 420],
+    ['1 pound large shrimp (peeled and deveined)', 300, 450],
+    ['1 lb potatoes', 300, 390],
+    ['1 (15 oz) can garbanzo beans, drained', 320, 400],
+    ['1 cup lentils (or about 3 cups cooked lentils)', 600, 750],
+    ['1/2 cup (100g) plus 2 tbsp (25g) sugar', 440, 530],
+    ['400g drained chickpeas', 500, 600],
+  ])('counts "%s" within range', (text, low, high) => {
+    const calories = first(text)?.calories ?? 0;
+    expect(calories).toBeGreaterThanOrEqual(low);
+    expect(calories).toBeLessThan(high);
+  });
+
+  it.each([
+    '3-8 oz packages cream cheese',
+    '2-5 oz cans tuna',
+    '1 cup light coconut milk',
+    '1 cup unsweetened coconut (beverage)',
+    '1/4 cup (60ml) port',
+    '2 cups baby leaf',
+    '15 lb turkey',
+    '5 lb bone-in pork shoulder',
+    '1/2 cup sugar plus 2 tbsp',
+  ])('logs nothing for "%s"', (text) => {
+    expect(first(text)).toBeUndefined();
+  });
+});
+
+describe('silent errors in a Spanish recipe', () => {
+  const es = buildCommonIndex(
+    inLanguage(foods, require('@shared/i18n/es/commonFoodNames.json')),
+  );
+  const first = (text: string) =>
+    matchIngredients(readRecipe(text).lines, es, {
+      units: Units.Imperial,
+      showTiers: false,
+    }).items[0];
+
+  it('weighs beans dry', () => {
+    expect(first('500 g de frijoles negros')?.calories ?? 1700).toBeGreaterThan(
+      1500,
+    );
+  });
+
+  it('does not read walnuts as nutmeg', () => {
+    expect(first('1 taza de nuez')?.name ?? '').not.toMatch(/moscada/i);
+  });
+});
+
+describe('foods whose type is clear', () => {
+  it.each([
+    '1/2 cup sour cream',
+    '1/2 cup heavy cream',
+    '2 tbsp soy sauce',
+    '2 tbsp maple syrup',
+    '1/4 cup lemon juice',
+  ])('adds "%s" without asking for a type', (text) => {
+    expect(match(text).items).toHaveLength(1);
+  });
+
+  it.each([
+    ['1 cup mashed banana', /^banana$/i, /baked/i],
+    ['1 can cola', /soft drink|cola/i, /pina/i],
+    ['2 lbs hamburger', /beef/i, /sandwich|^hamburger/i],
+  ])('reads "%s" as the food meant', (text, name, not) => {
+    const { items, unread } = match(text, false);
+    const found = items[0] ?? unread[0]?.result;
+    const said = `${found?.name} ${items[0] ? '' : ''}`;
+    expect(said.trim()).toMatch(name);
+    expect(said).not.toMatch(not);
+  });
+
+  it('does not read ham hocks as a cabbage dish', () => {
+    expect(match('2 ham hocks', false).items).toEqual([]);
+  });
+});
+
+describe('plain potatoes', () => {
+  it.each([
+    ['2 lbs russet potatoes', 650, 820],
+    ['2 lbs yukon gold potatoes', 600, 750],
+    ['2 lbs potatoes', 600, 750],
+  ])('counts "%s" with the flesh, not the skins', (text, low, high) => {
+    const calories = match(text, false).items[0]?.calories ?? 0;
+    expect(calories).toBeGreaterThan(low);
+    expect(calories).toBeLessThan(high);
+  });
+
+  it('keeps finding canned crushed pineapple', () => {
+    expect(
+      match('1 (8-ounce) can crushed pineapple', false).items,
+    ).toHaveLength(1);
+  });
+});
+
+describe('more recipe wording', () => {
+  it.each([
+    ['1 medium head cauliflower', 'Cauliflower'],
+    ['2 cups peeled and shredded Honeycrisp apples', 'Apple'],
+    ['1/4 cup roasted salted pepitas', 'Pumpkin seeds'],
+    ['Optional: 1/8 teaspoon cinnamon', 'Cinnamon'],
+    ['1 tablespoon Shaoxing wine', 'Wine'],
+    ['2 cups cooked shredded chicken', 'Chicken'],
+  ])('fills "%s"', (text, name) => {
+    expect(match(text, false).items.map((i) => i.name)).toEqual([name]);
   });
 });

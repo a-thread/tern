@@ -145,3 +145,12 @@ describe('amounts', () => {
     expect(parseIngredientLine(line)).toMatchObject({ unit, food });
   });
 });
+
+it('reads "1 tsp each" as a line for each food', () => {
+  const { lines } = readRecipe('1 tsp each cumin, paprika and salt');
+  expect(lines.map((l) => [l.food, l.quantity])).toEqual([
+    ['cumin', 1],
+    ['paprika', 1],
+    ['salt', 1],
+  ]);
+});

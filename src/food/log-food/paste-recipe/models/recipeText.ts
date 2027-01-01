@@ -1,5 +1,6 @@
 import {
   parseIngredientLine,
+  spreadEach,
   Words,
   type IngredientLine,
 } from './ingredientLine';
@@ -97,7 +98,8 @@ export function readRecipe(text: string): RecipeText {
     }
     const yields = servingsIn(row);
     if (yields !== null) servings = yields;
-    else if (!Headings.SKIPPED.test(row)) lines.push(parseIngredientLine(row));
+    else if (!Headings.SKIPPED.test(row))
+      lines.push(...spreadEach(row).map((each) => parseIngredientLine(each)));
   }
   return { name: title?.name ?? '', servings, lines };
 }
