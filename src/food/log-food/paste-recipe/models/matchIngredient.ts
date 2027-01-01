@@ -43,6 +43,9 @@ class Matching {
     // "Trigo" alone would also find buckwheat, "trigo-sarraceno".
     [/\b(harina|farinha) de trigo\b/i, '$1'],
     [/\bgranulated sugar\b/i, 'sugar'],
+    [/\b(sweet|hot|mild|spicy) italian sausage\b/i, 'italian sausage'],
+    // Neither is measured, so the salt is offered rather than nothing.
+    [/^salt (and|&) (freshly )?(ground )?(black )?pepper$/i, 'salt'],
     [/^((?:fresh|freshly|grated|minced) )*ginger$/i, 'ginger root'],
   ];
 
@@ -81,7 +84,11 @@ function findFoods(index: CommonFoodIndex, food: string): SearchResult[] {
     });
   };
   let found = search(food);
-  if (!found.length) found = search(plainer);
+  // "Old fashioned oats" is listed only by the serving, so plain oats can measure a cup.
+  const byServing = !found.some((r) =>
+    r.portions?.some((p) => p.label !== 'serving'),
+  );
+  if (byServing && plainer !== food) found = [...found, ...search(plainer)];
   return found.filter((r) => r.name === found[0].name);
 }
 

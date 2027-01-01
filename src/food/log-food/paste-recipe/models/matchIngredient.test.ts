@@ -112,3 +112,50 @@ describe('regressions from review', () => {
     ]);
   });
 });
+
+describe('lines from real recipes', () => {
+  it.each([
+    [
+      '3 tablespoons extra-virgin olive oil, plus more as needed',
+      'Olive oil',
+      3,
+    ],
+    ['2 cups/10 ounces frozen peas (no need to thaw)', 'Peas', 2],
+    ['1 tablespoon Dijon mustard', 'Mustard', 1],
+    [
+      '1/2 cup/1 ounce grated Parmesan, plus more for serving',
+      'Parmesan cheese',
+      0.5,
+    ],
+    ['1/2 cup torn dill, mint or basil leaves', 'Dill weed', 0.5],
+    ['5 cups fresh apples, sliced', 'Apple', 5],
+    ['1/3 cup old fashioned oats', 'Oats', 0.33],
+    ['2/3 cup packed brown sugar', 'Sugar', 0.67],
+    ['1/4 cup (1/2 stick) butter, melted', 'Butter', 0.25],
+  ])('adds "%s"', (text, name, quantity) => {
+    const { items, unread } = match(text, false);
+    expect(unread).toEqual([]);
+    expect(items.map((i) => [i.name, i.measure!.quantity])).toEqual([
+      [name, quantity],
+    ]);
+  });
+
+  it.each([
+    [
+      '1 (12- to 18-ounce) package shelf-stable potato gnocchi',
+      'Gnocchi',
+      LineProblem.NoAmount,
+    ],
+    [
+      '1 pound hot or sweet Italian sausage, casings removed',
+      'Italian sausage',
+      LineProblem.NoType,
+    ],
+    ['Salt and pepper', 'Salt', LineProblem.NoAmount],
+  ])('asks about "%s"', (text, name, reason) => {
+    const { unread } = match(text);
+    expect(unread.map((u) => [u.result?.name, u.reason])).toEqual([
+      [name, reason],
+    ]);
+  });
+});

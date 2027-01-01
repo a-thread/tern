@@ -35,7 +35,9 @@ export type IngredientLine = {
 };
 
 export class Words {
-  static readonly BULLET = /^\s*(?:[-*•·▢☐]+|\d{1,2}[.)](?=\s))\s*/;
+  // Repeats, as a website's checkbox follows its bullet: "* ▢ 5 cups".
+  static readonly BULLET =
+    /^\s*(?:(?:[-*•·▢☐]+|\[\s?x?\]|\d{1,2}[.)](?=\s))\s*)+/i;
 
   static readonly FRACTIONS: Record<string, string> = {
     '½': '1/2',
@@ -87,7 +89,7 @@ export class Words {
 
   /** Words for the cut, state or kind, which the food can be found without. */
   static readonly DESCRIBING =
-    /^(fresh|freshly|finely|roughly|thinly|frozen|dried|ground|ripe|packed|chopped|minced|diced|sliced|grated|shredded|crushed|drained|peeled|softened|melted|boneless|skinless|light|salted|unsalted|granulated|semisweet|semi-sweet|basmati|jasmine|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
+    /^(fresh|freshly|finely|roughly|thinly|frozen|dried|ground|ripe|packed|chopped|minced|diced|sliced|grated|shredded|crushed|drained|peeled|softened|melted|boneless|skinless|light|salted|unsalted|granulated|semisweet|semi-sweet|extra-virgin|virgin|torn|dijon|old-fashioned|old|fashioned|shelf-stable|basmati|jasmine|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
 
   // "garlic cloves" and "celery sticks" name the unit after the food.
   static readonly TRAILING_UNIT: [RegExp, IngredientUnit][] = [
@@ -103,7 +105,15 @@ export class Words {
 
   // "200g/7oz": the same amount again in other units.
   static readonly ALSO =
-    /^\s*\/\s*[\d.,\/]+\s*(fl\.? ?oz|oz|lbs?|kg|g|ml|cups?)\b/i;
+    /^\s*\/\s*[\d.,\/]+\s*(fl\.? ?oz|ounces?|oz|pounds?|lbs?|kg|grams?|g|ml|cups?)\b\.?/i;
+
+  // A packet of no stated size can't be measured, and isn't one of the food.
+  static readonly CONTAINER =
+    /^(packages?|pkgs?|packets?|bags?|box(es)?|containers?|jars?|bunch(es)?)\s+/i;
+
+  // "hot or sweet sausage" offers two kinds of one food, not two foods.
+  static readonly EITHER =
+    /\b(hot|mild|sweet|spicy|red|white|green|yellow|fresh|frozen|light|dark|salted|unsalted) (or|o|ou) (?=\S+ )/i;
 
   static readonly UNMEASURED = /\b(to taste|as needed|al gusto|a gosto)\b/i;
 
@@ -148,6 +158,7 @@ function foodWords(text: string) {
   let size: IngredientSize | null = null;
   const parts = text
     .replace(Words.UNMEASURED, ' ')
+    .replace(Words.EITHER, '')
     // "milk or water" is read as the first of them.
     .replace(/\s(or|o|ou)\s.*$/i, '')
     .split(',')
@@ -207,7 +218,11 @@ export function parseIngredientLine(raw: string): IngredientLine {
     }
     const found = leadingUnit(rest);
     if (found) ({ unit, rest } = found);
-    rest = rest.replace(Words.ALSO, '');
+    rest = rest.replace(Words.ALSO, '').trim();
+    if (!unit && Words.CONTAINER.test(rest)) {
+      quantity = null;
+      rest = rest.replace(Words.CONTAINER, '');
+    }
   }
 
   const named = foodWords(rest.trim());

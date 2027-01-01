@@ -59,3 +59,27 @@ it('only reads a serving count where a number follows directly', () => {
   expect(readRecipe('Serves about 4\n1 cup milk').servings).toBe(4);
   expect(readRecipe('Para 4 porciones\n1 taza de leche').servings).toBe(4);
 });
+
+describe('recipes copied from websites', () => {
+  it('reads labels stacked over their values, and skips the timings', () => {
+    const recipe = readRecipe(
+      'Crisp Gnocchi\n\nservings\n4\nprep time\n5 minutes\ntotal time\n25 minutes\n\n1 tablespoon Dijon mustard',
+    );
+    expect(recipe.name).toBe('Crisp Gnocchi');
+    expect(recipe.servings).toBe(4);
+    expect(recipe.lines.map((l) => l.text)).toEqual([
+      '1 tablespoon Dijon mustard',
+    ]);
+  });
+
+  it('drops checkboxes after bullets, and the "Recipe:" before a title', () => {
+    const recipe = readRecipe(
+      'Recipe: Apple Crisp\nFilling:\n* ▢ 5 cups apples\n- [ ] 1 tsp salt',
+    );
+    expect(recipe.name).toBe('Apple Crisp');
+    expect(recipe.lines.map((l) => l.text)).toEqual([
+      '5 cups apples',
+      '1 tsp salt',
+    ]);
+  });
+});
