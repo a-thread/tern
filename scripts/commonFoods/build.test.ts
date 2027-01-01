@@ -146,6 +146,84 @@ describe('selectCommonFoods', () => {
     expect(foods.map((f) => f.detail)).toEqual(['raw', 'fried']);
   });
 
+  describe('borrowed sizes', () => {
+    const row = (
+      id: number,
+      name: string,
+      kind: Candidate['kind'],
+      detail: string,
+      ...portions: [string, number][]
+    ): Candidate => {
+      const c = cand(id, name, kind, detail);
+      c.food.portions = portions.map(([label, grams]) => ({ label, grams }));
+      return c;
+    };
+    const labels = (candidates: Candidate[]) =>
+      Object.fromEntries(
+        selectCommonFoods(candidates, []).foods.map((f) => [
+          f.detail,
+          f.portions?.map((p) => `${p.label} ${p.grams}`) ?? [],
+        ]),
+      );
+
+    it('lends a plain food’s sizes to its varieties', () => {
+      const got = labels([
+        row(1, 'Apple', 'foundation', 'fuji, with skin, raw'),
+        row(2, 'Apple', 'sr', 'raw, without skin', ['medium', 161]),
+      ]);
+      expect(got['fuji, with skin, raw']).toEqual(['medium apple 161']);
+    });
+
+    it('keeps one variety’s sizes away from the others', () => {
+      const got = labels([
+        row(1, 'Peppers', 'fndds', 'hot, raw', ['whole', 15]),
+        row(2, 'Peppers', 'sr', 'banana, raw', ['medium', 46]),
+        row(3, 'Peppers', 'foundation', 'banana or hungarian wax, seeded, raw'),
+        row(4, 'Squash', 'sr', 'zucchini, baby, raw', ['medium', 11]),
+        row(5, 'Squash', 'sr', 'winter, acorn, raw', ['squash', 431]),
+        row(6, 'Squash', 'foundation', 'summer, yellow, raw'),
+        row(7, 'Squash', 'sr', 'summer, all varieties, raw', ['medium', 196]),
+        row(8, 'Squash', 'foundation', 'summer, green, zucchini, raw'),
+      ]);
+      expect(got['hot, raw']).toEqual(['pepper 15']);
+      expect(got['banana or hungarian wax, seeded, raw']).toEqual(['medium pepper 46']);
+      expect(got['summer, yellow, raw']).toEqual(['medium squash 196']);
+      expect(got['summer, green, zucchini, raw']).toEqual(['medium squash 196']);
+      expect(got['zucchini, baby, raw']).toEqual(['medium squash 11']);
+      expect(got['winter, acorn, raw']).toEqual(['squash 431']);
+    });
+
+    it('takes a plain food’s sizes from the variety people usually mean', () => {
+      const got = labels([
+        row(1, 'Tomatoes', 'fndds', 'raw'),
+        row(2, 'Tomatoes', 'sr', 'green, raw', ['medium', 100]),
+        row(3, 'Tomatoes', 'sr', 'red, ripe, raw', ['medium', 123]),
+      ]);
+      expect(got.raw).toEqual(['medium tomato 123']);
+    });
+
+    it('lends the plain name’s sizes only to the kind it means', () => {
+      const got = labels([
+        row(1, 'Lettuce', 'fndds', 'raw', ['head', 539]),
+        row(2, 'Lettuce', 'foundation', 'iceberg, raw'),
+        row(3, 'Lettuce', 'fndds', 'arugula, raw', ['leaf', 2]),
+      ]);
+      expect(got['iceberg, raw']).toEqual(['head 539']);
+      expect(got['arugula, raw']).toEqual(['leaf 2']);
+    });
+
+    it('reads USDA’s two words for one kind, and "meat and skin" as a kind', () => {
+      const got = labels([
+        row(1, 'Peppers', 'sr', 'sweet, green, raw', ['medium', 119]),
+        row(2, 'Peppers', 'foundation', 'bell, green, raw'),
+        row(3, 'Squab', 'sr', 'meat and skin, raw', ['squab', 199]),
+        row(4, 'Squab', 'sr', 'light meat without skin, raw'),
+      ]);
+      expect(got['bell, green, raw']).toEqual(['medium pepper 119']);
+      expect(got['light meat without skin, raw']).toEqual([]);
+    });
+  });
+
   it('caps the list', () => {
     const many = Array.from({ length: 10 }, (_, i) => cand(i, `Food ${i}`, 'fndds'));
     expect(selectCommonFoods(many, [], 4).foods).toHaveLength(4);

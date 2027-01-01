@@ -109,6 +109,34 @@ const wordCount = (s: string) => normalizeText(s).split(' ').filter(Boolean).len
 // Singular words, so "Apples, raw" and "Apple, raw" are the same food.
 const sameText = (s: string) => wordsOf(s).join(' ');
 
+class Varieties {
+  // Wording that says how a food comes or that it's the average, not which kind it is.
+  static readonly NOT_A_KIND =
+    /\b(raw|fresh|ripe|peeled|seeded|whole|cos or|(with|without) (skin|peel)|flesh and skin|all (commercial )?(varieties|areas|types)|mixed species|pink and red and white)\b/g;
+  // USDA's two words for one thing.
+  static readonly SAME: [RegExp, string][] = [
+    [/\bbell\b/g, 'sweet'],
+    [/\bfarm raised\b/g, 'farmed'],
+    [/\bwild caught\b/g, 'wild'],
+  ];
+  // The kind a plain name means: its sizes are that kind's, and no other's.
+  static readonly PLAIN: Record<string, string> = {
+    cabbage: 'green',
+    corn: 'sweet yellow',
+    lettuce: 'iceberg',
+    mushroom: 'white',
+    peach: 'yellow',
+    pepper: 'sweet',
+    tomato: 'red',
+  };
+}
+
+function kindWords(f: CommonFood): string[] {
+  const detail = Varieties.SAME.reduce((d, [from, to]) => d.replace(from, to), (f.detail ?? '').toLowerCase());
+  const words = wordsOf(detail.replace(Varieties.NOT_A_KIND, ' '));
+  return words.length ? words : wordsOf(Varieties.PLAIN[wordsOf(f.name).join(' ')] ?? '');
+}
+
 /**
  * One food per name and detail, general and plain forms first,
  * hand overrides ranked on top, capped at `limit`.
@@ -128,18 +156,27 @@ export function selectCommonFoods(
       (a.food.detail ?? '').length - (b.food.detail ?? '').length,
   );
   // Raw rows of one food share sizes (only SR Legacy has the apple's). Cooked rows don't,
-  // since "Bread" or "Potato" rows are different foods.
+  // since "Bread" or "Potato" rows are different foods. A row lends only to rows of its
+  // kind: a banana pepper's sizes don't fit a jalapeno, but a plain apple's fit a Fuji.
   const raw = (detail?: string) => /\braw\b/i.test(detail ?? '');
   const poolKey = (f: CommonFood) => sameText(f.name);
-  const pool = new Map<string, Portion[]>();
+  const pool = new Map<string, { kind: string[]; items: Portion[] }[]>();
   for (const c of sorted) {
     if (!raw(c.food.detail)) continue;
     const items = (c.food.portions ?? []).filter((p) => {
       const k = portionKind(p.label);
       return k === 'size' || k === 'count';
     });
-    pool.set(poolKey(c.food), [...(pool.get(poolKey(c.food)) ?? []), ...items]);
+    const donor = { kind: kindWords(c.food), items };
+    pool.set(poolKey(c.food), [...(pool.get(poolKey(c.food)) ?? []), donor]);
   }
+  const borrowed = (f: CommonFood) => {
+    if (!raw(f.detail)) return [];
+    const kind = kindWords(f);
+    return (pool.get(poolKey(f)) ?? [])
+      .filter((donor) => donor.kind.every((w) => kind.includes(w)))
+      .flatMap((donor) => donor.items);
+  };
 
   const seen = new Set<string>();
   let foods = sorted
@@ -151,7 +188,7 @@ export function selectCommonFoods(
     })
     .map((c) => {
       const portions = typicalPortions(
-        [...(c.food.portions ?? []), ...(raw(c.food.detail) ? (pool.get(poolKey(c.food)) ?? []) : [])],
+        [...(c.food.portions ?? []), ...borrowed(c.food)],
         c.food.name,
         nounFor(c.food.name),
       );

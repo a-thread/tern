@@ -29,6 +29,13 @@ describe('tidyPortionLabel', () => {
       'medium or regular slice',
     );
   });
+
+  it('puts the size before the food, as the other sizes read', () => {
+    expect(tidyPortionLabel('Potato medium (2-1/4" dia)', 'potato')).toBe(
+      'medium potato',
+    );
+    expect(tidyPortionLabel('cup, large', 'potato')).toBe('cup, large');
+  });
 });
 
 describe('portionKind', () => {
