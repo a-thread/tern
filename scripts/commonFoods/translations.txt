@@ -400,7 +400,7 @@ Pink beans ; Frijoles rosados {p} ; Feijão-rosinha
 Mung beans ; Frijoles mungo {p} ; Feijão-mungo
 Cookie ; Galleta {f} ; Biscoito | bolacha, cookie
 Rice noodles ; Fideos de arroz {p} ; Macarrão de arroz
-Masa harina ; Harina de maíz {f} | masa harina ; Farinha de milho nixtamalizada {f}
+Masa harina ; Harina de maíz {f} | masa harina, harina de maíz nixtamalizada ; Farinha de milho nixtamalizada {f}
 Yellow rice ; Arroz amarillo ; Arroz amarelo
 Fajita ; Fajita {f} ; Fajita {f}
 Gnocchi ; Ñoquis {p} ; Nhoque
@@ -1520,6 +1520,15 @@ Oregano ; Orégano ; Orégano
 Tomato paste ; Pasta de tomate {f} | concentrado de tomate ; Extrato de tomate
 Curry powder ; Curry en polvo ; Curry em pó
 Bay leaf ; Laurel | hoja de laurel ; Louro | folha de louro
+Green onions ; Cebollas verdes {fp} | cebollín, cebolletas, cebollas de verdeo ; Cebolinhas {fp} | cebolinha
+Tomato sauce ; Salsa de tomate {f} | puré de tomate ; Molho de tomate
+Breadcrumbs ; Pan rallado | pan molido ; Farinha de rosca {f}
+Nutritional yeast ; Levadura nutricional {f} ; Levedura nutricional {f}
+Dried chile ; Chile seco | ají seco, chile guajillo, chile morita, chile pasilla ; Pimenta seca {f} | pimenta guajillo, pimenta morita
+Cayenne pepper ; Pimienta de cayena {f} | hojuelas de chile, ají molido ; Pimenta-caiena {f} | pimenta calabresa
+Sage ; Salvia {f} ; Sálvia {f}
+Turmeric ; Cúrcuma {f} ; Cúrcuma {f} | açafrão-da-terra
+Nutmeg ; Nuez moscada {f} ; Noz-moscada {f}
 
 [details]
 raw ; crudo~ ; cru/crua/crus/cruas
@@ -2423,3 +2432,5 @@ all-purpose ; de todo uso ; comum
 active dry ; seca activa ; seco ativo
 dried ; seco~ ; seco~
 canned ; en lata ; em lata
+firm ; firme~ ; firme~
+ground ; molido~ ; moído~

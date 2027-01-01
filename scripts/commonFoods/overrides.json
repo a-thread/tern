@@ -53,7 +53,7 @@
   {"name": "Turkey breast", "rank": 43, "tier": 1},
   {"name": "Tuna", "rank": 44, "tier": 1},
   {"name": "Shrimp", "rank": 45, "aliases": ["prawns"], "tier": 1},
-  {"name": "Tofu", "rank": 46, "tier": 3},
+  {"name": "Tofu", "matchDetail": "firm, prepared with calcium sulfate and magnesium chloride", "detail": "firm, raw", "rank": 46, "tier": 3, "portions": [{"label": "cup", "grams": 252},{"label": "block", "grams": 324}]},
   {"name": "Hummus", "rank": 47, "tier": 3},
   {"name": "Cottage cheese", "rank": 48, "tier": 3},
   {"name": "Mozzarella cheese", "rank": 49, "aliases": ["cheese"], "tier": 3},
@@ -185,5 +185,15 @@
   {"name": "Peppers", "matchDetail": "bell, green, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
   {"name": "Peppers", "matchDetail": "bell, yellow, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
   {"name": "Peppers", "matchDetail": "bell, orange, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
-  {"name": "Peppers", "matchDetail": "sweet, yellow, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 186},{"label": "pepper", "grams": 120},{"label": "strip", "grams": 5.2}]}
+  {"name": "Peppers", "matchDetail": "sweet, yellow, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 186},{"label": "pepper", "grams": 120},{"label": "strip", "grams": 5.2}]},
+  {"name": "Onions", "matchDetail": "green, raw", "rename": "Green onions", "detail": "raw", "rank": 122, "tier": 1, "aliases": ["green onion", "scallions", "spring onions"], "portions": [{"label": "onion", "grams": 15},{"label": "cup", "grams": 100},{"label": "tbsp", "grams": 6}]},
+  {"name": "Tomato products", "matchDetail": "canned, sauce", "rename": "Tomato sauce", "detail": "canned", "rank": 123, "tier": 3, "portions": [{"label": "cup", "grams": 245},{"label": "tbsp", "grams": 15.3},{"label": "can 15 oz", "grams": 425}]},
+  {"name": "Crumbs bread", "matchDetail": "dry, grated, plain", "rename": "Breadcrumbs", "detail": "plain, dry", "rank": 124, "tier": 3, "aliases": ["bread crumbs"], "portions": [{"label": "cup", "grams": 108},{"label": "tbsp", "grams": 6.8}]},
+  {"name": "Corn flour", "matchDetail": "masa, enriched, white", "rename": "Masa harina", "detail": "dry", "rank": 125, "tier": 1, "aliases": ["corn flour", "masa"], "portions": [{"label": "cup", "grams": 114},{"label": "tbsp", "grams": 7.1}]},
+  {"name": "Nutritional yeast", "rank": 126, "tier": 2, "aliases": ["yeast flakes"]},
+  {"name": "Peppers", "matchDetail": "pasilla, dried", "rename": "Dried chile", "detail": "", "rank": 127, "tier": 1, "aliases": ["dried chiles", "guajillo chile", "morita chile", "pasilla chile"], "portions": [{"label": "chile", "grams": 7}]},
+  {"name": "Spices", "matchDetail": "pepper, red or cayenne", "rename": "Cayenne pepper", "detail": "", "rank": 128, "tier": 1, "aliases": ["red pepper flakes", "crushed red pepper"]},
+  {"name": "Ground spices", "matchDetail": "sage", "rename": "Sage", "detail": "ground", "rank": 129, "tier": 1},
+  {"name": "Ground spices", "matchDetail": "turmeric", "rename": "Turmeric", "detail": "ground", "rank": 130, "tier": 1},
+  {"name": "Ground spices", "matchDetail": "nutmeg", "rename": "Nutmeg", "detail": "ground", "rank": 131, "tier": 1}
 ]
