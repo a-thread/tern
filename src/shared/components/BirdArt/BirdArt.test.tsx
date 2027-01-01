@@ -28,12 +28,24 @@ describe('BirdArt', () => {
     expect(transform[0].translateX.__getValue()).toBe(-300);
   });
 
+  it('paints only the face white, over the backing colour', () => {
+    const { UNSAFE_getAllByType } = render(
+      <BirdArt size={72} frame={frame} backing='#12181E' />,
+    );
+    const [under, face] = UNSAFE_getAllByType(Image);
+    expect(under.props.tintColor).toBe('#12181E');
+    expect(face.props.source).toEqual(
+      require('../../../../assets/bird-sprite-face.png'),
+    );
+    expect(face.props.tintColor).toBe('#FFFFFF');
+  });
+
   // The cheek and feather lines are holes in the art, so whatever flies behind shows through.
   it('fills the holes with the backing colour, under the art', () => {
     const { UNSAFE_getAllByType } = render(
       <BirdArt size={72} frame={frame} backing='#abcdef' />,
     );
-    const [under, art] = UNSAFE_getAllByType(Image);
+    const [under, , art] = UNSAFE_getAllByType(Image);
     expect(under.props.tintColor).toBe('#abcdef');
     expect(under.props.resizeMethod).toBe('none');
     expect(art.props.tintColor).toBeUndefined();
@@ -51,12 +63,12 @@ describe('BirdArt', () => {
   });
 
   // Android fades a new image in, which blinked the bird on every remount.
-  it('shows both sheets at once, without a fade', () => {
+  it('shows every sheet at once, without a fade', () => {
     const { UNSAFE_getAllByType } = render(
       <BirdArt size={72} frame={frame} backing='#abcdef' />,
     );
     const fades = UNSAFE_getAllByType(Image).map((i) => i.props.fadeDuration);
-    expect(fades).toEqual([0, 0]);
+    expect(fades).toEqual([0, 0, 0]);
   });
 
   // Older Android graphics chips can't draw an image wider than 4096 px.
@@ -65,6 +77,7 @@ describe('BirdArt', () => {
     ['bird-sprite-dark.png', 4096],
     // A plain filled shape: full size would only cost memory.
     ['bird-sprite-backing.png', 2048],
+    ['bird-sprite-face.png', 2048],
   ])('ships %s no wider than %i px', (name, widest) => {
     const png = readFileSync(join(__dirname, '../../../../assets', name));
     expect(png.readUInt32BE(16)).toBeLessThanOrEqual(widest);

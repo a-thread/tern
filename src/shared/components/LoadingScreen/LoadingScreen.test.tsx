@@ -3,7 +3,6 @@ import { AccessibilityInfo, Animated, View } from 'react-native';
 import { act, render } from '@testing-library/react-native';
 
 import BirdArt from '../BirdArt/BirdArt';
-import LoadingBird from '../LoadingBird/LoadingBird';
 import { LoadingHost } from './LoadingHost';
 import LoadingScreen from './LoadingScreen';
 
@@ -28,12 +27,6 @@ describe('LoadingScreen', () => {
     const { UNSAFE_getAllByType } = render(<LoadingScreen />);
     await act(async () => {});
     expect(UNSAFE_getAllByType(BirdArt)).toHaveLength(1);
-  });
-
-  it('keeps its face white on any page colour', async () => {
-    const { UNSAFE_getByType } = render(<LoadingScreen background='#12181E' />);
-    await act(async () => {});
-    expect(UNSAFE_getByType(LoadingBird).props.backing).toBe('#FFFFFF');
   });
 
   // Startup hands from one gate to the next, each asking for the loading screen.
