@@ -1510,7 +1510,7 @@ Diced tomatoes ; Tomates en cubos {p} | tomate picado ; Tomates em cubos {p} | t
 Chicken broth ; Caldo de pollo ; Caldo de galinha | caldo de frango
 Beef broth ; Caldo de res | caldo de carne ; Caldo de carne
 Vegetable broth ; Caldo de verduras | caldo de vegetales ; Caldo de legumes
-Black pepper ; Pimienta negra {f} | pimienta ; Pimenta-do-reino {f} | pimenta preta
+Black pepper ; Pimienta negra {f} | pimienta ; Pimenta-do-reino {f} | pimenta, pimenta preta
 Cinnamon ; Canela {f} ; Canela {f}
 Cumin ; Comino ; Cominho
 Chili powder ; Chile en polvo | ají en polvo ; Pimenta em pó {f}
@@ -1520,7 +1520,7 @@ Oregano ; Orégano ; Orégano
 Tomato paste ; Pasta de tomate {f} | concentrado de tomate ; Extrato de tomate
 Curry powder ; Curry en polvo ; Curry em pó
 Bay leaf ; Laurel | hoja de laurel ; Louro | folha de louro
-Green onions ; Cebollas verdes {fp} | cebollín, cebolletas, cebollas de verdeo ; Cebolinhas {fp} | cebolinha
+Green onions ; Cebollas verdes {fp} | cebollín, cebolletas, cebollas de verdeo ; Cebolinhas {fp} | cebolinha, cebola verde, cebolas verdes
 Tomato sauce ; Salsa de tomate {f} | puré de tomate ; Molho de tomate
 Breadcrumbs ; Pan rallado | pan molido ; Farinha de rosca {f}
 Nutritional yeast ; Levadura nutricional {f} ; Levedura nutricional {f}

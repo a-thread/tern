@@ -44,7 +44,11 @@ const overrides = JSON.parse(
 // Foods none of the three data sets has, copied from a label in USDA's Branded Foods.
 const branded = (
   JSON.parse(readFileSync(join(__dirname, 'commonFoods', 'branded.json'), 'utf8')) as BulkFood[]
-).map((f) => bulkToCandidate(f, 'sr')!);
+).map((f) => {
+  const candidate = bulkToCandidate(f, 'sr');
+  if (!candidate) throw new Error(`branded.json: can't use "${f?.description}"`);
+  return candidate;
+});
 const candidates = [...load('fndds'), ...load('foundation'), ...load('sr'), ...branded];
 const { foods, unmatched } = selectCommonFoods(candidates, overrides, Number(arg('limit') ?? 3283));
 

@@ -53,7 +53,7 @@
   {"name": "Turkey breast", "rank": 43, "tier": 1},
   {"name": "Tuna", "rank": 44, "tier": 1},
   {"name": "Shrimp", "rank": 45, "aliases": ["prawns"], "tier": 1},
-  {"name": "Tofu", "matchDetail": "firm, prepared with calcium sulfate and magnesium chloride", "detail": "firm, raw", "rank": 46, "tier": 3, "portions": [{"label": "cup", "grams": 252},{"label": "block", "grams": 324}]},
+  {"name": "Tofu", "matchDetail": "firm, prepared with calcium sulfate and magnesium chloride", "detail": "firm, raw", "rank": 46, "tier": 3, "portions": [{"label": "cup", "grams": 252},{"label": "block 14 oz", "grams": 397}]},
   {"name": "Hummus", "rank": 47, "tier": 3},
   {"name": "Cottage cheese", "rank": 48, "tier": 3},
   {"name": "Mozzarella cheese", "rank": 49, "aliases": ["cheese"], "tier": 3},
