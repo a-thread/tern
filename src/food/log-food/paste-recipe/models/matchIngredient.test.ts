@@ -379,3 +379,48 @@ it('measures a squash by the weight in its brackets', () => {
     ['Squash', 7],
   ]);
 });
+
+// The app searches a translated list, where names and details aren't English.
+describe.each([
+  [
+    'es',
+    require('@shared/i18n/es/commonFoodNames.json'),
+    {
+      lentils: '1 taza de lentejas',
+      quinoa: '200 g de quinoa',
+      coconut: '1 taza de leche de coco',
+      bacon: '200 g de tocino',
+    },
+  ],
+  [
+    'pt',
+    require('@shared/i18n/pt/commonFoodNames.json'),
+    {
+      lentils: '1 xícara de lentilhas',
+      quinoa: '200 g de quinoa',
+      coconut: '1 xícara de leite de coco',
+      bacon: '200 g de bacon',
+    },
+  ],
+])('in the %s list', (_, names, lines) => {
+  const local = buildCommonIndex(inLanguage(foods, names));
+  const read = (text: string) =>
+    matchIngredients(readRecipe(text).lines, local, {
+      units: Units.Imperial,
+      showTiers: true,
+    });
+
+  it.each([
+    ['lentils', 600],
+    ['quinoa', 650],
+    ['coconut', 400],
+  ] as const)('counts %s in full', (food, atLeast) => {
+    const { items, unread } = read(lines[food]);
+    expect(unread).toEqual([]);
+    expect(items[0].calories).toBeGreaterThan(atLeast);
+  });
+
+  it('asks about bacon instead of using turkey bacon', () => {
+    expect(read(lines.bacon).unread[0].reason).toBe(LineProblem.OnlyCooked);
+  });
+});

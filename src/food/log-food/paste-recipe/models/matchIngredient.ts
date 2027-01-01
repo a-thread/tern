@@ -1,5 +1,6 @@
 import {
   aliasesOf,
+  englishDetailOf,
   englishNameOf,
   searchCommonFoods,
   type CommonFoodIndex,
@@ -85,8 +86,20 @@ class Matching {
     /\bdried (apricots?|cranberr(y|ies)|cherr(y|ies)|mango(es)?|blueberr(y|ies)|strawberr(y|ies)|apples?|bananas?|pineapple)\b/i;
 
   // A food that is another dish or a stand-in, unless the line names it.
-  static readonly ADDED =
-    /\b(tea|juice|dressing|cake|coffee|iced|shellfish|imitation|stuffed|sandwich|turkey|meatless)\b/gi;
+  static readonly ADDED: [RegExp, RegExp][] = [
+    [/\btea\b/i, /\b(tea|té|chá)(?!\p{L})/iu],
+    [/\bjuice\b/i, /\b(juice|jugo|zumo|suco|sumo)\b/i],
+    [/\bdressing\b/i, /\b(dressing|aderezo|molho)\b/i],
+    [/\bcake\b/i, /\b(cake|pastel|tarta|torta|bolo)\b/i],
+    [/\bcoffee\b/i, /\b(coffee|café)(?!\p{L})/iu],
+    [/\biced\b/i, /\b(iced|helado|gelado)\b/i],
+    [/\bshellfish\b/i, /\b(shellfish|mariscos?|frutos do mar)\b/i],
+    [/\bimitation\b/i, /\b(imitation|imitación|imitação)(?!\p{L})/iu],
+    [/\bstuffed\b/i, /\b(stuffed|rellen[oa]s?|rechead[oa]s?)\b/i],
+    [/\bsandwich\b/i, /(sandwich|sándwich|sanduíche)/i],
+    [/\bturkey\b/i, /\b(turkey|pavo|peru)\b/i],
+    [/\bmeatless\b/i, /\b(meatless|vegetal|vegan[oa]?)\b/i],
+  ];
 
   // Only coriander's leaves are listed, so a spoon of the seed has no match.
   static readonly UNLISTED_SPICE = /^(ground )?coriander$/i;
@@ -126,10 +139,12 @@ function findFoods(
   food: string,
   said: string,
 ): SearchResult[] {
-  const line = said.toLowerCase();
+  const name = englishNameOf(index);
+  const detail = englishDetailOf(index);
   const isAnother = (r: SearchResult) =>
-    (`${r.name} ${r.detail ?? ''}`.match(Matching.ADDED) ?? []).some(
-      (word) => !line.includes(word.toLowerCase()),
+    Matching.ADDED.some(
+      ([added, asked]) =>
+        added.test(`${name(r)} ${detail(r)}`) && !asked.test(said),
     );
   const plainer = food
     .split(' ')
@@ -158,7 +173,7 @@ function findFoods(
   const kind = Matching.COOKED.test(said)
     ? undefined
     : Matching.PREFERRED.find(([name]) => name.test(food))?.[1];
-  const preferred = (r: SearchResult) => Number(!!kind?.test(r.detail ?? ''));
+  const preferred = (r: SearchResult) => Number(!!kind?.test(detail(r)));
   return found
     .filter((r) => r.name === found[0].name)
     .sort((a, b) => preferred(b) - preferred(a));
@@ -283,6 +298,7 @@ export function matchIngredients(
   const unread: UnreadLine[] = [];
   // Portion labels are English, so foods are counted by their English names.
   const english = englishNameOf(index);
+  const detail = englishDetailOf(index);
   for (const line of lines) {
     const words = searchWords(line);
     const plain = words
@@ -309,7 +325,7 @@ export function matchIngredients(
     // Recipes list dry weights, so a cooked food would count far too little.
     const asWritten = Matching.COOKED.test(line.text)
       ? found
-      : found.filter((r) => !Matching.COOKED.test(r.detail ?? ''));
+      : found.filter((r) => !Matching.COOKED.test(detail(r)));
     if (!asWritten.length) {
       unread.push({
         text: line.text,
@@ -319,8 +335,7 @@ export function matchIngredients(
       continue;
     }
     // Something counted ("1 zucchini") is bought raw, not pickled or canned.
-    const raw = (r: SearchResult) =>
-      Number(/\b(raw|crud[oa]s?|cru|crua)\b/i.test(r.detail ?? ''));
+    const raw = (r: SearchResult) => Number(/\braw\b/i.test(detail(r)));
     const ordered =
       line.unit === null
         ? [...asWritten].sort((a, b) => raw(b) - raw(a))

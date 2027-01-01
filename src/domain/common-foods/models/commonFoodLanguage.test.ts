@@ -80,6 +80,7 @@ describe('inLanguage', () => {
         ...egg,
         name: 'Huevo',
         english: 'Egg',
+        englishDetail: 'raw',
         detail: 'crudo',
         aliases: ['Egg', 'eggs'],
       },
