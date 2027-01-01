@@ -72,7 +72,16 @@ export function tidyPortionLabel(
   if (!l || /^[\d"]/.test(l)) return null;
   // "oz, cooked" is an ounce like any other.
   if (PortionRules.WEIGHT.test(l)) l = l.split(',')[0].trim();
+  if (l === 'wedge or slice') l = 'slice or wedge';
   if (noun) {
+    // "potato medium" is a "medium potato".
+    const [first, size] = l.split(' ');
+    if (
+      l === `${first} ${size}` &&
+      first === noun &&
+      PortionRules.SIZE.test(size)
+    )
+      l = `${size} ${noun}`;
     const rest = l.replace(PortionRules.SIZE, '').trim();
     if (
       PortionRules.SIZE.test(l) &&

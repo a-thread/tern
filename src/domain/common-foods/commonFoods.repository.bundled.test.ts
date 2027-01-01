@@ -57,6 +57,37 @@ describe('bundled common foods', () => {
     expect(zucchini?.portions?.map((p) => p.label)).not.toContain('squash');
   });
 
+  it('gives a variety only the sizes that fit it', async () => {
+    const foods = await createBundledCommonFoodsRepository().loadAll();
+    const grams = (name: string, detail: string) =>
+      foods.find((f) => f.name === name && f.detail === detail)?.portions?.map((p) => p.grams);
+    expect(grams('Peppers', 'jalapeno, raw')).not.toContain(46);
+    expect(grams('Squash', 'winter, acorn, raw')).toEqual([431]);
+    expect(grams('Squash', 'summer, yellow, raw')).toContain(196);
+    expect(grams('Oranges', 'raw, navels')).toContain(96);
+    expect(grams('Corn', 'raw')).toEqual(expect.arrayContaining([73, 90, 143]));
+    expect(grams('Egg white', 'raw')).not.toContain(44);
+  });
+
+  it('keeps the plain food’s weights off what is really something else', async () => {
+    const foods = await createBundledCommonFoodsRepository().loadAll();
+    const grams = (name: string, detail: string) =>
+      foods.find((f) => f.name === name && f.detail === detail)?.portions?.map((p) => p.grams) ?? [];
+    expect(grams('Watermelon', 'seedless, rind only, raw')).not.toContain(286);
+    expect(grams('Guavas', 'strawberry, raw')).not.toContain(55);
+    expect(grams('Persimmons', 'native, raw')).not.toContain(170);
+    expect(grams('Avocados', 'raw, florida')).not.toContain(150);
+    expect(grams('Carrots', 'raw, salad')).not.toContain(61);
+    expect(grams('Carrots', 'baby, raw')).not.toContain(60);
+    expect(grams('Onions', 'sweet, raw')).not.toContain(110);
+    expect(grams('Broccoli', 'chinese, raw')).not.toContain(151);
+    expect(grams('Broccoli', 'stalks, raw')).not.toContain(31);
+    expect(grams('Prickly pears', 'raw')).not.toContain(19);
+    expect(grams('Cauliflower', 'green, raw')).not.toContain(265);
+    // Bok choy is USDA's "chinese" cabbage.
+    expect(grams('Cabbage', 'bok choy, raw')).toContain(840);
+  });
+
   // Fails after a rebuild: set BUNDLED_VERSION to the hash it shows.
   it('is versioned as publishCommonFoods.ts versions it', () => {
     const raw = readFileSync(join(__dirname, 'commonFoods.json'), 'utf8');
