@@ -59,6 +59,9 @@ const UNIT_ABBREVIATIONS = new Set([
   'fl',
 ]);
 
+// Most words ending in "o" just take "s" (avocados, mangos, tacos).
+const ES_PLURALS = new Set(['tomato', 'potato']);
+
 /** Leaves labels with numbers, brackets or unit abbreviations alone. */
 export function pluralize(label: string, count: number): string {
   // "cup, chopped" → "cups, chopped": the unit before the comma takes the plural.
@@ -71,7 +74,8 @@ export function pluralize(label: string, count: number): string {
   if (UNIT_ABBREVIATIONS.has(last.toLowerCase()) || last.length < 2)
     return label;
   let plural: string;
-  if (/(s|x|z|ch|sh)$/i.test(last)) plural = `${last}es`;
+  if (/(s|x|z|ch|sh)$/i.test(last) || ES_PLURALS.has(last.toLowerCase()))
+    plural = `${last}es`;
   else if (/[^aeiou]y$/i.test(last)) plural = `${last.slice(0, -1)}ies`;
   else plural = `${last}s`;
   return [...words.slice(0, -1), plural].join(' ');

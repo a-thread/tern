@@ -40,12 +40,15 @@ jest.mock('../hooks/useAnnounceAddition', () => ({
 }));
 
 const lookupPhoto = jest.fn();
-const show = (kind = ScanPhaseKind.Scanning) => {
+const lookup = jest.fn();
+const scanAgain = jest.fn();
+const show = (kind = ScanPhaseKind.Scanning, photo?: string) => {
   (useBarcodeLookup as jest.Mock).mockReturnValue({
     phase: { kind },
-    lookup: jest.fn(),
+    photo,
+    lookup,
     lookupPhoto,
-    scanAgain: jest.fn(),
+    scanAgain,
   });
   const props = { navigation: {}, route: { params: {} } } as never;
   render(
@@ -64,7 +67,7 @@ beforeEach(() => {
 
 it('reads a photo with Plus, without camera access', () => {
   show();
-  fireEvent.press(screen.getByText('Scan from a photo'));
+  fireEvent.press(screen.getByText('Photo'));
   expect(lookupPhoto).toHaveBeenCalled();
   expect(mockNavigate).not.toHaveBeenCalled();
 });
@@ -72,7 +75,7 @@ it('reads a photo with Plus, without camera access', () => {
 it('offers Plus instead of the photo picker without it', () => {
   mockPlus.active = false;
   show();
-  fireEvent.press(screen.getByText('Scan from a photo'));
+  fireEvent.press(screen.getByText('Photo · Plus'));
   expect(mockNavigate).toHaveBeenCalledWith('Plus');
   expect(lookupPhoto).not.toHaveBeenCalled();
 });
@@ -89,4 +92,36 @@ it('stops the camera reading while another screen covers it', () => {
   expect(
     screen.UNSAFE_getByType('CameraView' as never).props.onBarcodeScanned,
   ).toBeUndefined();
+});
+
+it('shows the chosen photo in the viewfinder', () => {
+  show(ScanPhaseKind.Looking, 'file:///photo.jpg');
+  expect(screen.getByLabelText('The photo you chose').props.source).toEqual({
+    uri: 'file:///photo.jpg',
+  });
+});
+
+it('types a code and goes back to the choices', () => {
+  show();
+  fireEvent.press(screen.getByText('Type code'));
+  fireEvent.changeText(screen.getByLabelText('Barcode number'), '1234-5670');
+  fireEvent.press(screen.getByText('Look up'));
+  expect(lookup).toHaveBeenCalledWith('12345670');
+  expect(screen.getByText('Type code')).toBeTruthy();
+});
+
+it('offers only two ways on after a miss', () => {
+  show(ScanPhaseKind.Miss);
+  expect(screen.getByText('Not in Open Food Facts')).toBeTruthy();
+  expect(screen.queryByText('Photo')).toBeNull();
+  fireEvent.press(screen.getByText('Scan again'));
+  expect(scanAgain).toHaveBeenCalled();
+});
+
+it('goes back to the camera from a photo with no barcode', () => {
+  show(ScanPhaseKind.NoBarcodeInPhoto);
+  fireEvent.press(screen.getByText('Use camera'));
+  expect(scanAgain).toHaveBeenCalled();
+  fireEvent.press(screen.getByText('Choose another'));
+  expect(lookupPhoto).toHaveBeenCalled();
 });
