@@ -11,6 +11,7 @@ import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import Flock from '@shared/components/Flock/Flock';
 import LoadingBird from '@shared/components/LoadingBird/LoadingBird';
+import { BirdSheet } from '@shared/models/birdSheet';
 
 /** Loops 0 → 1 over `ms`, offset by `start` so things on screen aren't in step. */
 function useLap(start: number, ms: number) {
@@ -110,7 +111,7 @@ export default function LoadingScene({ background }: { background?: string }) {
       <Flock width={width} height={height} />
       <LoadingBird
         size={72}
-        backing={paper}
+        backing={BirdSheet.CHEEK}
         beatMs={Scene.BEAT_MS}
         bob={Scene.BOB}
       />

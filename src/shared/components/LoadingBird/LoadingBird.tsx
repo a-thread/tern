@@ -21,7 +21,7 @@ interface LoadingBirdProps {
   size?: number;
   /** Flat colour for the silhouette. Leave out to keep the sprite's own orange. */
   color?: string;
-  /** The colour behind the bird, when things fly past it. */
+  /** Fills the art's holes, so the face shows and nothing flies through it. */
   backing?: string;
   label?: string;
   /** How long one wingbeat takes. */

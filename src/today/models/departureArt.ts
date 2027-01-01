@@ -3,7 +3,6 @@ import { Sprite, type ScenePose } from './restScene';
 
 /** The loading screen's tern, which flies the rest day's take-off once it is airborne. */
 export class DepartureArt {
-  static readonly CHEEK = '#FFFFFF';
   /** A cell's width in the landing sheet's 1x pixels, so both terns come out the same size. */
   static readonly CELL_W = 139;
   /** The beak tip as a share of the cell, and where it is in the landing sheet's flight frame. */
