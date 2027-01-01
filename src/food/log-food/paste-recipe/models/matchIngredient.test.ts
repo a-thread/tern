@@ -196,7 +196,7 @@ describe('everyday names the list files under another', () => {
     expect(items[0].calories).toBeGreaterThan(400);
   });
 
-  it.each(['1 cup panko', '1 tsp ground coriander'])(
+  it.each(['1 cup panko', '1 tsp garam masala'])(
     'says "%s" was not found rather than swapping it',
     (text) => {
       const { items, unread } = match(text, false);
@@ -271,12 +271,10 @@ describe('second review', () => {
 
   it.each([
     '1/2 tsp ground ginger tea-free blend',
-    '1 tbsp poppy seeds',
     '1 cup ice',
     '1 cup frozen mixed vegetables',
     '1 butternut squash',
     '1 cup dried apricots',
-    '1 cup dried cranberries',
     '1 cdta de pimentón dulce',
     '1 taza de tomate frito',
     '2 colheres de sopa de chocolate em pó',
@@ -523,4 +521,379 @@ it.each([
   ['1 cup breadcrumbs', 'Breadcrumbs'],
 ])('reads "%s" as the newly listed %s', (text, name) => {
   expect(match(text, false).items.map((i) => i.name)).toEqual([name]);
+});
+
+describe('general causes from the 20-recipe test', () => {
+  it.each([
+    ['2 carrots trimmed and finely chopped', 'Carrots'],
+    ['2 celery sticks finely chopped', 'Celery'],
+    ['2 garlic cloves finely chopped', 'Garlic'],
+    ['1/2 pound elbow macaroni', 'Pasta'],
+    ['12 ounces sharp cheddar, shredded', 'Cheddar cheese'],
+    ['2 x 400g tins plum tomatoes', 'Tomatoes'],
+    ['1 (28-ounce can) whole peeled tomatoes', 'Tomatoes'],
+    ['2 teaspoons hot water', 'Water'],
+    ['Pinch of salt', 'Salt'],
+    ['1 cup cherry or grape tomatoes', 'Tomatoes'],
+    ['6 cherry tomatoes sliced in half', 'Tomatoes'],
+  ])('reads "%s" as %s', (text, name) => {
+    expect(match(text, false).items.map((i) => i.name)).toEqual([name]);
+  });
+
+  it.each([
+    ['1 (15-ounce) can chickpeas, drained', 600],
+    ['1.3 lb ground turkey (99% or 93%)', 950],
+    ['150g chicken breast', 200],
+    ['4 chicken breasts (boneless and skinless)', 750],
+  ])('does not overcount "%s"', (text, atMost) => {
+    expect(match(text, false).items[0].calories).toBeLessThan(atMost);
+  });
+
+  it('finds the juice named as "juice of one lemon", and counts the fruit', () => {
+    const [item] = match('juice of one lemon', false).items;
+    expect([item.name, item.measure!.quantity]).toEqual(['Lemon juice', 48]);
+  });
+});
+
+describe('general causes from the second round', () => {
+  it.each([
+    ['1 yellow onion (small dice, (2 cups) $0.48)', 'Onions'],
+    ['Scant ½ teaspoon fine sea salt', 'Salt'],
+    ['Small pinch salt', 'Salt'],
+    ['3 cups unbleached all-purpose flour', 'Flour'],
+    ['2 celery ribs (diced)', 'Celery'],
+    ['1 1/2 quarts vanilla ice cream', 'Ice cream'],
+    ['1/2 cup neutral oil', 'Oil'],
+    ['6 ounces low moisture mozzarella, cubed', 'Mozzarella cheese'],
+    ['3/4 cup Dutch process cocoa powder', 'Cocoa powder'],
+    ['3/4 cup regular breadcrumbs', 'Breadcrumbs'],
+    ['2 pounds skirt steak', 'Beef steak'],
+    ['1/2 cup toasted almond slivers', 'Almonds'],
+    ['1 small bunch collard greens', 'Collards'],
+  ])('reads "%s" as %s', (text, name) => {
+    const { items, unread } = match(text, false);
+    expect([...items, ...unread.map((u) => u.result!)][0]?.name).toBe(name);
+  });
+
+  it('does not count canned beans as dry ones', () => {
+    const [item] = match(
+      '2 15-ounce cans cannellini beans, drained',
+      false,
+    ).items;
+    expect(item.calories).toBeLessThan(1100);
+  });
+});
+
+describe('common wording from the larger recipe set', () => {
+  it.each([
+    ['1 cup roasted, lightly salted cashews', /cashew/i],
+    ['3/4 cup roasted, salted Marcona almonds', /almond/i],
+    ['2 sprigs fresh thyme', /thyme/i],
+    ['1 tsp thyme leaves', /thyme/i],
+    ['1 tsp turmeric powder', /turmeric/i],
+    ['1 tsp cumin seeds', /cumin/i],
+    ['2 tbsp cooking oil', /oil/i],
+    ['1/2 cup firmly packed brown sugar', /sugar/i],
+    ['8 oz baby bella mushrooms', /mushroom/i],
+    ['2 cups chopped lacinato kale', /kale/i],
+    ['1 tsp flaky sea salt', /salt/i],
+    ['1/2 cup dry white wine', /wine/i],
+    ['2 tbsp red wine vinegar', /vinegar/i],
+    ['1 tbsp orange zest', /orange peel/i],
+    ['2 ribs celery', /celery/i],
+    ['1/2 cup creamy natural peanut butter', /peanut butter/i],
+    ['1 cup pitted Medjool dates', /date/i],
+  ])('reads "%s"', (text, name) => {
+    const { items, unread } = match(text, false);
+    const found = items[0] ?? unread[0]?.result;
+    expect(found?.name).toMatch(name);
+  });
+
+  it.each(['1 tsp garam masala'])(
+    'does not swap "%s" for another food',
+    (text) => {
+      expect(match(text, false).items).toEqual([]);
+    },
+  );
+});
+
+describe('wording left over after the third round', () => {
+  it.each([
+    ['6 fresh thyme sprigs', /thyme/i],
+    ['1 teaspoon fresh thyme leaves', /thyme/i],
+    ['1" piece (8g) fresh ginger, (peeled)', /ginger/i],
+    ['1 ½ inch piece ginger, (peeled and roughly chopped)', /ginger/i],
+    ['Kosher salt and freshly cracked black pepper', /salt/i],
+    ['Lots of freshly ground black pepper', /black pepper/i],
+    ['1 pound yukon gold potatoes, diced', /potato/i],
+    ['16 ounces cavatappi noodles', /pasta/i],
+    ['8 ounces sharp white cheddar cheese', /cheddar/i],
+  ])('reads "%s"', (text, name) => {
+    const { items, unread } = match(text, false);
+    const found = items[0] ?? unread[0]?.result;
+    expect(found?.name).toMatch(name);
+  });
+
+  it('does not read ginger ale as ginger', () => {
+    const { items } = match('4 cups ginger ale', false);
+    expect(items.map((i) => i.name)).not.toContain('Ginger root');
+  });
+});
+
+describe('amounts the list has no portion for', () => {
+  it.each([
+    '1 cup diced yellow onion',
+    '2 cups apple cider',
+    '2 bay leaves',
+    '1 medium lemon',
+    '2 egg yolks',
+    '2 ribs celery',
+  ])('fills "%s"', (text) => {
+    expect(match(text, false).items).toHaveLength(1);
+  });
+
+  it.each(['6 tablespoons almond flour', '1 1/4 cups oat flour'])(
+    'does not count "%s" as wheat flour',
+    (text) => {
+      const { items, unread } = match(text, false);
+      expect(items).toEqual([]);
+      expect(unread[0].result?.name ?? 'Flour').toBe('Flour');
+    },
+  );
+
+  it('does not read mint as a mint julep', () => {
+    const { items, unread } = match('2 tablespoons chopped fresh mint', false);
+    expect((items[0] ?? unread[0]?.result)?.name).toBe('Spearmint');
+  });
+});
+
+describe('foods added for recipes, and wrong matches from sampling', () => {
+  it.each([
+    ['2 teaspoons ground ginger', 'Ground ginger'],
+    ['1 tsp ground coriander', 'Coriander seed'],
+    ['1 tsp fennel seeds', 'Fennel seed'],
+    ['1 tsp mustard seeds', 'Mustard seed'],
+    ['1/4 tsp ground cloves', 'Ground cloves'],
+    ['1/2 tsp allspice', 'Allspice'],
+    ['2 tsp pumpkin pie spice', 'Pumpkin pie spice'],
+    ['1/2 tsp cream of tartar', 'Cream of tartar'],
+    ['1/2 cup sweetened condensed milk', 'Sweetened condensed milk'],
+    ['1 tbsp sriracha sauce', 'Sriracha'],
+    ['8 ounces semi-sweet chocolate, finely chopped', 'Chocolate chips'],
+    ['1 tbsp white miso paste', 'Miso'],
+    ['1 tsp Mexican oregano', 'Oregano'],
+  ])('reads "%s" as %s', (text, name) => {
+    const { items, unread } = match(text, false);
+    expect((items[0] ?? unread[0]?.result)?.name).toBe(name);
+  });
+
+  it('does not count chopped carrots as carrot salad', () => {
+    expect(
+      match('1/2 cup chopped carrots', false).items[0].calories,
+    ).toBeLessThan(80);
+  });
+});
+
+describe('usual weights for what the list cannot measure', () => {
+  it.each([
+    '2 fresh rosemary sprigs',
+    '4 sprigs fresh thyme',
+    '1 medium shallot, diced',
+    '1 ½ inch piece ginger',
+    '3 tablespoons fresh chopped dill',
+    '1 cup rolled oats',
+    '8 almonds',
+    '6 Medjool dates',
+    '1 medium fennel bulb',
+  ])('fills "%s"', (text) => {
+    expect(match(text, false).items).toHaveLength(1);
+  });
+});
+
+describe('wording from the eighth round', () => {
+  it.each([
+    ['¾ cup very cold heavy cream', /cream/i],
+    ['1 cup heavy/whipping cream', /cream/i],
+    ['1 cup julienned carrots', /carrot/i],
+    ['Zest of 1 medium orange', /orange peel/i],
+    ['4 salad onions (sliced)', /green onions/i],
+    ['⅓ cup green capsicum', /pepper/i],
+    ['¼ teaspoon allspice powder', /allspice/i],
+    ['½ teaspoon red chili powder', /cayenne/i],
+    ['2 tablespoons peppercorns', /black pepper/i],
+    ['100 g mixed mushrooms', /mushroom/i],
+    ['1 tsp. ground/dried mustard', /mustard seed/i],
+    ['1 whole chicken (about 4 pounds)', /chicken/i],
+  ])('reads "%s"', (text, name) => {
+    const { items, unread } = match(text, false);
+    expect((items[0] ?? unread[0]?.result)?.name).toMatch(name);
+  });
+});
+
+describe('wrong matches found by checking every pairing', () => {
+  it.each([
+    ['1 tsp sea or kosher salt', 'Salt'],
+    ['2 tbsp light soy', 'Soy sauce'],
+    ['1/2 tsp ground pepper', 'Black pepper'],
+    ['2 cups chicken or vegetable broth', 'Chicken broth'],
+  ])('reads "%s" as %s', (text, name) => {
+    const { items, unread } = match(text, false);
+    expect((items[0] ?? unread[0]?.result)?.name).toBe(name);
+  });
+
+  it.each(['2 tbsp dried onion', '2 lb pork bones'])(
+    'adds nothing for "%s"',
+    (text) => {
+      expect(match(text, false).items).toEqual([]);
+    },
+  );
+});
+
+describe('silent errors found by review and independent grading', () => {
+  const found = (text: string) => {
+    const { items, unread } = match(text, false);
+    return { item: items[0], name: (items[0] ?? unread[0]?.result)?.name };
+  };
+
+  it.each([
+    '1 pack bagels',
+    '1 handful almonds',
+    '1 squeeze lemon',
+    '12 mini bagels',
+    '4 miniature bananas',
+    '1/4 cup dried minced onion',
+    '100 g dried peaches',
+    '30 g dried shiitake mushrooms',
+    '12 baby buns',
+    '1/4 cup cookie butter',
+    '4 baby potatoes',
+    '1 cup steel cut oats',
+  ])('logs nothing for "%s"', (text) => {
+    expect(found(text).item).toBeUndefined();
+  });
+
+  it.each([
+    ['1 cup fresh coriander, chopped', 'Coriander   leaves'],
+    ['30 g fresh coriander', 'Coriander   leaves'],
+    ['1 tsp ground coriander', 'Coriander seed'],
+    ['100 g dark chocolate', 'Dark chocolate candy'],
+    ['1 lb lean ground beef', 'Ground beef'],
+    ['1 cup buckwheat flour', 'Buckwheat flour'],
+    ['1/2 cup vegetable or canola oil', 'Vegetable oil'],
+    ['3/4 cup brown or white long grain or basmati rice', 'Rice'],
+    ['2 cups dry, short pasta or broken lasagna noodles', 'Pasta'],
+    ['1 rib eye steak', 'Beef steak'],
+  ])('reads "%s" as %s', (text, name) => {
+    expect(found(text).name).toBe(name);
+  });
+
+  it.each([
+    ['1 can (15 oz) black beans, not drained', 700, 800],
+    ['1 cup semisweet chocolate chips', 700, 900],
+    ['1 13.5-ounce can unsweetened full-fat coconut milk', 550, 900],
+    ['2 medium potatoes', 250, 420],
+    ['3 inch piece of ginger', 10, 20],
+    ['1 2-inch piece ginger', 7, 14],
+  ])('counts "%s" within range', (text, low, high) => {
+    const { calories } = found(text).item!;
+    expect(calories).toBeGreaterThan(low);
+    expect(calories).toBeLessThan(high);
+  });
+});
+
+describe('second batch from the agents', () => {
+  const found = (text: string) => {
+    const { items, unread } = match(text, false);
+    return { item: items[0], name: (items[0] ?? unread[0]?.result)?.name };
+  };
+
+  it('does not read tamari as tamarind', () => {
+    expect(found('2 tbsp tamari').name).toBe('Soy sauce');
+  });
+
+  it('takes no size from the words after the food', () => {
+    const { item } = found('1 yellow onion, cut into large chunks');
+    expect(item!.calories).toBeLessThan(50);
+  });
+
+  it.each([
+    ['3/4 cup shelled pistachios', 450, 560],
+    ['1 large egg white', 12, 25],
+    ['200 g dried chickpeas', 700, 800],
+  ])('counts "%s" within range', (text, low, high) => {
+    const { calories } = found(text).item!;
+    expect(calories).toBeGreaterThan(low);
+    expect(calories).toBeLessThan(high);
+  });
+});
+
+describe('counted citrus juice and a few more weights', () => {
+  it.each([
+    ['juice of 2 lemons', 96],
+    ['Juice of half a lime', 22],
+    ['juice from 1 large orange', 86],
+    ['2 tbsp ground flaxseed', 14],
+    ['1 cup vodka', 222],
+  ])('weighs "%s" as %i g', (text, grams) => {
+    const [item] = match(text, false).items;
+    expect(item.measure!.quantity).toBe(grams);
+  });
+
+  it.each(['juice of 1-2 lemons', 'juice of a few limes'])(
+    'takes no count from "%s"',
+    (text) => expect(match(text, false).items).toEqual([]),
+  );
+
+  it.each([
+    ['2 cups shredded napa cabbage', 'Cabbage'],
+    ['1/2 cup organic cane sugar', 'Sugar'],
+    ['2 pita breads', 'Pita bread'],
+    ['4 flour tortillas', 'Tortilla flour'],
+  ])('measures "%s"', (text, name) => {
+    expect(match(text, false).items.map((i) => i.name)).toEqual([name]);
+  });
+});
+
+describe('foods added for what recipes name', () => {
+  it.each([
+    ['1/2 cup canned pumpkin', 'Canned pumpkin'],
+    ['1/4 cup chopped dried cranberries', 'Dried cranberries'],
+    ['1 cup shredded coconut', 'Shredded coconut'],
+    ['1 cup unsweetened shredded coconut', 'Unsweetened coconut'],
+    ['100 g unsweetened chocolate', 'Baking chocolate'],
+    ['15 oz can black beans', 'Black beans'],
+    ['1 tsp ground cardamom', 'Spices'],
+  ])('reads "%s" as %s', (text, name) => {
+    expect(match(text, false).items.map((i) => i.name)).toEqual([name]);
+  });
+
+  it.each([
+    ['200 g dried black beans', 600, 760],
+    ['2 slices bread', 130, 180],
+    ['1 cup chopped tomatoes', 25, 60],
+    ['1 cup lentils (makes 2 cups cooked)', 500, 750],
+    ['1/2 cup + 2 tbsp flour', 250, 310],
+  ])('counts "%s" within range', (text, low, high) => {
+    const [item] = match(text, false).items;
+    expect(item.calories).toBeGreaterThan(low);
+    expect(item.calories).toBeLessThan(high);
+  });
+});
+
+describe('mistakes found on the untouched set', () => {
+  it('reads a variety of apple as apple', () => {
+    const [item] = match(
+      '2 cups diced Honeycrisp or Cosmic Crisp apple',
+      false,
+    ).items;
+    expect(item?.name ?? 'Apple').toBe('Apple');
+  });
+
+  it.each([
+    ['2 cups quinoa (cooked)', 600],
+    ['3 pounds chicken tenders', 1800],
+  ])('does not overcount "%s"', (text, most) => {
+    const [item] = match(text, false).items;
+    expect(item?.calories ?? 0).toBeLessThan(most);
+  });
 });

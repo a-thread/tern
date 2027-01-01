@@ -34,9 +34,124 @@ class Matching {
 
   // Recipe words the list files under another name. Kept here so food search isn't changed.
   static readonly RENAMED: [RegExp, string][] = [
+    [/^((ground|green|black) )*cardamom( pods?)?$/i, 'spices cardamom'],
+    [/^(?:(?:low|lower|reduced|no)[- ]sodium) /i, ''],
+    [
+      /^(condensed )?(cream of (?:chicken|mushroom|celery))( condensed)?( soup)?$/i,
+      'soup $2',
+    ],
+    [/^(mini(ature)? )?marshmallows$/i, 'candy marshmallow'],
+    [/^marshmallow (fluff|creme|cream)$/i, 'topping marshmallow'],
+    [
+      /^white chocolate( (chips|morsels|chunks|bar))?$/i,
+      'white chocolate candy',
+    ],
+    [/^(shredded |grated )*monterey jack( cheese)?$/i, 'monterey cheese'],
+    [
+      /^(shaved |grated )*parmigiano[- ]reggiano( cheese)?$/i,
+      'parmesan cheese',
+    ],
+    [/^shaved parmesan( cheese)?$/i, 'parmesan cheese'],
+    [/^goat cheese crumbles$/i, 'goat cheese'],
+    [/^(crumbled )?gorgonzola( cheese)?$/i, 'blue cheese'],
+    [/^nutella$/i, 'chocolate hazelnut spread'],
+    [/^pico de gallo$/i, 'salsa pico de gallo'],
+    [/^graham cracker (crumbs|sheets)$/i, 'graham crackers'],
+    [/^graham cracker crust$/i, 'pie shell graham cracker'],
+    [/^unbaked (9-inch )?pie crust$/i, 'pie shell'],
+    [/^(unsweetened )?apple sauce$/i, 'applesauce unsweetened'],
+    [/^(shredded )?purple cabbage$/i, 'red cabbage'],
+    [
+      /^(distilled )?white white vinegar$|^distilled white vinegar$/i,
+      'vinegar distilled',
+    ],
+    [/^(fresh )?lemongrass$/i, 'lemon grass'],
+    [/^pomegranate (arils|seeds)$/i, 'pomegranate'],
+    [/^(golden|light|dark) brown sugar$/i, 'brown sugar'],
+    [/^(dry )?orzo$/i, 'pasta'],
+    [
+      /^(rotini|ziti|rigatoni|dry fideo|fideo|tiny)( pasta| noodles)?$/i,
+      'pasta',
+    ],
+    [/^(dry )?lasagna noodles$/i, 'pasta'],
+    [/^(peppermint )?prosecco$|^champagne$/i, 'wine sparkling'],
+    [/^dry white wine\*?$/i, 'wine white'],
+    [/^tequila blanco$/i, 'tequila'],
+    [/^bourbon$/i, 'whiskey'],
+    [/^(amaretto|orange|raspberry) liqueur$|^triple sec$/i, 'liqueur'],
+    [/^(agave (syrup|nectar))$/i, 'agave liquid sweetener'],
+    [/^(raspberry|strawberry|apricot|fig) (jam|preserves)$/i, 'jam'],
+    [/^apple butter$/i, 'fruit butter'],
+    [/^tabasco( sauce)?$/i, 'hot pepper sauce'],
+    [/^(daikon)( radish)?$/i, 'radishes oriental'],
+    [/^(baby )?bok choy$/i, 'cabbage bok choy'],
+    [/^(fresh )?(mung )?bean sprouts$/i, 'bean sprouts'],
+    [/^savoy cabbage( leaves)?$/i, 'cabbage savoy'],
+    [/^snap peas$/i, 'peas edible-podded'],
+    [/^sourdough( bread)?$/i, 'sour dough bread'],
+    [/^brioche bread$/i, 'brioche'],
+    [/^(brown|white) mushrooms$/i, 'mushrooms'],
+    [
+      /^(peeled and cubed )?(butternut|honeynut)( squash(es)?)?$/i,
+      'squash butternut',
+    ],
+    [/^(cool whip|frozen whipped topping)$/i, 'whipped topping'],
+    [/^crisped rice cereal$/i, 'cereal rice crispy'],
+    [/^corn ?flakes$/i, 'cereal corn flakes'],
+    [/^(beetroot|(red|golden) beets)$/i, 'beets'],
+    [/^(indian )?bay leaves$/i, 'bay leaf'],
+    [/^(solid )?vegetable shortening$/i, 'shortening'],
+    [/^canned coconut milk$|^full-fat canned coconut milk$/i, 'coconut milk'],
+    [/^(chilli|chile) powder$/i, 'chili powder'],
+    [
+      /^(red )?chill?i flakes$|^(crushed )?red chill?i pepper$/i,
+      'red pepper flakes',
+    ],
+    [/^(dry )?ginger powder$/i, 'ground ginger'],
+    [/^clove powder$/i, 'ground cloves'],
+    [/^(red )?enchilada sauce$/i, 'enchilada sauce red'],
+    [/^turkey stock$/i, 'chicken broth'],
+    [/^(black|dark) raisins$/i, 'raisins'],
+    [/^(anchovy fillets|oil-packed anchovy fillets)$/i, 'anchovy'],
+    [/^(salt) (\+|and) (black |white )?pepper.*$/i, 'salt'],
+    [/^yellow potatoes$/i, 'potatoes'],
+    [/^ginger ale$/i, 'soft drink ginger ale'],
+    [/^(quick[- ]cooking )oatmeal$/i, 'oats'],
+    [/^french (green )?lentils$/i, 'lentils'],
+    [/^cooking sake$/i, 'wine rice'],
+    [/^(clear )?rice wine$/i, 'wine rice'],
+    [/^(smoked )?prosciutto$/i, 'ham prosciutto'],
+    [/^caramel (squares|candies)$|^soft caramels$/i, 'candy caramel'],
+    [/^(frozen )?(white )?english cucumber$/i, 'cucumber'],
+    [/^(liquid )?curd$|^sour curd$/i, 'yogurt plain'],
+    [/^besan$|^gram flour$/i, 'chickpea flour'],
+    [
+      /^(pumpkin puree|pumpkin purée|canned pumpkin( pur[eé]e)?)$/i,
+      'pumpkin canned',
+    ],
+    [/^white pepper( powder)?$/i, 'white pepper'],
+    [/^(cinnamon roll|granulated) sugar for (rolling|coating).*$/i, 'sugar'],
+    [/^baguette$|^french baguette$/i, 'french bread'],
+    [/^(extra[- ])?firm tofu$|^extra firm$/i, 'tofu'],
+    [/^.*\bdried (tart )?(cranberries|cherries)$/i, 'dried $2'],
+    [/^manicotti( shells)?$/i, 'pasta'],
+    [
+      /^diced tomatoes (and|with) (green )?chil(i|l)?(ies|es)$/i,
+      'tomatoes with green chilies',
+    ],
+
+    [/^unsweetened( baking)? chocolate$/i, 'baking chocolate'],
+    [
+      /^(unsweetened (shredded |flaked |desiccated )?|(shredded |flaked |desiccated )unsweetened )coconut$/i,
+      'unsweetened coconut',
+    ],
+    [
+      /^(sweetened )?(shredded|flaked|desiccated) (sweetened )?coconut$/i,
+      'shredded coconut',
+    ],
     // The whole food only: "macaroni and cheese" isn't plain pasta.
     [
-      /^(?:(?:dried|dry) )?(?:penne|macaroni|fusilli|rigatoni|farfalle|linguine|fettuccine)(?: pasta)?$/i,
+      /^(?:(?:dried|dry) )?(?:penne|(?:elbow )?macaroni|fusilli|rigatoni|farfalle|linguine|fettuccine)(?: pasta)?$/i,
       'pasta',
     ],
     // "Green pepper" alone is listed only cooked.
@@ -47,7 +162,83 @@ class Matching {
     [/\b(?:(?:granulated|white) )+sugar\b/i, 'sugar'],
     // The list has no crushed tomatoes, and would offer scalloped ones.
     [/\bcrushed tomatoes\b/i, 'diced tomatoes'],
+    // Otherwise cherries.
+    [/\bcherry tomatoes\b/i, 'grape tomatoes'],
+    [/^((whole|peeled|plum) )+tomatoes$/i, 'tomatoes'],
+    [/^((sharp|mild|aged|white) )*cheddar$/i, 'cheddar cheese'],
+    [
+      /^(parsley|rosemary|basil|cilantro|sage|thyme|mint) (leaves|sprigs)$/i,
+      '$1',
+    ],
     [/^maseca\b.*$/i, 'masa harina'],
+    [/\b(turmeric|cumin|cinnamon|nutmeg|black pepper) powder\b/i, '$1'],
+    [/\bcumin seeds?\b/i, 'cumin'],
+    [/\b(fennel|mustard|coriander) seeds\b/i, '$1 seed'],
+    [/^(ground coriander|coriander (powder|seed))$/i, 'coriander seed'],
+    [/^((semi[- ]?sweet|bittersweet) )+chocolate$/i, 'chocolate chips'],
+    [/^((mini|semi[- ]?sweet) )+chocolate chips$/i, 'chocolate chips'],
+    [/^((extra[- ])?lean |organic )+(?=ground )/i, ''],
+    [/^((white|red|yellow) )?miso( paste)?$/i, 'miso'],
+    [/^mexican oregano$/i, 'oregano'],
+    [/^rib[- ]?eye( steak)?$/i, 'beef steak'],
+    [/^short pasta$/i, 'pasta'],
+    // The list's "tenders" are breaded and fried.
+    [/^chicken (breast )?(tenders|tenderloins)$/i, 'chicken breast'],
+    [/\bnapa cabbage\b/i, 'chinese cabbage'],
+    [/\b((organic|pure|raw) )*(cane|coconut) sugar\b/i, 'sugar'],
+    [/^mixed mushrooms$/i, 'mushrooms'],
+    [/^(light|dark) soy$|^tamari( sauce)?$/i, 'soy sauce'],
+    [/^(ground|cracked) pepper$/i, 'black pepper'],
+    [/\bheavy\/whipping cream\b/i, 'heavy cream'],
+    [/\bsalad onions?\b/i, 'green onions'],
+    [/\bcapsicum\b/i, 'bell pepper'],
+    [/\ballspice powder\b/i, 'allspice'],
+    [/^red chill?i powder$/i, 'cayenne pepper'],
+    [/^(black )?peppercorns$/i, 'black pepper'],
+    [
+      /^(ground\/dried|dried|ground|dry) mustard$|^mustard powder$/i,
+      'mustard seed',
+    ],
+    [/^(shaoxing|shaoxing cooking|shaoxing rice) wine$/i, 'wine rice'],
+    // Otherwise a mint julep.
+    [/^((fresh|chopped) )*mint( leaves)?$/i, 'spearmint'],
+    [/\b(thyme|rosemary|sage|mint) (sprigs?|leaves)$/i, '$1'],
+    [/^(inch|") (piece|knob) /i, ''],
+    [
+      /^(yukon gold|fingerling|russet|baby yukon gold|gold) potatoes$/i,
+      'potatoes',
+    ],
+    [
+      /^((extra[- ]wide|wide|egg|cavatappi|ditalini) )+(noodles|pasta)$/i,
+      'pasta',
+    ],
+    [/^((extra|sharp|white|mild|aged) )+cheddar( cheese)?$/i, 'cheddar cheese'],
+    [/^half[- ]and[- ]half$/i, 'cream half and half'],
+    [
+      /^(thyme|rosemary|basil|sage|mint|parsley|cilantro) (sprigs?|leaves)$/i,
+      '$1',
+    ],
+    [/\b(orange|lemon|lime) zest\b/i, '$1 peel'],
+    [/^zest (orange|lemon|lime)$/i, '$1 peel'],
+    [
+      /^(neutral[- ])?(flavored |flavoured )?cooking oil$|^neutral[- ]flavou?red oil$/i,
+      'oil',
+    ],
+    [/^(baby bella|cremini|crimini)( brown)? mushrooms$/i, 'mushrooms'],
+    [/^(dry )?(red|white) wine$/i, 'wine $2'],
+    [/^(red wine|rice|white wine|sherry) vinegar$/i, 'vinegar'],
+    [
+      /^(low[- ]moisture )?(whole milk )?mozzarella( cheese)?$/i,
+      'mozzarella cheese',
+    ],
+    [/\bdutch[- ]process(ed)? cocoa\b/i, 'cocoa'],
+    [/^((regular|plain|dry) )?bread ?crumbs$/i, 'breadcrumbs plain'],
+    [/^skirt steak$/i, 'beef steak'],
+    [/\bcollard greens\b/i, 'collards'],
+    [/^(cold[- ])?smoked salmon$/i, 'salmon smoked'],
+    [/^(pork )?(center[- ]cut )?(pork )?loin chops?$/i, 'pork chop'],
+    [/^(instant|active dry)( dry)? yeast$/i, 'yeast active dry'],
+    [/\blemon zest\b/i, 'lemon peel'],
     // The flakes, not the vegetable.
     [/^crushed red pepper( flakes)?$/i, 'red pepper flakes'],
     [/^(boneless )?pork (butt|shoulder)$/i, 'pork'],
@@ -80,7 +271,7 @@ class Matching {
     [/\b(sweet|hot|mild|spicy) italian sausage\b/i, 'italian sausage'],
     // Neither is measured, so the salt is offered rather than nothing.
     [
-      /^(?:(?:kosher|sea|flaky) )?salt (and|&) (freshly )?(ground )?(black )?pepper$/i,
+      /^(?:(?:kosher|sea|flaky) )?salt (and|&) ((freshly|cracked|ground) )*(black )?pepper$/i,
       'salt',
     ],
     [/^((?:fresh|freshly|grated|minced) )*ginger$/i, 'ginger root'],
@@ -88,11 +279,11 @@ class Matching {
 
   // Not in the list, which would offer another food instead.
   static readonly UNLISTED =
-    /^(fresh bread ?crumbs|tomate frito|pimentón( dulce| picante)?|chocolate em pó|ice( cubes)?)$/i;
+    /^(canned|firm|silken|pork bones|dried( minced| chopped)? onions?|baby buns|cookie butter|fresh bread ?crumbs|tomate frito|pimentón( dulce| picante)?|chocolate em pó|ice( cubes)?)$/i;
 
   // The list has these fresh only, at a fraction of the dried weight's calories.
   static readonly UNLISTED_DRIED =
-    /\bdried (apricots?|cranberr(y|ies)|cherr(y|ies)|mango(es)?|blueberr(y|ies)|strawberr(y|ies)|apples?|bananas?|pineapple)\b/i;
+    /\bdried (apricots?|mango(es)?|blueberr(y|ies)|strawberr(y|ies)|apples?|bananas?|pineapple|peach(es)?|pears?|figs?|(shiitake |porcini )?mushrooms?)\b/i;
 
   // A food that is another dish or a stand-in, unless the line names it.
   static readonly ADDED: [RegExp, RegExp][] = [
@@ -106,22 +297,89 @@ class Matching {
     [/\bimitation\b/i, /\b(imitation|imitación|imitação)(?!\p{L})/iu],
     [/\bstuffed\b/i, /\b(stuffed|rellen[oa]s?|rechead[oa]s?)\b/i],
     [/\bsandwich\b/i, /(sandwich|sándwich|sanduíche)/i],
+    [/\bchocolate milk\b/i, /\b(milk|leche|leite)\b/i],
+    [/\bscalloped\b/i, /scalloped/i],
+    [/\bpickled\b/i, /(pickle|encurtid|curtid|conserva)/i],
+    [/\bsalad\b/i, /\b(salad|ensalada|salada)\b/i],
     [/\bturkey\b/i, /\b(turkey|pavo|peru)\b/i],
     [/\bmeatless\b/i, /\b(meatless|vegetal|vegan[oa]?)\b/i],
   ];
 
-  // Only coriander's leaves are listed, so a spoon of the seed has no match.
-  static readonly UNLISTED_SPICE = /^(ground )?coriander$/i;
-
   // The kind a recipe means where the plain name is something else: the canned milk.
   static readonly PREFERRED: [RegExp, RegExp][] = [
-    [/^(coconut milk|(leche|leite) de coco)$/i, /^raw$/],
+    // Recipes weigh meat raw.
+    [
+      /\b(chicken breasts?|chicken thighs?|ground turkey|pechuga de pollo|peito de frango|pavo molido|peru mo[ií]do)$/i,
+      /\braw\b/,
+    ],
+    [/\b(coconut milk|(leche|leite) de coco)$/i, /^raw$/],
     // Their plain entries are cooked weights.
-    [/\b(lentils?|lentejas|lentilhas|quinoa|quinua)$/i, /^(raw|dry|uncooked)$/],
+    [
+      /\b(lentils?|lentejas|lentilhas?|quinoa|quinua)$/i,
+      /^(raw|dry|uncooked)$/,
+    ],
   ];
 
   // The list counts zucchini by the "squash".
-  static readonly COUNTED_AS: Record<string, string> = { zucchini: 'squash' };
+  static readonly COUNTED_AS: Record<string, string> = {
+    zucchini: 'squash',
+    almond: 'nut',
+    date: 'date, pitted',
+    bread: 'pita',
+    flour: 'tortilla',
+  };
+
+  static readonly SKINLESS = /\bskinless\b/i;
+
+  static readonly SKIN_OFF = /skinless|skin not eaten/i;
+
+  // A can of these is weighed with its liquid, which is about two fifths of it.
+  static readonly CANNED_PULSES =
+    /\b(chickpeas|garbanzos?( beans)?|(black|kidney|pinto|cannellini|white|navy) beans|black[- ]eyed peas|lentils)\b/i;
+
+  static readonly DRAINED_SHARE = 0.6;
+
+  // Grams in a cup, and in one of a food, where the list has neither.
+  static readonly CUP_GRAMS: Record<string, number> = {
+    Onions: 160,
+    Shallots: 160,
+    Carrots: 128,
+    'Dill weed': 9,
+    Oats: 80,
+    'Apple cider': 248,
+    Semolina: 167,
+    Tomatoes: 180,
+    'Ground flaxseed': 112,
+    Vodka: 222,
+    Tequila: 224,
+  };
+
+  // For ginger, an inch of the root.
+  static readonly PIECE_GRAMS: Record<string, number> = {
+    'Bay leaf': 0.2,
+    Rosemary: 1,
+    Thyme: 0.5,
+    Spearmint: 0.5,
+    Shallots: 30,
+    'Ginger root': 6,
+    // The juice of one fruit.
+    'Lemon juice': 48,
+    'Lime juice': 44,
+    'Orange juice': 86,
+  };
+
+  // A flour of something else is not wheat flour.
+  static readonly OTHER_FLOUR =
+    /\b(almond|oat|coconut|rice|rye|chestnut|buckwheat) flour\b/i;
+
+  // Portions that are a different cut of the food than a line means unless it says so.
+  static readonly OTHER_FORM = /\b(mashed|pureed|ground|crust not eaten)\b/i;
+
+  // Soaking swells these nearly threefold, so a cooked entry can't count them dried.
+  static readonly DRIED_PULSES = /\bdried\b.*\b(beans|chickpeas|garbanzos)\b/i;
+
+  // "(makes 2 cups cooked)" is what the amount becomes, not what it measures.
+  static readonly YIELD = /\((makes|yields|about|to make)\b[^()]*\)/gi;
 
   static readonly COOKED_PORTION = /\bcooked\b/i;
 
@@ -135,9 +393,18 @@ class Matching {
   ];
 }
 
-function searchWords({ food, unit }: IngredientLine): string {
+function searchWords({ food, unit, text }: IngredientLine): string {
   if (/^pepper$/i.test(food) && Matching.SPICE_UNITS.includes(unit))
     return 'black pepper';
+  // A spoon of coriander is the ground seed; anything else is the herb.
+  if (
+    /\bcoriander( leaves| sprigs)?$/i.test(food) &&
+    !/seed|ground|powder/i.test(food)
+  )
+    return Matching.SPICE_UNITS.includes(unit) &&
+      !/fresh|chopped|leaves|bunch|sprig/i.test(text)
+      ? 'coriander seed'
+      : 'coriander leaves';
   return Matching.RENAMED.reduce(
     (words, [pattern, name]) => words.replace(pattern, name),
     food,
@@ -165,7 +432,9 @@ function findFoods(
   // Its name must hold the first or last word typed: a match on the detail alone offers
   // buttered pretzels for "unsalted butter".
   const search = (query: string) => {
-    const words = keyWords(query);
+    // "Roasted" alone would find roast potatoes for roasted cashews.
+    const named = keyWords(query).filter((w) => !Words.DESCRIBING.test(w));
+    const words = named.length ? named : keyWords(query);
     const ends = [words[0], words[words.length - 1]];
     return searchCommonFoods(index, query, Matching.CANDIDATES).filter((r) => {
       const named = [r.name, ...aliases(r)].flatMap((name) => wordsOf(name));
@@ -181,12 +450,14 @@ function findFoods(
     r.portions?.some((p) => p.label !== 'serving'),
   );
   if (byServing && plainer !== food) found = [...found, ...search(plainer)];
-  const kind = Matching.COOKED.test(said)
+  const kind = Matching.COOKED.test(said.replace(Matching.YIELD, ''))
     ? undefined
     : Matching.PREFERRED.find(([name]) => name.test(food))?.[1];
   const preferred = (r: SearchResult) => Number(!!kind?.test(detail(r)));
-  return found
-    .filter((r) => r.name === found[0].name)
+  const named = found.filter((r) => r.name === found[0].name);
+  const skinOff = named.filter((r) => Matching.SKIN_OFF.test(detail(r)));
+  return (Matching.SKINLESS.test(said) && skinOff.length ? skinOff : named)
+    .slice()
     .sort((a, b) => preferred(b) - preferred(a));
 }
 
@@ -203,7 +474,10 @@ function countedPortion(
   const noun = full.slice(full.lastIndexOf(' ') + 1);
   // Recipes mean large eggs unless they say otherwise.
   const wanted =
-    size ?? (noun === 'egg' ? IngredientSize.Large : IngredientSize.Medium);
+    size ??
+    (noun === 'egg' || noun === 'yolk'
+      ? IngredientSize.Large
+      : IngredientSize.Medium);
   const labelled = (label: string) => portions.find((p) => p.label === label);
   // The list's whole squashes are mis-sized: a "medium" one of 11 g.
   if (noun === 'squash' && (labelled(`${wanted} squash`)?.grams ?? 0) < 50)
@@ -212,7 +486,14 @@ function countedPortion(
   return (
     [full, noun, Matching.COUNTED_AS[noun]]
       .map((word) => labelled(`${wanted} ${word}`))
-      .find(Boolean) ?? (size ? undefined : labelled(noun))
+      .find(Boolean) ??
+    labelled(`${wanted} ${full}`) ??
+    // An egg's white is listed by no size.
+    (full === 'egg white' ? labelled(full) : undefined) ??
+    (size && size !== IngredientSize.Medium ? undefined : labelled(full)) ??
+    (size ? undefined : labelled(Matching.COUNTED_AS[noun])) ??
+    // A plain "lemon" is the medium one.
+    (size && size !== IngredientSize.Medium ? undefined : labelled(noun))
   );
 }
 
@@ -221,13 +502,24 @@ function measureFor(
   line: IngredientLine,
   name: string,
   start: Measure,
+  /** Whether to fall back on a usual weight, once no entry of the food has its own. */
+  usual = false,
 ): Measure | null {
   const { quantity, unit } = line;
   if (quantity === null) return null;
   // Quinoa's "cup, cooked" would count a dry cup as a third of what it is.
-  const portions = Matching.COOKED.test(line.text)
-    ? start.portions
-    : start.portions.filter((p) => !Matching.COOKED_PORTION.test(p.label));
+  // Its plain "cup" of pistachios is of nuts in the shell.
+  const shelled = start.portions.some((p) => p.label === 'cup, without shell');
+  const portions = start.portions.filter((p) => {
+    if (shelled && p.label === 'cup') return false;
+    if (
+      !Matching.COOKED.test(line.text) &&
+      Matching.COOKED_PORTION.test(p.label)
+    )
+      return false;
+    const form = Matching.OTHER_FORM.exec(p.label)?.[1];
+    return !form || line.text.toLowerCase().includes(form.split(' ')[0]);
+  });
   const inUnit = (label: string | null, amount = quantity): Measure => ({
     ...start,
     unit: label,
@@ -259,8 +551,16 @@ function measureFor(
       return inUnit(WeightUnit.Oz);
     case IngredientUnit.Pound:
       return inUnit(WeightUnit.Lb);
+    case IngredientUnit.Slice: {
+      // A "snack-size" slice is listed too, a third of the usual one.
+      const usualSlice = portions.find(
+        (p) => p.label === 'medium or regular slice',
+      );
+      if (usualSlice && !/\b(thin|thick|small|large)\b/i.test(line.text))
+        return inUnit(usualSlice.label);
+    }
+    // falls through
     case IngredientUnit.Clove:
-    case IngredientUnit.Slice:
     case IngredientUnit.Stick:
     case IngredientUnit.Stalk:
     case IngredientUnit.Can:
@@ -295,15 +595,38 @@ function measureFor(
       const portion = labelled(unit);
       if (portion) return inUnit(portion.label);
       const density = knownDensity(portions);
-      return density === null
-        ? null
-        : inUnit(null, quantity * density * Volumes.HOUSEHOLD_ML[unit]);
+      if (density !== null)
+        return inUnit(null, quantity * density * Volumes.HOUSEHOLD_ML[unit]);
+      const cup =
+        usual && !/steel[- ]cut|cortada/i.test(line.text)
+          ? Matching.CUP_GRAMS[name]
+          : undefined;
+      const share = { cup: 1, tbsp: 1 / 16, tsp: 1 / 48 }[unit];
+      return cup ? inUnit(null, quantity * cup * share) : null;
     }
     case null: {
+      // The list's potato is a full-sized one.
+      if (/\bbaby potato/i.test(line.text)) return null;
       const portion = countedPortion(portions, name, line.size);
-      return portion ? inUnit(portion.label) : null;
+      if (portion) return inUnit(portion.label);
+      const piece = usual ? Matching.PIECE_GRAMS[name] : undefined;
+      return piece ? inUnit(null, quantity * piece) : null;
     }
   }
+}
+
+/** The line with a can's weight cut to what is left once drained. */
+function drained(line: IngredientLine): IngredientLine {
+  const canned =
+    (line.unit === IngredientUnit.Ounce || line.unit === IngredientUnit.Gram) &&
+    /\b(cans?|tins?)\b/i.test(line.text) &&
+    !/undrained|(not|don't|do not) drain|with (the |its )?(liquid|juice)/i.test(
+      line.text,
+    ) &&
+    Matching.CANNED_PULSES.test(line.food);
+  return canned && line.quantity !== null
+    ? { ...line, quantity: line.quantity * Matching.DRAINED_SHARE }
+    : line;
 }
 
 export function matchIngredients(
@@ -316,22 +639,56 @@ export function matchIngredients(
   // Portion labels are English, so foods are counted by their English names.
   const english = englishNameOf(index);
   const detail = englishDetailOf(index);
-  for (const line of lines) {
+  for (const read of lines) {
+    const line = drained(read);
     const words = searchWords(line);
     const plain = words
       .split(' ')
       .filter((word) => !Words.DESCRIBING.test(word))
       .join(' ');
-    const found =
-      !line.food ||
-      Matching.UNLISTED.test(words) ||
-      Matching.UNLISTED.test(plain) ||
-      Matching.UNLISTED_DRIED.test(words) ||
-      (Matching.UNLISTED_SPICE.test(words) &&
-        Matching.SPICE_UNITS.includes(line.unit))
-        ? []
-        : findFoods(index, words, line.text);
-    if (!found.length) {
+    const blocked = (said: string) => {
+      const bare = said
+        .split(' ')
+        .filter((word) => !Words.DESCRIBING.test(word))
+        .join(' ');
+      return (
+        !line.food ||
+        Matching.UNLISTED.test(said) ||
+        Matching.UNLISTED.test(bare) ||
+        Matching.UNLISTED_DRIED.test(said)
+      );
+    };
+    const look = (said: string) => findFoods(index, said, line.text);
+    const skip = blocked(words);
+    let found = skip ? [] : look(words);
+    if (!skip && !found.length && plain !== words) {
+      const again = searchWords({ ...line, food: plain });
+      if (!blocked(again)) found = look(again);
+    }
+    if (
+      /\b(cans?|canned|tins?)\b/i.test(line.text) &&
+      !found.some((r) => !/\b(dry|raw)\b/i.test(detail(r)))
+    ) {
+      const pulse = words
+        .replace(
+          /^.*\b(cannellini|white kidney|great northern) beans$/i,
+          'white beans',
+        )
+        .replace(/^.*\bblack[- ]eyed peas$/i, 'blackeyed peas');
+      if (pulse !== words) found = look(pulse);
+    }
+    const flour = Matching.OTHER_FLOUR.exec(line.food)?.[1].toLowerCase();
+    if (flour)
+      found = found.filter((r) =>
+        `${english(r)} ${detail(r)}`.toLowerCase().includes(flour),
+      );
+    // A can of beans is soaked; the dry entry would count it nearly three times over.
+    const fits =
+      /\b(cans?|canned|tins?)\b/i.test(line.text) &&
+      Matching.CANNED_PULSES.test(line.food)
+        ? found.filter((r) => !/\b(dry|raw)\b/i.test(detail(r)))
+        : found;
+    if (!fits.length) {
       unread.push({
         text: line.text,
         reason: LineProblem.NoMatch,
@@ -340,14 +697,20 @@ export function matchIngredients(
       continue;
     }
     // Recipes list dry weights, so a cooked food would count far too little.
-    const asWritten = Matching.COOKED.test(line.text)
-      ? found
-      : found.filter((r) => !Matching.COOKED.test(detail(r)));
+    // "(makes 2 cups cooked)" doesn't say the amount is of cooked food.
+    const saysCooked = Matching.COOKED.test(
+      line.text.replace(Matching.YIELD, ''),
+    );
+    let asWritten = saysCooked
+      ? fits
+      : fits.filter((r) => !Matching.COOKED.test(detail(r)));
+    if (Matching.DRIED_PULSES.test(line.text))
+      asWritten = asWritten.filter((r) => /\b(raw|dry)\b/i.test(detail(r)));
     if (!asWritten.length) {
       unread.push({
         text: line.text,
         reason: LineProblem.OnlyCooked,
-        result: found[0],
+        result: fits[0],
       });
       continue;
     }
@@ -357,15 +720,21 @@ export function matchIngredients(
       line.unit === null
         ? [...asWritten].sort((a, b) => raw(b) - raw(a))
         : asWritten;
-    const measured = ordered.map((result) => ({
-      result,
-      measure: measureFor(
-        line,
-        english(result),
-        startingMeasure(result, 100, units),
-      ),
-    }));
-    const { result, measure } = measured.find((m) => m.measure) ?? measured[0];
+    const measured = (usual: boolean) =>
+      ordered.map((result) => ({
+        result,
+        measure: measureFor(
+          line,
+          english(result),
+          startingMeasure(result, 100, units),
+          usual,
+        ),
+      }));
+    const own = measured(false);
+    const { result, measure } =
+      own.find((m) => m.measure) ??
+      measured(true).find((m) => m.measure) ??
+      own[0];
     if (!measure) {
       unread.push({ text: line.text, reason: LineProblem.NoAmount, result });
       continue;

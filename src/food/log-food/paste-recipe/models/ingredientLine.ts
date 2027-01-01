@@ -78,9 +78,12 @@ export class Words {
     [/^(ounces?|onzas?|on[cç]as?|oz)/i, IngredientUnit.Ounce],
     [/^(pounds?|libras?|lbs?)/i, IngredientUnit.Pound],
     [/^(cloves?|dientes?|dentes?)/i, IngredientUnit.Clove],
-    [/^(slices?|rebanadas?|rodajas?|fatias?)/i, IngredientUnit.Slice],
+    [
+      /^(slices?|strips?|rashers?|rebanadas?|rodajas?|fatias?)/i,
+      IngredientUnit.Slice,
+    ],
     [/^(sticks?)/i, IngredientUnit.Stick],
-    [/^(stalks?|ribs? of|talos?)/i, IngredientUnit.Stalk],
+    [/^(stalks?|ribs?( of)?(?= celery)|talos?)/i, IngredientUnit.Stalk],
     [/^(cans?|tins?|latas?)/i, IngredientUnit.Can],
     [/^(blocks?( of)?|bloques?|blocos?)/i, IngredientUnit.Block],
     [/^(pinch(es)?|dash(es)?|pizcas?|pitadas?)/i, IngredientUnit.Pinch],
@@ -97,12 +100,12 @@ export class Words {
 
   /** Words for the cut, state or kind, which the food can be found without. */
   static readonly DESCRIBING =
-    /^(fresh|freshly|finely|roughly|thinly|frozen|dried|ground|ripe|packed|chopped|minced|diced|sliced|grated|shredded|crushed|drained|peeled|softened|melted|boneless|skinless|light|salted|unsalted|granulated|semisweet|semi-sweet|toasted|pure|fine|dark|baby|low-sodium|reduced-sodium|virgen|virgem|extra|extra-virgin|virgin|torn|dijon|old-fashioned|old|fashioned|shelf-stable|basmati|jasmine|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
+    /^(fresh|freshly|finely|roughly|thinly|frozen|dried|ground|ripe|packed|chopped|minced|diced|sliced|grated|shredded|crushed|drained|peeled|softened|melted|boneless|skinless|light|salted|unsalted|granulated|semisweet|semi-sweet|toasted|dry|very|chilled|julienned|shelled|generous|roughly-chopped|thick-cut|bone-in|store-bought|whole|unsweetened|jarred|stale|crusty|roasted|lightly|firmly|tightly|loosely|coarse|coarsely|flaky|flakey|cooking|organic|natural|creamy|good-quality|high-quality|pitted|medjool|lacinato|curly|flat-leaf|kashmiri|marcona|unbleached|uncooked|neutral|cracked|low-moisture|full-fat|lean|hot|cold|warm|lukewarm|boiling|sharp|organic|seasoned|pure|fine|dark|baby|low-sodium|reduced-sodium|shaved|brick|brick-style|freshly-grated|freshly-shredded|uncured|runny|real|refined|smooth|persian|english|rainbow|quick-cooking|european-style|unsulphured|solid|blanched|juicy|blackstrap|warmed|well-stirred|day-old|double-concentrated|100%|virgen|virgem|extra|extra-virgin|virgin|torn|dijon|old-fashioned|old|fashioned|shelf-stable|basmati|jasmine|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
 
   // "garlic cloves" and "celery sticks" name the unit after the food.
   static readonly TRAILING_UNIT: [RegExp, IngredientUnit][] = [
     [/^(garlic) cloves?$/i, IngredientUnit.Clove],
-    [/^(celery) (?:sticks?|stalks?)$/i, IngredientUnit.Stalk],
+    [/^(celery) (?:sticks?|stalks?|ribs?)$/i, IngredientUnit.Stalk],
   ];
 
   // "a pinch", "one onion": one, written as a word.
@@ -118,14 +121,14 @@ export class Words {
   static readonly SHORT_TBSP = /^([\d\/ .]+)T\.?(?=\s)/;
 
   // Read as the cups they hold.
-  static readonly BIG_VOLUMES = /^(\d+)\s+(pint|quart)s?\b/i;
+  static readonly BIG_VOLUMES = /^(\d+(?: \d\/\d)?)\s+(pint|quart)s?\b/i;
 
   // "1 x large egg": the x only counts.
   static readonly TIMES = /^(\d+)\s*[x×]\s+(?=\D)/i;
 
   // "200g/7oz": the same amount again in other units.
   static readonly ALSO =
-    /^\s*\/\s*[\d.,\/]+\s*(fl\.? ?oz|ounces?|oz|pounds?|lbs?|kg|grams?|g|ml|cups?)\b\.?/i;
+    /^\s*\/\s*[\d][\d.,\/]*(?:\s+\d\/\d)?(?:\s*(?:-|–|to)\s*[\d.,\/]+)?\s*(?:(fl\.? ?oz|ounces?|oz|pounds?|lbs?|kg|grams?|g|ml|cups?)\b\.?|(?=\s?[a-z]))/i;
 
   // A packet of no stated size can't be measured, and isn't one of the food.
   static readonly CONTAINER =
@@ -133,7 +136,7 @@ export class Words {
 
   // "hot or sweet sausage" offers two kinds of one food, not two foods.
   static readonly EITHER =
-    /\b(hot|mild|sweet|spicy|red|white|green|yellow|fresh|frozen|light|dark|salted|unsalted) (or|o|ou) (?=\S+ )/i;
+    /\b(hot|mild|sweet|spicy|red|white|green|yellow|fresh|frozen|light|dark|salted|unsalted|cherry|grape|plum|sea|kosher) (or|o|ou) (?=\S+ )/i;
 
   // A link copied as Markdown, "[sumac](https://…)", is read as its words.
   static readonly LINK = /\[([^\]]*)\]\([^)]*\)/g;
@@ -142,15 +145,47 @@ export class Words {
   static readonly ASIDE =
     /\s+(optional|(for|to) (garnish|serving|serve|topping|drizzling)\b.*|I (used|use|like|prefer)\b.*|plus\b.*|patted dry\b.*|cut (up )?(in|into)\b.*|from (about )?\d.*|para (decorar|servir)\b.*)$/i;
 
-  // The cut written after the food, with no comma.
+  // The cut written after the food, with no comma: "carrots trimmed and finely chopped".
   static readonly TRAILING_CUT =
-    /\s+(minced|chopped|diced|sliced|grated|crushed|peeled|melted|softened|florets|quartered|halved)$/i;
+    /(\s+(and|&))?\s+((finely|roughly|thinly|coarsely|freshly)\s+)?(minced|chopped|diced|sliced|grated|shredded|crushed|peeled|trimmed|halved|quartered|deseeded|seeded|crumbled|beaten|cubed|slivers|slithers|rinsed|drained|melted|softened|picked|florets)(\s+(in half|into .*))?$/i;
+
+  // "Scant ½ teaspoon", "small pinch": said before the amount.
+  static readonly LEADING_FILL =
+    /^((heaped|heaping|scant|generous) (?=[\d½])|(small|large|generous) (?=pinch|dash))/i;
+
+  // "Pinch of salt", and words before the food that measure nothing.
+  static readonly BARE_PINCH = /^(pinch|dash)\s+(of\s+)?/i;
+
+  static readonly VAGUE = /^((small|large) )?(handful|pack|side)( of)?\s+/i;
+
+  // "sprigs thyme", "ribs celery", "a squeeze of lime".
+  static readonly PART_OF =
+    /^(sprigs?|squeeze|splash|drizzle|lots|(\d[\d./ -]*)?(-?inch|")? ?(piece|knob)|(-?inch|") (piece|knob))( of)?\s+/i;
+
+  static readonly UNCOUNTED =
+    /^((small|large) )?(handful|pack|squeeze|splash|drizzle)\b/i;
+
+  static readonly INCHES =
+    /^(\d+(?: \d\/\d)?|\d\/\d)[\s-]*(?:inch|")[\s-]*(?:piece|knob)/i;
+
+  static readonly CAN_SIZE = /\((\d+(?:\.\d+)?)[\s-]*(?:oz|ounces?)\.?\)/i;
+
+  static readonly ZEST_OF = /^zest (of|from) .*?\b(lemon|lime|orange)s?\b/i;
+
+  static readonly JUICE_OF = /^juice (of|from) .*?\b(lemon|lime|orange)s?\b/i;
+
+  // "1/2 cup + 2 tbsp": a volume and a smaller one added to it.
+  static readonly ADDED_AMOUNTS =
+    /^([\d][\d ./]*?)\s*(cups?|tablespoons?|tbsps?|tbs)\.?\s*(?:\+|plus|and)\s*([\d][\d ./]*?)\s*(tablespoons?|tbsps?|teaspoons?|tsps?)\b\.?/i;
+
+  static readonly JUICE_COUNTED =
+    /^juice (?:of|from) (?:(half)(?: of)?(?: an?)? |(an? |one )(?!few|couple)|(\d+(?:\.\d+| \d\/\d|\/\d)?) )(?:(?:small|medium|large|fresh) )*(lemon|lime|orange)s?\b/i;
 
   static readonly UNMEASURED = /\b(to taste|as needed|al gusto|a gosto)\b/i;
 
   // "2 (14 oz) cans", "1 can (14 oz)", "2 x 400g tins": the size of each is what's measured.
   static readonly PACKAGED =
-    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?-))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?|blocks?)\s+)?/i;
+    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?(?:-|\s?(?:oz|ounces?)\b)))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*(?:(?:cans?|tins?)\s*)?\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?|blocks?)\s+)?/i;
 
   static readonly NUMBER = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)`;
 
@@ -185,12 +220,31 @@ function toNumber(text: string, thousands: boolean): number | null {
   return Number.isFinite(total) && total > 0 ? total : null;
 }
 
+/** Each pass takes the last cut off, so "trimmed and finely chopped" takes two. */
+function withoutCuts(text: string): string {
+  const shorter = text.replace(Words.TRAILING_CUT, '');
+  return shorter === text || !shorter ? text : withoutCuts(shorter);
+}
+
 /** The words naming the food: sizes noted and removed, and anything after its comma dropped. */
 function foodWords(text: string) {
   let size: IngredientSize | null = null;
+  let named = false;
   const parts = text
     .replace(Words.UNMEASURED, ' ')
     .replace(Words.EITHER, '')
+    // "vegetable or canola oil" is an oil, "brown or white rice" a rice.
+    .replace(
+      /\b(vegetable|canola|olive|coconut) (or|o|ou) [\w -]*?\b(oil|sugar)\b/i,
+      '$1 $3',
+    )
+    .replace(/\b(brown|white) (or|o|ou) [\w -]*?\brice\b/i, '$1 rice')
+    .replace(/\bmilk or [\w -]*?chocolate\b/i, 'milk chocolate')
+    // "chicken or vegetable broth" is a broth, not chicken.
+    .replace(
+      /\b(chicken|beef|vegetable) (or|o|ou) \w+ (broth|stock)\b/i,
+      '$1 $3',
+    )
     // "milk or water" is read as the first of them.
     .replace(/\s(or|o|ou)\s.*$/i, '')
     .split(',')
@@ -198,20 +252,29 @@ function foodWords(text: string) {
       part
         .trim()
         .replace(Words.ASIDE, '')
-        .replace(Words.TRAILING_CUT, '')
+        .replace(Words.VAGUE, '')
+        .replace(Words.PART_OF, '')
         .replace(/^(of|de|do|da)\s+/i, '')
         .split(/\s+/)
+        .join(' '),
+    )
+    .map((part) => {
+      const words = withoutCuts(part)
+        .split(' ')
         .filter((word) => {
           const known = Words.SIZES.find(([pattern]) => pattern.test(word));
-          if (known) size = known[1];
+          // "onion, cut into large chunks" says nothing about the onion.
+          if (known && !named) size = known[1];
           return !known && word !== '';
-        }),
-    );
+        });
+      named ||= words.some((word) => !Words.DESCRIBING.test(word));
+      return words;
+    });
   // "boneless, skinless chicken": a part that only describes isn't the food yet.
-  const named = parts.find((words) =>
+  const head = parts.find((words) =>
     words.some((word) => !Words.DESCRIBING.test(word)),
   );
-  return { food: (named ?? []).join(' '), size: size as IngredientSize | null };
+  return { food: (head ?? []).join(' '), size: size as IngredientSize | null };
 }
 
 /** The unit `text` starts with, and what follows it. */
@@ -225,6 +288,26 @@ function leadingUnit(text: string) {
   return null;
 }
 
+function teaspoonsIn(unit: string): number {
+  if (/^c/i.test(unit)) return 48;
+  return /^(tab|tb)/i.test(unit) ? 3 : 1;
+}
+
+function addedUp(
+  all: string,
+  amount: string,
+  unit: string,
+  more: string,
+  smaller: string,
+): string {
+  const first = toNumber(amount, false);
+  const second = toNumber(more, false);
+  if (!first || !second || teaspoonsIn(unit) <= teaspoonsIn(smaller))
+    return all;
+  const total = first + (second * teaspoonsIn(smaller)) / teaspoonsIn(unit);
+  return `${Math.round(total * 1000) / 1000} ${unit}`;
+}
+
 export function parseIngredientLine(raw: string): IngredientLine {
   const text = raw
     .replace(Words.BULLET, '')
@@ -232,15 +315,40 @@ export function parseIngredientLine(raw: string): IngredientLine {
     .trim()
     // "(2) 25-ounce jars": a bracketed count is still the count.
     .replace(/^\((\d+)\)/, '$1');
-  let rest = unpacked(text.replace(/⁄/g, '/'))
+  let rest = unpacked(
+    text
+      .replace(/⁄/g, '/')
+      .replace(/^(?:~|about |approximately )\s*/i, '')
+      .replace(
+        /(\d)\s*-\s+(?=(oz|ounces?|lbs?|pounds?|g|ml|inch(?:es)?)\b)/i,
+        '$1-',
+      )
+      .replace(
+        /(\d)\s+-\s*(?=(oz|ounces?|lbs?|pounds?|g|ml|inch(?:es)?)\b)/i,
+        '$1-',
+      ),
+  )
+    .replace(/^(\d+(?:\.\d+)?)-(?=(?:oz|ounces?|lbs?|pounds?|inch)\b)/i, '$1 ')
     .replace(/[½⅓⅔¼¾⅛⅜⅝⅞⅙⅚⅕]/g, (f) => ` ${Words.FRACTIONS[f]} `)
     // Portuguese brackets the spoon: "colher (sopa)".
     .replace(/\((sopa|ch[aá]|sobremesa)\)/gi, 'de $1')
-    .replace(/\([^)]*\)/g, ' ')
+    // Twice, as brackets are nested: "(small dice, (2 cups))".
+    .replace(/\([^()]*\)/g, ' ')
+    .replace(/\([^()]*\)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(Words.MIXED, '$1 ')
+    .replace(Words.LEADING_FILL, '')
     .replace(Words.ONE, '1 ')
+    .replace(Words.BARE_PINCH, '1 $1 ')
+    // "juice of 2 lemons" counts the lemons.
+    .replace(
+      Words.JUICE_COUNTED,
+      (_, half, one, count, fruit) =>
+        `${(half && '1/2') || (one && '1') || count} ${fruit} juice`,
+    )
+    .replace(Words.JUICE_OF, '$2 juice')
+    .replace(Words.ZEST_OF, '$2 peel')
     .replace(
       Words.COUNT_WORD,
       (word) => `${Words.COUNT_WORDS.indexOf(word.toLowerCase()) + 2}`,
@@ -250,9 +358,11 @@ export function parseIngredientLine(raw: string): IngredientLine {
     .replace(
       Words.BIG_VOLUMES,
       (_, n: string, size: string) =>
-        `${Number(n) * (size.toLowerCase() === 'pint' ? 2 : 4)} cups`,
+        `${toNumber(n, false)! * (size.toLowerCase() === 'pint' ? 2 : 4)} cups`,
     )
-    .replace(Words.TIMES, '$1 ');
+    .replace(Words.TIMES, '$1 ')
+    .replace(Words.ADDED_AMOUNTS, addedUp)
+    .replace(/\s\/\s/g, ' or ');
 
   let quantity: number | null = null;
   let unit: IngredientUnit | null = null;
@@ -272,6 +382,34 @@ export function parseIngredientLine(raw: string): IngredientLine {
     const small = unit === IngredientUnit.Gram || unit === IngredientUnit.Ml;
     quantity = amount[2] ? null : toNumber(amount[1], small);
     rest = rest.replace(Words.ALSO, '').trim();
+    if (
+      unit === IngredientUnit.Ounce ||
+      unit === IngredientUnit.Pound ||
+      unit === IngredientUnit.Gram ||
+      unit === IngredientUnit.Ml ||
+      unit === IngredientUnit.Kilo
+    )
+      rest = rest.replace(
+        /^(?:(?:\/\s*)?\d+\s?g)?\)?\s*(?:(?:cans?|tins?|jars?|bags?|box(?:es)?|packages?|pkgs?|packets?|packs?|containers?|tubes?|bottles?|logs?|loaf|wheels?|blocks?|sticks?)\b\.?\)?\s*(?:of\s+)?)+/i,
+        '',
+      );
+    rest = rest.replace(
+      /^(?:small|medium)[- ]to[- ](?=(?:medium|large)\b)/i,
+      '',
+    );
+    rest = rest.replace(/^(?:inch(?:es)?)\s+(?=.*\bginger\b)/i, '');
+    // A handful or a pack isn't one of the food.
+    if (!unit && Words.UNCOUNTED.test(rest)) quantity = null;
+    // "1 2-inch piece ginger": two inches of it.
+    const inches = Words.INCHES.exec(rest);
+    if (inches && quantity !== null)
+      quantity *= toNumber(inches[1], false) ?? 1;
+    // "1 can cream of chicken soup (10.5 oz)": the size written after it.
+    const canSize = Words.CAN_SIZE.exec(text);
+    if (unit === IngredientUnit.Can && canSize && quantity !== null) {
+      quantity *= Number(canSize[1]);
+      unit = IngredientUnit.Ounce;
+    }
     if (!unit && Words.CONTAINER.test(rest)) {
       quantity = null;
       rest = rest.replace(Words.CONTAINER, '');
