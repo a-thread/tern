@@ -4,6 +4,7 @@ import {
   draftFromMeal,
   emptyDraft,
   isDraftDirty,
+  onAmountOf,
   removeItemAt,
   scaledTotals,
   stepItemServings,
@@ -178,5 +179,39 @@ describe('stepItemServings with a measure', () => {
     expect(up.calories).toBe(161);
     const [down] = stepItemServings(items, 0, -0.25);
     expect(down.measure?.quantity).toBe(1.75);
+  });
+});
+
+describe('changing the food of an item', () => {
+  const food = {
+    id: 'x',
+    name: 'Cream',
+    servingLabel: '100 g',
+    calories: 340,
+    protein: 2,
+    carbs: 3,
+    fat: 36,
+    tier: 1 as const,
+  };
+
+  it.each(['oz', 'lb', 'cup', null])('keeps an amount in %s', (unit) => {
+    const item = {
+      name: 'Cream cheese',
+      servings: 1,
+      servingLabel: '227 g',
+      calories: 778,
+      protein: 13,
+      carbs: 12,
+      fat: 76,
+      tier: 1 as const,
+      tierOverridden: false,
+      measure: {
+        unit,
+        quantity: 2,
+        per100: { calories: 343, protein: 6, carbs: 5, fat: 34 },
+        portions: [],
+      },
+    };
+    expect(onAmountOf(food, item).last).toEqual({ unit, quantity: 2 });
   });
 });
