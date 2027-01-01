@@ -1091,3 +1091,24 @@ describe('finishing a line by hand', () => {
     expect(food?.last?.unit).toMatch(/^tsp/);
   });
 });
+
+describe('lines that must not find another food', () => {
+  it.each(['1 taza de leche', 'sal a gosto'])(
+    'leaves "%s" to check',
+    (text) => {
+      const { items, unread } = match(text, false);
+      expect(items).toEqual([]);
+      expect(unread.map((u) => u.result?.name)).toEqual([undefined]);
+    },
+  );
+
+  it('does not count a sheet of pastry as one small pastry', () => {
+    expect(match('1 sheet puff pastry', false).items).toEqual([]);
+  });
+
+  it('still finds a food by a short name', () => {
+    expect(
+      match('2 eggs\n1 tbsp oil\n4 oz ham', false).items.map((i) => i.name),
+    ).toEqual(['Egg', 'Oil', 'Ham']);
+  });
+});

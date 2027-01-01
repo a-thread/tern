@@ -127,6 +127,9 @@ export class Words {
   // "1 x large egg": the x only counts.
   static readonly TIMES = /^(\d+)\s*[x×]\s+(?=\D)/i;
 
+  static readonly POUNDS_AND_OUNCES =
+    /^(\d+)\s*(?:pounds?|lbs?)\b\.?\s*(?:(?:and|plus|\+|&)\s*)?(\d+(?:\.\d+)?)\s*(?:ounces?|oz)\b\.?/i;
+
   // "200g/7oz": the same amount again in other units.
   static readonly ALSO =
     /^\s*\/\s*[\d][\d.,\/]*(?:\s+\d\/\d)?(?:\s*(?:-|–|to)\s*[\d.,\/]+)?\s*(?:(fl\.? ?oz|ounces?|oz|pounds?|lbs?|kg|grams?|g|ml|cups?)\b\.?|(?=\s?[a-z]))/i;
@@ -194,7 +197,7 @@ export class Words {
   static readonly MORE_AFTER =
     /(\bplus|\+)\s*[\d½⅓¼¾/ .]+\s*(cups?|tbsps?|tablespoons?|tsps?|teaspoons?)\.?\s*$/i;
 
-  static readonly RANGE_WORD = /^\s*(-|–|to|a|o|ou|or)\s*/i;
+  static readonly RANGE_WORD = /^\s*(-|–|to|ou|or|a|o)\s*/i;
 
   static readonly BONY =
     /\b(whole (chicken|turkey|duck)|bone[- ]in|ribs|shoulder|butt|leg of)\b/i;
@@ -216,7 +219,7 @@ export class Words {
 
   // "2 (14 oz) cans", "1 can (14 oz)", "2 x 400g tins": the size of each is what's measured.
   static readonly PACKAGED =
-    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?(?:-|\s?(?:oz|ounces?)\b)))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*(?:(?:cans?|tins?)\s*)?\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?|blocks?)\s+)?/i;
+    /^(\d+)\s*(?:(?:cans?|tins?|jars?|bags?|box(?:es)?|packages?|pkgs?|packets?|envelopes?|containers?|cartons?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?(?:-|\s?(?:oz|ounces?)\b)))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*(?:(?:cans?|tins?)\s*)?\)?\s*(?:(?:cans?|tins?|jars?|bags?|box(?:es)?|packages?|pkgs?|packets?|envelopes?|containers?|cartons?|blocks?)\s+)?/i;
 
   static readonly NUMBER = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)`;
 
@@ -395,6 +398,16 @@ export function parseIngredientLine(raw: string): IngredientLine {
       // The carton drink, which the list lacks, not dried coconut.
       .replace(/\bcoconut \(beverage\)/i, 'coconut beverage')
       .replace(/^(?:~|about |approximately )\s*/i, '')
+      .replace(/^(?:up to|at least) (?=[\d½⅓⅔¼¾⅛])/i, '')
+      .replace(/^[.,](?=\d)/, '0.')
+      // "1/ 2" and "1 / 2" are one half, not one or two.
+      .replace(/(?<![\d.,])(\d) ?\/ ?(?=[2-8](?![\d.,]))/g, '$1/')
+      // Before cans are unpacked: "Two 14.5-ounce cans".
+      .replace(Words.ONE, '1 ')
+      .replace(
+        Words.COUNT_WORD,
+        (word) => `${Words.COUNT_WORDS.indexOf(word.toLowerCase()) + 2}`,
+      )
       .replace(
         /(\d)\s*-\s+(?=(oz|ounces?|lbs?|pounds?|g|ml|inch(?:es)?)\b)/i,
         '$1-',
@@ -441,10 +454,6 @@ export function parseIngredientLine(raw: string): IngredientLine {
     )
     .replace(Words.JUICE_OF, '$2 juice')
     .replace(Words.ZEST_OF, '$2 peel')
-    .replace(
-      Words.COUNT_WORD,
-      (word) => `${Words.COUNT_WORDS.indexOf(word.toLowerCase()) + 2}`,
-    )
     .replace(Words.SHORT_CUP, '$1cup')
     .replace(Words.SHORT_TBSP, '$1tbsp')
     .replace(
@@ -454,6 +463,11 @@ export function parseIngredientLine(raw: string): IngredientLine {
     )
     .replace(Words.TIMES, '$1 ')
     .replace(Words.ADDED_AMOUNTS, addedUp)
+    .replace(
+      Words.POUNDS_AND_OUNCES,
+      (_, pounds: string, ounces: string) =>
+        `${Number(pounds) * 16 + Number(ounces)} oz`,
+    )
     .replace(/\s\/\s/g, ' or ');
 
   let quantity: number | null = null;
@@ -461,7 +475,11 @@ export function parseIngredientLine(raw: string): IngredientLine {
   let size: IngredientSize | null = null;
   const amount = Words.AMOUNT.exec(rest);
   if (amount) {
-    rest = rest.slice(amount[0].length).replace(Words.FILL, '');
+    rest = rest
+      .slice(amount[0].length)
+      .replace(Words.FILL, '')
+      // "1/2 a lemon", "1/4 of an onion".
+      .replace(/^(?:of )?an? (?=\p{L})/iu, '');
     // "2 large cloves": the size sits between the number and the unit.
     const [first, ...after] = rest.split(' ');
     const sized = Words.SIZES.find(([pattern]) => pattern.test(first));
@@ -488,7 +506,7 @@ export function parseIngredientLine(raw: string): IngredientLine {
       );
     // "1/3 cup or 1 medium onion", "2 large or 3 small apples": the first is measured.
     rest = rest.replace(
-      /^or (?:about )?\d[\d \/.]* ?(?:cups? )?(?=\p{L})/iu,
+      /^or (?:about )?\d[\d \/.]* ?(?:(?:cups?|pounds?|lbs?|ounces?|oz|kg|grams?|g|ml)\b\.? ?)?(?=\p{L})/iu,
       '',
     );
     // "1 1/2 teaspoons tsp olive oil".

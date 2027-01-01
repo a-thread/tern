@@ -99,6 +99,13 @@ export default function MealEditorScreen({ navigation }: Props) {
     });
   };
 
+  const amountLine = (item: (typeof draft.items)[number]) => {
+    const label = servingLabelText(item.servingLabel);
+    if (!showCalories) return label;
+    const calories = formatNumber(Math.round(item.calories * item.servings));
+    return label + t('food.mealEditor.cal', { calories });
+  };
+
   const cancel = () => {
     // A changed draft is kept until the guard's question is answered.
     if (!isDraftDirty(draft)) discardDraft();
@@ -231,9 +238,14 @@ export default function MealEditorScreen({ navigation }: Props) {
               ) : null}
               <Pressable
                 accessibilityRole='button'
-                accessibilityLabel={t('food.mealEditor.edit', {
-                  name: item.name,
-                })}
+                // A label replaces the row's text, so it says all of it.
+                accessibilityLabel={[
+                  t('food.mealEditor.edit', { name: item.name }),
+                  amountLine(item),
+                  item.pastedLine,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
                 style={{ flex: 1 }}
                 onPress={() => editItem(i)}
               >
@@ -241,16 +253,7 @@ export default function MealEditorScreen({ navigation }: Props) {
                   {item.name}
                   <Text style={s.open}> ›</Text>
                 </Text>
-                <Text style={s.sub}>
-                  {servingLabelText(item.servingLabel)}
-                  {showCalories
-                    ? t('food.mealEditor.cal', {
-                        calories: formatNumber(
-                          Math.round(item.calories * item.servings),
-                        ),
-                      })
-                    : ''}
-                </Text>
+                <Text style={s.sub}>{amountLine(item)}</Text>
                 {item.pastedLine ? (
                   <Text style={s.sub}>
                     {t('food.mealEditor.pastedLine', { line: item.pastedLine })}

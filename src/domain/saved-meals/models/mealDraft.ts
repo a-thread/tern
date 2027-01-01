@@ -175,17 +175,14 @@ export const itemAsFood = (item: SavedMealItem): SearchResult => ({
   },
 });
 
-/** The food on another's amount, when it is weighed or has that unit. */
+/** The food on another's amount; a unit it can't offer is passed over when it opens. */
 export const onAmountOf = (
   food: SearchResult,
   { measure }: SavedMealItem,
-): SearchResult => {
-  if (!measure) return food;
-  const { unit, quantity } = measure;
-  return unit === null || food.portions?.some((p) => p.label === unit)
-    ? { ...food, last: { unit, quantity } }
+): SearchResult =>
+  measure
+    ? { ...food, last: { unit: measure.unit, quantity: measure.quantity } }
     : food;
-};
 
 export const removeItemAt = (items: SavedMealItem[], index: number) =>
   items.filter((_, i) => i !== index);

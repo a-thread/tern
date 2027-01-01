@@ -37,3 +37,28 @@ it('looks past a comma that only follows a describing word', () => {
     food: 'skinless chicken breasts',
   });
 });
+
+it.each([
+  ['1 lb 4 oz potatoes', 20, IngredientUnit.Ounce, 'potatoes'],
+  ['2 lbs. 8 oz. beef chuck', 40, IngredientUnit.Ounce, 'beef chuck'],
+  ['1 pound plus 4 ounces potatoes', 20, IngredientUnit.Ounce, 'potatoes'],
+  ['2 or 3 carrots', 2.5, null, 'carrots'],
+  ['2 ou 3 cenouras', 2.5, null, 'cenouras'],
+  ['1/2 a lemon', 0.5, null, 'lemon'],
+  ['1/4 of an onion', 0.25, null, 'onion'],
+  ['.5 cup sugar', 0.5, IngredientUnit.Cup, 'sugar'],
+  ['1/ 2 cup sugar', 0.5, IngredientUnit.Cup, 'sugar'],
+  ['1 / 2 cup sugar', 0.5, IngredientUnit.Cup, 'sugar'],
+  [
+    'Two 14.5-ounce cans chicken broth',
+    29,
+    IngredientUnit.Ounce,
+    'chicken broth',
+  ],
+  ['one 15-ounce can pumpkin', 15, IngredientUnit.Ounce, 'pumpkin'],
+  ['1 bag (10 oz) frozen spinach', 10, IngredientUnit.Ounce, 'frozen spinach'],
+  ['450 g / 1 lb ground beef', 450, IngredientUnit.Gram, 'ground beef'],
+  ['up to 1 cup water', 1, IngredientUnit.Cup, 'water'],
+])('reads the amount in "%s"', (text, quantity, unit, food) => {
+  expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
+});

@@ -34,7 +34,7 @@ class Matching {
   static readonly CANDIDATES = 25;
 
   // Recipe words the list files under another name. Kept here so food search isn't changed.
-  static readonly RENAMED: [RegExp, any][] = [
+  static readonly RENAMED: [RegExp, string][] = [
     [/^(?:sweetened )?coconut flakes$/i, 'shredded coconut'],
     [/^(?:golden|seedless) raisins$/i, 'raisins'],
     [
@@ -171,8 +171,8 @@ class Matching {
     ],
     [/^(?:instant |granulated )*espresso powder$/i, 'instant coffee'],
     [
-      /^(?:whole |dry |powdered )+milk(?: powder)?$/i,
-      (m: string) => (/powder|dry/i.test(m) ? 'milk powder' : m),
+      /^(?=.*(?:powder|dry))(?:whole |dry |powdered )+milk(?: powder)?$/i,
+      'milk powder',
     ],
     [/^(?:dry )?egg noodles$/i, 'egg noodles'],
     [/^(?:sparkling water|seltzer|club soda)$/i, 'club soda'],
@@ -489,6 +489,7 @@ class Matching {
     [/\bscalloped\b/i, /scalloped/i],
     [/\bmock\b/i, /\bmock\b/i],
     [/\bpickled\b/i, /(pickle|encurtid|curtid|conserva)/i],
+    [/\bdulce de leche\b/i, /\b(dulce|doce)\b/i],
     [/\bsalad\b/i, /\b(salad|ensalada|salada)\b/i],
     [/\bturkey\b/i, /\b(turkey|pavo|peru)\b/i],
     [/\bmeatless\b/i, /\b(meatless|vegetal|vegan[oa]?)\b/i],
@@ -681,6 +682,12 @@ function searchWords({ food, unit, text }: IngredientLine): string {
   );
 }
 
+/** A short word must be whole: "sal" isn't the start of salmon here. */
+const holds = (word: string, typed: string) =>
+  typed.length <= 3
+    ? word === typed || word === `${typed}s`
+    : word.startsWith(typed);
+
 /** The best match, then others of the same name: "Oats" comes listed raw, rolled and steel cut. */
 function findFoods(
   index: CommonFoodIndex,
@@ -711,7 +718,7 @@ function findFoods(
       const named = [r.name, ...aliases(r)].flatMap((name) => wordsOf(name));
       return (
         !isAnother(r) &&
-        ends.some((end) => named.some((word) => word.startsWith(end)))
+        ends.some((end) => named.some((word) => holds(word, end)))
       );
     });
   };
@@ -905,6 +912,9 @@ function measureFor(
       const portion = part
         ? labelled(/^l/i.test(part) ? 'leaf' : 'sprig')
         : countedPortion(portions, name, line.size);
+      // A sheet of pastry is not the one small pastry the list counts.
+      if (/\bsheets?\b/i.test(line.text) && !portion?.label.includes('sheet'))
+        return null;
       if (portion) return inUnit(portion.label);
       const piece = usual ? Matching.PIECE_GRAMS[name] : undefined;
       return piece ? inUnit(null, quantity * piece) : null;

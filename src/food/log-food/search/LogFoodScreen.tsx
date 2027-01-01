@@ -76,8 +76,9 @@ export default function LogFoodScreen({ navigation, route }: Props) {
       ?.dispatch(StackActions.replace('MealCheckIn', { meal }));
 
   const reviewMeal = () =>
+    // Not just back: "Change food" has a details screen between this and the meal.
     pickMode
-      ? navigation.goBack()
+      ? navigation.popTo('MealEditor')
       : navigation.navigate('MealReview', { meal });
 
   const lookup = useFoodLookup({
