@@ -29,6 +29,17 @@ describe('tidyPortionLabel', () => {
       'medium or regular slice',
     );
   });
+
+  it('puts the size before the food, as the other sizes read', () => {
+    expect(tidyPortionLabel('Potato medium (2-1/4" dia)', 'potato')).toBe(
+      'medium potato',
+    );
+    expect(tidyPortionLabel('cup, large', 'potato')).toBe('cup, large');
+  });
+
+  it('words one piece of a lemon one way, so it is listed once', () => {
+    expect(tidyPortionLabel('wedge or slice', 'lemon')).toBe('slice or wedge');
+  });
 });
 
 describe('portionKind', () => {
