@@ -6,11 +6,14 @@ import { t } from '@shared/i18n/i18n';
 import {
   addItem,
   draftFromMeal,
+  draftFromPaste,
   emptyDraft,
   removeItemAt,
   stepItemServings,
   validateDraft,
   type MealDraft,
+  type PastedMeal,
+  type UnreadLine,
 } from '../models/mealDraft';
 import {
   cleanName,
@@ -27,6 +30,10 @@ export type MealDraftState = {
   draft: MealDraft | null;
   /** Opens a draft: a copy of an existing meal, or an empty new one. */
   startDraft: (mealId?: string) => void;
+  startPastedDraft: (pasted: PastedMeal) => void;
+  /** The pasted line the next added food replaces; null for an ordinary addition. */
+  fixLine: (line: UnreadLine | null) => void;
+  leaveOutLine: (index: number) => void;
   setDraftName: (name: string) => void;
   /** How many servings the draft makes (whole, 1–100). */
   setDraftServings: (servings: number) => void;
@@ -67,6 +74,28 @@ export function useMealDraft(
     [latest, changeDraft],
   );
 
+  const fixing = useRef<UnreadLine | null>(null);
+  const fixLine = useCallback((line: UnreadLine | null) => {
+    fixing.current = line;
+  }, []);
+
+  const startPastedDraft = useCallback(
+    (pasted: PastedMeal) => {
+      fixing.current = null;
+      changeDraft(draftFromPaste(pasted));
+    },
+    [changeDraft],
+  );
+
+  const leaveOutLine = useCallback(
+    (index: number) => {
+      const d = draftRef.current;
+      if (d)
+        changeDraft({ ...d, unread: d.unread?.filter((_, i) => i !== index) });
+    },
+    [changeDraft],
+  );
+
   const setDraftName = useCallback(
     (name: string) => {
       if (draftRef.current) changeDraft({ ...draftRef.current, name });
@@ -80,6 +109,7 @@ export function useMealDraft(
         changeDraft({
           ...draftRef.current,
           servings: cleanServings(servings),
+          servingsUnread: false,
         });
     },
     [changeDraft],
@@ -88,7 +118,16 @@ export function useMealDraft(
   const addDraftItem = useCallback(
     (item: SavedMealItem) => {
       const d = draftRef.current ?? emptyDraft();
-      changeDraft({ ...d, items: addItem(d.items, item) });
+      const line = fixing.current;
+      fixing.current = null;
+      changeDraft({
+        ...d,
+        items: addItem(
+          d.items,
+          line ? { ...item, pastedLine: line.text } : item,
+        ),
+        unread: d.unread?.filter((u) => u !== line),
+      });
     },
     [changeDraft],
   );
@@ -120,15 +159,16 @@ export function useMealDraft(
     if (problem) return { ok: false, error: problem };
 
     const clean = cleanName(d.name);
+    const items = d.items.map(({ pastedLine: _line, ...item }) => item);
     const existing = d.id
       ? latest.current.find((m) => m.id === d.id)
       : undefined;
     const meal: SavedMeal = existing
-      ? { ...existing, name: clean, items: d.items, servings: d.servings }
+      ? { ...existing, name: clean, items, servings: d.servings }
       : {
           id: d.id ?? newId(),
           name: clean,
-          items: d.items,
+          items,
           servings: d.servings,
           createdAt: new Date().toISOString(),
         };
@@ -142,6 +182,9 @@ export function useMealDraft(
     () => ({
       draft,
       startDraft,
+      startPastedDraft,
+      fixLine,
+      leaveOutLine,
       setDraftName,
       setDraftServings,
       addDraftItem,
@@ -153,6 +196,9 @@ export function useMealDraft(
     [
       draft,
       startDraft,
+      startPastedDraft,
+      fixLine,
+      leaveOutLine,
       setDraftName,
       setDraftServings,
       addDraftItem,

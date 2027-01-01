@@ -3,6 +3,7 @@ import { stepServings } from '../../food/models/servings';
 import { amountOf, stepMeasure } from '../../food/models/measure';
 import {
   cleanName,
+  cleanServings,
   findMealByName,
   scaleServings,
   validateMealName,
@@ -10,6 +11,7 @@ import {
   type SavedMealItem,
   SavedMealLimits,
 } from './savedMeals';
+import type { SearchResult } from '../../food/sources/searchResult';
 import { t } from '@shared/i18n/i18n';
 
 export class MealScale {
@@ -33,6 +35,27 @@ export const scaledTotals = (items: SavedMealItem[], scale: number) =>
     items.map((i) => ({ ...i, servings: scaleServings(i.servings, scale) })),
   );
 
+export enum LineProblem {
+  NoMatch = 'noMatch',
+  NoAmount = 'noAmount',
+  NoType = 'noType',
+  OnlyCooked = 'onlyCooked',
+}
+
+/** A pasted line that couldn't be added; `result` is the food it seemed to name. */
+export type UnreadLine = {
+  text: string;
+  reason: LineProblem;
+  result?: SearchResult;
+};
+
+export type PastedMeal = {
+  name: string;
+  servings: number | null;
+  items: SavedMealItem[];
+  unread: UnreadLine[];
+};
+
 /** A meal being built or edited, before it is saved. `id` is null for a new meal. */
 export type MealDraft = {
   id: string | null;
@@ -41,6 +64,9 @@ export type MealDraft = {
   servings: number;
   /** What the draft started as, to tell whether anything changed. */
   original: string;
+  unread?: UnreadLine[];
+  /** A pasted recipe that didn't say how many it serves. */
+  servingsUnread?: boolean;
 };
 
 const fingerprint = (name: string, items: SavedMealItem[], servings: number) =>
@@ -60,6 +86,15 @@ export const draftFromMeal = (meal: SavedMeal): MealDraft => ({
   items: meal.items.map((i) => ({ ...i })),
   servings: meal.servings,
   original: fingerprint(meal.name, meal.items, meal.servings),
+});
+
+export const draftFromPaste = (pasted: PastedMeal): MealDraft => ({
+  ...emptyDraft(),
+  name: pasted.name.slice(0, SavedMealLimits.MAX_NAME_LENGTH),
+  items: pasted.items.slice(0, SavedMealLimits.MAX_ITEMS),
+  servings: cleanServings(pasted.servings),
+  servingsUnread: pasted.servings === null,
+  unread: pasted.unread,
 });
 
 export const isDraftDirty = (d: MealDraft) =>

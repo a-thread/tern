@@ -1,0 +1,48 @@
+import {
+  IngredientSize,
+  IngredientUnit,
+  parseIngredientLine,
+} from './ingredientLine';
+import { readRecipe } from './recipeText';
+
+describe('parseIngredientLine', () => {
+  it.each([
+    ['2 eggs', 2, IngredientUnit.Cup && null, 'eggs'],
+    ['- 1 1/2 cups flour', 1.5, IngredientUnit.Cup, 'flour'],
+    ['½ tsp. salt', 0.5, IngredientUnit.Tsp, 'salt'],
+    ['200g chicken breast, diced', 200, IngredientUnit.Gram, 'chicken breast'],
+    ['1,5 l de leche', 1.5, IngredientUnit.Litre, 'leche'],
+    ['2 colheres de sopa de azeite', 2, IngredientUnit.Tbsp, 'azeite'],
+    ['3 lemons', 3, null, 'lemons'],
+    ['2 (14 oz) cans tomatoes', 28, IngredientUnit.Ounce, 'tomatoes'],
+    ['2-3 carrots', null, null, 'carrots'],
+    ['salt to taste', null, null, 'salt'],
+  ])('reads %s', (line, quantity, unit, food) => {
+    expect(parseIngredientLine(line)).toMatchObject({ quantity, unit, food });
+  });
+
+  it('takes the size out of the food', () => {
+    expect(parseIngredientLine('1 large onion')).toMatchObject({
+      size: IngredientSize.Large,
+      food: 'onion',
+    });
+  });
+});
+
+describe('readRecipe', () => {
+  it('finds the title and servings and stops at the method', () => {
+    const recipe = readRecipe(
+      'Lentil soup\nServes 4\nIngredients:\n1 cup lentils\n2 carrots\nMethod\nBoil for 20 minutes',
+    );
+    expect(recipe.name).toBe('Lentil soup');
+    expect(recipe.servings).toBe(4);
+    expect(recipe.lines.map((l) => l.food)).toEqual(['lentils', 'carrots']);
+  });
+
+  it('has no title or servings for a bare list', () => {
+    expect(readRecipe('2 eggs\n1 cup milk')).toMatchObject({
+      name: '',
+      servings: null,
+    });
+  });
+});

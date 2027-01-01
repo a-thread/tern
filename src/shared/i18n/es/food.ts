@@ -28,6 +28,24 @@ export const food: Messages<typeof en> = {
     howWasIt: '¿Qué tal estuvo?',
     fullnessHowYouFeel: 'Saciedad, cómo te sientes y una nota',
   },
+  linesToCheck: {
+    onlyCooked: 'Solo figura cocido. Revisa la cantidad',
+    toCheck: 'Por revisar',
+    noMatch: 'No encontrado',
+    noAmount: 'Añade la cantidad',
+    noType: 'Elige un tipo de alimento',
+    leaveOut: 'Omitir',
+    addLine: 'Añadir {{line}}',
+    leaveOutLine: 'Omitir {{line}}',
+  },
+  pasteRecipe: {
+    title: 'Pegar una receta',
+    oneOnEachLine: 'Un ingrediente por línea',
+    example: '2 huevos\n1 taza de leche',
+    findFoods: 'Buscar alimentos',
+    noFoodsFound:
+      'No se encontraron alimentos. Pon cada ingrediente en su línea.',
+  },
   mealServingsRow: {
     makes: 'Rinde',
     moreThan1Makes: 'Con más de 1 se vuelve receta y se registra por porción',
@@ -234,6 +252,11 @@ export const food: Messages<typeof en> = {
     saveAndLog: 'Guardar y registrar',
   },
   mealEditor: {
+    pastedLine: '“{{line}}”',
+    leaveLinesOut_one: '¿Omitir {{count}} línea?',
+    leaveLinesOut_other: '¿Omitir {{count}} líneas?',
+    linesStillToCheck: 'Las líneas por revisar no se guardarán.',
+    checkServings: 'Revisa cuántas porciones salen.',
     meal: 'Comida',
     thereIsNoMeal: 'No hay ninguna comida abierta.',
     discardChanges: '¿Descartar cambios?',
@@ -335,6 +358,7 @@ export const food: Messages<typeof en> = {
     showMore: 'Ver más',
   },
   logFoodMealsTab: {
+    pasteRecipe: 'Pegar una receta',
     newMeal: 'Nueva comida',
     yourMeals: 'Tus comidas',
     recentMeals: 'Comidas recientes',

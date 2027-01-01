@@ -26,6 +26,23 @@ export const food = {
     howWasIt: 'How was it?',
     fullnessHowYouFeel: 'Fullness, how you feel, and a note',
   },
+  linesToCheck: {
+    onlyCooked: 'Only listed cooked. Check the amount',
+    toCheck: 'To check',
+    noMatch: 'Not found',
+    noAmount: 'Add the amount',
+    noType: 'Choose a food type',
+    leaveOut: 'Leave out',
+    addLine: 'Add {{line}}',
+    leaveOutLine: 'Leave out {{line}}',
+  },
+  pasteRecipe: {
+    title: 'Paste a recipe',
+    oneOnEachLine: 'One ingredient on each line',
+    example: '2 eggs\n1 cup milk',
+    findFoods: 'Find foods',
+    noFoodsFound: 'No foods found. Put each ingredient on its own line.',
+  },
   mealServingsRow: {
     makes: 'Makes',
     moreThan1Makes: 'More than 1 makes it a recipe, logged by the serving',
@@ -232,6 +249,11 @@ export const food = {
     saveAndLog: 'Save and log',
   },
   mealEditor: {
+    pastedLine: '“{{line}}”',
+    leaveLinesOut_one: 'Leave {{count}} line out?',
+    leaveLinesOut_other: 'Leave {{count}} lines out?',
+    linesStillToCheck: 'Lines still to check won’t be saved.',
+    checkServings: 'Check how many servings this makes.',
     meal: 'Meal',
     thereIsNoMeal: 'There is no meal open.',
     discardChanges: 'Discard changes?',
@@ -332,6 +354,7 @@ export const food = {
     showMore: 'Show more',
   },
   logFoodMealsTab: {
+    pasteRecipe: 'Paste a recipe',
     newMeal: 'New meal',
     yourMeals: 'Your meals',
     recentMeals: 'Recent meals',

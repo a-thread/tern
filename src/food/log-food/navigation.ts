@@ -16,6 +16,7 @@ export type LogFoodStackParamList = {
   SavedMeal: { meal: Meal; mealId: string };
   /** `recentId` is a RecentMeal id: the day and meal it was logged as. */
   RecentMeal: { meal: Meal; recentId: string };
+  PasteRecipe: { meal: Meal };
   MealEditor: undefined;
   MealReview: { meal: Meal };
 };

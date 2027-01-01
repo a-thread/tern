@@ -16,11 +16,13 @@ import { t } from '@shared/i18n/i18n';
 export function LogFoodMealsTab({
   lookup,
   onNewMeal,
+  onPasteRecipe,
   onOpenMeal,
   onOpenPastMeal,
 }: {
   lookup: FoodLookup;
   onNewMeal: () => void;
+  onPasteRecipe: () => void;
   onOpenMeal: (meal: SavedMeal) => void;
   onOpenPastMeal: (meal: RecentMeal) => void;
 }) {
@@ -36,6 +38,16 @@ export function LogFoodMealsTab({
       >
         <Icon name='plus' size={15} color={colors.coral} />
         <Text style={s.newMealText}>{t('food.logFoodMealsTab.newMeal')}</Text>
+      </Pressable>
+      <Pressable
+        accessibilityRole='button'
+        style={s.newMeal}
+        onPress={onPasteRecipe}
+      >
+        <Icon name='plus' size={15} color={colors.coral} />
+        <Text style={s.newMealText}>
+          {t('food.logFoodMealsTab.pasteRecipe')}
+        </Text>
       </Pressable>
       {yourMeals.length ? (
         <MealGroup

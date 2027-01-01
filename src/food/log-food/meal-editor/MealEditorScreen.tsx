@@ -28,6 +28,8 @@ import { Servings } from '@/domain/food/models/servings';
 import { quantityText } from '@/domain/food/models/measure';
 import { servingLabelText } from '@/domain/food/models/portionText';
 import type { LogFoodStackParamList } from '../navigation';
+import { LinesToCheck } from './components/LinesToCheck/LinesToCheck';
+import type { UnreadLine } from '@/domain/saved-meals/models/mealDraft';
 import { Meal } from '@/domain/food/models/foodEntry';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
@@ -50,6 +52,7 @@ export default function MealEditorScreen({ navigation }: Props) {
     removeDraftItem,
     discardDraft,
     commitDraft,
+    fixLine,
   } = useSavedMeals();
   const [error, setError] = React.useState<string | null>(null);
   // Foods are added from the search screen, so a "no foods" error is cleared when they arrive.
@@ -96,7 +99,7 @@ export default function MealEditorScreen({ navigation }: Props) {
     });
   };
 
-  const save = () => {
+  const commit = () => {
     const result = commitDraft();
     if (!result.ok) return setError(result.error);
     toast.show(
@@ -107,7 +110,29 @@ export default function MealEditorScreen({ navigation }: Props) {
     navigation.goBack();
   };
 
+  const save = () => {
+    const count = draft.unread?.length;
+    if (!count) return commit();
+    confirm({
+      title: t('food.mealEditor.leaveLinesOut', { count }),
+      message: t('food.mealEditor.linesStillToCheck'),
+      action: t('shared.action.save'),
+      cancel: t('food.mealEditor.keepEditing'),
+      onConfirm: commit,
+    });
+  };
+
+  // A line that found a food opens it, to set the amount or type; others are searched for.
+  const fix = (line: UnreadLine) => {
+    fixLine(line);
+    const params = { meal: Meal.Breakfast, pick: true };
+    if (line.result)
+      navigation.push('FoodDetail', { ...params, result: line.result });
+    else navigation.push('Search', params);
+  };
+
   const addFood = () => {
+    fixLine(null);
     // Uses the same search as logging, but chosen foods go into this meal.
     navigation.push('Search', { meal: Meal.Breakfast, pick: true });
   };
@@ -142,14 +167,19 @@ export default function MealEditorScreen({ navigation }: Props) {
           }}
           placeholder={t('food.mealEditor.eGPostRun')}
           maxLength={SavedMealLimits.MAX_NAME_LENGTH}
-          autoFocus={isNew}
+          autoFocus={isNew && !draft.unread}
           accessibilityLabel={t('food.mealEditor.mealName')}
           error={error}
         />
 
         <View style={{ marginTop: space.md }}>
           <MealServingsRow value={draft.servings} onChange={setDraftServings} />
+          {draft.servingsUnread ? (
+            <Text style={s.check}>{t('food.mealEditor.checkServings')}</Text>
+          ) : null}
         </View>
+
+        <LinesToCheck onFix={fix} />
 
         <GroupLabel>
           {showCalories
@@ -181,6 +211,11 @@ export default function MealEditorScreen({ navigation }: Props) {
                       })
                     : ''}
                 </Text>
+                {item.pastedLine ? (
+                  <Text style={s.sub}>
+                    {t('food.mealEditor.pastedLine', { line: item.pastedLine })}
+                  </Text>
+                ) : null}
               </View>
               <Stepper
                 value={
@@ -246,6 +281,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     sub: { ...typography.small, marginTop: 1 },
     remove: { fontSize: 13, color: colors.ink3, paddingHorizontal: 2 },
     action: { marginTop: space.lg },
+    check: { ...typography.meta, color: colors.coral, marginTop: space.xs },
     gone: {
       fontFamily: font.body,
       fontSize: 13.5,
