@@ -1517,6 +1517,9 @@ Chili powder ; Chile en polvo | ají en polvo ; Pimenta em pó {f}
 Garlic powder ; Ajo en polvo ; Alho em pó
 Onion powder ; Cebolla en polvo {f} ; Cebola em pó {f}
 Oregano ; Orégano ; Orégano
+Tomato paste ; Pasta de tomate {f} | concentrado de tomate ; Extrato de tomate
+Curry powder ; Curry en polvo ; Curry em pó
+Bay leaf ; Laurel | hoja de laurel ; Louro | folha de louro
 
 [details]
 raw ; crudo~ ; cru/crua/crus/cruas
