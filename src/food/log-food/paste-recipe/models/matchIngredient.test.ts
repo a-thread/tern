@@ -492,3 +492,30 @@ it('asks how much of a skinless chicken breast the list only weighs', () => {
     ['Chicken breast', LineProblem.NoAmount],
   ]);
 });
+
+describe('blocks, pinches and look-alikes', () => {
+  it.each(['1 block cream cheese', '1 (8 oz) block cream cheese'])(
+    'finds the food in "%s"',
+    (text) => {
+      const { items, unread } = match(text, false);
+      expect(items[0]?.name ?? unread[0].result?.name).toBe('Cream cheese');
+    },
+  );
+
+  it('measures a pinch as a sixteenth of a teaspoon', () => {
+    const { items } = match('1 pinch salt', false);
+    expect(items.map((i) => [i.measure!.unit, i.measure!.quantity])).toEqual([
+      ['tsp', 0.06],
+    ]);
+  });
+
+  it.each([
+    '1 pinch crushed red pepper',
+    '1 cup fresh bread crumbs',
+    '1/2 cup fresh breadcrumbs',
+  ])('never counts "%s" as another food', (text) => {
+    const { items, unread } = match(text, false);
+    expect(items).toEqual([]);
+    expect(unread.map((u) => u.reason)).toEqual([LineProblem.NoMatch]);
+  });
+});

@@ -14,6 +14,7 @@ export enum IngredientUnit {
   Stick = 'stick',
   Stalk = 'stalk',
   Can = 'can',
+  Block = 'block',
   Pinch = 'pinch',
 }
 
@@ -81,6 +82,7 @@ export class Words {
     [/^(sticks?)/i, IngredientUnit.Stick],
     [/^(stalks?|ribs? of|talos?)/i, IngredientUnit.Stalk],
     [/^(cans?|tins?|latas?)/i, IngredientUnit.Can],
+    [/^(blocks?( of)?|bloques?|blocos?)/i, IngredientUnit.Block],
     [/^(pinch(es)?|dash(es)?|pizcas?|pitadas?)/i, IngredientUnit.Pinch],
   ];
 
@@ -148,7 +150,7 @@ export class Words {
 
   // "2 (14 oz) cans", "1 can (14 oz)", "2 x 400g tins": the size of each is what's measured.
   static readonly PACKAGED =
-    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?-))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s+)?/i;
+    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?-))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?|blocks?)\s+)?/i;
 
   static readonly NUMBER = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)`;
 

@@ -47,6 +47,8 @@ class Matching {
     [/\b(?:(?:granulated|white) )+sugar\b/i, 'sugar'],
     // The list has no crushed tomatoes, and would offer scalloped ones.
     [/\bcrushed tomatoes\b/i, 'diced tomatoes'],
+    // The flakes, not the vegetable.
+    [/^crushed red pepper( flakes)?$/i, 'red pepper flakes'],
     [/^(boneless )?pork (butt|shoulder)$/i, 'pork'],
     [/\b(red|green|brown) lentils\b/i, 'lentils'],
     [/^marinara( sauce)?$/i, 'spaghetti sauce'],
@@ -85,7 +87,7 @@ class Matching {
 
   // Not in the list, which would offer chili sauce or a full-size onion instead.
   static readonly UNLISTED =
-    /^(tomato sauce|(green|spring) onions?|scallions?|salsa de tomate|molho de tomate|tomate frito|cebollas? verdes?|cebolinhas?|pimentón( dulce| picante)?|pan rallado|farinha de rosca|chocolate em pó|ice( cubes)?)$/i;
+    /^(tomato sauce|(green|spring) onions?|scallions?|fresh bread ?crumbs|salsa de tomate|molho de tomate|tomate frito|cebollas? verdes?|cebolinhas?|pimentón( dulce| picante)?|pan rallado|farinha de rosca|chocolate em pó|ice( cubes)?)$/i;
 
   // The list has these fresh only, at a fraction of the dried weight's calories.
   static readonly UNLISTED_DRIED =
@@ -121,6 +123,8 @@ class Matching {
   static readonly COUNTED_AS: Record<string, string> = { zucchini: 'squash' };
 
   static readonly COOKED_PORTION = /\bcooked\b/i;
+
+  static readonly PINCH_TSP = 1 / 16;
 
   // A spoon or pinch of "pepper" is the spice, not the vegetable.
   static readonly SPICE_UNITS: (IngredientUnit | null)[] = [
@@ -259,9 +263,15 @@ function measureFor(
     case IngredientUnit.Stick:
     case IngredientUnit.Stalk:
     case IngredientUnit.Can:
-    case IngredientUnit.Pinch: {
+    case IngredientUnit.Block: {
       const portion = labelled(unit);
       return portion ? inUnit(portion.label) : null;
+    }
+    case IngredientUnit.Pinch: {
+      const portion = labelled(unit);
+      if (portion) return inUnit(portion.label);
+      const spoon = labelled(IngredientUnit.Tsp);
+      return spoon ? inUnit(spoon.label, quantity * Matching.PINCH_TSP) : null;
     }
     case IngredientUnit.FlOz:
       if (labelled(VolumeUnit.FlOz)) return inUnit(VolumeUnit.FlOz);
