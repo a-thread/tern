@@ -29,9 +29,9 @@ import { quantityText } from '@/domain/food/models/measure';
 import { servingLabelText } from '@/domain/food/models/portionText';
 import type { LogFoodStackParamList } from '../navigation';
 import { Meal } from '@/domain/food/models/foodEntry';
-import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
+import { useDiscardGuard } from './hooks/useDiscardGuard';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealEditor'>;
 
@@ -51,6 +51,7 @@ export default function MealEditorScreen({ navigation }: Props) {
     discardDraft,
     commitDraft,
   } = useSavedMeals();
+  const { leaveSaved } = useDiscardGuard(navigation);
   const [error, setError] = React.useState<string | null>(null);
   // Foods are added from the search screen, so a "no foods" error is cleared when they arrive.
   const itemCount = draft?.items.length ?? 0;
@@ -80,20 +81,9 @@ export default function MealEditorScreen({ navigation }: Props) {
   const atLimit = draft.items.length >= SavedMealLimits.MAX_ITEMS;
 
   const cancel = () => {
-    const close = () => {
-      discardDraft();
-      navigation.goBack();
-    };
-    if (!isDraftDirty(draft)) return close();
-    confirm({
-      title: t('food.mealEditor.discardChanges'),
-      message: isNew
-        ? t('food.mealEditor.thisMealHasNot')
-        : t('food.mealEditor.yourChangesToThis'),
-      action: t('food.mealEditor.discard'),
-      cancel: t('food.mealEditor.keepEditing'),
-      onConfirm: close,
-    });
+    // A changed draft is kept until the guard's question is answered.
+    if (!isDraftDirty(draft)) discardDraft();
+    navigation.goBack();
   };
 
   const save = () => {
@@ -104,7 +94,7 @@ export default function MealEditorScreen({ navigation }: Props) {
         ? t('food.mealEditor.saved', { name: result.meal.name })
         : t('food.mealEditor.updated', { name: result.meal.name }),
     );
-    navigation.goBack();
+    leaveSaved();
   };
 
   const addFood = () => {
