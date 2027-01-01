@@ -18,7 +18,7 @@ describe('parseIngredientLine', () => {
     ['2 colheres de sopa de azeite', 2, IngredientUnit.Tbsp, 'azeite'],
     ['3 lemons', 3, null, 'lemons'],
     ['2 (14 oz) cans tomatoes', 28, IngredientUnit.Ounce, 'tomatoes'],
-    ['2-3 carrots', null, null, 'carrots'],
+    ['2-3 carrots', 2.5, null, 'carrots'],
     ['salt to taste', null, null, 'salt'],
   ])('reads %s', (line, quantity, unit, food) => {
     expect(parseIngredientLine(line)).toMatchObject({ quantity, unit, food });

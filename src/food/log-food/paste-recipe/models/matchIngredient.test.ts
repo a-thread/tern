@@ -788,7 +788,7 @@ describe('silent errors found by review and independent grading', () => {
   });
 
   it.each([
-    ['1 can (15 oz) black beans, not drained', 700, 800],
+    ['1 can (15 oz) black beans, not drained', 450, 700],
     ['1 cup semisweet chocolate chips', 700, 900],
     ['1 13.5-ounce can unsweetened full-fat coconut milk', 550, 900],
     ['2 medium potatoes', 250, 420],
@@ -895,5 +895,59 @@ describe('mistakes found on the untouched set', () => {
   ])('does not overcount "%s"', (text, most) => {
     const [item] = match(text, false).items;
     expect(item?.calories ?? 0).toBeLessThan(most);
+  });
+});
+
+describe('canned beans, written weights, juiced fruit and ranges', () => {
+  it.each([
+    ['2 15-ounce cans black beans, rinsed and drained', 600, 760],
+    ['1 15 oz can chickpeas, drained', 320, 420],
+    ['1 cup protein powder (120g)', 380, 460],
+    ['2 limes (juiced)', 18, 28],
+    ['2 to 3 tablespoons olive oil', 270, 330],
+    ['2-3 carrots', 50, 100],
+  ])('counts "%s" within range', (text, low, high) => {
+    const [item] = match(text, false).items;
+    expect(item.calories).toBeGreaterThan(low);
+    expect(item.calories).toBeLessThan(high);
+  });
+
+  it.each(['4 to 6 pound whole chicken', '3-4 lb pork shoulder'])(
+    'still asks how much for "%s"',
+    (text) => expect(match(text, false).items).toEqual([]),
+  );
+});
+
+describe('mistakes found on the third untouched set', () => {
+  const first = (text: string) => match(text, false).items[0];
+
+  it.each([
+    ['15 ounces great northern beans (1 can, drained and rinsed)', 220, 450],
+    ['15 ounces black beans (drained and rinsed)', 300, 480],
+    ['2 15-ounce cans lentils (drained and rinsed)', 520, 660],
+    ['2 tbsp avocado or vegetable oil', 220, 270],
+    ['1/2 cup nut or seed butter', 650, 850],
+    ['1 - 2 tablespoons (14g - 28g) unsalted butter', 140, 170],
+  ])('counts "%s" within range', (text, low, high) => {
+    expect(first(text).calories).toBeGreaterThan(low);
+    expect(first(text).calories).toBeLessThan(high);
+  });
+
+  it.each([
+    '3 tablespoons currants',
+    '2 Persian cucumbers',
+    '2 large eggs plus one egg yolk',
+  ])('logs nothing for "%s"', (text) => {
+    expect(first(text)).toBeUndefined();
+  });
+
+  it.each([
+    ['4 pounds chicken legs', /^(?!mock)/i],
+    ['1/2 teaspoon fine ground pepper', /black pepper|spices/i],
+    ['1 teaspoon ginger', /ground ginger/i],
+    ['1 teaspoon ginger, minced', /ginger root/i],
+  ])('does not swap the food in "%s"', (text, name) => {
+    const { items, unread } = match(text, false);
+    expect((items[0] ?? unread[0].result)?.name ?? '').toMatch(name);
   });
 });

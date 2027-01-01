@@ -188,7 +188,11 @@ class Matching {
     [/\b((organic|pure|raw) )*(cane|coconut) sugar\b/i, 'sugar'],
     [/^mixed mushrooms$/i, 'mushrooms'],
     [/^(light|dark) soy$|^tamari( sauce)?$/i, 'soy sauce'],
-    [/^(ground|cracked) pepper$/i, 'black pepper'],
+    [
+      /^((fine|finely|coarse|coarsely) )?(ground|cracked) pepper$/i,
+      'black pepper',
+    ],
+    [/^great northern beans$/i, 'white beans'],
     [/\bheavy\/whipping cream\b/i, 'heavy cream'],
     [/\bsalad onions?\b/i, 'green onions'],
     [/\bcapsicum\b/i, 'bell pepper'],
@@ -279,7 +283,7 @@ class Matching {
 
   // Not in the list, which would offer another food instead.
   static readonly UNLISTED =
-    /^(canned|firm|silken|pork bones|dried( minced| chopped)? onions?|baby buns|cookie butter|fresh bread ?crumbs|tomate frito|pimentón( dulce| picante)?|chocolate em pó|ice( cubes)?)$/i;
+    /^(canned|firm|silken|(dried )?currants|pork bones|dried( minced| chopped)? onions?|baby buns|cookie butter|fresh bread ?crumbs|tomate frito|pimentón( dulce| picante)?|chocolate em pó|ice( cubes)?)$/i;
 
   // The list has these fresh only, at a fraction of the dried weight's calories.
   static readonly UNLISTED_DRIED =
@@ -288,7 +292,7 @@ class Matching {
   // A food that is another dish or a stand-in, unless the line names it.
   static readonly ADDED: [RegExp, RegExp][] = [
     [/\btea\b/i, /\b(tea|té|chá)(?!\p{L})/iu],
-    [/\bjuice\b/i, /\b(juice|jugo|zumo|suco|sumo)\b/i],
+    [/\bjuice\b/i, /\b(juiced?|jugo|zumo|suco|sumo)\b/i],
     [/\bdressing\b/i, /\b(dressing|aderezo|molho)\b/i],
     [/\bcake\b/i, /\b(cake|pastel|tarta|torta|bolo)\b/i],
     [/\bcoffee\b/i, /\b(coffee|café)(?!\p{L})/iu],
@@ -299,6 +303,7 @@ class Matching {
     [/\bsandwich\b/i, /(sandwich|sándwich|sanduíche)/i],
     [/\bchocolate milk\b/i, /\b(milk|leche|leite)\b/i],
     [/\bscalloped\b/i, /scalloped/i],
+    [/\bmock\b/i, /\bmock\b/i],
     [/\bpickled\b/i, /(pickle|encurtid|curtid|conserva)/i],
     [/\bsalad\b/i, /\b(salad|ensalada|salada)\b/i],
     [/\bturkey\b/i, /\b(turkey|pavo|peru)\b/i],
@@ -335,7 +340,7 @@ class Matching {
 
   // A can of these is weighed with its liquid, which is about two fifths of it.
   static readonly CANNED_PULSES =
-    /\b(chickpeas|garbanzos?( beans)?|(black|kidney|pinto|cannellini|white|navy) beans|black[- ]eyed peas|lentils)\b/i;
+    /\b(chickpeas|garbanzos?( beans)?|(black|kidney|pinto|cannellini|white|navy|great northern) beans|black[- ]eyed peas|lentils)\b/i;
 
   static readonly DRAINED_SHARE = 0.6;
 
@@ -381,6 +386,12 @@ class Matching {
   // "(makes 2 cups cooked)" is what the amount becomes, not what it measures.
   static readonly YIELD = /\((makes|yields|about|to make)\b[^()]*\)/gi;
 
+  static readonly UNCOUNTABLE =
+    /\b(baby potato|persian cucumber|plus .*\byolks?\b)/i;
+
+  // A line about a can, or about beans drained from one.
+  static readonly FROM_CAN = /\b(cans?|canned|tins?|drained)\b/i;
+
   static readonly COOKED_PORTION = /\bcooked\b/i;
 
   static readonly PINCH_TSP = 1 / 16;
@@ -396,6 +407,13 @@ class Matching {
 function searchWords({ food, unit, text }: IngredientLine): string {
   if (/^pepper$/i.test(food) && Matching.SPICE_UNITS.includes(unit))
     return 'black pepper';
+  // A spoon of plain "ginger" is the ground spice.
+  if (
+    /^ginger$/i.test(food) &&
+    Matching.SPICE_UNITS.includes(unit) &&
+    !/fresh|grated|minced|chopped|root|paste|piece/i.test(text)
+  )
+    return 'ground ginger';
   // A spoon of coriander is the ground seed; anything else is the herb.
   if (
     /\bcoriander( leaves| sprigs)?$/i.test(food) &&
@@ -605,8 +623,9 @@ function measureFor(
       return cup ? inUnit(null, quantity * cup * share) : null;
     }
     case null: {
-      // The list's potato is a full-sized one.
-      if (/\bbaby potato/i.test(line.text)) return null;
+      // The list's potato and cucumber are full-sized ones.
+      // Nor can it count a small kind, or a yolk added to whole eggs.
+      if (Matching.UNCOUNTABLE.test(line.text)) return null;
       const portion = countedPortion(portions, name, line.size);
       if (portion) return inUnit(portion.label);
       const piece = usual ? Matching.PIECE_GRAMS[name] : undefined;
@@ -619,7 +638,7 @@ function measureFor(
 function drained(line: IngredientLine): IngredientLine {
   const canned =
     (line.unit === IngredientUnit.Ounce || line.unit === IngredientUnit.Gram) &&
-    /\b(cans?|tins?)\b/i.test(line.text) &&
+    Matching.FROM_CAN.test(line.text) &&
     !/undrained|(not|don't|do not) drain|with (the |its )?(liquid|juice)/i.test(
       line.text,
     ) &&
@@ -666,7 +685,7 @@ export function matchIngredients(
       if (!blocked(again)) found = look(again);
     }
     if (
-      /\b(cans?|canned|tins?)\b/i.test(line.text) &&
+      Matching.FROM_CAN.test(line.text) &&
       !found.some((r) => !/\b(dry|raw)\b/i.test(detail(r)))
     ) {
       const pulse = words
@@ -683,11 +702,15 @@ export function matchIngredients(
         `${english(r)} ${detail(r)}`.toLowerCase().includes(flour),
       );
     // A can of beans is soaked; the dry entry would count it nearly three times over.
-    const fits =
-      /\b(cans?|canned|tins?)\b/i.test(line.text) &&
+    let fits = found;
+    if (
+      Matching.FROM_CAN.test(line.text) &&
       Matching.CANNED_PULSES.test(line.food)
-        ? found.filter((r) => !/\b(dry|raw)\b/i.test(detail(r)))
-        : found;
+    ) {
+      const soaked = found.filter((r) => !/\b(dry|raw)\b/i.test(detail(r)));
+      const canned = soaked.filter((r) => /\bcanned\b/i.test(detail(r)));
+      fits = canned.length ? canned : soaked;
+    }
     if (!fits.length) {
       unread.push({
         text: line.text,
@@ -701,6 +724,10 @@ export function matchIngredients(
     const saysCooked = Matching.COOKED.test(
       line.text.replace(Matching.YIELD, ''),
     );
+    if (!Matching.FROM_CAN.test(line.text)) {
+      const loose = fits.filter((r) => !/^canned\b/i.test(detail(r)));
+      if (loose.length) fits = loose;
+    }
     let asWritten = saysCooked
       ? fits
       : fits.filter((r) => !Matching.COOKED.test(detail(r)));
