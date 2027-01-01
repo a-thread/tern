@@ -50,6 +50,8 @@ describe('bundled common foods', () => {
     for (const detail of peppers)
       expect([detail, sizes('Peppers', detail)]).toEqual([detail, [119, 74, 164]]);
     expect(sizes('Peppers', 'sweet, yellow, raw')).toEqual([119, 74, 186]);
+    const yellow = foods.find((f) => f.detail === 'sweet, yellow, raw');
+    expect(yellow?.portions?.map((p) => p.label)).not.toContain('pepper, large');
     expect(sizes('Zucchini', 'raw')).toEqual([196, 118, 323]);
     const zucchini = foods.find((f) => f.name === 'Zucchini' && f.detail === 'raw');
     expect(zucchini?.portions?.map((p) => p.label)).not.toContain('squash');
