@@ -318,6 +318,14 @@ describe('wording', () => {
     expect(pluralize('medium (3" dia)', 2)).toBe('medium (3" dia)');
   });
 
+  it('adds "es" to the words ending in o that take it', () => {
+    expect(pluralize('medium tomato', 2)).toBe('medium tomatoes');
+    expect(pluralize('Potato', 2)).toBe('Potatoes');
+    expect(pluralize('avocado', 2)).toBe('avocados');
+    expect(pluralize('mango', 2)).toBe('mangos');
+    expect(pluralize('medium tomatillo', 2)).toBe('medium tomatillos');
+  });
+
   it('singularizes the common cases', () => {
     expect(singular('eggs')).toBe('egg');
     expect(singular('tomatoes')).toBe('tomato');
