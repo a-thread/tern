@@ -17,7 +17,7 @@ class Headings {
     /^(instructions?|directions?|method|preparation|steps|preparaci[oó]n|instrucciones|modo de (preparo|preparaci[oó]n)|preparo)\s*:?$/i;
   // Only filler may sit before the number: "Serve with 2 limes" isn't a count.
   static readonly SERVINGS =
-    /^(?:serves|servings|yields?|makes|porciones|raciones|rinde|por[cç][oõ]es|rende|serve)(?:\s*:)?\s*(?:(?:about|approximately|aprox\.?|cerca de|unas|umas)\s+)?(\d{1,3})|^(?:(?:for|para)\s+)?(\d{1,3})\s+(?:servings|people|porciones|raciones|personas|por[cç][oõ]es|pessoas)$/i;
+    /^(?:serves|servings?|yields?|makes|porciones|raciones|rinde|por[cç][oõ]es|rende|serve)(?:\s*:)?\s*(?:(?:about|approximately|aprox\.?|cerca de|unas|umas)\s+)?(\d{1,3})|^(?:(?:for|para)\s+)?(\d{1,3})\s+(?:servings|people|porciones|raciones|personas|por[cç][oõ]es|pessoas)$/i;
   // Section names ("For the sauce:") and timings aren't ingredients.
   static readonly SKIPPED =
     /^[^\d]*:$|^(prep|cook|total|active)( time)?\s*:|^(prep|cook|total|active) time\b|^tiempo\b|^tempo\b/i;

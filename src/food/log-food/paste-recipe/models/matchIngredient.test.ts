@@ -339,3 +339,43 @@ describe('second review', () => {
     expect(recipe.lines.map((l) => l.text)).toContain('2 eggs');
   });
 });
+
+it('reads a biscuit recipe that says "serving 6"', () => {
+  const recipe = readRecipe(
+    [
+      'Homemade Biscuits',
+      'serving 6',
+      '',
+      '2 cups [all-purpose flour](https://example.com/a), (250g)',
+      '▢ 1 Tablespoon baking powder',
+      '▢ 1 Tablespoon granulated sugar',
+      '▢ 1 teaspoon salt',
+      '▢ 6 Tablespoons [unsalted butter](https://example.com/a), very cold (85g), unsalted European butter is ideal, but not required',
+      '▢ ¾ cup whole milk¹, (177ml) buttermilk or 2% milk will also work',
+    ].join('\n'),
+  );
+  const { items, unread } = matchIngredients(recipe.lines, index, {
+    units: Units.Imperial,
+    showTiers: false,
+  });
+  expect([recipe.name, recipe.servings]).toEqual(['Homemade Biscuits', 6]);
+  expect(unread).toEqual([]);
+  expect(items.map((i) => i.name)).toEqual([
+    'Flour',
+    'Baking powder',
+    'Sugar',
+    'Salt',
+    'Butter',
+    'Whole milk',
+  ]);
+});
+
+it('measures a squash by the weight in its brackets', () => {
+  const { items } = match(
+    '1 (3-pound) butternut squash, peeled, seeded, and cubed',
+    false,
+  );
+  expect(items.map((i) => [i.name, Math.round(i.calories / 100)])).toEqual([
+    ['Squash', 7],
+  ]);
+});

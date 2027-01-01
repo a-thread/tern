@@ -148,7 +148,7 @@ export class Words {
 
   // "2 (14 oz) cans", "1 can (14 oz)", "2 x 400g tins": the size of each is what's measured.
   static readonly PACKAGED =
-    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?-))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|g|ml)\b\.?\s*\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s+)?/i;
+    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?-))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s+)?/i;
 
   static readonly NUMBER = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)`;
 
