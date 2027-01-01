@@ -150,3 +150,20 @@ it('keeps a miss on screen when the photo picker is closed', async () => {
   await act(() => hook.result.current.lookupPhoto());
   expect(hook.result.current.phase.kind).toBe(ScanPhaseKind.Miss);
 });
+
+it('holds on to the chosen photo until they scan again', async () => {
+  offLookup.mockResolvedValueOnce({ status: BarcodeStatus.NotFound });
+  const { hook } = await setUp();
+  await act(() => hook.result.current.lookupPhoto());
+  expect(hook.result.current.photo).toBe('file:///photo.jpg');
+  await act(async () => hook.result.current.scanAgain());
+  expect(hook.result.current.photo).toBeUndefined();
+});
+
+it('drops the photo when a code is typed instead', async () => {
+  offLookup.mockResolvedValue({ status: BarcodeStatus.NotFound });
+  const { hook } = await setUp();
+  await act(() => hook.result.current.lookupPhoto());
+  await act(() => hook.result.current.lookup('12345670'));
+  expect(hook.result.current.photo).toBeUndefined();
+});
