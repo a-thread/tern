@@ -138,6 +138,11 @@ export const food = {
     orCreateAFood: 'Or create a food manually',
     barcodesAreLookedUp:
       'Barcodes are looked up on Open Food Facts. Not every product is in the database.',
+    scanFromAPhoto: 'Scan from a photo',
+    noBarcodeInPhoto: 'No barcode found in that photo',
+    couldntReadPhoto: "Couldn't open that photo",
+    chooseAnother: 'Choose another',
+    needsPlus: 'Needs Tern Plus',
   },
   mealAdder: {
     foodsCal_one: '{{count}} food · {{calories}} cal',

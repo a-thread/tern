@@ -89,6 +89,7 @@ export const auth: Messages<typeof en> = {
     iAlreadyHaveAn: 'Já tenho uma conta',
     alreadySubscribed: 'Já tem uma assinatura? Entre ou restaure sua compra.',
     onlineFoodSearch: 'Busque produtos embalados e do USDA pelo nome',
+    barcodeFromPhoto: 'Escaneie um código de barras de uma foto',
     calorieTargetThatLearns:
       'Uma meta de calorias que aprende com o seu registro',
     ternariesWithFriends:

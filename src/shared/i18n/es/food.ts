@@ -140,6 +140,11 @@ export const food: Messages<typeof en> = {
     orCreateAFood: 'O crea un alimento a mano',
     barcodesAreLookedUp:
       'Los códigos de barras se buscan en Open Food Facts. No todos los productos están en la base de datos.',
+    scanFromAPhoto: 'Escanear desde una foto',
+    noBarcodeInPhoto: 'No hay un código de barras en esa foto',
+    couldntReadPhoto: 'No se pudo abrir esa foto',
+    chooseAnother: 'Elegir otra',
+    needsPlus: 'Requiere Tern Plus',
   },
   mealAdder: {
     foodsCal_one: '{{count}} alimento · {{calories}} cal',

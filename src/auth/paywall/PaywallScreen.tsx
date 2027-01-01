@@ -35,6 +35,7 @@ class PaywallCopy {
   static readonly CALORIE_TARGET = t('auth.paywall.calorieTargetThatLearns');
   static readonly WHAT_PLUS_ADDS = [
     t('auth.paywall.onlineFoodSearch'),
+    t('auth.paywall.barcodeFromPhoto'),
     PaywallCopy.CALORIE_TARGET,
     t('auth.paywall.ternariesWithFriends'),
     t('auth.paywall.yourLogOnEvery'),
