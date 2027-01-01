@@ -119,6 +119,7 @@ class Varieties {
     [/\bbell\b/g, 'sweet'],
     [/\bfarm raised\b/g, 'farmed'],
     [/\bwild caught\b/g, 'wild'],
+    [/\bbok choy\b/g, 'chinese'],
   ];
   // The kind a plain name means: its sizes are that kind's, and no other's.
   static readonly PLAIN: Record<string, string> = {
@@ -132,10 +133,17 @@ class Varieties {
   };
   // Kinds that are really another food, so the plain one's sizes don't fit them.
   static readonly APART: Record<string, string> = {
-    onion: 'green welsh spring scallions',
+    avocado: 'florida',
+    broccoli: 'chinese stalks flower',
+    carrot: 'baby salad',
+    cauliflower: 'green',
+    guava: 'strawberry',
+    onion: 'green sweet welsh spring scallions',
     pear: 'asian',
+    persimmon: 'native',
     potato: 'skin',
     radish: 'oriental icicle',
+    watermelon: 'rind',
   };
 }
 

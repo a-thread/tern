@@ -69,6 +69,25 @@ describe('bundled common foods', () => {
     expect(grams('Egg white', 'raw')).not.toContain(44);
   });
 
+  it('keeps the plain food’s weights off what is really something else', async () => {
+    const foods = await createBundledCommonFoodsRepository().loadAll();
+    const grams = (name: string, detail: string) =>
+      foods.find((f) => f.name === name && f.detail === detail)?.portions?.map((p) => p.grams) ?? [];
+    expect(grams('Watermelon', 'seedless, rind only, raw')).not.toContain(286);
+    expect(grams('Guavas', 'strawberry, raw')).not.toContain(55);
+    expect(grams('Persimmons', 'native, raw')).not.toContain(170);
+    expect(grams('Avocados', 'raw, florida')).not.toContain(150);
+    expect(grams('Carrots', 'raw, salad')).not.toContain(61);
+    expect(grams('Carrots', 'baby, raw')).not.toContain(60);
+    expect(grams('Onions', 'sweet, raw')).not.toContain(110);
+    expect(grams('Broccoli', 'chinese, raw')).not.toContain(151);
+    expect(grams('Broccoli', 'stalks, raw')).not.toContain(31);
+    expect(grams('Prickly pears', 'raw')).not.toContain(19);
+    expect(grams('Cauliflower', 'green, raw')).not.toContain(265);
+    // Bok choy is USDA's "chinese" cabbage.
+    expect(grams('Cabbage', 'bok choy, raw')).toContain(840);
+  });
+
   // Fails after a rebuild: set BUNDLED_VERSION to the hash it shows.
   it('is versioned as publishCommonFoods.ts versions it', () => {
     const raw = readFileSync(join(__dirname, 'commonFoods.json'), 'utf8');
