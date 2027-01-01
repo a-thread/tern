@@ -1503,6 +1503,20 @@ Tuna salad with egg ; Ensalada de atún con huevo {f} ; Salada de atum com ovo {
 Turkey or chicken sausage ; Salchicha de pavo o pollo {f} ; Linguiça de peru ou frango {f}
 White sauce or gravy ; Salsa blanca {f} ; Molho branco
 Whopper jr with cheese ; Whopper Jr. con queso ; Whopper Jr. com queijo
+Vanilla extract ; Extracto de vainilla | vainilla, esencia de vainilla ; Extrato de baunilha | baunilha, essência de baunilha
+Baking soda ; Bicarbonato de sodio | bicarbonato ; Bicarbonato de sódio | bicarbonato
+Baking powder ; Polvo para hornear | polvo de hornear, levadura química ; Fermento químico | fermento em pó
+Diced tomatoes ; Tomates en cubos {p} | tomate picado ; Tomates em cubos {p} | tomate picado
+Chicken broth ; Caldo de pollo ; Caldo de galinha | caldo de frango
+Beef broth ; Caldo de res | caldo de carne ; Caldo de carne
+Vegetable broth ; Caldo de verduras | caldo de vegetales ; Caldo de legumes
+Black pepper ; Pimienta negra {f} | pimienta ; Pimenta-do-reino {f} | pimenta preta
+Cinnamon ; Canela {f} ; Canela {f}
+Cumin ; Comino ; Cominho
+Chili powder ; Chile en polvo | ají en polvo ; Pimenta em pó {f}
+Garlic powder ; Ajo en polvo ; Alho em pó
+Onion powder ; Cebolla en polvo {f} ; Cebola em pó {f}
+Oregano ; Orégano ; Orégano
 
 [details]
 raw ; crudo~ ; cru/crua/crus/cruas
@@ -2402,3 +2416,7 @@ cauliflower and carrots ; coliflor y zanahorias ; couve-flor e cenoura
 cheese and vegetables ; queso y verduras ; queijo e legumes
 pasta ; para pasta ; para massa
 spaghetti/marinara ; para espagueti o marinara ; para espaguete ou marinara
+all-purpose ; de todo uso ; comum
+active dry ; seca activa ; seco ativo
+dried ; seco~ ; seco~
+canned ; en lata ; em lata
