@@ -1,0 +1,92 @@
+import React from 'react';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import BarcodeScanScreen from './BarcodeScanScreen';
+import { useBarcodeLookup } from './hooks/useBarcodeLookup';
+import { ScanPhaseKind } from './models/scanPhase';
+import { mockPlus } from '@/domain/subscription/subscription.mock';
+
+let mockGranted = false;
+jest.mock('expo-camera', () => ({
+  CameraView: 'CameraView',
+  useCameraPermissions: () => [
+    { granted: mockGranted, canAskAgain: true },
+    jest.fn(),
+  ],
+}));
+let mockFocused = true;
+jest.mock('@react-navigation/native', () => ({
+  useIsFocused: () => mockFocused,
+}));
+jest.mock('react-native-safe-area-context', () => ({
+  useSafeAreaInsets: () => ({ top: 0 }),
+}));
+jest.mock(
+  '@/domain/subscription/SubscriptionContext',
+  () =>
+    jest.requireActual('@/domain/subscription/subscription.mock')
+      .subscriptionContextMock,
+);
+const mockNavigate = jest.fn();
+jest.mock('@/navigation/useAppNavigation', () => ({
+  useRootNavigation: () => ({ navigate: mockNavigate }),
+}));
+jest.mock('./hooks/useBarcodeLookup', () => ({ useBarcodeLookup: jest.fn() }));
+jest.mock('../hooks/useSessionAdditions', () => ({
+  useSessionAdditions: () => [],
+}));
+jest.mock('../hooks/useAnnounceAddition', () => ({
+  useAnnounceAddition: jest.fn(),
+}));
+
+const lookupPhoto = jest.fn();
+const show = (kind = ScanPhaseKind.Scanning) => {
+  (useBarcodeLookup as jest.Mock).mockReturnValue({
+    phase: { kind },
+    lookup: jest.fn(),
+    lookupPhoto,
+    scanAgain: jest.fn(),
+  });
+  const props = { navigation: {}, route: { params: {} } } as never;
+  render(
+    <BarcodeScanScreen
+      {...(props as React.ComponentProps<typeof BarcodeScanScreen>)}
+    />,
+  );
+};
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockPlus.active = true;
+  mockGranted = false;
+  mockFocused = true;
+});
+
+it('reads a photo with Plus, without camera access', () => {
+  show();
+  fireEvent.press(screen.getByText('Scan from a photo'));
+  expect(lookupPhoto).toHaveBeenCalled();
+  expect(mockNavigate).not.toHaveBeenCalled();
+});
+
+it('offers Plus instead of the photo picker without it', () => {
+  mockPlus.active = false;
+  show();
+  fireEvent.press(screen.getByText('Scan from a photo'));
+  expect(mockNavigate).toHaveBeenCalledWith('Plus');
+  expect(lookupPhoto).not.toHaveBeenCalled();
+});
+
+it('says a photo had no barcode, without camera access', () => {
+  show(ScanPhaseKind.NoBarcodeInPhoto);
+  expect(screen.getByText('No barcode found in that photo')).toBeTruthy();
+});
+
+it('stops the camera reading while another screen covers it', () => {
+  mockGranted = true;
+  mockFocused = false;
+  show();
+  expect(
+    screen.UNSAFE_getByType('CameraView' as never).props.onBarcodeScanned,
+  ).toBeUndefined();
+});

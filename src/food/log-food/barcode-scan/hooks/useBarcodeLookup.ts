@@ -8,6 +8,8 @@ import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { getProductByBarcode } from '@/domain/food/sources/openFoodFacts';
 import { BarcodeStatus } from '@/domain/food/models/barcodeStatus';
 import { ScanPhaseKind, type ScanPhase } from '../models/scanPhase';
+import { pickPhoto } from '../utils/pickPhoto';
+import { readBarcodeFromPhoto } from '../utils/readBarcodeFromPhoto';
 
 /** One lookup at a time, since the camera fires repeatedly. Refocusing starts a fresh scan. */
 export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
@@ -15,6 +17,8 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     kind: ScanPhaseKind.Scanning,
   });
   const busy = useRef(false);
+  // Goes up on leaving the screen, so a late answer can't pull them back.
+  const visit = useRef(0);
   const barcodeFoods = useBarcodeFoods();
 
   const scanAgain = useCallback(() => {
@@ -22,39 +26,82 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     setPhase({ kind: ScanPhaseKind.Scanning });
   }, []);
 
-  useFocusEffect(scanAgain);
+  useFocusEffect(
+    useCallback(() => {
+      scanAgain();
+      return () => {
+        visit.current += 1;
+      };
+    }, [scanAgain]),
+  );
 
   const lookup = async (raw: string) => {
     if (busy.current) return;
     busy.current = true;
     setPhase({ kind: ScanPhaseKind.Looking });
     const code = raw.trim();
+    const startedOn = visit.current;
+    const left = () => visit.current !== startedOn;
     // A food they added for this barcode wins over Open Food Facts.
     const mine = await barcodeFoods.find(code).catch(() => null);
+    if (left()) return;
     if (mine) {
       onFound({ ...loggedAsResult(mine.item), id: `barcode-${code}` });
       return;
     }
     try {
       const res = await getProductByBarcode(code);
+      if (left()) return;
       if (res.status === BarcodeStatus.Found) {
         // Stay on "looking" until this screen regains focus (see above).
         onFound(res.result);
         return;
       }
+      busy.current = false;
       setPhase({
         kind: ScanPhaseKind.Miss,
         barcode: code,
         name: res.status === BarcodeStatus.NoNutrition ? res.name : undefined,
       });
     } catch (e) {
+      if (left()) return;
       console.warn(
         'Barcode lookup failed',
         e instanceof FoodApiError ? e.kind : e,
       );
+      busy.current = false;
       setPhase({ kind: ScanPhaseKind.Error });
     }
   };
 
-  return { phase, lookup, scanAgain };
+  const lookupPhoto = async () => {
+    if (busy.current) return;
+    // Also stops the camera reading a barcode behind the photo picker.
+    busy.current = true;
+    const before = phase;
+    setPhase({ kind: ScanPhaseKind.Looking });
+    const startedOn = visit.current;
+    try {
+      const uri = await pickPhoto();
+      if (!uri) {
+        busy.current = false;
+        return setPhase(before);
+      }
+      const code = await readBarcodeFromPhoto(uri);
+      if (visit.current !== startedOn) return;
+      if (code) {
+        busy.current = false;
+        return lookup(code);
+      }
+      busy.current = false;
+      setPhase({ kind: ScanPhaseKind.NoBarcodeInPhoto });
+    } catch (e) {
+      if (visit.current !== startedOn) return;
+      console.warn('Could not read the photo', e);
+      busy.current = false;
+      setPhase({ kind: ScanPhaseKind.PhotoUnreadable });
+    }
+  };
+
+  return { phase, lookup, lookupPhoto, scanAgain };
 }

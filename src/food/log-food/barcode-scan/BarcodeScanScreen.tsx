@@ -9,11 +9,15 @@ import {
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useIsFocused } from '@react-navigation/native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, space, radius } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import LoadingBird from '@shared/components/LoadingBird/LoadingBird';
+import { Icon } from '@shared/components/ui';
+import { useSubscription } from '@/domain/subscription/SubscriptionContext';
+import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { useSessionAdditions } from '../hooks/useSessionAdditions';
 import { useAnnounceAddition } from '../hooks/useAnnounceAddition';
 import { describeAdditions } from '../models/sessionAdditions';
@@ -21,6 +25,7 @@ import AddedBanner from '../components/AddedBanner/AddedBanner';
 import { isValidBarcode } from '@/domain/food/sources/openFoodFacts';
 import { useBarcodeLookup } from './hooks/useBarcodeLookup';
 import { ScanPhaseKind } from './models/scanPhase';
+import { BarcodeFormats } from './models/barcodeFormats';
 import type { LogFoodStackParamList } from '../navigation';
 import { t } from '@shared/i18n/i18n';
 
@@ -39,9 +44,13 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
   const added = useSessionAdditions();
   const addedMessage = pick ? null : describeAdditions(added);
   useAnnounceAddition(addedMessage, navigation);
-  const { phase, lookup, scanAgain } = useBarcodeLookup((result) =>
+  const { phase, lookup, lookupPhoto, scanAgain } = useBarcodeLookup((result) =>
     navigation.navigate('FoodDetail', { meal, result, pick }),
   );
+  const focused = useIsFocused();
+  const { locked } = useSubscription();
+  const root = useRootNavigation();
+  const fromPhoto = () => (locked ? root.navigate('Plus') : lookupPhoto());
 
   const addByHand = (found?: { barcode: string; name?: string }) =>
     navigation.navigate('ManualFoodEntry', { meal, pick, ...found });
@@ -49,40 +58,6 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
   const granted = permission?.granted === true;
 
   function scanBody() {
-    if (!permission)
-      return (
-        <LoadingBird
-          size={44}
-          color={colors.onScannerSoft}
-          style={{ alignSelf: 'center', marginTop: space.xl }}
-        />
-      );
-    if (!granted)
-      return (
-        <View style={s.card}>
-          <Text style={s.cardTitle}>
-            {t('food.barcodeScan.cameraAccessNeeded')}
-          </Text>
-          <Text style={s.cardBody}>
-            {t('food.barcodeScan.ternOnlyUsesThe')}
-          </Text>
-          <Pressable
-            accessibilityRole='button'
-            onPress={() =>
-              permission.canAskAgain
-                ? requestPermission()
-                : Linking.openSettings()
-            }
-            hitSlop={8}
-          >
-            <Text style={s.action}>
-              {permission.canAskAgain
-                ? t('food.barcodeScan.allowCamera')
-                : t('food.barcodeScan.openSettings')}
-            </Text>
-          </Pressable>
-        </View>
-      );
     if (phase.kind === ScanPhaseKind.Miss)
       return (
         <View style={s.card}>
@@ -130,6 +105,71 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
           </Pressable>
         </View>
       );
+    if (
+      phase.kind === ScanPhaseKind.NoBarcodeInPhoto ||
+      phase.kind === ScanPhaseKind.PhotoUnreadable
+    )
+      return (
+        <View style={s.card}>
+          <Text style={s.cardTitle}>
+            {phase.kind === ScanPhaseKind.PhotoUnreadable
+              ? t('food.barcodeScan.couldntReadPhoto')
+              : t('food.barcodeScan.noBarcodeInPhoto')}
+          </Text>
+          <View style={s.cardActions}>
+            <Pressable
+              accessibilityRole='button'
+              onPress={fromPhoto}
+              hitSlop={8}
+            >
+              <Text style={s.action}>
+                {t('food.barcodeScan.chooseAnother')}
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole='button'
+              onPress={scanAgain}
+              hitSlop={8}
+            >
+              <Text style={s.altAction}>{t('food.barcodeScan.scanAgain')}</Text>
+            </Pressable>
+          </View>
+        </View>
+      );
+    if (!permission)
+      return (
+        <LoadingBird
+          size={44}
+          color={colors.onScannerSoft}
+          style={{ alignSelf: 'center', marginTop: space.xl }}
+        />
+      );
+    if (!granted)
+      return (
+        <View style={s.card}>
+          <Text style={s.cardTitle}>
+            {t('food.barcodeScan.cameraAccessNeeded')}
+          </Text>
+          <Text style={s.cardBody}>
+            {t('food.barcodeScan.ternOnlyUsesThe')}
+          </Text>
+          <Pressable
+            accessibilityRole='button'
+            onPress={() =>
+              permission.canAskAgain
+                ? requestPermission()
+                : Linking.openSettings()
+            }
+            hitSlop={8}
+          >
+            <Text style={s.action}>
+              {permission.canAskAgain
+                ? t('food.barcodeScan.allowCamera')
+                : t('food.barcodeScan.openSettings')}
+            </Text>
+          </Pressable>
+        </View>
+      );
     return (
       <Text style={s.hint}>{t('food.barcodeScan.pointAtTheBarcode')}</Text>
     );
@@ -161,11 +201,9 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
             <CameraView
               style={StyleSheet.absoluteFill}
               facing='back'
-              barcodeScannerSettings={{
-                barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e'],
-              }}
+              barcodeScannerSettings={{ barcodeTypes: BarcodeFormats.RETAIL }}
               onBarcodeScanned={
-                phase.kind === ScanPhaseKind.Scanning
+                focused && phase.kind === ScanPhaseKind.Scanning
                   ? ({ data }) => lookup(data)
                   : undefined
               }
@@ -224,6 +262,26 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
             <Text style={s.alt}>{t('food.barcodeScan.enterCodeManually')}</Text>
           </Pressable>
         )}
+
+        <Pressable
+          accessibilityRole='button'
+          onPress={fromPhoto}
+          disabled={phase.kind === ScanPhaseKind.Looking}
+          style={s.photo}
+          hitSlop={8}
+        >
+          {locked ? (
+            <Icon
+              name='lock-outline'
+              size={15}
+              color={colors.coral}
+              accessibilityLabel={t('food.barcodeScan.needsPlus')}
+            />
+          ) : null}
+          <Text style={s.photoText}>
+            {t('food.barcodeScan.scanFromAPhoto')}
+          </Text>
+        </Pressable>
 
         <Pressable
           accessibilityRole='button'
@@ -353,6 +411,17 @@ const useStyles = themedStyles(({ colors, typography }) =>
       fontFamily: font.semibold,
       fontSize: 13,
       marginTop: space.lg,
+    },
+    photo: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: space.xs,
+      marginTop: 14,
+    },
+    photoText: {
+      color: colors.coral,
+      fontFamily: font.semibold,
+      fontSize: 13,
     },
     altPlain: {
       ...typography.meta,
