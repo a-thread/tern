@@ -41,8 +41,16 @@ function load(kind: BulkKind): Candidate[] {
 const overrides = JSON.parse(
   readFileSync(join(__dirname, 'commonFoods', 'overrides.json'), 'utf8'),
 ) as Override[];
-const candidates = [...load('fndds'), ...load('foundation'), ...load('sr')];
-const { foods, unmatched } = selectCommonFoods(candidates, overrides, Number(arg('limit') ?? 3273));
+// Foods none of the three data sets has, copied from a label in USDA's Branded Foods.
+const branded = (
+  JSON.parse(readFileSync(join(__dirname, 'commonFoods', 'branded.json'), 'utf8')) as BulkFood[]
+).map((f) => {
+  const candidate = bulkToCandidate(f, 'sr');
+  if (!candidate) throw new Error(`branded.json: can't use "${f?.description}"`);
+  return candidate;
+});
+const candidates = [...load('fndds'), ...load('foundation'), ...load('sr'), ...branded];
+const { foods, unmatched } = selectCommonFoods(candidates, overrides, Number(arg('limit') ?? 3286));
 
 const out = arg('out') ?? 'src/domain/common-foods/commonFoods.json';
 mkdirSync(dirname(out), { recursive: true });

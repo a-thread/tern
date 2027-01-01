@@ -1,0 +1,17 @@
+[
+  {
+    "fdcId": 1744022,
+    "description": "Nutritional yeast",
+    "foodNutrients": [
+      { "nutrient": { "number": "208", "unitName": "kcal" }, "amount": 375 },
+      { "nutrient": { "number": "203", "unitName": "g" }, "amount": 50 },
+      { "nutrient": { "number": "205", "unitName": "g" }, "amount": 31.25 },
+      { "nutrient": { "number": "204", "unitName": "g" }, "amount": 3.12 },
+      { "nutrient": { "number": "291", "unitName": "g" }, "amount": 18.8 }
+    ],
+    "foodPortions": [
+      { "amount": 1, "modifier": "tbsp", "gramWeight": 5.3 },
+      { "amount": 1, "modifier": "tsp", "gramWeight": 1.8 }
+    ]
+  }
+]
