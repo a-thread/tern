@@ -40,8 +40,8 @@ export const food = {
   pasteRecipe: {
     title: 'Paste a recipe',
     oneOnEachLine: 'One ingredient on each line',
-    example: '2 eggs\n1 cup milk',
-    findFoods: 'Find foods',
+    example:
+      'Apple crisp\nServes 8\n5 cups apples\n1/2 cup flour\n1 tsp cinnamon',
     noFoodsFound: 'No foods found. Put each ingredient on its own line.',
   },
   mealServingsRow: {
@@ -265,6 +265,8 @@ export const food = {
     saved: 'Saved “{{name}}”',
     updated: 'Updated “{{name}}”',
     newMeal: 'New meal',
+    pasteRecipe: 'Paste a recipe',
+    noFoodsYet: 'Foods',
     editMeal: 'Edit meal',
     name: 'Name',
     eGPostRun: 'e.g. Post-run snack',
@@ -355,8 +357,7 @@ export const food = {
     showMore: 'Show more',
   },
   logFoodMealsTab: {
-    pasteRecipe: 'Paste a recipe',
-    newMeal: 'New meal',
+    newMeal: 'New meal or recipe',
     yourMeals: 'Your meals',
     recentMeals: 'Recent meals',
     nothingMatches: 'Nothing matches “{{trimmed}}”.',

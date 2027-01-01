@@ -1,4 +1,8 @@
-import { parseIngredientLine, type IngredientLine } from './ingredientLine';
+import {
+  parseIngredientLine,
+  Words,
+  type IngredientLine,
+} from './ingredientLine';
 
 export type RecipeText = {
   name: string;
@@ -21,6 +25,48 @@ class Headings {
   static readonly STACKED =
     /^(servings|serves|yield|(prep|cook|total|active) time|porciones|raciones|por[cç][oõ]es)\s*:?$/i;
   static readonly TITLE_LABEL = /^(recipe|receta|receita)\s*:\s*/i;
+  // "Porridge (serves 2)"
+  static readonly BRACKETED = /\s*\(([^()]*)\)$/;
+}
+
+const servingsIn = (row: string): number | null => {
+  const yields = Headings.SERVINGS.exec(row);
+  return yields ? Number(yields[1] ?? yields[2]) : null;
+};
+
+/**
+ * The first row, only when something sets it apart from the list: a "Recipe:" label,
+ * a blank line, the servings or a heading. "Olive oil" above "2 eggs" is an ingredient.
+ */
+function titleOf(text: string) {
+  const [first = '', next = ''] = text.trimStart().split(/\r?\n/, 2);
+  const row = first.trim();
+  const bracket = Headings.BRACKETED.exec(row);
+  const servings = bracket ? servingsIn(bracket[1]) : null;
+  const line = parseIngredientLine(
+    row
+      .replace(Headings.TITLE_LABEL, '')
+      .replace(servings === null ? '' : Headings.BRACKETED, ''),
+  );
+  const after = next.trim();
+  const apart =
+    Headings.TITLE_LABEL.test(row) ||
+    servings !== null ||
+    !after ||
+    servingsIn(after) !== null ||
+    [Headings.INGREDIENTS, Headings.SKIPPED, Headings.STACKED].some((p) =>
+      p.test(after),
+    );
+  const titled =
+    apart &&
+    text.trim().includes('\n') &&
+    line.quantity === null &&
+    !Words.UNMEASURED.test(row) &&
+    ![Headings.INGREDIENTS, Headings.METHOD, Headings.SKIPPED].some((p) =>
+      p.test(line.text),
+    ) &&
+    servingsIn(line.text) === null;
+  return titled ? { name: line.text, servings } : null;
 }
 
 /** The text's lines, each stacked label joined to its value. */
@@ -36,26 +82,15 @@ function rowsOf(text: string): string[] {
 }
 
 export function readRecipe(text: string): RecipeText {
-  let servings: number | null = null;
-  const kept: IngredientLine[] = [];
-  for (const row of rowsOf(text)) {
+  const title = titleOf(text);
+  let servings = title?.servings ?? null;
+  const lines: IngredientLine[] = [];
+  for (const row of rowsOf(text).slice(title ? 1 : 0)) {
     if (Headings.INGREDIENTS.test(row)) continue;
     if (Headings.METHOD.test(row)) break;
-    const yields = Headings.SERVINGS.exec(row);
-    if (yields) servings = Number(yields[1] ?? yields[2]);
-    else if (!Headings.SKIPPED.test(row)) kept.push(parseIngredientLine(row));
+    const yields = servingsIn(row);
+    if (yields !== null) servings = yields;
+    else if (!Headings.SKIPPED.test(row)) lines.push(parseIngredientLine(row));
   }
-
-  // A first line with no amount, above lines that have one, is the title.
-  const [first, ...others] = kept;
-  const titled =
-    !!first &&
-    first.quantity === null &&
-    first.food === first.text &&
-    others.some((l) => l.quantity !== null);
-  return {
-    name: titled ? first.text : '',
-    servings,
-    lines: titled ? others : kept,
-  };
+  return { name: title?.name ?? '', servings, lines };
 }

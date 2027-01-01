@@ -42,8 +42,8 @@ export const food: Messages<typeof en> = {
   pasteRecipe: {
     title: 'Colar uma receita',
     oneOnEachLine: 'Um ingrediente por linha',
-    example: '2 ovos\n1 xícara de leite',
-    findFoods: 'Buscar alimentos',
+    example:
+      'Crumble de maçã\nRende 8\n5 xícaras de maçã\n1/2 xícara de farinha\n1 colher de chá de canela',
     noFoodsFound:
       'Nenhum alimento encontrado. Coloque cada ingrediente em uma linha.',
   },
@@ -267,6 +267,8 @@ export const food: Messages<typeof en> = {
     saved: '“{{name}}” salva',
     updated: '“{{name}}” atualizada',
     newMeal: 'Nova refeição',
+    pasteRecipe: 'Colar uma receita',
+    noFoodsYet: 'Alimentos',
     editMeal: 'Editar refeição',
     name: 'Nome',
     eGPostRun: 'ex.: Lanche pós-corrida',
@@ -358,8 +360,7 @@ export const food: Messages<typeof en> = {
     showMore: 'Ver mais',
   },
   logFoodMealsTab: {
-    pasteRecipe: 'Colar uma receita',
-    newMeal: 'Nova refeição',
+    newMeal: 'Nova refeição ou receita',
     yourMeals: 'Suas refeições',
     recentMeals: 'Refeições recentes',
     nothingMatches: 'Nada encontrado para “{{trimmed}}”.',

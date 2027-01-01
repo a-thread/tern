@@ -82,7 +82,7 @@ export function useMealDraft(
   const startPastedDraft = useCallback(
     (pasted: PastedMeal) => {
       fixing.current = null;
-      changeDraft(draftFromPaste(pasted));
+      changeDraft(draftFromPaste(pasted, draftRef.current));
     },
     [changeDraft],
   );
@@ -98,19 +98,28 @@ export function useMealDraft(
 
   const setDraftName = useCallback(
     (name: string) => {
-      if (draftRef.current) changeDraft({ ...draftRef.current, name });
+      if (draftRef.current)
+        changeDraft({
+          ...draftRef.current,
+          name,
+          nameTyped: !!name.trim(),
+        });
     },
     [changeDraft],
   );
 
   const setDraftServings = useCallback(
     (servings: number) => {
-      if (draftRef.current)
-        changeDraft({
-          ...draftRef.current,
-          servings: cleanServings(servings),
-          servingsUnread: false,
-        });
+      const d = draftRef.current;
+      if (!d) return;
+      const next = cleanServings(servings);
+      changeDraft({
+        ...d,
+        servings: next,
+        servingsUnread: false,
+        // Minus at one serving changes nothing, so a recipe may still say.
+        servingsSet: d.servingsSet || next !== d.servings,
+      });
     },
     [changeDraft],
   );

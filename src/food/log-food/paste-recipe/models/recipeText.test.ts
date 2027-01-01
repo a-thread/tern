@@ -1,3 +1,6 @@
+import { food as en } from '@shared/i18n/en/food';
+import { food as es } from '@shared/i18n/es/food';
+import { food as pt } from '@shared/i18n/pt/food';
 import {
   IngredientSize,
   IngredientUnit,
@@ -81,5 +84,61 @@ describe('recipes copied from websites', () => {
       '5 cups apples',
       '1 tsp salt',
     ]);
+  });
+});
+
+it.each([en, es, pt])(
+  'reads the example shown in the paste box (%#)',
+  ({ pasteRecipe }) => {
+    const recipe = readRecipe(pasteRecipe.example);
+    expect(recipe.name).not.toBe('');
+    expect(recipe.servings).toBe(8);
+    expect(recipe.lines.map((l) => l.quantity)).toEqual([5, 0.5, 1]);
+  },
+);
+
+describe('titles', () => {
+  it.each([
+    ['Ingredients:\nOlive oil\n2 eggs'],
+    ['Olive oil\n2 eggs\n1 cup milk'],
+    ['Salt to taste\n\n2 eggs'],
+  ])('never takes an ingredient as the title (%#)', (text) => {
+    const recipe = readRecipe(text);
+    expect(recipe.name).toBe('');
+    expect(recipe.lines[0].text).toBe(
+      text.replace('Ingredients:\n', '').split('\n')[0],
+    );
+  });
+
+  it.each([
+    'Easy Chicken, Rice and Beans',
+    'Chicken or Beef Stew',
+    'Large Pizza',
+  ])('reads "%s" as a title', (title) => {
+    expect(readRecipe(`${title}\n\n2 eggs`).name).toBe(title);
+  });
+
+  it('takes the servings written after a title', () => {
+    const recipe = readRecipe('Porridge (serves 2)\n\n1 cup oats');
+    expect(recipe).toMatchObject({ name: 'Porridge', servings: 2 });
+    expect(recipe.lines).toHaveLength(1);
+  });
+});
+
+describe('amounts', () => {
+  it.each([
+    ['1.500 kg flour', 1.5],
+    ['1.125 lb butter', 1.125],
+    ['1.500 g flour', 1500],
+    ['1,000 ml milk', 1000],
+  ])('reads "%s"', (line, quantity) => {
+    expect(parseIngredientLine(line).quantity).toBe(quantity);
+  });
+
+  it.each([
+    ['2 colheres (sopa) de azeite', IngredientUnit.Tbsp, 'azeite'],
+    ['1 colher (chá) de sal', IngredientUnit.Tsp, 'sal'],
+  ])('reads the bracketed spoon in "%s"', (line, unit, food) => {
+    expect(parseIngredientLine(line)).toMatchObject({ unit, food });
   });
 });

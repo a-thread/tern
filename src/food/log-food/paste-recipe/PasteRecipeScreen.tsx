@@ -5,7 +5,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
-import { BigButton, GroupLabel, SheetNav } from '@shared/components/ui';
+import { GroupLabel, SheetNav } from '@shared/components/ui';
 import { useAnnounce } from '@shared/hooks/useAnnounce';
 import { t } from '@shared/i18n/i18n';
 import { useCommonFoods } from '@/domain/common-foods/CommonFoodsContext';
@@ -43,7 +43,7 @@ export default function PasteRecipeScreen({ navigation }: Props) {
       servings: recipe.servings,
       ...found,
     });
-    navigation.replace('MealEditor');
+    navigation.popTo('MealEditor');
   };
 
   return (
@@ -54,8 +54,20 @@ export default function PasteRecipeScreen({ navigation }: Props) {
         title={t('food.pasteRecipe.title')}
         leftLabel={t('shared.action.back')}
         onLeftPress={() => navigation.goBack()}
+        // In the header, so the keyboard can't cover it after a long paste.
+        rightLabel={t('shared.action.add')}
+        onRightPress={find}
+        // The food list may still be loading.
+        rightDisabled={!text.trim() || !index.entries.length}
       />
+      {/* Outside the scroll, which a long paste leaves at its end. */}
+      {error ? (
+        <Text style={s.error} accessibilityLiveRegion='polite'>
+          {error}
+        </Text>
+      ) : null}
       <ScrollView
+        automaticallyAdjustKeyboardInsets
         contentContainerStyle={{
           paddingHorizontal: space.lg,
           paddingBottom: 40,
@@ -77,15 +89,6 @@ export default function PasteRecipeScreen({ navigation }: Props) {
           accessibilityLabel={t('food.pasteRecipe.title')}
           style={s.input}
         />
-        {error ? <Text style={s.error}>{error}</Text> : null}
-        <View style={s.action}>
-          <BigButton
-            label={t('food.pasteRecipe.findFoods')}
-            onPress={find}
-            // The food list may still be loading.
-            disabled={!text.trim() || !index.entries.length}
-          />
-        </View>
       </ScrollView>
     </View>
   );
@@ -104,7 +107,11 @@ const useStyles = themedStyles(({ colors, typography }) =>
       lineHeight: 22,
       color: colors.ink,
     },
-    error: { ...typography.meta, color: colors.danger, marginTop: space.sm },
-    action: { marginTop: space.lg },
+    error: {
+      ...typography.meta,
+      color: colors.danger,
+      paddingHorizontal: space.lg,
+      paddingBottom: space.sm,
+    },
   }),
 );

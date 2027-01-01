@@ -139,15 +139,16 @@ const unpacked = (text: string) =>
       `${Number(count) * Number(size)} ${unit} `,
   );
 
-function toNumber(text: string): number | null {
+/** `thousands`: whether "1.000" is a thousand, as only a count of grams or ml would be. */
+function toNumber(text: string, thousands: boolean): number | null {
   const parts = text.trim().split(/\s+/);
   let total = 0;
   for (const part of parts) {
     const [top, bottom] = part.split('/');
-    // "1,000" and "1.000" are a thousand; "1,5" and "0,125" are decimals.
-    const plain = /^[1-9]\d{0,2}[.,]\d{3}$/.test(top)
-      ? top.replace(/[.,]/, '')
-      : top.replace(',', '.');
+    const plain =
+      thousands && /^[1-9]\d{0,2}[.,]\d{3}$/.test(top)
+        ? top.replace(/[.,]/, '')
+        : top.replace(',', '.');
     total += bottom ? Number(top) / Number(bottom) : Number(plain);
   }
   return Number.isFinite(total) && total > 0 ? total : null;
@@ -195,6 +196,8 @@ export function parseIngredientLine(raw: string): IngredientLine {
   const text = raw.replace(Words.BULLET, '').trim();
   let rest = unpacked(text)
     .replace(/[½⅓⅔¼¾⅛]/g, (f) => ` ${Words.FRACTIONS[f]} `)
+    // Portuguese brackets the spoon: "colher (sopa)".
+    .replace(/\((sopa|ch[aá]|sobremesa)\)/gi, 'de $1')
     .replace(/\([^)]*\)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
@@ -207,7 +210,6 @@ export function parseIngredientLine(raw: string): IngredientLine {
   let size: IngredientSize | null = null;
   const amount = Words.AMOUNT.exec(rest);
   if (amount) {
-    quantity = amount[2] ? null : toNumber(amount[1]);
     rest = rest.slice(amount[0].length).replace(Words.FILL, '');
     // "2 large cloves": the size sits between the number and the unit.
     const [first, ...after] = rest.split(' ');
@@ -218,6 +220,8 @@ export function parseIngredientLine(raw: string): IngredientLine {
     }
     const found = leadingUnit(rest);
     if (found) ({ unit, rest } = found);
+    const small = unit === IngredientUnit.Gram || unit === IngredientUnit.Ml;
+    quantity = amount[2] ? null : toNumber(amount[1], small);
     rest = rest.replace(Words.ALSO, '').trim();
     if (!unit && Words.CONTAINER.test(rest)) {
       quantity = null;

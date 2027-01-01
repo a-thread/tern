@@ -159,3 +159,20 @@ describe('lines from real recipes', () => {
     ]);
   });
 });
+
+describe('foods that must not be swapped for another', () => {
+  it.each([
+    ['1 cup white sugar', 'Sugar', 'cup'],
+    ['1 cup crushed tomatoes', 'Diced tomatoes', 'cup'],
+    ['1 cup quinoa', 'Quinoa', 'cup'],
+  ])('reads "%s" as %s', (text, name, unit) => {
+    const { items } = match(text, false);
+    expect(items.map((i) => [i.name, i.measure!.unit])).toEqual([[name, unit]]);
+  });
+
+  it('says tomato sauce was not found rather than offering chili sauce', () => {
+    const { items, unread } = match('1 cup tomato sauce', false);
+    expect(items).toEqual([]);
+    expect(unread.map((u) => u.reason)).toEqual([LineProblem.NoMatch]);
+  });
+});

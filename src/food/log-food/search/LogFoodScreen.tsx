@@ -174,7 +174,6 @@ export default function LogFoodScreen({ navigation, route }: Props) {
           <LogFoodMealsTab
             lookup={lookup}
             onNewMeal={newMeal}
-            onPasteRecipe={() => navigation.navigate('PasteRecipe', { meal })}
             onOpenMeal={openMeal}
             onOpenPastMeal={openPastMeal}
           />

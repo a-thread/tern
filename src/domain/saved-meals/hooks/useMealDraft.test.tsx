@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react-native';
 
-import { isDraftDirty, LineProblem } from '../models/mealDraft';
+import { canPasteInto, isDraftDirty, LineProblem } from '../models/mealDraft';
 import {
   SavedMealLimits,
   type SavedMeal,
@@ -91,4 +91,67 @@ it('counts lines to check as something to lose', async () => {
     }),
   );
   expect(isDraftDirty(result.current.draft!)).toBe(true);
+});
+
+const paste = (name: string, servings: number | null) => ({
+  name,
+  servings,
+  items: [],
+  unread: [flour],
+});
+
+it('keeps a name and servings set by hand when a recipe is pasted in', async () => {
+  const { result } = await renderHook(() =>
+    useMealDraft({ current: [] }, () => {}),
+  );
+  await act(() => result.current.startDraft());
+  await act(() => {
+    result.current.setDraftName('Sunday soup');
+    result.current.setDraftServings(6);
+  });
+  await act(() => result.current.startPastedDraft(paste('Soup', 2)));
+  expect(result.current.draft).toMatchObject({
+    name: 'Sunday soup',
+    servings: 6,
+    servingsUnread: false,
+  });
+});
+
+it('replaces what an earlier paste filled in', async () => {
+  const { result } = await renderHook(() =>
+    useMealDraft({ current: [] }, () => {}),
+  );
+  await act(() => result.current.startDraft());
+  await act(() => result.current.startPastedDraft(paste('Soup', 2)));
+  await act(() => result.current.leaveOutLine(0));
+  await act(() => result.current.startPastedDraft(paste('Stew', null)));
+  expect(result.current.draft).toMatchObject({
+    name: 'Stew',
+    servings: 1,
+    servingsUnread: true,
+  });
+});
+
+it('offers pasting only into an empty new meal', async () => {
+  const { result } = await renderHook(() =>
+    useMealDraft({ current: [] }, () => {}),
+  );
+  await act(() => result.current.startDraft());
+  expect(canPasteInto(result.current.draft!)).toBe(true);
+  await act(() => result.current.startPastedDraft(paste('', 2)));
+  expect(canPasteInto(result.current.draft!)).toBe(false);
+  await act(() => result.current.leaveOutLine(0));
+  expect(canPasteInto(result.current.draft!)).toBe(true);
+  await act(() => result.current.addDraftItem(egg));
+  expect(canPasteInto(result.current.draft!)).toBe(false);
+});
+
+it('does not count a servings step that changed nothing', async () => {
+  const { result } = await renderHook(() =>
+    useMealDraft({ current: [] }, () => {}),
+  );
+  await act(() => result.current.startDraft());
+  await act(() => result.current.setDraftServings(0));
+  await act(() => result.current.startPastedDraft(paste('Soup', 8)));
+  expect(result.current.draft?.servings).toBe(8);
 });

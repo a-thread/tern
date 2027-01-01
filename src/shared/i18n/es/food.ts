@@ -42,8 +42,8 @@ export const food: Messages<typeof en> = {
   pasteRecipe: {
     title: 'Pegar una receta',
     oneOnEachLine: 'Un ingrediente por línea',
-    example: '2 huevos\n1 taza de leche',
-    findFoods: 'Buscar alimentos',
+    example:
+      'Crumble de manzana\nRinde 8\n5 tazas de manzana\n1/2 taza de harina\n1 cucharadita de canela',
     noFoodsFound:
       'No se encontraron alimentos. Pon cada ingrediente en su línea.',
   },
@@ -268,6 +268,8 @@ export const food: Messages<typeof en> = {
     saved: 'Se guardó “{{name}}”',
     updated: 'Se actualizó “{{name}}”',
     newMeal: 'Nueva comida',
+    pasteRecipe: 'Pegar una receta',
+    noFoodsYet: 'Alimentos',
     editMeal: 'Editar comida',
     name: 'Nombre',
     eGPostRun: 'p. ej., Snack después de correr',
@@ -359,8 +361,7 @@ export const food: Messages<typeof en> = {
     showMore: 'Ver más',
   },
   logFoodMealsTab: {
-    pasteRecipe: 'Pegar una receta',
-    newMeal: 'Nueva comida',
+    newMeal: 'Nueva comida o receta',
     yourMeals: 'Tus comidas',
     recentMeals: 'Comidas recientes',
     nothingMatches: 'No hay resultados para “{{trimmed}}”.',

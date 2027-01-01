@@ -42,12 +42,20 @@ class Matching {
     [/^(red|green|yellow|orange) peppers?$/i, '$1 bell pepper'],
     // "Trigo" alone would also find buckwheat, "trigo-sarraceno".
     [/\b(harina|farinha) de trigo\b/i, '$1'],
-    [/\bgranulated sugar\b/i, 'sugar'],
+    // "White" alone would find powdered sugar.
+    [/\b(?:(?:granulated|white) )+sugar\b/i, 'sugar'],
+    // The list has no crushed tomatoes, and would offer scalloped ones.
+    [/\bcrushed tomatoes\b/i, 'diced tomatoes'],
     [/\b(sweet|hot|mild|spicy) italian sausage\b/i, 'italian sausage'],
     // Neither is measured, so the salt is offered rather than nothing.
     [/^salt (and|&) (freshly )?(ground )?(black )?pepper$/i, 'salt'],
     [/^((?:fresh|freshly|grated|minced) )*ginger$/i, 'ginger root'],
   ];
+
+  // Not in the list, which would offer chili sauce instead.
+  static readonly UNLISTED = /^tomato sauce$/i;
+
+  static readonly COOKED_PORTION = /\bcooked\b/i;
 
   // A spoon or pinch of "pepper" is the spice, not the vegetable.
   static readonly SPICE_UNITS: (IngredientUnit | null)[] = [
@@ -118,6 +126,10 @@ function measureFor(
 ): Measure | null {
   const { quantity, unit } = line;
   if (quantity === null) return null;
+  // Quinoa's "cup, cooked" would count a dry cup as a third of what it is.
+  const portions = Matching.COOKED.test(line.text)
+    ? start.portions
+    : start.portions.filter((p) => !Matching.COOKED_PORTION.test(p.label));
   const inUnit = (label: string | null, amount = quantity): Measure => ({
     ...start,
     unit: label,
@@ -125,7 +137,7 @@ function measureFor(
   });
   // "cup, chopped" when the line says chopped, else a plain cup, else the first kind of cup.
   const labelled = (word: string) => {
-    const ofUnit = start.portions.filter((p) =>
+    const ofUnit = portions.filter((p) =>
       new RegExp(`^${word}s?\\b`).test(p.label),
     );
     const said = line.text.toLowerCase();
@@ -166,7 +178,7 @@ function measureFor(
       };
       const ml = quantity * perUnit[unit];
       if (labelled(VolumeUnit.Ml)) return inUnit(VolumeUnit.Ml, ml);
-      const density = knownDensity(start.portions);
+      const density = knownDensity(portions);
       return density === null ? null : inUnit(null, ml * density);
     }
     case IngredientUnit.Cup:
@@ -174,13 +186,13 @@ function measureFor(
     case IngredientUnit.Tsp: {
       const portion = labelled(unit);
       if (portion) return inUnit(portion.label);
-      const density = knownDensity(start.portions);
+      const density = knownDensity(portions);
       return density === null
         ? null
         : inUnit(null, quantity * density * Volumes.HOUSEHOLD_ML[unit]);
     }
     case null: {
-      const portion = countedPortion(start.portions, name, line.size);
+      const portion = countedPortion(portions, name, line.size);
       return portion ? inUnit(portion.label) : null;
     }
   }
@@ -196,7 +208,11 @@ export function matchIngredients(
   // Portion labels are English, so foods are counted by their English names.
   const english = englishNameOf(index);
   for (const line of lines) {
-    const found = line.food ? findFoods(index, searchWords(line)) : [];
+    const words = searchWords(line);
+    const found =
+      line.food && !Matching.UNLISTED.test(words)
+        ? findFoods(index, words)
+        : [];
     if (!found.length) {
       unread.push({
         text: line.text,

@@ -20,6 +20,7 @@ import { TierDot } from '@shared/components/TierDot/TierDot';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import {
+  canPasteInto,
   isDraftDirty,
   scaledTotals,
   validateDraft,
@@ -57,9 +58,10 @@ export default function MealEditorScreen({ navigation }: Props) {
     meals,
   } = useSavedMeals();
   const [error, setError] = React.useState<string | null>(null);
-  // Foods are added from the search screen, so a "no foods" error is cleared when they arrive.
+  // Foods arrive from search or a pasted recipe, so an error about the old meal is cleared.
   const itemCount = draft?.items.length ?? 0;
-  React.useEffect(() => setError(null), [itemCount]);
+  const unreadCount = draft?.unread?.length ?? 0;
+  React.useEffect(() => setError(null), [itemCount, unreadCount]);
 
   if (!draft) {
     return (
@@ -83,6 +85,16 @@ export default function MealEditorScreen({ navigation }: Props) {
   const isNew = draft.id === null;
   const totals = scaledTotals(draft.items, 1);
   const atLimit = draft.items.length >= SavedMealLimits.MAX_ITEMS;
+
+  const foodsLabel = () => {
+    const count = draft.items.length;
+    if (!count) return t('food.mealEditor.noFoodsYet');
+    if (!showCalories) return t('food.mealEditor.foods', { count });
+    return t('food.mealEditor.foodsCal', {
+      count,
+      calories: formatNumber(Math.round(totals.calories)),
+    });
+  };
 
   const cancel = () => {
     const close = () => {
@@ -163,6 +175,24 @@ export default function MealEditorScreen({ navigation }: Props) {
         }}
         keyboardShouldPersistTaps='handled'
       >
+        {canPasteInto(draft) ? (
+          <View style={s.paste}>
+            <Group>
+              <Pressable
+                accessibilityRole='button'
+                style={s.row}
+                android_ripple={{ color: colors.coralTint }}
+                onPress={() => navigation.push('PasteRecipe')}
+              >
+                <Icon name='plus' size={15} color={colors.coral} />
+                <Text style={[s.name, { color: colors.coral }]}>
+                  {t('food.mealEditor.pasteRecipe')}
+                </Text>
+              </Pressable>
+            </Group>
+          </View>
+        ) : null}
+
         <GroupLabel>{t('food.mealEditor.name')}</GroupLabel>
         <TextField
           value={draft.name}
@@ -186,14 +216,7 @@ export default function MealEditorScreen({ navigation }: Props) {
 
         <LinesToCheck onFix={fix} />
 
-        <GroupLabel>
-          {showCalories
-            ? t('food.mealEditor.foodsCal', {
-                count: draft.items.length,
-                calories: formatNumber(Math.round(totals.calories)),
-              })
-            : t('food.mealEditor.foods', { count: draft.items.length })}
-        </GroupLabel>
+        <GroupLabel>{foodsLabel()}</GroupLabel>
         <Group>
           {draft.items.map((item, i) => (
             <View key={`${item.name}-${i}`} style={s.row}>
@@ -284,6 +307,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
     name: typography.rowTitle,
     sub: { ...typography.small, marginTop: 1 },
+    paste: { marginTop: space.sm },
     remove: { fontSize: 13, color: colors.ink3, paddingHorizontal: 2 },
     action: { marginTop: space.lg },
     check: { ...typography.meta, color: colors.coral, marginTop: space.xs },

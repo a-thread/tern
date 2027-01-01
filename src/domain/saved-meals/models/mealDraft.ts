@@ -70,6 +70,9 @@ export type MealDraft = {
   unread?: UnreadLine[];
   /** A pasted recipe that didn't say how many it serves. */
   servingsUnread?: boolean;
+  /** Set by hand, so a pasted recipe leaves it alone. */
+  nameTyped?: boolean;
+  servingsSet?: boolean;
 };
 
 const fingerprint = (name: string, items: SavedMealItem[], servings: number) =>
@@ -91,12 +94,20 @@ export const draftFromMeal = (meal: SavedMeal): MealDraft => ({
   original: fingerprint(meal.name, meal.items, meal.servings),
 });
 
-export const draftFromPaste = (pasted: PastedMeal): MealDraft => ({
+/** `open` is the empty new meal being pasted into. */
+export const draftFromPaste = (
+  pasted: PastedMeal,
+  open?: MealDraft | null,
+): MealDraft => ({
   ...emptyDraft(),
-  name: pasted.name.slice(0, SavedMealLimits.MAX_NAME_LENGTH),
+  nameTyped: open?.nameTyped,
+  servingsSet: open?.servingsSet,
+  name: open?.nameTyped
+    ? open.name
+    : pasted.name.slice(0, SavedMealLimits.MAX_NAME_LENGTH),
   items: pasted.items.slice(0, SavedMealLimits.MAX_ITEMS),
-  servings: cleanServings(pasted.servings),
-  servingsUnread: pasted.servings === null,
+  servings: open?.servingsSet ? open.servings : cleanServings(pasted.servings),
+  servingsUnread: !open?.servingsSet && pasted.servings === null,
   // Foods that don't fit stay listed rather than disappearing.
   unread: [
     ...pasted.unread,
@@ -107,6 +118,10 @@ export const draftFromPaste = (pasted: PastedMeal): MealDraft => ({
     })),
   ],
 });
+
+/** Pasting fills a meal, so it's only offered while a new one is empty. */
+export const canPasteInto = (d: MealDraft) =>
+  d.id === null && !d.items.length && !d.unread?.length;
 
 export const isDraftDirty = (d: MealDraft) =>
   !!d.unread?.length || fingerprint(d.name, d.items, d.servings) !== d.original;
