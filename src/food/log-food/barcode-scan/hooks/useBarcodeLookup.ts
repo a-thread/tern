@@ -73,13 +73,18 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
         e instanceof FoodApiError ? e.kind : e,
       );
       busy.current = false;
-      setPhase({ kind: ScanPhaseKind.Error });
+      setPhase({ kind: ScanPhaseKind.Error, barcode: code });
     }
   };
 
   const lookup = (raw: string) => {
     if (!busy.current) setPhoto(undefined);
     return find(raw);
+  };
+
+  /** Asks again for the code that couldn't be reached, keeping its photo. */
+  const retry = () => {
+    if (phase.kind === ScanPhaseKind.Error) return find(phase.barcode);
   };
 
   const lookupPhoto = async () => {
@@ -89,8 +94,9 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     const before = phase;
     setPhase({ kind: ScanPhaseKind.Looking });
     const startedOn = visit.current;
+    let uri: string | undefined;
     try {
-      const uri = await pickPhoto();
+      uri = await pickPhoto();
       if (!uri) {
         busy.current = false;
         return setPhase(before);
@@ -107,10 +113,12 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     } catch (e) {
       if (visit.current !== startedOn) return;
       console.warn('Could not read the photo', e);
+      // Undefined when the picker failed, so an earlier photo doesn't stay up.
+      setPhoto(uri);
       busy.current = false;
       setPhase({ kind: ScanPhaseKind.PhotoUnreadable });
     }
   };
 
-  return { phase, photo, lookup, lookupPhoto, scanAgain };
+  return { phase, photo, lookup, lookupPhoto, retry, scanAgain };
 }

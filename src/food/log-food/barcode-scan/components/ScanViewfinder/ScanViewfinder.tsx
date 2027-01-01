@@ -96,7 +96,8 @@ export function ScanViewfinder({
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
     viewfinder: {
-      flex: 1,
+      // Grows into the spare room, and past it for a camera-off card in large text.
+      flexGrow: 1,
       minHeight: 150,
       alignSelf: 'stretch',
       alignItems: 'center',
@@ -109,7 +110,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
       alignSelf: 'stretch',
       alignItems: 'center',
       gap: space.sm,
-      paddingHorizontal: space.lg,
+      padding: space.lg,
     },
     offTitle: {
       fontFamily: font.semibold,

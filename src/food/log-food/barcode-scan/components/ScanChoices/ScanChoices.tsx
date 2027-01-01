@@ -5,18 +5,16 @@ import { font, radius, space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
 import { Icon, type IconName } from '@shared/components/ui/Icon';
 import { t } from '@shared/i18n/i18n';
+import { useSubscription } from '@/domain/subscription/SubscriptionContext';
 import { ScanButton, ScanButtonTone } from '../ScanButton/ScanButton';
 
 /** What else to do while nothing has been found yet. */
 export function ScanChoices({
-  locked,
   busy,
   onPhoto,
   onType,
   onAddByHand,
 }: {
-  /** Photos need Tern Plus. */
-  locked: boolean;
   busy: boolean;
   onPhoto: () => void;
   onType: () => void;
@@ -24,6 +22,8 @@ export function ScanChoices({
 }) {
   const s = useStyles();
   const { colors } = useTheme();
+  // Photos need Tern Plus.
+  const { locked } = useSubscription();
   const tile = (icon: IconName, label: string, onPress: () => void) => (
     <Pressable
       accessibilityRole='button'

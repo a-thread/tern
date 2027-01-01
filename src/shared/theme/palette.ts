@@ -110,7 +110,6 @@ export const lightColors = {
   onScannerSoft: '#C9D4D9',
   onScannerFaint: '#7C8B93',
   scannerRule: 'rgba(255,255,255,0.12)',
-  scannerCard: 'rgba(255,255,255,0.07)',
   scannerField: 'rgba(255,255,255,0.09)',
   // Journey's night sky: the total, the milestone's route strip and the waypoints card
   onJourneyHero: '#F4F1F8',

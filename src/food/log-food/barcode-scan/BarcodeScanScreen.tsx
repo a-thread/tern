@@ -3,8 +3,10 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { useCameraPermissions } from 'expo-camera';
@@ -43,11 +45,20 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
   const added = useSessionAdditions();
   const addedMessage = pick ? null : describeAdditions(added);
   useAnnounceAddition(addedMessage, navigation);
-  const { phase, photo, lookup, lookupPhoto, scanAgain } = useBarcodeLookup(
-    (result) => navigation.navigate('FoodDetail', { meal, result, pick }),
-  );
+  const { phase, photo, lookup, lookupPhoto, retry, scanAgain } =
+    useBarcodeLookup((result) =>
+      navigation.navigate('FoodDetail', { meal, result, pick }),
+    );
   const focused = useIsFocused();
   const { locked } = useSubscription();
+  const { height: windowHeight } = useWindowDimensions();
+  const [height, setHeight] = useState(windowHeight);
+  // An iOS sheet starts below the top of the window and is padded at the bottom, which the
+  // keyboard avoider can't see for itself.
+  const sheetTop =
+    Platform.OS === 'ios'
+      ? Math.max(0, windowHeight - height - insets.bottom)
+      : 0;
   const root = useRootNavigation();
   const fromPhoto = () => (locked ? root.navigate('Plus') : lookupPhoto());
 
@@ -69,6 +80,7 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
         <ScanResult
           phase={phase}
           onScanAgain={scanAgain}
+          onRetry={retry}
           onChoosePhoto={fromPhoto}
           onAddByHand={addByHand}
         />
@@ -85,7 +97,6 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
       );
     return (
       <ScanChoices
-        locked={locked}
         busy={looking}
         onPhoto={fromPhoto}
         onType={() => setTyping(true)}
@@ -96,7 +107,9 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior='padding'
+      keyboardVerticalOffset={sheetTop}
+      onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
       style={[s.wrap, { paddingTop: insets.top }]}
     >
       <View style={s.nav}>
@@ -117,19 +130,25 @@ export default function BarcodeScanScreen({ navigation, route }: Props) {
         <View style={{ width: 44 }} />
       </View>
 
-      <View style={[s.scanner, { paddingBottom: insets.bottom + space.md }]}>
+      <ScrollView
+        contentContainerStyle={s.scanner}
+        keyboardShouldPersistTaps='handled'
+        bounces={false}
+      >
         <ScanViewfinder
           permission={permission}
           onAllow={requestPermission}
           photo={photo}
           looking={looking}
           onScanned={
-            focused && phase.kind === ScanPhaseKind.Scanning ? scan : undefined
+            focused && !typing && phase.kind === ScanPhaseKind.Scanning
+              ? scan
+              : undefined
           }
         />
         {addedMessage ? <AddedBanner message={addedMessage} dark /> : null}
         {choices()}
-      </View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }
@@ -152,6 +171,6 @@ const useStyles = themedStyles(({ colors, typography }) =>
       color: colors.onScannerSoft,
     },
     title: { ...typography.heading, color: colors.onScanner },
-    scanner: { flex: 1, gap: space.md, padding: space.lg },
+    scanner: { flexGrow: 1, gap: space.md, padding: space.lg },
   }),
 );

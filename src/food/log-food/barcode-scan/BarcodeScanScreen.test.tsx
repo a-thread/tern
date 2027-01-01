@@ -49,6 +49,7 @@ const show = (kind = ScanPhaseKind.Scanning, photo?: string) => {
     lookup,
     lookupPhoto,
     scanAgain,
+    retry: jest.fn(),
   });
   const props = { navigation: {}, route: { params: {} } } as never;
   render(
@@ -124,4 +125,13 @@ it('goes back to the camera from a photo with no barcode', () => {
   expect(scanAgain).toHaveBeenCalled();
   fireEvent.press(screen.getByText('Choose another'));
   expect(lookupPhoto).toHaveBeenCalled();
+});
+
+it('stops the camera reading while a code is typed', () => {
+  mockGranted = true;
+  show();
+  fireEvent.press(screen.getByText('Type code'));
+  expect(
+    screen.UNSAFE_getByType('CameraView' as never).props.onBarcodeScanned,
+  ).toBeUndefined();
 });

@@ -167,3 +167,25 @@ it('drops the photo when a code is typed instead', async () => {
   await act(() => hook.result.current.lookup('12345670'));
   expect(hook.result.current.photo).toBeUndefined();
 });
+
+it('looks the same code up again after a connection error', async () => {
+  offLookup.mockRejectedValueOnce(new Error('offline'));
+  offLookup.mockResolvedValueOnce({ status: BarcodeStatus.NotFound });
+  jest.spyOn(console, 'warn').mockImplementationOnce(() => {});
+  const { hook } = await setUp();
+  await act(() => hook.result.current.lookupPhoto());
+  await act(async () => hook.result.current.retry());
+  expect(offLookup).toHaveBeenCalledTimes(2);
+  expect(offLookup).toHaveBeenLastCalledWith(BAR);
+  expect(hook.result.current.photo).toBe('file:///photo.jpg');
+});
+
+it('drops the old photo when the next one cannot be opened', async () => {
+  offLookup.mockResolvedValue({ status: BarcodeStatus.NotFound });
+  jest.spyOn(console, 'warn').mockImplementationOnce(() => {});
+  const { hook } = await setUp();
+  await act(() => hook.result.current.lookupPhoto());
+  pick.mockRejectedValueOnce(new Error('no download'));
+  await act(() => hook.result.current.lookupPhoto());
+  expect(hook.result.current.photo).toBeUndefined();
+});

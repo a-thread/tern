@@ -18,11 +18,13 @@ type Choice = { label: string; onPress: () => void };
 export function ScanResult({
   phase,
   onScanAgain,
+  onRetry,
   onChoosePhoto,
   onAddByHand,
 }: {
   phase: ScanResultPhase;
   onScanAgain: () => void;
+  onRetry: () => void;
   onChoosePhoto: () => void;
   onAddByHand: (found?: { barcode: string; name?: string }) => void;
 }) {
@@ -56,11 +58,11 @@ export function ScanResult({
           body: t('food.barcodeScan.checkYourConnectionAnd'),
           main: {
             label: t('food.barcodeScan.tryAgain'),
-            onPress: onScanAgain,
+            onPress: onRetry,
           },
           other: {
             label: t('food.barcodeScan.addFoodByHand'),
-            onPress: () => onAddByHand(),
+            onPress: () => onAddByHand({ barcode: phase.barcode }),
           },
         };
       case ScanPhaseKind.NoBarcodeInPhoto:

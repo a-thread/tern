@@ -13,4 +13,4 @@ export type ScanPhase =
   | { kind: ScanPhaseKind.NoBarcodeInPhoto }
   | { kind: ScanPhaseKind.PhotoUnreadable }
   | { kind: ScanPhaseKind.Miss; barcode: string; name?: string }
-  | { kind: ScanPhaseKind.Error };
+  | { kind: ScanPhaseKind.Error; barcode: string };
