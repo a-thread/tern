@@ -90,6 +90,7 @@ export const auth: Messages<typeof en> = {
     alreadySubscribed:
       '¿Ya tienes una suscripción? Inicia sesión o restaura tu compra.',
     onlineFoodSearch: 'Busca productos envasados y del USDA por nombre',
+    barcodeFromPhoto: 'Escanea un código de barras desde una foto',
     calorieTargetThatLearns: 'Una meta de calorías que aprende de tu registro',
     ternariesWithFriends: 'Ternas: vuelen un ave compartida entre amigos',
     trackingStaysFree: 'Registrar en Tern es gratis. Tern Plus agrega más.',

@@ -73,6 +73,13 @@
         }
       ],
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Tern reads a food barcode from a photo you choose. The photo stays on your phone.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "@kingstinct/react-native-healthkit",
         {
           "NSHealthShareUsageDescription": "Tern reads your step counts, workouts and sleep from Apple Health to show your daily movement, streak and nights. Nothing is shared or sold.",
