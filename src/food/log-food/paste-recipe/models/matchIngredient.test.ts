@@ -35,7 +35,7 @@ describe('matchIngredients', () => {
 
   it('never counts part of a food, or a dry food as cooked', () => {
     const { items, unread } = match('2 chicken breasts\n200 g rice noodles');
-    expect(items.map((i) => i.measure!.unit)).toEqual(['medium breast']);
+    expect(items.map((i) => i.measure!.unit)).toEqual(['breast']);
     expect(unread.map((u) => u.reason)).toEqual([LineProblem.OnlyCooked]);
   });
 
@@ -66,7 +66,6 @@ describe('matchIngredients', () => {
 describe('regressions from review', () => {
   it.each([
     ['1/2 tsp pepper', 'Black pepper'],
-    ['2 boneless, skinless chicken breasts', 'Chicken breast'],
     ['1 stick butter', 'Butter'],
     ['8 fl oz milk', 'Milk'],
     ['200 g penne', 'Pasta'],
@@ -485,4 +484,11 @@ it('reads tamales with section headings and cuts written after the food', () => 
   expect(recipe.servings).toBe(45);
   expect(items.map((i) => i.name)).toEqual(['Pork', 'Onions', 'Lard']);
   expect(unread.map((u) => u.text)).toEqual(['25 dried guajillo peppers']);
+});
+
+it('asks how much of a skinless chicken breast the list only weighs', () => {
+  const { unread } = match('2 boneless, skinless chicken breasts', false);
+  expect(unread.map((u) => [u.result?.name, u.reason])).toEqual([
+    ['Chicken breast', LineProblem.NoAmount],
+  ]);
 });
