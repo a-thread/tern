@@ -47,6 +47,7 @@ class Matching {
     [/\b(?:(?:granulated|white) )+sugar\b/i, 'sugar'],
     // The list has no crushed tomatoes, and would offer scalloped ones.
     [/\bcrushed tomatoes\b/i, 'diced tomatoes'],
+    [/^maseca\b.*$/i, 'masa harina'],
     // The flakes, not the vegetable.
     [/^crushed red pepper( flakes)?$/i, 'red pepper flakes'],
     [/^(boneless )?pork (butt|shoulder)$/i, 'pork'],
@@ -85,9 +86,9 @@ class Matching {
     [/^((?:fresh|freshly|grated|minced) )*ginger$/i, 'ginger root'],
   ];
 
-  // Not in the list, which would offer chili sauce or a full-size onion instead.
+  // Not in the list, which would offer another food instead.
   static readonly UNLISTED =
-    /^(tomato sauce|(green|spring) onions?|scallions?|fresh bread ?crumbs|salsa de tomate|molho de tomate|tomate frito|cebollas? verdes?|cebolinhas?|pimentón( dulce| picante)?|pan rallado|farinha de rosca|chocolate em pó|ice( cubes)?)$/i;
+    /^(fresh bread ?crumbs|tomate frito|pimentón( dulce| picante)?|chocolate em pó|ice( cubes)?)$/i;
 
   // The list has these fresh only, at a fraction of the dried weight's calories.
   static readonly UNLISTED_DRIED =

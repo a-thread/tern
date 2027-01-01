@@ -140,7 +140,7 @@ export class Words {
 
   // What a recipe says about the food after naming it.
   static readonly ASIDE =
-    /\s+(optional|(for|to) (garnish|serving|serve|topping|drizzling)\b.*|I (used|use|like|prefer)\b.*|plus\b.*|cut (up )?(in|into)\b.*|from (about )?\d.*|para (decorar|servir)\b.*)$/i;
+    /\s+(optional|(for|to) (garnish|serving|serve|topping|drizzling)\b.*|I (used|use|like|prefer)\b.*|plus\b.*|patted dry\b.*|cut (up )?(in|into)\b.*|from (about )?\d.*|para (decorar|servir)\b.*)$/i;
 
   // The cut written after the food, with no comma.
   static readonly TRAILING_CUT =

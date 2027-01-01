@@ -168,12 +168,6 @@ describe('foods that must not be swapped for another', () => {
     const { items } = match(text, false);
     expect(items.map((i) => [i.name, i.measure!.unit])).toEqual([[name, unit]]);
   });
-
-  it('says tomato sauce was not found rather than offering chili sauce', () => {
-    const { items, unread } = match('1 cup tomato sauce', false);
-    expect(items).toEqual([]);
-    expect(unread.map((u) => u.reason)).toEqual([LineProblem.NoMatch]);
-  });
 });
 
 describe('everyday names the list files under another', () => {
@@ -202,7 +196,7 @@ describe('everyday names the list files under another', () => {
     expect(items[0].calories).toBeGreaterThan(400);
   });
 
-  it.each(['2 green onions', '2 scallions', '1 tsp ground coriander'])(
+  it.each(['1 cup panko', '1 tsp ground coriander'])(
     'says "%s" was not found rather than swapping it',
     (text) => {
       const { items, unread } = match(text, false);
@@ -283,13 +277,9 @@ describe('second review', () => {
     '1 butternut squash',
     '1 cup dried apricots',
     '1 cup dried cranberries',
-    '1 taza de salsa de tomate',
     '1 cdta de pimentón dulce',
-    '2 cebollas verdes',
     '1 taza de tomate frito',
-    '1 taza de pan rallado',
     '2 colheres de sopa de chocolate em pó',
-    '1/2 cup chopped green onions',
   ])('adds nothing for "%s" rather than another food', (text) => {
     expect(one(text).items).toEqual([]);
   });
@@ -448,12 +438,12 @@ it('reads a vegan lasagna, jars, asides and "8 large servings" included', () => 
     'Lentils',
     'Spaghetti sauce',
     'Cashews',
+    'Tofu',
+    'Nutritional yeast',
     'Lemon juice',
   ]);
   expect(items[0].calories).toBeGreaterThan(600);
   expect(unread.map((u) => [u.result?.name ?? null, u.reason])).toEqual([
-    [null, LineProblem.NoMatch],
-    [null, LineProblem.NoMatch],
     ['Pasta', LineProblem.NoAmount],
   ]);
 });
@@ -482,8 +472,13 @@ it('reads tamales with section headings and cuts written after the food', () => 
     showTiers: false,
   });
   expect(recipe.servings).toBe(45);
-  expect(items.map((i) => i.name)).toEqual(['Pork', 'Onions', 'Lard']);
-  expect(unread.map((u) => u.text)).toEqual(['25 dried guajillo peppers']);
+  expect(items.map((i) => i.name)).toEqual([
+    'Pork',
+    'Onions',
+    'Dried chile',
+    'Lard',
+  ]);
+  expect(unread.map((u) => u.text)).toEqual([]);
 });
 
 it('asks how much of a skinless chicken breast the list only weighs', () => {
@@ -509,13 +504,23 @@ describe('blocks, pinches and look-alikes', () => {
     ]);
   });
 
-  it.each([
-    '1 pinch crushed red pepper',
-    '1 cup fresh bread crumbs',
-    '1/2 cup fresh breadcrumbs',
-  ])('never counts "%s" as another food', (text) => {
-    const { items, unread } = match(text, false);
-    expect(items).toEqual([]);
-    expect(unread.map((u) => u.reason)).toEqual([LineProblem.NoMatch]);
-  });
+  it.each(['1 cup fresh bread crumbs', '1/2 cup fresh breadcrumbs'])(
+    'never counts "%s" as another food',
+    (text) => {
+      const { items, unread } = match(text, false);
+      expect(items).toEqual([]);
+      expect(unread.map((u) => u.reason)).toEqual([LineProblem.NoMatch]);
+    },
+  );
+});
+
+it.each([
+  ['2 scallions', 'Green onions'],
+  ['1 cup tomato sauce', 'Tomato sauce'],
+  ['14.5 ounce firm tofu patted dry', 'Tofu'],
+  ['5 cups of Maseca for tamales', 'Masa harina'],
+  ['1 pinch crushed red pepper', 'Cayenne pepper'],
+  ['1 cup breadcrumbs', 'Breadcrumbs'],
+])('reads "%s" as the newly listed %s', (text, name) => {
+  expect(match(text, false).items.map((i) => i.name)).toEqual([name]);
 });
