@@ -33,9 +33,9 @@ import { servingLabelText } from '@/domain/food/models/portionText';
 import type { LogFoodStackParamList } from '../navigation';
 import { LinesToCheck } from './components/LinesToCheck/LinesToCheck';
 import { Meal } from '@/domain/food/models/foodEntry';
-import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
+import { useDiscardGuard } from './hooks/useDiscardGuard';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealEditor'>;
 
@@ -57,6 +57,7 @@ export default function MealEditorScreen({ navigation }: Props) {
     fixLine,
     meals,
   } = useSavedMeals();
+  const { leaveSaved } = useDiscardGuard(navigation);
   const [error, setError] = React.useState<string | null>(null);
   // Foods arrive from search or a pasted recipe, so an error about the old meal is cleared.
   const itemCount = draft?.items.length ?? 0;
@@ -97,20 +98,9 @@ export default function MealEditorScreen({ navigation }: Props) {
   };
 
   const cancel = () => {
-    const close = () => {
-      discardDraft();
-      navigation.goBack();
-    };
-    if (!isDraftDirty(draft)) return close();
-    confirm({
-      title: t('food.mealEditor.discardChanges'),
-      message: isNew
-        ? t('food.mealEditor.thisMealHasNot')
-        : t('food.mealEditor.yourChangesToThis'),
-      action: t('food.mealEditor.discard'),
-      cancel: t('food.mealEditor.keepEditing'),
-      onConfirm: close,
-    });
+    // A changed draft is kept until the guard's question is answered.
+    if (!isDraftDirty(draft)) discardDraft();
+    navigation.goBack();
   };
 
   const commit = () => {
@@ -121,7 +111,7 @@ export default function MealEditorScreen({ navigation }: Props) {
         ? t('food.mealEditor.saved', { name: result.meal.name })
         : t('food.mealEditor.updated', { name: result.meal.name }),
     );
-    navigation.goBack();
+    leaveSaved();
   };
 
   const save = () => {
