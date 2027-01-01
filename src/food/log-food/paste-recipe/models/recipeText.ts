@@ -26,6 +26,8 @@ class Headings {
     /^(servings|serves|yield|(prep|cook|total|active) time|porciones|raciones|por[cç][oõ]es)\s*:?$/i;
   static readonly TITLE_LABEL = /^(recipe|receta|receita)\s*:\s*/i;
   // "Porridge (serves 2)"
+  // "Baba Ganoush Recipe"
+  static readonly TRAILING_LABEL = /\s+recipe$/i;
   static readonly BRACKETED = /\s*\(([^()]*)\)$/;
 }
 
@@ -35,8 +37,8 @@ const servingsIn = (row: string): number | null => {
 };
 
 /**
- * The first row, only when something sets it apart from the list: a "Recipe:" label,
- * a blank line, the servings or a heading. "Olive oil" above "2 eggs" is an ingredient.
+ * The meal's name, from a first row with no amount. `apart` when a "Recipe:" label, a blank
+ * line, the servings or a heading sets it off; otherwise it may be an ingredient too.
  */
 function titleOf(text: string) {
   const [first = '', next = ''] = text.trimStart().split(/\r?\n/, 2);
@@ -58,7 +60,6 @@ function titleOf(text: string) {
       p.test(after),
     );
   const titled =
-    apart &&
     text.trim().includes('\n') &&
     line.quantity === null &&
     !Words.UNMEASURED.test(row) &&
@@ -66,7 +67,8 @@ function titleOf(text: string) {
       p.test(line.text),
     ) &&
     servingsIn(line.text) === null;
-  return titled ? { name: line.text, servings } : null;
+  const name = line.text.replace(Headings.TRAILING_LABEL, '');
+  return titled ? { name, servings, apart } : null;
 }
 
 /** The text's lines, each stacked label joined to its value. */
@@ -85,7 +87,8 @@ export function readRecipe(text: string): RecipeText {
   const title = titleOf(text);
   let servings = title?.servings ?? null;
   const lines: IngredientLine[] = [];
-  for (const row of rowsOf(text).slice(title ? 1 : 0)) {
+  // A row that may be an ingredient stays listed, so nothing is dropped unseen.
+  for (const row of rowsOf(text).slice(title?.apart ? 1 : 0)) {
     if (Headings.INGREDIENTS.test(row)) continue;
     if (Headings.METHOD.test(row)) break;
     const yields = servingsIn(row);

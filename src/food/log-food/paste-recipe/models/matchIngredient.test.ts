@@ -176,3 +176,90 @@ describe('foods that must not be swapped for another', () => {
     expect(unread.map((u) => u.reason)).toEqual([LineProblem.NoMatch]);
   });
 });
+
+describe('everyday names the list files under another', () => {
+  it.each([
+    ['1 tsp kosher salt', 'Salt'],
+    ['1 tsp sea salt', 'Salt'],
+    ['1 cup bread flour', 'Flour'],
+    ['1 cup self-rising flour', 'Flour'],
+    ['1 cup icing sugar', 'Sugar'],
+    ['1 cup caster sugar', 'Sugar'],
+    ['1 cup heavy whipping cream', 'Cream'],
+    ['1 tsp smoked paprika', 'Spices'],
+    ['1 tbsp apple cider vinegar', 'Vinegar'],
+    ['1 tbsp white vinegar', 'Vinegar'],
+    ['1 tsp hot sauce', 'Hot pepper sauce'],
+    ['2 sweet potatoes', 'Sweet potato'],
+    ['2 zucchini', 'Zucchini'],
+  ])('reads "%s" as %s', (text, name) => {
+    const { items, unread } = match(text, false);
+    expect(unread).toEqual([]);
+    expect(items.map((i) => i.name)).toEqual([name]);
+  });
+
+  it('counts coconut milk as the canned kind, not the drink', () => {
+    const { items } = match('1 cup coconut milk', false);
+    expect(items[0].calories).toBeGreaterThan(400);
+  });
+
+  it.each(['2 green onions', '2 scallions', '1 tsp ground coriander'])(
+    'says "%s" was not found rather than swapping it',
+    (text) => {
+      const { items, unread } = match(text, false);
+      expect(items).toEqual([]);
+      expect(unread.map((u) => u.reason)).toEqual([LineProblem.NoMatch]);
+    },
+  );
+
+  it.each(['2 jalapeños', '2 burger buns'])(
+    'never offers a different dish for "%s"',
+    (text) => {
+      const { items, unread } = match(text, false);
+      const name = items[0]?.name ?? unread[0].result?.name;
+      expect(name).toBe(text.includes('bun') ? 'Roll' : 'Peppers');
+    },
+  );
+});
+
+it('reads a baba ganoush copied from a website, links and checkboxes and all', () => {
+  const recipe = readRecipe(
+    [
+      'Baba Ganoush Recipe',
+      'serves 8',
+      '',
+      '2 Italian eggplants or small globe eggplants',
+      '▢ 1/4 cup tahini paste I used Soom tahini',
+      '▢ 1 lemon, juice of',
+      '▢ 1 garlic clove, minced',
+      '▢ 1 tablespoon [plain Greek yogurt,](https://example.com/yogurt) optional',
+      '▢ Kosher salt and black pepper',
+      '▢ 1 teaspoon [sumac](https://example.com/sumac)',
+      '▢ 3/4 teaspoon [Aleppo pepper or red pepper flakes,](https://example.com/a) optional',
+      '▢ [Extra virgin olive oil](https://example.com/oil)',
+      '▢ Toasted pine nuts for garnish, optional',
+      '▢ fresh minced parsley for garnish, optional',
+    ].join('\n'),
+  );
+  const { items, unread } = matchIngredients(recipe.lines, index, {
+    units: Units.Imperial,
+    showTiers: false,
+  });
+  expect(recipe.name).toBe('Baba Ganoush');
+  expect(items.map((i) => i.name)).toEqual([
+    'Eggplant',
+    'Tahini',
+    'Lemon',
+    'Garlic',
+    'Greek yogurt',
+  ]);
+  expect(items[4].measure!.quantity).toBe(15);
+  expect(unread.map((u) => [u.result?.name ?? null, u.reason])).toEqual([
+    ['Salt', LineProblem.NoAmount],
+    [null, LineProblem.NoMatch],
+    [null, LineProblem.NoMatch],
+    ['Olive oil', LineProblem.NoAmount],
+    ['Pine nuts', LineProblem.NoAmount],
+    ['Parsley', LineProblem.NoAmount],
+  ]);
+});

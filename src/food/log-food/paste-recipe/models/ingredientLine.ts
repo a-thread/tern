@@ -89,7 +89,7 @@ export class Words {
 
   /** Words for the cut, state or kind, which the food can be found without. */
   static readonly DESCRIBING =
-    /^(fresh|freshly|finely|roughly|thinly|frozen|dried|ground|ripe|packed|chopped|minced|diced|sliced|grated|shredded|crushed|drained|peeled|softened|melted|boneless|skinless|light|salted|unsalted|granulated|semisweet|semi-sweet|extra-virgin|virgin|torn|dijon|old-fashioned|old|fashioned|shelf-stable|basmati|jasmine|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
+    /^(fresh|freshly|finely|roughly|thinly|frozen|dried|ground|ripe|packed|chopped|minced|diced|sliced|grated|shredded|crushed|drained|peeled|softened|melted|boneless|skinless|light|salted|unsalted|granulated|semisweet|semi-sweet|toasted|extra|extra-virgin|virgin|torn|dijon|old-fashioned|old|fashioned|shelf-stable|basmati|jasmine|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
 
   // "garlic cloves" and "celery sticks" name the unit after the food.
   static readonly TRAILING_UNIT: [RegExp, IngredientUnit][] = [
@@ -114,6 +114,13 @@ export class Words {
   // "hot or sweet sausage" offers two kinds of one food, not two foods.
   static readonly EITHER =
     /\b(hot|mild|sweet|spicy|red|white|green|yellow|fresh|frozen|light|dark|salted|unsalted) (or|o|ou) (?=\S+ )/i;
+
+  // A link copied as Markdown, "[sumac](https://…)", is read as its words.
+  static readonly LINK = /\[([^\]]*)\]\([^)]*\)/g;
+
+  // What a recipe says about the food after naming it.
+  static readonly ASIDE =
+    /\s+(optional|(for|to) (garnish|serving|serve|topping|drizzling)\b.*|I (used|use|like|prefer)\b.*)$/i;
 
   static readonly UNMEASURED = /\b(to taste|as needed|al gusto|a gosto)\b/i;
 
@@ -166,6 +173,7 @@ function foodWords(text: string) {
     .map((part) =>
       part
         .trim()
+        .replace(Words.ASIDE, '')
         .replace(/^(of|de|do|da)\s+/i, '')
         .split(/\s+/)
         .filter((word) => {
@@ -193,7 +201,7 @@ function leadingUnit(text: string) {
 }
 
 export function parseIngredientLine(raw: string): IngredientLine {
-  const text = raw.replace(Words.BULLET, '').trim();
+  const text = raw.replace(Words.BULLET, '').replace(Words.LINK, '$1').trim();
   let rest = unpacked(text)
     .replace(/[½⅓⅔¼¾⅛]/g, (f) => ` ${Words.FRACTIONS[f]} `)
     // Portuguese brackets the spoon: "colher (sopa)".

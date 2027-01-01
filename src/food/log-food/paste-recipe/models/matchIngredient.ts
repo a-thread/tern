@@ -46,14 +46,43 @@ class Matching {
     [/\b(?:(?:granulated|white) )+sugar\b/i, 'sugar'],
     // The list has no crushed tomatoes, and would offer scalloped ones.
     [/\bcrushed tomatoes\b/i, 'diced tomatoes'],
+    [/\b(kosher|sea|flaky) salt\b/i, 'salt'],
+    [/^(italian|globe|japanese|chinese) eggplants?$/i, 'eggplant'],
+    [/\btahini paste\b/i, 'tahini'],
+    [/\b(bread|self[- ]ri[sz]ing) flour\b/i, 'flour'],
+    [/\bicing sugar\b/i, 'powdered sugar'],
+    [/\b(caster|castor|superfine) sugar\b/i, 'sugar'],
+    [/\b(heavy )?whipping cream\b/i, 'heavy cream'],
+    [/^(sweet |smoked |hot )?paprika$/i, 'spices paprika'],
+    [/\b(apple )?cider vinegar\b/i, 'vinegar cider'],
+    [/\bwhite vinegar\b/i, 'vinegar distilled'],
+    [/^hot sauce$/i, 'hot pepper sauce'],
+    // Otherwise a stuffed pepper, and a veggie burger.
+    [/^(fresh )?jalape[nñ]os?( peppers?)?$/i, 'jalapeno peppers'],
+    [/^(ham)?burger (buns?|rolls?)$/i, 'roll white hamburger bun'],
     [/\b(sweet|hot|mild|spicy) italian sausage\b/i, 'italian sausage'],
     // Neither is measured, so the salt is offered rather than nothing.
-    [/^salt (and|&) (freshly )?(ground )?(black )?pepper$/i, 'salt'],
+    [
+      /^(?:(?:kosher|sea|flaky) )?salt (and|&) (freshly )?(ground )?(black )?pepper$/i,
+      'salt',
+    ],
     [/^((?:fresh|freshly|grated|minced) )*ginger$/i, 'ginger root'],
   ];
 
-  // Not in the list, which would offer chili sauce instead.
-  static readonly UNLISTED = /^tomato sauce$/i;
+  // Not in the list, which would offer chili sauce or a full-size onion instead.
+  static readonly UNLISTED =
+    /^(tomato sauce|(green|spring) onions?|scallions?)$/i;
+
+  // Only coriander's leaves are listed, so a spoon of the seed has no match.
+  static readonly UNLISTED_SPICE = /^(ground )?coriander$/i;
+
+  // The kind a recipe means where the plain name is something else: the canned milk.
+  static readonly PREFERRED: [RegExp, RegExp][] = [
+    [/^coconut milk$/i, /^raw$/],
+  ];
+
+  // The list counts zucchini by the "squash".
+  static readonly COUNTED_AS: Record<string, string> = { zucchini: 'squash' };
 
   static readonly COOKED_PORTION = /\bcooked\b/i;
 
@@ -97,7 +126,11 @@ function findFoods(index: CommonFoodIndex, food: string): SearchResult[] {
     r.portions?.some((p) => p.label !== 'serving'),
   );
   if (byServing && plainer !== food) found = [...found, ...search(plainer)];
-  return found.filter((r) => r.name === found[0].name);
+  const kind = Matching.PREFERRED.find(([name]) => name.test(food))?.[1];
+  const preferred = (r: SearchResult) => Number(!!kind?.test(r.detail ?? ''));
+  return found
+    .filter((r) => r.name === found[0].name)
+    .sort((a, b) => preferred(b) - preferred(a));
 }
 
 /** The portion that counts one of the food: "large egg", "medium carrot", "breast". */
@@ -106,16 +139,21 @@ function countedPortion(
   name: string,
   size: IngredientSize | null,
 ): Portion | undefined {
-  const words = name.split(',')[0].toLowerCase().split(' ');
-  const noun = words[words.length - 1].replace(/(oes|s)$/, (end) =>
-    end === 'oes' ? 'o' : '',
-  );
+  const full = name
+    .split(',')[0]
+    .toLowerCase()
+    .replace(/(oes|s)$/, (end) => (end === 'oes' ? 'o' : ''));
+  const noun = full.slice(full.lastIndexOf(' ') + 1);
   // Recipes mean large eggs unless they say otherwise.
   const wanted =
     size ?? (noun === 'egg' ? IngredientSize.Large : IngredientSize.Medium);
   const labelled = (label: string) => portions.find((p) => p.label === label);
   // Only a portion that counts the food itself, never a slice or a piece of it.
-  return labelled(`${wanted} ${noun}`) ?? (size ? undefined : labelled(noun));
+  return (
+    [full, noun, Matching.COUNTED_AS[noun]]
+      .map((word) => labelled(`${wanted} ${word}`))
+      .find(Boolean) ?? (size ? undefined : labelled(noun))
+  );
 }
 
 /** The amount in one of the food's own units, or null when it can't be told. */
@@ -133,7 +171,11 @@ function measureFor(
   const inUnit = (label: string | null, amount = quantity): Measure => ({
     ...start,
     unit: label,
-    quantity: Math.round(amount * 100) / 100,
+    // Grams worked out from a spoon needn't show hundredths.
+    quantity:
+      label === null && amount >= 10
+        ? Math.round(amount)
+        : Math.round(amount * 100) / 100,
   });
   // "cup, chopped" when the line says chopped, else a plain cup, else the first kind of cup.
   const labelled = (word: string) => {
@@ -210,9 +252,12 @@ export function matchIngredients(
   for (const line of lines) {
     const words = searchWords(line);
     const found =
-      line.food && !Matching.UNLISTED.test(words)
-        ? findFoods(index, words)
-        : [];
+      !line.food ||
+      Matching.UNLISTED.test(words) ||
+      (Matching.UNLISTED_SPICE.test(words) &&
+        Matching.SPICE_UNITS.includes(line.unit))
+        ? []
+        : findFoods(index, words);
     if (!found.length) {
       unread.push({
         text: line.text,

@@ -98,16 +98,19 @@ it.each([en, es, pt])(
 );
 
 describe('titles', () => {
-  it.each([
-    ['Ingredients:\nOlive oil\n2 eggs'],
-    ['Olive oil\n2 eggs\n1 cup milk'],
-    ['Salt to taste\n\n2 eggs'],
-  ])('never takes an ingredient as the title (%#)', (text) => {
-    const recipe = readRecipe(text);
+  it('never takes an ingredient under a heading as the title', () => {
+    const recipe = readRecipe('Ingredients:\nOlive oil\n2 eggs');
     expect(recipe.name).toBe('');
-    expect(recipe.lines[0].text).toBe(
-      text.replace('Ingredients:\n', '').split('\n')[0],
-    );
+    expect(recipe.lines[0].text).toBe('Olive oil');
+  });
+
+  it('names the meal from a line that may be a title, and keeps it to check', () => {
+    const recipe = readRecipe('Lentil soup\n1 cup lentils');
+    expect(recipe.name).toBe('Lentil soup');
+    expect(recipe.lines.map((l) => l.text)).toEqual([
+      'Lentil soup',
+      '1 cup lentils',
+    ]);
   });
 
   it.each([
