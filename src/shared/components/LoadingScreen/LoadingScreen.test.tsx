@@ -31,9 +31,7 @@ describe('LoadingScreen', () => {
   });
 
   it('keeps its face white on any page colour', async () => {
-    const { UNSAFE_getByType } = render(
-      <LoadingScreen background='#12181E' />,
-    );
+    const { UNSAFE_getByType } = render(<LoadingScreen background='#12181E' />);
     await act(async () => {});
     expect(UNSAFE_getByType(LoadingBird).props.backing).toBe('#FFFFFF');
   });

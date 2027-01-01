@@ -5,7 +5,7 @@ import BirdArt from '@shared/components/BirdArt/BirdArt';
 import { BirdSheet } from '@shared/models/birdSheet';
 import { Wingbeat } from '@shared/models/wingbeat';
 import { birdBox, Sprite, type ScenePose } from '@/today/models/restScene';
-import { DepartureArt, departureBox } from '@/today/models/departureArt';
+import { departureBox } from '@/today/models/departureArt';
 
 const SPRITE = require('../../../../../../assets/tern-landing.png');
 
@@ -111,12 +111,7 @@ function FlyingTern({
         },
       ]}
     >
-      <BirdArt
-        size={size}
-        backing={BirdSheet.CHEEK}
-        frame={frame}
-        navyCap
-      />
+      <BirdArt size={size} backing={BirdSheet.CHEEK} frame={frame} navyCap />
     </View>
   );
 }
