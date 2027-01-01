@@ -33,6 +33,7 @@ import { servingLabelText } from '@/domain/food/models/portionText';
 import type { LogFoodStackParamList } from '../navigation';
 import { LinesToCheck } from './components/LinesToCheck/LinesToCheck';
 import { Meal } from '@/domain/food/models/foodEntry';
+import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 import { useDiscardGuard } from './hooks/useDiscardGuard';
