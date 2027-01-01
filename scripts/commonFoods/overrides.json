@@ -191,9 +191,12 @@
   {"name": "Crumbs bread", "matchDetail": "dry, grated, plain", "rename": "Breadcrumbs", "detail": "plain, dry", "rank": 124, "tier": 3, "aliases": ["bread crumbs"], "portions": [{"label": "cup", "grams": 108},{"label": "tbsp", "grams": 6.8}]},
   {"name": "Corn flour", "matchDetail": "masa, enriched, white", "rename": "Masa harina", "detail": "dry", "rank": 125, "tier": 1, "aliases": ["corn flour", "masa"], "portions": [{"label": "cup", "grams": 114},{"label": "tbsp", "grams": 7.1}]},
   {"name": "Nutritional yeast", "rank": 126, "tier": 2, "aliases": ["yeast flakes"]},
-  {"name": "Peppers", "matchDetail": "pasilla, dried", "rename": "Dried chile", "detail": "", "rank": 127, "tier": 1, "aliases": ["dried chiles", "guajillo chile", "morita chile", "pasilla chile"], "portions": [{"label": "chile", "grams": 7}]},
+  {"name": "Peppers", "matchDetail": "pasilla, dried", "rename": "Dried chile", "detail": "", "rank": 127, "tier": 1, "aliases": ["dried chiles", "guajillo chile", "morita chile", "pasilla chile", "guajillo pepper", "morita pepper", "pasilla pepper"], "portions": [{"label": "chile", "grams": 7}]},
   {"name": "Spices", "matchDetail": "pepper, red or cayenne", "rename": "Cayenne pepper", "detail": "", "rank": 128, "tier": 1, "aliases": ["red pepper flakes", "crushed red pepper"]},
   {"name": "Ground spices", "matchDetail": "sage", "rename": "Sage", "detail": "ground", "rank": 129, "tier": 1},
   {"name": "Ground spices", "matchDetail": "turmeric", "rename": "Turmeric", "detail": "ground", "rank": 130, "tier": 1},
-  {"name": "Ground spices", "matchDetail": "nutmeg", "rename": "Nutmeg", "detail": "ground", "rank": 131, "tier": 1}
+  {"name": "Ground spices", "matchDetail": "nutmeg", "rename": "Nutmeg", "detail": "ground", "rank": 131, "tier": 1},
+  {"name": "Peppers", "matchDetail": "ancho, dried", "rename": "Dried ancho chile", "detail": "", "rank": 132, "tier": 1, "aliases": ["ancho chile", "ancho pepper"], "portions": [{"label": "chile", "grams": 17}]},
+  {"name": "Crumbs bread", "matchDetail": "dry, grated, seasoned", "rename": "Breadcrumbs", "detail": "seasoned, dry", "rank": 133, "tier": 3, "aliases": ["italian breadcrumbs", "italian bread crumbs"], "portions": [{"label": "cup", "grams": 120},{"label": "tbsp", "grams": 7.5}]},
+  {"name": "Tofu", "matchDetail": "extra firm, prepared with nigari", "detail": "extra firm", "rank": 134, "tier": 3, "portions": [{"label": "block 14 oz", "grams": 397}]}
 ]

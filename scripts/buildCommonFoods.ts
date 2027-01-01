@@ -50,7 +50,7 @@ const branded = (
   return candidate;
 });
 const candidates = [...load('fndds'), ...load('foundation'), ...load('sr'), ...branded];
-const { foods, unmatched } = selectCommonFoods(candidates, overrides, Number(arg('limit') ?? 3283));
+const { foods, unmatched } = selectCommonFoods(candidates, overrides, Number(arg('limit') ?? 3286));
 
 const out = arg('out') ?? 'src/domain/common-foods/commonFoods.json';
 mkdirSync(dirname(out), { recursive: true });

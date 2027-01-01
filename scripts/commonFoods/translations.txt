@@ -1520,11 +1520,12 @@ Oregano ; Orégano ; Orégano
 Tomato paste ; Pasta de tomate {f} | concentrado de tomate ; Extrato de tomate
 Curry powder ; Curry en polvo ; Curry em pó
 Bay leaf ; Laurel | hoja de laurel ; Louro | folha de louro
-Green onions ; Cebollas verdes {fp} | cebollín, cebolletas, cebollas de verdeo ; Cebolinhas {fp} | cebolinha, cebola verde, cebolas verdes
+Green onions ; Cebollas verdes {fp} | cebollín, cebollines, cebolletas, cebollas de verdeo ; Cebolinhas {fp} | cebolinha, cebola verde, cebolas verdes
 Tomato sauce ; Salsa de tomate {f} | puré de tomate ; Molho de tomate
 Breadcrumbs ; Pan rallado | pan molido ; Farinha de rosca {f}
 Nutritional yeast ; Levadura nutricional {f} ; Levedura nutricional {f}
 Dried chile ; Chile seco | ají seco, chile guajillo, chile morita, chile pasilla ; Pimenta seca {f} | pimenta guajillo, pimenta morita
+Dried ancho chile ; Chile ancho seco | chile ancho ; Pimenta ancho seca {f} | pimenta ancho
 Cayenne pepper ; Pimienta de cayena {f} | hojuelas de chile, ají molido ; Pimenta-caiena {f} | pimenta calabresa
 Sage ; Salvia {f} ; Sálvia {f}
 Turmeric ; Cúrcuma {f} ; Cúrcuma {f} | açafrão-da-terra
@@ -2434,3 +2435,5 @@ dried ; seco~ ; seco~
 canned ; en lata ; em lata
 firm ; firme~ ; firme~
 ground ; molido~ ; moído~
+seasoned ; condimentado~ ; temperado~
+extra firm ; extra firme~ ; extra firme~
