@@ -18,7 +18,7 @@ import { readRecipe } from './models/recipeText';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'PasteRecipe'>;
 
-const MAX_LENGTH = 5000;
+const MAX_LENGTH = 10000;
 
 export default function PasteRecipeScreen({ navigation }: Props) {
   const { colors } = useTheme();
@@ -82,7 +82,8 @@ export default function PasteRecipeScreen({ navigation }: Props) {
           <BigButton
             label={t('food.pasteRecipe.findFoods')}
             onPress={find}
-            disabled={!text.trim()}
+            // The food list may still be loading.
+            disabled={!text.trim() || !index.entries.length}
           />
         </View>
       </ScrollView>

@@ -56,8 +56,10 @@ describe('common foods in Portuguese', () => {
   });
 
   it('agrees the detail with the name', () => {
-    const [apple] = inLanguage(commonFoodsSeed, commonFoodNamesFor(Lang.Pt))
-      .filter((f) => f.id === 'apple');
+    const [apple] = inLanguage(
+      commonFoodsSeed,
+      commonFoodNamesFor(Lang.Pt),
+    ).filter((f) => f.id === 'apple');
     expect(apple).toMatchObject({ name: 'Maçã', detail: 'crua, com pele' });
   });
 });
@@ -74,7 +76,13 @@ describe('inLanguage', () => {
     expect(
       inLanguage([egg], { [egg.id]: { name: 'Huevo', detail: 'crudo' } }),
     ).toEqual([
-      { ...egg, name: 'Huevo', detail: 'crudo', aliases: ['Egg', 'eggs'] },
+      {
+        ...egg,
+        name: 'Huevo',
+        english: 'Egg',
+        detail: 'crudo',
+        aliases: ['Egg', 'eggs'],
+      },
     ]);
   });
 });

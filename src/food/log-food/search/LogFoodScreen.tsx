@@ -37,7 +37,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   // `pick`: choosing a food for a saved meal being built, not logging to today.
   const { meal, pick: pickMode } = route.params;
   const insets = useSafeAreaInsets();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(route.params.query ?? '');
   const [filter, setFilter] = useState<FoodFilter>(FoodFilter.All);
 
   // Adding a food returns here, so confirm what went in and offer Done. (Not when

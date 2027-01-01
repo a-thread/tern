@@ -1,4 +1,6 @@
 import {
+  aliasesOf,
+  englishNameOf,
   searchCommonFoods,
   type CommonFoodIndex,
 } from '@/domain/common-foods/models/commonFoods';
@@ -7,6 +9,7 @@ import {
   startingMeasure,
   type Measure,
 } from '@/domain/food/models/measure';
+import { keyWords, wordsOf } from '@/domain/food/models/foodQuery';
 import { knownDensity, Volumes, VolumeUnit } from '@/domain/food/models/volume';
 import { WeightUnit } from '@/domain/food/models/weight';
 import type { Portion, SearchResult } from '@/domain/food/sources/searchResult';
@@ -19,24 +22,66 @@ import type { Units } from '@shared/utils/units';
 import {
   IngredientSize,
   IngredientUnit,
+  Words,
   type IngredientLine,
 } from './ingredientLine';
 
-// Words that describe the cut or state, dropped only when the full words find nothing.
-const DESCRIBING =
-  /^(fresh|chopped|minced|diced|sliced|grated|peeled|softened|melted|boneless|skinless|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
+class Matching {
+  static readonly COOKED = /\b(cooked|boiled|cocid[oa]s?|cozid[oa]s?)\b/i;
 
-const COOKED = /\b(cooked|boiled|cocid[oa]s?|cozid[oa]s?)\b/i;
-const CANDIDATES = 8;
+  static readonly CANDIDATES = 25;
+
+  // Recipe words the list files under another name. Kept here so food search isn't changed.
+  static readonly RENAMED: [RegExp, string][] = [
+    // The whole food only: "macaroni and cheese" isn't plain pasta.
+    [
+      /^(?:(?:dried|dry) )?(?:penne|macaroni|fusilli|rigatoni|farfalle|linguine|fettuccine)(?: pasta)?$/i,
+      'pasta',
+    ],
+    // "Green pepper" alone is listed only cooked.
+    [/^(red|green|yellow|orange) peppers?$/i, '$1 bell pepper'],
+    // "Trigo" alone would also find buckwheat, "trigo-sarraceno".
+    [/\b(harina|farinha) de trigo\b/i, '$1'],
+    [/\bgranulated sugar\b/i, 'sugar'],
+    [/^((?:fresh|freshly|grated|minced) )*ginger$/i, 'ginger root'],
+  ];
+
+  // A spoon or pinch of "pepper" is the spice, not the vegetable.
+  static readonly SPICE_UNITS: (IngredientUnit | null)[] = [
+    IngredientUnit.Tbsp,
+    IngredientUnit.Tsp,
+    IngredientUnit.Pinch,
+  ];
+}
+
+function searchWords({ food, unit }: IngredientLine): string {
+  if (/^pepper$/i.test(food) && Matching.SPICE_UNITS.includes(unit))
+    return 'black pepper';
+  return Matching.RENAMED.reduce(
+    (words, [pattern, name]) => words.replace(pattern, name),
+    food,
+  );
+}
 
 /** The best match, then others of the same name: "Oats" comes listed raw, rolled and steel cut. */
 function findFoods(index: CommonFoodIndex, food: string): SearchResult[] {
   const plainer = food
     .split(' ')
-    .filter((word) => !DESCRIBING.test(word))
+    .filter((word) => !Words.DESCRIBING.test(word))
     .join(' ');
-  let found = searchCommonFoods(index, food, CANDIDATES);
-  if (!found.length) found = searchCommonFoods(index, plainer, CANDIDATES);
+  const aliases = aliasesOf(index);
+  // Its name must hold the first or last word typed: a match on the detail alone offers
+  // buttered pretzels for "unsalted butter".
+  const search = (query: string) => {
+    const words = keyWords(query);
+    const ends = [words[0], words[words.length - 1]];
+    return searchCommonFoods(index, query, Matching.CANDIDATES).filter((r) => {
+      const named = [r.name, ...aliases(r)].flatMap((name) => wordsOf(name));
+      return ends.some((end) => named.some((word) => word.startsWith(end)));
+    });
+  };
+  let found = search(food);
+  if (!found.length) found = search(plainer);
   return found.filter((r) => r.name === found[0].name);
 }
 
@@ -61,7 +106,7 @@ function countedPortion(
 /** The amount in one of the food's own units, or null when it can't be told. */
 function measureFor(
   line: IngredientLine,
-  result: SearchResult,
+  name: string,
   start: Measure,
 ): Measure | null {
   const { quantity, unit } = line;
@@ -71,9 +116,18 @@ function measureFor(
     unit: label,
     quantity: Math.round(amount * 100) / 100,
   });
-  const labelled = (word: string) =>
-    start.portions.find((p) => p.label === word) ??
-    start.portions.find((p) => p.label.startsWith(word));
+  // "cup, chopped" when the line says chopped, else a plain cup, else the first kind of cup.
+  const labelled = (word: string) => {
+    const ofUnit = start.portions.filter((p) =>
+      new RegExp(`^${word}s?\\b`).test(p.label),
+    );
+    const said = line.text.toLowerCase();
+    return (
+      ofUnit.find((p) => said.includes(p.label.split(', ')[1] ?? '\n')) ??
+      ofUnit.find((p) => p.label === word) ??
+      ofUnit[0]
+    );
+  };
 
   switch (unit) {
     case IngredientUnit.Gram:
@@ -85,13 +139,25 @@ function measureFor(
     case IngredientUnit.Pound:
       return inUnit(WeightUnit.Lb);
     case IngredientUnit.Clove:
-    case IngredientUnit.Slice: {
+    case IngredientUnit.Slice:
+    case IngredientUnit.Stick:
+    case IngredientUnit.Stalk:
+    case IngredientUnit.Can:
+    case IngredientUnit.Pinch: {
       const portion = labelled(unit);
       return portion ? inUnit(portion.label) : null;
     }
+    case IngredientUnit.FlOz:
+      if (labelled(VolumeUnit.FlOz)) return inUnit(VolumeUnit.FlOz);
+    // falls through: a food without fl oz is weighed by its density, as ml are
     case IngredientUnit.Ml:
     case IngredientUnit.Litre: {
-      const ml = unit === IngredientUnit.Litre ? quantity * 1000 : quantity;
+      const perUnit = {
+        [IngredientUnit.FlOz]: Volumes.ML_PER_FL_OZ,
+        [IngredientUnit.Ml]: 1,
+        [IngredientUnit.Litre]: 1000,
+      };
+      const ml = quantity * perUnit[unit];
       if (labelled(VolumeUnit.Ml)) return inUnit(VolumeUnit.Ml, ml);
       const density = knownDensity(start.portions);
       return density === null ? null : inUnit(null, ml * density);
@@ -107,7 +173,7 @@ function measureFor(
         : inUnit(null, quantity * density * Volumes.HOUSEHOLD_ML[unit]);
     }
     case null: {
-      const portion = countedPortion(start.portions, result.name, line.size);
+      const portion = countedPortion(start.portions, name, line.size);
       return portion ? inUnit(portion.label) : null;
     }
   }
@@ -120,16 +186,22 @@ export function matchIngredients(
 ): { items: SavedMealItem[]; unread: UnreadLine[] } {
   const items: SavedMealItem[] = [];
   const unread: UnreadLine[] = [];
+  // Portion labels are English, so foods are counted by their English names.
+  const english = englishNameOf(index);
   for (const line of lines) {
-    const found = line.food ? findFoods(index, line.food) : [];
+    const found = line.food ? findFoods(index, searchWords(line)) : [];
     if (!found.length) {
-      unread.push({ text: line.text, reason: LineProblem.NoMatch });
+      unread.push({
+        text: line.text,
+        reason: LineProblem.NoMatch,
+        query: line.food,
+      });
       continue;
     }
     // Recipes list dry weights, so a cooked food would count far too little.
-    const asWritten = COOKED.test(line.text)
+    const asWritten = Matching.COOKED.test(line.text)
       ? found
-      : found.filter((r) => !COOKED.test(r.detail ?? ''));
+      : found.filter((r) => !Matching.COOKED.test(r.detail ?? ''));
     if (!asWritten.length) {
       unread.push({
         text: line.text,
@@ -138,9 +210,20 @@ export function matchIngredients(
       });
       continue;
     }
-    const measured = asWritten.map((result) => ({
+    // Something counted ("1 zucchini") is bought raw, not pickled or canned.
+    const raw = (r: SearchResult) =>
+      Number(/\b(raw|crud[oa]s?|cru|crua)\b/i.test(r.detail ?? ''));
+    const ordered =
+      line.unit === null
+        ? [...asWritten].sort((a, b) => raw(b) - raw(a))
+        : asWritten;
+    const measured = ordered.map((result) => ({
       result,
-      measure: measureFor(line, result, startingMeasure(result, 100, units)),
+      measure: measureFor(
+        line,
+        english(result),
+        startingMeasure(result, 100, units),
+      ),
     }));
     const { result, measure } = measured.find((m) => m.measure) ?? measured[0];
     if (!measure) {
@@ -149,7 +232,13 @@ export function matchIngredients(
     }
     // Food types are asked for, not guessed.
     if (showTiers && result.tier === null) {
-      unread.push({ text: line.text, reason: LineProblem.NoType, result });
+      // Opens on the amount that was read.
+      const { unit, quantity } = measure;
+      unread.push({
+        text: line.text,
+        reason: LineProblem.NoType,
+        result: { ...result, last: { unit, quantity } },
+      });
       continue;
     }
     items.push({

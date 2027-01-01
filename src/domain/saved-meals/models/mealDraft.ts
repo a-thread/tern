@@ -40,6 +40,7 @@ export enum LineProblem {
   NoAmount = 'noAmount',
   NoType = 'noType',
   OnlyCooked = 'onlyCooked',
+  NoRoom = 'noRoom',
 }
 
 /** A pasted line that couldn't be added; `result` is the food it seemed to name. */
@@ -47,6 +48,8 @@ export type UnreadLine = {
   text: string;
   reason: LineProblem;
   result?: SearchResult;
+  /** What to search for when no food was found. */
+  query?: string;
 };
 
 export type PastedMeal = {
@@ -94,11 +97,19 @@ export const draftFromPaste = (pasted: PastedMeal): MealDraft => ({
   items: pasted.items.slice(0, SavedMealLimits.MAX_ITEMS),
   servings: cleanServings(pasted.servings),
   servingsUnread: pasted.servings === null,
-  unread: pasted.unread,
+  // Foods that don't fit stay listed rather than disappearing.
+  unread: [
+    ...pasted.unread,
+    ...pasted.items.slice(SavedMealLimits.MAX_ITEMS).map((i) => ({
+      text: i.pastedLine ?? i.name,
+      reason: LineProblem.NoRoom,
+      query: i.name,
+    })),
+  ],
 });
 
 export const isDraftDirty = (d: MealDraft) =>
-  fingerprint(d.name, d.items, d.servings) !== d.original;
+  !!d.unread?.length || fingerprint(d.name, d.items, d.servings) !== d.original;
 
 /** A message for the user, or null when the draft can be saved. */
 export function validateDraft(d: MealDraft, meals: SavedMeal[]): string | null {

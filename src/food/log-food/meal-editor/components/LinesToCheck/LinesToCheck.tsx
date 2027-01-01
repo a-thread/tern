@@ -7,12 +7,14 @@ import { GroupLabel } from '@shared/components/ui';
 import { t } from '@shared/i18n/i18n';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import type { UnreadLine } from '@/domain/saved-meals/models/mealDraft';
+import { SavedMealLimits } from '@/domain/saved-meals/models/savedMeals';
 
 /** Pasted lines that weren't added, each to finish by hand or leave out. */
 export function LinesToCheck({ onFix }: { onFix: (line: UnreadLine) => void }) {
   const s = useStyles();
   const { draft, leaveOutLine } = useSavedMeals();
   if (!draft?.unread?.length) return null;
+  const full = draft.items.length >= SavedMealLimits.MAX_ITEMS;
   return (
     <>
       <GroupLabel>{t('food.linesToCheck.toCheck')}</GroupLabel>
@@ -25,16 +27,18 @@ export function LinesToCheck({ onFix }: { onFix: (line: UnreadLine) => void }) {
                 {t(`food.linesToCheck.${line.reason}`)}
               </Text>
             </View>
-            <Pressable
-              accessibilityRole='button'
-              accessibilityLabel={t('food.linesToCheck.addLine', {
-                line: line.text,
-              })}
-              onPress={() => onFix(line)}
-              hitSlop={10}
-            >
-              <Text style={s.add}>{t('shared.action.add')}</Text>
-            </Pressable>
+            {full ? null : (
+              <Pressable
+                accessibilityRole='button'
+                accessibilityLabel={t('food.linesToCheck.addLine', {
+                  line: line.text,
+                })}
+                onPress={() => onFix(line)}
+                hitSlop={10}
+              >
+                <Text style={s.add}>{t('shared.action.add')}</Text>
+              </Pressable>
+            )}
             <Pressable
               accessibilityRole='button'
               accessibilityLabel={t('food.linesToCheck.leaveOutLine', {

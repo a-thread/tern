@@ -1,7 +1,11 @@
 import { act, renderHook } from '@testing-library/react-native';
 
-import { LineProblem } from '../models/mealDraft';
-import type { SavedMeal, SavedMealItem } from '../models/savedMeals';
+import { isDraftDirty, LineProblem } from '../models/mealDraft';
+import {
+  SavedMealLimits,
+  type SavedMeal,
+  type SavedMealItem,
+} from '../models/savedMeals';
 import { useMealDraft } from './useMealDraft';
 
 const egg: SavedMealItem = {
@@ -46,4 +50,45 @@ it('finishes pasted lines and saves the meal without the pasted text', async () 
   });
   expect(saved[0].items.map((i) => i.name)).toEqual(['Egg', 'Garlic']);
   expect(saved[0].items.some((i) => 'pastedLine' in i)).toBe(false);
+});
+
+it('keeps lines that do not fit in a full meal', async () => {
+  const { result } = await renderHook(() =>
+    useMealDraft({ current: [] }, () => {}),
+  );
+  const items = Array.from({ length: SavedMealLimits.MAX_ITEMS + 1 }, () => ({
+    ...egg,
+    pastedLine: '2 eggs',
+  }));
+  await act(() =>
+    result.current.startPastedDraft({
+      name: '',
+      servings: 1,
+      items,
+      unread: [],
+    }),
+  );
+  await act(() => {
+    result.current.fixLine(result.current.draft!.unread![0]);
+    result.current.addDraftItem(egg);
+  });
+  expect(result.current.draft?.items).toHaveLength(SavedMealLimits.MAX_ITEMS);
+  expect(result.current.draft?.unread).toEqual([
+    { text: '2 eggs', reason: LineProblem.NoRoom, query: 'Egg' },
+  ]);
+});
+
+it('counts lines to check as something to lose', async () => {
+  const { result } = await renderHook(() =>
+    useMealDraft({ current: [] }, () => {}),
+  );
+  await act(() =>
+    result.current.startPastedDraft({
+      name: '',
+      servings: null,
+      items: [],
+      unread: [flour],
+    }),
+  );
+  expect(isDraftDirty(result.current.draft!)).toBe(true);
 });

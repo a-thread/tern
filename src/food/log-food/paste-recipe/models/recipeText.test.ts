@@ -46,3 +46,16 @@ describe('readRecipe', () => {
     });
   });
 });
+
+it('only reads a serving count where a number follows directly', () => {
+  const recipe = readRecipe(
+    'For the sauce:\n1 cup milk\nPrep time: 10 mins\nServe with 2 limes',
+  );
+  expect(recipe.servings).toBeNull();
+  expect(recipe.lines.map((l) => l.text)).toEqual([
+    '1 cup milk',
+    'Serve with 2 limes',
+  ]);
+  expect(readRecipe('Serves about 4\n1 cup milk').servings).toBe(4);
+  expect(readRecipe('Para 4 porciones\n1 taza de leche').servings).toBe(4);
+});

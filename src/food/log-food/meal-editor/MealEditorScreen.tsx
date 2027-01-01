@@ -22,6 +22,8 @@ import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import {
   isDraftDirty,
   scaledTotals,
+  validateDraft,
+  type UnreadLine,
 } from '@/domain/saved-meals/models/mealDraft';
 import { SavedMealLimits } from '@/domain/saved-meals/models/savedMeals';
 import { Servings } from '@/domain/food/models/servings';
@@ -29,7 +31,6 @@ import { quantityText } from '@/domain/food/models/measure';
 import { servingLabelText } from '@/domain/food/models/portionText';
 import type { LogFoodStackParamList } from '../navigation';
 import { LinesToCheck } from './components/LinesToCheck/LinesToCheck';
-import type { UnreadLine } from '@/domain/saved-meals/models/mealDraft';
 import { Meal } from '@/domain/food/models/foodEntry';
 import { confirm } from '@shared/utils/confirm';
 import { t } from '@shared/i18n/i18n';
@@ -53,6 +54,7 @@ export default function MealEditorScreen({ navigation }: Props) {
     discardDraft,
     commitDraft,
     fixLine,
+    meals,
   } = useSavedMeals();
   const [error, setError] = React.useState<string | null>(null);
   // Foods are added from the search screen, so a "no foods" error is cleared when they arrive.
@@ -112,6 +114,9 @@ export default function MealEditorScreen({ navigation }: Props) {
 
   const save = () => {
     const count = draft.unread?.length;
+    // A missing name is said first, not after agreeing to leave lines out.
+    const problem = validateDraft(draft, meals);
+    if (problem) return setError(problem);
     if (!count) return commit();
     confirm({
       title: t('food.mealEditor.leaveLinesOut', { count }),
@@ -128,7 +133,7 @@ export default function MealEditorScreen({ navigation }: Props) {
     const params = { meal: Meal.Breakfast, pick: true };
     if (line.result)
       navigation.push('FoodDetail', { ...params, result: line.result });
-    else navigation.push('Search', params);
+    else navigation.push('Search', { ...params, query: line.query });
   };
 
   const addFood = () => {

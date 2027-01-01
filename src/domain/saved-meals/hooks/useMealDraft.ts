@@ -120,12 +120,15 @@ export function useMealDraft(
       const d = draftRef.current ?? emptyDraft();
       const line = fixing.current;
       fixing.current = null;
+      const items = addItem(
+        d.items,
+        line ? { ...item, pastedLine: line.text } : item,
+      );
+      // A full meal takes nothing, so its line stays.
+      if (items === d.items) return;
       changeDraft({
         ...d,
-        items: addItem(
-          d.items,
-          line ? { ...item, pastedLine: line.text } : item,
-        ),
+        items,
         unread: d.unread?.filter((u) => u !== line),
       });
     },

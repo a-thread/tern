@@ -1,5 +1,6 @@
 import {
   buildCommonIndex,
+  inLanguage,
   type CommonFood,
 } from '@/domain/common-foods/models/commonFoods';
 import { LineProblem } from '@/domain/saved-meals/models/mealDraft';
@@ -7,9 +8,8 @@ import { Units } from '@shared/utils/units';
 import { matchIngredients } from './matchIngredient';
 import { readRecipe } from './recipeText';
 
-const index = buildCommonIndex(
-  require('@/domain/common-foods/commonFoods.json') as CommonFood[],
-);
+const foods = require('@/domain/common-foods/commonFoods.json') as CommonFood[];
+const index = buildCommonIndex(foods);
 const match = (text: string, showTiers = true) =>
   matchIngredients(readRecipe(text).lines, index, {
     units: Units.Imperial,
@@ -35,7 +35,7 @@ describe('matchIngredients', () => {
 
   it('never counts part of a food, or a dry food as cooked', () => {
     const { items, unread } = match('2 chicken breasts\n200 g rice noodles');
-    expect(items.map((i) => i.measure!.unit)).toEqual(['breast']);
+    expect(items.map((i) => i.measure!.unit)).toEqual(['medium breast']);
     expect(unread.map((u) => u.reason)).toEqual([LineProblem.OnlyCooked]);
   });
 
@@ -59,6 +59,56 @@ describe('matchIngredients', () => {
     expect(unread.map((u) => u.reason)).toEqual([
       LineProblem.NoAmount,
       LineProblem.NoMatch,
+    ]);
+  });
+});
+
+describe('regressions from review', () => {
+  it.each([
+    ['1/2 tsp pepper', 'Black pepper'],
+    ['2 boneless, skinless chicken breasts', 'Chicken breast'],
+    ['1 stick butter', 'Butter'],
+    ['8 fl oz milk', 'Milk'],
+    ['200 g penne', 'Pasta'],
+    ['1 green pepper', 'Peppers'],
+    ['1 cup unsalted butter', 'Butter'],
+    ['2 garlic cloves, crushed', 'Garlic'],
+    ['2 x 400g tins chopped tomatoes', 'Tomatoes'],
+    ['2 tbsp tomato paste', 'Tomato paste'],
+    ['1 tsp ground cumin', 'Cumin'],
+    ['3/4 cup granulated sugar', 'Sugar'],
+  ])('reads "%s" as %s', (text, name) => {
+    expect(match(text).items.map((i) => i.name)).toEqual([name]);
+  });
+
+  it('keeps the words to search for when nothing is found', () => {
+    expect(match('2 cups xanthan crumbles').unread[0].query).toBe(
+      'xanthan crumbles',
+    );
+  });
+
+  it('measures the cup the line describes', () => {
+    const [walnuts] = match('1/2 cup chopped walnuts').items;
+    expect(walnuts.measure?.unit).toBe('cup, chopped');
+  });
+
+  it('opens a line that needs a type on the amount that was read', () => {
+    const [soy] = match('2 tbsp soy sauce').unread;
+    expect(soy.result?.last).toEqual({ unit: 'tbsp', quantity: 2 });
+  });
+
+  it('counts foods in a translated list', () => {
+    const es = buildCommonIndex(
+      inLanguage(foods, require('@shared/i18n/es/commonFoodNames.json')),
+    );
+    const { items } = matchIngredients(
+      readRecipe('2 huevos\n1 cebolla').lines,
+      es,
+      { units: Units.Imperial, showTiers: true },
+    );
+    expect(items.map((i) => i.measure?.unit)).toEqual([
+      'large egg',
+      'medium onion',
     ]);
   });
 });

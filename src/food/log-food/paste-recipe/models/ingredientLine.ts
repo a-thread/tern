@@ -2,6 +2,7 @@ export enum IngredientUnit {
   Cup = 'cup',
   Tbsp = 'tbsp',
   Tsp = 'tsp',
+  FlOz = 'fl oz',
   Ml = 'ml',
   Litre = 'l',
   Gram = 'g',
@@ -10,6 +11,10 @@ export enum IngredientUnit {
   Pound = 'lb',
   Clove = 'clove',
   Slice = 'slice',
+  Stick = 'stick',
+  Stalk = 'stalk',
+  Can = 'can',
+  Pinch = 'pinch',
 }
 
 export enum IngredientSize {
@@ -29,7 +34,7 @@ export type IngredientLine = {
   food: string;
 };
 
-class Words {
+export class Words {
   static readonly BULLET = /^\s*(?:[-*•·▢☐]+|\d{1,2}[.)](?=\s))\s*/;
 
   static readonly FRACTIONS: Record<string, string> = {
@@ -56,6 +61,7 @@ class Words {
       /^(teaspoons?|tsps?|cucharaditas?|cdtas?|colher(es)? de ch[aá]|colherzinhas?)/i,
       IngredientUnit.Tsp,
     ],
+    [/^(fl\.? ?oz|fluid ounces?)/i, IngredientUnit.FlOz],
     [/^(millilit(er|re)s?|mililitros?|ml)/i, IngredientUnit.Ml],
     [/^(lit(er|re)s?|litros?|l)/i, IngredientUnit.Litre],
     [/^(kilograms?|kilogramos?|quilos?|kilos?|kg)/i, IngredientUnit.Kilo],
@@ -64,6 +70,10 @@ class Words {
     [/^(pounds?|libras?|lbs?)/i, IngredientUnit.Pound],
     [/^(cloves?|dientes?|dentes?)/i, IngredientUnit.Clove],
     [/^(slices?|rebanadas?|rodajas?|fatias?)/i, IngredientUnit.Slice],
+    [/^(sticks?)/i, IngredientUnit.Stick],
+    [/^(stalks?|ribs? of|talos?)/i, IngredientUnit.Stalk],
+    [/^(cans?|tins?|latas?)/i, IngredientUnit.Can],
+    [/^(pinch(es)?|dash(es)?|pizcas?|pitadas?)/i, IngredientUnit.Pinch],
   ];
 
   static readonly SIZES: [RegExp, IngredientSize][] = [
@@ -72,38 +82,102 @@ class Words {
     [/^(large|big|grandes?)$/i, IngredientSize.Large],
   ];
 
-  static readonly UNMEASURED = /\b(to taste|as needed|al gusto|a gosto)\b/i;
-}
+  // How full the cup or spoon is, which comes before the unit.
+  static readonly FILL = /^(heaped|heaping|level|rounded|scant)\s+/i;
 
-// "2 (14 oz) cans tomatoes": the size in brackets is what's measured.
-const PACKAGED =
-  /^(\d+)\s*\(\s*(\d+(?:\.\d+)?)[\s-]*(oz|ounces?|g|ml)\.?\s*\)\s*(?:cans?|jars?|packages?|pkgs?)\s+/i;
+  /** Words for the cut, state or kind, which the food can be found without. */
+  static readonly DESCRIBING =
+    /^(fresh|freshly|finely|roughly|thinly|frozen|dried|ground|ripe|packed|chopped|minced|diced|sliced|grated|shredded|crushed|drained|peeled|softened|melted|boneless|skinless|light|salted|unsalted|granulated|semisweet|semi-sweet|basmati|jasmine|fresc[oa]s?|picad[oa]s?|rallad[oa]s?|ralad[oa]s?)$/i;
+
+  // "garlic cloves" and "celery sticks" name the unit after the food.
+  static readonly TRAILING_UNIT: [RegExp, IngredientUnit][] = [
+    [/^(garlic) cloves?$/i, IngredientUnit.Clove],
+    [/^(celery) (?:sticks?|stalks?)$/i, IngredientUnit.Stalk],
+  ];
+
+  // "a pinch", "one onion": one, written as a word.
+  static readonly ONE = /^(a|an|one|un|una|um|uma)\s+/i;
+
+  // "1 x large egg": the x only counts.
+  static readonly TIMES = /^(\d+)\s*[x×]\s+(?=\D)/i;
+
+  // "200g/7oz": the same amount again in other units.
+  static readonly ALSO =
+    /^\s*\/\s*[\d.,\/]+\s*(fl\.? ?oz|oz|lbs?|kg|g|ml|cups?)\b/i;
+
+  static readonly UNMEASURED = /\b(to taste|as needed|al gusto|a gosto)\b/i;
+
+  // "2 (14 oz) cans", "1 can (14 oz)", "2 x 400g tins": the size of each is what's measured.
+  static readonly PACKAGED =
+    /^(\d+)\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s*)?(?:\(\s*|[x×]\s*(?=\d))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|g|ml)\b\.?\s*\)?\s*(?:(?:cans?|tins?|jars?|packages?|pkgs?)\s+)?/i;
+
+  static readonly NUMBER = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)`;
+
+  static readonly AMOUNT = new RegExp(
+    `^${Words.NUMBER}(\\s*(?:-|–|to\\b|a\\b|o\\b|ou\\b|or\\b)\\s*${Words.NUMBER})?(?!\\d|[.,]\\d|-[a-z])\\s*`,
+    'i',
+  );
+
+  // "1-1/2", "1 and 1/2" and "1 y 1/2" are one and a half, not a range.
+  static readonly MIXED = /^(\d+)\s*(?:-|and\b|&|y\b|e\b)\s*(?=\d+\/\d)/i;
+}
 
 const unpacked = (text: string) =>
   text.replace(
-    PACKAGED,
+    Words.PACKAGED,
     (_, count: string, size: string, unit: string) =>
       `${Number(count) * Number(size)} ${unit} `,
   );
-
-const NUMBER = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)`;
-const AMOUNT = new RegExp(
-  `^${NUMBER}(\\s*(?:-|–|to\\b|a\\b|o\\b|ou\\b|or\\b)\\s*${NUMBER})?\\s*`,
-  'i',
-);
 
 function toNumber(text: string): number | null {
   const parts = text.trim().split(/\s+/);
   let total = 0;
   for (const part of parts) {
     const [top, bottom] = part.split('/');
-    // "1,000" is a thousand; "1,5" is one and a half.
-    const plain = /^\d{1,3},\d{3}$/.test(top)
-      ? top.replace(',', '')
+    // "1,000" and "1.000" are a thousand; "1,5" and "0,125" are decimals.
+    const plain = /^[1-9]\d{0,2}[.,]\d{3}$/.test(top)
+      ? top.replace(/[.,]/, '')
       : top.replace(',', '.');
     total += bottom ? Number(top) / Number(bottom) : Number(plain);
   }
   return Number.isFinite(total) && total > 0 ? total : null;
+}
+
+/** The words naming the food: sizes noted and removed, and anything after its comma dropped. */
+function foodWords(text: string) {
+  let size: IngredientSize | null = null;
+  const parts = text
+    .replace(Words.UNMEASURED, ' ')
+    // "milk or water" is read as the first of them.
+    .replace(/\s(or|o|ou)\s.*$/i, '')
+    .split(',')
+    .map((part) =>
+      part
+        .trim()
+        .replace(/^(of|de|do|da)\s+/i, '')
+        .split(/\s+/)
+        .filter((word) => {
+          const known = Words.SIZES.find(([pattern]) => pattern.test(word));
+          if (known) size = known[1];
+          return !known && word !== '';
+        }),
+    );
+  // "boneless, skinless chicken": a part that only describes isn't the food yet.
+  const named = parts.find((words) =>
+    words.some((word) => !Words.DESCRIBING.test(word)),
+  );
+  return { food: (named ?? []).join(' '), size: size as IngredientSize | null };
+}
+
+/** The unit `text` starts with, and what follows it. */
+function leadingUnit(text: string) {
+  for (const [pattern, unit] of Words.UNITS) {
+    const found = pattern.exec(text);
+    // A whole word only, so the "l" of "lemons" isn't litres.
+    if (!found || /^\p{L}/u.test(text.slice(found[0].length))) continue;
+    return { unit, rest: text.slice(found[0].length).replace(/^\./, '') };
+  }
+  return null;
 }
 
 export function parseIngredientLine(raw: string): IngredientLine {
@@ -112,39 +186,36 @@ export function parseIngredientLine(raw: string): IngredientLine {
     .replace(/[½⅓⅔¼¾⅛]/g, (f) => ` ${Words.FRACTIONS[f]} `)
     .replace(/\([^)]*\)/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim()
+    .replace(Words.MIXED, '$1 ')
+    .replace(Words.ONE, '1 ')
+    .replace(Words.TIMES, '$1 ');
 
   let quantity: number | null = null;
-  const amount = AMOUNT.exec(rest);
+  let unit: IngredientUnit | null = null;
+  let size: IngredientSize | null = null;
+  const amount = Words.AMOUNT.exec(rest);
   if (amount) {
     quantity = amount[2] ? null : toNumber(amount[1]);
-    rest = rest.slice(amount[0].length);
-  }
-
-  let unit: IngredientUnit | null = null;
-  if (amount) {
-    for (const [pattern, value] of Words.UNITS) {
-      const found = pattern.exec(rest);
-      // A whole word only, so the "l" of "lemons" isn't litres.
-      if (!found || /^\p{L}/u.test(rest.slice(found[0].length))) continue;
-      unit = value;
-      rest = rest.slice(found[0].length).replace(/^\./, '');
-      break;
+    rest = rest.slice(amount[0].length).replace(Words.FILL, '');
+    // "2 large cloves": the size sits between the number and the unit.
+    const [first, ...after] = rest.split(' ');
+    const sized = Words.SIZES.find(([pattern]) => pattern.test(first));
+    if (sized) {
+      size = sized[1];
+      rest = after.join(' ');
     }
+    const found = leadingUnit(rest);
+    if (found) ({ unit, rest } = found);
+    rest = rest.replace(Words.ALSO, '');
   }
 
-  let size: IngredientSize | null = null;
-  const words = rest
-    .replace(Words.UNMEASURED, ' ')
-    .split(',')[0]
-    .trim()
-    .replace(/^(of|de|do|da)\s+/i, '')
-    .split(/\s+/)
-    .filter((word) => {
-      const known = Words.SIZES.find(([pattern]) => pattern.test(word));
-      if (known) size = known[1];
-      return !known && word !== '';
-    });
-
-  return { text, quantity, unit, size, food: words.join(' ') };
+  const named = foodWords(rest.trim());
+  let { food } = named;
+  for (const [pattern, trailing] of Words.TRAILING_UNIT) {
+    if (unit || !pattern.test(food)) continue;
+    unit = trailing;
+    food = food.replace(pattern, '$1');
+  }
+  return { text, quantity, unit, size: size ?? named.size, food };
 }

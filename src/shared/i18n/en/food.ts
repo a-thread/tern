@@ -27,6 +27,7 @@ export const food = {
     fullnessHowYouFeel: 'Fullness, how you feel, and a note',
   },
   linesToCheck: {
+    noRoom: 'Meal is full',
     onlyCooked: 'Only listed cooked. Check the amount',
     toCheck: 'To check',
     noMatch: 'Not found',

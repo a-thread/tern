@@ -29,6 +29,7 @@ export const food: Messages<typeof en> = {
     fullnessHowYouFeel: 'Saciedad, cómo te sientes y una nota',
   },
   linesToCheck: {
+    noRoom: 'La comida está llena',
     onlyCooked: 'Solo figura cocido. Revisa la cantidad',
     toCheck: 'Por revisar',
     noMatch: 'No encontrado',
