@@ -5,7 +5,7 @@ import type { CommonFood } from './models/commonFoods';
  * The published list's version (a hash of it), so signing in doesn't download the same list
  * again. A test checks it against commonFoods.json.
  */
-export const BUNDLED_VERSION = 'dc5bd1460b194787';
+export const BUNDLED_VERSION = '8e5e34729474546f';
 
 /** The full list, shipped in the app: the shared table needs a sign-in, and search is free. */
 export function createBundledCommonFoodsRepository(): CommonFoodsRepository {

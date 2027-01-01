@@ -244,5 +244,11 @@
   {"name": "Coconut", "matchDetail": "packaged", "rename": "Shredded coconut", "detail": "", "rank": 173, "tier": 3},
   {"name": "Coconut meat", "matchDetail": "dried, not sweetened", "rename": "Unsweetened coconut", "detail": "", "portions": [{"label": "cup", "grams": 93}, {"label": "tbsp", "grams": 5.8}], "rank": 174, "tier": 1},
   {"name": "Baking chocolate", "matchDetail": "unsweetened, squares", "detail": "dry", "rank": 175, "tier": 3},
-  {"name": "Cranberry juice blend", "matchDetail": "100% juice", "rename": "Cranberry juice", "detail": "", "rank": 176, "tier": 1}
+  {"name": "Cranberry juice blend", "matchDetail": "100% juice", "rename": "Cranberry juice", "detail": "", "rank": 176, "tier": 1},
+  {"name": "Chickpeas", "matchDetail": "mature seeds, canned, drained, rinsed in tap water", "detail": "canned", "rank": 182, "tier": 3},
+  {"name": "Black beans", "matchDetail": "mature seeds, cooked, boiled, without salt", "detail": "canned", "rank": 183, "tier": 3},
+  {"name": "Kidney beans", "matchDetail": "red, mature seeds, canned, drained solids", "detail": "canned", "rank": 184, "tier": 3},
+  {"name": "Pinto beans", "matchDetail": "canned, drained solids", "detail": "canned", "rank": 185, "tier": 3},
+  {"name": "White beans", "matchDetail": "mature seeds, cooked, boiled, without salt", "detail": "canned", "rank": 186, "tier": 3},
+  {"name": "Lentils", "matchDetail": "mature seeds, cooked, boiled, without salt", "detail": "canned", "rank": 187, "tier": 3}
 ]
