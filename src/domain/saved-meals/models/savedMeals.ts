@@ -21,6 +21,8 @@ import { t } from '@shared/i18n/i18n';
 export type SavedMealItem = Omit<FoodEntry, 'id' | 'meal'> & {
   /** A homemade batch: one item for the whole pot, its share logged by weight. */
   batch?: boolean;
+  /** The pasted line it was read from. Kept on a draft only, never saved. */
+  pastedLine?: string;
 };
 
 export type SavedMeal = {

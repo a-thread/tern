@@ -26,6 +26,24 @@ export const food = {
     howWasIt: 'How was it?',
     fullnessHowYouFeel: 'Fullness, how you feel, and a note',
   },
+  linesToCheck: {
+    noRoom: 'Meal is full',
+    onlyCooked: 'Only listed cooked. Check the amount',
+    toCheck: 'To check',
+    noMatch: 'Not found',
+    noAmount: 'Add the amount',
+    noType: 'Choose a food type',
+    leaveOut: 'Leave out',
+    addLine: 'Add {{line}}',
+    leaveOutLine: 'Leave out {{line}}',
+  },
+  pasteRecipe: {
+    title: 'Paste a recipe',
+    oneOnEachLine: 'One ingredient on each line',
+    example:
+      'Apple crisp\nServes 8\n5 cups apples\n1/2 cup flour\n1 tsp cinnamon',
+    noFoodsFound: 'No foods found. Put each ingredient on its own line.',
+  },
   mealServingsRow: {
     makes: 'Makes',
     moreThan1Makes: 'More than 1 makes it a recipe, logged by the serving',
@@ -166,6 +184,8 @@ export const food = {
     addToMeal: 'Add to {{meal}}',
   },
   foodDetail: {
+    update: 'Update',
+    changeFood: 'Change food',
     details: 'Details',
     calories: 'calories',
     protein: 'protein',
@@ -231,6 +251,12 @@ export const food = {
     saveAndLog: 'Save and log',
   },
   mealEditor: {
+    edit: 'Edit {{name}}',
+    pastedLine: '“{{line}}”',
+    leaveLinesOut_one: 'Leave {{count}} line out?',
+    leaveLinesOut_other: 'Leave {{count}} lines out?',
+    linesStillToCheck: 'Lines still to check won’t be saved.',
+    checkServings: 'Check how many servings this makes.',
     meal: 'Meal',
     thereIsNoMeal: 'There is no meal open.',
     discardChanges: 'Discard changes?',
@@ -241,6 +267,8 @@ export const food = {
     saved: 'Saved “{{name}}”',
     updated: 'Updated “{{name}}”',
     newMeal: 'New meal',
+    pasteRecipe: 'Paste a recipe',
+    noFoodsYet: 'Foods',
     editMeal: 'Edit meal',
     name: 'Name',
     eGPostRun: 'e.g. Post-run snack',
@@ -331,7 +359,7 @@ export const food = {
     showMore: 'Show more',
   },
   logFoodMealsTab: {
-    newMeal: 'New meal',
+    newMeal: 'New meal or recipe',
     yourMeals: 'Your meals',
     recentMeals: 'Recent meals',
     nothingMatches: 'Nothing matches “{{trimmed}}”.',
@@ -360,6 +388,7 @@ export const food = {
     packagedFoods: 'packaged foods',
   },
   logFood: {
+    adding: 'Adding “{{line}}”',
     addFoodToMeal: 'Add food to meal',
     addTo: 'Add to {{meal}}',
     review: 'Review ({{inMealCount}})',

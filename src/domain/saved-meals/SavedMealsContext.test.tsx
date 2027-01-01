@@ -7,8 +7,12 @@ import { dayKey } from '@shared/utils/date';
 import { WaypointsProvider, useWaypoints } from '../waypoints/WaypointsContext';
 import { FoodProvider, useFood } from '../food/FoodContext';
 import { SavedMealsProvider, useSavedMeals } from './SavedMealsContext';
-import { itemsToEntries, snapshotItems } from './models/savedMeals';
-import { isDraftDirty } from './models/mealDraft';
+import {
+  itemsToEntries,
+  snapshotItems,
+  type SavedMealItem,
+} from './models/savedMeals';
+import { isDraftDirty, LineProblem } from './models/mealDraft';
 import { type FoodEntry, Meal } from '../food/models/foodEntry';
 import { WaypointSource } from '../waypoints/models/waypoint';
 
@@ -585,5 +589,49 @@ describe('saving a homemade batch as a recipe', () => {
     expect(outcome).toMatchObject({ ok: false });
     expect(result.current.saved.meals).toHaveLength(1);
     expect(result.current.saved.meals[0].servings).toBe(1);
+  });
+});
+
+describe('finishing a pasted meal', () => {
+  const pasted = (name: string): SavedMealItem => ({
+    name,
+    servings: 1,
+    servingLabel: '30 g',
+    calories: 100,
+    protein: 1,
+    carbs: 1,
+    fat: 1,
+    tier: 1,
+    tierOverridden: false,
+  });
+
+  it('adds a line with the type picked for it, and swaps a food in place', async () => {
+    const { result } = await setup();
+    const line = {
+      text: '2 tbsp mayonnaise',
+      reason: LineProblem.NoType,
+      item: pasted('Mayonnaise'),
+    };
+    act(() =>
+      result.current.saved.startPastedDraft({
+        name: 'Sauce',
+        servings: 1,
+        items: [],
+        unread: [line],
+      }),
+    );
+    act(() => result.current.saved.typeLine(line, 3));
+    expect(result.current.saved.draft?.unread).toEqual([]);
+    expect(result.current.saved.draft?.items).toMatchObject([
+      { name: 'Mayonnaise', tier: 3, pastedLine: line.text },
+    ]);
+
+    act(() => result.current.saved.swapDraftItem(0));
+    expect(result.current.saved.fixingText).toBe(line.text);
+    act(() => result.current.saved.addDraftItem(pasted('Yogurt')));
+    expect(result.current.saved.draft?.items).toMatchObject([
+      { name: 'Yogurt', pastedLine: line.text },
+    ]);
+    expect(result.current.saved.fixingText).toBeUndefined();
   });
 });

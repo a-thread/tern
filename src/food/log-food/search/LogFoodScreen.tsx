@@ -37,7 +37,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   // `pick`: choosing a food for a saved meal being built, not logging to today.
   const { meal, pick: pickMode } = route.params;
   const insets = useSafeAreaInsets();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(route.params.query ?? '');
   const [filter, setFilter] = useState<FoodFilter>(FoodFilter.All);
 
   // Adding a food returns here, so confirm what went in and offer Done. (Not when
@@ -45,7 +45,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   const added = useSessionAdditions();
   const addedMessage = pickMode ? null : describeAdditions(added);
   useAnnounceAddition(addedMessage, navigation);
-  const { draft, startDraft } = useSavedMeals();
+  const { draft, startDraft, fixingText } = useSavedMeals();
   const filters = pickMode
     ? Object.values(FoodFilter).filter((f) => f !== FoodFilter.Meals)
     : Object.values(FoodFilter);
@@ -76,8 +76,9 @@ export default function LogFoodScreen({ navigation, route }: Props) {
       ?.dispatch(StackActions.replace('MealCheckIn', { meal }));
 
   const reviewMeal = () =>
+    // Not just back: "Change food" has a details screen between this and the meal.
     pickMode
-      ? navigation.goBack()
+      ? navigation.popTo('MealEditor')
       : navigation.navigate('MealReview', { meal });
 
   const lookup = useFoodLookup({
@@ -131,6 +132,12 @@ export default function LogFoodScreen({ navigation, route }: Props) {
         }
         busy={filter === FoodFilter.All && lookup.pending}
       />
+
+      {pickMode && fixingText ? (
+        <Text style={s.adding}>
+          {t('food.logFood.adding', { line: fixingText })}
+        </Text>
+      ) : null}
 
       <SegmentedControl
         options={filters}
@@ -215,8 +222,13 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   );
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
+    adding: {
+      ...typography.meta,
+      marginHorizontal: space.lg,
+      marginTop: space.xs,
+    },
     seg: { marginHorizontal: space.lg, marginVertical: space.md },
     ghostBtn: {
       alignItems: 'center',

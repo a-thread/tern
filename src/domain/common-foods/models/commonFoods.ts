@@ -24,6 +24,10 @@ export type CommonFood = {
   rank: number;
   /** A suggested NOVA tier; the person can change it when logging. */
   tier: Tier | null;
+  /** The English name, set when `name` has been translated. */
+  english?: string;
+  /** The English detail, set along with `english`. */
+  englishDetail?: string;
 };
 
 export type CommonFoodName = {
@@ -47,6 +51,8 @@ export function inLanguage(
     return {
       ...food,
       name: n.name,
+      english: food.name,
+      englishDetail: food.detail,
       // A detail the dictionary lacks stays in English, so "raw" and "cooked" still differ.
       ...(n.detail ? { detail: n.detail } : {}),
       aliases: [...(n.aliases ?? []), food.name, ...(food.aliases ?? [])],
@@ -78,15 +84,23 @@ type Entry = { food: CommonFood; result: SearchResult; words: string[] };
 export type CommonFoodIndex = {
   entries: Entry[];
   aliases: Map<string, string[]>;
+  /** English names of the translated foods. */
+  english: Map<string, string>;
+  /** English details of the translated foods. */
+  englishDetails: Map<string, string>;
   /** For spelling correction. */
   vocabulary: Vocabulary;
 };
 
 export function buildCommonIndex(foods: CommonFood[]): CommonFoodIndex {
   const aliases = new Map<string, string[]>();
+  const english = new Map<string, string>();
+  const englishDetails = new Map<string, string>();
   const entries = foods.map((food) => {
     const result = commonFoodToResult(food);
     if (food.aliases?.length) aliases.set(result.id, food.aliases);
+    if (food.english) english.set(result.id, food.english);
+    if (food.englishDetail) englishDetails.set(result.id, food.englishDetail);
     return {
       food,
       result,
@@ -101,17 +115,25 @@ export function buildCommonIndex(foods: CommonFood[]): CommonFoodIndex {
   for (const { words } of entries)
     for (const w of new Set(words))
       vocabulary.set(w, (vocabulary.get(w) ?? 0) + 1);
-  return { entries, aliases, vocabulary };
+  return { entries, aliases, english, englishDetails, vocabulary };
 }
 
 export const emptyCommonIndex: CommonFoodIndex = {
   entries: [],
   aliases: new Map(),
+  english: new Map(),
+  englishDetails: new Map(),
   vocabulary: new Map(),
 };
 
 export const aliasesOf = (index: CommonFoodIndex) => (r: SearchResult) =>
   index.aliases.get(r.id) ?? [];
+
+export const englishNameOf = (index: CommonFoodIndex) => (r: SearchResult) =>
+  index.english.get(r.id) ?? r.name;
+
+export const englishDetailOf = (index: CommonFoodIndex) => (r: SearchResult) =>
+  index.englishDetails.get(r.id) ?? r.detail ?? '';
 
 export class CommonSearch {
   /** Enough for the first screen of results. */

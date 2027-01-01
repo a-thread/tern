@@ -28,6 +28,25 @@ export const food: Messages<typeof en> = {
     howWasIt: '¿Qué tal estuvo?',
     fullnessHowYouFeel: 'Saciedad, cómo te sientes y una nota',
   },
+  linesToCheck: {
+    noRoom: 'La comida está llena',
+    onlyCooked: 'Solo figura cocido. Revisa la cantidad',
+    toCheck: 'Por revisar',
+    noMatch: 'No encontrado',
+    noAmount: 'Añade la cantidad',
+    noType: 'Elige un tipo de alimento',
+    leaveOut: 'Omitir',
+    addLine: 'Añadir {{line}}',
+    leaveOutLine: 'Omitir {{line}}',
+  },
+  pasteRecipe: {
+    title: 'Pegar una receta',
+    oneOnEachLine: 'Un ingrediente por línea',
+    example:
+      'Crumble de manzana\nRinde 8\n5 tazas de manzana\n1/2 taza de harina\n1 cucharadita de canela',
+    noFoodsFound:
+      'No se encontraron alimentos. Pon cada ingrediente en su línea.',
+  },
   mealServingsRow: {
     makes: 'Rinde',
     moreThan1Makes: 'Con más de 1 se vuelve receta y se registra por porción',
@@ -169,6 +188,8 @@ export const food: Messages<typeof en> = {
     addToMeal: 'Agregar a {{meal}}',
   },
   foodDetail: {
+    update: 'Actualizar',
+    changeFood: 'Cambiar alimento',
     details: 'Detalles',
     calories: 'calorías',
     protein: 'proteína',
@@ -233,6 +254,12 @@ export const food: Messages<typeof en> = {
     saveAndLog: 'Guardar y registrar',
   },
   mealEditor: {
+    edit: 'Editar {{name}}',
+    pastedLine: '“{{line}}”',
+    leaveLinesOut_one: '¿Omitir {{count}} línea?',
+    leaveLinesOut_other: '¿Omitir {{count}} líneas?',
+    linesStillToCheck: 'Las líneas por revisar no se guardarán.',
+    checkServings: 'Revisa cuántas porciones salen.',
     meal: 'Comida',
     thereIsNoMeal: 'No hay ninguna comida abierta.',
     discardChanges: '¿Descartar cambios?',
@@ -243,6 +270,8 @@ export const food: Messages<typeof en> = {
     saved: 'Se guardó “{{name}}”',
     updated: 'Se actualizó “{{name}}”',
     newMeal: 'Nueva comida',
+    pasteRecipe: 'Pegar una receta',
+    noFoodsYet: 'Alimentos',
     editMeal: 'Editar comida',
     name: 'Nombre',
     eGPostRun: 'p. ej., Snack después de correr',
@@ -334,7 +363,7 @@ export const food: Messages<typeof en> = {
     showMore: 'Ver más',
   },
   logFoodMealsTab: {
-    newMeal: 'Nueva comida',
+    newMeal: 'Nueva comida o receta',
     yourMeals: 'Tus comidas',
     recentMeals: 'Comidas recientes',
     nothingMatches: 'No hay resultados para “{{trimmed}}”.',
@@ -363,6 +392,7 @@ export const food: Messages<typeof en> = {
     packagedFoods: 'alimentos envasados',
   },
   logFood: {
+    adding: 'Añadiendo “{{line}}”',
     addFoodToMeal: 'Agregar alimento a la comida',
     addTo: 'Agregar a {{meal}}',
     review: 'Revisar ({{inMealCount}})',

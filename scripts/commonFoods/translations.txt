@@ -1530,6 +1530,45 @@ Cayenne pepper ; Pimienta de cayena {f} | hojuelas de chile, ají molido ; Pimen
 Sage ; Salvia {f} ; Sálvia {f}
 Turmeric ; Cúrcuma {f} ; Cúrcuma {f} | açafrão-da-terra
 Nutmeg ; Nuez moscada {f} ; Noz-moscada {f}
+Ground ginger ; Jengibre molido ; Gengibre em pó
+Allspice ; Pimienta de Jamaica {f} ; Pimenta-da-jamaica {f}
+Ground cloves ; Clavo molido ; Cravo-da-índia em pó
+Coriander seed ; Semilla de cilantro {f} ; Semente de coentro {f}
+Fennel seed ; Semilla de hinojo {f} ; Semente de funcho {f}
+Mustard seed ; Semilla de mostaza {f} ; Semente de mostarda {f}
+Pumpkin pie spice ; Especias para pastel de calabaza {fp} ; Especiarias para torta de abóbora {fp}
+Poultry seasoning ; Sazonador para aves ; Tempero para aves
+Cream of tartar ; Crémor tártaro ; Cremor tártaro
+Green chiles ; Chiles verdes en lata {p} ; Pimentas verdes em lata {fp}
+Capers ; Alcaparras {fp} ; Alcaparras {fp}
+Sweetened condensed milk ; Leche condensada {f} ; Leite condensado
+Sriracha ; Salsa sriracha {f} ; Molho sriracha
+Arrowroot flour ; Harina de arrurruz {f} ; Farinha de araruta {f}
+Chickpea flour ; Harina de garbanzo {f} ; Farinha de grão-de-bico {f}
+Pigeon peas ; Gandules {p} ; Feijão-guandu
+Romano cheese ; Queso romano ; Queijo romano
+Baking chocolate ; Chocolate para repostería sin azúcar ; Chocolate culinário sem açúcar
+Canned pumpkin ; Calabaza en puré enlatada {f} ; Purê de abóbora em lata
+Dried cranberries ; Arándanos rojos secos {p} ; Cranberries secas {fp}
+Dried cherries ; Cerezas secas {fp} ; Cerejas secas {fp}
+White pepper ; Pimienta blanca {f} ; Pimenta branca {f}
+Raw Italian sausage ; Salchicha italiana cruda {f} ; Linguiça italiana crua {f}
+Canned corn ; Maíz en lata ; Milho em lata
+Creamed corn ; Maíz en crema ; Creme de milho
+Hemp seeds ; Semillas de cáñamo {fp} ; Sementes de cânhamo {fp}
+Tomatoes with green chilies ; Tomates con chiles verdes {p} ; Tomates com pimentas verdes {p}
+Milk chocolate ; Chocolate con leche ; Chocolate ao leite
+Stewed tomatoes ; Tomates guisados {p} ; Tomates cozidos em lata {p}
+Prunes ; Ciruelas pasas {fp} ; Ameixas secas {fp}
+Pizza sauce ; Salsa para pizza {f} ; Molho para pizza
+Poppy seeds ; Semillas de amapola {fp} ; Sementes de papoula {fp}
+Fenugreek seeds ; Semillas de fenogreco {fp} ; Sementes de feno-grego {fp}
+Anise seed ; Semillas de anís {fp} ; Sementes de erva-doce {fp}
+Unflavored gelatin ; Gelatina sin sabor {f} ; Gelatina sem sabor {f}
+Condensed cream of celery soup ; Crema de apio condensada {f} ; Creme de aipo condensado
+Shredded coconut ; Coco rallado ; Coco ralado
+Unsweetened coconut ; Coco seco sin azúcar ; Coco seco sem açúcar
+Cranberry juice ; Jugo de arándano rojo ; Suco de cranberry
 
 [details]
 raw ; crudo~ ; cru/crua/crus/cruas

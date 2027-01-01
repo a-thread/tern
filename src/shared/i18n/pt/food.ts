@@ -28,6 +28,25 @@ export const food: Messages<typeof en> = {
     howWasIt: 'Como foi?',
     fullnessHowYouFeel: 'Saciedade, como você se sente e uma nota',
   },
+  linesToCheck: {
+    noRoom: 'A refeição está cheia',
+    onlyCooked: 'Só há cozido. Confira a quantidade',
+    toCheck: 'Para conferir',
+    noMatch: 'Não encontrado',
+    noAmount: 'Informe a quantidade',
+    noType: 'Escolha um tipo de alimento',
+    leaveOut: 'Deixar de fora',
+    addLine: 'Adicionar {{line}}',
+    leaveOutLine: 'Deixar {{line}} de fora',
+  },
+  pasteRecipe: {
+    title: 'Colar uma receita',
+    oneOnEachLine: 'Um ingrediente por linha',
+    example:
+      'Crumble de maçã\nRende 8\n5 xícaras de maçã\n1/2 xícara de farinha\n1 colher de chá de canela',
+    noFoodsFound:
+      'Nenhum alimento encontrado. Coloque cada ingrediente em uma linha.',
+  },
   mealServingsRow: {
     makes: 'Rende',
     moreThan1Makes: 'Mais de 1 vira receita, registrada por porção',
@@ -169,6 +188,8 @@ export const food: Messages<typeof en> = {
     addToMeal: 'Adicionar ao {{meal}}',
   },
   foodDetail: {
+    update: 'Atualizar',
+    changeFood: 'Trocar alimento',
     details: 'Detalhes',
     calories: 'calorias',
     protein: 'proteína',
@@ -232,6 +253,12 @@ export const food: Messages<typeof en> = {
     saveAndLog: 'Salvar e registrar',
   },
   mealEditor: {
+    edit: 'Editar {{name}}',
+    pastedLine: '“{{line}}”',
+    leaveLinesOut_one: 'Deixar {{count}} linha de fora?',
+    leaveLinesOut_other: 'Deixar {{count}} linhas de fora?',
+    linesStillToCheck: 'As linhas para conferir não serão salvas.',
+    checkServings: 'Confira quantas porções rende.',
     meal: 'Refeição',
     thereIsNoMeal: 'Não há nenhuma refeição aberta.',
     discardChanges: 'Descartar alterações?',
@@ -242,6 +269,8 @@ export const food: Messages<typeof en> = {
     saved: '“{{name}}” salva',
     updated: '“{{name}}” atualizada',
     newMeal: 'Nova refeição',
+    pasteRecipe: 'Colar uma receita',
+    noFoodsYet: 'Alimentos',
     editMeal: 'Editar refeição',
     name: 'Nome',
     eGPostRun: 'ex.: Lanche pós-corrida',
@@ -333,7 +362,7 @@ export const food: Messages<typeof en> = {
     showMore: 'Ver mais',
   },
   logFoodMealsTab: {
-    newMeal: 'Nova refeição',
+    newMeal: 'Nova refeição ou receita',
     yourMeals: 'Suas refeições',
     recentMeals: 'Refeições recentes',
     nothingMatches: 'Nada encontrado para “{{trimmed}}”.',
@@ -362,6 +391,7 @@ export const food: Messages<typeof en> = {
     packagedFoods: 'alimentos embalados',
   },
   logFood: {
+    adding: 'Adicionando “{{line}}”',
     addFoodToMeal: 'Adicionar alimento à refeição',
     addTo: 'Adicionar ao {{meal}}',
     review: 'Revisar ({{inMealCount}})',

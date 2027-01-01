@@ -6,6 +6,7 @@ import {
   TextInput,
   ScrollView,
   StyleSheet,
+  Pressable,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -53,21 +54,34 @@ type Props = NativeStackScreenProps<LogFoodStackParamList, 'FoodDetail'>;
 export default function FoodDetailScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const s = useStyles();
-  const { meal: initialMeal, result: searched, pick } = route.params;
+  const { meal: initialMeal, result: searched, pick, itemIndex } = route.params;
   // Sizes search left out: already here if the list fetched them, else on their way.
   const { food: result, loading: sizesLoading } = useFoodSizes(searched);
   const insets = useSafeAreaInsets();
   const { addFoodEntry } = useFood();
-  const { addDraftItem } = useSavedMeals();
+  const { draft, addDraftItem, updateDraftItem, swapDraftItem, foodToAdd } =
+    useSavedMeals();
+  // The food of the meal being built that this screen is changing.
+  const [editing] = useState(() =>
+    itemIndex === undefined ? undefined : draft?.items[itemIndex],
+  );
   const { showTiers, showTierNumber, showCalories, showMacros, showFiber } =
     useFoodDisplay();
 
   // Gram-sized foods are logged by amount; anything else ("1 bar") by servings.
   const baseGrams = gramsOf(result.servingLabel);
   const { units } = useUnits();
-  const [measure, setMeasure] = useState<Measure | null>(() =>
-    baseGrams !== null ? startingMeasure(result, baseGrams, units) : null,
-  );
+  // Applied again when sizes arrive, as they may bring the unit the pasted line used.
+  const opening = (food: typeof result) =>
+    startingMeasure(
+      pick && !editing ? foodToAdd(food) : food,
+      baseGrams!,
+      units,
+    );
+  const [measure, setMeasure] = useState<Measure | null>(() => {
+    if (editing) return editing.measure ?? null;
+    return baseGrams !== null ? opening(result) : null;
+  });
   // Development only: the portions this food arrived with and the units the picker ended up offering.
   useEffect(() => {
     if (!isFoodApiLogOn()) return;
@@ -86,9 +100,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
     setSettledFor(result);
     if (measure && baseGrams !== null && result.portions?.length)
       setMeasure(
-        touched
-          ? addPortions(measure, result.portions)
-          : startingMeasure(result, baseGrams, units),
+        touched ? addPortions(measure, result.portions) : opening(result),
       );
   }
   const changeMeasure = (next: Measure) => {
@@ -137,10 +149,13 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
       ...amount,
       // With food types hidden in Settings there's no picker, so an unknown type is stored as 1.
       tier: tier ?? 1,
-      tierOverridden: result.tier !== null && tier !== result.tier,
+      tierOverridden:
+        !!editing?.tierOverridden ||
+        (result.tier !== null && tier !== result.tier),
     };
     if (pick) {
-      addDraftItem(food);
+      if (itemIndex === undefined) addDraftItem(food);
+      else updateDraftItem(itemIndex, { ...editing!, ...food });
       // Back to the editor already open underneath, not a second copy of it.
       navigation.popTo('MealEditor');
       return;
@@ -150,7 +165,19 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
     navigation.goBack();
   };
 
+  const changeFood = () => {
+    if (itemIndex === undefined) return;
+    swapDraftItem(itemIndex);
+    navigation.push('Search', {
+      meal: initialMeal,
+      pick: true,
+      query: result.name,
+    });
+  };
+
   function buttonLabel() {
+    if (editing && !needsAmount && !needsTier)
+      return t('food.foodDetail.update');
     if (sizesLoading) return t('food.foodDetail.findingServingSizes');
     if (needsAmount) return t('food.foodDetail.enterAnAmountTo');
     if (needsTier) return t('food.foodDetail.chooseAFoodType');
@@ -173,7 +200,9 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
         title={t('food.foodDetail.details')}
         leftLabel={t('shared.action.back')}
         onLeftPress={() => navigation.goBack()}
-        rightLabel={t('shared.action.add')}
+        rightLabel={
+          editing ? t('food.foodDetail.update') : t('shared.action.add')
+        }
         onRightPress={blocked ? undefined : add}
       />
 
@@ -190,6 +219,24 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
           </Text>
           {result.brand || result.detail ? (
             <Text style={s.brand}>{result.brand ?? result.detail}</Text>
+          ) : null}
+          {editing ? (
+            <View style={s.editing}>
+              <Text style={[s.brand, { flex: 1 }]}>
+                {editing.pastedLine
+                  ? t('food.mealEditor.pastedLine', {
+                      line: editing.pastedLine,
+                    })
+                  : ''}
+              </Text>
+              <Pressable
+                accessibilityRole='button'
+                onPress={changeFood}
+                hitSlop={10}
+              >
+                <Text style={s.change}>{t('food.foodDetail.changeFood')}</Text>
+              </Pressable>
+            </View>
           ) : null}
         </View>
 
@@ -292,7 +339,7 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
               <TierPicker
                 value={tier}
                 onChange={setTier}
-                suggested={result.tier}
+                suggested={editing ? undefined : result.tier}
                 suggestedBy={result.source}
                 showNumber={showTierNumber}
               />
@@ -331,6 +378,8 @@ const useStyles = themedStyles(({ colors, typography }) =>
       lineHeight: 26,
     },
     brand: { ...typography.meta, marginTop: 3 },
+    editing: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md },
+    change: { fontFamily: font.semibold, fontSize: 13.5, color: colors.coral },
     calCard: {
       backgroundColor: colors.card,
       borderRadius: radius.lg,

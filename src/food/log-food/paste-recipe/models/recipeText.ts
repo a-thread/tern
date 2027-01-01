@@ -1,0 +1,118 @@
+import {
+  parseIngredientLine,
+  spreadEach,
+  Words,
+  type IngredientLine,
+} from './ingredientLine';
+
+export type RecipeText = {
+  name: string;
+  /** Null when the text doesn't say how many it serves. */
+  servings: number | null;
+  lines: IngredientLine[];
+};
+
+class Headings {
+  static readonly INGREDIENTS = /^(ingredients?|ingredientes)\s*:?$/i;
+  static readonly METHOD =
+    /^(instructions?|directions?|method|preparation|steps|notes?|nutrition( facts)?|preparaci[oó]n|instrucciones|notas|modo de (preparo|preparaci[oó]n)|preparo)\s*:?$/i;
+  // Only filler may sit before the number: "Serve with 2 limes" isn't a count. A weight,
+  // a volume or a dozen isn't one either. A range gives its first.
+  static readonly SERVINGS =
+    /^(?:serves|servings?|yields?|makes|porciones|raciones|rinde|por[cç][oõ]es|rende|serve)(?:\s*:)?\s*(?:(?:about|approximately|aprox\.?|cerca de|unas|umas)\s+)?(\d{1,3})(?![\d\/]|[.,]\d)(?!\s*(?:\d\/\d\s*)?(?:g|grams?|kg|ml|l|lit(?:er|re)s?|oz|ounces?|lbs?|pounds?|cups?|quarts?|pints?|tbsps?|tablespoons?|dozen|inch)\b)|^(?:(?:for|para)\s+)?(\d{1,3})(?:\s*(?:-|–|to|a|o)\s*\d{1,3})?\s+(?:(?:large|small|generous|hearty)\s+)?(?:servings|people|porciones|raciones|personas|por[cç][oõ]es|pessoas)$/i;
+  // Section names ("For the sauce:") and timings aren't ingredients.
+  static readonly SKIPPED =
+    /^[^\d]*:$|^(for the|para (el|la|los|las|o|a|os|as)) [^\d,]+$|^(prep|cook|total|active)( time)?\s*:|^(prep|cook|total|active) time\b|^tiempo\b|^tempo\b/i;
+  // What it makes, when that isn't a count of servings.
+  static readonly YIELDS = /^(makes|yields?|rinde|rende)\b.*\d/i;
+  // A website's scale and unit buttons, and times without a colon.
+  static readonly PAGE_CONTROLS =
+    /^(?:\d\s?x\s?)+$|^(us customary|metric)$|^(prep|cook|total|active)( time)? \d+ ?(h|hrs?|hours?|m|mins?|minutes?)\b/i;
+  // Websites copy these with the value on the line below.
+  static readonly STACKED =
+    /^(servings|serves|yield|(prep|cook|total|active) time|porciones|raciones|por[cç][oõ]es)\s*:?$/i;
+  static readonly TITLE_LABEL = /^(recipe|receta|receita)\s*:\s*/i;
+  // "Porridge (serves 2)"
+  static readonly TRAILING_LABEL = /\s+recipe$/i;
+  static readonly TIMING = /^(prep|cook|total|active)( time)?\b/i;
+  // "Baba Ganoush Recipe"
+  static readonly BRACKETED = /\s*\(([^()]*)\)$/;
+}
+
+const servingsIn = (row: string): number | null => {
+  // "6 servings (about 1 cup each)": the note isn't part of the count.
+  const said = row.replace(/\([^()]*\)/g, '').trim();
+  const yields = Headings.SERVINGS.exec(said);
+  return yields ? Number(yields[1] ?? yields[2]) : null;
+};
+
+/**
+ * The meal's name, from a first row with no amount. `apart` when a "Recipe:" label, a blank
+ * line, the servings or a heading sets it off; otherwise it may be an ingredient too.
+ */
+function titleOf(text: string) {
+  const [first = ''] = text.trimStart().split(/\r?\n/, 1);
+  const row = first.trim();
+  const bracket = Headings.BRACKETED.exec(row);
+  const servings = bracket ? servingsIn(bracket[1]) : null;
+  const line = parseIngredientLine(
+    row
+      .replace(Headings.TITLE_LABEL, '')
+      .replace(servings === null ? '' : Headings.BRACKETED, ''),
+  );
+  const after = rowsOf(text)[1] ?? '';
+  const apart =
+    Headings.TITLE_LABEL.test(row) ||
+    servings !== null ||
+    Headings.TRAILING_LABEL.test(row) ||
+    servingsIn(after) !== null ||
+    Headings.YIELDS.test(after) ||
+    Headings.INGREDIENTS.test(after) ||
+    Headings.TIMING.test(after);
+  const titled =
+    text.trim().includes('\n') &&
+    line.quantity === null &&
+    !Words.UNMEASURED.test(row) &&
+    ![Headings.INGREDIENTS, Headings.METHOD, Headings.SKIPPED].some((p) =>
+      p.test(line.text),
+    ) &&
+    servingsIn(line.text) === null;
+  const name = line.text.replace(Headings.TRAILING_LABEL, '');
+  return titled ? { name, servings, apart } : null;
+}
+
+/** The text's lines, each stacked label joined to its value. */
+function rowsOf(text: string): string[] {
+  const rows = text
+    .split(/\r?\n/)
+    .map((row) => row.trim().replace(Headings.TITLE_LABEL, ''))
+    .filter(Boolean);
+  for (let i = 0; i < rows.length - 1; i++)
+    if (Headings.STACKED.test(rows[i]))
+      rows.splice(i, 2, `${rows[i]} ${rows[i + 1]}`);
+  return rows;
+}
+
+export function readRecipe(text: string): RecipeText {
+  const title = titleOf(text);
+  let servings = title?.servings ?? null;
+  const lines: IngredientLine[] = [];
+  // A row that may be an ingredient stays listed, so nothing is dropped unseen.
+  for (const row of rowsOf(text).slice(title?.apart ? 1 : 0)) {
+    if (Headings.INGREDIENTS.test(row)) continue;
+    // A page's tabs name the method before any ingredient.
+    if (Headings.METHOD.test(row)) {
+      if (lines.some((l) => l.quantity !== null)) break;
+      continue;
+    }
+    const yields = servingsIn(row);
+    if (yields !== null) servings = yields;
+    else if (
+      ![Headings.SKIPPED, Headings.YIELDS, Headings.PAGE_CONTROLS].some((p) =>
+        p.test(row),
+      )
+    )
+      lines.push(...spreadEach(row).map((each) => parseIngredientLine(each)));
+  }
+  return { name: title?.name ?? '', servings, lines };
+}
