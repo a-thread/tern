@@ -14,6 +14,9 @@ class Sheet {
   static readonly DARK = require('../../../../assets/bird-sprite-dark.png');
   // The same frames filled in, cheek and feather lines too. A plain shape, so half the size.
   static readonly BACKING = require('../../../../assets/bird-sprite-backing.png');
+  // The face alone, so it stays white when the other holes take the page colour.
+  static readonly FACE = require('../../../../assets/bird-sprite-face.png');
+  static readonly FACE_COLOR = '#FFFFFF';
 }
 
 interface BirdArtProps {
@@ -67,14 +70,24 @@ export default function BirdArt({
           }}
         >
           {backing ? (
-            <Image
-              source={Sheet.BACKING}
-              resizeMode='stretch'
-              resizeMethod='none'
-              fadeDuration={0}
-              tintColor={backing}
-              style={[StyleSheet.absoluteFill, styles.sheet]}
-            />
+            <>
+              <Image
+                source={Sheet.BACKING}
+                resizeMode='stretch'
+                resizeMethod='none'
+                fadeDuration={0}
+                tintColor={backing}
+                style={[StyleSheet.absoluteFill, styles.sheet]}
+              />
+              <Image
+                source={Sheet.FACE}
+                resizeMode='stretch'
+                resizeMethod='none'
+                fadeDuration={0}
+                tintColor={Sheet.FACE_COLOR}
+                style={[StyleSheet.absoluteFill, styles.sheet]}
+              />
+            </>
           ) : null}
           <Image
             source={colors === darkColors && !navyCap ? Sheet.DARK : Sheet.SOURCE}
