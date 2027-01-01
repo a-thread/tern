@@ -170,12 +170,16 @@ describe('what a recipe says it makes', () => {
     expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
   });
 
-  it.each(['4 to 6 servings', '4-6 servings', 'Serves 4 to 6', 'Makes 4'])(
-    'reads the servings in "%s"',
-    (said) => {
-      expect(read(said)).toMatchObject({ name: 'Soup', servings: 4 });
-    },
-  );
+  it.each([
+    '4 to 6 servings',
+    '4-6 servings',
+    'Serves 4 to 6',
+    'Makes 4',
+    'Serves 4.',
+    'Serves 4, or 6 as a side',
+  ])('reads the servings in "%s"', (said) => {
+    expect(read(said)).toMatchObject({ name: 'Soup', servings: 4 });
+  });
 
   it.each([
     '1x2x3x',

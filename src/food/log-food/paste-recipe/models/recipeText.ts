@@ -19,7 +19,7 @@ class Headings {
   // Only filler may sit before the number: "Serve with 2 limes" isn't a count. A weight,
   // a volume or a dozen isn't one either. A range gives its first.
   static readonly SERVINGS =
-    /^(?:serves|servings?|yields?|makes|porciones|raciones|rinde|por[cç][oõ]es|rende|serve)(?:\s*:)?\s*(?:(?:about|approximately|aprox\.?|cerca de|unas|umas)\s+)?(\d{1,3})(?![\d.,\/])(?!\s*(?:\d\/\d\s*)?(?:g|grams?|kg|ml|l|lit(?:er|re)s?|oz|ounces?|lbs?|pounds?|cups?|quarts?|pints?|tbsps?|tablespoons?|dozen|inch)\b)|^(?:(?:for|para)\s+)?(\d{1,3})(?:\s*(?:-|–|to|a|o)\s*\d{1,3})?\s+(?:(?:large|small|generous|hearty)\s+)?(?:servings|people|porciones|raciones|personas|por[cç][oõ]es|pessoas)$/i;
+    /^(?:serves|servings?|yields?|makes|porciones|raciones|rinde|por[cç][oõ]es|rende|serve)(?:\s*:)?\s*(?:(?:about|approximately|aprox\.?|cerca de|unas|umas)\s+)?(\d{1,3})(?![\d\/]|[.,]\d)(?!\s*(?:\d\/\d\s*)?(?:g|grams?|kg|ml|l|lit(?:er|re)s?|oz|ounces?|lbs?|pounds?|cups?|quarts?|pints?|tbsps?|tablespoons?|dozen|inch)\b)|^(?:(?:for|para)\s+)?(\d{1,3})(?:\s*(?:-|–|to|a|o)\s*\d{1,3})?\s+(?:(?:large|small|generous|hearty)\s+)?(?:servings|people|porciones|raciones|personas|por[cç][oõ]es|pessoas)$/i;
   // Section names ("For the sauce:") and timings aren't ingredients.
   static readonly SKIPPED =
     /^[^\d]*:$|^(for the|para (el|la|los|las|o|a|os|as)) [^\d,]+$|^(prep|cook|total|active)( time)?\s*:|^(prep|cook|total|active) time\b|^tiempo\b|^tempo\b/i;
