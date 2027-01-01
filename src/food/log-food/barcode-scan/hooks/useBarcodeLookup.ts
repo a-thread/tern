@@ -16,6 +16,8 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
   const [phase, setPhase] = useState<ScanPhase>({
     kind: ScanPhaseKind.Scanning,
   });
+  // The picture chosen, shown in place of the camera while it is what was looked up.
+  const [photo, setPhoto] = useState<string>();
   const busy = useRef(false);
   // Goes up on leaving the screen, so a late answer can't pull them back.
   const visit = useRef(0);
@@ -23,6 +25,7 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
 
   const scanAgain = useCallback(() => {
     busy.current = false;
+    setPhoto(undefined);
     setPhase({ kind: ScanPhaseKind.Scanning });
   }, []);
 
@@ -35,7 +38,7 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     }, [scanAgain]),
   );
 
-  const lookup = async (raw: string) => {
+  const find = async (raw: string) => {
     if (busy.current) return;
     busy.current = true;
     setPhase({ kind: ScanPhaseKind.Looking });
@@ -74,6 +77,11 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     }
   };
 
+  const lookup = (raw: string) => {
+    if (!busy.current) setPhoto(undefined);
+    return find(raw);
+  };
+
   const lookupPhoto = async () => {
     if (busy.current) return;
     // Also stops the camera reading a barcode behind the photo picker.
@@ -87,11 +95,12 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
         busy.current = false;
         return setPhase(before);
       }
+      setPhoto(uri);
       const code = await readBarcodeFromPhoto(uri);
       if (visit.current !== startedOn) return;
       if (code) {
         busy.current = false;
-        return lookup(code);
+        return find(code);
       }
       busy.current = false;
       setPhase({ kind: ScanPhaseKind.NoBarcodeInPhoto });
@@ -103,5 +112,5 @@ export function useBarcodeLookup(onFound: (result: SearchResult) => void) {
     }
   };
 
-  return { phase, lookup, lookupPhoto, scanAgain };
+  return { phase, photo, lookup, lookupPhoto, scanAgain };
 }
