@@ -15,13 +15,19 @@ export type RecipeText = {
 class Headings {
   static readonly INGREDIENTS = /^(ingredients?|ingredientes)\s*:?$/i;
   static readonly METHOD =
-    /^(instructions?|directions?|method|preparation|steps|preparaci[oó]n|instrucciones|modo de (preparo|preparaci[oó]n)|preparo)\s*:?$/i;
-  // Only filler may sit before the number: "Serve with 2 limes" isn't a count.
+    /^(instructions?|directions?|method|preparation|steps|notes?|nutrition( facts)?|preparaci[oó]n|instrucciones|notas|modo de (preparo|preparaci[oó]n)|preparo)\s*:?$/i;
+  // Only filler may sit before the number: "Serve with 2 limes" isn't a count. A weight,
+  // a volume or a dozen isn't one either. A range gives its first.
   static readonly SERVINGS =
-    /^(?:serves|servings?|yields?|makes|porciones|raciones|rinde|por[cç][oõ]es|rende|serve)(?:\s*:)?\s*(?:(?:about|approximately|aprox\.?|cerca de|unas|umas)\s+)?(\d{1,3})|^(?:(?:for|para)\s+)?(\d{1,3})\s+(?:(?:large|small|generous|hearty)\s+)?(?:servings|people|porciones|raciones|personas|por[cç][oõ]es|pessoas)$/i;
+    /^(?:serves|servings?|yields?|makes|porciones|raciones|rinde|por[cç][oõ]es|rende|serve)(?:\s*:)?\s*(?:(?:about|approximately|aprox\.?|cerca de|unas|umas)\s+)?(\d{1,3})(?![\d.,\/])(?!\s*(?:\d\/\d\s*)?(?:g|grams?|kg|ml|l|lit(?:er|re)s?|oz|ounces?|lbs?|pounds?|cups?|quarts?|pints?|tbsps?|tablespoons?|dozen|inch)\b)|^(?:(?:for|para)\s+)?(\d{1,3})(?:\s*(?:-|–|to|a|o)\s*\d{1,3})?\s+(?:(?:large|small|generous|hearty)\s+)?(?:servings|people|porciones|raciones|personas|por[cç][oõ]es|pessoas)$/i;
   // Section names ("For the sauce:") and timings aren't ingredients.
   static readonly SKIPPED =
     /^[^\d]*:$|^(for the|para (el|la|los|las|o|a|os|as)) [^\d,]+$|^(prep|cook|total|active)( time)?\s*:|^(prep|cook|total|active) time\b|^tiempo\b|^tempo\b/i;
+  // What it makes, when that isn't a count of servings.
+  static readonly YIELDS = /^(makes|yields?|rinde|rende)\b.*\d/i;
+  // A website's scale and unit buttons, and times without a colon.
+  static readonly PAGE_CONTROLS =
+    /^(?:\d\s?x\s?)+$|^(us customary|metric)$|^(prep|cook|total|active)( time)? \d+ ?(h|hrs?|hours?|m|mins?|minutes?)\b/i;
   // Websites copy these with the value on the line below.
   static readonly STACKED =
     /^(servings|serves|yield|(prep|cook|total|active) time|porciones|raciones|por[cç][oõ]es)\s*:?$/i;
@@ -58,6 +64,7 @@ function titleOf(text: string) {
     servings !== null ||
     Headings.TRAILING_LABEL.test(row) ||
     servingsIn(after) !== null ||
+    Headings.YIELDS.test(after) ||
     Headings.INGREDIENTS.test(after) ||
     Headings.TIMING.test(after);
   const titled =
@@ -98,7 +105,11 @@ export function readRecipe(text: string): RecipeText {
     }
     const yields = servingsIn(row);
     if (yields !== null) servings = yields;
-    else if (!Headings.SKIPPED.test(row))
+    else if (
+      ![Headings.SKIPPED, Headings.YIELDS, Headings.PAGE_CONTROLS].some((p) =>
+        p.test(row),
+      )
+    )
       lines.push(...spreadEach(row).map((each) => parseIngredientLine(each)));
   }
   return { name: title?.name ?? '', servings, lines };

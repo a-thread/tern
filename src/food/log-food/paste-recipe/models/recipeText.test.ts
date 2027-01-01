@@ -154,3 +154,38 @@ it('reads "1 tsp each" as a line for each food', () => {
     ['salt', 1],
   ]);
 });
+
+describe('what a recipe says it makes', () => {
+  const read = (said: string) =>
+    readRecipe(`Soup\n${said}\nIngredients\n1 onion`);
+
+  it.each([
+    'Makes 2 cups',
+    'Yield: 900 g loaf',
+    'Makes 500 ml',
+    'Makes 1 1/2 dozen cookies',
+  ])('takes no serving count from "%s"', (said) => {
+    const recipe = read(said);
+    expect(recipe).toMatchObject({ name: 'Soup', servings: null });
+    expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
+  });
+
+  it.each(['4 to 6 servings', '4-6 servings', 'Serves 4 to 6', 'Makes 4'])(
+    'reads the servings in "%s"',
+    (said) => {
+      expect(read(said)).toMatchObject({ name: 'Soup', servings: 4 });
+    },
+  );
+
+  it.each([
+    '1x2x3x',
+    'US Customary',
+    'Metric',
+    'Total 10 mins',
+    'Notes\nKeeps for 3 days.',
+    'Nutrition\nCalories: 200',
+  ])('lists nothing for "%s"', (extra) => {
+    const recipe = readRecipe(`Soup\nIngredients\n1 onion\n${extra}`);
+    expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
+  });
+});

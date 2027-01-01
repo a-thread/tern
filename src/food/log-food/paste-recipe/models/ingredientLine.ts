@@ -219,7 +219,7 @@ export class Words {
 
   // "2 (14 oz) cans", "1 can (14 oz)", "2 x 400g tins": the size of each is what's measured.
   static readonly PACKAGED =
-    /^(\d+)\s*(?:(?:cans?|tins?|jars?|bags?|box(?:es)?|packages?|pkgs?|packets?|envelopes?|containers?|cartons?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?(?:-|\s?(?:oz|ounces?)\b)))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*(?:(?:cans?|tins?)\s*)?\)?\s*(?:(?:cans?|tins?|jars?|bags?|box(?:es)?|packages?|pkgs?|packets?|envelopes?|containers?|cartons?|blocks?)\s+)?/i;
+    /^(\d+)\s*(?:(?:cans?|tins?|jars?|bags?|box(?:es)?|packages?|pkgs?|packets?|envelopes?|containers?|cartons?|tubes?|tubs?|logs?|bottles?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?(?:-|\s?(?:oz|ounces?)\b)))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*(?:(?:cans?|tins?)\s*)?\)?\s*(?:(?:cans?|tins?|jars?|bags?|box(?:es)?|packages?|pkgs?|packets?|envelopes?|containers?|cartons?|tubes?|tubs?|logs?|bottles?|blocks?)\s+)?/i;
 
   static readonly NUMBER = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)`;
 
@@ -402,6 +402,8 @@ export function parseIngredientLine(raw: string): IngredientLine {
       .replace(/^[.,](?=\d)/, '0.')
       // "1/ 2" and "1 / 2" are one half, not one or two.
       .replace(/(?<![\d.,])(\d) ?\/ ?(?=[2-8](?![\d.,]))/g, '$1/')
+      // "a ½ cup" is half a cup, not one and a half.
+      .replace(/^an? (?=[½⅓⅔¼¾⅛⅜⅝⅞⅙⅚⅕]|\d\/\d)/i, '')
       // Before cans are unpacked: "Two 14.5-ounce cans".
       .replace(Words.ONE, '1 ')
       .replace(
@@ -506,7 +508,7 @@ export function parseIngredientLine(raw: string): IngredientLine {
       );
     // "1/3 cup or 1 medium onion", "2 large or 3 small apples": the first is measured.
     rest = rest.replace(
-      /^or (?:about )?\d[\d \/.]* ?(?:(?:cups?|pounds?|lbs?|ounces?|oz|kg|grams?|g|ml)\b\.? ?)?(?=\p{L})/iu,
+      /^or (?:about )?\d[\d \/.]* ?(?:(?:cups?|tablespoons?|tbsps?|teaspoons?|tsps?|pounds?|lbs?|ounces?|oz|kg|grams?|g|ml)\b\.? ?)?(?=\p{L})/iu,
       '',
     );
     // "1 1/2 teaspoons tsp olive oil".

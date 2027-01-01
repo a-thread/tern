@@ -62,3 +62,18 @@ it.each([
 ])('reads the amount in "%s"', (text, quantity, unit, food) => {
   expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
 });
+
+it.each([
+  ['a ½ cup milk', 0.5, IngredientUnit.Cup, 'milk'],
+  ['a 1/2 cup milk', 0.5, IngredientUnit.Cup, 'milk'],
+  [
+    '2 cloves or 1 teaspoon minced garlic',
+    2,
+    IngredientUnit.Clove,
+    'minced garlic',
+  ],
+  ['1 tube (16 oz) polenta', 16, IngredientUnit.Ounce, 'polenta'],
+  ['1 log (4 oz) goat cheese', 4, IngredientUnit.Ounce, 'goat cheese'],
+])('finds the food and amount in "%s"', (text, quantity, unit, food) => {
+  expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
+});
