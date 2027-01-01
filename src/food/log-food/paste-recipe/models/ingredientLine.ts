@@ -138,11 +138,11 @@ export class Words {
 
   // What a recipe says about the food after naming it.
   static readonly ASIDE =
-    /\s+(optional|(for|to) (garnish|serving|serve|topping|drizzling)\b.*|I (used|use|like|prefer)\b.*|plus\b.*|para (decorar|servir)\b.*)$/i;
+    /\s+(optional|(for|to) (garnish|serving|serve|topping|drizzling)\b.*|I (used|use|like|prefer)\b.*|plus\b.*|cut (up )?(in|into)\b.*|from (about )?\d.*|para (decorar|servir)\b.*)$/i;
 
   // The cut written after the food, with no comma.
   static readonly TRAILING_CUT =
-    /\s+(minced|chopped|diced|sliced|grated|crushed|peeled|melted|softened|florets)$/i;
+    /\s+(minced|chopped|diced|sliced|grated|crushed|peeled|melted|softened|florets|quartered|halved)$/i;
 
   static readonly UNMEASURED = /\b(to taste|as needed|al gusto|a gosto)\b/i;
 
@@ -224,7 +224,12 @@ function leadingUnit(text: string) {
 }
 
 export function parseIngredientLine(raw: string): IngredientLine {
-  const text = raw.replace(Words.BULLET, '').replace(Words.LINK, '$1').trim();
+  const text = raw
+    .replace(Words.BULLET, '')
+    .replace(Words.LINK, '$1')
+    .trim()
+    // "(2) 25-ounce jars": a bracketed count is still the count.
+    .replace(/^\((\d+)\)/, '$1');
   let rest = unpacked(text.replace(/⁄/g, '/'))
     .replace(/[½⅓⅔¼¾⅛⅜⅝⅞⅙⅚⅕]/g, (f) => ` ${Words.FRACTIONS[f]} `)
     // Portuguese brackets the spoon: "colher (sopa)".

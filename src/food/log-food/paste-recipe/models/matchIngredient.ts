@@ -47,6 +47,12 @@ class Matching {
     [/\b(?:(?:granulated|white) )+sugar\b/i, 'sugar'],
     // The list has no crushed tomatoes, and would offer scalloped ones.
     [/\bcrushed tomatoes\b/i, 'diced tomatoes'],
+    [/^(boneless )?pork (butt|shoulder)$/i, 'pork'],
+    [/\b(red|green|brown) lentils\b/i, 'lentils'],
+    [/^marinara( sauce)?$/i, 'spaghetti sauce'],
+    // "Raw cashews" alone finds an entry listed only by the serving.
+    [/^raw cashews$/i, 'cashews'],
+    [/^lasagn[ae] (noodles?|sheets?)\b.*$/i, 'pasta'],
     [/\bcrab ?meat\b/i, 'crab'],
     [/^(leche|leite) de coco$/i, 'coconut milk'],
     // Pasta shells, not the shellfish the word would find.

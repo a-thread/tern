@@ -424,3 +424,65 @@ describe.each([
     expect(read(lines.bacon).unread[0].reason).toBe(LineProblem.OnlyCooked);
   });
 });
+
+it('reads a vegan lasagna, jars, asides and "8 large servings" included', () => {
+  const recipe = readRecipe(
+    [
+      'The Best Vegan Lasagna',
+      ' 8 large servings',
+      '',
+      '1 cup dried red lentils',
+      '▢ (2) 25-ounce jars marinara sauce',
+      '▢ 1 cup raw cashews',
+      '▢ 14.5 ounce firm tofu patted dry',
+      '▢ 1/2 cup nutritional yeast',
+      '▢ 3 tablespoons fresh lemon juice from about 2 lemons',
+      '▢ 1 box lasagna noodles (about 12 noodles) regular, gluten free or whole grain',
+    ].join('\n'),
+  );
+  const { items, unread } = matchIngredients(recipe.lines, index, {
+    units: Units.Imperial,
+    showTiers: false,
+  });
+  expect([recipe.name, recipe.servings]).toEqual(['The Best Vegan Lasagna', 8]);
+  expect(items.map((i) => i.name)).toEqual([
+    'Lentils',
+    'Spaghetti sauce',
+    'Cashews',
+    'Lemon juice',
+  ]);
+  expect(items[0].calories).toBeGreaterThan(600);
+  expect(unread.map((u) => [u.result?.name ?? null, u.reason])).toEqual([
+    [null, LineProblem.NoMatch],
+    [null, LineProblem.NoMatch],
+    ['Pasta', LineProblem.NoAmount],
+  ]);
+});
+
+it('reads tamales with section headings and cuts written after the food', () => {
+  const recipe = readRecipe(
+    [
+      'Red Chile Pork Tamales (Tamales de Puerco)',
+      'servings',
+      '45',
+      '',
+      'Ingredients',
+      'For the meat',
+      '',
+      '* 5 pounds pork butt cut up into pieces',
+      '* 1 white onion quartered',
+      '',
+      'For the sauce',
+      '* 25 dried guajillo peppers',
+      'Para la masa',
+      '* 2 cups of lard',
+    ].join('\n'),
+  );
+  const { items, unread } = matchIngredients(recipe.lines, index, {
+    units: Units.Imperial,
+    showTiers: false,
+  });
+  expect(recipe.servings).toBe(45);
+  expect(items.map((i) => i.name)).toEqual(['Pork', 'Onions', 'Lard']);
+  expect(unread.map((u) => u.text)).toEqual(['25 dried guajillo peppers']);
+});
