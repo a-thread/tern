@@ -29,6 +29,10 @@ and SR Legacy. [`scripts/buildCommonFoods.ts`](../scripts/buildCommonFoods.ts) d
 - Hand corrections (names, aliases like "oj", ranks, types) live in
   [`scripts/commonFoods/overrides.json`](../scripts/commonFoods/overrides.json). The build lists
   overrides that matched nothing.
+- A food none of the three data sets has goes in
+  [`scripts/commonFoods/branded.json`](../scripts/commonFoods/branded.json), with the per-100 g
+  figures of one label in USDA's Branded Foods and its `fdcId`. Labels round small servings to
+  zero, so spices can't come from there.
 
 To update the list, download the JSON versions of the three from
 [FoodData Central](https://fdc.nal.usda.gov/download-datasets), unzip them, then:
