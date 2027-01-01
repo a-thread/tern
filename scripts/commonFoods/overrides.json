@@ -113,7 +113,7 @@
   {"name": "Sports drink", "matchDetail": "", "rank": 96, "aliases": ["gatorade"]},
   {"name": "Yogurt", "matchDetail": "", "aliases": ["yoghurt"]},
   {"name": "Eggplant", "matchDetail": "raw", "aliases": ["aubergine"]},
-  {"name": "Squash", "matchDetail": "summer, green, zucchini, raw", "rename": "Zucchini", "detail": "raw", "aliases": ["courgette", "zucchini squash"]},
+  {"name": "Squash", "matchDetail": "summer, green, zucchini, raw", "rename": "Zucchini", "detail": "raw", "aliases": ["courgette", "zucchini squash"], "portions": [{"label": "medium squash", "grams": 196},{"label": "small squash", "grams": 118},{"label": "large squash", "grams": 323},{"label": "slice", "grams": 9.9},{"label": "cup, sliced", "grams": 113},{"label": "cup, chopped", "grams": 124}]},
   {"name": "Wonton", "matchDetail": "dumpling or pot sticker, steamed", "rank": 98, "aliases": ["gyoza", "potsticker"], "tier": 3},
   {"name": "Pepperoni", "matchDetail": "", "portions": [{"label": "slice", "grams": 2},{"label": "oz", "grams": 28.35},{"label": "cup", "grams": 140}]},
   {"name": "Pie", "matchDetail": "", "portions": [{"label": "regular slice", "grams": 150},{"label": "large slice", "grams": 250},{"label": "mini/small slice", "grams": 75}]},
@@ -175,5 +175,13 @@
   {"name": "Garlic", "matchDetail": "raw", "tier": 1},
   {"name": "Tomato", "matchDetail": "paste, canned, without salt added", "rename": "Tomato paste", "detail": "", "rank": 119, "tier": 3, "portions": [{"label": "tbsp", "grams": 16}, {"label": "cup", "grams": 262}]},
   {"name": "Spices", "matchDetail": "curry powder", "rename": "Curry powder", "detail": "", "rank": 120, "tier": 1},
-  {"name": "Spices", "matchDetail": "bay leaf", "rename": "Bay leaf", "detail": "", "rank": 121, "tier": 1, "aliases": ["bay leaves"]}
+  {"name": "Spices", "matchDetail": "bay leaf", "rename": "Bay leaf", "detail": "", "rank": 121, "tier": 1, "aliases": ["bay leaves"]},
+  {"name": "Peppers", "matchDetail": "raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
+  {"name": "Peppers", "matchDetail": "sweet, red, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
+  {"name": "Peppers", "matchDetail": "sweet, green, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
+  {"name": "Peppers", "matchDetail": "bell, red, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
+  {"name": "Peppers", "matchDetail": "bell, green, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
+  {"name": "Peppers", "matchDetail": "bell, yellow, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
+  {"name": "Peppers", "matchDetail": "bell, orange, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 164},{"label": "pepper", "grams": 120},{"label": "piece", "grams": 10},{"label": "ring", "grams": 10}]},
+  {"name": "Peppers", "matchDetail": "sweet, yellow, raw", "portions": [{"label": "medium pepper", "grams": 119},{"label": "small pepper", "grams": 74},{"label": "large pepper", "grams": 186},{"label": "pepper", "grams": 120},{"label": "pepper, large", "grams": 186},{"label": "strip", "grams": 5.2}]}
 ]

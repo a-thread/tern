@@ -31,6 +31,30 @@ describe('bundled common foods', () => {
     expect(first).not.toContain('nacho');
   });
 
+  it('weighs a bell pepper and a zucchini as USDA sizes them', async () => {
+    const foods = await createBundledCommonFoodsRepository().loadAll();
+    const sizes = (name: string, detail: string) =>
+      foods
+        .find((f) => f.name === name && f.detail === detail)
+        ?.portions?.filter((p) => /^(medium|small|large) /.test(p.label))
+        .map((p) => p.grams);
+    const peppers = [
+      'raw',
+      'sweet, red, raw',
+      'sweet, green, raw',
+      'bell, red, raw',
+      'bell, green, raw',
+      'bell, yellow, raw',
+      'bell, orange, raw',
+    ];
+    for (const detail of peppers)
+      expect([detail, sizes('Peppers', detail)]).toEqual([detail, [119, 74, 164]]);
+    expect(sizes('Peppers', 'sweet, yellow, raw')).toEqual([119, 74, 186]);
+    expect(sizes('Zucchini', 'raw')).toEqual([196, 118, 323]);
+    const zucchini = foods.find((f) => f.name === 'Zucchini' && f.detail === 'raw');
+    expect(zucchini?.portions?.map((p) => p.label)).not.toContain('squash');
+  });
+
   // Fails after a rebuild: set BUNDLED_VERSION to the hash it shows.
   it('is versioned as publishCommonFoods.ts versions it', () => {
     const raw = readFileSync(join(__dirname, 'commonFoods.json'), 'utf8');
