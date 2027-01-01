@@ -50,6 +50,10 @@ export type UnreadLine = {
   result?: SearchResult;
   /** What to search for when no food was found. */
   query?: string;
+  /** The food at the line's amount, waiting only for a type. */
+  item?: SavedMealItem;
+  /** A food picked for this line, opening on the line's amount when it has that unit. */
+  withLineAmount?: (food: SearchResult) => SearchResult;
 };
 
 export type PastedMeal = {
@@ -140,6 +144,48 @@ export function validateDraft(d: MealDraft, meals: SavedMeal[]): string | null {
 
 export const addItem = (items: SavedMealItem[], item: SavedMealItem) =>
   items.length >= SavedMealLimits.MAX_ITEMS ? items : [...items, item];
+
+/** Keeps the pasted line the old item came from. */
+export const replaceItemAt = (
+  items: SavedMealItem[],
+  index: number,
+  item: SavedMealItem,
+) =>
+  items.map((old, i) =>
+    i === index ? { ...item, pastedLine: old.pastedLine } : old,
+  );
+
+/** An item as a food to open again, on the amount it has. */
+export const itemAsFood = (item: SavedMealItem): SearchResult => ({
+  id: `draft:${item.name}`,
+  name: item.name,
+  brand: item.brand,
+  servingLabel: item.servingLabel,
+  servings: item.servings,
+  calories: item.calories,
+  protein: item.protein,
+  carbs: item.carbs,
+  fat: item.fat,
+  fiber: item.fiber,
+  tier: item.tier,
+  portions: item.measure?.portions,
+  last: item.measure && {
+    unit: item.measure.unit,
+    quantity: item.measure.quantity,
+  },
+});
+
+/** The food on another's amount, when it is weighed or has that unit. */
+export const onAmountOf = (
+  food: SearchResult,
+  { measure }: SavedMealItem,
+): SearchResult => {
+  if (!measure) return food;
+  const { unit, quantity } = measure;
+  return unit === null || food.portions?.some((p) => p.label === unit)
+    ? { ...food, last: { unit, quantity } }
+    : food;
+};
 
 export const removeItemAt = (items: SavedMealItem[], index: number) =>
   items.filter((_, i) => i !== index);

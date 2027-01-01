@@ -188,6 +188,8 @@ export const food: Messages<typeof en> = {
     addToMeal: 'Agregar a {{meal}}',
   },
   foodDetail: {
+    update: 'Actualizar',
+    changeFood: 'Cambiar alimento',
     details: 'Detalles',
     calories: 'calorías',
     protein: 'proteína',
@@ -252,6 +254,7 @@ export const food: Messages<typeof en> = {
     saveAndLog: 'Guardar y registrar',
   },
   mealEditor: {
+    edit: 'Editar {{name}}',
     pastedLine: '“{{line}}”',
     leaveLinesOut_one: '¿Omitir {{count}} línea?',
     leaveLinesOut_other: '¿Omitir {{count}} líneas?',
@@ -389,6 +392,7 @@ export const food: Messages<typeof en> = {
     packagedFoods: 'alimentos envasados',
   },
   logFood: {
+    adding: 'Añadiendo “{{line}}”',
     addFoodToMeal: 'Agregar alimento a la comida',
     addTo: 'Agregar a {{meal}}',
     review: 'Revisar ({{inMealCount}})',

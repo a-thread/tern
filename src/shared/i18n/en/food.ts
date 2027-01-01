@@ -184,6 +184,8 @@ export const food = {
     addToMeal: 'Add to {{meal}}',
   },
   foodDetail: {
+    update: 'Update',
+    changeFood: 'Change food',
     details: 'Details',
     calories: 'calories',
     protein: 'protein',
@@ -249,6 +251,7 @@ export const food = {
     saveAndLog: 'Save and log',
   },
   mealEditor: {
+    edit: 'Edit {{name}}',
     pastedLine: '“{{line}}”',
     leaveLinesOut_one: 'Leave {{count}} line out?',
     leaveLinesOut_other: 'Leave {{count}} lines out?',
@@ -385,6 +388,7 @@ export const food = {
     packagedFoods: 'packaged foods',
   },
   logFood: {
+    adding: 'Adding “{{line}}”',
     addFoodToMeal: 'Add food to meal',
     addTo: 'Add to {{meal}}',
     review: 'Review ({{inMealCount}})',

@@ -1066,3 +1066,28 @@ describe('more recipe wording', () => {
     expect(match(text, false).items.map((i) => i.name)).toEqual([name]);
   });
 });
+
+describe('finishing a line by hand', () => {
+  it('keeps the amount for a line that only needs a type', () => {
+    const [soy] = match('2 tbsp mayonnaise').unread;
+    expect(soy.item?.measure).toMatchObject({ unit: 'tbsp', quantity: 2 });
+  });
+
+  it('opens a food picked for a missing one on the pasted amount', () => {
+    const [line] = match('2 tsp zzzspice', false).unread;
+    const [cumin] = match('1 tsp cumin', false).items;
+    const food = line.withLineAmount?.({
+      id: 'x',
+      name: 'Cumin',
+      servingLabel: '100 g',
+      calories: 375,
+      protein: 18,
+      carbs: 44,
+      fat: 22,
+      tier: 1,
+      portions: cumin.measure!.portions,
+    });
+    expect(food?.last?.quantity).toBe(2);
+    expect(food?.last?.unit).toMatch(/^tsp/);
+  });
+});

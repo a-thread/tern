@@ -45,7 +45,7 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   const added = useSessionAdditions();
   const addedMessage = pickMode ? null : describeAdditions(added);
   useAnnounceAddition(addedMessage, navigation);
-  const { draft, startDraft } = useSavedMeals();
+  const { draft, startDraft, fixingText } = useSavedMeals();
   const filters = pickMode
     ? Object.values(FoodFilter).filter((f) => f !== FoodFilter.Meals)
     : Object.values(FoodFilter);
@@ -132,6 +132,12 @@ export default function LogFoodScreen({ navigation, route }: Props) {
         busy={filter === FoodFilter.All && lookup.pending}
       />
 
+      {pickMode && fixingText ? (
+        <Text style={s.adding}>
+          {t('food.logFood.adding', { line: fixingText })}
+        </Text>
+      ) : null}
+
       <SegmentedControl
         options={filters}
         value={filter}
@@ -215,8 +221,13 @@ export default function LogFoodScreen({ navigation, route }: Props) {
   );
 }
 
-const useStyles = themedStyles(({ colors }) =>
+const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
+    adding: {
+      ...typography.meta,
+      marginHorizontal: space.lg,
+      marginTop: space.xs,
+    },
     seg: { marginHorizontal: space.lg, marginVertical: space.md },
     ghostBtn: {
       alignItems: 'center',

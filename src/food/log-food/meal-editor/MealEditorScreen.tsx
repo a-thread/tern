@@ -22,6 +22,7 @@ import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import {
   canPasteInto,
   isDraftDirty,
+  itemAsFood,
   scaledTotals,
   validateDraft,
   type UnreadLine,
@@ -139,6 +140,16 @@ export default function MealEditorScreen({ navigation }: Props) {
     else navigation.push('Search', { ...params, query: line.query });
   };
 
+  const editItem = (index: number) => {
+    fixLine(null);
+    navigation.push('FoodDetail', {
+      meal: Meal.Breakfast,
+      pick: true,
+      result: itemAsFood(draft.items[index]),
+      itemIndex: index,
+    });
+  };
+
   const addFood = () => {
     fixLine(null);
     // Uses the same search as logging, but chosen foods go into this meal.
@@ -218,8 +229,18 @@ export default function MealEditorScreen({ navigation }: Props) {
                   showNumber={showTierNumber}
                 />
               ) : null}
-              <View style={{ flex: 1 }}>
-                <Text style={s.name}>{item.name}</Text>
+              <Pressable
+                accessibilityRole='button'
+                accessibilityLabel={t('food.mealEditor.edit', {
+                  name: item.name,
+                })}
+                style={{ flex: 1 }}
+                onPress={() => editItem(i)}
+              >
+                <Text style={s.name}>
+                  {item.name}
+                  <Text style={s.open}> ›</Text>
+                </Text>
                 <Text style={s.sub}>
                   {servingLabelText(item.servingLabel)}
                   {showCalories
@@ -235,7 +256,7 @@ export default function MealEditorScreen({ navigation }: Props) {
                     {t('food.mealEditor.pastedLine', { line: item.pastedLine })}
                   </Text>
                 ) : null}
-              </View>
+              </Pressable>
               <Stepper
                 value={
                   item.measure
@@ -298,6 +319,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
     name: typography.rowTitle,
     sub: { ...typography.small, marginTop: 1 },
+    open: { color: colors.ink3 },
     paste: { marginTop: space.sm },
     remove: { fontSize: 13, color: colors.ink3, paddingHorizontal: 2 },
     action: { marginTop: space.lg },

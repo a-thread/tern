@@ -19,6 +19,7 @@ import {
   type UnreadLine,
 } from '@/domain/saved-meals/models/mealDraft';
 import type { SavedMealItem } from '@/domain/saved-meals/models/savedMeals';
+import { gramsOf } from '@/domain/food/models/servings';
 import type { Units } from '@shared/utils/units';
 import {
   IngredientSize,
@@ -926,6 +927,23 @@ function drained(line: IngredientLine): IngredientLine {
     : line;
 }
 
+/** A food picked by hand, on the line's amount when it can be counted that way. */
+function onLineAmount(
+  line: IngredientLine,
+  food: SearchResult,
+  units: Units,
+): SearchResult {
+  const grams = gramsOf(food.servingLabel);
+  if (grams === null) return food;
+  const start = startingMeasure(food, grams, units);
+  const measure =
+    measureFor(line, food.name, start) ??
+    measureFor(line, food.name, start, true);
+  if (!measure) return food;
+  const { unit, quantity } = measure;
+  return { ...food, last: { unit, quantity } };
+}
+
 export function matchIngredients(
   lines: IngredientLine[],
   index: CommonFoodIndex,
@@ -990,6 +1008,7 @@ export function matchIngredients(
         text: line.text,
         reason: LineProblem.NoMatch,
         query: line.food,
+        withLineAmount: (food) => onLineAmount(line, food, units),
       });
       continue;
     }
@@ -1102,6 +1121,12 @@ export function matchIngredients(
         text: line.text,
         reason: LineProblem.NoType,
         result: { ...result, last: { unit, quantity } },
+        item: {
+          name: result.name,
+          ...amountOf(measure),
+          tier: 1,
+          tierOverridden: false,
+        },
       });
       continue;
     }
