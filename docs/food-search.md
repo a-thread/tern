@@ -23,7 +23,7 @@ and SR Legacy. [`scripts/buildCommonFoods.ts`](../scripts/buildCommonFoods.ts) d
 - It picks one food per name and detail, favoring plain forms ("Egg, whole, raw" over
   "Egg, creamed") and foods as people eat them.
 - Raw foods of one name share sizes and counts, but a row only lends to rows of its kind: a
-  plain apple's sizes fit a Fuji, a banana pepper's don't fit a jalapeno.
+  plain apple's sizes fit a Fuji, a banana pepper's don't fit a jalapeno. The closest kind's sizes win.
 - It suggests a NOVA type only for clear cases ([`suggestTier`](../src/domain/common-foods/models/commonFoodTier.ts):
   whole foods, culinary ingredients, bread and cheese; never ultra-processed).
 - Hand corrections (names, aliases like "oj", ranks, types) live in

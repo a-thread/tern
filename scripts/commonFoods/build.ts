@@ -110,9 +110,10 @@ const wordCount = (s: string) => normalizeText(s).split(' ').filter(Boolean).len
 const sameText = (s: string) => wordsOf(s).join(' ');
 
 class Varieties {
-  // Wording that says how a food comes or that it's the average, not which kind it is.
+  // Wording that says how a food comes or that it's the usual one (channel catfish), not
+  // which kind it is.
   static readonly NOT_A_KIND =
-    /\b(raw|fresh|ripe|peeled|seeded|whole|cos or|(with|without) (skin|peel)|flesh and skin|all (commercial )?(varieties|areas|types)|mixed species|pink and red and white)\b/g;
+    /\b(raw|fresh|ripe|peeled|seeded|channel|cos or|(with|without) (skin|peel)|flesh and skin|all (commercial )?(varieties|areas|types)|mixed species|pink and red and white)\b/g;
   // USDA's two words for one thing.
   static readonly SAME: [RegExp, string][] = [
     [/\bbell\b/g, 'sweet'],
@@ -128,6 +129,13 @@ class Varieties {
     peach: 'yellow',
     pepper: 'sweet',
     tomato: 'red',
+  };
+  // Kinds that are really another food, so the plain one's sizes don't fit them.
+  static readonly APART: Record<string, string> = {
+    onion: 'green welsh spring scallions',
+    pear: 'asian',
+    potato: 'skin',
+    radish: 'oriental icicle',
   };
 }
 
@@ -173,9 +181,16 @@ export function selectCommonFoods(
   const borrowed = (f: CommonFood) => {
     if (!raw(f.detail)) return [];
     const kind = kindWords(f);
-    return (pool.get(poolKey(f)) ?? [])
-      .filter((donor) => donor.kind.every((w) => kind.includes(w)))
-      .flatMap((donor) => donor.items);
+    const apart = wordsOf(Varieties.APART[poolKey(f)] ?? '').filter((w) => kind.includes(w));
+    const fits = (pool.get(poolKey(f)) ?? [])
+      .filter((donor) => donor.kind.every((w) => kind.includes(w)) && apart.every((w) => donor.kind.includes(w)))
+      .sort((a, b) => b.kind.length - a.kind.length);
+    // Sizes come from the closest kind that has any: a baby carrot's, not a carrot's "small".
+    const sized = (items: Portion[]) => items.some((p) => portionKind(p.label) === 'size');
+    const closest = fits.find((d) => sized(d.items))?.kind.length;
+    return fits.flatMap((d) =>
+      d.kind.length === closest ? d.items : d.items.filter((p) => portionKind(p.label) !== 'size'),
+    );
   };
 
   const seen = new Set<string>();

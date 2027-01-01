@@ -222,6 +222,41 @@ describe('selectCommonFoods', () => {
       expect(got['bell, green, raw']).toEqual(['medium pepper 119']);
       expect(got['light meat without skin, raw']).toEqual([]);
     });
+
+    it('prefers a variety’s own sizes to the plain food’s', () => {
+      const got = labels([
+        row(1, 'Carrots', 'fndds', 'raw', ['medium', 61], ['small', 50]),
+        row(2, 'Carrots', 'foundation', 'baby, raw'),
+        row(3, 'Carrots', 'sr', 'baby, raw', ['medium', 10]),
+      ]);
+      expect(got['baby, raw']).toEqual(['medium carrot 10']);
+    });
+
+    it('keeps plain sizes from a kind that is really another food', () => {
+      const got = labels([
+        row(1, 'Onions', 'fndds', 'raw', ['medium', 110]),
+        row(2, 'Onions', 'fndds', 'green, raw', ['whole', 15]),
+        row(3, 'Onions', 'foundation', 'red, raw'),
+      ]);
+      expect(got['green, raw']).toEqual(['onion 15']);
+      expect(got['red, raw']).toEqual(['medium onion 110']);
+    });
+
+    it('keeps whole egg sizes from the white', () => {
+      const got = labels([
+        row(1, 'Egg', 'sr', 'whole, raw', ['large egg', 50]),
+        row(2, 'Egg', 'fndds', 'white only, raw', ['egg white', 33]),
+      ]);
+      expect(got['white only, raw']).toEqual(['egg white 33']);
+    });
+
+    it('treats channel catfish as the everyday catfish', () => {
+      const got = labels([
+        row(1, 'Catfish', 'foundation', 'farm raised, raw'),
+        row(2, 'Catfish', 'sr', 'channel, farmed, raw', ['fillet', 159]),
+      ]);
+      expect(got['farm raised, raw']).toEqual(['fillet 159']);
+    });
   });
 
   it('caps the list', () => {

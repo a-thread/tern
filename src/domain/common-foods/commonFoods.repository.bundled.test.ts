@@ -65,6 +65,8 @@ describe('bundled common foods', () => {
     expect(grams('Squash', 'winter, acorn, raw')).toEqual([431]);
     expect(grams('Squash', 'summer, yellow, raw')).toContain(196);
     expect(grams('Oranges', 'raw, navels')).toContain(96);
+    expect(grams('Corn', 'raw')).toEqual(expect.arrayContaining([73, 90, 143]));
+    expect(grams('Egg white', 'raw')).not.toContain(44);
   });
 
   // Fails after a rebuild: set BUNDLED_VERSION to the hash it shows.
