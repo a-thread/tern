@@ -31,14 +31,9 @@ function load(kind: BulkKind): Candidate[] {
     console.warn(`No --${kind} file given; skipping it.`);
     return [];
   }
-  const json = JSON.parse(readFileSync(file, 'utf8')) as Record<
-    string,
-    BulkFood[]
-  >;
+  const json = JSON.parse(readFileSync(file, 'utf8')) as Record<string, BulkFood[]>;
   const foods = json[ARRAY_KEYS[kind]] ?? [];
-  const out = foods
-    .map((f) => bulkToCandidate(f, kind))
-    .filter((c): c is Candidate => !!c);
+  const out = foods.map((f) => bulkToCandidate(f, kind)).filter((c): c is Candidate => !!c);
   console.log(`${kind}: ${out.length} of ${foods.length} foods kept`);
   return out;
 }
@@ -47,19 +42,12 @@ const overrides = JSON.parse(
   readFileSync(join(__dirname, 'commonFoods', 'overrides.json'), 'utf8'),
 ) as Override[];
 const candidates = [...load('fndds'), ...load('foundation'), ...load('sr')];
-const { foods, unmatched } = selectCommonFoods(
-  candidates,
-  overrides,
-  Number(arg('limit') ?? 3270),
-);
+const { foods, unmatched } = selectCommonFoods(candidates, overrides, Number(arg('limit') ?? 3273));
 
 const out = arg('out') ?? 'src/domain/common-foods/commonFoods.json';
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(foods));
 
 const suggested = foods.filter((f) => f.tier !== null).length;
-console.log(
-  `Wrote ${foods.length} foods to ${out} (${suggested} with a suggested type).`,
-);
-if (unmatched.length)
-  console.warn(`Overrides that matched nothing: ${unmatched.join(', ')}`);
+console.log(`Wrote ${foods.length} foods to ${out} (${suggested} with a suggested type).`);
+if (unmatched.length) console.warn(`Overrides that matched nothing: ${unmatched.join(', ')}`);

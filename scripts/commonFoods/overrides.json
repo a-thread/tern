@@ -154,7 +154,7 @@
   {"name": "Chicken", "matchDetail": "neck or ribs", "rename": "Chicken neck or ribs", "detail": ""},
   {"name": "Wheat flour", "matchDetail": "white, all-purpose, enriched, bleached", "rename": "Flour", "detail": "all-purpose", "rank": 99, "tier": 1, "aliases": ["all-purpose flour", "plain flour", "wheat flour"]},
   {"name": "Rice", "matchDetail": "white, long-grain, regular, raw, enriched", "rename": "Rice", "detail": "white, dry", "rank": 100, "tier": 1},
-  {"name": "Pasta", "matchDetail": "dry, enriched", "rename": "Pasta", "detail": "dry", "rank": 101, "tier": 1, "aliases": ["penne", "macaroni"]},
+  {"name": "Pasta", "matchDetail": "dry, enriched", "rename": "Pasta", "detail": "dry", "rank": 101, "tier": 1},
   {"name": "Pasta", "matchDetail": "dry, unenriched", "rename": "Spaghetti", "detail": "dry", "rank": 102, "tier": 1},
   {"name": "Vanilla extract", "rank": 103, "tier": 2, "aliases": ["vanilla"]},
   {"name": "Leavening agents", "matchDetail": "baking soda", "rename": "Baking soda", "detail": "", "rank": 104, "tier": 2, "aliases": ["bicarbonate of soda"]},
@@ -164,7 +164,7 @@
   {"name": "Soup", "matchDetail": "chicken broth, ready-to-serve", "rename": "Chicken broth", "detail": "", "rank": 108, "tier": 3, "aliases": ["chicken stock"]},
   {"name": "Soup", "matchDetail": "beef broth or bouillon canned, ready-to-serve", "rename": "Beef broth", "detail": "", "rank": 109, "tier": 3, "aliases": ["beef stock"]},
   {"name": "Soup", "matchDetail": "vegetable broth, ready to serve", "rename": "Vegetable broth", "detail": "", "rank": 110, "tier": 3, "aliases": ["vegetable stock"]},
-  {"name": "Spices", "matchDetail": "pepper, black", "rename": "Black pepper", "detail": "", "rank": 111, "tier": 1, "aliases": ["pepper"]},
+  {"name": "Spices", "matchDetail": "pepper, black", "rename": "Black pepper", "detail": "", "rank": 111, "tier": 1},
   {"name": "Ground spices", "matchDetail": "cinnamon", "rename": "Cinnamon", "detail": "", "rank": 112, "tier": 1},
   {"name": "Spices", "matchDetail": "cumin seed", "rename": "Cumin", "detail": "", "rank": 113, "tier": 1},
   {"name": "Spices", "matchDetail": "chili powder", "rename": "Chili powder", "detail": "", "rank": 114, "tier": 1},
@@ -172,5 +172,8 @@
   {"name": "Spices", "matchDetail": "onion powder", "rename": "Onion powder", "detail": "", "rank": 116, "tier": 1},
   {"name": "Spices", "matchDetail": "oregano, dried", "rename": "Oregano", "detail": "dried", "rank": 117, "tier": 1},
   {"name": "Cocoa", "matchDetail": "dry powder, unsweetened", "rename": "Cocoa powder", "detail": "unsweetened", "rank": 118, "tier": 1, "aliases": ["cocoa"]},
-  {"name": "Garlic", "matchDetail": "raw", "tier": 1}
+  {"name": "Garlic", "matchDetail": "raw", "tier": 1},
+  {"name": "Tomato", "matchDetail": "paste, canned, without salt added", "rename": "Tomato paste", "detail": "", "rank": 119, "tier": 3, "portions": [{"label": "tbsp", "grams": 16}, {"label": "cup", "grams": 262}]},
+  {"name": "Spices", "matchDetail": "curry powder", "rename": "Curry powder", "detail": "", "rank": 120, "tier": 1},
+  {"name": "Spices", "matchDetail": "bay leaf", "rename": "Bay leaf", "detail": "", "rank": 121, "tier": 1, "aliases": ["bay leaves"]}
 ]
