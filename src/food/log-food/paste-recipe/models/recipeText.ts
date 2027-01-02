@@ -14,7 +14,7 @@ export type RecipeText = {
 class Headings {
   static readonly INGREDIENTS = /^(ingredients?|ingredientes)\s*:?$/i;
   static readonly METHOD =
-    /^(instructions?|directions?|method|preparation|steps|notes?|equipment|tips?|storage|how to (make|store)( it| this)?|consejos|dicas|nutrition( facts| information)?|preparaci[oó]n|instrucciones|notas|modo de (preparo|preparaci[oó]n)|preparo)\s*:?$/i;
+    /^(instructions?|directions?|method|preparation|steps|((recipe|cook[’']?s|chef[’']?s) )?(notes?|tips?)|tips (for|on) [^\d]+|equipment|storage|how to (make|store)( it| this)?|consejos|dicas|nutrition( facts| information)?|preparaci[oó]n|instrucciones|notas|modo de (preparo|preparaci[oó]n)|preparo)\s*:?$/i;
   // Only filler may sit before the number: "Serve with 2 limes" isn't a count. A weight,
   // a volume or a dozen isn't one either. A range gives its first.
   static readonly SERVINGS =
@@ -26,7 +26,9 @@ class Headings {
     /^(for (serving|garnish|topping)|to (serve|garnish)|(sauce|filling|topping|dressing|marinade|frosting|glaze|crust|dough|assembly)s?)$/i;
   // One loaf or cake is shared, so it isn't a serving.
   static readonly WHOLE =
-    /^(makes|yields?|rinde|rende)\b.*\b(loaf|loaves|cake|batch(es)?)\b/i;
+    /^(makes|yields?|rinde|rende)\b.*\b(loaf(?! cakes)|loaves|cake|batch(es)?)\b/i;
+  // The count such a line may still state: "Makes 1 cake, serves 8".
+  static readonly STATED = /\bserves:?\s*(\d{1,3})|\b(\d{1,3}) servings\b/i;
   // What it makes, when that isn't a count of servings.
   static readonly YIELDS = /^(makes|yields?|rinde|rende)\b.*\d/i;
   // A website's scale and unit buttons, and times without a colon.
@@ -35,7 +37,8 @@ class Headings {
   // Websites copy these with the value on the line below.
   static readonly STACKED =
     /^(servings|serves|yield|(prep|cook|total|active) time|porciones|raciones|por[cç][oõ]es)\s*:?$/i;
-  static readonly MARKDOWN = /^#{1,6}\s+|\*\*/g;
+  static readonly EMPHASIS = /\*\*|__/g;
+  static readonly HASHES = /^#{1,6}\s+/;
   // "Ingredients (serves 4)", "Ingredients for 4 people:"
   static readonly NOTE = /\s*\(([^()]*)\)|\s+((?:for|para)\s+\d[^:()]*)/i;
   // Only where a count is expected: "Serves four", "four servings".
@@ -43,8 +46,9 @@ class Headings {
     `\\b(one|${AmountWords.COUNT_WORDS.join('|')})\\b(?=\\s*(?:$|[.,]|(?:to|-)\\s|servings|people))`,
     'i',
   );
-  // "5 Spice Chicken": capitalised words, unlike "2 eggs".
-  static readonly NUMBERED_TITLE = /^\d+(\s+\p{Lu}[\p{L}'-]*){2,}$/u;
+  // "5 Spice Chicken", "One Pot Pasta": capitalised words, unlike "2 eggs".
+  static readonly NUMBERED_TITLE =
+    /^(\d+|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten)(\s+\p{Lu}[\p{L}'-]*){2,}$/u;
   static readonly TITLE_LABEL = /^(recipe|receta|receita)\s*:\s*/i;
   // "Baba Ganoush Recipe"
   static readonly TRAILING_LABEL = /\s+recipe$/i;
@@ -53,7 +57,12 @@ class Headings {
   static readonly BRACKETED = /\s*\(([^()]*)\)$/;
 }
 
-const plain = (row: string) => row.replace(Headings.MARKDOWN, '').trim();
+const plain = (row: string) =>
+  row
+    .replace(Headings.EMPHASIS, '')
+    .trim()
+    .replace(AmountWords.BULLET, '')
+    .replace(Headings.HASHES, '');
 
 const withoutNote = (row: string) => row.replace(Headings.NOTE, '');
 
@@ -66,7 +75,7 @@ const servingsIn = (row: string): number | null => {
       String(AmountWords.COUNT_WORDS.indexOf(word.toLowerCase()) + 2),
     );
   const yields = Headings.WHOLE.test(said)
-    ? null
+    ? Headings.STATED.exec(row)
     : Headings.SERVINGS.exec(said);
   return yields ? Number(yields[1] ?? yields[2]) : null;
 };
@@ -74,8 +83,10 @@ const servingsIn = (row: string): number | null => {
 /** A blank line after it, and a list that isn't itself spaced out. */
 function standsAlone(text: string): boolean {
   const [, gap, next = '', after] = text.trim().split(/\r?\n/).map(plain);
+  if (gap !== '') return false;
   return (
-    gap === '' && after !== '' && parseIngredientLine(next).quantity !== null
+    Headings.INGREDIENTS.test(withoutNote(next)) ||
+    (after !== '' && parseIngredientLine(next).quantity !== null)
   );
 }
 
@@ -91,19 +102,21 @@ function titleOf(text: string) {
       .replace(servings === null ? '' : Headings.BRACKETED, ''),
   );
   const after = rowsOf(text)[1] ?? '';
+  const introduced =
+    servingsIn(after) !== null ||
+    Headings.YIELDS.test(after) ||
+    Headings.INGREDIENTS.test(withoutNote(after)) ||
+    Headings.TIMING.test(after);
   const numbered =
     line.unit === null &&
     Headings.NUMBERED_TITLE.test(row) &&
-    standsAlone(text);
+    (introduced || standsAlone(text));
   const apart =
     numbered ||
     Headings.TITLE_LABEL.test(row) ||
     servings !== null ||
     Headings.TRAILING_LABEL.test(row) ||
-    servingsIn(after) !== null ||
-    Headings.YIELDS.test(after) ||
-    Headings.INGREDIENTS.test(withoutNote(after)) ||
-    Headings.TIMING.test(after);
+    introduced;
   const titled =
     text.trim().includes('\n') &&
     (line.quantity === null || numbered) &&

@@ -234,3 +234,38 @@ it.each(['2 eggs\n\n1 onion', '2 Large Eggs\n\n1 Red Onion\n\n1 Lime'])(
     expect(recipe.lines[0].quantity).toBe(2);
   },
 );
+
+it.each([
+  '7 Layer Dip\n\nIngredients\n1 onion',
+  'One Pot Pasta\nServes one\n1 onion',
+  'One Pot Pasta\n\n1 onion\n2 eggs',
+])('names the meal from the numbered title %#', (text) => {
+  const recipe = readRecipe(text);
+  expect(recipe.name).toBe(text.split('\n')[0]);
+  expect(recipe.lines[0].text).toBe('1 onion');
+});
+
+it.each([
+  ['Makes 1 cake, serves 8', 8],
+  ['Yield: 1 loaf (10 servings)', 10],
+  ['Makes 12 mini loaf cakes', 12],
+])('reads the stated count in "%s"', (said, servings) => {
+  expect(readRecipe(`Soup\n${said}\n1 egg`).servings).toBe(servings);
+});
+
+it.each([
+  '- **Ingredients**\n- 1 onion\n- **Method**\n- Fry it.',
+  '__Ingredients__\n1 onion\n### Method:\nFry it.',
+])('knows a bulleted or underlined heading %#', (body) => {
+  const recipe = readRecipe(`Soup\n${body}`);
+  expect(recipe.name).toBe('Soup');
+  expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
+});
+
+it.each(['Recipe Notes', 'Tips for the best soup', 'Chef’s Tips'])(
+  'stops the list at "%s"',
+  (heading) => {
+    const recipe = readRecipe(`Soup\nIngredients\n1 onion\n${heading}\nWarm.`);
+    expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
+  },
+);
