@@ -201,3 +201,36 @@ it.each([
 it('takes no serving count from "Makes one 9-inch cake"', () => {
   expect(readRecipe('Soup\nMakes one 9-inch cake\n1 egg').servings).toBeNull();
 });
+
+it('skips section names written without a colon', () => {
+  const recipe = readRecipe(
+    'Ingredients\nFor serving\n1 lime\nSauce\n1 egg\nToppings\nFor garnish\n1 chili',
+  );
+  expect(recipe.lines.map((l) => l.text)).toEqual([
+    '1 lime',
+    '1 egg',
+    '1 chili',
+  ]);
+});
+
+it.each(['Makes 1 loaf', 'Makes one 9-inch cake', 'Yields 2 batches'])(
+  'takes no serving count from "%s"',
+  (said) => {
+    expect(readRecipe(`Soup\n${said}\n1 egg`).servings).toBeNull();
+  },
+);
+
+it('names the meal from a numbered title set off by a blank line', () => {
+  const recipe = readRecipe('5 Spice Chicken\n\n1 onion\n2 eggs');
+  expect(recipe.name).toBe('5 Spice Chicken');
+  expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion', '2 eggs']);
+});
+
+it.each(['2 eggs\n\n1 onion', '2 Large Eggs\n\n1 Red Onion\n\n1 Lime'])(
+  'keeps the first ingredient of a spaced-out list %#',
+  (list) => {
+    const recipe = readRecipe(list);
+    expect(recipe.name).toBe('');
+    expect(recipe.lines[0].quantity).toBe(2);
+  },
+);

@@ -22,6 +22,11 @@ class Headings {
   // Section names ("For the sauce:") and timings aren't ingredients.
   static readonly SKIPPED =
     /^[^\d]*:$|^(for the|para (el|la|los|las|o|a|os|as)) [^\d,]+$|^(prep|cook|total|active)( time)?\s*:|^(prep|cook|total|active) time\b|^tiempo\b|^tempo\b/i;
+  static readonly SECTION =
+    /^(for (serving|garnish|topping)|to (serve|garnish)|(sauce|filling|topping|dressing|marinade|frosting|glaze|crust|dough|assembly)s?)$/i;
+  // One loaf or cake is shared, so it isn't a serving.
+  static readonly WHOLE =
+    /^(makes|yields?|rinde|rende)\b.*\b(loaf|loaves|cake|batch(es)?)\b/i;
   // What it makes, when that isn't a count of servings.
   static readonly YIELDS = /^(makes|yields?|rinde|rende)\b.*\d/i;
   // A website's scale and unit buttons, and times without a colon.
@@ -38,6 +43,8 @@ class Headings {
     `\\b(one|${AmountWords.COUNT_WORDS.join('|')})\\b(?=\\s*(?:$|[.,]|(?:to|-)\\s|servings|people))`,
     'i',
   );
+  // "5 Spice Chicken": capitalised words, unlike "2 eggs".
+  static readonly NUMBERED_TITLE = /^\d+(\s+\p{Lu}[\p{L}'-]*){2,}$/u;
   static readonly TITLE_LABEL = /^(recipe|receta|receita)\s*:\s*/i;
   // "Baba Ganoush Recipe"
   static readonly TRAILING_LABEL = /\s+recipe$/i;
@@ -58,9 +65,19 @@ const servingsIn = (row: string): number | null => {
     .replace(Headings.COUNT_WORD, (word) =>
       String(AmountWords.COUNT_WORDS.indexOf(word.toLowerCase()) + 2),
     );
-  const yields = Headings.SERVINGS.exec(said);
+  const yields = Headings.WHOLE.test(said)
+    ? null
+    : Headings.SERVINGS.exec(said);
   return yields ? Number(yields[1] ?? yields[2]) : null;
 };
+
+/** A blank line after it, and a list that isn't itself spaced out. */
+function standsAlone(text: string): boolean {
+  const [, gap, next = '', after] = text.trim().split(/\r?\n/).map(plain);
+  return (
+    gap === '' && after !== '' && parseIngredientLine(next).quantity !== null
+  );
+}
 
 /** `apart`: set off from the list; otherwise the title may be an ingredient too. */
 function titleOf(text: string) {
@@ -74,7 +91,12 @@ function titleOf(text: string) {
       .replace(servings === null ? '' : Headings.BRACKETED, ''),
   );
   const after = rowsOf(text)[1] ?? '';
+  const numbered =
+    line.unit === null &&
+    Headings.NUMBERED_TITLE.test(row) &&
+    standsAlone(text);
   const apart =
+    numbered ||
     Headings.TITLE_LABEL.test(row) ||
     servings !== null ||
     Headings.TRAILING_LABEL.test(row) ||
@@ -84,7 +106,7 @@ function titleOf(text: string) {
     Headings.TIMING.test(after);
   const titled =
     text.trim().includes('\n') &&
-    line.quantity === null &&
+    (line.quantity === null || numbered) &&
     !FoodNameWords.UNMEASURED.test(row) &&
     ![Headings.INGREDIENTS, Headings.METHOD, Headings.SKIPPED].some((p) =>
       p.test(line.text),
@@ -125,9 +147,12 @@ export function readRecipe(text: string): RecipeText {
     const yields = servingsIn(row);
     if (yields !== null) servings = yields;
     else if (
-      ![Headings.SKIPPED, Headings.YIELDS, Headings.PAGE_CONTROLS].some((p) =>
-        p.test(row),
-      )
+      ![
+        Headings.SKIPPED,
+        Headings.SECTION,
+        Headings.YIELDS,
+        Headings.PAGE_CONTROLS,
+      ].some((p) => p.test(row))
     )
       lines.push(...spreadEach(row).map((each) => parseIngredientLine(each)));
   }
