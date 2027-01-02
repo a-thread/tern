@@ -36,7 +36,7 @@ export function DoneList({
   const rowFor = (key: string, row: DoneRow) => (
     <LogRewardTarget name={key}>
       <Arrive arrived={arrived.has(key)} burst={row.burst}>
-        <ItemRow row={row} />
+        <ItemRow row={row} arrived={arrived.has(key)} />
       </Arrive>
     </LogRewardTarget>
   );
