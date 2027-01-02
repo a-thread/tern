@@ -1,9 +1,5 @@
-import {
-  IngredientSize,
-  IngredientUnit,
-  parseIngredientLine,
-  spreadEach,
-} from './ingredientLine';
+import { IngredientSize, IngredientUnit } from './ingredientLine';
+import { parseIngredientLine } from './parseIngredientLine';
 
 it.each([
   ['2 large cloves garlic', 2, IngredientUnit.Clove, 'garlic'],
@@ -84,13 +80,4 @@ it.each([
   ['2 tbsp or more olive oil', 2, IngredientUnit.Tbsp, 'olive oil'],
 ])('looks past a hedge in "%s"', (text, quantity, unit, food) => {
   expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
-});
-
-it('gives each food after "each" its own line', () => {
-  expect(spreadEach('1 tsp each cumin, paprika and salt')).toEqual([
-    '1 tsp cumin',
-    '1 tsp paprika',
-    '1 tsp salt',
-  ]);
-  expect(spreadEach('2 cups flour')).toEqual(['2 cups flour']);
 });
