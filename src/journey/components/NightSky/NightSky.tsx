@@ -48,7 +48,7 @@ function Twinkle({ group, running }: { group: number; running: boolean }) {
         },
       ]}
     >
-      {StarField.STARS.filter((_, i) => i % StarField.GROUPS === group).map(
+      {StarField.STARS.filter((star) => star.group === group).map(
         ({ x, y, size }) => (
           <View
             key={`${x} ${y}`}
