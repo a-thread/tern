@@ -1,8 +1,11 @@
-import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import React, { useRef } from 'react';
+import { Animated, Pressable, StyleSheet, Text } from 'react-native';
 
 import { font, radius } from '../../theme';
 import { themedStyles } from '../../theme/useTheme';
+import { useReduceMotion } from '../../hooks/useReduceMotion';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 /** The full-width coral button for a screen's main action: Save, Log, Add. Dimmed while it can't be used. */
 export function BigButton({
@@ -15,16 +18,30 @@ export function BigButton({
   disabled?: boolean;
 }) {
   const s = useStyles();
+  const still = useReduceMotion();
+  const scale = useRef(new Animated.Value(1)).current;
+  // Squashes under the finger and springs back.
+  const press = (toValue: number) => {
+    if (still) return;
+    Animated.spring(scale, {
+      toValue,
+      speed: 40,
+      bounciness: toValue === 1 ? 12 : 0,
+      useNativeDriver: true,
+    }).start();
+  };
   return (
-    <Pressable
-      style={[s.button, disabled && s.off]}
+    <AnimatedPressable
+      style={[s.button, disabled && s.off, { transform: [{ scale }] }]}
+      onPressIn={() => press(0.96)}
+      onPressOut={() => press(1)}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole='button'
       accessibilityState={{ disabled }}
     >
       <Text style={s.text}>{label}</Text>
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 

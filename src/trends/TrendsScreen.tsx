@@ -8,6 +8,8 @@ import { useTheme } from '@shared/theme/useTheme';
 import { TabHeader } from '@shared/components/TabHeader/TabHeader';
 import { SegmentedControl } from '@shared/components/ui';
 import { useDayKey } from '@shared/hooks/useDayKey';
+import { EntranceReplayContext } from '@shared/hooks/useEntrance';
+import { useReplayOnFocus } from '@shared/hooks/useReplayOnFocus';
 import { monthName } from '@shared/utils/date';
 import { TrendRanges, type TrendRange } from '@shared/models/trendRange';
 import { Faded } from './components/Faded/Faded';
@@ -21,6 +23,8 @@ export default function TrendsScreen() {
   const { settings, updateSettings } = useSettings();
   const range = settings.trendRange;
   const todayKey = useDayKey();
+  // The charts draw again when Trends is opened after a minute away.
+  const replayKey = useReplayOnFocus(0);
   const { refreshControl, refreshKey } = useTrendsRefresh();
   // Redrawing every card is slow: the picker answers at once, and the cards follow.
   const [picked, setPicked] = useOptimistic(range);
@@ -53,7 +57,9 @@ export default function TrendsScreen() {
         }}
       >
         <Faded on={switching}>
-          <TrendCards range={range} refreshKey={refreshKey} />
+          <EntranceReplayContext.Provider value={replayKey}>
+            <TrendCards range={range} refreshKey={refreshKey} />
+          </EntranceReplayContext.Provider>
         </Faded>
       </ScrollView>
     </View>

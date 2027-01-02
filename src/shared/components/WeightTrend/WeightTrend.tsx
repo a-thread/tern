@@ -1,6 +1,8 @@
 import React from 'react';
+import { Animated } from 'react-native';
 import Svg, {
   Circle,
+  G,
   Polyline,
   Polygon,
   Line,
@@ -17,6 +19,11 @@ import { ChartFrame } from '../ChartFrame/ChartFrame';
 import { PointTapZones } from '../PointTapZones/PointTapZones';
 import { t } from '../../i18n/i18n';
 import { formatDecimal } from '../../i18n/formatNumber';
+import { useEntrance } from '../../hooks/useEntrance';
+
+const AnimatedPolyline = Animated.createAnimatedComponent(Polyline);
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+const AnimatedG = Animated.createAnimatedComponent(G);
 
 /** The band is the point: it shows daily noise as normal rather than as change. */
 export function WeightTrend({
@@ -44,6 +51,8 @@ export function WeightTrend({
     ? days.map((d, i) => `${formatShortDate(d)} · ${formatValue(trend[i])}`)
     : [];
   const { selected, toggle } = useChartSelection(labels);
+  // The line draws itself, the shading rises under it and the latest point lands with a ping.
+  const drawn = useEntrance(`${trend.length} ${days?.[0] ?? ''}`, 1300);
   if (trend.length === 0) return <Svg width='100%' height={H} />;
   const min = Math.min(...trend, goal ?? Infinity) - (spread ?? 0.8);
   const max = Math.max(...trend, goal ?? -Infinity) + (spread ?? 0.8);
@@ -72,6 +81,15 @@ export function WeightTrend({
       .map((p) => p.join(','))
       .join(' ');
 
+    const length = trend.reduce((sum, v, i) => {
+      if (i === 0) return 0;
+      const [x, y] = pt(v, i);
+      const [px, py] = pt(trend[i - 1], i - 1);
+      return sum + Math.hypot(x - px, y - py);
+    }, 0);
+    const during = (inputRange: number[], outputRange: number[]) =>
+      drawn.interpolate({ inputRange, outputRange, extrapolate: 'clamp' });
+
     const [lastX, lastY] = pt(trend[trend.length - 1], trend.length - 1);
     const picked = selected === null ? null : pt(trend[selected], selected);
 
@@ -91,14 +109,16 @@ export function WeightTrend({
             />
           </LinearGradient>
         </Defs>
-        {spread ? (
-          <Polygon
-            points={`${bandTop} ${bandBottom}`}
-            fill={colors.doveTint}
-            opacity={0.75}
-          />
-        ) : null}
-        <Polygon points={area} fill='url(#wfill)' />
+        <AnimatedG opacity={during([0.25, 0.8], [0, 1])}>
+          {spread ? (
+            <Polygon
+              points={`${bandTop} ${bandBottom}`}
+              fill={colors.doveTint}
+              opacity={0.75}
+            />
+          ) : null}
+          <Polygon points={area} fill='url(#wfill)' />
+        </AnimatedG>
         {goal !== undefined ? (
           <>
             <Line
@@ -122,13 +142,29 @@ export function WeightTrend({
             </SvgText>
           </>
         ) : null}
-        <Polyline
+        <AnimatedPolyline
           points={line}
           fill='none'
           stroke={colors.water}
           strokeWidth={2.5}
+          strokeDasharray={length || undefined}
+          strokeDashoffset={during([0, 0.7], [length, 0])}
         />
-        <Circle cx={lastX} cy={lastY} r={3.8} fill={colors.water} />
+        <AnimatedCircle
+          cx={lastX}
+          cy={lastY}
+          r={during([0.68, 1], [3.8, 14])}
+          fill='none'
+          stroke={colors.water}
+          strokeWidth={1.5}
+          opacity={during([0.66, 0.68, 1], [0, 0.8, 0])}
+        />
+        <AnimatedCircle
+          cx={lastX}
+          cy={lastY}
+          r={during([0.6, 0.72, 0.8], [0, 5.5, 3.8])}
+          fill={colors.water}
+        />
         {picked ? (
           <Circle
             cx={picked[0]}

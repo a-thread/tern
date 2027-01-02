@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { space } from '@shared/theme';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
@@ -7,6 +7,8 @@ import { useChartSelection } from '@shared/hooks/useChartSelection';
 import { ChartTip } from '@shared/components/ChartTip/ChartTip';
 import { addDays, clockTime } from '@shared/utils/date';
 import { t } from '@shared/i18n/i18n';
+import { useEntrance } from '@shared/hooks/useEntrance';
+import { popIn } from '@shared/utils/popIn';
 import { SleepScale, sleepRatingWord } from '@/domain/sleep/models/sleepScale';
 import { LegendDot } from '@/trends/components/LegendDot/LegendDot';
 import { barDate } from '@/trends/models/barDate';
@@ -26,6 +28,7 @@ export function SleepBars({
   weekly: boolean;
 }) {
   const { colors } = useTheme();
+  const grown = useEntrance(`${slots.length} ${slots[0]?.key}`);
   const s = useStyles();
   const dates = slots.map(
     ({ key }) =>
@@ -68,7 +71,7 @@ export function SleepBars({
             accessibilityState={{ selected: selected === i }}
           >
             {bar ? (
-              <View
+              <Animated.View
                 style={[
                   s.bar,
                   {
@@ -76,6 +79,10 @@ export function SleepBars({
                     borderColor: colors.night,
                   },
                   selected !== null && selected !== i ? s.dimmed : null,
+                  {
+                    transformOrigin: 'bottom',
+                    transform: [{ scaleY: popIn(grown, i, slots.length) }],
+                  },
                 ]}
               >
                 {bar.rating === null ? null : (
@@ -89,7 +96,7 @@ export function SleepBars({
                     ]}
                   />
                 )}
-              </View>
+              </Animated.View>
             ) : (
               <View style={s.empty} />
             )}

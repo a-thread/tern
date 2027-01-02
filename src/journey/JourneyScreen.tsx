@@ -32,6 +32,7 @@ import { useWideLayout } from './hooks/useWideLayout';
 import { TipOverlay } from '@shared/components/TipOverlay/TipOverlay';
 import { useReplayOnFocus } from '@shared/hooks/useReplayOnFocus';
 import { usePullToRefresh } from '@shared/hooks/usePullToRefresh';
+import { FadeIn } from '@shared/components/FadeIn/FadeIn';
 import { AnimatedNumber } from '@shared/components/AnimatedNumber/AnimatedNumber';
 import {
   TabHeader,
@@ -191,7 +192,7 @@ export default function JourneyScreen() {
           }}
         >
           {next ? (
-            <>
+            <FadeIn>
               <GroupLabel>{t('journey.journey.nextMilestone')}</GroupLabel>
               <Card>
                 <View style={s.nextTop}>
@@ -211,118 +212,130 @@ export default function JourneyScreen() {
                   })}
                 </Text>
               </Card>
-            </>
+            </FadeIn>
           ) : null}
 
-          <TernaryCard />
+          <FadeIn delay={90}>
+            <TernaryCard />
+          </FadeIn>
 
-          {/* Where the bird is headed comes first, then the stops passed, newest first. */}
-          <GroupLabel
-            accessory={
-              <InfoDot
-                label={t('journey.journey.whereTheRouteComes')}
-                onPress={() => navigation.navigate('RouteInfo')}
-              />
-            }
-          >
-            {t('journey.journey.stops')}
-          </GroupLabel>
-          <Group>
-            {[
-              ...(next
-                ? [
-                    <Row
-                      key={next.id}
-                      title={next.name}
-                      sub={t('journey.journey.next', {
-                        waypoints: formatNumber(next.waypoints),
-                      })}
-                      icon={
-                        <View style={[s.msDot, s.msPending]}>
-                          <Text style={s.msPendingText}>—</Text>
-                        </View>
-                      }
-                    />,
-                  ]
-                : []),
-              ...[...reached].reverse().map((m, i) => (
+          <FadeIn delay={180}>
+            {/* Where the bird is headed comes first, then the stops passed, newest first. */}
+            <GroupLabel
+              accessory={
+                <InfoDot
+                  label={t('journey.journey.whereTheRouteComes')}
+                  onPress={() => navigation.navigate('RouteInfo')}
+                />
+              }
+            >
+              {t('journey.journey.stops')}
+            </GroupLabel>
+            <Group>
+              {[
+                ...(next
+                  ? [
+                      <Row
+                        key={next.id}
+                        title={next.name}
+                        sub={t('journey.journey.next', {
+                          waypoints: formatNumber(next.waypoints),
+                        })}
+                        icon={
+                          <View style={[s.msDot, s.msPending]}>
+                            <Text style={s.msPendingText}>—</Text>
+                          </View>
+                        }
+                      />,
+                    ]
+                  : []),
+                ...[...reached].reverse().map((m, i) => (
+                  <Row
+                    key={m.id}
+                    title={m.name}
+                    sub={[
+                      m.lap > 1
+                        ? t('journey.journey.migration', { lap: m.lap })
+                        : null,
+                      formatNumber(m.waypoints),
+                      m.reachedOn ? formatShortDate(m.reachedOn) : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                    chevron
+                    onPress={() =>
+                      navigation.navigate('Destination', {
+                        waypoints: m.waypoints,
+                      })
+                    }
+                    icon={
+                      <View
+                        style={[
+                          s.msDot,
+                          {
+                            backgroundColor:
+                              colors[
+                                JourneyStyles.MILESTONE_COLORS[
+                                  (reached.length - 1 - i) %
+                                    JourneyStyles.MILESTONE_COLORS.length
+                                ]
+                              ],
+                          },
+                        ]}
+                      >
+                        <Icon
+                          name='check-bold'
+                          size={14}
+                          color={colors.onAction}
+                        />
+                      </View>
+                    }
+                  />
+                )),
+              ]}
+            </Group>
+          </FadeIn>
+
+          <FadeIn delay={270}>
+            <GroupLabel>
+              {t('journey.journey.howWaypointsAreEarned')}
+            </GroupLabel>
+            <Group>
+              {earnableRules({
+                food: settings.trackFood,
+                mood: settings.trackMood,
+                water: settings.trackWater,
+                movement: settings.trackMovement,
+                weight: settings.trackWeight,
+                medication: settings.medications.length > 0,
+                goal: goalReachable,
+                rest: settings.restDaysPerWeek > 0,
+                ternary: Boolean(ternary) && !ternaryHidden,
+              }).map((rule) => (
                 <Row
-                  key={m.id}
-                  title={m.name}
-                  sub={[
-                    m.lap > 1
-                      ? t('journey.journey.migration', { lap: m.lap })
-                      : null,
-                    formatNumber(m.waypoints),
-                    m.reachedOn ? formatShortDate(m.reachedOn) : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                  chevron
-                  onPress={() =>
-                    navigation.navigate('Destination', {
-                      waypoints: m.waypoints,
-                    })
-                  }
+                  key={rule.id}
+                  title={rule.label}
                   icon={
-                    <View
-                      style={[
-                        s.msDot,
-                        {
-                          backgroundColor:
-                            colors[
-                              JourneyStyles.MILESTONE_COLORS[
-                                (reached.length - 1 - i) %
-                                  JourneyStyles.MILESTONE_COLORS.length
-                              ]
-                            ],
-                        },
-                      ]}
+                    <IconBadge
+                      bg={colors[JourneyStyles.RULE_STYLE[rule.id].bg]}
                     >
-                      <Icon
-                        name='check-bold'
-                        size={14}
-                        color={colors.onAction}
-                      />
-                    </View>
+                      <Text
+                        style={[
+                          s.rulePoints,
+                          {
+                            color: colors[JourneyStyles.RULE_STYLE[rule.id].fg],
+                          },
+                        ]}
+                      >
+                        {rule.points}
+                        {rule.id === WaypointSource.Streak ? '+' : ''}
+                      </Text>
+                    </IconBadge>
                   }
                 />
-              )),
-            ]}
-          </Group>
-
-          <GroupLabel>{t('journey.journey.howWaypointsAreEarned')}</GroupLabel>
-          <Group>
-            {earnableRules({
-              food: settings.trackFood,
-              mood: settings.trackMood,
-              water: settings.trackWater,
-              movement: settings.trackMovement,
-              weight: settings.trackWeight,
-              medication: settings.medications.length > 0,
-              goal: goalReachable,
-              rest: settings.restDaysPerWeek > 0,
-              ternary: Boolean(ternary) && !ternaryHidden,
-            }).map((rule) => (
-              <Row
-                key={rule.id}
-                title={rule.label}
-                icon={
-                  <IconBadge bg={colors[JourneyStyles.RULE_STYLE[rule.id].bg]}>
-                    <Text
-                      style={[
-                        s.rulePoints,
-                        { color: colors[JourneyStyles.RULE_STYLE[rule.id].fg] },
-                      ]}
-                    >
-                      {rule.points}
-                      {rule.id === WaypointSource.Streak ? '+' : ''}
-                    </Text>
-                  </IconBadge>
-                }
-              />
-            ))}
-          </Group>
+              ))}
+            </Group>
+          </FadeIn>
         </Animated.ScrollView>
         {/* Once the list scrolls under the hero, a soft shadow shows where it goes beneath. */}
         {wide ? null : (

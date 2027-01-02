@@ -1,5 +1,7 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { Animated, View, Text, StyleSheet, Pressable } from 'react-native';
+import { useEntrance } from '@shared/hooks/useEntrance';
+import { popIn } from '@shared/utils/popIn';
 import { space } from '@shared/theme';
 import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
@@ -12,6 +14,8 @@ import { GridLayout, gridShape, type WeekRow } from './models/weekRows';
 
 type Day = { day: string; state: DayState };
 
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 /** Lined up by weekday so weekly patterns show; layout from `gridShape`. */
 export function ConsistencyGrid({ days }: { days: readonly Day[] }) {
   const { colors } = useTheme();
@@ -22,16 +26,19 @@ export function ConsistencyGrid({ days }: { days: readonly Day[] }) {
     `${formatShortDate(d.day)} · ${t(`trends.tappedDay.${d.state}`)}`;
   const { layout, letters, rows } = gridShape(days);
   const calendar = layout === GridLayout.Calendar;
+  // The squares ripple in from the top left corner.
+  const ripple = useEntrance(`${days.length} ${days[0]?.day}`, 900);
+  const diagonals = rows.length + (rows[0]?.length ?? 0) - 1;
   // Where the tapped day sits, so its label can hang over it.
   const pickedRow =
     selected === null ? -1 : rows.findIndex((r) => r.includes(selected));
 
-  const cell = (slot: number | null, key: number) => {
+  const cell = (slot: number | null, key: number, r: number) => {
     const shape = [cs.cell, calendar ? cs.calendarCell : cs.stripCell];
     if (slot === null) return <View key={key} style={shape} />;
     const d = days[slot];
     return (
-      <Pressable
+      <AnimatedPressable
         key={key}
         onPress={() => toggle(slot)}
         // Half the gap on each side, so neighbouring squares never share a touch.
@@ -39,7 +46,12 @@ export function ConsistencyGrid({ days }: { days: readonly Day[] }) {
         accessibilityRole='button'
         accessibilityLabel={describe(d)}
         accessibilityState={{ selected: selected === slot }}
-        style={[shape, dayStyle[d.state], selected === slot ? cs.picked : null]}
+        style={[
+          shape,
+          dayStyle[d.state],
+          selected === slot ? cs.picked : null,
+          { transform: [{ scale: popIn(ripple, r + key, diagonals) }] },
+        ]}
       />
     );
   };
@@ -56,7 +68,9 @@ export function ConsistencyGrid({ days }: { days: readonly Day[] }) {
       <View style={cs.cellsBox}>
         {/* The label stays out of the squares' own row: the gap would count it as one more
             square and the row's squares would come out narrower than the others. */}
-        <View style={[cs.cells, gap]}>{slots.map(cell)}</View>
+        <View style={[cs.cells, gap]}>
+          {slots.map((slot, i) => cell(slot, i, r))}
+        </View>
         {r === pickedRow && selected !== null ? (
           <ChartTip
             text={describe(days[selected])}
