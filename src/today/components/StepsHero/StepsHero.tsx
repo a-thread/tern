@@ -15,6 +15,7 @@ import { FlightPath } from '@shared/components/FlightPath/FlightPath';
 import { CountUp } from '@shared/components/AnimatedNumber/AnimatedNumber';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
+import { StreakCount } from './components/StreakCount/StreakCount';
 import { greetingFor } from './models/greeting';
 import { noStepsLine } from './models/noStepsLine';
 import { easeEndLabel } from './models/easeEndLabel';
@@ -156,9 +157,7 @@ export function StepsHero({
                   'today.stepsHero.explainsStreaksAndFreezes',
                 )}
               >
-                <Text style={s.streakText}>
-                  {t('today.stepsHero.days', { count: streak })}
-                </Text>
+                <StreakCount style={s.streakText} />
               </Pressable>
             ) : null}
             {isToday && freezes > 0 ? (
