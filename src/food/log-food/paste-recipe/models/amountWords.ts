@@ -79,9 +79,9 @@ export class AmountWords {
     'twelve',
   ];
 
-  // Not "five-spice".
+  // Not "five-spice" or "seven-grain".
   static readonly COUNT_WORD =
-    /^(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b(?!-[a-z])/i;
+    /^(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b(?!-(?:spice|grain|seed|bean|layer|cheese)\b)/i;
 
   static readonly COUPLE = /^(a )?couple( of)?\s+/i;
 
@@ -95,7 +95,8 @@ export class AmountWords {
   static readonly HALF_DOZEN =
     /^(half a dozen|a half dozen|half[- ]dozen)( of)?\s+/i;
 
-  static readonly DOZENS = /^(?:(\d+)\s+)?dozen( of)?\s+/i;
+  static readonly DOZENS =
+    /^(?:(\d+(?: \d\/\d|\/\d)?)\s+(?:a )?)?dozen( of)?\s+/i;
 
   // "1 and a half cups", "1 cup and a half", "1 colher de sopa e meia".
   static readonly AND_A_HALF =
@@ -105,7 +106,11 @@ export class AmountWords {
 
   static readonly SHORT_TBSP = /^([\d\/ .]+)T\.?(?=\s)/;
 
-  static readonly BIG_VOLUMES = /^(\d+(?: \d\/\d)?)\s+(pint|quart)s?\b/i;
+  static readonly BIG_VOLUMES =
+    /^(\d+(?: \d\/\d)?|\d\/\d)\s+(pints?|pts?|quarts?|qts?|gallons?|gals?)\b\.?/i;
+
+  static readonly DECILITRES =
+    /^(\d+(?:[.,]\d+)?)\s*(?:dl|decilit(?:er|re)s?|decilitros?)\b\.?/i;
 
   // "1 x large egg": the x only counts.
   static readonly TIMES = /^(\d+)\s*[x×]\s+(?=\D)/i;

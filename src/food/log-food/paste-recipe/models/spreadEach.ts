@@ -6,9 +6,9 @@ export function spreadEach(raw: string): string[] {
     );
   if (!found) return [raw];
   const foods = found[2]
-    // A note on the whole list: "salt and pepper, divided".
+    // Notes that end the list, as in "salt and pepper, divided".
     .replace(
-      /,?\s*\b(?:or )?(?:divided|to taste|as needed|plus more|optional|for \w+|al gusto|a gosto)\b.*$/i,
+      /(?:(?:,\s*|\s+)(?:or )?(?:divided|to taste|as needed|optional|al gusto|a gosto|(?:plus more|for)\b[^,]*))+\s*$/i,
       '',
     )
     .replace(/\s+(?:or)\s+[^,]*/gi, '')

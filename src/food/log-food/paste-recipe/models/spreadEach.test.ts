@@ -18,3 +18,10 @@ it.each([', divided', ' to taste', ', or to taste', ', plus more for serving'])(
     ]);
   },
 );
+
+it.each([
+  '1 tsp each cumin, optional cayenne, and salt',
+  '1 tsp each salt for the brine, pepper and cumin',
+])('still splits "%s"', (line) => {
+  expect(spreadEach(line)).toHaveLength(3);
+});

@@ -65,10 +65,6 @@ export function normalised(text: string): string {
           (word) =>
             `${AmountWords.COUNT_WORDS.indexOf(word.toLowerCase()) + 2}`,
         )
-        .replace(
-          AmountWords.DOZENS,
-          (_, count?: string) => `${Number(count ?? 1) * 12} `,
-        )
         .replace(AmountWords.AND_A_HALF, '$1 1/2$2')
         .replace(
           /(\d)\s*-\s+(?=(oz|ounces?|lbs?|pounds?|g|ml|inch(?:es)?)\b)/i,
@@ -123,9 +119,17 @@ export function normalised(text: string): string {
       .replace(AmountWords.SHORT_CUP, '$1cup')
       .replace(AmountWords.SHORT_TBSP, '$1tbsp')
       .replace(
+        AmountWords.DOZENS,
+        (_, count?: string) => `${toNumber(count ?? '1', false)! * 12} `,
+      )
+      .replace(
+        AmountWords.DECILITRES,
+        (_, n: string) => `${toNumber(n, false)! * 100} ml`,
+      )
+      .replace(
         AmountWords.BIG_VOLUMES,
         (_, n: string, size: string) =>
-          `${toNumber(n, false)! * (size.toLowerCase() === 'pint' ? 2 : 4)} cups`,
+          `${toNumber(n, false)! * ({ p: 2, q: 4 }[size[0].toLowerCase()] ?? 16)} cups`,
       )
       .replace(AmountWords.TIMES, '$1 ')
       .replace(AmountWords.ADDED_AMOUNTS, addedUp)

@@ -118,3 +118,19 @@ it.each(['half and half', 'five-spice powder'])(
     });
   },
 );
+
+it.each([
+  ['Two-inch piece ginger', 2, null, 'ginger'],
+  ['Three-pound chuck roast', 3, IngredientUnit.Pound, 'chuck roast'],
+  ['1 qt chicken stock', 4, IngredientUnit.Cup, 'chicken stock'],
+  ['2 qts. water', 8, IngredientUnit.Cup, 'water'],
+  ['1 pt cherry tomatoes', 2, IngredientUnit.Cup, 'cherry tomatoes'],
+  ['1/2 gallon water', 8, IngredientUnit.Cup, 'water'],
+  ['2 dl milk', 200, IngredientUnit.Ml, 'milk'],
+  ['1/2 dozen eggs', 6, null, 'eggs'],
+  ['1 1/2 dozen eggs', 18, null, 'eggs'],
+  ['½ dozen eggs', 6, null, 'eggs'],
+  ['1 lemon, zest and juice', 1, null, 'lemon juice'],
+])('reads "%s" in full', (text, quantity, unit, food) => {
+  expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
+});

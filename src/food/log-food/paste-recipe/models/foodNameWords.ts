@@ -33,7 +33,8 @@ export class FoodNameWords {
   static readonly PART_OF =
     /^(sprigs?|squeeze|splash|drizzle|lots|(\d[\d./ -]*)?(-?inch|")? ?(piece|knob)|(-?inch|") (piece|knob))( of)?\s+/i;
 
-  static readonly JUICED = /\bjuiced\b|\bjuice only\b/i;
+  static readonly JUICED =
+    /\bjuiced\b|\bjuice only\b|\bzest(?:ed)? (?:and|&) juiced?\b|\bjuice (?:and|&) zest\b/i;
 
   static readonly CITRUS = /^(lemon|lime|orange)s?$/i;
 
