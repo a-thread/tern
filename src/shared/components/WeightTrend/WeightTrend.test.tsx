@@ -1,5 +1,7 @@
 import React from 'react';
-import { fireEvent, render } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
+import { Polyline } from 'react-native-svg';
+import { act, fireEvent, render } from '@testing-library/react-native';
 
 import { WeightTrend } from './WeightTrend';
 
@@ -41,5 +43,77 @@ describe('WeightTrend taps', () => {
   it('ignores days that do not line up with the points', () => {
     const ui = render(<WeightTrend trend={trend} days={days.slice(1)} />);
     expect(ui.queryAllByRole('button')).toHaveLength(0);
+  });
+});
+
+describe('WeightTrend entrance', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  const drawn = async (first: React.ReactElement) => {
+    jest.useFakeTimers();
+    jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockResolvedValue(false);
+    const ui = render(first);
+    await act(async () => {});
+    act(() => jest.advanceTimersByTime(2000));
+    return ui;
+  };
+  const hidden = (ui: ReturnType<typeof render>) =>
+    ui.UNSAFE_getByType(Polyline).props.strokeDashoffset;
+
+  it('stays drawn when a reading is added', async () => {
+    const ui = await drawn(<WeightTrend trend={trend} spread={0.5} />);
+    expect(hidden(ui)).toBe(0);
+    ui.rerender(<WeightTrend trend={[...trend, 170]} spread={0.5} />);
+    expect(hidden(ui)).toBe(0);
+  });
+
+  // `freezeOnBlur` suspends a tab left behind, which re-runs layout effects but not effects.
+  it('is still drawn after its tab is frozen and shown again', async () => {
+    const never = new Promise<never>(() => {});
+    const Freeze = ({ on }: { on: boolean }) => {
+      if (on) throw never;
+      return null;
+    };
+    const tab = (frozen: boolean) => (
+      <React.Suspense fallback={null}>
+        <Freeze on={frozen} />
+        <WeightTrend trend={trend} spread={0.5} />
+      </React.Suspense>
+    );
+    const ui = await drawn(tab(false));
+    await act(async () => ui.rerender(tab(true)));
+    await act(async () => ui.rerender(tab(false)));
+    act(() => jest.advanceTimersByTime(2000));
+    expect(hidden(ui)).toBe(0);
+  });
+
+  it('draws again for a different span', async () => {
+    const ui = await drawn(<WeightTrend trend={trend} days={days} />);
+    ui.rerender(<WeightTrend trend={trend.slice(1)} days={days.slice(1)} />);
+    expect(hidden(ui)).toBeGreaterThan(0);
+  });
+
+  it('finishes drawing when switched back before the next span finished', async () => {
+    const first = <WeightTrend trend={trend} days={days} />;
+    const ui = await drawn(first);
+    ui.rerender(<WeightTrend trend={trend.slice(1)} days={days.slice(1)} />);
+    act(() => jest.advanceTimersByTime(100));
+    ui.rerender(first);
+    act(() => jest.advanceTimersByTime(2000));
+    expect(hidden(ui)).toBe(0);
+  });
+
+  it('shows the whole line at once with reduce motion on', async () => {
+    jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockResolvedValue(true);
+    const ui = render(<WeightTrend trend={trend} spread={0.5} />);
+    await act(async () => {});
+    expect(ui.UNSAFE_getByType(Polyline).props.strokeDashoffset).toBe(0);
   });
 });
