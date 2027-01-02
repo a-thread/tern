@@ -1,6 +1,7 @@
 import React from 'react';
-import { View } from 'react-native';
+import { Animated, View } from 'react-native';
 import { useTheme } from '../../theme/useTheme';
+import { useGlideWidth } from '../../hooks/useGlideWidth';
 
 export function ProgressBar({
   value,
@@ -14,6 +15,7 @@ export function ProgressBar({
   height?: number;
 }) {
   const { colors } = useTheme();
+  const width = useGlideWidth(Math.min(Math.max(value, 0), 1));
   return (
     <View
       style={{
@@ -23,9 +25,9 @@ export function ProgressBar({
         overflow: 'hidden',
       }}
     >
-      <View
+      <Animated.View
         style={{
-          width: `${Math.min(Math.max(value, 0), 1) * 100}%`,
+          width,
           height: '100%',
           backgroundColor: color,
           borderRadius: height / 2,
