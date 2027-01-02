@@ -1,5 +1,7 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { Animated, View, Text, StyleSheet, Pressable } from 'react-native';
+import { useEntrance } from '@shared/hooks/useEntrance';
+import { popIn } from '@shared/utils/popIn';
 import { space } from '@shared/theme';
 import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
@@ -45,6 +47,8 @@ export function StepBars({
   const dayStyle = DayStateLook.style(colors);
   const cs = useCs();
   const { noted } = useDayNotes();
+  // Keyed on the span, so a new range grows in but a step count ticking up doesn't.
+  const grown = useEntrance(`${days.length} ${barDate(days[0] ?? {}) ?? ''}`);
   const dates = days.map((d) => barDate(d) ?? '');
   const { selected, toggle } = useChartSelection(dates);
   const describe = (d: DayBar, i: number) =>
@@ -92,12 +96,16 @@ export function StepBars({
             ) : null;
           const h = Math.max((d.value / max) * 100, 4);
           const bar = (
-            <View
+            <Animated.View
               style={[
                 cs.bar,
                 dayStyle[d.state],
                 { height: `${h}%` },
                 selected !== null && selected !== i ? cs.dimmed : null,
+                {
+                  transformOrigin: 'bottom',
+                  transform: [{ scaleY: popIn(grown, i, days.length) }],
+                },
               ]}
             />
           );

@@ -1,7 +1,11 @@
-import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, View, Text, StyleSheet, Pressable } from 'react-native';
 import { themedStyles, useTheme } from '../../theme/useTheme';
 import { space, radius } from '../../theme';
+import { useReduceMotion } from '../../hooks/useReduceMotion';
+
+/** How far the knob travels from off to on. */
+const KNOB_TRAVEL = 17.5;
 
 export function Toggle({
   on,
@@ -14,9 +18,41 @@ export function Toggle({
 }) {
   const { colors } = useTheme();
   const s = useStyles();
+  const still = useReduceMotion();
+  const at = useRef(new Animated.Value(on ? 1 : 0)).current;
+
+  useEffect(() => {
+    if (still) {
+      at.setValue(on ? 1 : 0);
+      return;
+    }
+    const slide = Animated.spring(at, {
+      toValue: on ? 1 : 0,
+      speed: 20,
+      bounciness: 9,
+      useNativeDriver: true,
+    });
+    slide.start();
+    return () => slide.stop();
+  }, [on, still, at]);
+
   const body = (
     <View style={[s.toggle, on && { backgroundColor: colors.coralFill }]}>
-      <View style={[s.knob, on && { left: 20 }]} />
+      <Animated.View
+        style={[
+          s.knob,
+          {
+            transform: [
+              {
+                translateX: at.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0, KNOB_TRAVEL],
+                }),
+              },
+            ],
+          },
+        ]}
+      />
     </View>
   );
   return onPress ? (
