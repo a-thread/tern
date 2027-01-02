@@ -7,6 +7,7 @@ import type { DoneRow, TodayItem } from '../../hooks/todayItem';
 import { DoneList } from './DoneList';
 
 const mockItems: { current: TodayItem[] } = { current: [] };
+jest.mock('@react-navigation/native', () => ({ useIsFocused: () => true }));
 jest.mock('../../hooks/useTodayItems', () => ({
   useTodayItems: () => mockItems.current,
 }));
