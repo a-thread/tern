@@ -1,5 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { Animated, View, Text, StyleSheet, Pressable } from 'react-native';
+import { useEntrance } from './hooks/useEntrance';
+import { popIn } from './utils/popIn';
+import { useReduceMotion } from '@shared/hooks/useReduceMotion';
+import { GoalGlint } from './components/GoalGlint/GoalGlint';
 import { space } from '@shared/theme';
 import { t } from '@shared/i18n/i18n';
 import { themedStyles, useTheme } from '@shared/theme/useTheme';
@@ -11,6 +15,12 @@ import { DayStateLook } from '../../utils/dayStateStyle';
 import { DayState } from '@shared/models/dayState';
 import { barDate, type DaySpan } from '../../models/barDate';
 import { useDayNotes } from '@/domain/day-notes/DayNotesContext';
+
+class GoalTiming {
+  static readonly MS = 1600;
+  /** The part of it spent drawing the goal across. */
+  static readonly DRAW = [0.35, 0.65];
+}
 
 export type DayBar = {
   label: string;
@@ -45,6 +55,24 @@ export function StepBars({
   const dayStyle = DayStateLook.style(colors);
   const cs = useCs();
   const { noted } = useDayNotes();
+  // Keyed on the span, so a new range grows in but a step count ticking up doesn't.
+  const span = `${days.length} ${barDate(days[0] ?? {}) ?? ''}`;
+  const grown = useEntrance(span);
+  // Runs alongside, longer: the goal draws as the bars settle, then the met ones glint.
+  const marked = useEntrance(span, GoalTiming.MS);
+  const still = useReduceMotion();
+  const drawn = {
+    transformOrigin: 'left',
+    transform: [
+      {
+        scaleX: marked.interpolate({
+          inputRange: GoalTiming.DRAW,
+          outputRange: [0.001, 1],
+          extrapolate: 'clamp',
+        }),
+      },
+    ],
+  };
   const dates = days.map((d) => barDate(d) ?? '');
   const { selected, toggle } = useChartSelection(dates);
   const describe = (d: DayBar, i: number) =>
@@ -77,30 +105,50 @@ export function StepBars({
     <View>
       <View style={[cs.bars, { height, gap }]}>
         {goalPct !== null ? (
-          <View
+          <Animated.View
             testID='goal-line'
-            style={[cs.goalLine, { bottom: `${goalPct}%` }]}
+            style={[cs.goalLine, { bottom: `${goalPct}%` }, drawn]}
           />
         ) : null}
         {days.map((d, i) => {
           const tick = (n: number) =>
             varied && goals[n] > 0 ? (
-              <View
+              <Animated.View
                 testID='goal-tick'
-                style={[cs.goalTick, { bottom: `${pct(goals[n])}%` }]}
+                style={[cs.goalTick, { bottom: `${pct(goals[n])}%` }, drawn]}
               />
             ) : null;
           const h = Math.max((d.value / max) * 100, 4);
           const bar = (
-            <View
+            <Animated.View
               style={[
                 cs.bar,
                 dayStyle[d.state],
                 { height: `${h}%` },
                 selected !== null && selected !== i ? cs.dimmed : null,
+                {
+                  transformOrigin: 'bottom',
+                  transform: [{ scaleY: popIn(grown, i, days.length) }],
+                },
               ]}
             />
           );
+          // Every chart here is of something done (steps, water, movement), never of
+          // calories or weight, so meeting the goal is safe to celebrate. The state and the
+          // height must agree: movement bars include walks, and a goal day of movement can
+          // have few steps.
+          const met =
+            d.state === DayState.Goal && goals[i] > 0 && d.value >= goals[i];
+          const glint =
+            !still && met ? (
+              <GoalGlint
+                t={marked}
+                at={h}
+                index={i}
+                count={days.length}
+                small={days.length > 14}
+              />
+            ) : null;
           return dates[i] ? (
             <Pressable
               key={i}
@@ -114,11 +162,13 @@ export function StepBars({
             >
               {bar}
               {tick(i)}
+              {glint}
             </Pressable>
           ) : (
             <View key={i} style={cs.barCol}>
               {bar}
               {tick(i)}
+              {glint}
             </View>
           );
         })}

@@ -1,5 +1,6 @@
 import React from 'react';
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 
 import { ToastProvider } from '@shared/state/ToastContext';
 import { ViewedDayProvider } from '@shared/state/ViewedDayContext';
@@ -63,6 +64,7 @@ describe('StepBars note marks', () => {
 describe('StepBars goal marks', () => {
   const withGoal = (goal: number, day = '2026-08-01'): DayBar => ({
     ...bar(day),
+    state: DayState.Goal,
     goal,
   });
 
@@ -90,10 +92,31 @@ describe('StepBars goal marks', () => {
     expect(ui.getAllByTestId('goal-tick')).toHaveLength(3);
   });
 
+  it('sparkles only on the bars that reached their own goal', async () => {
+    const ui = await show(
+      [withGoal(100), withGoal(5000, '2026-08-02'), withGoal(50, '2026-08-03')],
+      false,
+    );
+    await waitFor(() =>
+      expect(ui.getAllByTestId('goal-glint')).toHaveLength(2),
+    );
+  });
+
+  it('leaves a bar that is not a goal day alone, however tall', async () => {
+    // Movement bars include walks, which are in the steps and don't count toward the goal.
+    const ui = await show(
+      [{ ...withGoal(50), state: DayState.Partial }],
+      false,
+    );
+    await waitFor(() => expect(ui.getByText('goal')).toBeTruthy());
+    expect(ui.queryByTestId('goal-glint')).toBeNull();
+  });
+
   it('shows no goal when no bar has one', async () => {
     const ui = await show([bar('2026-08-01')], false);
     await waitFor(() => expect(ui.queryByText('goal')).toBeNull());
     expect(ui.queryAllByTestId('goal-line')).toHaveLength(0);
+    expect(ui.queryAllByTestId('goal-glint')).toHaveLength(0);
   });
 });
 
@@ -181,5 +204,22 @@ describe('StepBars legend and labels', () => {
     expect(faded()).toBe(0);
     fireEvent.press(await ui.findByLabelText('Oct 10'));
     expect(faded()).toBe(days.length - 1);
+  });
+});
+
+// Last: the reduce motion answer is remembered by the hook for later mounts.
+describe('StepBars with reduce motion', () => {
+  it('shows the goal without any sparkle', async () => {
+    const spy = jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockResolvedValue(true);
+    const ui = await show(
+      [{ ...bar('2026-08-01'), state: DayState.Goal, goal: 100 }],
+      false,
+    );
+    await act(async () => {});
+    expect(ui.getByTestId('goal-line')).toBeTruthy();
+    expect(ui.queryByTestId('goal-glint')).toBeNull();
+    spy.mockRestore();
   });
 });
