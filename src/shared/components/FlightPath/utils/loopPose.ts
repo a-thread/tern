@@ -2,8 +2,8 @@ export class Loop {
   /** The stretch of the trail (0–1) the bird spends going round. */
   static readonly FROM = 0.76;
   static readonly TO = 0.92;
-  /** In the trail's own units; more would clip at the top of the drawing. */
-  static readonly RADIUS = 11;
+  /** In the trail's own units; more clips the bird at the top of the drawing. */
+  static readonly RADIUS = 9;
 }
 
 /** How far a loop-the-loop takes the bird off the trail at `fraction`, and how it turns it. */

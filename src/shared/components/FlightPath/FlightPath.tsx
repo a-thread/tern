@@ -62,6 +62,8 @@ class Flight {
   static readonly LOOP_FLIGHT_MS = 2600;
   /** The ring at the end of the trail. */
   static readonly GOAL = { x: 232, y: 26 };
+  static readonly WIDTH = 280;
+  static readonly HEIGHT = 56;
   /** The bird's position updates at most this often (about 30 per second). */
   static readonly BIRD_UPDATE_MS = 33;
 }
@@ -113,6 +115,8 @@ export function FlightPath({
   const travel = useRef(new Animated.Value(0)).current;
   const [bird, setBird] = useState(() => birdAt(0, false));
   const [landed, setLanded] = useState(false);
+  // Narrower than the drawing, it shrinks about its middle; wider, it only gains margins.
+  const [scale, setScale] = useState(1);
   const still = useReduceMotion();
 
   useEffect(() => {
@@ -156,8 +160,17 @@ export function FlightPath({
   });
 
   return (
-    <View>
-      <Svg width='100%' height={56} viewBox='0 0 280 56'>
+    <View
+      testID='flight-path'
+      onLayout={(e) =>
+        setScale(Math.min(e.nativeEvent.layout.width / Flight.WIDTH, 1))
+      }
+    >
+      <Svg
+        width='100%'
+        height={Flight.HEIGHT}
+        viewBox={`0 0 ${Flight.WIDTH} ${Flight.HEIGHT}`}
+      >
         <Path
           d={Flight.TRAIL}
           fill='none'
@@ -189,7 +202,18 @@ export function FlightPath({
         </G>
       </Svg>
       {landed ? (
-        <View style={s.goal} pointerEvents='none'>
+        <View
+          testID='goal-sparkles'
+          style={[
+            s.goal,
+            {
+              marginLeft: (Flight.GOAL.x - Flight.WIDTH / 2) * scale,
+              top:
+                Flight.HEIGHT / 2 + (Flight.GOAL.y - Flight.HEIGHT / 2) * scale,
+            },
+          ]}
+          pointerEvents='none'
+        >
           <Sparkles />
         </View>
       ) : null}
@@ -198,11 +222,6 @@ export function FlightPath({
 }
 
 const s = StyleSheet.create({
-  // The drawing is 280 wide and centred, so the goal is found from the middle.
-  goal: {
-    position: 'absolute',
-    left: '50%',
-    marginLeft: Flight.GOAL.x - 140,
-    top: Flight.GOAL.y,
-  },
+  // The drawing is centred, so the goal is found from the middle.
+  goal: { position: 'absolute', left: '50%' },
 });

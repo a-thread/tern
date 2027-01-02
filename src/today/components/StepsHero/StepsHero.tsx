@@ -144,7 +144,6 @@ export function StepsHero({
         colors={skyFor(skies, progress) as [string, string, ...string[]]}
         style={s.hero}
       >
-        {celebrate ? <Aurora replayKey={replayKey} /> : null}
         <View style={s.top}>
           <Text style={s.greeting}>{title}</Text>
           <View style={s.chips}>
@@ -185,11 +184,14 @@ export function StepsHero({
           </View>
         </View>
 
-        <FlightPath
-          progress={progress}
-          replayKey={replayKey}
-          celebrate={celebrate}
-        />
+        <View>
+          {celebrate ? <Aurora replayKey={replayKey} /> : null}
+          <FlightPath
+            progress={progress}
+            replayKey={replayKey}
+            celebrate={celebrate}
+          />
+        </View>
 
         <CountUp target={steps} replayKey={replayKey} style={s.stepBig} />
         {subLine()}
