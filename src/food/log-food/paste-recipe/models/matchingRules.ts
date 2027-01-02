@@ -4,6 +4,14 @@ import { ListFood } from './listFood';
 export class MatchingRules {
   static readonly COOKED = /\b(cooked|boiled|cocid[oa]s?|cozid[oa]s?)\b/i;
 
+  // "Cooked according to the package" says what to do with the amount.
+  static readonly COOKING_STEP =
+    /\b(cooked|boiled|cocid[oa]s?|cozid[oa]s?)( and drained)?,? (al dente|according|as (directed|instructed|package|per)|per\b|to (the )?(package|directions|instructions)|según|segundo|conforme|de acuerdo|de acordo)/gi;
+
+  // Weight is bought uncooked, so in "1 lb penne, cooked" the cooking comes after.
+  static readonly COOKED_AFTER =
+    /,\s*(then |par-?)?(cooked|boiled|cocid[oa]s?|cozid[oa]s?)\b(?! weight).*$/i;
+
   static readonly CANDIDATES = 25;
 
   // Not in the list, which would offer another food instead.

@@ -2,9 +2,26 @@ import { IngredientUnit, type IngredientLine } from './ingredientLine';
 import { MatchingRules } from './matchingRules';
 import { UsualWeights } from './usualWeights';
 
-export function saysCooked({ text }: IngredientLine): boolean {
+/** Innermost first, as one aside can hold another. */
+function withoutAsides(text: string): string {
+  const next = text.replace(MatchingRules.ASIDE, '');
+  return next === text ? text : withoutAsides(next);
+}
+
+/** Whether the amount is of cooked food, as the line words it. */
+export function statesCooked({ text, unit }: IngredientLine): boolean {
+  const said = withoutAsides(text).replace(MatchingRules.COOKING_STEP, '');
+  return MatchingRules.COOKED.test(
+    MatchingRules.WEIGHT_UNITS.includes(unit)
+      ? said.replace(MatchingRules.COOKED_AFTER, '')
+      : said,
+  );
+}
+
+export function saysCooked(line: IngredientLine): boolean {
+  const { text } = line;
   return (
-    MatchingRules.COOKED.test(text.replace(MatchingRules.ASIDE, '')) ||
+    statesCooked(line) ||
     MatchingRules.CUT_UP_MEAT.test(text) ||
     MatchingRules.GRILLED_MEAT.test(text)
   );

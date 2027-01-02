@@ -31,7 +31,7 @@ export function fittingFoods(
     MatchingRules.UNLISTED.test(said) ||
     MatchingRules.UNLISTED.test(withoutDescribing(said)) ||
     MatchingRules.UNLISTED_DRIED.test(said);
-  const look = (said: string) => findFoods(index, said, line.text);
+  const look = (said: string) => findFoods(index, said, line);
   const words = searchWords(line);
   const plain = withoutDescribing(words);
   const skip = blocked(words);

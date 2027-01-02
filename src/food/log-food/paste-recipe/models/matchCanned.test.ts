@@ -89,3 +89,35 @@ describe('cans, and dry or cooked food', () => {
     ).toHaveLength(1);
   });
 });
+
+describe('a cooking step, not an amount of cooked food', () => {
+  it.each([
+    ['12 oz fettuccine, cooked according to package directions', 1000],
+    ['200 g rice, cooked per packet', 600],
+    ['1 cup rice, cooked as directed', 600],
+    ['1 cup orzo, cooked to package directions', 300],
+    ['1 lb penne (cooked according to package directions)', 1500],
+    ['1 lb spaghetti, cooked', 1500],
+    ['1 lb ziti, par-cooked', 1500],
+    ['1 cup macaroni, cooked and drained according to the package', 300],
+    ['12 oz egg noodles, boiled and drained', 1000],
+    ['1 cup French lentils (or 3 cups cooked (see notes))', 600],
+  ])('counts "%s" dry', (text, atLeast) => {
+    expect(match(text, false).items[0].calories).toBeGreaterThan(atLeast);
+  });
+
+  it.each([
+    ['1 lb chicken breast, cooked and diced', 600],
+    ['1 lb shrimp, cooked', 450],
+  ])('weighs "%s" raw', (text, atMost) => {
+    expect(match(text, false).items[0].calories).toBeLessThan(atMost);
+  });
+
+  it.each([
+    '2 cups rice, cooked',
+    '200 g cooked pasta',
+    '8 oz pasta, pre-cooked',
+  ])('still counts "%s" as cooked', (text) => {
+    expect(match(text, false).items[0].calories).toBeLessThan(450);
+  });
+});

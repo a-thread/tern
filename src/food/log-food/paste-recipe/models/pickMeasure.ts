@@ -49,7 +49,7 @@ export function pickMeasure(
   const sameFood = () =>
     MatchingRules.STEEL_CUT.test(line.text)
       ? []
-      : findFoods(index, english(best), line.text).filter(
+      : findFoods(index, english(best), line).filter(
           (r) => r.name === best.name && uncooked(r) && similar(r),
         );
 
