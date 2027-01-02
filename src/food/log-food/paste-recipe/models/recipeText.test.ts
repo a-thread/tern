@@ -157,3 +157,47 @@ it.each(['Nutrition Information\nCalories: 200', 'Equipment\n1 large pot'])(
     expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
   },
 );
+
+it('reads past Markdown heading marks', () => {
+  const recipe = readRecipe(
+    '## **Soup**\n**Ingredients**\n1 onion\n**Method**\nFry the onion.',
+  );
+  expect(recipe.name).toBe('Soup');
+  expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
+});
+
+it.each([
+  'Ingredients (serves 4)',
+  'Ingredients for 4 people:',
+  'Ingredientes para 4 personas',
+])('knows "%s" for a heading, with its servings', (heading) => {
+  const recipe = readRecipe(
+    `Soup\n${heading}\n1 onion\nInstructions (10 min)\nFry it for 5 minutes`,
+  );
+  expect(recipe).toMatchObject({ name: 'Soup', servings: 4 });
+  expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
+});
+
+it.each(['Tips', 'How to make it', 'Storage'])(
+  'stops the list at "%s"',
+  (heading) => {
+    const recipe = readRecipe(`Soup\n1 onion\n${heading}\nKeep it warm.`);
+    expect(recipe.lines.map((l) => l.text)).toEqual(['Soup', '1 onion']);
+  },
+);
+
+it.each([
+  'Serves four',
+  'Feeds 4',
+  'Rinde para 4 personas',
+  'Serves four to six',
+  'Four servings',
+])('reads the servings in "%s"', (said) => {
+  const recipe = readRecipe(`Soup\n${said}\n1 onion`);
+  expect(recipe).toMatchObject({ name: 'Soup', servings: 4 });
+  expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
+});
+
+it('takes no serving count from "Makes one 9-inch cake"', () => {
+  expect(readRecipe('Soup\nMakes one 9-inch cake\n1 egg').servings).toBeNull();
+});

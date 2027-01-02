@@ -1,3 +1,4 @@
+import { AmountWords } from './amountWords';
 import { FoodNameWords } from './foodNameWords';
 import type { IngredientLine } from './ingredientLine';
 import { parseIngredientLine } from './parseIngredientLine';
@@ -13,11 +14,11 @@ export type RecipeText = {
 class Headings {
   static readonly INGREDIENTS = /^(ingredients?|ingredientes)\s*:?$/i;
   static readonly METHOD =
-    /^(instructions?|directions?|method|preparation|steps|notes?|equipment|nutrition( facts| information)?|preparaci[oó]n|instrucciones|notas|modo de (preparo|preparaci[oó]n)|preparo)\s*:?$/i;
+    /^(instructions?|directions?|method|preparation|steps|notes?|equipment|tips?|storage|how to (make|store)( it| this)?|consejos|dicas|nutrition( facts| information)?|preparaci[oó]n|instrucciones|notas|modo de (preparo|preparaci[oó]n)|preparo)\s*:?$/i;
   // Only filler may sit before the number: "Serve with 2 limes" isn't a count. A weight,
   // a volume or a dozen isn't one either. A range gives its first.
   static readonly SERVINGS =
-    /^(?:serves|servings?|yields?|makes|porciones|raciones|rinde|por[cç][oõ]es|rende|serve)(?:\s*:)?\s*(?:(?:about|approximately|aprox\.?|cerca de|unas|umas)\s+)?(\d{1,3})(?![\d\/]|[.,]\d)(?!\s*(?:\d\/\d\s*)?(?:g|grams?|kg|ml|l|lit(?:er|re)s?|oz|ounces?|lbs?|pounds?|cups?|quarts?|qts?|pints?|pts?|gallons?|dl|cl|tazas?|x[ií]caras?|tbsps?|tablespoons?|dozen|inch)\b)|^(?:(?:for|para)\s+)?(\d{1,3})(?:\s*(?:-|–|to|a|o)\s*\d{1,3})?\s+(?:(?:large|small|generous|hearty)\s+)?(?:servings|people|porciones|raciones|personas|por[cç][oõ]es|pessoas)$/i;
+    /^(?:serves|servings?|feeds|yields?|makes|porciones|raciones|rinde|por[cç][oõ]es|rende|serve)(?:\s*:)?(?:\s+para)?\s*(?:(?:about|approximately|aprox\.?|cerca de|unas|umas)\s+)?(\d{1,3})(?![\d\/]|[.,]\d)(?!\s*(?:\d\/\d\s*)?(?:g|grams?|kg|ml|l|lit(?:er|re)s?|oz|ounces?|lbs?|pounds?|cups?|quarts?|qts?|pints?|pts?|gallons?|dl|cl|tazas?|x[ií]caras?|tbsps?|tablespoons?|dozen|inch)\b)|^(?:(?:for|para)\s+)?(\d{1,3})(?:\s*(?:-|–|to|a|o)\s*\d{1,3})?\s+(?:(?:large|small|generous|hearty)\s+)?(?:servings|people|porciones|raciones|personas|por[cç][oõ]es|pessoas)$/i;
   // Section names ("For the sauce:") and timings aren't ingredients.
   static readonly SKIPPED =
     /^[^\d]*:$|^(for the|para (el|la|los|las|o|a|os|as)) [^\d,]+$|^(prep|cook|total|active)( time)?\s*:|^(prep|cook|total|active) time\b|^tiempo\b|^tempo\b/i;
@@ -29,6 +30,14 @@ class Headings {
   // Websites copy these with the value on the line below.
   static readonly STACKED =
     /^(servings|serves|yield|(prep|cook|total|active) time|porciones|raciones|por[cç][oõ]es)\s*:?$/i;
+  static readonly MARKDOWN = /^#{1,6}\s+|\*\*/g;
+  // "Ingredients (serves 4)", "Ingredients for 4 people:"
+  static readonly NOTE = /\s*\(([^()]*)\)|\s+((?:for|para)\s+\d[^:()]*)/i;
+  // Only where a count is expected: "Serves four", "four servings".
+  static readonly COUNT_WORD = new RegExp(
+    `\\b(one|${AmountWords.COUNT_WORDS.join('|')})\\b(?=\\s*(?:$|[.,]|(?:to|-)\\s|servings|people))`,
+    'i',
+  );
   static readonly TITLE_LABEL = /^(recipe|receta|receita)\s*:\s*/i;
   // "Baba Ganoush Recipe"
   static readonly TRAILING_LABEL = /\s+recipe$/i;
@@ -37,9 +46,18 @@ class Headings {
   static readonly BRACKETED = /\s*\(([^()]*)\)$/;
 }
 
+const plain = (row: string) => row.replace(Headings.MARKDOWN, '').trim();
+
+const withoutNote = (row: string) => row.replace(Headings.NOTE, '');
+
 const servingsIn = (row: string): number | null => {
   // "6 servings (about 1 cup each)": the note isn't part of the count.
-  const said = row.replace(/\([^()]*\)/g, '').trim();
+  const said = row
+    .replace(/\([^()]*\)/g, '')
+    .trim()
+    .replace(Headings.COUNT_WORD, (word) =>
+      String(AmountWords.COUNT_WORDS.indexOf(word.toLowerCase()) + 2),
+    );
   const yields = Headings.SERVINGS.exec(said);
   return yields ? Number(yields[1] ?? yields[2]) : null;
 };
@@ -47,7 +65,7 @@ const servingsIn = (row: string): number | null => {
 /** `apart`: set off from the list; otherwise the title may be an ingredient too. */
 function titleOf(text: string) {
   const [first = ''] = text.trimStart().split(/\r?\n/, 1);
-  const row = first.trim();
+  const row = plain(first);
   const bracket = Headings.BRACKETED.exec(row);
   const servings = bracket ? servingsIn(bracket[1]) : null;
   const line = parseIngredientLine(
@@ -62,7 +80,7 @@ function titleOf(text: string) {
     Headings.TRAILING_LABEL.test(row) ||
     servingsIn(after) !== null ||
     Headings.YIELDS.test(after) ||
-    Headings.INGREDIENTS.test(after) ||
+    Headings.INGREDIENTS.test(withoutNote(after)) ||
     Headings.TIMING.test(after);
   const titled =
     text.trim().includes('\n') &&
@@ -79,7 +97,7 @@ function titleOf(text: string) {
 function rowsOf(text: string): string[] {
   const rows = text
     .split(/\r?\n/)
-    .map((row) => row.trim().replace(Headings.TITLE_LABEL, ''))
+    .map((row) => plain(row).replace(Headings.TITLE_LABEL, ''))
     .filter(Boolean);
   for (let i = 0; i < rows.length - 1; i++)
     if (Headings.STACKED.test(rows[i]))
@@ -93,9 +111,14 @@ export function readRecipe(text: string): RecipeText {
   const lines: IngredientLine[] = [];
   // A row that may be an ingredient stays listed, so nothing is dropped unseen.
   for (const row of rowsOf(text).slice(title?.apart ? 1 : 0)) {
-    if (Headings.INGREDIENTS.test(row)) continue;
+    const heading = withoutNote(row);
+    if (Headings.INGREDIENTS.test(heading)) {
+      const note = Headings.NOTE.exec(row);
+      servings = servingsIn(note?.[1] ?? note?.[2] ?? '') ?? servings;
+      continue;
+    }
     // A page's tabs name the method before any ingredient.
-    if (Headings.METHOD.test(row)) {
+    if (Headings.METHOD.test(heading)) {
       if (lines.some((l) => l.quantity !== null)) break;
       continue;
     }
