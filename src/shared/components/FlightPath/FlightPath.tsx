@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing } from 'react-native';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Path, Circle, G } from 'react-native-svg';
 import { useTheme } from '../../theme/useTheme';
 import { TERN_PATH } from '../TernMark/TernMark';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
+import { Sparkles } from './components/Sparkles/Sparkles';
+import { loopPose } from './utils/loopPose';
 
 export const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -56,6 +58,10 @@ class Flight {
   static readonly BIRD_SCALE = 0.0105;
   static readonly BIRD_CENTER = 1000 * Flight.BIRD_SCALE;
   static readonly FLIGHT_MS = 1800;
+  /** Longer on a goal, so there's time to see the loop. */
+  static readonly LOOP_FLIGHT_MS = 2600;
+  /** The ring at the end of the trail. */
+  static readonly GOAL = { x: 232, y: 26 };
   /** The bird's position updates at most this often (about 30 per second). */
   static readonly BIRD_UPDATE_MS = 33;
 }
@@ -80,9 +86,13 @@ function pointAlongTrail(fraction: number) {
 }
 
 /** The bird at `value` (0–1) along the trail; it grows from 60% to full size over the first stretch. */
-function birdAt(value: number) {
+function birdAt(value: number, looping: boolean) {
+  const on = pointAlongTrail(value);
+  const off = loopPose(looping ? value : 0);
   return {
-    ...pointAlongTrail(value),
+    x: on.x + off.dx,
+    y: on.y + off.dy,
+    angle: on.angle + off.turn,
     size: 0.6 + 0.4 * Math.min(value / 0.12, 1),
   };
 }
@@ -90,23 +100,27 @@ function birdAt(value: number) {
 export function FlightPath({
   progress,
   replayKey = 0,
+  celebrate = true,
 }: {
   progress: number;
   replayKey?: number;
+  /** A reached goal gets a loop-the-loop and sparkles; false on a day off. */
+  celebrate?: boolean;
 }) {
   const { colors } = useTheme();
   const clamped = Math.min(Math.max(progress, 0), 1);
+  const looping = celebrate && clamped >= 1;
   const travel = useRef(new Animated.Value(0)).current;
-  const pop = useRef(new Animated.Value(0)).current;
-  const [bird, setBird] = useState(() => birdAt(0));
-  const [popBoost, setPopBoost] = useState(0);
+  const [bird, setBird] = useState(() => birdAt(0, false));
+  const [landed, setLanded] = useState(false);
   const still = useReduceMotion();
 
   useEffect(() => {
-    // With Reduce Motion on the bird sits where it belongs, with no flight or landing pop.
+    setLanded(false);
+    // With Reduce Motion on the bird sits where it belongs, with no flight or sparkles.
     if (still) {
       travel.setValue(clamped);
-      setBird(birdAt(clamped));
+      setBird(birdAt(clamped, false));
       return;
     }
     let lastAt = 0;
@@ -115,79 +129,80 @@ export function FlightPath({
       const now = Date.now();
       if (now - lastAt < Flight.BIRD_UPDATE_MS) return;
       lastAt = now;
-      setBird(birdAt(value));
+      setBird(birdAt(value, looping));
     });
-    const popId = pop.addListener(({ value }) => setPopBoost(value));
     travel.setValue(0);
-    pop.setValue(0);
     Animated.timing(travel, {
       toValue: clamped,
-      duration: Flight.FLIGHT_MS,
+      duration: looping ? Flight.LOOP_FLIGHT_MS : Flight.FLIGHT_MS,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     }).start(({ finished }) => {
+      if (!finished) return;
       // Land exactly on the final spot (the last throttled frame may be a touch short).
-      if (finished) setBird(birdAt(clamped));
-      if (finished && clamped >= 1) {
-        Animated.sequence([
-          Animated.timing(pop, {
-            toValue: 1,
-            duration: 180,
-            useNativeDriver: false,
-          }),
-          Animated.spring(pop, {
-            toValue: 0,
-            friction: 4,
-            useNativeDriver: false,
-          }),
-        ]).start();
-      }
+      setBird(birdAt(clamped, looping));
+      setLanded(looping);
     });
     return () => {
       travel.removeListener(flightId);
-      pop.removeListener(popId);
       travel.stopAnimation();
-      pop.stopAnimation();
     };
-  }, [clamped, replayKey, travel, pop, still]);
+  }, [clamped, looping, replayKey, travel, still]);
 
-  const k = bird.size * (1 + 0.5 * popBoost);
+  const k = bird.size;
   const dash = travel.interpolate({
     inputRange: [0, 1],
     outputRange: [Flight.TRAIL_LEN, 0],
   });
 
   return (
-    <Svg width='100%' height={56} viewBox='0 0 280 56'>
-      <Path
-        d={Flight.TRAIL}
-        fill='none'
-        stroke='rgba(255,255,255,0.28)'
-        strokeWidth={3}
-        strokeLinecap='round'
-      />
-      <AnimatedPath
-        d={Flight.TRAIL}
-        fill='none'
-        stroke='#FBFAF7'
-        strokeWidth={3}
-        strokeLinecap='round'
-        strokeDasharray={Flight.TRAIL_LEN}
-        strokeDashoffset={dash as unknown as number}
-      />
-      <Circle
-        cx={232}
-        cy={26}
-        r={4.5}
-        fill='none'
-        stroke='rgba(255,255,255,0.7)'
-        strokeWidth={2}
-      />
-      <G
-        transform={`translate(${bird.x - Flight.BIRD_CENTER * k}, ${bird.y - Flight.BIRD_CENTER * k}) scale(${Flight.BIRD_SCALE * k}) rotate(${bird.angle} 1000 1000)`}
-      >
-        <Path d={TERN_PATH} fill={clamped >= 1 ? '#FBFAF7' : colors.sun} />
-      </G>
-    </Svg>
+    <View>
+      <Svg width='100%' height={56} viewBox='0 0 280 56'>
+        <Path
+          d={Flight.TRAIL}
+          fill='none'
+          stroke='rgba(255,255,255,0.28)'
+          strokeWidth={3}
+          strokeLinecap='round'
+        />
+        <AnimatedPath
+          d={Flight.TRAIL}
+          fill='none'
+          stroke='#FBFAF7'
+          strokeWidth={3}
+          strokeLinecap='round'
+          strokeDasharray={Flight.TRAIL_LEN}
+          strokeDashoffset={dash as unknown as number}
+        />
+        <Circle
+          cx={Flight.GOAL.x}
+          cy={Flight.GOAL.y}
+          r={4.5}
+          fill='none'
+          stroke='rgba(255,255,255,0.7)'
+          strokeWidth={2}
+        />
+        <G
+          transform={`translate(${bird.x - Flight.BIRD_CENTER * k}, ${bird.y - Flight.BIRD_CENTER * k}) scale(${Flight.BIRD_SCALE * k}) rotate(${bird.angle} 1000 1000)`}
+        >
+          <Path d={TERN_PATH} fill={clamped >= 1 ? '#FBFAF7' : colors.sun} />
+        </G>
+      </Svg>
+      {landed ? (
+        <View style={s.goal} pointerEvents='none'>
+          <Sparkles />
+        </View>
+      ) : null}
+    </View>
   );
 }
+
+const s = StyleSheet.create({
+  // The drawing is 280 wide and centred, so the goal is found from the middle.
+  goal: {
+    position: 'absolute',
+    left: '50%',
+    marginLeft: Flight.GOAL.x - 140,
+    top: Flight.GOAL.y,
+  },
+});
