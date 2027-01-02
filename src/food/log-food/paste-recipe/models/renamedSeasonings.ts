@@ -1,0 +1,82 @@
+export class RenamedSeasonings {
+  static readonly RENAMED: [RegExp, string][] = [
+    [/^all spice$/i, 'allspice'],
+    [/^bbq sauce$/i, 'barbecue sauce'],
+    [
+      /^(?:spicy |whole grain |brown |country |dijon )+mustard$|^dijon$/i,
+      'mustard',
+    ],
+    [/^(?:green |basil )?pesto$/i, 'pesto sauce'],
+    [
+      /^(?:rice wine|white rice|unseasoned japanese rice|japanese rice) vinegar$/i,
+      'vinegar',
+    ],
+    [/^white distilled vinegar$/i, 'vinegar distilled'],
+    [/^(?:ground )?cardamom powder$/i, 'spices cardamom'],
+    [/^saffron(?: (?:strands|threads))?$/i, 'spices saffron'],
+    [/^(?:mild |red )*enchilada sauce$/i, 'enchilada sauce red'],
+    [/^whole[- ]berry cranberry sauce$/i, 'cranberry sauce'],
+    [/^ranch salad dressing$|^refrigerated ranch dressing$/i, 'ranch dressing'],
+    [/^(?:diamond crystal |morton |mineral )+(?:kosher )?salt$/i, 'salt'],
+    [/^(?:granulated )?msg$/i, 'monosodium glutamate'],
+    [/^yellow curry powder$/i, 'curry powder'],
+    [/^(chicken|beef) bouillon (?:cubes?|powder|granules)$/i, '$1 bouillon'],
+    [
+      /^(?:granulated )?(?:chicken )?bouillon(?: powder)?$/i,
+      'chicken bouillon',
+    ],
+    [/^((ground|green|black) )*cardamom( pods?)?$/i, 'spices cardamom'],
+    [/^pico de gallo$/i, 'salsa pico de gallo'],
+    [
+      /^(distilled )?white white vinegar$|^distilled white vinegar$/i,
+      'vinegar distilled',
+    ],
+    [/^tabasco( sauce)?$/i, 'hot pepper sauce'],
+    [/^(chilli|chile) powder$/i, 'chili powder'],
+    [
+      /^(red )?chill?i flakes$|^(crushed )?red chill?i pepper$/i,
+      'red pepper flakes',
+    ],
+    [/^(dry )?ginger powder$/i, 'ground ginger'],
+    [/^clove powder$/i, 'ground cloves'],
+    [/^turkey stock$/i, 'chicken broth'],
+    [/^(salt) (\+|and) (black |white )?pepper.*$/i, 'salt'],
+    [/^white pepper( powder)?$/i, 'white pepper'],
+    [/\b(turmeric|cumin|cinnamon|nutmeg|black pepper) powder\b/i, '$1'],
+    [/\bcumin seeds?\b/i, 'cumin'],
+    [/\b(fennel|mustard|coriander) seeds\b/i, '$1 seed'],
+    [/^(ground coriander|coriander (powder|seed))$/i, 'coriander seed'],
+    [/^mexican oregano$/i, 'oregano'],
+    [/^((light|dark) )?soy$|^tamari( sauce)?$/i, 'soy sauce'],
+    [
+      /^((fine|finely|coarse|coarsely) )?(ground|cracked) pepper$/i,
+      'black pepper',
+    ],
+    [/\ballspice powder\b/i, 'allspice'],
+    [/^red chill?i powder$/i, 'cayenne pepper'],
+    [/^(black )?peppercorns$/i, 'black pepper'],
+    [
+      /^(ground\/dried|dried|ground|dry) mustard$|^mustard powder$/i,
+      'mustard seed',
+    ],
+    [
+      /^(neutral[- ])?(flavored |flavoured )?cooking oil$|^neutral[- ]flavou?red oil$/i,
+      'oil',
+    ],
+    [/^(red wine|rice|white wine|sherry) vinegar$/i, 'vinegar'],
+    // The flakes, not the vegetable.
+    [/^crushed red pepper( flakes)?$/i, 'red pepper flakes'],
+    [/^marinara( sauce)?$/i, 'spaghetti sauce'],
+    [/\b(kosher|sea|flaky) salt\b/i, 'salt'],
+    [/\btahini paste\b/i, 'tahini'],
+    [/^(sweet |smoked |hot )?paprika$/i, 'spices paprika'],
+    [/\b(apple )?cider vinegar\b/i, 'vinegar cider'],
+    [/\bwhite vinegar\b/i, 'vinegar distilled'],
+    [/^hot sauce$/i, 'hot pepper sauce'],
+    // Neither is measured, so the salt is offered rather than nothing.
+    [
+      /^(?:(?:kosher|sea|flaky) )?salt (and|&) ((freshly|cracked|ground) )*(black )?pepper$/i,
+      'salt',
+    ],
+  ];
+}
