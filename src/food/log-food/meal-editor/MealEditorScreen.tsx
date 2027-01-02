@@ -21,6 +21,7 @@ import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import {
   isDraftDirty,
+  itemAsFood,
   scaledTotals,
 } from '@/domain/saved-meals/models/mealDraft';
 import { SavedMealLimits } from '@/domain/saved-meals/models/savedMeals';
@@ -50,6 +51,7 @@ export default function MealEditorScreen({ navigation }: Props) {
     removeDraftItem,
     discardDraft,
     commitDraft,
+    fixLine,
   } = useSavedMeals();
   const { leaveSaved } = useDiscardGuard(navigation);
   const [error, setError] = React.useState<string | null>(null);
@@ -80,6 +82,13 @@ export default function MealEditorScreen({ navigation }: Props) {
   const totals = scaledTotals(draft.items, 1);
   const atLimit = draft.items.length >= SavedMealLimits.MAX_ITEMS;
 
+  const amountLine = (item: (typeof draft.items)[number]) => {
+    const label = servingLabelText(item.servingLabel);
+    if (!showCalories) return label;
+    const calories = formatNumber(Math.round(item.calories * item.servings));
+    return label + t('food.mealEditor.cal', { calories });
+  };
+
   const cancel = () => {
     // A changed draft is kept until the guard's question is answered.
     if (!isDraftDirty(draft)) discardDraft();
@@ -97,7 +106,18 @@ export default function MealEditorScreen({ navigation }: Props) {
     leaveSaved();
   };
 
+  const editItem = (index: number) => {
+    fixLine(null);
+    navigation.push('FoodDetail', {
+      meal: Meal.Breakfast,
+      pick: true,
+      result: itemAsFood(draft.items[index]),
+      itemIndex: index,
+    });
+  };
+
   const addFood = () => {
+    fixLine(null);
     // Uses the same search as logging, but chosen foods go into this meal.
     navigation.push('Search', { meal: Meal.Breakfast, pick: true });
   };
@@ -159,19 +179,22 @@ export default function MealEditorScreen({ navigation }: Props) {
                   showNumber={showTierNumber}
                 />
               ) : null}
-              <View style={{ flex: 1 }}>
-                <Text style={s.name}>{item.name}</Text>
-                <Text style={s.sub}>
-                  {servingLabelText(item.servingLabel)}
-                  {showCalories
-                    ? t('food.mealEditor.cal', {
-                        calories: formatNumber(
-                          Math.round(item.calories * item.servings),
-                        ),
-                      })
-                    : ''}
+              <Pressable
+                accessibilityRole='button'
+                // A label replaces the row's text, so it says all of it.
+                accessibilityLabel={[
+                  t('food.mealEditor.edit', { name: item.name }),
+                  amountLine(item),
+                ].join(', ')}
+                style={{ flex: 1 }}
+                onPress={() => editItem(i)}
+              >
+                <Text style={s.name}>
+                  {item.name}
+                  <Text style={s.open}> ›</Text>
                 </Text>
-              </View>
+                <Text style={s.sub}>{amountLine(item)}</Text>
+              </Pressable>
               <Stepper
                 value={
                   item.measure
@@ -234,6 +257,7 @@ const useStyles = themedStyles(({ colors, typography }) =>
     },
     name: typography.rowTitle,
     sub: { ...typography.small, marginTop: 1 },
+    open: { color: colors.ink3 },
     remove: { fontSize: 13, color: colors.ink3, paddingHorizontal: 2 },
     action: { marginTop: space.lg },
     gone: {

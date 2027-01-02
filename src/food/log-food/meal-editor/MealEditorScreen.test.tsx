@@ -176,3 +176,9 @@ describe('the editor’s own buttons', () => {
     expect(meals.current!.meals).toHaveLength(1);
   });
 });
+
+it('reads a food’s amount along with its name', async () => {
+  await openEditor();
+  await makeDirty();
+  expect(screen.getByLabelText(/Edit Oats.*1 cup/)).toBeTruthy();
+});

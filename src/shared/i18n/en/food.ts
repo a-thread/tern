@@ -166,6 +166,8 @@ export const food = {
     addToMeal: 'Add to {{meal}}',
   },
   foodDetail: {
+    update: 'Update',
+    changeFood: 'Change food',
     details: 'Details',
     calories: 'calories',
     protein: 'protein',
@@ -231,6 +233,7 @@ export const food = {
     saveAndLog: 'Save and log',
   },
   mealEditor: {
+    edit: 'Edit {{name}}',
     meal: 'Meal',
     thereIsNoMeal: 'There is no meal open.',
     discardChanges: 'Discard changes?',
