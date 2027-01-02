@@ -15,6 +15,7 @@ import { FlightPath } from '@shared/components/FlightPath/FlightPath';
 import { CountUp } from '@shared/components/AnimatedNumber/AnimatedNumber';
 import { useSettings } from '@/domain/settings/SettingsContext';
 import { useActivity } from '@/domain/activity/ActivityContext';
+import { Aurora } from './components/Aurora/Aurora';
 import { greetingFor } from './models/greeting';
 import { noStepsLine } from './models/noStepsLine';
 import { easeEndLabel } from './models/easeEndLabel';
@@ -87,6 +88,9 @@ export function StepsHero({
         movementGoal,
       });
   const movedToGoal = !reached && movedProgress >= 1;
+  const dayOff =
+    record?.state === DayState.Rest || record?.state === DayState.Unwell;
+  const celebrate = !dayOff && (reached || movedToGoal);
 
   function subLine() {
     if (movedToGoal)
@@ -180,7 +184,14 @@ export function StepsHero({
           </View>
         </View>
 
-        <FlightPath progress={progress} replayKey={replayKey} />
+        <View>
+          {celebrate ? <Aurora replayKey={replayKey} /> : null}
+          <FlightPath
+            progress={progress}
+            replayKey={replayKey}
+            celebrate={celebrate}
+          />
+        </View>
 
         <CountUp target={steps} replayKey={replayKey} style={s.stepBig} />
         {subLine()}
@@ -216,7 +227,12 @@ export function StepsHero({
 
 const useStyles = themedStyles(({ colors, typography }) =>
   StyleSheet.create({
-    hero: { borderRadius: radius.xl, padding: space.lg, marginTop: space.xs },
+    hero: {
+      borderRadius: radius.xl,
+      padding: space.lg,
+      marginTop: space.xs,
+      overflow: 'hidden',
+    },
     top: {
       flexDirection: 'row',
       justifyContent: 'space-between',
