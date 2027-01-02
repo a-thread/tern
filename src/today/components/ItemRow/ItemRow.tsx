@@ -9,7 +9,14 @@ import { DoneBadge } from './components/DoneBadge/DoneBadge';
 
 /** One Today row from a tracker's item; a done row without an icon gets the tick.
  * The row comes in as a prop because this draws every tracker's rows, so there's no one Context to read. */
-export function ItemRow({ row }: { row: TodoRow | DoneRow }) {
+export function ItemRow({
+  row,
+  arrived = false,
+}: {
+  row: TodoRow | DoneRow;
+  /** Just ticked off, so the done tick draws itself. */
+  arrived?: boolean;
+}) {
   const navigation = useRootNavigation();
   const openWaterSheet = useOpenWaterSheet();
   const { onPress } = row;
@@ -17,7 +24,9 @@ export function ItemRow({ row }: { row: TodoRow | DoneRow }) {
     <Row
       title={row.title}
       sub={row.sub}
-      icon={row.icon ? <ItemIcon icon={row.icon} /> : <DoneBadge />}
+      icon={
+        row.icon ? <ItemIcon icon={row.icon} /> : <DoneBadge draw={arrived} />
+      }
       right={row.right}
       // A to-do row's `right` is a button; a done row's is only the word "Undo".
       rightControl={!('brief' in row) && !!row.right}
