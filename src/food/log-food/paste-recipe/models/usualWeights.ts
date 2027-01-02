@@ -1,3 +1,5 @@
+import { ListFood } from './listFood';
+
 export class UsualWeights {
   // Canned beans are about two fifths liquid by weight.
   static readonly DRAINED_SHARE = 0.6;
@@ -20,13 +22,36 @@ export class UsualWeights {
     Rum: 224,
     Whiskey: 224,
     Brandy: 224,
+    // USDA 173944, sliced.
+    [ListFood.Banana]: 150,
+    [ListFood.Bananas]: 150,
   };
 
-  // USDA: rice flour 169714, semolina 168933.
-  static readonly FLOUR_CUP_GRAMS: Record<string, number> = {
-    rice: 158,
-    semolina: 167,
-  };
+  // A cup weighs differently when the line names the kind.
+  static readonly KIND_CUP_GRAMS: {
+    foods: string[];
+    said: RegExp;
+    grams: number;
+  }[] = [
+    // Mashed packs down; the table above has banana sliced.
+    {
+      foods: [ListFood.Banana, ListFood.Bananas],
+      said: /\bmashed\b/i,
+      grams: 225,
+    },
+    // USDA 170427 and 169295.
+    {
+      foods: [ListFood.Peppers],
+      said: /\b(bell pepper|capsicum)/i,
+      grams: 149,
+    },
+    { foods: [ListFood.Squash], said: /\bbutternut/i, grams: 140 },
+    // USDA 169714 and 168933.
+    { foods: [ListFood.Flour], said: /\brice flour\b/i, grams: 158 },
+    { foods: [ListFood.Flour], said: /\bsemolina flour\b/i, grams: 167 },
+  ];
+
+  static readonly SHARE_OF_CUP = { cup: 1, tbsp: 1 / 16, tsp: 1 / 48 };
 
   // For ginger, an inch of the root.
   static readonly PIECE_GRAMS: Record<string, number> = {
