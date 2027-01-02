@@ -13,8 +13,6 @@ import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { PickBurst } from '@shared/components/PickBurst/PickBurst';
 import { t } from '@shared/i18n/i18n';
 import { useActivity } from '@/domain/activity/ActivityContext';
-import { useMovement } from '@/domain/movement/MovementContext';
-import { useUnwellDays } from '@/domain/unwell-days/UnwellDaysContext';
 
 class Roll {
   static readonly MS = 450;
@@ -26,20 +24,16 @@ const countText = (count: number) => t('today.stepsHero.days', { count });
 
 /** The streak on its chip. When it goes up in front of you, the count rolls over and sparkles. */
 export function StreakCount({ style }: { style: StyleProp<TextStyle> }) {
-  const { streak, ready } = useActivity();
-  const movement = useMovement();
-  const unwell = useUnwellDays();
+  const { streak, complete } = useActivity();
   const still = useReduceMotion();
   const { colors } = useTheme();
   // The streak can climb while its data is still arriving, which isn't a new day earned.
-  const settled = ready && movement.loaded && unwell.loaded;
-
-  const [seen, setSeen] = useState<number | null>(settled ? streak : null);
+  const [seen, setSeen] = useState<number | null>(complete ? streak : null);
   const [rise, setRise] = useState<{ from: number; rolling: boolean } | null>(
     null,
   );
   // Adjusted while rendering, so the new count never shows for a frame before it rolls in.
-  if (settled && seen !== streak) {
+  if (complete && seen !== streak) {
     setSeen(streak);
     setRise(
       seen !== null && streak > seen && !still
@@ -52,7 +46,7 @@ export function StreakCount({ style }: { style: StyleProp<TextStyle> }) {
     <View>
       {rise?.rolling ? (
         <Rolling
-          key={streak}
+          key={`count-${streak}`}
           from={rise.from}
           to={streak}
           style={style}
@@ -61,7 +55,10 @@ export function StreakCount({ style }: { style: StyleProp<TextStyle> }) {
       ) : (
         <Animated.Text style={style}>{countText(streak)}</Animated.Text>
       )}
-      {rise && !still ? <PickBurst key={streak} color={colors.sun} /> : null}
+      {/* Flat: the chip sits at the top of the page, where a full burst is cut off. */}
+      {rise && !still ? (
+        <PickBurst key={`burst-${streak}`} color={colors.sun} flat />
+      ) : null}
     </View>
   );
 }
@@ -132,5 +129,6 @@ function Rolling({
 
 const s = StyleSheet.create({
   window: { overflow: 'hidden' },
-  leaving: { position: 'absolute', left: 0, top: 0 },
+  // Room past the new count, which can be a hair narrower, so the old one isn't cut to "…".
+  leaving: { position: 'absolute', left: 0, right: -Roll.DISTANCE, top: 0 },
 });
