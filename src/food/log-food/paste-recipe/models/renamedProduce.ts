@@ -33,7 +33,6 @@ export class RenamedProduce {
     [/^(?:guajillo|pasilla) (?:chilies|chiles)$/i, 'dried chile'],
     [/^ancho (?:chilies|chiles)$/i, 'dried ancho chile'],
     [/^dried (?:minced |chopped )?onions?$/i, 'dried onion flakes'],
-    [/^mashed (ripe )?bananas?$/i, 'banana raw'],
     // Recipes weigh potatoes raw; the singular name finds a baked one.
     [/^russet potato(es)?$/i, 'potatoes russet raw'],
     [/^red potato(es)?$/i, 'potatoes red raw'],
@@ -56,7 +55,6 @@ export class RenamedProduce {
     ],
     [/^(beetroot|(red|golden) beets)$/i, 'beets'],
     [/^(black|dark) raisins$/i, 'raisins'],
-    [/^yellow potatoes$/i, 'potatoes'],
     [/^(frozen )?(white )?english cucumber$/i, 'cucumber'],
     [
       /^(pumpkin puree|pumpkin purée|canned pumpkin( pur[eé]e)?)$/i,
@@ -93,7 +91,6 @@ export class RenamedProduce {
     [/^zest (orange|lemon|lime)$/i, '$1 peel'],
     [/^(baby bella|cremini|crimini)( brown)? mushrooms$/i, 'mushrooms'],
     [/\bcollard greens\b/i, 'collards'],
-    [/\blemon zest\b/i, 'lemon peel'],
     [/^(italian|globe|japanese|chinese) eggplants?$/i, 'eggplant'],
     // Otherwise a stuffed pepper, and a veggie burger.
     [

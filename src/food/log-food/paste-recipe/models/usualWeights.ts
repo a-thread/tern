@@ -1,4 +1,5 @@
 export class UsualWeights {
+  // Canned beans are about two fifths liquid by weight.
   static readonly DRAINED_SHARE = 0.6;
 
   // Grams in a cup, and in one of a food, where the list has neither.

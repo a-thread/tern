@@ -72,7 +72,7 @@ export class MatchingRules {
 
   static readonly SKIN_OFF = /skinless|skin not eaten/i;
 
-  // A can of these is weighed with its liquid, which is about two fifths of it.
+  // A can of these is sold by its weight with the liquid.
   static readonly CANNED_PULSES =
     /\b(chickpeas|garbanzos?( beans)?|(black|kidney|pinto|cannellini|white|navy|great northern) beans|black[- ]eyed peas|lentils)\b/i;
 
@@ -109,7 +109,7 @@ export class MatchingRules {
 
   // Already the weight without its liquid.
   static readonly WEIGHED_DRAINED =
-    /drained weight|(g|oz|ounces?)\)? drained\b/i;
+    /drained weight|(?<![a-z])(k?g|oz|ounces?)\)? drained\b/i;
 
   // Offal and trimmings, never meant unless the line says so.
   static readonly OFFCUT =

@@ -41,7 +41,6 @@ export class RenamedPantry {
       'soup $2',
     ],
     [/^(unsweetened )?apple sauce$/i, 'applesauce unsweetened'],
-    [/^(dry )?orzo$/i, 'pasta'],
     [
       /^(rotini|ziti|rigatoni|dry fideo|fideo|tiny)( pasta| noodles)?$/i,
       'pasta',

@@ -39,7 +39,6 @@ export class RenamedSeasonings {
     ],
     [/^(dry )?ginger powder$/i, 'ground ginger'],
     [/^clove powder$/i, 'ground cloves'],
-    [/^(red )?enchilada sauce$/i, 'enchilada sauce red'],
     [/^turkey stock$/i, 'chicken broth'],
     [/^(salt) (\+|and) (black |white )?pepper.*$/i, 'salt'],
     [/^white pepper( powder)?$/i, 'white pepper'],
