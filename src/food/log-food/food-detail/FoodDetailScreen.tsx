@@ -222,14 +222,22 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
             <Text style={s.brand}>{result.brand ?? result.detail}</Text>
           ) : null}
           {editing ? (
-            <Pressable
-              accessibilityRole='button'
-              onPress={changeFood}
-              hitSlop={10}
-              style={s.editing}
-            >
-              <Text style={s.change}>{t('food.foodDetail.changeFood')}</Text>
-            </Pressable>
+            <View style={s.editing}>
+              {editing.pastedLine ? (
+                <Text style={[s.brand, { flex: 1 }]}>
+                  {t('food.mealEditor.pastedLine', {
+                    line: editing.pastedLine,
+                  })}
+                </Text>
+              ) : null}
+              <Pressable
+                accessibilityRole='button'
+                onPress={changeFood}
+                hitSlop={10}
+              >
+                <Text style={s.change}>{t('food.foodDetail.changeFood')}</Text>
+              </Pressable>
+            </View>
           ) : null}
         </View>
 
@@ -371,7 +379,12 @@ const useStyles = themedStyles(({ colors, typography }) =>
       lineHeight: 26,
     },
     brand: { ...typography.meta, marginTop: 3 },
-    editing: { alignSelf: 'flex-end' },
+    editing: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      justifyContent: 'flex-end',
+      gap: space.md,
+    },
     change: { fontFamily: font.semibold, fontSize: 13.5, color: colors.coral },
     calCard: {
       backgroundColor: colors.card,

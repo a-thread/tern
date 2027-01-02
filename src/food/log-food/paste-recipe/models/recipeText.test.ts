@@ -1,3 +1,6 @@
+import { food as en } from '@shared/i18n/en/food';
+import { food as es } from '@shared/i18n/es/food';
+import { food as pt } from '@shared/i18n/pt/food';
 import { readRecipe } from './recipeText';
 
 describe('readRecipe', () => {
@@ -269,3 +272,9 @@ it.each(['Recipe Notes', 'Tips for the best soup', 'Chef’s Tips'])(
     expect(recipe.lines.map((l) => l.text)).toEqual(['1 onion']);
   },
 );
+
+it.each([en, es, pt])('reads the example the paste screen shows', (text) => {
+  const recipe = readRecipe(text.pasteRecipe.example);
+  expect([!!recipe.name, recipe.servings]).toEqual([true, 8]);
+  expect(recipe.lines.map((l) => l.quantity)).toEqual([5, 0.5, 1]);
+});
