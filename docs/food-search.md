@@ -39,12 +39,13 @@ To update the list, download the JSON versions of the three from
 
 ```
 npx tsx scripts/buildCommonFoods.ts --fndds <surveyDownload.json> --foundation <foundation.json> --sr <srLegacy.json>
-SUPABASE_URL=... SUPABASE_SECRET_KEY=... npx tsx scripts/publishCommonFoods.ts
+npx tsx --env-file=.env scripts/publishCommonFoods.ts
 ```
 
-The build takes `--out` and `--limit` (3,250). The secret key (or the legacy
-`SUPABASE_SERVICE_ROLE_KEY`) bypasses row-level security, so keep it in your own environment,
-never in the app or the repo.
+The build takes `--out` and `--limit` (3,250). Publishing reads `EXPO_PUBLIC_SUPABASE_URL` (or
+`SUPABASE_URL`) and `SUPABASE_SECRET_KEY` from `.env`. The secret key (or the legacy
+`SUPABASE_SERVICE_ROLE_KEY`) bypasses row-level security: `.env` is gitignored, and the name must
+never start with `EXPO_PUBLIC_`, which would put it in the app.
 
 The list ships in the app ([`commonFoods.json`](../src/domain/common-foods/commonFoods.json)), which is
 what people without an account search, offline. After a rebuild, set `BUNDLED_VERSION` (a test
