@@ -47,7 +47,36 @@ describe('WeightTrend taps', () => {
 });
 
 describe('WeightTrend entrance', () => {
-  afterEach(() => jest.restoreAllMocks());
+  afterEach(() => {
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  const drawn = async (first: React.ReactElement) => {
+    jest.useFakeTimers();
+    jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockResolvedValue(false);
+    const ui = render(first);
+    await act(async () => {});
+    act(() => jest.advanceTimersByTime(2000));
+    return ui;
+  };
+  const hidden = (ui: ReturnType<typeof render>) =>
+    ui.UNSAFE_getByType(Polyline).props.strokeDashoffset;
+
+  it('stays drawn when a reading is added', async () => {
+    const ui = await drawn(<WeightTrend trend={trend} spread={0.5} />);
+    expect(hidden(ui)).toBe(0);
+    ui.rerender(<WeightTrend trend={[...trend, 170]} spread={0.5} />);
+    expect(hidden(ui)).toBe(0);
+  });
+
+  it('draws again for a different span', async () => {
+    const ui = await drawn(<WeightTrend trend={trend} days={days} />);
+    ui.rerender(<WeightTrend trend={trend.slice(1)} days={days.slice(1)} />);
+    expect(hidden(ui)).toBeGreaterThan(0);
+  });
 
   it('shows the whole line at once with reduce motion on', async () => {
     jest

@@ -51,7 +51,11 @@ export function WeightTrend({
     : [];
   const { selected, toggle } = useChartSelection(labels);
   // The usual swing shows first and the line follows, so no single reading leads.
-  const drawn = useDrawIn(`${trend.length} ${days?.[0] ?? ''}`);
+  // Keyed on where the chart starts: a new span draws again, but a reading added to it doesn't
+  // blank it.
+  const drawn = useDrawIn(
+    trend.length < 2 ? `${trend.length}` : `${days?.[0] ?? trend[0]}`,
+  );
   if (trend.length === 0) return <Svg width='100%' height={H} />;
   const min = Math.min(...trend, goal ?? Infinity) - (spread ?? 0.8);
   const max = Math.max(...trend, goal ?? -Infinity) + (spread ?? 0.8);
