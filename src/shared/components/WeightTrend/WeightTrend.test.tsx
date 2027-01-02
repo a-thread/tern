@@ -72,6 +72,26 @@ describe('WeightTrend entrance', () => {
     expect(hidden(ui)).toBe(0);
   });
 
+  // `freezeOnBlur` suspends a tab left behind, which re-runs layout effects but not effects.
+  it('is still drawn after its tab is frozen and shown again', async () => {
+    const never = new Promise<never>(() => {});
+    const Freeze = ({ on }: { on: boolean }) => {
+      if (on) throw never;
+      return null;
+    };
+    const tab = (frozen: boolean) => (
+      <React.Suspense fallback={null}>
+        <Freeze on={frozen} />
+        <WeightTrend trend={trend} spread={0.5} />
+      </React.Suspense>
+    );
+    const ui = await drawn(tab(false));
+    await act(async () => ui.rerender(tab(true)));
+    await act(async () => ui.rerender(tab(false)));
+    act(() => jest.advanceTimersByTime(2000));
+    expect(hidden(ui)).toBe(0);
+  });
+
   it('draws again for a different span', async () => {
     const ui = await drawn(<WeightTrend trend={trend} days={days} />);
     ui.rerender(<WeightTrend trend={trend.slice(1)} days={days.slice(1)} />);

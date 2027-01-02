@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Animated, Easing } from 'react-native';
 
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
@@ -9,14 +9,17 @@ const DRAW_MS = 1300;
 export function useDrawIn(key: string): Animated.Value {
   const still = useReduceMotion();
   const drawn = useRef(new Animated.Value(still ? 1 : 0)).current;
+  const finishedKey = useRef<string | null>(null);
 
-  // Before paint, so a new set of points never shows finished for a frame first.
+  // One layout effect, for two reasons: a new set of points never shows finished for a frame
+  // first, and a frozen tab re-runs only layout effects, so a reset elsewhere would stay blank.
   useLayoutEffect(() => {
-    drawn.setValue(still ? 1 : 0);
-  }, [key, still, drawn]);
-
-  useEffect(() => {
-    if (still) return;
+    if (still) {
+      drawn.setValue(1);
+      return;
+    }
+    if (finishedKey.current === key) return;
+    drawn.setValue(0);
     const run = Animated.timing(drawn, {
       toValue: 1,
       duration: DRAW_MS,
@@ -24,7 +27,9 @@ export function useDrawIn(key: string): Animated.Value {
       // SVG props, as with the app's other drawn lines.
       useNativeDriver: false,
     });
-    run.start();
+    run.start(({ finished }) => {
+      if (finished) finishedKey.current = key;
+    });
     return () => run.stop();
   }, [key, still, drawn]);
 
