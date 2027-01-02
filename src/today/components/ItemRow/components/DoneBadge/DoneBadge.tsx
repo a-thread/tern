@@ -16,20 +16,32 @@ class TickDrawing {
   static readonly RING_RADIUS = 12.5;
   static readonly RING_LENGTH = 2 * Math.PI * TickDrawing.RING_RADIUS;
   /** The icon font's tick as a line, in its 24-point box. */
-  static readonly TICK = 'M4.2 12.8L9 17.6L19.8 6.8';
-  static readonly TICK_LENGTH = 22.1;
+  static readonly TICK = 'M4.2 12.8L9 17.6L20.3 6.3';
+  static readonly TICK_LENGTH = 22.8;
+  /** The glyph's own weight, so nothing jumps when the icon takes over. */
+  static readonly TICK_WIDTH = 2;
 }
 
-/** The done tick. With `draw` when it appears, a ring closes and the tick is drawn inside it. */
+/** The done tick. When `draw` turns on, a ring closes and the tick is drawn inside it. */
 export function DoneBadge({ draw = false }: { draw?: boolean }) {
   const { colors } = useTheme();
   const still = useReduceMotion();
-  // Fixed at mount: a tick already on screen is never drawn again.
   const [drawing, setDrawing] = useState(draw);
+  const [asked, setAsked] = useState(draw);
+  // Noticed while rendering, so the whole tick never flashes before it draws.
+  if (asked !== draw) {
+    setAsked(draw);
+    if (draw) setDrawing(true);
+  }
   const t = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    if (!drawing || still) return;
+    if (!drawing) return;
+    if (still) {
+      setDrawing(false);
+      return;
+    }
+    t.setValue(0);
     const run = Animated.timing(t, {
       toValue: 1,
       duration: TickDrawing.DRAW_MS,
@@ -76,7 +88,7 @@ export function DoneBadge({ draw = false }: { draw?: boolean }) {
               d={TickDrawing.TICK}
               fill='none'
               stroke={colors.kelp}
-              strokeWidth={2.4}
+              strokeWidth={TickDrawing.TICK_WIDTH}
               strokeDasharray={TickDrawing.TICK_LENGTH}
               strokeDashoffset={during(
                 [0.45, 0.85],
