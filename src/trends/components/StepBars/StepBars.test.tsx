@@ -64,6 +64,7 @@ describe('StepBars note marks', () => {
 describe('StepBars goal marks', () => {
   const withGoal = (goal: number, day = '2026-08-01'): DayBar => ({
     ...bar(day),
+    state: DayState.Goal,
     goal,
   });
 
@@ -99,6 +100,16 @@ describe('StepBars goal marks', () => {
     await waitFor(() =>
       expect(ui.getAllByTestId('goal-glint')).toHaveLength(2),
     );
+  });
+
+  it('leaves a bar that is not a goal day alone, however tall', async () => {
+    // Movement bars include walks, which are in the steps and don't count toward the goal.
+    const ui = await show(
+      [{ ...withGoal(50), state: DayState.Partial }],
+      false,
+    );
+    await waitFor(() => expect(ui.getByText('goal')).toBeTruthy());
+    expect(ui.queryByTestId('goal-glint')).toBeNull();
   });
 
   it('shows no goal when no bar has one', async () => {
@@ -202,7 +213,10 @@ describe('StepBars with reduce motion', () => {
     const spy = jest
       .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
       .mockResolvedValue(true);
-    const ui = await show([{ ...bar('2026-08-01'), goal: 100 }], false);
+    const ui = await show(
+      [{ ...bar('2026-08-01'), state: DayState.Goal, goal: 100 }],
+      false,
+    );
     await act(async () => {});
     expect(ui.getByTestId('goal-line')).toBeTruthy();
     expect(ui.queryByTestId('goal-glint')).toBeNull();

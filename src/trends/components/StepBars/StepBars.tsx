@@ -1,7 +1,7 @@
 import React from 'react';
 import { Animated, View, Text, StyleSheet, Pressable } from 'react-native';
-import { useEntrance } from '@shared/hooks/useEntrance';
-import { popIn } from '@shared/utils/popIn';
+import { useEntrance } from './hooks/useEntrance';
+import { popIn } from './utils/popIn';
 import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 import { GoalGlint } from './components/GoalGlint/GoalGlint';
 import { space } from '@shared/theme';
@@ -134,9 +134,13 @@ export function StepBars({
             />
           );
           // Every chart here is of something done (steps, water, movement), never of
-          // calories or weight, so meeting the goal is safe to celebrate.
+          // calories or weight, so meeting the goal is safe to celebrate. The state and the
+          // height must agree: movement bars include walks, and a goal day of movement can
+          // have few steps.
+          const met =
+            d.state === DayState.Goal && goals[i] > 0 && d.value >= goals[i];
           const glint =
-            !still && goals[i] > 0 && d.value >= goals[i] ? (
+            !still && met ? (
               <GoalGlint
                 t={marked}
                 at={h}
