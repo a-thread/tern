@@ -1,0 +1,97 @@
+export class RenamedPantry {
+  static readonly RENAMED: [RegExp, string][] = [
+    [
+      /^(?:sprouted |roasted |salted |raw )*(?:pepitas|pumpkin seeds)$/i,
+      'pumpkin seeds',
+    ],
+    [/^hemp hearts$/i, 'hemp seeds'],
+    [
+      /^(?:dry |short )*(?:linguini|bowtie|pappardelle|orzo|alphabet|elbow|pastina|rigatoni|farfalle)(?: pasta)?$/i,
+      'pasta',
+    ],
+    [
+      /^(?:dry |uncooked )*(?:arborio|risotto|calrose|carnaroli|(?:(?:long|short|medium)[- ]grain )(?:(?:enriched|white) )*)(?: ?rice)?$/i,
+      'white rice',
+    ],
+    [/^(?:(?:long|short|medium)[- ]grain |white )+rice$/i, 'white rice'],
+    [/^egg nog$/i, 'eggnog'],
+    [/^(?:quick|quick cooking|rolled) (?:oats|oatmeal)$/i, 'oats'],
+    [
+      /^(?:ice|iced|ice[- ]cold|luke ?warm|filtered|pasta|reserved pasta)(?: cold)? water$/i,
+      'water',
+    ],
+    [/^ritz crackers$/i, 'crackers butter plain'],
+    [
+      /^(?:mini |tiny |salted |square |waffle )*pretzel(?: twists|s)$/i,
+      'pretzels',
+    ],
+    [/^(?:white |black )sesame seeds$/i, 'sesame seeds'],
+    [/^extra-firm tofu$/i, 'tofu'],
+    [/^(?:instant |granulated )*espresso powder$/i, 'instant coffee'],
+    [/^(?:dry )?egg noodles$/i, 'egg noodles'],
+    [/^(?:sparkling water|seltzer|club soda)$/i, 'club soda'],
+    [/^egg roll wrappers?$/i, 'egg roll wrappers'],
+    [/^espresso$/i, 'coffee espresso'],
+    [/^cola$/i, 'soft drink cola'],
+    // "Nuez" alone would find nutmeg, "nuez moscada".
+    [/^nuez$/i, 'nueces'],
+    [/^garbanzo( beans)?$/i, 'chickpeas'],
+    [
+      /^(condensed )?(cream of (?:chicken|mushroom|celery))( condensed)?( soup)?$/i,
+      'soup $2',
+    ],
+    [/^(unsweetened )?apple sauce$/i, 'applesauce unsweetened'],
+    [/^(dry )?orzo$/i, 'pasta'],
+    [
+      /^(rotini|ziti|rigatoni|dry fideo|fideo|tiny)( pasta| noodles)?$/i,
+      'pasta',
+    ],
+    [/^(dry )?lasagna noodles$/i, 'pasta'],
+    [/^(peppermint )?prosecco$|^champagne$/i, 'wine sparkling'],
+    [/^dry white wine\*?$/i, 'wine white'],
+    [/^tequila blanco$/i, 'tequila'],
+    [/^bourbon$/i, 'whiskey'],
+    [/^(amaretto|orange|raspberry) liqueur$|^triple sec$/i, 'liqueur'],
+    [/^sourdough( bread)?$/i, 'sour dough bread'],
+    [/^brioche bread$/i, 'brioche'],
+    [/^crisped rice cereal$/i, 'cereal rice crispy'],
+    [/^corn ?flakes$/i, 'cereal corn flakes'],
+    [/^(indian )?bay leaves$/i, 'bay leaf'],
+    [/^canned coconut milk$|^full-fat canned coconut milk$/i, 'coconut milk'],
+    [/^ginger ale$/i, 'soft drink ginger ale'],
+    [/^(quick[- ]cooking )oatmeal$/i, 'oats'],
+    [/^french (green )?lentils$/i, 'lentils'],
+    [/^cooking sake$/i, 'wine rice'],
+    [/^(clear )?rice wine$/i, 'wine rice'],
+    [/^baguette$|^french baguette$/i, 'french bread'],
+    [/^(extra[- ])?firm tofu$|^extra firm$/i, 'tofu'],
+    [/^manicotti( shells)?$/i, 'pasta'],
+    [
+      /^diced tomatoes (and|with) (green )?chil(i|l)?(ies|es)$/i,
+      'tomatoes with green chilies',
+    ],
+    // The whole food only: "macaroni and cheese" isn't plain pasta.
+    [
+      /^(?:(?:dried|dry) )?(?:penne|(?:elbow )?macaroni|fusilli|rigatoni|farfalle|linguine|fettuccine)(?: pasta)?$/i,
+      'pasta',
+    ],
+    [/^((white|red|yellow) )?miso( paste)?$/i, 'miso'],
+    [/^short pasta$/i, 'pasta'],
+    [/^great northern beans$/i, 'white beans'],
+    [/^(shaoxing|shaoxing cooking|shaoxing rice) wine$/i, 'wine rice'],
+    [
+      /^((extra[- ]wide|wide|egg|cavatappi|ditalini) )+(noodles|pasta)$/i,
+      'pasta',
+    ],
+    [/^(dry )?(red|white) wine$/i, 'wine $2'],
+    [/^((regular|plain|dry) )?bread ?crumbs$/i, 'breadcrumbs plain'],
+    [/\b(red|green|brown) lentils\b/i, 'lentils'],
+    // "Raw cashews" alone finds an entry listed only by the serving.
+    [/^raw cashews$/i, 'cashews'],
+    [/^lasagn[ae] (noodles?|sheets?)\b.*$/i, 'pasta'],
+    [/^(leche|leite) de coco$/i, 'coconut milk'],
+    // Pasta shells, not the shellfish the word would find.
+    [/^(pasta )?shells$/i, 'pasta'],
+    [/^(ham)?burger (buns?|rolls?)$/i, 'roll white hamburger bun'],
+  ];
+}

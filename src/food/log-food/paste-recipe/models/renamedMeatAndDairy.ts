@@ -1,0 +1,65 @@
+export class RenamedMeatAndDairy {
+  static readonly RENAMED: [RegExp, string][] = [
+    [/^(?:skinless |skin-on |boneless )*salmon fillets?$/i, 'salmon'],
+    [/^(?:\d\d\/\d+|\d\d%(?: lean)?) ground beef$/i, 'ground beef'],
+    [/^(?:grated )?parmasan(?: cheese)?$/i, 'parmesan cheese'],
+    [
+      /^(?:freshly |grated )*pecorino(?: romano)?(?: cheese)?$/i,
+      'romano cheese',
+    ],
+    [/^mascarpone$/i, 'mascarpone cheese'],
+    [
+      /^(?:mozzarella (?:balls|pearls)|(?:mini|fresh) mozzarella(?: balls| pearls)?)$/i,
+      'mozzarella cheese',
+    ],
+    [/^(?:soft |plain |crumbled )*goat cheese(?: log)?$/i, 'goat cheese'],
+    [/^smoked gouda(?: cheese)?$/i, 'gouda cheese'],
+    [/^(?:thinly |sliced |thick )*(?:deli|black forest) ham$/i, 'ham'],
+    [
+      /^(?=.*(?:powder|dry))(?:whole |dry |powdered )+milk(?: powder)?$/i,
+      'milk powder',
+    ],
+    [/^(?:bone-in |english-cut )*beef short ribs$/i, 'beef short ribs'],
+    [/^(?:boneless )*(?:leg of lamb|lamb leg)$/i, 'lamb leg'],
+    [/^beef chuck(?: roast)?$|^chuck roast$/i, 'beef chuck roast'],
+    [/^chicken legs$/i, 'chicken leg'],
+    [
+      /^(?:(?:cooked|shredded|diced|chopped|rotisserie|grilled|leftover|roasted|roast) )+chicken( meat)?$/i,
+      'chicken',
+    ],
+    [
+      /^(?:(?:cooked|shredded|diced|chopped|rotisserie|grilled|leftover|roasted|roast) )+turkey( meat)?$/i,
+      'turkey',
+    ],
+    [/^hamburger$/i, 'ground beef'],
+    [/^(shredded |grated )*monterey jack( cheese)?$/i, 'monterey cheese'],
+    [
+      /^(shaved |grated )*parmigiano[- ]reggiano( cheese)?$/i,
+      'parmesan cheese',
+    ],
+    [/^shaved parmesan( cheese)?$/i, 'parmesan cheese'],
+    [/^goat cheese crumbles$/i, 'goat cheese'],
+    [/^(crumbled )?gorgonzola( cheese)?$/i, 'blue cheese'],
+    [/^(anchovy fillets|oil-packed anchovy fillets)$/i, 'anchovy'],
+    [/^(smoked )?prosciutto$/i, 'ham prosciutto'],
+    [/^(liquid )?curd$|^sour curd$/i, 'yogurt plain'],
+    [/^((sharp|mild|aged|white) )*cheddar$/i, 'cheddar cheese'],
+    [/^rib[- ]?eye( steak)?$/i, 'beef steak'],
+    // The list's "tenders" are breaded and fried.
+    [/^chicken (breast )?(tenders|tenderloins)$/i, 'chicken breast'],
+    [/\bheavy\/whipping cream\b/i, 'heavy cream'],
+    [/^((extra|sharp|white|mild|aged) )+cheddar( cheese)?$/i, 'cheddar cheese'],
+    [/^half[- ]and[- ]half$/i, 'cream half and half'],
+    [
+      /^(low[- ]moisture )?(whole milk )?mozzarella( cheese)?$/i,
+      'mozzarella cheese',
+    ],
+    [/^skirt steak$/i, 'beef steak'],
+    [/^(cold[- ])?smoked salmon$/i, 'salmon smoked'],
+    [/^(pork )?(center[- ]cut )?(pork )?loin chops?$/i, 'pork chop'],
+    [/^(boneless )?pork (butt|shoulder)$/i, 'pork'],
+    [/\bcrab ?meat\b/i, 'crab'],
+    [/\b(heavy )?whipping cream\b/i, 'heavy cream'],
+    [/\b(sweet|hot|mild|spicy) italian sausage\b/i, 'italian sausage'],
+  ];
+}
