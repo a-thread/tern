@@ -19,6 +19,7 @@ export function useDrawIn(key: string): Animated.Value {
       return;
     }
     if (finishedKey.current === key) return;
+    finishedKey.current = null;
     drawn.setValue(0);
     const run = Animated.timing(drawn, {
       toValue: 1,

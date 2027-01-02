@@ -98,6 +98,16 @@ describe('WeightTrend entrance', () => {
     expect(hidden(ui)).toBeGreaterThan(0);
   });
 
+  it('finishes drawing when switched back before the next span finished', async () => {
+    const first = <WeightTrend trend={trend} days={days} />;
+    const ui = await drawn(first);
+    ui.rerender(<WeightTrend trend={trend.slice(1)} days={days.slice(1)} />);
+    act(() => jest.advanceTimersByTime(100));
+    ui.rerender(first);
+    act(() => jest.advanceTimersByTime(2000));
+    expect(hidden(ui)).toBe(0);
+  });
+
   it('shows the whole line at once with reduce motion on', async () => {
     jest
       .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
