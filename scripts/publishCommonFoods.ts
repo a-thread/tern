@@ -8,12 +8,12 @@ import { createClient } from '@supabase/supabase-js';
 
 import type { CommonFood } from '@/domain/common-foods/models/commonFoods';
 
+import { publishTarget } from './commonFoods/publishTarget';
+
 const BATCH = 500;
 
 async function main() {
-  const url = process.env.SUPABASE_URL ?? process.env.EXPO_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error('Set SUPABASE_URL and SUPABASE_SECRET_KEY.');
+  const { url, key } = publishTarget(process.env);
 
   const file = process.argv[2] ?? 'src/domain/common-foods/commonFoods.json';
   const raw = readFileSync(file, 'utf8');
