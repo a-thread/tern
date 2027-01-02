@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   View,
@@ -56,14 +56,18 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
   const s = useStyles();
   const { meal: initialMeal, result: searched, pick, itemIndex } = route.params;
   // Sizes search left out: already here if the list fetched them, else on their way.
-  const { food: result, loading: sizesLoading } = useFoodSizes(searched);
+  const { food: sized, loading: sizesLoading } = useFoodSizes(searched);
   const insets = useSafeAreaInsets();
   const { addFoodEntry } = useFood();
   const { draft, addDraftItem, updateDraftItem, swapDraftItem, foodToAdd } =
     useSavedMeals();
-  // The food of the meal being built that this screen is changing.
   const [editing] = useState(() =>
     itemIndex === undefined ? undefined : draft?.items[itemIndex],
+  );
+  // A food picked for a meal may open on the amount of what it replaces.
+  const result = useMemo(
+    () => (pick && !editing ? foodToAdd(sized) : sized),
+    [sized, pick, editing, foodToAdd],
   );
   const { showTiers, showTierNumber, showCalories, showMacros, showFiber } =
     useFoodDisplay();
@@ -71,16 +75,11 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
   // Gram-sized foods are logged by amount; anything else ("1 bar") by servings.
   const baseGrams = gramsOf(result.servingLabel);
   const { units } = useUnits();
-  // Applied again when sizes arrive, as they may bring the unit the amount is in.
-  const opening = (food: typeof result) =>
-    startingMeasure(
-      pick && !editing ? foodToAdd(food) : food,
-      baseGrams!,
-      units,
-    );
   const [measure, setMeasure] = useState<Measure | null>(() => {
     if (editing) return editing.measure ?? null;
-    return baseGrams !== null ? opening(result) : null;
+    return baseGrams !== null
+      ? startingMeasure(result, baseGrams, units)
+      : null;
   });
   // Development only: the portions this food arrived with and the units the picker ended up offering.
   useEffect(() => {
@@ -100,7 +99,9 @@ export default function FoodDetailScreen({ navigation, route }: Props) {
     setSettledFor(result);
     if (measure && baseGrams !== null && result.portions?.length)
       setMeasure(
-        touched ? addPortions(measure, result.portions) : opening(result),
+        touched
+          ? addPortions(measure, result.portions)
+          : startingMeasure(result, baseGrams, units),
       );
   }
   const changeMeasure = (next: Measure) => {

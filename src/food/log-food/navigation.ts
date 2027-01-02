@@ -5,7 +5,6 @@ import type { SearchResult } from '../../domain/food/sources/searchResult';
 export type LogFoodStackParamList = {
   Search: { meal: Meal; pick?: boolean; query?: string };
   BarcodeScan: { meal: Meal; pick?: boolean };
-  /** `itemIndex` edits that food of the meal being built. */
   FoodDetail: {
     meal: Meal;
     result: SearchResult;

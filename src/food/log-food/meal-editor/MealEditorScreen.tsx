@@ -181,7 +181,6 @@ export default function MealEditorScreen({ navigation }: Props) {
               ) : null}
               <Pressable
                 accessibilityRole='button'
-                // A label replaces the row's text, so it says all of it.
                 accessibilityLabel={[
                   t('food.mealEditor.edit', { name: item.name }),
                   amountLine(item),
