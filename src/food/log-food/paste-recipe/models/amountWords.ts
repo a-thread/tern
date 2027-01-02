@@ -24,7 +24,7 @@ export class AmountWords {
   // Longest spellings first, so "colher de chá" isn't read as something shorter.
   static readonly UNITS: [RegExp, IngredientUnit][] = [
     [
-      /^(cups?|tazas?|x[ií]caras?( de ch[aá])?|ch[aá]venas?)/i,
+      /^(cups?|tazas?|x[ií]caras?( de ch[aá])?|ch[aá]venas?|c)/i,
       IngredientUnit.Cup,
     ],
     [
@@ -37,7 +37,7 @@ export class AmountWords {
     ],
     [/^(fl\.? ?oz|fluid ounces?)/i, IngredientUnit.FlOz],
     [/^(millilit(er|re)s?|mililitros?|ml)/i, IngredientUnit.Ml],
-    [/^(lit(er|re)s?|litros?|l)/i, IngredientUnit.Litre],
+    [/^(lit(er|re)s?|litros?|lts?|l)/i, IngredientUnit.Litre],
     [/^(kilograms?|kilogramos?|quilos?|kilos?|kg)/i, IngredientUnit.Kilo],
     [/^(grams?|gramos?|gramas?|grs?|g)/i, IngredientUnit.Gram],
     [/^(ounces?|onzas?|on[cç]as?|oz)/i, IngredientUnit.Ounce],
@@ -65,9 +65,41 @@ export class AmountWords {
 
   static readonly ONE = /^(a|an|one|un|una|um|uma)\s+/i;
 
-  static readonly COUNT_WORDS = ['two', 'three', 'four', 'five', 'six'];
+  static readonly COUNT_WORDS = [
+    'two',
+    'three',
+    'four',
+    'five',
+    'six',
+    'seven',
+    'eight',
+    'nine',
+    'ten',
+    'eleven',
+    'twelve',
+  ];
 
-  static readonly COUNT_WORD = /^(two|three|four|five|six)\b/i;
+  // Not "five-spice".
+  static readonly COUNT_WORD =
+    /^(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b(?!-[a-z])/i;
+
+  static readonly COUPLE = /^(a )?couple( of)?\s+/i;
+
+  // "a few sprigs" gives no number.
+  static readonly FEW = /^(a )?few( of)?\s+/i;
+
+  // Not "half and half", which is a food.
+  static readonly HALF =
+    /^((one|a) half( an?)?|half( an?)?|medi[oa]|mei[oa])\s+(?!and\b)(?=\p{L})/iu;
+
+  static readonly HALF_DOZEN =
+    /^(half a dozen|a half dozen|half[- ]dozen)( of)?\s+/i;
+
+  static readonly DOZENS = /^(?:(\d+)\s+)?dozen( of)?\s+/i;
+
+  // "1 and a half cups", "1 cup and a half", "1 colher de sopa e meia".
+  static readonly AND_A_HALF =
+    /^(\d+)((?: \p{L}+(?: de (?:sopa|ch[aá]))?)?) (?:and a half|y medi[oa]|e mei[oa])(?!\p{L})/iu;
 
   static readonly SHORT_CUP = /^([\d\/ .]+)c\.(?=\s)/i;
 
@@ -103,9 +135,13 @@ export class AmountWords {
   static readonly INCHES =
     /^(\d+(?: \d\/\d)?|\d\/\d)[\s-]*(?:inch|")[\s-]*(?:piece|knob)/i;
 
-  static readonly CAN_SIZE = /\((\d+(?:\.\d+)?)[\s-]*(?:oz|ounces?)\.?\)/i;
+  static readonly CAN_SIZE =
+    /\((\d+(?:\.\d+)?)[\s-]*(?:oz|ounces?)\.?(?:\s+each)?\)/i;
 
   static readonly ZEST_OF = /^zest (of|from) .*?\b(lemon|lime|orange)s?\b/i;
+
+  static readonly ZEST_AND_JUICE =
+    /^(?:(?:finely )?(?:grated )?zest (?:and|&) (?:the )?juice|juice (?:and|&) (?:the )?(?:finely )?(?:grated )?zest) (?=(?:of|from)\b)/i;
 
   static readonly JUICE_OF = /^juice (of|from) .*?\b(lemon|lime|orange)s?\b/i;
 

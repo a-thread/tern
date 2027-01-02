@@ -54,6 +54,10 @@ export function normalised(text: string): string {
         .replace(/(?<![\d.,])(\d) ?\/ ?(?=[2-8](?![\d.,]))/g, '$1/')
         // "a ½ cup" is half a cup, not one and a half.
         .replace(/^an? (?=[½⅓⅔¼¾⅛⅜⅝⅞⅙⅚⅕]|\d\/\d)/i, '')
+        .replace(AmountWords.HALF_DOZEN, '6 ')
+        .replace(AmountWords.COUPLE, '2 ')
+        .replace(AmountWords.FEW, '')
+        .replace(AmountWords.HALF, '1/2 ')
         // Before cans are unpacked: "Two 14.5-ounce cans".
         .replace(AmountWords.ONE, '1 ')
         .replace(
@@ -61,6 +65,11 @@ export function normalised(text: string): string {
           (word) =>
             `${AmountWords.COUNT_WORDS.indexOf(word.toLowerCase()) + 2}`,
         )
+        .replace(
+          AmountWords.DOZENS,
+          (_, count?: string) => `${Number(count ?? 1) * 12} `,
+        )
+        .replace(AmountWords.AND_A_HALF, '$1 1/2$2')
         .replace(
           /(\d)\s*-\s+(?=(oz|ounces?|lbs?|pounds?|g|ml|inch(?:es)?)\b)/i,
           '$1-',
@@ -103,6 +112,7 @@ export function normalised(text: string): string {
       .replace(AmountWords.ONE, '1 ')
       .replace(AmountWords.BARE_PINCH, '1 $1 ')
       // "juice of 2 lemons" counts the lemons.
+      .replace(AmountWords.ZEST_AND_JUICE, 'juice ')
       .replace(
         AmountWords.JUICE_COUNTED,
         (_, half, one, count, fruit) =>

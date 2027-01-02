@@ -60,5 +60,10 @@ export function parseIngredientLine(raw: string): IngredientLine {
     const opened = parseIngredientLine(text.replace(/\(([^()]*)\)/, '$1'));
     if (opened.food) return { ...opened, text };
   }
+  // "3 cloves" with no garlic named is the spice.
+  if (!food && unit === IngredientUnit.Clove && /\bcloves?\b/i.test(text)) {
+    food = 'cloves';
+    unit = null;
+  }
   return { text, quantity, unit, size: size ?? named.size, food };
 }

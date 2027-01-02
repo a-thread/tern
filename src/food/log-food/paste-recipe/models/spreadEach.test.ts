@@ -8,3 +8,13 @@ it('gives each food after "each" its own line', () => {
   ]);
   expect(spreadEach('2 cups flour')).toEqual(['2 cups flour']);
 });
+
+it.each([', divided', ' to taste', ', or to taste', ', plus more for serving'])(
+  'leaves "%s" after an "each" list out of the foods',
+  (note) => {
+    expect(spreadEach(`1 tsp each salt and pepper${note}`)).toEqual([
+      '1 tsp salt',
+      '1 tsp pepper',
+    ]);
+  },
+);

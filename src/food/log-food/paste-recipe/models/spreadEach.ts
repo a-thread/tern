@@ -6,6 +6,11 @@ export function spreadEach(raw: string): string[] {
     );
   if (!found) return [raw];
   const foods = found[2]
+    // A note on the whole list: "salt and pepper, divided".
+    .replace(
+      /,?\s*\b(?:or )?(?:divided|to taste|as needed|plus more|optional|for \w+|al gusto|a gosto)\b.*$/i,
+      '',
+    )
     .replace(/\s+(?:or)\s+[^,]*/gi, '')
     .split(/\s*,\s*(?:and\s+)?|\s+(?:and|&|\+)\s+/i)
     .filter((food) => /\p{L}/u.test(food));

@@ -81,3 +81,40 @@ it.each([
 ])('looks past a hedge in "%s"', (text, quantity, unit, food) => {
   expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
 });
+
+it.each([
+  ['2 cans tomatoes (14 oz each)', 28, IngredientUnit.Ounce, 'tomatoes'],
+  ['1 and a half cups milk', 1.5, IngredientUnit.Cup, 'milk'],
+  ['One and a half cups milk', 1.5, IngredientUnit.Cup, 'milk'],
+  ['1 cup and a half milk', 1.5, IngredientUnit.Cup, 'milk'],
+  ['1 xícara e meia de farinha', 1.5, IngredientUnit.Cup, 'farinha'],
+  ['una taza y media de leche', 1.5, IngredientUnit.Cup, 'leche'],
+  ['half a cup sugar', 0.5, IngredientUnit.Cup, 'sugar'],
+  ['one half cup milk', 0.5, IngredientUnit.Cup, 'milk'],
+  ['Half an onion', 0.5, null, 'onion'],
+  ['media taza de leche', 0.5, IngredientUnit.Cup, 'leche'],
+  ['meia xícara de leite', 0.5, IngredientUnit.Cup, 'leite'],
+  ['a couple of eggs', 2, null, 'eggs'],
+  ['a dozen eggs', 12, null, 'eggs'],
+  ['2 dozen eggs', 24, null, 'eggs'],
+  ['half a dozen eggs', 6, null, 'eggs'],
+  ['seven eggs', 7, null, 'eggs'],
+  ['a few sprigs thyme', null, null, 'thyme'],
+  ['1 c flour', 1, IngredientUnit.Cup, 'flour'],
+  ['2 lt leche', 2, IngredientUnit.Litre, 'leche'],
+  ['3 cloves', 3, null, 'cloves'],
+  ['zest and juice of 1 lime', 1, null, 'lime juice'],
+  ['Juice and zest of 1/2 lemon', 0.5, null, 'lemon juice'],
+])('reads words for an amount in "%s"', (text, quantity, unit, food) => {
+  expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
+});
+
+it.each(['half and half', 'five-spice powder'])(
+  'leaves the name "%s" alone',
+  (text) => {
+    expect(parseIngredientLine(text)).toMatchObject({
+      quantity: null,
+      food: text,
+    });
+  },
+);
