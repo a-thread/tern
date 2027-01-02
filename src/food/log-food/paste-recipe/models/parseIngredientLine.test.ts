@@ -152,3 +152,45 @@ it.each([
 ])('measures "%s"', (text, quantity, unit, food) => {
   expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
 });
+
+describe('parseIngredientLine', () => {
+  it.each([
+    ['2 eggs', 2, null, 'eggs'],
+    ['- 1 1/2 cups flour', 1.5, IngredientUnit.Cup, 'flour'],
+    ['½ tsp. salt', 0.5, IngredientUnit.Tsp, 'salt'],
+    ['200g chicken breast, diced', 200, IngredientUnit.Gram, 'chicken breast'],
+    ['1,5 l de leche', 1.5, IngredientUnit.Litre, 'leche'],
+    ['2 colheres de sopa de azeite', 2, IngredientUnit.Tbsp, 'azeite'],
+    ['3 lemons', 3, null, 'lemons'],
+    ['2 (14 oz) cans tomatoes', 28, IngredientUnit.Ounce, 'tomatoes'],
+    ['2-3 carrots', 2.5, null, 'carrots'],
+    ['salt to taste', null, null, 'salt'],
+  ])('reads %s', (line, quantity, unit, food) => {
+    expect(parseIngredientLine(line)).toMatchObject({ quantity, unit, food });
+  });
+
+  it('takes the size out of the food', () => {
+    expect(parseIngredientLine('1 large onion')).toMatchObject({
+      size: IngredientSize.Large,
+      food: 'onion',
+    });
+  });
+});
+
+describe('amounts', () => {
+  it.each([
+    ['1.500 kg flour', 1.5],
+    ['1.125 lb butter', 1.125],
+    ['1.500 g flour', 1500],
+    ['1,000 ml milk', 1000],
+  ])('reads "%s"', (line, quantity) => {
+    expect(parseIngredientLine(line).quantity).toBe(quantity);
+  });
+
+  it.each([
+    ['2 colheres (sopa) de azeite', IngredientUnit.Tbsp, 'azeite'],
+    ['1 colher (chá) de sal', IngredientUnit.Tsp, 'sal'],
+  ])('reads the bracketed spoon in "%s"', (line, unit, food) => {
+    expect(parseIngredientLine(line)).toMatchObject({ unit, food });
+  });
+});
