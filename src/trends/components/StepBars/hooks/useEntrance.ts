@@ -7,6 +7,8 @@ import { useReduceMotion } from '@shared/hooks/useReduceMotion';
 export function useEntrance(key: string | number = 0, duration = 750) {
   const still = useReduceMotion();
   const t = useRef(new Animated.Value(still ? 1 : 0)).current;
+  // A tab coming back re-runs layout effects, and what already played stays.
+  const finishedKey = useRef<string | number | null>(null);
 
   // Before paint: on a new key, an effect would show one frame at full size first.
   useLayoutEffect(() => {
@@ -14,6 +16,8 @@ export function useEntrance(key: string | number = 0, duration = 750) {
       t.setValue(1);
       return;
     }
+    if (finishedKey.current === key) return;
+    finishedKey.current = null;
     t.setValue(0);
     const run = Animated.timing(t, {
       toValue: 1,
@@ -21,7 +25,9 @@ export function useEntrance(key: string | number = 0, duration = 750) {
       easing: Easing.linear,
       useNativeDriver: true,
     });
-    run.start();
+    run.start(({ finished }) => {
+      if (finished) finishedKey.current = key;
+    });
     return () => run.stop();
   }, [key, still, duration, t]);
 
