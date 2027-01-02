@@ -1,5 +1,7 @@
 import React from 'react';
-import { fireEvent, render } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
+import { Polyline } from 'react-native-svg';
+import { act, fireEvent, render } from '@testing-library/react-native';
 
 import { WeightTrend } from './WeightTrend';
 
@@ -41,5 +43,18 @@ describe('WeightTrend taps', () => {
   it('ignores days that do not line up with the points', () => {
     const ui = render(<WeightTrend trend={trend} days={days.slice(1)} />);
     expect(ui.queryAllByRole('button')).toHaveLength(0);
+  });
+});
+
+describe('WeightTrend entrance', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('shows the whole line at once with reduce motion on', async () => {
+    jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockResolvedValue(true);
+    const ui = render(<WeightTrend trend={trend} spread={0.5} />);
+    await act(async () => {});
+    expect(ui.UNSAFE_getByType(Polyline).props.strokeDashoffset).toBe(0);
   });
 });

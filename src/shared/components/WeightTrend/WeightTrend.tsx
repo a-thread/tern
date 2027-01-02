@@ -1,4 +1,5 @@
 import React from 'react';
+import { Animated } from 'react-native';
 import Svg, {
   Circle,
   Polyline,
@@ -17,6 +18,11 @@ import { ChartFrame } from '../ChartFrame/ChartFrame';
 import { PointTapZones } from '../PointTapZones/PointTapZones';
 import { t } from '../../i18n/i18n';
 import { formatDecimal } from '../../i18n/formatNumber';
+import { useDrawIn } from './hooks/useDrawIn';
+
+const AnimatedPolygon = Animated.createAnimatedComponent(Polygon);
+const AnimatedPolyline = Animated.createAnimatedComponent(Polyline);
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 /** The band is the point: it shows daily noise as normal rather than as change. */
 export function WeightTrend({
@@ -44,6 +50,8 @@ export function WeightTrend({
     ? days.map((d, i) => `${formatShortDate(d)} · ${formatValue(trend[i])}`)
     : [];
   const { selected, toggle } = useChartSelection(labels);
+  // The usual swing shows first and the line follows, so no single reading leads.
+  const drawn = useDrawIn(`${trend.length} ${days?.[0] ?? ''}`);
   if (trend.length === 0) return <Svg width='100%' height={H} />;
   const min = Math.min(...trend, goal ?? Infinity) - (spread ?? 0.8);
   const max = Math.max(...trend, goal ?? -Infinity) + (spread ?? 0.8);
@@ -72,6 +80,23 @@ export function WeightTrend({
       .map((p) => p.join(','))
       .join(' ');
 
+    let length = 0;
+    for (let i = 1; i < trend.length; i++) {
+      const [x, y] = pt(trend[i], i);
+      const [px, py] = pt(trend[i - 1], i - 1);
+      length += Math.hypot(x - px, y - py);
+    }
+    // A point over, so rounding can't leave the end of the line undrawn.
+    const dash = Math.ceil(length) + 1;
+    const during = (from: number, to: number, start: number, end: number) =>
+      drawn.interpolate({
+        inputRange: [from, to],
+        outputRange: [start, end],
+        extrapolate: 'clamp',
+      });
+    // With no band to wait for, the line starts at once.
+    const lineFrom = spread ? 0.3 : 0;
+
     const [lastX, lastY] = pt(trend[trend.length - 1], trend.length - 1);
     const picked = selected === null ? null : pt(trend[selected], selected);
 
@@ -92,13 +117,17 @@ export function WeightTrend({
           </LinearGradient>
         </Defs>
         {spread ? (
-          <Polygon
+          <AnimatedPolygon
             points={`${bandTop} ${bandBottom}`}
             fill={colors.doveTint}
-            opacity={0.75}
+            opacity={during(0, 0.35, 0, 0.75)}
           />
         ) : null}
-        <Polygon points={area} fill='url(#wfill)' />
+        <AnimatedPolygon
+          points={area}
+          fill='url(#wfill)'
+          opacity={during(0.65, 1, 0, 1)}
+        />
         {goal !== undefined ? (
           <>
             <Line
@@ -122,13 +151,21 @@ export function WeightTrend({
             </SvgText>
           </>
         ) : null}
-        <Polyline
+        <AnimatedPolyline
           points={line}
           fill='none'
           stroke={colors.water}
           strokeWidth={2.5}
+          strokeDasharray={[dash, dash]}
+          strokeDashoffset={during(lineFrom, 0.85, dash, 0)}
         />
-        <Circle cx={lastX} cy={lastY} r={3.8} fill={colors.water} />
+        <AnimatedCircle
+          cx={lastX}
+          cy={lastY}
+          r={3.8}
+          fill={colors.water}
+          opacity={during(0.8, 1, 0, 1)}
+        />
         {picked ? (
           <Circle
             cx={picked[0]}
