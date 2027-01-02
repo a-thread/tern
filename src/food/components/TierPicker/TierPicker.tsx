@@ -19,6 +19,7 @@ export function TierPicker({
   suggested,
   suggestedBy,
   showNumber = true,
+  compact = false,
 }: {
   value: Tier | null;
   onChange: (tier: Tier) => void;
@@ -26,13 +27,15 @@ export function TierPicker({
   /** Unset for your own foods. */
   suggestedBy?: SearchResult['source'];
   showNumber?: boolean;
+  /** A row of small chips, for picking inside a list row. */
+  compact?: boolean;
 }) {
   const { colors, tierColors } = useTheme();
   const s = useStyles();
   const note = tierSuggestionNote(suggested, suggestedBy);
   return (
     <View>
-      <View style={s.tierPicker}>
+      <View style={[s.tierPicker, compact && s.chips]}>
         {TierGroups.ALL.map((group) => {
           const tier = group.tiers[0];
           const selected = value !== null && tierGroupOf(value) === group;
@@ -40,7 +43,8 @@ export function TierPicker({
             <Pressable
               key={group.key}
               onPress={() => onChange(tier)}
-              style={[s.tierOpt, selected && s.tierOptSel]}
+              style={[s.tierOpt, compact && s.chip, selected && s.tierOptSel]}
+              hitSlop={compact ? 6 : undefined}
               accessibilityRole='button'
               accessibilityLabel={tierGroupA11yLabel(group)}
               accessibilityState={{ selected }}
@@ -83,6 +87,14 @@ const useStyles = themedStyles(({ colors, typography }) =>
       borderWidth: 1.5,
       borderColor: colors.border,
       backgroundColor: colors.card,
+    },
+    chips: { flexWrap: 'wrap', gap: space.sm },
+    chip: {
+      flex: 0,
+      flexDirection: 'row',
+      borderRadius: radius.lg,
+      paddingVertical: space.xs,
+      paddingHorizontal: space.sm,
     },
     tierOptSel: {
       borderColor: colors.coral,

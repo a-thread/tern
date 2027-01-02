@@ -15,6 +15,7 @@ import SavedMealScreen from './saved-meal/SavedMealScreen';
 import RecentMealScreen from './recent-meal/RecentMealScreen';
 import MealEditorScreen from './meal-editor/MealEditorScreen';
 import MealReviewScreen from './meal-review/MealReviewScreen';
+import PasteRecipeScreen from './paste-recipe/PasteRecipeScreen';
 import type { LogFoodStackParamList } from './navigation';
 
 const Stack = createNativeStackNavigator<LogFoodStackParamList>();
@@ -42,6 +43,7 @@ export default function LogFoodStack({ route }: Props) {
         />
         <Stack.Screen name='SavedMeal' component={SavedMealScreen} />
         <Stack.Screen name='RecentMeal' component={RecentMealScreen} />
+        <Stack.Screen name='PasteRecipe' component={PasteRecipeScreen} />
         <Stack.Screen name='MealEditor' component={MealEditorScreen} />
         <Stack.Screen name='MealReview' component={MealReviewScreen} />
       </Stack.Navigator>

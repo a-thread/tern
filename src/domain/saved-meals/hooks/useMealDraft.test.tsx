@@ -74,7 +74,11 @@ it('keeps lines that do not fit in a full meal', async () => {
   });
   expect(result.current.draft?.items).toHaveLength(SavedMealLimits.MAX_ITEMS);
   expect(result.current.draft?.unread).toEqual([
-    { text: '2 eggs', reason: LineProblem.NoRoom, query: 'Egg' },
+    {
+      text: '2 eggs',
+      reason: LineProblem.NoRoom,
+      result: expect.objectContaining({ name: 'Egg' }),
+    },
   ]);
 });
 

@@ -1,6 +1,7 @@
 import { type FoodEntry, Meal } from '../../food/models/foodEntry';
 import {
   addItem,
+  draftFromPaste,
   draftFromMeal,
   emptyDraft,
   isDraftDirty,
@@ -36,6 +37,37 @@ const item = (name: string, servings = 1, calories = 100) => {
   };
   return snapshotItems([entry])[0];
 };
+
+describe('a pasted food that did not fit', () => {
+  it('keeps its amount for when there is room', () => {
+    const item = {
+      name: 'Oats',
+      servings: 1,
+      servingLabel: '2 cups',
+      tier: 1 as const,
+      calories: 300,
+      protein: 10,
+      carbs: 54,
+      fat: 6,
+      measure: {
+        unit: 'cup',
+        quantity: 2,
+        per100: { calories: 379, protein: 13, carbs: 68, fat: 7 },
+        portions: [{ label: 'cup', grams: 80 }],
+      },
+    };
+    const draft = draftFromPaste({
+      name: '',
+      servings: null,
+      items: Array(SavedMealLimits.MAX_ITEMS + 1).fill(item),
+      unread: [],
+    });
+    expect(draft.unread?.[0].result?.last).toEqual({
+      unit: 'cup',
+      quantity: 2,
+    });
+  });
+});
 
 describe('scaling a whole meal', () => {
   it('multiplies servings without floating-point mess', () => {

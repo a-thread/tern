@@ -118,7 +118,7 @@ export const draftFromPaste = (
     ...pasted.items.slice(SavedMealLimits.MAX_ITEMS).map((i) => ({
       text: i.pastedLine ?? i.name,
       reason: LineProblem.NoRoom,
-      query: i.name,
+      result: itemAsFood(i),
     })),
   ],
 });

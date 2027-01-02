@@ -13,35 +13,41 @@ import {
   Stepper,
   Icon,
 } from '@shared/components/ui';
+import { AddRow } from '../../components/AddRow/AddRow';
 import { TextField } from '../../components/TextField/TextField';
 import { MealServingsRow } from '../../components/MealServingsRow/MealServingsRow';
-import { useToast } from '@shared/state/ToastContext';
 import { TierDot } from '@shared/components/TierDot/TierDot';
 import { useFoodDisplay } from '@/domain/food/hooks/useFoodDisplay';
 import { useSavedMeals } from '@/domain/saved-meals/SavedMealsContext';
 import {
+  canPasteInto,
   isDraftDirty,
   itemAsFood,
   scaledTotals,
+  type UnreadLine,
 } from '@/domain/saved-meals/models/mealDraft';
 import { SavedMealLimits } from '@/domain/saved-meals/models/savedMeals';
 import { Servings } from '@/domain/food/models/servings';
 import { quantityText } from '@/domain/food/models/measure';
 import { servingLabelText } from '@/domain/food/models/portionText';
 import type { LogFoodStackParamList } from '../navigation';
+import { LinesToCheck } from './components/LinesToCheck/LinesToCheck';
 import { Meal } from '@/domain/food/models/foodEntry';
 import { t } from '@shared/i18n/i18n';
 import { formatNumber } from '@shared/i18n/formatNumber';
 import { useDiscardGuard } from './hooks/useDiscardGuard';
+import { useSaveDraft } from './hooks/useSaveDraft';
 
 type Props = NativeStackScreenProps<LogFoodStackParamList, 'MealEditor'>;
+
+// Foods are picked for the meal being built, so the meal of day goes unused.
+const PICK = { meal: Meal.Breakfast, pick: true };
 
 /** Adds foods through search in "pick" mode. Nothing is saved until Save. */
 export default function MealEditorScreen({ navigation }: Props) {
   const { colors, tierColors } = useTheme();
   const s = useStyles();
   const insets = useSafeAreaInsets();
-  const toast = useToast();
   const { showTiers, showTierNumber, showCalories } = useFoodDisplay();
   const {
     draft,
@@ -50,14 +56,10 @@ export default function MealEditorScreen({ navigation }: Props) {
     stepDraftItem,
     removeDraftItem,
     discardDraft,
-    commitDraft,
     fixLine,
   } = useSavedMeals();
   const { leaveSaved } = useDiscardGuard(navigation);
-  const [error, setError] = React.useState<string | null>(null);
-  // Foods are added from the search screen, so a "no foods" error is cleared when they arrive.
-  const itemCount = draft?.items.length ?? 0;
-  React.useEffect(() => setError(null), [itemCount]);
+  const { save, error, clearError } = useSaveDraft(leaveSaved);
 
   if (!draft) {
     return (
@@ -82,6 +84,16 @@ export default function MealEditorScreen({ navigation }: Props) {
   const totals = scaledTotals(draft.items, 1);
   const atLimit = draft.items.length >= SavedMealLimits.MAX_ITEMS;
 
+  const foodsLabel = () => {
+    const count = draft.items.length;
+    if (!count) return t('food.mealEditor.foodsHeading');
+    if (!showCalories) return t('food.mealEditor.foods', { count });
+    return t('food.mealEditor.foodsCal', {
+      count,
+      calories: formatNumber(Math.round(totals.calories)),
+    });
+  };
+
   const amountLine = (item: (typeof draft.items)[number]) => {
     const label = servingLabelText(item.servingLabel);
     if (!showCalories) return label;
@@ -95,22 +107,18 @@ export default function MealEditorScreen({ navigation }: Props) {
     navigation.goBack();
   };
 
-  const save = () => {
-    const result = commitDraft();
-    if (!result.ok) return setError(result.error);
-    toast.show(
-      result.created
-        ? t('food.mealEditor.saved', { name: result.meal.name })
-        : t('food.mealEditor.updated', { name: result.meal.name }),
-    );
-    leaveSaved();
+  // A line that found a food opens it, to set the amount or type; others are searched for.
+  const fix = (line: UnreadLine) => {
+    fixLine(line);
+    if (line.result)
+      navigation.push('FoodDetail', { ...PICK, result: line.result });
+    else navigation.push('Search', { ...PICK, query: line.query });
   };
 
   const editItem = (index: number) => {
     fixLine(null);
     navigation.push('FoodDetail', {
-      meal: Meal.Breakfast,
-      pick: true,
+      ...PICK,
       result: itemAsFood(draft.items[index]),
       itemIndex: index,
     });
@@ -119,7 +127,7 @@ export default function MealEditorScreen({ navigation }: Props) {
   const addFood = () => {
     fixLine(null);
     // Uses the same search as logging, but chosen foods go into this meal.
-    navigation.push('Search', { meal: Meal.Breakfast, pick: true });
+    navigation.push('Search', PICK);
   };
 
   return (
@@ -143,32 +151,41 @@ export default function MealEditorScreen({ navigation }: Props) {
         }}
         keyboardShouldPersistTaps='handled'
       >
+        {canPasteInto(draft) ? (
+          <View style={s.paste}>
+            <Group>
+              <AddRow
+                label={t('food.mealEditor.pasteRecipe')}
+                onPress={() => navigation.push('PasteRecipe')}
+              />
+            </Group>
+          </View>
+        ) : null}
+
         <GroupLabel>{t('food.mealEditor.name')}</GroupLabel>
         <TextField
           value={draft.name}
           onChangeText={(v) => {
             setDraftName(v);
-            setError(null);
+            clearError();
           }}
           placeholder={t('food.mealEditor.eGPostRun')}
           maxLength={SavedMealLimits.MAX_NAME_LENGTH}
-          autoFocus={isNew}
+          autoFocus={isNew && !draft.unread}
           accessibilityLabel={t('food.mealEditor.mealName')}
           error={error}
         />
 
         <View style={{ marginTop: space.md }}>
           <MealServingsRow value={draft.servings} onChange={setDraftServings} />
+          {draft.servingsUnread ? (
+            <Text style={s.check}>{t('food.mealEditor.checkServings')}</Text>
+          ) : null}
         </View>
 
-        <GroupLabel>
-          {showCalories
-            ? t('food.mealEditor.foodsCal', {
-                count: draft.items.length,
-                calories: formatNumber(Math.round(totals.calories)),
-              })
-            : t('food.mealEditor.foods', { count: draft.items.length })}
-        </GroupLabel>
+        <LinesToCheck onFix={fix} />
+
+        <GroupLabel>{foodsLabel()}</GroupLabel>
         <Group>
           {draft.items.map((item, i) => (
             <View key={`${item.name}-${i}`} style={s.row}>
@@ -181,10 +198,14 @@ export default function MealEditorScreen({ navigation }: Props) {
               ) : null}
               <Pressable
                 accessibilityRole='button'
+                // A label replaces the row's text, so it says all of it.
                 accessibilityLabel={[
                   t('food.mealEditor.edit', { name: item.name }),
                   amountLine(item),
-                ].join(', ')}
+                  item.pastedLine,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
                 style={{ flex: 1 }}
                 onPress={() => editItem(i)}
               >
@@ -193,6 +214,11 @@ export default function MealEditorScreen({ navigation }: Props) {
                   <Text style={s.open}> ›</Text>
                 </Text>
                 <Text style={s.sub}>{amountLine(item)}</Text>
+                {item.pastedLine ? (
+                  <Text style={s.sub}>
+                    {t('food.mealEditor.pastedLine', { line: item.pastedLine })}
+                  </Text>
+                ) : null}
               </Pressable>
               <Stepper
                 value={
@@ -257,8 +283,10 @@ const useStyles = themedStyles(({ colors, typography }) =>
     name: typography.rowTitle,
     sub: { ...typography.small, marginTop: 1 },
     open: { color: colors.ink3 },
+    paste: { marginTop: space.sm },
     remove: { fontSize: 13, color: colors.ink3, paddingHorizontal: 2 },
     action: { marginTop: space.lg },
+    check: { ...typography.meta, color: colors.coral, marginTop: space.xs },
     gone: {
       fontFamily: font.body,
       fontSize: 13.5,

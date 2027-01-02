@@ -13,6 +13,7 @@ import {
   SavedMealsProvider,
   useSavedMeals,
 } from '@/domain/saved-meals/SavedMealsContext';
+import { itemAsFood, LineProblem } from '@/domain/saved-meals/models/mealDraft';
 import { createMemorySavedMealsRepository } from '@/domain/saved-meals/savedMeals.repository';
 import { ToastProvider } from '@shared/state/ToastContext';
 import { confirm } from '@shared/utils/confirm';
@@ -50,6 +51,7 @@ const LogFood = () => (
       name='MealEditor'
       component={MealEditorScreen as React.ComponentType}
     />
+    <Inner.Screen name='FoodDetail' component={Page} />
   </Inner.Navigator>
 );
 
@@ -181,4 +183,87 @@ it('reads a food’s amount along with its name', async () => {
   await openEditor();
   await makeDirty();
   expect(screen.getByLabelText(/Edit Oats.*1 cup/)).toBeTruthy();
+});
+
+describe('saving with pasted lines still to check', () => {
+  const paste = (name: string) =>
+    run(() =>
+      meals.current!.startPastedDraft({
+        name,
+        servings: 2,
+        items: [
+          {
+            name: 'Oats',
+            servings: 1,
+            servingLabel: '1 cup',
+            tier: 1,
+            calories: 150,
+            protein: 5,
+            carbs: 27,
+            fat: 3,
+          },
+        ],
+        unread: [{ text: 'salt', reason: LineProblem.NoAmount }],
+      }),
+    );
+  const save = () => run(() => fireEvent.press(screen.getByText('Save')));
+
+  it('asks first, then saves what was added', async () => {
+    await openEditor();
+    await paste('Porridge');
+    await save();
+    expect(jest.mocked(confirm).mock.calls[0]![0].title).toBe(
+      'Leave 1 line out?',
+    );
+    expect(meals.current!.meals).toHaveLength(0);
+    await answerDiscard();
+    expect(meals.current!.meals.map((m) => m.name)).toEqual(['Porridge']);
+    expect(route()).toBe('Search');
+  });
+
+  it('says what is missing before asking about the lines', async () => {
+    await openEditor();
+    await paste('');
+    await save();
+    expect(confirm).not.toHaveBeenCalled();
+    expect(route()).toBe('MealEditor');
+  });
+});
+
+describe.each([
+  ['searches for a line that found nothing', 'Search', { query: 'salt' }],
+  [
+    'opens the food a line found',
+    'FoodDetail',
+    {
+      result: itemAsFood({
+        name: 'Salt',
+        servings: 1,
+        servingLabel: '1 tsp',
+        tier: 1,
+        calories: 0,
+        protein: 0,
+        carbs: 0,
+        fat: 0,
+      }),
+    },
+  ],
+])('a line to check', (does, screenName, found) => {
+  it(does, async () => {
+    await openEditor();
+    await run(() =>
+      meals.current!.startPastedDraft({
+        name: '',
+        servings: null,
+        items: [],
+        unread: [{ text: 'salt', reason: LineProblem.NoAmount, ...found }],
+      }),
+    );
+    await run(() => fireEvent.press(screen.getByLabelText('Add salt')));
+    expect(route()).toBe(screenName);
+    expect(navigation.getCurrentRoute()?.params).toMatchObject({
+      pick: true,
+      ...found,
+    });
+  });
 });
