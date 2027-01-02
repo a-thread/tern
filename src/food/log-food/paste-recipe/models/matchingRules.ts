@@ -33,6 +33,8 @@ export class MatchingRules {
     [/\bsalad\b/i, /\b(salad|ensalada|salada)\b/i],
     [/\bturkey\b/i, /\b(turkey|pavo|peru)\b/i],
     [/\bmeatless\b/i, /\b(meatless|vegetal|vegan[oa]?)\b/i],
+    // The only banana with a cup of its own.
+    [/\bbanana baked\b/i, /\b(baked|al horno|assad[oa]s?)\b/i],
   ];
 
   // The kind a recipe means where the plain name is something else: the canned milk.

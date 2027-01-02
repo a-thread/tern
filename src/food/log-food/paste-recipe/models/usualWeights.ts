@@ -20,6 +20,9 @@ export class UsualWeights {
     Rum: 224,
     Whiskey: 224,
     Brandy: 224,
+    // USDA 173944, sliced.
+    Banana: 150,
+    Bananas: 150,
   };
 
   // USDA: rice flour 169714, semolina 168933.
