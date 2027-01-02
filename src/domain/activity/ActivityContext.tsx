@@ -51,6 +51,8 @@ class ActivityHistory {
 
 type ActivityContextValue = {
   ready: boolean;
+  /** Everything that shapes a day has loaded, so `streak` is the real one. */
+  complete: boolean;
   status: HealthAccess;
   /** Whether the phone's health app is there; Health Connect can be missing or out of date. */
   healthApp: HealthAppState;
@@ -330,6 +332,7 @@ export function ActivityProvider({
   const value = useMemo<ActivityContextValue>(
     () => ({
       ready,
+      complete,
       status,
       healthApp,
       openHealthStore,
@@ -356,6 +359,7 @@ export function ActivityProvider({
     }),
     [
       ready,
+      complete,
       status,
       healthApp,
       openHealthStore,
