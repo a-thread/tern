@@ -1,4 +1,5 @@
 import { IngredientUnit } from './ingredientLine';
+import { ListFood } from './listFood';
 
 export class MatchingRules {
   static readonly COOKED = /\b(cooked|boiled|cocid[oa]s?|cozid[oa]s?)\b/i;
@@ -129,4 +130,74 @@ export class MatchingRules {
     IngredientUnit.Tsp,
     IngredientUnit.Pinch,
   ];
+
+  // What a spoon or pinch of the plain word means: the ground spice.
+  static readonly SPOONED_SPICES: {
+    food: RegExp;
+    unless?: RegExp;
+    spice: string;
+  }[] = [
+    { food: /^pepper$/i, spice: 'black pepper' },
+    {
+      food: /^ginger$/i,
+      unless: /fresh|grated|minced|chopped|root|paste|piece/i,
+      spice: 'ground ginger',
+    },
+  ];
+
+  // A spoon of coriander is the ground seed; anything else is the herb.
+  static readonly CORIANDER = /\bcoriander( leaves| sprigs)?$/i;
+
+  static readonly CORIANDER_SPICE = /seed|ground|powder/i;
+
+  static readonly CORIANDER_HERB = /fresh|chopped|leaves|bunch|sprig/i;
+
+  static readonly GRILLED_MEAT =
+    /\b(rotisserie|grilled|leftover)\b.*\b(chicken|turkey)\b/i;
+
+  static readonly DRAINED = /\bdrained\b/i;
+
+  static readonly KEPT_LIQUID =
+    /undrained|(not|don't|do not) drain|with (the |its )?(liquid|juice)/i;
+
+  static readonly DRY_ENTRY = /\b(raw|dry)\b/i;
+
+  static readonly RAW_ENTRY = /\braw\b/i;
+
+  static readonly CANNED_ENTRY = /\bcanned\b/i;
+
+  // A food that is canned to begin with, as its detail leads.
+  static readonly SOLD_CANNED = /^canned\b/i;
+
+  static readonly DRIED_LINE = /\bdried\b/i;
+
+  // What the list calls a canned bean it has under another name.
+  static readonly CANNED_NAMES: [RegExp, string][] = [
+    [/^.*\b(cannellini|white kidney|great northern) beans$/i, 'white beans'],
+    [/^.*\bblack[- ]eyed peas$/i, 'blackeyed peas'],
+  ];
+
+  // Steel cut oats are far heavier than the rolled ones a cup weight means.
+  static readonly STEEL_CUT = /steel[- ]cut|cortada/i;
+
+  // Another entry this close in calories is taken to be the same food.
+  static readonly SIMILAR_CALORIES = 0.1;
+
+  // A food with this portion counts its plain "cup" in the shell, as pistachios do.
+  static readonly SHELLED_CUP = 'cup, without shell';
+
+  // A "snack-size" slice is listed too, a third of the usual one.
+  static readonly USUAL_SLICE = 'medium or regular slice';
+
+  static readonly SIZED_SLICE = /\b(thin|thick|small|large)\b/i;
+
+  static readonly HERBS_BY_PART: string[] = [
+    ListFood.Basil,
+    ListFood.Cilantro,
+    ListFood.Parsley,
+  ];
+
+  static readonly HERB_PART = /\b(leaf|leaves|sprigs?)\b/i;
+
+  static readonly SHEET = /\bsheets?\b/i;
 }

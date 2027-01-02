@@ -7,6 +7,7 @@ import type { SearchResult } from '@/domain/food/sources/searchResult';
 import { findFoods } from './findFoods';
 import type { IngredientLine } from './ingredientLine';
 import { saysCooked } from './lineClues';
+import { ListFood } from './listFood';
 import { MatchingRules } from './matchingRules';
 import { searchWords, withoutDescribing } from './searchWords';
 
@@ -39,45 +40,46 @@ export function fittingFoods(
     const again = searchWords({ ...line, food: plain });
     if (!blocked(again)) found = look(again);
   }
-  if (canned && !found.some((r) => !/\b(dry|raw)\b/i.test(detail(r)))) {
-    const pulse = words
-      .replace(
-        /^.*\b(cannellini|white kidney|great northern) beans$/i,
-        'white beans',
-      )
-      .replace(/^.*\bblack[- ]eyed peas$/i, 'blackeyed peas');
-    if (pulse !== words) found = look(pulse);
+  const isDry = (r: SearchResult) => MatchingRules.DRY_ENTRY.test(detail(r));
+  const dryOnly = (foods: SearchResult[]) => foods.filter(isDry);
+  if (canned && found.every(isDry)) {
+    const other = MatchingRules.CANNED_NAMES.reduce(
+      (said, [pattern, name]) => said.replace(pattern, name),
+      words,
+    );
+    if (other !== words) found = look(other);
   }
   found = found.filter(ofFlour);
 
   // A can of beans is soaked; the dry entry would count it nearly three times over.
   if (canned && MatchingRules.CANNED_PULSES.test(line.food)) {
-    const soaked = found.filter((r) => !/\b(dry|raw)\b/i.test(detail(r)));
-    const tinned = soaked.filter((r) => /\bcanned\b/i.test(detail(r)));
+    const soaked = found.filter((r) => !isDry(r));
+    const tinned = soaked.filter((r) =>
+      MatchingRules.CANNED_ENTRY.test(detail(r)),
+    );
     found = tinned.length ? tinned : soaked;
   }
   // Recipes list dry weights, so a cooked food would count far too little.
   // "(makes 2 cups cooked)" doesn't say the amount is of cooked food.
   if (!canned) {
-    const loose = found.filter((r) => !/^canned\b/i.test(detail(r)));
+    const loose = found.filter(
+      (r) => !MatchingRules.SOLD_CANNED.test(detail(r)),
+    );
     if (loose.length) found = loose;
   }
   // By weight and from no can, pulses are weighed dry.
   const weighedDry =
     !canned &&
     !saysCooked(line) &&
-    !/\bdrained\b/i.test(line.text) &&
+    !MatchingRules.DRAINED.test(line.text) &&
     MatchingRules.WEIGHT_UNITS.includes(line.unit) &&
     MatchingRules.PULSES.test(line.food);
-  if (weighedDry) {
-    const dry = found.filter((r) => /\b(raw|dry)\b/i.test(detail(r)));
-    if (dry.length) found = dry;
-  }
+  if (weighedDry && found.some(isDry)) found = dryOnly(found);
 
   // A raw slice weighs about three times a cooked one.
   const uncooked = (r: SearchResult) =>
     saysCooked(line)
-      ? !(english(r) === 'Bacon' && detail(r) === 'raw')
+      ? !(english(r) === ListFood.Bacon && detail(r) === 'raw')
       : !MatchingRules.COOKED.test(detail(r));
   let asWritten = found.filter(uncooked);
   if (
@@ -85,12 +87,12 @@ export function fittingFoods(
     (MatchingRules.FROM_DRY.test(line.text) &&
       MatchingRules.PULSES.test(line.food))
   )
-    asWritten = asWritten.filter((r) => /\b(raw|dry)\b/i.test(detail(r)));
+    asWritten = dryOnly(asWritten);
 
   // "Fresh spinach" finds only "fresh, cooked"; plain "spinach" is listed raw.
   const plainly = () => {
     const again = searchWords({ ...line, food: withoutDescribing(line.food) });
-    return !again || blocked(again) || /\bdried\b/i.test(line.text)
+    return !again || blocked(again) || MatchingRules.DRIED_LINE.test(line.text)
       ? []
       : look(again).filter((r) => uncooked(r) && ofFlour(r));
   };

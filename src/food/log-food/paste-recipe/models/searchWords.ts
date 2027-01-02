@@ -9,27 +9,32 @@ export const withoutDescribing = (food: string) =>
     .filter((word) => !FoodNameWords.DESCRIBING.test(word))
     .join(' ');
 
-export function searchWords({ food, unit, text }: IngredientLine): string {
-  if (/^pepper$/i.test(food) && MatchingRules.SPICE_UNITS.includes(unit))
-    return 'black pepper';
-  // A spoon of plain "ginger" is the ground spice.
-  if (
-    /^ginger$/i.test(food) &&
-    MatchingRules.SPICE_UNITS.includes(unit) &&
-    !/fresh|grated|minced|chopped|root|paste|piece/i.test(text)
-  )
-    return 'ground ginger';
-  // A spoon of coriander is the ground seed; anything else is the herb.
-  if (
-    /\bcoriander( leaves| sprigs)?$/i.test(food) &&
-    !/seed|ground|powder/i.test(food)
-  )
-    return MatchingRules.SPICE_UNITS.includes(unit) &&
-      !/fresh|chopped|leaves|bunch|sprig/i.test(text)
-      ? 'coriander seed'
-      : 'coriander leaves';
-  return RenamedFoods.RENAMED.reduce(
+const renamed = (food: string) =>
+  RenamedFoods.RENAMED.reduce(
     (words, [pattern, name]) => words.replace(pattern, name),
     food,
   );
+
+function coriander({ food, unit, text }: IngredientLine): string | undefined {
+  if (
+    !MatchingRules.CORIANDER.test(food) ||
+    MatchingRules.CORIANDER_SPICE.test(food)
+  )
+    return undefined;
+  const seed =
+    MatchingRules.SPICE_UNITS.includes(unit) &&
+    !MatchingRules.CORIANDER_HERB.test(text);
+  return seed ? 'coriander seed' : 'coriander leaves';
+}
+
+function spoonedSpice({ food, unit, text }: IngredientLine) {
+  if (!MatchingRules.SPICE_UNITS.includes(unit)) return undefined;
+  return MatchingRules.SPOONED_SPICES.find(
+    (s) => s.food.test(food) && !s.unless?.test(text),
+  )?.spice;
+}
+
+/** What to search the list for. */
+export function searchWords(line: IngredientLine): string {
+  return spoonedSpice(line) ?? coriander(line) ?? renamed(line.food);
 }

@@ -6,7 +6,7 @@ export function saysCooked({ text }: IngredientLine): boolean {
   return (
     MatchingRules.COOKED.test(text.replace(MatchingRules.ASIDE, '')) ||
     MatchingRules.CUT_UP_MEAT.test(text) ||
-    /\b(rotisserie|grilled|leftover)\b.*\b(chicken|turkey)\b/i.test(text)
+    MatchingRules.GRILLED_MEAT.test(text)
   );
 }
 
@@ -15,7 +15,7 @@ export function fromCan({ text, quantity, unit }: IngredientLine): boolean {
   if (MatchingRules.WEIGHED_DRAINED.test(text)) return true;
   if (MatchingRules.FROM_CAN.test(text)) return true;
   return (
-    /\bdrained\b/i.test(text) &&
+    MatchingRules.DRAINED.test(text) &&
     unit === IngredientUnit.Ounce &&
     UsualWeights.CAN_OUNCES.includes(quantity ?? 0)
   );
@@ -27,9 +27,7 @@ export function drained(line: IngredientLine): IngredientLine {
     (line.unit === IngredientUnit.Ounce || line.unit === IngredientUnit.Gram) &&
     fromCan(line) &&
     !MatchingRules.WEIGHED_DRAINED.test(line.text) &&
-    !/undrained|(not|don't|do not) drain|with (the |its )?(liquid|juice)/i.test(
-      line.text,
-    ) &&
+    !MatchingRules.KEPT_LIQUID.test(line.text) &&
     MatchingRules.CANNED_PULSES.test(line.food);
   return canned && line.quantity !== null
     ? { ...line, quantity: line.quantity * UsualWeights.DRAINED_SHARE }
