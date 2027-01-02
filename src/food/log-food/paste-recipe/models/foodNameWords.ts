@@ -28,7 +28,7 @@ export class FoodNameWords {
   static readonly LEADING_CUTS =
     /^(?:(?:(?:finely|roughly|thinly|coarsely|freshly) )?(?:minced|chopped|diced|sliced|grated|shredded|crushed|peeled|cored|trimmed|halved|cubed|shaved|cooked|deveined|rinsed|drained)(?:,| and| &| or|,? ?\/) ?)+(?=(?:(?:finely|roughly|thinly|coarsely|freshly) )?(?:minced|chopped|diced|sliced|grated|shredded|crushed|peeled|cored|deveined|cubed|drained)\b)/i;
 
-  static readonly VAGUE = /^((small|large) )?(handful|pack|side)( of)?\s+/i;
+  static readonly VAGUE = /^((small|large) )?(handfuls?|pack|side)( of)?\s+/i;
 
   static readonly PART_OF =
     /^(sprigs?|squeeze|splash|drizzle|lots|(\d[\d./ -]*)?(-?inch|")? ?(piece|knob)|(-?inch|") (piece|knob))( of)?\s+/i;

@@ -134,3 +134,21 @@ it.each([
 ])('reads "%s" in full', (text, quantity, unit, food) => {
   expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
 });
+
+it.each([
+  ['1-2 qt water', 6, IngredientUnit.Cup, 'water'],
+  ['1 to 2 pints strawberries', 3, IngredientUnit.Cup, 'strawberries'],
+  ['2-3 dl cream', 250, IngredientUnit.Ml, 'cream'],
+  ['1-2 dozen oysters', 18, null, 'oysters'],
+  ['2 teaspoons plus 1 tablespoon olive oil', 1.667, 'tbsp', 'olive oil'],
+  ['1 cup minus 2 tbsp flour', null, IngredientUnit.Cup, 'flour'],
+  ['1 heaped tablespoonful honey', 1, IngredientUnit.Tbsp, 'honey'],
+  ['2 cupfuls rice', 2, IngredientUnit.Cup, 'rice'],
+  ['250 cc milk', 250, IngredientUnit.Ml, 'milk'],
+  ['2 handfuls spinach', null, null, 'spinach'],
+  ['1 envelope taco seasoning', null, null, 'taco seasoning'],
+  ['2 \u00bd-inch thick pork chops', 2, null, 'pork chops'],
+  ['1 kg 200 g flour', 1200, IngredientUnit.Gram, 'flour'],
+])('measures "%s"', (text, quantity, unit, food) => {
+  expect(parseIngredientLine(text)).toMatchObject({ quantity, unit, food });
+});

@@ -25,3 +25,13 @@ it.each([
 ])('still splits "%s"', (line) => {
   expect(spreadEach(line)).toHaveLength(3);
 });
+
+it.each([
+  '1 tsp each salt and pepper (optional), divided.',
+  'a pinch each of salt and pepper',
+  'Pinch each salt and pepper.',
+])('gives two foods for "%s"', (line) => {
+  const lines = spreadEach(line);
+  expect(lines).toHaveLength(2);
+  expect(lines[1]).toMatch(/pepper$/);
+});

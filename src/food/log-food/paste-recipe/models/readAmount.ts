@@ -61,6 +61,10 @@ export function readAmount(start: string, text: string) {
     /^or (?:about )?\d[\d \/.]* ?(?:(?:cups?|tablespoons?|tbsps?|teaspoons?|tsps?|pounds?|lbs?|ounces?|oz|kg|grams?|g|ml)\b\.? ?)?(?=\p{L})/iu,
     '',
   );
+  if (AmountWords.SECOND_AMOUNT.test(rest)) {
+    quantity = null;
+    rest = rest.replace(AmountWords.SECOND_AMOUNT, '');
+  }
   // "1 1/2 teaspoons tsp olive oil".
   if (unit) {
     const twice = leadingUnit(rest);

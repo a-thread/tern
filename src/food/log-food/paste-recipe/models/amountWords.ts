@@ -24,19 +24,19 @@ export class AmountWords {
   // Longest spellings first, so "colher de chá" isn't read as something shorter.
   static readonly UNITS: [RegExp, IngredientUnit][] = [
     [
-      /^(cups?|tazas?|x[ií]caras?( de ch[aá])?|ch[aá]venas?|c)/i,
+      /^(cups?(fuls?)?|tazas?|x[ií]caras?( de ch[aá])?|ch[aá]venas?|c)/i,
       IngredientUnit.Cup,
     ],
     [
-      /^(tablespoons?|tbsps?|tbs|cucharadas? soperas?|cucharadas?|cdas?|colher(es)? de sopa)/i,
+      /^(tablespoons?(fuls?)?|tbsps?|tbs|cucharadas? soperas?|cucharadas?|cdas?|colher(es)? de sopa)/i,
       IngredientUnit.Tbsp,
     ],
     [
-      /^(teaspoons?|tsps?|cucharaditas?|cdtas?|colher(es)? de ch[aá]|colherzinhas?)/i,
+      /^(teaspoons?(fuls?)?|tsps?|cucharaditas?|cdtas?|colher(es)? de ch[aá]|colherzinhas?)/i,
       IngredientUnit.Tsp,
     ],
     [/^(fl\.? ?oz|fluid ounces?)/i, IngredientUnit.FlOz],
-    [/^(millilit(er|re)s?|mililitros?|ml)/i, IngredientUnit.Ml],
+    [/^(millilit(er|re)s?|mililitros?|ml|cc)/i, IngredientUnit.Ml],
     [/^(lit(er|re)s?|litros?|lts?|l)/i, IngredientUnit.Litre],
     [/^(kilograms?|kilogramos?|quilos?|kilos?|kg)/i, IngredientUnit.Kilo],
     [/^(grams?|gramos?|gramas?|grs?|g)/i, IngredientUnit.Gram],
@@ -95,9 +95,6 @@ export class AmountWords {
   static readonly HALF_DOZEN =
     /^(half a dozen|a half dozen|half[- ]dozen)( of)?\s+/i;
 
-  static readonly DOZENS =
-    /^(?:(\d+(?: \d\/\d|\/\d)?)\s+(?:a )?)?dozen( of)?\s+/i;
-
   // "1 and a half cups", "1 cup and a half", "1 colher de sopa e meia".
   static readonly AND_A_HALF =
     /^(\d+)((?: \p{L}+(?: de (?:sopa|ch[aá]))?)?) (?:and a half|y medi[oa]|e mei[oa])(?!\p{L})/iu;
@@ -105,12 +102,6 @@ export class AmountWords {
   static readonly SHORT_CUP = /^([\d\/ .]+)c\.(?=\s)/i;
 
   static readonly SHORT_TBSP = /^([\d\/ .]+)T\.?(?=\s)/;
-
-  static readonly BIG_VOLUMES =
-    /^(\d+(?: \d\/\d)?|\d\/\d)\s+(pints?|pts?|quarts?|qts?|gallons?|gals?)\b\.?/i;
-
-  static readonly DECILITRES =
-    /^(\d+(?:[.,]\d+)?)\s*(?:dl|decilit(?:er|re)s?|decilitros?)\b\.?/i;
 
   // "1 x large egg": the x only counts.
   static readonly TIMES = /^(\d+)\s*[x×]\s+(?=\D)/i;
@@ -124,7 +115,7 @@ export class AmountWords {
 
   // A packet of no stated size can't be measured, and isn't one of the food.
   static readonly CONTAINER =
-    /^(packages?|pkgs?|packets?|bags?|box(es)?|containers?|jars?|bunch(es)?)\s+/i;
+    /^(packages?|pkgs?|packets?|envelopes?|bags?|box(es)?|containers?|jars?|bunch(es)?)\s+/i;
 
   // A link copied as Markdown, "[sumac](https://…)", is read as its words.
   static readonly LINK = /\[([^\]]*)\]\([^)]*\)/g;
@@ -135,7 +126,7 @@ export class AmountWords {
   static readonly BARE_PINCH = /^(pinch|dash)\s+(of\s+)?/i;
 
   static readonly UNCOUNTED =
-    /^((small|large) )?(handful|pack|squeeze|splash|drizzle)\b/i;
+    /^((small|large) )?(handfuls?|pack|squeeze|splash|drizzle)\b/i;
 
   static readonly INCHES =
     /^(\d+(?: \d\/\d)?|\d\/\d)[\s-]*(?:inch|")[\s-]*(?:piece|knob)/i;
@@ -172,7 +163,14 @@ export class AmountWords {
 
   // "1/2 cup + 2 tbsp"
   static readonly ADDED_AMOUNTS =
-    /^([\d][\d ./]*?)\s*(cups?|tablespoons?|tbsps?|tbs)\.?\s*(?:\+|plus|and)\s*([\d][\d ./]*?)\s*(tablespoons?|tbsps?|teaspoons?|tsps?)\b\.?/i;
+    /^([\d][\d ./]*?)\s*(cups?|tablespoons?|tbsps?|tbs|teaspoons?|tsps?)\.?\s*(?:\+|plus|and)\s*([\d][\d ./]*?)\s*(cups?|tablespoons?|tbsps?|tbs|teaspoons?|tsps?)\b\.?/i;
+
+  // Left over when the two can't be added up, as after "minus".
+  static readonly SECOND_AMOUNT =
+    /^(?:plus|minus|\+) [\d./ ]+\s*(cups?|tablespoons?|tbsps?|tbs|teaspoons?|tsps?)\b\.?\s*/i;
+
+  static readonly KILOS_AND_GRAMS =
+    /^(\d+(?:[.,]\d+)?)\s*(?:kilos?|kg)\b\.?\s*(?:(?:and|plus|\+|&|y|e)\s*)?(\d+)\s*(?:grams?|g)\b\.?/i;
 
   static readonly JUICE_COUNTED =
     /^juice (?:of|from) (?:(half)(?: of)?(?: an?)? |(an? |one )(?!few|couple)|(\d+(?:\.\d+| \d\/\d|\/\d)?) )(?:(?:small|medium|large|fresh) )*(lemon|lime|orange)s?\b/i;
@@ -182,6 +180,24 @@ export class AmountWords {
     /^(\d+)\s*(?:(?:cans?|tins?|jars?|bags?|box(?:es)?|packages?|pkgs?|packets?|envelopes?|containers?|cartons?|tubes?|tubs?|logs?|bottles?)\s*)?(?:\(\s*|[x×]\s*(?=\d)|(?<=\s)(?=\d+(?:\.\d+)?(?:-|\s?(?:oz|ounces?)\b)))(\d+(?:\.\d+)?)[\s-]*(fl\.? ?oz|oz|ounces?|pounds?|lbs?|g|ml)\b\.?\s*(?:(?:cans?|tins?)\s*)?\)?\s*(?:(?:cans?|tins?|jars?|bags?|box(?:es)?|packages?|pkgs?|packets?|envelopes?|containers?|cartons?|tubes?|tubs?|logs?|bottles?|blocks?)\s+)?/i;
 
   static readonly NUMBER = String.raw`(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)`;
+
+  // A number, or a range of two.
+  static readonly SPAN = String.raw`${AmountWords.NUMBER}(?:\s*(?:-|–|to\b|or\b)\s*${AmountWords.NUMBER})?`;
+
+  static readonly BIG_VOLUMES = new RegExp(
+    `^${AmountWords.SPAN}\\s+(pints?|pts?|quarts?|qts?|gallons?|gals?)\\b\\.?`,
+    'i',
+  );
+
+  static readonly DECILITRES = new RegExp(
+    `^${AmountWords.SPAN}\\s*(?:dl|decilit(?:er|re)s?|decilitros?)\\b\\.?`,
+    'i',
+  );
+
+  static readonly DOZENS = new RegExp(
+    `^(?:${AmountWords.SPAN}\\s+(?:a )?)?dozen( of)?\\s+`,
+    'i',
+  );
 
   static readonly AMOUNT = new RegExp(
     `^${AmountWords.NUMBER}(\\s*(?:-|–|to\\b|a\\b|o\\b|ou\\b|or\\b)\\s*${AmountWords.NUMBER})?(?!\\d|[.,]\\d|-[a-z])\\s*`,

@@ -13,24 +13,39 @@ function teaspoonsIn(unit: string): number {
   return /^(tab|tb)/i.test(unit) ? 3 : 1;
 }
 
+/** In whichever of the two units is larger. */
 function addedUp(
-  all: string,
+  _: string,
   amount: string,
   unit: string,
   more: string,
-  smaller: string,
+  other: string,
 ): string {
-  const first = toNumber(amount, false);
-  const second = toNumber(more, false);
-  if (!first || !second || teaspoonsIn(unit) <= teaspoonsIn(smaller))
-    return all;
-  const total = first + (second * teaspoonsIn(smaller)) / teaspoonsIn(unit);
-  return `${Math.round(total * 1000) / 1000} ${unit}`;
+  const size = Math.max(teaspoonsIn(unit), teaspoonsIn(other));
+  const total =
+    (toNumber(amount, false)! * teaspoonsIn(unit) +
+      toNumber(more, false)! * teaspoonsIn(other)) /
+    size;
+  const larger = size === teaspoonsIn(unit) ? unit : other;
+  return `${Math.round(total * 1000) / 1000} ${larger}`;
+}
+
+/** "2" or "2-3", each end multiplied. */
+function scaled(from: string, to: string | undefined, by: number): string {
+  return [from, to]
+    .filter((end) => end !== undefined)
+    .map((end) => toNumber(end!, false)! * by)
+    .join('-');
 }
 
 /** The line with its many spellings of an amount evened out. */
 export function normalised(text: string): string {
   const said = text
+    .replace(
+      /(?:\d+\/\d+|[½⅓⅔¼¾⅛]|\d+(?:\.\d+)?)[- ]inch(?:es)?[- ]thick\b/i,
+      '',
+    )
+    .trim()
     .replace(/\((\d+(?:\.\d+)?)[- ]?(ounces?|oz|ml|g) each\)/i, '($1 $2)')
     // "3 (12g) garlic cloves": what they weigh together.
     .replace(/^(\d+) ?\(\d+ ?g\) (?=garlic cloves)/i, '$1 ')
@@ -120,19 +135,26 @@ export function normalised(text: string): string {
       .replace(AmountWords.SHORT_TBSP, '$1tbsp')
       .replace(
         AmountWords.DOZENS,
-        (_, count?: string) => `${toNumber(count ?? '1', false)! * 12} `,
+        (_, from?: string, to?: string) => `${scaled(from ?? '1', to, 12)} `,
       )
       .replace(
         AmountWords.DECILITRES,
-        (_, n: string) => `${toNumber(n, false)! * 100} ml`,
+        (_, from: string, to?: string) => `${scaled(from, to, 100)} ml`,
       )
       .replace(
         AmountWords.BIG_VOLUMES,
-        (_, n: string, size: string) =>
-          `${toNumber(n, false)! * ({ p: 2, q: 4 }[size[0].toLowerCase()] ?? 16)} cups`,
+        (_, from: string, to: string | undefined, size: string) => {
+          const cups = { p: 2, q: 4 }[size[0].toLowerCase()] ?? 16;
+          return `${scaled(from, to, cups)} cups`;
+        },
       )
       .replace(AmountWords.TIMES, '$1 ')
       .replace(AmountWords.ADDED_AMOUNTS, addedUp)
+      .replace(
+        AmountWords.KILOS_AND_GRAMS,
+        (_, kilos: string, grams: string) =>
+          `${toNumber(kilos, false)! * 1000 + Number(grams)} g`,
+      )
       .replace(
         AmountWords.POUNDS_AND_OUNCES,
         (_, pounds: string, ounces: string) =>
