@@ -1,7 +1,7 @@
 import React from 'react';
 import { Animated, View } from 'react-native';
 import { useTheme } from '../../theme/useTheme';
-import { useGlideWidth } from '../../hooks/useGlide';
+import { useGlideWidth } from '../../hooks/useGlideWidth';
 
 export function ProgressBar({
   value,

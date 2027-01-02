@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Animated,
   View,
   Text,
   ScrollView,
@@ -34,6 +33,7 @@ import { useRootNavigation } from '@/navigation/useAppNavigation';
 import { IntakePage } from './models/intakePage';
 import { FiberRow } from './components/FiberRow/FiberRow';
 import { MacroRow } from './components/MacroRow/MacroRow';
+import { CalorieFill } from './components/CalorieFill/CalorieFill';
 import {
   fiberMinimumFor,
   fiberMinimumSource,
@@ -41,7 +41,6 @@ import {
 import { useViewedDay } from '../../state/ViewedDayContext';
 import { dayWord } from '../../utils/date';
 import { t } from '../../i18n/i18n';
-import { useGlideWidth } from '../../hooks/useGlide';
 import { formatNumber } from '../../i18n/formatNumber';
 
 const MACROS = [
@@ -54,7 +53,7 @@ const MACROS = [
 export function IntakeBars() {
   const { colors, tierColors } = useTheme();
   const s = useStyles();
-  const { workingLog: entries } = useFood();
+  const { workingLog: entries, loadedDay } = useFood();
   const totals = dayTotals(entries);
   const { settings } = useSettings();
   const {
@@ -75,11 +74,6 @@ export function IntakeBars() {
   // Each page's own height, so the card is only as tall as the page showing.
   const [heights, setHeights] = useState<Record<string, number>>({});
 
-  const calorieZone = resolveZone(settings.calorieZone, settings.calorieTarget);
-  const calorieFill = useGlideWidth(
-    Math.max(zoneScale(totals.calories, calorieZone).fill, 0.02),
-  );
-
   if (!settings.showIntakeBars || !hasIntakeSummary) return null;
 
   // Macros first (while tracked); the processing split only when processing levels are shown;
@@ -91,9 +85,13 @@ export function IntakeBars() {
   ];
   if (!pages.length) return null;
   const shares = tierShares(entries, tracksCalories);
-  const scale = zoneScale(totals.calories, calorieZone);
-  const status = zoneStatus(totals.calories, calorieZone);
+  const zone = resolveZone(settings.calorieZone, settings.calorieTarget);
+  const scale = zoneScale(totals.calories, zone);
+  const status = zoneStatus(totals.calories, zone);
   const splitPct = percentsFromMacros(settings.macroTargets);
+
+  // Remounts the bars when the day's log arrives or empties, so only food changes glide.
+  const barsKey = loadedDay === day ? day : 'loading';
 
   const onLayout = (e: LayoutChangeEvent) =>
     setWidth(e.nativeEvent.layout.width);
@@ -135,7 +133,7 @@ export function IntakeBars() {
               }}
             >
               {p === IntakePage.Calories && (
-                <View>
+                <View key={barsKey}>
                   <View style={s.titleRow}>
                     <Text style={s.title}>
                       {t('shared.intakeBars.calories')}
@@ -155,7 +153,7 @@ export function IntakeBars() {
                         },
                       ]}
                     />
-                    <Animated.View style={[s.fill, { width: calorieFill }]} />
+                    <CalorieFill fill={Math.max(scale.fill, 0.02)} />
                     <Text
                       style={[
                         s.zoneLabel,
@@ -172,15 +170,14 @@ export function IntakeBars() {
                       })}
                     </Text>
                     <Text style={s.end}>
-                      {formatNumber(calorieZone.min)} –{' '}
-                      {formatNumber(calorieZone.max)}
+                      {formatNumber(zone.min)} – {formatNumber(zone.max)}
                     </Text>
                   </View>
                   <Text style={s.status}>{zoneText(status.kind)}</Text>
                 </View>
               )}
               {p === IntakePage.Processing && (
-                <View>
+                <View key={barsKey}>
                   <View style={s.titleRow}>
                     <Text style={s.title}>
                       {t('shared.intakeBars.processingLevels')}
@@ -213,7 +210,7 @@ export function IntakeBars() {
                 </View>
               )}
               {p === IntakePage.Macros && (
-                <View>
+                <View key={barsKey}>
                   <View style={s.titleRow}>
                     <Text style={s.title}>{t('shared.intakeBars.macros')}</Text>
                     <InfoDot
@@ -302,14 +299,6 @@ const useStyles = themedStyles(({ colors, typography }) =>
       backgroundColor: colors.progressTrack,
       marginTop: 26,
       marginBottom: space.sm,
-    },
-    fill: {
-      position: 'absolute',
-      left: 0,
-      top: 0,
-      height: 8,
-      borderRadius: 4,
-      backgroundColor: colors.aurora,
     },
     zone: {
       position: 'absolute',

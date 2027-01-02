@@ -201,7 +201,12 @@ export default function JourneyScreen() {
                   </Text>
                 </View>
                 <View style={{ marginTop: 7 }}>
-                  <ProgressBar value={progress} color={colors.aurora} />
+                  {/* A new leg starts where it is, rather than running back from full. */}
+                  <ProgressBar
+                    key={next.id}
+                    value={progress}
+                    color={colors.aurora}
+                  />
                 </View>
                 <Text style={s.nextSub}>
                   {t('journey.journey.toGo', {
