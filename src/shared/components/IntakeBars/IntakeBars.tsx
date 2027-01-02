@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Animated,
   View,
   Text,
   ScrollView,
@@ -40,6 +41,7 @@ import {
 import { useViewedDay } from '../../state/ViewedDayContext';
 import { dayWord } from '../../utils/date';
 import { t } from '../../i18n/i18n';
+import { useGlideWidth } from '../../hooks/useGlide';
 import { formatNumber } from '../../i18n/formatNumber';
 
 const MACROS = [
@@ -73,6 +75,11 @@ export function IntakeBars() {
   // Each page's own height, so the card is only as tall as the page showing.
   const [heights, setHeights] = useState<Record<string, number>>({});
 
+  const calorieZone = resolveZone(settings.calorieZone, settings.calorieTarget);
+  const calorieFill = useGlideWidth(
+    Math.max(zoneScale(totals.calories, calorieZone).fill, 0.02),
+  );
+
   if (!settings.showIntakeBars || !hasIntakeSummary) return null;
 
   // Macros first (while tracked); the processing split only when processing levels are shown;
@@ -84,9 +91,8 @@ export function IntakeBars() {
   ];
   if (!pages.length) return null;
   const shares = tierShares(entries, tracksCalories);
-  const zone = resolveZone(settings.calorieZone, settings.calorieTarget);
-  const scale = zoneScale(totals.calories, zone);
-  const status = zoneStatus(totals.calories, zone);
+  const scale = zoneScale(totals.calories, calorieZone);
+  const status = zoneStatus(totals.calories, calorieZone);
   const splitPct = percentsFromMacros(settings.macroTargets);
 
   const onLayout = (e: LayoutChangeEvent) =>
@@ -149,12 +155,7 @@ export function IntakeBars() {
                         },
                       ]}
                     />
-                    <View
-                      style={[
-                        s.fill,
-                        { width: `${Math.max(scale.fill, 0.02) * 100}%` },
-                      ]}
-                    />
+                    <Animated.View style={[s.fill, { width: calorieFill }]} />
                     <Text
                       style={[
                         s.zoneLabel,
@@ -171,7 +172,8 @@ export function IntakeBars() {
                       })}
                     </Text>
                     <Text style={s.end}>
-                      {formatNumber(zone.min)} – {formatNumber(zone.max)}
+                      {formatNumber(calorieZone.min)} –{' '}
+                      {formatNumber(calorieZone.max)}
                     </Text>
                   </View>
                   <Text style={s.status}>{zoneText(status.kind)}</Text>
