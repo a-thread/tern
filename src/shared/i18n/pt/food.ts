@@ -169,6 +169,8 @@ export const food: Messages<typeof en> = {
     addToMeal: 'Adicionar ao {{meal}}',
   },
   foodDetail: {
+    update: 'Atualizar',
+    changeFood: 'Trocar alimento',
     details: 'Detalhes',
     calories: 'calorias',
     protein: 'proteína',
@@ -232,6 +234,7 @@ export const food: Messages<typeof en> = {
     saveAndLog: 'Salvar e registrar',
   },
   mealEditor: {
+    edit: 'Editar {{name}}',
     meal: 'Refeição',
     thereIsNoMeal: 'Não há nenhuma refeição aberta.',
     discardChanges: 'Descartar alterações?',

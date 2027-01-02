@@ -3,9 +3,14 @@ import type { SearchResult } from '../../domain/food/sources/searchResult';
 
 /** `pick` adds to the meal being edited instead of the log. */
 export type LogFoodStackParamList = {
-  Search: { meal: Meal; pick?: boolean };
+  Search: { meal: Meal; pick?: boolean; query?: string };
   BarcodeScan: { meal: Meal; pick?: boolean };
-  FoodDetail: { meal: Meal; result: SearchResult; pick?: boolean };
+  FoodDetail: {
+    meal: Meal;
+    result: SearchResult;
+    pick?: boolean;
+    itemIndex?: number;
+  };
   /** `barcode` is a scan that wasn't found; the food made here is remembered for it. */
   ManualFoodEntry: {
     meal: Meal;
