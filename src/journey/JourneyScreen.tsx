@@ -25,6 +25,7 @@ import {
 } from '@shared/components/ui';
 import { useRootNavigation } from '../navigation/useAppNavigation';
 import { JourneyMap } from './components/JourneyMap/JourneyMap';
+import { NightSky } from './components/NightSky/NightSky';
 import { TrailLink } from './components/TrailLink/TrailLink';
 import { useJourneyTips } from './hooks/useJourneyTips';
 import { useLightStatusBar } from './hooks/useLightStatusBar';
@@ -134,6 +135,7 @@ export default function JourneyScreen() {
         colors={[...gradients.journey]}
         style={[s.hero, wide && s.column, { paddingTop: insets.top + 8 }]}
       >
+        <NightSky />
         <TabHeader
           eyebrow={eyebrow}
           title={t('journey.journey.journey')}
